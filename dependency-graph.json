@@ -2690,7 +2690,7 @@
    "page": "inference",
    "div": "def-margin-error",
    "kind": "def",
-   "title": "Margin of error (radius)",
+   "title": "Margin of error, radius, half-width",
    "external": false
   },
   {

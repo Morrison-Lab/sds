@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-28 19:36:03 (PST)
+Last modified: 2026-11-29 00:31:21 (PST)
 
 # 1 Inference
 
@@ -268,7 +268,7 @@ The tests on this page compare a test statistic with one of three families of di
 
 > **NOTE:**
 >
-> **Definition 19 (Margin of error (radius))** The **margin of error** (or **radius**) of a [confidence interval](#def-confidence-interval) ${\mathopen{}\left[{L\mathopen{}\left(X\right)\mathclose{}}, {U\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}$ is half its width:
+> **Definition 19 (Margin of error, radius, half-width)** The **margin of error** (or **radius**, or **half-width**) of a [confidence interval](#def-confidence-interval) ${\mathopen{}\left[{L\mathopen{}\left(X\right)\mathclose{}}, {U\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}$ is half its width:
 >
 > $$\text{margin of error} = \frac{{U\mathopen{}\left(X\right)\mathclose{}} - {L\mathopen{}\left(X\right)\mathclose{}}}{2}.$$
 >
@@ -364,7 +364,7 @@ See also [\[14, Sec. 3.7\]](#ref-vittinghoff2e).
 - [Definition 16 (Conservative confidence interval)](#def-conservative-confidence-interval)
 - [Definition 17 (Confidence set)](#def-confidence-set)
 - [Definition 18 (Approximate confidence interval)](#def-approximate-ci)
-- [Definition 19 (Margin of error (radius))](#def-margin-error)
+- [Definition 19 (Margin of error, radius, half-width)](#def-margin-error)
 
 # References
 
