@@ -19,7 +19,7 @@ equals the squared residual at $\vparam$:
 
 $$
 \begin{aligned}
-\prederr_\iobs^2
+\prederri{\iobs}^2
 &= (\fitted_\iobs - \outvar_\iobs)^2
 && \text{(definition of prediction error)}\\
 &= \paren{\mean(\predvar_\iobs; \vparam) - \outvar_\iobs}^2
@@ -40,10 +40,10 @@ So the sMSE is the residual sum of squares divided by $n$:
 $$
 \begin{aligned}
 \sMSE{\fitted}
-&= \avgin \prederr_\iobs^2
+&= \avgin \prederri{\iobs}^2
 && \text{(definition of sMSE)}\\
 &= \avgin \resid_\iobs(\vparam)^2
-&& \text{($\prederr_\iobs^2 = \resid_\iobs(\vparam)^2$)}\\
+&& \text{($\prederri{\iobs}^2 = \resid_\iobs(\vparam)^2$)}\\
 &= \frac{1}{n} \text{RSS}(\vparam)
 && \text{(definition of RSS)}
 \end{aligned}

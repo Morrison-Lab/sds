@@ -14,7 +14,7 @@ The expectation averages over [training sets](#def-training-set) and over the ne
 
 $$
 \bias{\predvalf{\predvar}}
-= \E{\prederr_{*}\paren{\fitmodf{\trainset}} \mid \newpredvar = \predvar}.
+= \E{\prederrif{*}{\fitmodf{\trainset}} \mid \newpredvar = \predvar}.
 $$ {#eq-prediction-bias}
 
 :::
