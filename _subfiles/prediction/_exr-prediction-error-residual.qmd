@@ -20,6 +20,6 @@ $$
 &= -\resid_\iobs
 && \text{(definition of residual)}
 \end{aligned}
-$$
+$$ {#eq-prediction-error-residual-exercise}
 
 :::

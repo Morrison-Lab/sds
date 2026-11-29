@@ -7,7 +7,7 @@ $\dsn{\fitted}$
 of observed outcomes $\dsn{y}$
 is the mean of their squared [prediction errors](#def-prediction-error):
 
-$$\sMSE{\fitted} \eqdef \avgin \prederri{\iobs}^2.$$
+$$\sMSE{\fitted} \eqdef \avgin \prederri{\iobs}^2.$$ {#eq-prediction-smse}
 
 Source: @wikipedia_mean_squared_prediction_error.
 :::

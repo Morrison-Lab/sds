@@ -31,7 +31,7 @@ $$
 &= \resid_\iobs(\vparam)^2
 && \text{($(-a)^2 = a^2$)}
 \end{aligned}
-$$
+$$ {#eq-squared-prediction-error-residual}
 
 {{< slidebreak >}}
 
@@ -47,7 +47,7 @@ $$
 &= \frac{1}{n} \text{RSS}(\vparam)
 && \text{(definition of RSS)}
 \end{aligned}
-$$
+$$ {#eq-mse-equals-rss-over-n}
 
 Solving for $\text{RSS}(\vparam)$:
 

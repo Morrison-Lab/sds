@@ -24,6 +24,6 @@ $$
 &= \Epredval - \E{\newoutvar} && \text{(linearity of expectation)} \\
 &= \Epredval - \truemeanf{\predvar} && \text{(the noise has mean zero)} .
 \end{aligned}
-$$
+$$ {#eq-prediction-bias-average-fit-steps}
 
 :::
