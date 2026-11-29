@@ -2,7 +2,7 @@
 #### Prediction error and residual
 
 For an observation $\iobs$,
-write its [prediction error](#def-prediction-error) $\prederr_\iobs$
+write its [prediction error](#def-prediction-error) $\prederri{\iobs}$
 in terms of its [residual](#def-residual) $\resid_\iobs$.
 :::
 
@@ -12,7 +12,7 @@ in terms of its [residual](#def-residual) $\resid_\iobs$.
 
 $$
 \begin{aligned}
-\prederr_\iobs
+\prederri{\iobs}
 &= \fitted_\iobs - \outvar_\iobs
 && \text{(definition of prediction error)}\\
 &= -(\outvar_\iobs - \fitted_\iobs)
@@ -20,6 +20,6 @@ $$
 &= -\resid_\iobs
 && \text{(definition of residual)}
 \end{aligned}
-$$
+$$ {#eq-prediction-error-residual-exercise}
 
 :::

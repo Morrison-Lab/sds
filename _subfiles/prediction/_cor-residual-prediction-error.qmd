@@ -5,7 +5,7 @@ For an observation $\iobs$,
 its [residual](#def-residual) is the negative of
 the [prediction error](#def-prediction-error) of its [fitted value](#def-fitted-value):
 
-$$\resid_\iobs = -\prederr_\iobs.$$
+$$\resid_\iobs = -\prederri{\iobs}.$$ {#eq-residual-negative-prediction-error}
 :::
 
 ::: proof

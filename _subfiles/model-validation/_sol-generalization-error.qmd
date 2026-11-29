@@ -7,7 +7,7 @@
 
    For squared-error loss, the loss is the squared prediction error:
 
-   $$\E{\prederr_{*}^2 \mid \trainset}.$$
+   $$\E{\prederri{*}^2 \mid \trainset}.$$ {#eq-generalization-error-conditional}
 
 2. The fitted model $\fitted$ is known, because we fitted it.
    The joint distribution of $(\newpredvar, \newoutvar)$ is unknown,
