@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 03:40:38 (PST)
+Last modified: 2026-11-29 11:05:09 (PST)
 
 This page reviews two ways to relate two continuous variables: correlation coefficients, with tests of whether they differ from zero, and simple linear regression. It uses the $t$ reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
@@ -446,7 +446,7 @@ hers |> head()
 > *Solution 3*. First, each squared [prediction error](prediction.llms.md#def-prediction-error) equals the squared residual at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$:
 >
 > $$\begin{aligned}
-> {\varepsilon_{\text{pred}}}_i^2
+> {{\varepsilon_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2
 > &= (\hat y_i- y_i)^2
 > && \text{(definition of prediction error)}\\
 > &= \mathopen{}\left(\mu(x_i; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) - y_i\right)\mathclose{}^2
@@ -457,19 +457,21 @@ hers |> head()
 > && \text{(definition of $\hat{\varepsilon}_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$)}\\
 > &= \hat{\varepsilon}_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})^2
 > && \text{($(-a)^2 = a^2$)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{1}$$
 >
 > So the sMSE is the residual sum of squares divided by $n$:
 >
 > $$\begin{aligned}
 > {\operatorname{sMSE}\mathopen{}\left(\hat y\right)\mathclose{}}
-> &= \frac{1}{n}\sum_{i=1}^n{\varepsilon_{\text{pred}}}_i^2
+> &= \frac{1}{n}\sum_{i=1}^n{{\varepsilon_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2
 > && \text{(definition of sMSE)}\\
 > &= \frac{1}{n}\sum_{i=1}^n\hat{\varepsilon}_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})^2
-> && \text{(${\varepsilon_{\text{pred}}}_i^2 = \hat{\varepsilon}_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})^2$)}\\
+> && \text{(${{\varepsilon_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2 = \hat{\varepsilon}_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})^2$)}\\
 > &= \frac{1}{n} \text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})
 > && \text{(definition of RSS)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{2}$$
 >
 > Solving for $\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$:
 >

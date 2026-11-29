@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 03:40:38 (PST)
+Last modified: 2026-11-29 11:05:09 (PST)
 
 # 1 Overview of maximum likelihood estimation
 

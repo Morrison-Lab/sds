@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 03:40:38 (PST)
+Last modified: 2026-11-29 11:05:09 (PST)
 
 # 1 Predictions, fitted values, residuals, and prediction errors
 
@@ -52,29 +52,30 @@ Last modified: 2026-11-29 03:40:38 (PST)
 >
 > **Definition 4 (Prediction error)** The **prediction error** of a [prediction](#def-prediction) $\hat y$ (such as ${\hat y\mathopen{}\left(x\right)\mathclose{}}$ or a fitted value $\hat y_i$) of an observed outcome $y$ is the prediction minus the outcome:
 >
-> $${\varepsilon_{\text{pred}}}\stackrel{\text{def}}{=}\hat y- y.$$
+> $${{\varepsilon\mathopen{}\left(\hat{y}\right)\mathclose{}}}\stackrel{\text{def}}{=}\hat y- y.$$
 
 > **NOTE:**
 >
-> **Exercise 1 (Prediction error and residual)** For an observation $i$, write its [prediction error](#def-prediction-error) ${\varepsilon_{\text{pred}}}_i$ in terms of its [residual](#def-residual) $\hat{\varepsilon}_i$.
+> **Exercise 1 (Prediction error and residual)** For an observation $i$, write its [prediction error](#def-prediction-error) ${{\varepsilon_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}$ in terms of its [residual](#def-residual) $\hat{\varepsilon}_i$.
 
 > **NOTE:**
 >
 > *Solution 1*. $$\begin{aligned}
-> {\varepsilon_{\text{pred}}}_i
+> {{\varepsilon_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}
 > &= \hat y_i- y_i
 > && \text{(definition of prediction error)}\\
 > &= -(y_i- \hat y_i)
 > && \text{(factor out $-1$)}\\
 > &= -\hat{\varepsilon}_i
 > && \text{(definition of residual)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{1}$$
 
 > **NOTE:**
 >
 > **Theorem 1 (Prediction error is the negative of the residual)** For an observation $i$, the [prediction error](#def-prediction-error) of its [fitted value](#def-fitted-value) is the negative of its [residual](#def-residual):
 >
-> $${\varepsilon_{\text{pred}}}_i= -\hat{\varepsilon}_i.$$
+> $${{\varepsilon_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}} = -\hat{\varepsilon}_i. \tag{2}$$
 
 > **NOTE:**
 >
@@ -84,7 +85,7 @@ Last modified: 2026-11-29 03:40:38 (PST)
 >
 > **Corollary 1 (The residual is the negative of the prediction error)** For an observation $i$, its [residual](#def-residual) is the negative of the [prediction error](#def-prediction-error) of its [fitted value](#def-fitted-value):
 >
-> $$\hat{\varepsilon}_i= -{\varepsilon_{\text{pred}}}_i.$$
+> $$\hat{\varepsilon}_i= -{{\varepsilon_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}. \tag{3}$$
 
 > **NOTE:**
 >
@@ -153,7 +154,7 @@ Last modified: 2026-11-29 03:40:38 (PST)
 > *Remark 3* (Prediction errors and residuals). The [prediction](#def-prediction) in [Definition 4](#def-prediction-error) can be a [fitted value](#def-fitted-value), for an [observation](exploratory-descriptive.llms.md#def-observation) used to [fit](model-validation.llms.md#def-fitting-procedure) the [model](model-validation.llms.md#def-fitted-model), or a prediction for an observation that was not used to fit the model. [Prediction error](#def-prediction-error) is oriented the same way as [estimation error](estimation.llms.md#def-estimation-error): estimate minus true value.
 >
 > $$\begin{aligned}
-> {\varepsilon_{\text{pred}}}&= \hat y- y
+> {{\varepsilon\mathopen{}\left(\hat{y}\right)\mathclose{}}}&= \hat y- y
 > && \text{(prediction error)}\\
 > {\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}} &= \hat{\theta}- \theta
 > && \text{(estimation error)}
@@ -163,21 +164,21 @@ Last modified: 2026-11-29 03:40:38 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (Squared prediction error)** The **squared prediction error** ${{\mathopen{}\left({\varepsilon_{\text{pred}}}\right)\mathclose{}}^{2}}$ of a [prediction](#def-prediction) $\hat y$ of an observed outcome $y$ is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of its [prediction error](#def-prediction-error) ${\varepsilon_{\text{pred}}}$:
+> **Definition 5 (Squared prediction error)** The **squared prediction error** ${{\mathopen{}\left({{\varepsilon\mathopen{}\left(\hat{y}\right)\mathclose{}}}\right)\mathclose{}}^{2}}$ of a [prediction](#def-prediction) $\hat y$ of an observed outcome $y$ is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of its [prediction error](#def-prediction-error) ${{\varepsilon\mathopen{}\left(\hat{y}\right)\mathclose{}}}$:
 >
-> $${{\mathopen{}\left({\varepsilon_{\text{pred}}}\right)\mathclose{}}^{2}}\stackrel{\text{def}}{=}{\mathopen{}\left(\hat y- y\right)\mathclose{}}^{2}. \tag{1}$$
+> $${{\mathopen{}\left({{\varepsilon\mathopen{}\left(\hat{y}\right)\mathclose{}}}\right)\mathclose{}}^{2}}\stackrel{\text{def}}{=}{\mathopen{}\left(\hat y- y\right)\mathclose{}}^{2}. \tag{4}$$
 
 > **NOTE:**
 >
 > **Example 3 (Squared prediction error of one prediction)**  
 >
-> For the [prediction](#def-prediction) $\hat y= 7$ of the observed outcome $y = 2$, the [prediction error](#def-prediction-error) is ${\varepsilon_{\text{pred}}}= 7 - 2 = 5$, so the [squared prediction error](#def-squared-prediction-error) is
+> For the [prediction](#def-prediction) $\hat y= 7$ of the observed outcome $y = 2$, the [prediction error](#def-prediction-error) is ${{\varepsilon\mathopen{}\left(\hat{y}\right)\mathclose{}}}= 7 - 2 = 5$, so the [squared prediction error](#def-squared-prediction-error) is
 >
-> $${{\mathopen{}\left({\varepsilon_{\text{pred}}}\right)\mathclose{}}^{2}}= {\mathopen{}\left(5\right)\mathclose{}}^{2} = 25. \tag{2}$$
+> $${{\mathopen{}\left({{\varepsilon\mathopen{}\left(\hat{y}\right)\mathclose{}}}\right)\mathclose{}}^{2}}= {\mathopen{}\left(5\right)\mathclose{}}^{2} = 25. \tag{5}$$
 
 > **NOTE:**
 >
-> *Remark 4* (Expected squared prediction error). The [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [squared prediction error](#def-squared-prediction-error) ${{\mathopen{}\left({\varepsilon_{\text{pred}}}\right)\mathclose{}}^{2}}$ for a [new observation](model-validation.llms.md#def-new-observation) at a given [covariate](model-validation.llms.md#def-covariate) value is the [expected squared prediction error](model-validation.llms.md#def-epe).
+> *Remark 4* (Expected squared prediction error). The [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [squared prediction error](#def-squared-prediction-error) ${{\mathopen{}\left({{\varepsilon\mathopen{}\left(\hat{y}\right)\mathclose{}}}\right)\mathclose{}}^{2}}$ for a [new observation](model-validation.llms.md#def-new-observation) at a given [covariate](model-validation.llms.md#def-covariate) value is the [expected squared prediction error](model-validation.llms.md#def-epe).
 
 # 2 Sample mean squared error of predictions
 
@@ -185,7 +186,7 @@ Last modified: 2026-11-29 03:40:38 (PST)
 >
 > **Definition 6 (Mean squared error of predictions)** The **sample mean squared error (sMSE)** of predictions, also called their **mean squared error**, $\hat y_1, \ldots, \hat y_n$ of observed outcomes $y_1, \ldots, y_n$ is the mean of their squared [prediction errors](#def-prediction-error):
 >
-> $${\operatorname{sMSE}\mathopen{}\left(\hat y\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n{\varepsilon_{\text{pred}}}_i^2.$$
+> $${\operatorname{sMSE}\mathopen{}\left(\hat y\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n{{\varepsilon_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2. \tag{6}$$
 >
 > Source: Wikipedia contributors [\[4\]](#ref-wikipedia_mean_squared_prediction_error).
 
@@ -201,7 +202,7 @@ Last modified: 2026-11-29 03:40:38 (PST)
 >
 > **Example 4 (Fitted values, residuals, and prediction errors for three points)** Take the points $(0, 1)$, $(1, 2)$, $(2, 2)$ and the line with $\beta_{0}= 1$ and $\beta_{x} = 0.5$ from [the residual sum of squares example](correlation-regression.llms.md#exm-rss), and treat the line as the fitted model.
 >
-> | $x_i$ | $y_i$ | $\hat y_i= 1 + 0.5 x_i$ | $\hat{\varepsilon}_i= y_i- \hat y_i$ | ${\varepsilon_{\text{pred}}}_i= \hat y_i- y_i$ |
+> | $x_i$ | $y_i$ | $\hat y_i= 1 + 0.5 x_i$ | $\hat{\varepsilon}_i= y_i- \hat y_i$ | ${{\varepsilon_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}} = \hat y_i- y_i$ |
 > |:--:|:--:|:--:|:--:|:--:|
 > | 0 | 1 | 1 | 0 | 0 |
 > | 1 | 2 | 1.5 | 0.5 | $-0.5$ |
