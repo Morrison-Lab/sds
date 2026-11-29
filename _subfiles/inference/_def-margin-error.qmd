@@ -1,7 +1,7 @@
 :::{#def-margin-error}
-#### Margin of error (radius)
+#### Margin of error, radius, half-width
 
-The **margin of error** (or **radius**) of a
+The **margin of error** (or **radius**, or **half-width**) of a
 [confidence interval](#def-confidence-interval) $\cintf{X}$
 is half its width:
 
