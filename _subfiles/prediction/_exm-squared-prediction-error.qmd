@@ -6,5 +6,5 @@ For the [prediction](#def-prediction) $\fitted = 7$ of the observed outcome $y =
 the [prediction error](#def-prediction-error) is $\prederr = 7 - 2 = 5$,
 so the [squared prediction error](#def-squared-prediction-error) is
 
-$$\sqprederr = \sqf{5} = 25.$$
+$$\sqprederr = \sqf{5} = 25.$$ {#eq-squared-prediction-error-exm}
 :::
