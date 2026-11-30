@@ -2,7 +2,7 @@
 #### Mean function
 
 The **mean function** $\mean$ of an outcome $\Outvar$ given a covariate $\Predvar$
-maps each covariate value $\predvar$ to the mean of $\Outvar$ given $\Predvar = \predvar$:
+maps each covariate value $\predvar$ to the [mean of $\Outvar$ given $\Predvar = \predvar$](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation):
 
 $$
 \truemeanf{\predvar} \eqdef \E{\Outvar \mid \Predvar = \predvar}.
