@@ -7719,6 +7719,10 @@
    "sds/prediction#def-residual"
   ],
   [
+   "sds/model-validation#def-mean-function",
+   "pds/expectation#def-cond-expectation"
+  ],
+  [
    "sds/model-validation#def-model-family",
    "sds/model-validation#def-covariate"
   ],

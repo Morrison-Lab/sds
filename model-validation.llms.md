@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-11-29 22:15:04 (PST)
+Last modified: 2026-11-29 22:39:50 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -85,7 +85,7 @@ Last modified: 2026-11-29 22:15:04 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (Mean function)** The **mean function** $\mu$ of an outcome $Y$ given a covariate $X$ maps each covariate value $x$ to the mean of $Y$ given $X= x$:
+> **Definition 5 (Mean function)** The **mean function** $\mu$ of an outcome $Y$ given a covariate $X$ maps each covariate value $x$ to the [mean of](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) $Y$ given $X= x$:
 >
 > $${\mu\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[Y\mid X= x\right]\mathclose{}}.
 > \tag{4}$$
@@ -2593,10 +2593,10 @@ Last modified: 2026-11-29 22:15:04 (PST)
 >   mtcars_loocv$degree[which.min(mtcars_loocv$formula)]
 > c(max_difference = loocv_max_diff, best_degree = mtcars_best_loocv)
 > #> max_difference    best_degree 
-> #>    8.88178e-15    2.00000e+00
+> #>    1.06581e-14    2.00000e+00
 > ```
 >
-> The two columns differ by at most 8.9e-15, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
+> The two columns differ by at most 1.1e-14, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
 
 > **NOTE:**
 >
