@@ -110,6 +110,13 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **Spell check**: words go in `inst/WORDLIST` (see `.github/workflows/check-spelling.yaml`). Update the wordlist instead of disabling the check.
 - **Link check**: tuned in `lychee.toml`; prefer fixing broken links over adding exceptions.
 - **Other CI checks**: workflows also verify bibliography DOIs (`check-bibliography-dois.yml`) and flag non-standard characters (`check-non-standard-chars.yaml`). Fix the flagged source rather than relaxing the check.
+- **Term links**: `check-term-links.yml` judges every line a PR edits, including words that were already there.
+  Wrapping old words in a link on sds#661 (2026-11-29) failed it on the verb "maps",
+  which mcs defines as an alias of "function".
+  Before the first push of any line edit, commit, clone [`Morrison-Lab/gha`](https://github.com/Morrison-Lab/gha), `Morrison-Lab/mds` and `Morrison-Lab/pds` (the terms CI loads for sds), and run
+  `TERM_LINKS_BASE_REF=<base sha> TERM_LINKS_GLOBS='*.qmd' TERM_LINKS_PATHS_IGNORE='_extensions/**' TERM_LINKS_ALLOW_FILE=.github/term-links-allow.txt TERM_LINKS_TERMS_DIRS="<mds> <pds>" TERM_LINKS_FAIL=true python3 <gha>/check-term-links/check-term-links.py`.
+  In a shallow clone, fetch with `--depth=200` first, or the check skips, having found no base.
+  When the flagged word is not the defined term, such as a verb, add `<!-- check-term-links: allow: <reason> -->` to the line rather than deleting the word.
 - **Dependencies**: Dependabot auto-updates the `latex-macros` submodule and GitHub Actions (see `.github/dependabot.yml`); don't bump those by hand unless a PR needs it.
 
 ## Pull request expectations
