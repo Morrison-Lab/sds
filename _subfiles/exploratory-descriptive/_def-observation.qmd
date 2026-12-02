@@ -1,9 +1,12 @@
 ::: {#def-observation}
 #### Observation
 
-An **observation** is the set of values recorded for the variables
-on one unit of a population (@def-population).
-Each recorded value is a
-[realization](https://morrison-lab.github.io/pds/random-variables.html#def-realization)
-of the corresponding variable.
+An **[observation](https://en.wiktionary.org/wiki/observation)** is the
+[random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable),
+or tuple of random variables,
+that gives the values of a study's variables
+on one unit [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice)
+from a [population](#def-population).
+
+Source: @CaseBerg01 [Section 5.1].
 :::
