@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 23:25:29 (PST)
+Last modified: 2026-12-02 00:53:20 (PST)
 
 # 1 Overview of maximum likelihood estimation
 
@@ -2283,7 +2283,7 @@ The final estimate matches the closed-form MLE, $\bar x = 5.53846$ ([Exercise 3
 
 > **NOTE:**
 >
-> **Example 14 (Precision of a Bernoulli variable)** If $Y$ is a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) variable, $Y\sim \operatorname{Ber}(\pi)$ with $\pi\in (0, 1)$, then ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \pi(1 - \pi)$, so the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) of $Y$ is $\tau= 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$.
+> **Example 14 (Precision of a Bernoulli variable)** If $Y$ is a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) variable, $Y\sim \operatorname{Ber}(\pi)$ with $\pi\in (0, 1)$, then ${\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \pi(1 - \pi)$, so the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) of $Y$ is $\kappa= 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$.
 
 > **NOTE:**
 >
@@ -2369,7 +2369,7 @@ The final estimate matches the closed-form MLE, $\bar x = 5.53846$ ([Exercise 3
 
 > **NOTE:**
 >
-> **Exercise 42 (Score of a Bernoulli variable in terms of deviation and precision)** In the setting of [Exercise 41](#exr-derive-bernoulli-score), let $\mathbb{d}\stackrel{\text{def}}{=}x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ be the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) of $x$ from the mean of $X$, and let $\tau\stackrel{\text{def}}{=}1 / {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$ be the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) of $X$. Write the [score](#def-score) using $\mathbb{d}$ and $\tau$.
+> **Exercise 42 (Score of a Bernoulli variable in terms of deviation and precision)** In the setting of [Exercise 41](#exr-derive-bernoulli-score), let $\mathbb{d}\stackrel{\text{def}}{=}x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ be the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) of $x$ from the mean of $X$, and let $\kappa\stackrel{\text{def}}{=}1 / {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$ be the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) of $X$. Write the [score](#def-score) using $\mathbb{d}$ and $\kappa$.
 
 > **NOTE:**
 >
@@ -2385,19 +2385,19 @@ The final estimate matches the closed-form MLE, $\bar x = 5.53846$ ([Exercise 3
 > && \text{(${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}} = \pi$)}\\
 > &= \frac{\mathbb{d}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}
 > && \text{(definition of $\mathbb{d}$)}\\
-> &= \tau\mathbb{d}
-> && \text{(definition of $\tau$)}
+> &= \kappa\mathbb{d}
+> && \text{(definition of $\kappa$)}
 > \end{aligned}$$
 
 > **NOTE:**
 >
-> **Theorem 20 (Score function of a Bernoulli variable)** Let $X \sim \operatorname{Ber}(\pi)$, with event probability $\pi$ and observed value $x \in \mathopen{}\left\{0, 1\right\}\mathclose{}$. The [score](#def-score) $\ell'$ of the single observation $x$ is the derivative of its log-likelihood $\ell$ with respect to $\pi$. It equals the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) $\tau= 1 / {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$ of $X$ times the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathbb{d}\stackrel{\text{def}}{=}x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ of $x$ from the mean ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$:
+> **Theorem 20 (Score function of a Bernoulli variable)** Let $X \sim \operatorname{Ber}(\pi)$, with event probability $\pi$ and observed value $x \in \mathopen{}\left\{0, 1\right\}\mathclose{}$. The [score](#def-score) $\ell'$ of the single observation $x$ is the derivative of its log-likelihood $\ell$ with respect to $\pi$. It equals the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) $\kappa= 1 / {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$ of $X$ times the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathbb{d}\stackrel{\text{def}}{=}x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$ of $x$ from the mean ${\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}$:
 >
-> $$\ell'= \tau\mathbb{d}= \frac{\mathbb{d}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} = \frac{x - \pi}{\pi(1 - \pi)}$$
+> $$\ell'= \kappa\mathbb{d}= \frac{\mathbb{d}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}} = \frac{x - \pi}{\pi(1 - \pi)}$$
 
 > **NOTE:**
 >
-> *Proof*. The [score](#def-score) as $(x - \pi) / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$ is the solution to [Exercise 41](#exr-derive-bernoulli-score), worked in [Solution 41](#sol-derive-bernoulli-score). Writing the score as $\mathbb{d}/ {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$ and then as $\tau\mathbb{d}$ is the solution to [Exercise 42](#exr-derive-bernoulli-score-deviation), worked in [Solution 42](#sol-derive-bernoulli-score-deviation). The proof builds on [Corollary 1](#cor-bernoulli-loglik-contribution-logodds).
+> *Proof*. The [score](#def-score) as $(x - \pi) / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$ is the solution to [Exercise 41](#exr-derive-bernoulli-score), worked in [Solution 41](#sol-derive-bernoulli-score). Writing the score as $\mathbb{d}/ {\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}$ and then as $\kappa\mathbb{d}$ is the solution to [Exercise 42](#exr-derive-bernoulli-score-deviation), worked in [Solution 42](#sol-derive-bernoulli-score-deviation). The proof builds on [Corollary 1](#cor-bernoulli-loglik-contribution-logodds).
 
 > **NOTE:**
 >
@@ -2432,9 +2432,9 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 > **Exercise 44 (Score contribution in terms of deviation and precision)** In the setting of [Exercise 43](#exr-bernoulli-score-contribution), let:
 >
 > - $\mathbb{d}_i\stackrel{\text{def}}{=}y_i- \pi$ be the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) of $y_i$ from the mean $\pi$ of $Y_i$;
-> - $\tau\stackrel{\text{def}}{=}1 / {\operatorname{Var}\mathopen{}\left(Y_i\right)\mathclose{}}$ be the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) of $Y_i$.
+> - $\kappa\stackrel{\text{def}}{=}1 / {\operatorname{Var}\mathopen{}\left(Y_i\right)\mathclose{}}$ be the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) of $Y_i$.
 >
-> Write the [score](#def-score) contribution using $\mathbb{d}_i$ and $\tau$.
+> Write the [score](#def-score) contribution using $\mathbb{d}_i$ and $\kappa$.
 
 > **NOTE:**
 >
@@ -2450,17 +2450,17 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 > && \text{(${\mathbb{E}\mathopen{}\left[Y_i\right]\mathclose{}} = \pi$)}\\
 > &= \frac{\mathbb{d}_i}{{\operatorname{Var}\mathopen{}\left(Y_i\right)\mathclose{}}}
 > && \text{(definition of $\mathbb{d}_i$)}\\
-> &= \tau\mathbb{d}_i
-> && \text{(definition of $\tau$)}
+> &= \kappa\mathbb{d}_i
+> && \text{(definition of $\kappa$)}
 > \end{aligned}$$
 
 > **NOTE:**
 >
-> **Theorem 21 (Score contribution of one binary outcome)** If $Y_i\sim \operatorname{Ber}(\pi)$ has observed value $y_i\in \mathopen{}\left\{0, 1\right\}\mathclose{}$ and [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) $\tau= 1 / {\operatorname{Var}\mathopen{}\left(Y_i\right)\mathclose{}} = 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$, its [score](#def-score) contribution is the precision times the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathbb{d}_i\stackrel{\text{def}}{=}y_i- \pi$ of $y_i$ from its mean $\pi$:
+> **Theorem 21 (Score contribution of one binary outcome)** If $Y_i\sim \operatorname{Ber}(\pi)$ has observed value $y_i\in \mathopen{}\left\{0, 1\right\}\mathclose{}$ and [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) $\kappa= 1 / {\operatorname{Var}\mathopen{}\left(Y_i\right)\mathclose{}} = 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$, its [score](#def-score) contribution is the precision times the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathbb{d}_i\stackrel{\text{def}}{=}y_i- \pi$ of $y_i$ from its mean $\pi$:
 >
-> $$\ell'_i(\pi) = \tau\mathbb{d}_i$$
+> $$\ell'_i(\pi) = \kappa\mathbb{d}_i$$
 >
-> The precision $\tau$ is the same for every $i$, because all $Y_i$ share the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$.
+> The precision $\kappa$ is the same for every $i$, because all $Y_i$ share the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$.
 
 > **NOTE:**
 >
@@ -2499,7 +2499,7 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 
 > **NOTE:**
 >
-> **Exercise 46 (Score function of a binary sample)** In the setting of [Exercise 45](#exr-bernoulli-sample-mean-deviation), assemble the [score function](#def-score) $\ell'(\pi)$ of the whole [sample](exploratory-descriptive.llms.md#def-sample) from the [score](#def-score) contributions, and write it using ${\bar{\mathbb{d}}}$ and $\tau$.
+> **Exercise 46 (Score function of a binary sample)** In the setting of [Exercise 45](#exr-bernoulli-sample-mean-deviation), assemble the [score function](#def-score) $\ell'(\pi)$ of the whole [sample](exploratory-descriptive.llms.md#def-sample) from the [score](#def-score) contributions, and write it using ${\bar{\mathbb{d}}}$ and $\kappa$.
 
 > **NOTE:**
 >
@@ -2507,21 +2507,21 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 > \ell'(\pi)
 > &= \sum_{i=1}^n\ell'_i(\pi)
 > && \text{(score of an independent sample is the sum of the score contributions)}\\
-> &= \sum_{i=1}^n\tau\mathbb{d}_i
+> &= \sum_{i=1}^n\kappa\mathbb{d}_i
 > && \text{(score contribution of a binary outcome)}\\
-> &= \tau\sum_{i=1}^n\mathbb{d}_i
-> && \text{($\tau$ is the same for every $i$)}\\
-> &= \tau\cdot n {\bar{\mathbb{d}}}
+> &= \kappa\sum_{i=1}^n\mathbb{d}_i
+> && \text{($\kappa$ is the same for every $i$)}\\
+> &= \kappa\cdot n {\bar{\mathbb{d}}}
 > && \text{($\textstyle\sum_{i=1}^n\mathbb{d}_i= n {\bar{\mathbb{d}}}$, from the definition of ${\bar{\mathbb{d}}}$)}\\
-> &= n \tau{\bar{\mathbb{d}}}
+> &= n \kappa{\bar{\mathbb{d}}}
 > && \text{(reorder the factors)}
 > \end{aligned}$$
 
 > **NOTE:**
 >
-> **Theorem 22 (Score function of a binary sample)** If $Y_i\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi)$ for $i= 1, \dots, n$, with observed [sample mean](exploratory-descriptive.llms.md#def-sample-mean) ${\bar{y}}$, [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) $\tau= 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$, and sample mean ${\bar{\mathbb{d}}}\stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\mathbb{d}_i$ of the [deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathbb{d}_i= y_i- \pi$, the [score function](#def-score) is:
+> **Theorem 22 (Score function of a binary sample)** If $Y_i\ \sim_{\perp\!\!\!\perp}\ \operatorname{Ber}(\pi)$ for $i= 1, \dots, n$, with observed [sample mean](exploratory-descriptive.llms.md#def-sample-mean) ${\bar{y}}$, [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) $\kappa= 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$, and sample mean ${\bar{\mathbb{d}}}\stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n\mathbb{d}_i$ of the [deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathbb{d}_i= y_i- \pi$, the [score function](#def-score) is:
 >
-> $$\ell'(\pi) = n \tau{\bar{\mathbb{d}}}= n \tau({\bar{y}}- \pi)$$
+> $$\ell'(\pi) = n \kappa{\bar{\mathbb{d}}}= n \kappa({\bar{y}}- \pi)$$
 
 > **NOTE:**
 >
@@ -2535,15 +2535,15 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 
 > **NOTE:**
 >
-> *Solution 47*. For $\pi\in (0, 1)$, $\tau= 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$ is finite and positive, and $n > 0$, so $n \tau\neq 0$.
+> *Solution 47*. For $\pi\in (0, 1)$, $\kappa= 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$ is finite and positive, and $n > 0$, so $n \kappa\neq 0$.
 >
 > $$\begin{aligned}
 > 0 &= \ell'(\pi)
 > && \text{(score equation)}\\
-> 0 &= n \tau({\bar{y}}- \pi)
+> 0 &= n \kappa({\bar{y}}- \pi)
 > && \text{(score function of a binary sample)}\\
 > 0 &= {\bar{y}}- \pi
-> && \text{(divide both sides by $n \tau\neq 0$)}\\
+> && \text{(divide both sides by $n \kappa\neq 0$)}\\
 > \pi&= {\bar{y}}
 > && \text{(add $\pi$ to both sides)}
 > \end{aligned}$$
@@ -2624,18 +2624,18 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 
 > **NOTE:**
 >
-> **Lemma 5 (Derivative of the Bernoulli precision)** If $Y$ is a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) variable, $Y\sim \operatorname{Ber}(\pi)$ with $\pi\in (0, 1)$ and [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) $\tau= 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$, then the derivative of $\tau$ with respect to $\pi$ is
+> **Lemma 5 (Derivative of the Bernoulli precision)** If $Y$ is a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) variable, $Y\sim \operatorname{Ber}(\pi)$ with $\pi\in (0, 1)$ and [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) $\kappa= 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$, then the derivative of $\kappa$ with respect to $\pi$ is
 >
-> $$\frac{\partial}{\partial \pi} \tau= -{\mathopen{}\left(\tau\right)\mathclose{}}^{2} \mathopen{}\left(1 - 2 \pi\right)\mathclose{}$$
+> $$\frac{\partial}{\partial \pi} \kappa= -{\mathopen{}\left(\kappa\right)\mathclose{}}^{2} \mathopen{}\left(1 - 2 \pi\right)\mathclose{}$$
 
 > **NOTE:**
 >
 > *Proof*. The derivative needs the chain rule:
 >
 > $$\begin{aligned}
-> \frac{\partial}{\partial \pi} \tau
+> \frac{\partial}{\partial \pi} \kappa
 > &= \frac{\partial}{\partial \pi} \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}^{-1}
-> && \text{(definition of $\tau$ as a negative power)}\\
+> && \text{(definition of $\kappa$ as a negative power)}\\
 > &= \frac{\partial}{\partial \pi} \mathopen{}\left(\pi- {\mathopen{}\left(\pi\right)\mathclose{}}^{2}\right)\mathclose{}^{-1}
 > && \text{(distribute $\pi$)}\\
 > &= -\mathopen{}\left(\pi- {\mathopen{}\left(\pi\right)\mathclose{}}^{2}\right)\mathclose{}^{-2} \frac{\partial}{\partial \pi} \mathopen{}\left(\pi- {\mathopen{}\left(\pi\right)\mathclose{}}^{2}\right)\mathclose{}
@@ -2644,8 +2644,8 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 > && \text{(linearity and power rule)}\\
 > &= -\mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}^{-2} \mathopen{}\left(1 - 2 \pi\right)\mathclose{}
 > && \text{(factor $\pi- {\mathopen{}\left(\pi\right)\mathclose{}}^{2} = \pi(1 - \pi)$)}\\
-> &= -{\mathopen{}\left(\tau\right)\mathclose{}}^{2} \mathopen{}\left(1 - 2 \pi\right)\mathclose{}
-> && \text{(definition of $\tau$)}
+> &= -{\mathopen{}\left(\kappa\right)\mathclose{}}^{2} \mathopen{}\left(1 - 2 \pi\right)\mathclose{}
+> && \text{(definition of $\kappa$)}
 > \end{aligned}$$
 
 > **NOTE:**
@@ -2653,9 +2653,9 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 > **Example 17 (Derivative of the precision at** $\pi= 1/4$) At $\pi= 1/4$, the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) is
 >
 > $$\begin{aligned}
-> \tau
+> \kappa
 > &= \frac{1}{\pi(1 - \pi)}
-> && \text{(definition of $\tau$)}\\
+> && \text{(definition of $\kappa$)}\\
 > &= \frac{1}{\frac{1}{4} \cdot \frac{3}{4}}
 > && \text{(substitute $\pi= 1/4$)}\\
 > &= \frac{16}{3}
@@ -2665,11 +2665,11 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 > so by [Lemma 5](#lem-bernoulli-precision-deriv),
 >
 > $$\begin{aligned}
-> \frac{\partial}{\partial \pi} \tau
-> &= -{\mathopen{}\left(\tau\right)\mathclose{}}^{2} \mathopen{}\left(1 - 2 \pi\right)\mathclose{}
+> \frac{\partial}{\partial \pi} \kappa
+> &= -{\mathopen{}\left(\kappa\right)\mathclose{}}^{2} \mathopen{}\left(1 - 2 \pi\right)\mathclose{}
 > && \text{(@lem-bernoulli-precision-deriv)}\\
 > &= -{\mathopen{}\left(\mathopen{}\left(\frac{16}{3}\right)\mathclose{}\right)\mathclose{}}^{2} \mathopen{}\left(1 - \frac{1}{2}\right)\mathclose{}
-> && \text{(substitute $\tau= 16/3$ and $\pi= 1/4$)}\\
+> && \text{(substitute $\kappa= 16/3$ and $\pi= 1/4$)}\\
 > &= -\frac{256}{9} \cdot \frac{1}{2}
 > && \text{(square and subtract)}\\
 > &= -\frac{128}{9}
@@ -2680,7 +2680,7 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 
 > **NOTE:**
 >
-> **Exercise 49 (Hessian contribution of one binary outcome in terms of the precision and deviation)** In the setting of [Exercise 48](#exr-bernoulli-hessian-contribution), derive the [Hessian](#def-hessian) contribution $\ell''_i(\pi)$ starting from the simplified [score](#def-score) contribution $\ell'_i(\pi) = \tau\mathbb{d}_i$ in [Theorem 21](#thm-bernoulli-score-contribution), with the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) $\tau= 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$ and the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathbb{d}_i\stackrel{\text{def}}{=}y_i- \pi$. Both $\tau$ and $\mathbb{d}_i$ depend on $\pi$, while the observed value $y_i$ does not.
+> **Exercise 49 (Hessian contribution of one binary outcome in terms of the precision and deviation)** In the setting of [Exercise 48](#exr-bernoulli-hessian-contribution), derive the [Hessian](#def-hessian) contribution $\ell''_i(\pi)$ starting from the simplified [score](#def-score) contribution $\ell'_i(\pi) = \kappa\mathbb{d}_i$ in [Theorem 21](#thm-bernoulli-score-contribution), with the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) $\kappa= 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$ and the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathbb{d}_i\stackrel{\text{def}}{=}y_i- \pi$. Both $\kappa$ and $\mathbb{d}_i$ depend on $\pi$, while the observed value $y_i$ does not.
 
 > **NOTE:**
 >
@@ -2688,9 +2688,9 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 > \ell''_i(\pi)
 > &= \frac{\partial}{\partial \pi} \ell'_i(\pi)
 > && \text{(definition of the Hessian contribution)}\\
-> &= \frac{\partial}{\partial \pi} \mathopen{}\left(\tau\mathbb{d}_i\right)\mathclose{}
+> &= \frac{\partial}{\partial \pi} \mathopen{}\left(\kappa\mathbb{d}_i\right)\mathclose{}
 > && \text{(score contribution)}\\
-> &= \mathopen{}\left(\frac{\partial}{\partial \pi} \tau\right)\mathclose{} \mathbb{d}_i+ \tau\frac{\partial}{\partial \pi} \mathbb{d}_i
+> &= \mathopen{}\left(\frac{\partial}{\partial \pi} \kappa\right)\mathclose{} \mathbb{d}_i+ \kappa\frac{\partial}{\partial \pi} \mathbb{d}_i
 > && \text{(product rule)}
 > \end{aligned}$$
 >
@@ -2710,23 +2710,23 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 >
 > The derivative of the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) is given by [Lemma 5](#lem-bernoulli-precision-deriv):
 >
-> $$\frac{\partial}{\partial \pi} \tau= -{\mathopen{}\left(\tau\right)\mathclose{}}^{2} \mathopen{}\left(1 - 2 \pi\right)\mathclose{}$$
+> $$\frac{\partial}{\partial \pi} \kappa= -{\mathopen{}\left(\kappa\right)\mathclose{}}^{2} \mathopen{}\left(1 - 2 \pi\right)\mathclose{}$$
 >
 > Substituting both derivatives back in:
 >
 > $$\begin{aligned}
 > \ell''_i(\pi)
-> &= \mathopen{}\left(-{\mathopen{}\left(\tau\right)\mathclose{}}^{2} \mathopen{}\left(1 - 2 \pi\right)\mathclose{}\right)\mathclose{} \mathbb{d}_i+ \tau(-1)
+> &= \mathopen{}\left(-{\mathopen{}\left(\kappa\right)\mathclose{}}^{2} \mathopen{}\left(1 - 2 \pi\right)\mathclose{}\right)\mathclose{} \mathbb{d}_i+ \kappa(-1)
 > && \text{(substitute the two derivatives)}\\
-> &= -\tau- \mathopen{}\left(1 - 2 \pi\right)\mathclose{} {\mathopen{}\left(\tau\right)\mathclose{}}^{2} \mathbb{d}_i
+> &= -\kappa- \mathopen{}\left(1 - 2 \pi\right)\mathclose{} {\mathopen{}\left(\kappa\right)\mathclose{}}^{2} \mathbb{d}_i
 > && \text{(multiply by $-1$ and reorder the terms)}
 > \end{aligned}$$
 
 > **NOTE:**
 >
-> **Corollary 2 (Hessian contribution of one binary outcome in terms of the precision and deviation)** If $Y_i\sim \operatorname{Ber}(\pi)$ has observed value $y_i\in \mathopen{}\left\{0, 1\right\}\mathclose{}$ and [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) $\tau= 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$, its [Hessian](#def-hessian) contribution is, with the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathbb{d}_i\stackrel{\text{def}}{=}y_i- \pi$:
+> **Corollary 2 (Hessian contribution of one binary outcome in terms of the precision and deviation)** If $Y_i\sim \operatorname{Ber}(\pi)$ has observed value $y_i\in \mathopen{}\left\{0, 1\right\}\mathclose{}$ and [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) $\kappa= 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$, its [Hessian](#def-hessian) contribution is, with the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathbb{d}_i\stackrel{\text{def}}{=}y_i- \pi$:
 >
-> $$\ell''_i(\pi) = -\tau- \mathopen{}\left(1 - 2 \pi\right)\mathclose{} {\mathopen{}\left(\tau\right)\mathclose{}}^{2} \mathbb{d}_i$$
+> $$\ell''_i(\pi) = -\kappa- \mathopen{}\left(1 - 2 \pi\right)\mathclose{} {\mathopen{}\left(\kappa\right)\mathclose{}}^{2} \mathbb{d}_i$$
 
 > **NOTE:**
 >
@@ -2734,20 +2734,20 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 
 > **NOTE:**
 >
-> **Exercise 50 (Hessian contribution of one binary outcome as a squared deviation)** In the setting of [Exercise 49](#exr-bernoulli-hessian-contribution-precision), starting from the [Hessian](#def-hessian) contribution $\ell''_i(\pi)$ in [Corollary 2](#cor-bernoulli-hessian-contribution-precision), write $\ell''_i(\pi)$ with the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) $\tau= 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$ as a multiple of ${\mathopen{}\left(\tau\right)\mathclose{}}^{2}$ times the square of the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathbb{d}_i\stackrel{\text{def}}{=}y_i- \pi$. Hint: because $y_i\in \mathopen{}\left\{0, 1\right\}\mathclose{}$, ${\mathopen{}\left(y_i\right)\mathclose{}}^{2} = y_i$.
+> **Exercise 50 (Hessian contribution of one binary outcome as a squared deviation)** In the setting of [Exercise 49](#exr-bernoulli-hessian-contribution-precision), starting from the [Hessian](#def-hessian) contribution $\ell''_i(\pi)$ in [Corollary 2](#cor-bernoulli-hessian-contribution-precision), write $\ell''_i(\pi)$ with the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) $\kappa= 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$ as a multiple of ${\mathopen{}\left(\kappa\right)\mathclose{}}^{2}$ times the square of the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathbb{d}_i\stackrel{\text{def}}{=}y_i- \pi$. Hint: because $y_i\in \mathopen{}\left\{0, 1\right\}\mathclose{}$, ${\mathopen{}\left(y_i\right)\mathclose{}}^{2} = y_i$.
 
 > **NOTE:**
 >
-> *Solution 50*. Starting from [Corollary 2](#cor-bernoulli-hessian-contribution-precision), factor out ${\mathopen{}\left(\tau\right)\mathclose{}}^{2}$. The reciprocal of the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) is $1 / \tau= \pi(1 - \pi)$, so:
+> *Solution 50*. Starting from [Corollary 2](#cor-bernoulli-hessian-contribution-precision), factor out ${\mathopen{}\left(\kappa\right)\mathclose{}}^{2}$. The reciprocal of the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) is $1 / \kappa= \pi(1 - \pi)$, so:
 >
 > $$\begin{aligned}
 > \ell''_i(\pi)
-> &= -\tau- \mathopen{}\left(1 - 2 \pi\right)\mathclose{} {\mathopen{}\left(\tau\right)\mathclose{}}^{2} \mathbb{d}_i
+> &= -\kappa- \mathopen{}\left(1 - 2 \pi\right)\mathclose{} {\mathopen{}\left(\kappa\right)\mathclose{}}^{2} \mathbb{d}_i
 > && \text{(the contribution from the corollary)}\\
-> &= -{\mathopen{}\left(\tau\right)\mathclose{}}^{2} \frac{1}{\tau} - \mathopen{}\left(1 - 2 \pi\right)\mathclose{} {\mathopen{}\left(\tau\right)\mathclose{}}^{2} \mathbb{d}_i
-> && \text{($\tau= {\mathopen{}\left(\tau\right)\mathclose{}}^{2} / \tau$)}\\
-> &= -{\mathopen{}\left(\tau\right)\mathclose{}}^{2} \mathopen{}\left(\pi(1 - \pi) + \mathopen{}\left(1 - 2 \pi\right)\mathclose{} \mathbb{d}_i\right)\mathclose{}
-> && \text{(factor out $-{\mathopen{}\left(\tau\right)\mathclose{}}^{2}$)}
+> &= -{\mathopen{}\left(\kappa\right)\mathclose{}}^{2} \frac{1}{\kappa} - \mathopen{}\left(1 - 2 \pi\right)\mathclose{} {\mathopen{}\left(\kappa\right)\mathclose{}}^{2} \mathbb{d}_i
+> && \text{($\kappa= {\mathopen{}\left(\kappa\right)\mathclose{}}^{2} / \kappa$)}\\
+> &= -{\mathopen{}\left(\kappa\right)\mathclose{}}^{2} \mathopen{}\left(\pi(1 - \pi) + \mathopen{}\left(1 - 2 \pi\right)\mathclose{} \mathbb{d}_i\right)\mathclose{}
+> && \text{(factor out $-{\mathopen{}\left(\kappa\right)\mathclose{}}^{2}$)}
 > \end{aligned}$$
 >
 > The factor in parentheses is:
@@ -2775,14 +2775,14 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 > Substituting the factor back in:
 >
 > $$\ell''_i(\pi)
-> = -{\mathopen{}\left(\tau\right)\mathclose{}}^{2} {\mathopen{}\left(\mathbb{d}_i\right)\mathclose{}}^{2}
+> = -{\mathopen{}\left(\kappa\right)\mathclose{}}^{2} {\mathopen{}\left(\mathbb{d}_i\right)\mathclose{}}^{2}
 > \qquad \text{(substitute ${\mathopen{}\left(\mathbb{d}_i\right)\mathclose{}}^{2}$)}$$
 
 > **NOTE:**
 >
-> **Corollary 3 (Hessian contribution of one binary outcome as a squared deviation)** If $Y_i\sim \operatorname{Ber}(\pi)$ has observed value $y_i\in \mathopen{}\left\{0, 1\right\}\mathclose{}$, its [Hessian](#def-hessian) contribution, written with the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) $\tau= 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$ and the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathbb{d}_i\stackrel{\text{def}}{=}y_i- \pi$, is:
+> **Corollary 3 (Hessian contribution of one binary outcome as a squared deviation)** If $Y_i\sim \operatorname{Ber}(\pi)$ has observed value $y_i\in \mathopen{}\left\{0, 1\right\}\mathclose{}$, its [Hessian](#def-hessian) contribution, written with the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) $\kappa= 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$ and the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\mathbb{d}_i\stackrel{\text{def}}{=}y_i- \pi$, is:
 >
-> $$\ell''_i(\pi) = -{\mathopen{}\left(\tau\right)\mathclose{}}^{2} {\mathopen{}\left(\mathbb{d}_i\right)\mathclose{}}^{2}$$
+> $$\ell''_i(\pi) = -{\mathopen{}\left(\kappa\right)\mathclose{}}^{2} {\mathopen{}\left(\mathbb{d}_i\right)\mathclose{}}^{2}$$
 
 > **NOTE:**
 >
@@ -3104,7 +3104,7 @@ The profile log-likelihood, $\ell_p(\sigma^2) = -\frac{n}{2}{\operatorname{log}\
 
 > **NOTE:**
 >
-> *Remark 14* (Differentiating with respect to the variance or the precision). Differentiating with respect to $\sigma^2$ as a single variable, rather than with respect to $\sigma$, keeps the algebra short. Replacing $\sigma^2$ with the precision $\tau\stackrel{\text{def}}{=}1/\sigma^2$ and differentiating with respect to $\tau$ can be shorter still, because $\tau$ enters the log-likelihood as $\frac{n}{2}\log\tau- \frac{\tau}{2}\sum_{i=1}^n(x_i- \mu)^2$. By the invariance of maximum likelihood estimates, $\hat{\tau}_{\text{ML}} = 1/\hat{\sigma}^2_{\text{ML}}$.
+> *Remark 14* (Differentiating with respect to the variance or the precision). Differentiating with respect to $\sigma^2$ as a single variable, rather than with respect to $\sigma$, keeps the algebra short. Replacing $\sigma^2$ with the precision $\kappa\stackrel{\text{def}}{=}1/\sigma^2$ and differentiating with respect to $\kappa$ can be shorter still, because $\kappa$ enters the log-likelihood as $\frac{n}{2}\log\kappa- \frac{\kappa}{2}\sum_{i=1}^n(x_i- \mu)^2$. By the invariance of maximum likelihood estimates, $\hat{\kappa}_{\text{ML}} = 1/\hat{\sigma}^2_{\text{ML}}$.
 
 > **NOTE:**
 >
