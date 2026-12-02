@@ -1,7 +1,7 @@
 ::: {#exm-prediction-cond-mean}
 #### Predicting with an estimated conditional mean
 
-Suppose a model specifies the conditional mean $\E{Y \mid X = x}$
+Suppose a model specifies the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation-function) $\condE{Y}{X = x}$
 as a function $\mean(x; \vparam)$ of a parameter vector $\vparam$,
 and $\est{\vparam}$ is an estimate of $\vparam$.
 The usual prediction (@def-prediction) of $Y$ at $X = x$

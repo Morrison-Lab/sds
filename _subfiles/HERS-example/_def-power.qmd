@@ -6,5 +6,5 @@ against an alternative value $\param_1$,
 is the probability that the test rejects $H_0$
 when $\param$ equals $\param_1$:
 
-$$\text{power}(\param_1) \eqdef \Prf{\text{reject } H_0 \mid \param = \param_1}.$$
+$$\text{power}(\param_1) \eqdef \condPr{\text{reject } H_0}{\param = \param_1}.$$
 :::

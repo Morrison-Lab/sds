@@ -7,7 +7,7 @@ with predictor vectors $\vpredvar_1, \dots, \vpredvar_n$
 says that the outcomes are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and that
 
 $$
-\Prf{\Outvar_\iobs = 1 \mid \vpredvar_\iobs} = \prob_i
+\condPr{\Outvar_\iobs = 1}{\vpredvar_\iobs} = \prob_i
 = \sigmoidf{\dprod{\vcoef}{\vpredvar_\iobs}},
 \qquad
 \sigmoidf{u} = \frac{1}{1 + e^{-u}},

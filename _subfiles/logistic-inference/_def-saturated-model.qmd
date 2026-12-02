@@ -5,7 +5,7 @@
 The **saturated model** (also called the **full model** or **maximal model** [@dobson4e, Section 5.5]) for binary outcomes gives each pattern its own free event [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
 
 $$
-\Prf{\Outvar_\iobs = 1 \mid \vpredvar_\iobs = \vpredvar^{(k)}} = \prob_k,
+\condPr{\Outvar_\iobs = 1}{\vpredvar_\iobs = \vpredvar^{(k)}} = \prob_k,
 \qquad k = 1, \dots, \npatterns,
 $$ {#eq-saturated-model}
 
