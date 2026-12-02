@@ -13,7 +13,7 @@ The expected loss is taken over $\trainset$ and over $\newoutvar$,
 so its value depends on $\fitproc$ and $\nobs$:
 
 $$
-\epl{\fitproc}{\nobs}{\predvar} \eqdef \E{\obsloss{*}\paren{\fitmodf{\trainset}} \mid \newpredvar = \predvar}.
+\epl{\fitproc}{\nobs}{\predvar} \eqdef \condE{\obsloss{*}\paren{\fitmodf{\trainset}}}{\newpredvar = \predvar}.
 $$ {#eq-epl}
 
 :::

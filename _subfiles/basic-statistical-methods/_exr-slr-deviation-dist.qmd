@@ -89,7 +89,7 @@ f_{\cdev}(t)
 $$
 
 The last line is the density of $\ndist{0, \varpar_\iobs}$,
-so $\cdev_\iobs \mid \Predvar_\iobs = \predvar_\iobs \sim \ndist{0, \varpar_\iobs}$.
+so $\cdev_\iobs \given \Predvar_\iobs = \predvar_\iobs \sim \ndist{0, \varpar_\iobs}$.
 
 {{< slidebreak >}}
 
@@ -113,6 +113,6 @@ The joint CDF is the product of the marginal CDFs,
 so $\dsn{\cdev}$ are independent.
 Given the covariate values,
 the deviations are therefore independent,
-with $\cdev_\iobs \mid \Predvar_\iobs = \predvar_\iobs \simind \ndist{0, \varpar_\iobs}$.
+with $\cdev_\iobs \given \Predvar_\iobs = \predvar_\iobs \simind \ndist{0, \varpar_\iobs}$.
 
 :::

@@ -4,18 +4,18 @@ Given $\trainset$, the [fitted model](#def-fitted-model) $\fitted$ is fixed.
 Each held-out pair has the same distribution as $(\newpredvar, \newoutvar)$
 and is independent of $\trainset$,
 so each loss has conditional expectation
-$\E{\obsloss{*,\ifold} \mid \trainset} = \generr_{\trainset}$
+$\condE{\obsloss{*,\ifold}}{\trainset} = \generr_{\trainset}$
 by @eq-generalization-error.
 Then
 
 $$
 \ba
-& \E{\avgto{\ifold}{\nheld} \obsloss{*,\ifold} \mid \trainset}
+& \condE{\avgto{\ifold}{\nheld} \obsloss{*,\ifold}}{\trainset}
 \\
-&\quad = \frac{1}{\nheld} \E{\sumto{\ifold}{\nheld} \obsloss{*,\ifold} \mid \trainset}
+&\quad = \frac{1}{\nheld} \condE{\sumto{\ifold}{\nheld} \obsloss{*,\ifold}}{\trainset}
 && \text{(constant } 1/\nheld \text{ out)}
 \\
-&\quad = \frac{1}{\nheld} \sumto{\ifold}{\nheld} \E{\obsloss{*,\ifold} \mid \trainset}
+&\quad = \frac{1}{\nheld} \sumto{\ifold}{\nheld} \condE{\obsloss{*,\ifold}}{\trainset}
 && \text{(linearity of } \Ep \text{)}
 \\
 &\quad = \frac{1}{\nheld} \sumto{\ifold}{\nheld} \generr_{\trainset}

@@ -5,7 +5,7 @@ The **mean function** $\mean$ of an outcome $\Outvar$ given a covariate $\Predva
 maps each covariate value $\predvar$ to the [mean of $\Outvar$ given $\Predvar = \predvar$](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation): <!-- check-term-links: allow: "maps" is the verb here, not the noun that mcs defines as a function -->
 
 $$
-\truemeanf{\predvar} \eqdef \E{\Outvar \mid \Predvar = \predvar}.
+\truemeanf{\predvar} \eqdef \condE{\Outvar}{\Predvar = \predvar}.
 $$ {#eq-mean-function}
 
 :::

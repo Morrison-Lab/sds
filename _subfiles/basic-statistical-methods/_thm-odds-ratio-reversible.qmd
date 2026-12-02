@@ -10,7 +10,7 @@ Let:
 The [odds ratio](#def-odds-ratio) of $Y = 1$ comparing $X = 1$ with $X = 0$ equals the odds ratio of $X = 1$ comparing $Y = 1$ with $Y = 0$:
 
 $$
-\orf{Y \mid X} = \orf{X \mid Y}.
+\orf{Y \given X} = \orf{X \given Y}.
 $$
 
 :::
@@ -19,10 +19,10 @@ $$
 By @thm-odds-ratio-cross-product, with the roles of $X$ and $Y$ exchanged,
 
 $$
-\orf{X \mid Y} = \frac{\Pf{Y = 1, X = 1} \Pf{Y = 0, X = 0}}{\Pf{Y = 1, X = 0} \Pf{Y = 0, X = 1}}.
+\orf{X \given Y} = \frac{\Pf{Y = 1, X = 1} \Pf{Y = 0, X = 0}}{\Pf{Y = 1, X = 0} \Pf{Y = 0, X = 1}}.
 $$
 
 The event $\set{Y = y, X = x}$ is the event $\set{X = x, Y = y}$, so each joint [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) here equals the joint probability with its arguments in the other order.
 The denominator is a product of two joint probabilities, and multiplication is commutative.
-Reordering its two factors gives the denominator of @thm-odds-ratio-cross-product for $\orf{Y \mid X}$.
+Reordering its two factors gives the denominator of @thm-odds-ratio-cross-product for $\orf{Y \given X}$.
 :::

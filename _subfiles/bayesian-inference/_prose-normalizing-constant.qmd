@@ -1,7 +1,7 @@
 With a parameter vector $\vparam$ in the [parameter space](bayesian-inference.qmd#def-parameter-space) $\Paramspace$,
 the normalizing constant of the posterior is
 
-$$\p(\vy) = \int_{\Paramspace} \p(\vy \mid \vparam)\, \p(\vparam)\, d\vparam,$$
+$$\p(\vy) = \int_{\Paramspace} \p(\vy \given \vparam)\, \p(\vparam)\, d\vparam,$$
 
 an integral over every dimension of $\vparam$
 that typically has no closed form.
@@ -9,5 +9,5 @@ Computing it numerically becomes infeasible as the dimension of $\vparam$ grows
 [@dobson4e, Chapter 13, p. 287].
 MCMC sidesteps the problem:
 MCMC samplers use the posterior only through ratios
-$\p(\vparam^* \mid \vy) / \p(\vparam \mid \vy)$,
+$\p(\vparam^* \given \vy) / \p(\vparam \given \vy)$,
 in which the normalizing constant cancels.

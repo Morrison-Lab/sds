@@ -10,17 +10,17 @@ Let:
 The [odds ratio](#def-odds-ratio) of $Y = 1$ comparing the group $X = 1$ with the [reference group](#def-reference-group) $X = 0$ is
 
 $$
-\orf{Y \mid X} = \frac{\Pf{X = 1, Y = 1} \Pf{X = 0, Y = 0}}{\Pf{X = 1, Y = 0} \Pf{X = 0, Y = 1}}.
+\orf{Y \given X} = \frac{\Pf{X = 1, Y = 1} \Pf{X = 0, Y = 0}}{\Pf{X = 1, Y = 0} \Pf{X = 0, Y = 1}}.
 $$
 
 :::
 
 ::: proof
-In the group $X = x$, the [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) of $Y = 1$ are $\Pf{Y = 1 \mid X = x} / \Pf{Y = 0 \mid X = x}$, because the two [conditional probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) sum to 1.
+In the group $X = x$, the [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) of $Y = 1$ are $\Pf{Y = 1 \given X = x} / \Pf{Y = 0 \given X = x}$, because the two [conditional probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) to 1.
 Writing each [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) as a joint [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) over $\Pf{X = x}$, which is nonzero, gives
 
 $$
-\frac{\Pf{Y = 1 \mid X = x}}{\Pf{Y = 0 \mid X = x}}
+\frac{\Pf{Y = 1 \given X = x}}{\Pf{Y = 0 \given X = x}}
 = \frac{\Pf{X = x, Y = 1} / \Pf{X = x}}{\Pf{X = x, Y = 0} / \Pf{X = x}}
 = \frac{\Pf{X = x, Y = 1}}{\Pf{X = x, Y = 0}},
 $$

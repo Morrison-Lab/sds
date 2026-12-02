@@ -12,7 +12,7 @@ and has its own variance $\varpar_\iobs$:
 
 $$
 \begin{aligned}
-\Outvar_\iobs \mid \Predvar_\iobs = \predvar_\iobs &\simind \ndist{\mean_\iobs, \varpar_\iobs},\\
+\Outvar_\iobs \given \Predvar_\iobs = \predvar_\iobs &\simind \ndist{\mean_\iobs, \varpar_\iobs},\\
 \mean_\iobs &\eqdef \mean(\predvar_\iobs).
 \end{aligned}
 $$

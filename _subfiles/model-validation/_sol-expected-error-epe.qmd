@@ -7,13 +7,13 @@ $$
 &\quad = \E{\generr_{\trainset}}
 && \text{(definition)}
 \\
-&\quad = \E{\E{\obsloss{*} \mid \trainset}}
+&\quad = \E{\condE{\obsloss{*}}{\trainset}}
 && \text{(definition)}
 \\
 &\quad = \E{\obsloss{*}}
 && \text{(iterated expectations)}
 \\
-&\quad = \E{\E{\obsloss{*} \mid \newpredvar}}
+&\quad = \E{\condE{\obsloss{*}}{\newpredvar}}
 && \text{(iterated expectations)}
 \\
 &\quad = \E{\epl{\fitproc}{\nobs}{\newpredvar}}

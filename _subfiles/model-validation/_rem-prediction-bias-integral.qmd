@@ -9,7 +9,7 @@ then over the [training sets](#def-training-set).
 
 $$
 \bias{\predvalf{\predvar}}
-= \Expfc{\trainset}{\Expfc{\newoutvar}{\prederrif{*}{\fitmodf{\trainset}} \mid \trainset, \newpredvar = \predvar}}.
+= \Expfc{\trainset}{\Expfc{\newoutvar}{\prederrif{*}{\fitmodf{\trainset}} \given \trainset, \newpredvar = \predvar}}.
 $$ {#eq-prediction-bias-iterated}
 
 The training set consists of $\nobs$ [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid) pairs $\paren{\Predvar_\iobs, \Outvar_\iobs}$,
@@ -22,7 +22,7 @@ which determine the [prediction](prediction.qmd#def-prediction) $\predvalf{\pred
 $$
 \bias{\predvalf{\predvar}}
 = \int \cdots \int
-\paren{\int \paren{\predvalf{\predvar} - \outvar} \p(\newoutvar = \outvar \mid \newpredvar = \predvar) \, d\outvar}
+\paren{\int \paren{\predvalf{\predvar} - \outvar} \p(\newoutvar = \outvar \given \newpredvar = \predvar) \, d\outvar}
 \prod_{\iobs = 1}^{\nobs} \p(\Predvar_\iobs = \predvar_\iobs,\, \Outvar_\iobs = \outvar_\iobs)
 \, d\predvar_1 \, d\outvar_1 \cdots d\predvar_\nobs \, d\outvar_\nobs.
 $$ {#eq-prediction-bias-integral}

@@ -11,7 +11,7 @@ but a simulation can,
 because it can draw as many new observations as we like.
 Here the population is known:
 $\Predvar \sim \operatorname{Uniform}(0, 1)$ and
-$\Outvar \mid \Predvar = \predvar \sim \ndist{\sin(2 \pi \predvar), \varpar}$,
+$\Outvar \given \Predvar = \predvar \sim \ndist{\sin(2 \pi \predvar), \varpar}$,
 with $\sdpar = 0.3$.
 We draw one training set of $\nobs = 30$ observations,
 fit a polynomial in $\predvar$ of each degree from 1 to 10 by least squares,

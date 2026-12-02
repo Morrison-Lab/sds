@@ -8,7 +8,7 @@ The [residual variance](#def-irreducible-error) of $\Outvar$ given $\Predvar$ an
 is at most the residual variance given $\Predvar$ alone, averaged in the same way:
 
 $$
-\E{\Var{\Outvar \mid \Predvar, Z}} \le \E{\Var{\Outvar \mid \Predvar}}.
+\E{\condVar{\Outvar}{\Predvar, Z}} \le \E{\condVar{\Outvar}{\Predvar}}.
 $$ {#eq-residual-variance-more-covariates}
 
 :::
@@ -20,12 +20,12 @@ which is never negative.
 
 $$
 \ba
-\E{\Var{\Outvar \mid \Predvar}}
-&= \E{\Var{\Outvar \mid \Predvar, Z}} + \E{\Var{\E{\Outvar \mid \Predvar, Z} \mid \Predvar}}
+\E{\condVar{\Outvar}{\Predvar}}
+&= \E{\condVar{\Outvar}{\Predvar, Z}} + \E{\condVar{\condE{\Outvar}{\Predvar, Z}}{\Predvar}}
 && \text{(the split of the exercise)} \\
-&\ge \E{\Var{\Outvar \mid \Predvar, Z}} + 0
+&\ge \E{\condVar{\Outvar}{\Predvar, Z}} + 0
 && \text{(a variance is nonnegative, so its expectation is too)} \\
-&= \E{\Var{\Outvar \mid \Predvar, Z}}
+&= \E{\condVar{\Outvar}{\Predvar, Z}}
 && \text{(} a + 0 = a \text{)}
 \ea
 $$

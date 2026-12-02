@@ -3,9 +3,9 @@
 $$
 \begin{aligned}
 \odds
-&= \frac{\Pf{Y = 1 \mid X = x}}{1 - \Pf{Y = 1 \mid X = x}}
+&= \frac{\Pf{Y = 1 \given X = x}}{1 - \Pf{Y = 1 \given X = x}}
 && \text{(definition of odds)}
-\\ &= \frac{\Pf{Y = 1 \mid X = x}}{\Pf{Y = 0 \mid X = x}}
+\\ &= \frac{\Pf{Y = 1 \given X = x}}{\Pf{Y = 0 \given X = x}}
 && \text{(the two values of $Y$ have conditional probabilities that sum to 1)}
 \\ &= \frac{\Pf{X = x, Y = 1} / \Pf{X = x}}{\Pf{X = x, Y = 0} / \Pf{X = x}}
 && \text{(definition of conditional probability, in numerator and denominator)}

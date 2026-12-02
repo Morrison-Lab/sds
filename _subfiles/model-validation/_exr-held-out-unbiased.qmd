@@ -15,7 +15,7 @@ the expected sample mean loss of the held-out predictions,
 in terms of the generalization error $\generr_{\trainset}$:
 
 $$
-\E{\avgto{\ifold}{\nheld} \obsloss{*,\ifold} \mid \trainset}.
+\condE{\avgto{\ifold}{\nheld} \obsloss{*,\ifold}}{\trainset}.
 $$
 
 :::

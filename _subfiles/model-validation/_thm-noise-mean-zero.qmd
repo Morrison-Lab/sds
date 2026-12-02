@@ -5,7 +5,7 @@ Given $\newpredvar = \predvar$,
 the [noise](#def-noise) $\noise$ has [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$:
 
 $$
-\E{\noise \mid \newpredvar = \predvar} = 0.
+\condE{\noise}{\newpredvar = \predvar} = 0.
 $$ {#eq-noise-mean-zero}
 
 :::

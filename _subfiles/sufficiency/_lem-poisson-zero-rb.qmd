@@ -4,7 +4,7 @@
 For $\dsn{X} \siid \Pois(\rate)$ and $S \eqdef \sumin \Rvar_\iobs$,
 
 $$
-\Prf{X_1 = 0 \given S = t} = \paren{\frac{n-1}{n}}^t
+\condPr{X_1 = 0}{S = t} = \paren{\frac{n-1}{n}}^t
 $$ {#eq-poisson-zero-conditional}
 
 for every $t = 0, 1, 2, \ldots$.

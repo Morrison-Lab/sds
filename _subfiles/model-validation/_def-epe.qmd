@@ -15,7 +15,7 @@ The expected value is taken over $\trainset$ and over $\newoutvar$,
 so its value depends on $\fitproc$ and $\nobs$:
 
 $$
-\epe{\fitproc}{\nobs}{\predvar} \eqdef \E{\prederrif{*}{\fitmodf{\trainset}}^2 \mid \newpredvar = \predvar}.
+\epe{\fitproc}{\nobs}{\predvar} \eqdef \condE{\prederrif{*}{\fitmodf{\trainset}}^2}{\newpredvar = \predvar}.
 $$ {#eq-epe}
 
 :::

@@ -8,7 +8,7 @@ on a [new observation](#def-new-observation) $(\newpredvar, \newoutvar)$,
 with $\trainset$ held fixed:
 
 $$
-\generr_{\trainset} \eqdef \E{\obsloss{*} \mid \trainset}.
+\generr_{\trainset} \eqdef \condE{\obsloss{*}}{\trainset}.
 $$ {#eq-generalization-error}
 
 Source: @wikipedia_generalization_error.
