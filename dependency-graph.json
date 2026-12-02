@@ -514,16 +514,6 @@
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-range"
   },
   {
-   "id": "pds/random-variables#def-realization",
-   "site": "pds",
-   "page": "random-variables",
-   "div": "def-realization",
-   "kind": "def",
-   "title": "realization",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-realization"
-  },
-  {
    "id": "pds/variance-covariance#def-cond-variance",
    "site": "pds",
    "page": "variance-covariance",
@@ -6240,7 +6230,11 @@
   ],
   [
    "sds/exploratory-descriptive#def-observation",
-   "pds/random-variables#def-realization"
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
+   "sds/exploratory-descriptive#def-observation",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "sds/exploratory-descriptive#def-observation",

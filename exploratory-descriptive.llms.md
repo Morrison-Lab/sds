@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-01 23:29:11 (PST)
+Last modified: 2026-12-02 00:16:13 (PST)
 
 # 1 Introduction
 
@@ -177,11 +177,19 @@ dplyr::glimpse(wcgs)
 
 > **NOTE:**
 >
-> **Definition 3 (Observation)** An **observation** is the set of values recorded for the variables on one unit of a population ([Definition 1](#def-population)). Each recorded value is a [realization](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of the corresponding variable.
+> **Definition 3 (Observation)** An **[observation](https://en.wiktionary.org/wiki/observation)** is the [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), or tuple of random variables, that gives the values of a study’s variables on one unit [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from a [population](#def-population).
+>
+> Source: Casella and Berger [\[4, Sec. 5.1\]](#ref-CaseBerg01).
 
 > **NOTE:**
 >
-> **Example 1 (One observation in the WCGS)** Each row of the `wcgs` data frame is one [observation](#def-observation): the values recorded for one participant. The first participant’s observation has age 50 years and cholesterol 249 mg/dL.
+> *Remark 1* (Observation and observed value). An [observation](#def-observation) is random: its value depends on which unit the [random choice](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) picks. The values recorded on the unit that the study actually picked are the observation’s [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization), also called its [realization](https://morrison-lab.github.io/pds/random-variables.html#def-realization). An upper-case letter, such as $X_i$, denotes an observation, and the matching lower-case letter, such as $x_i$, denotes its observed value.
+
+> **NOTE:**
+>
+> **Example 1 (One observation in the WCGS)**  
+>
+> Each [row of](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) the `wcgs` data frame holds the [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of one [observation](#def-observation): the values recorded for one participant. The [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) is not the observation itself, which is the tuple of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) that gives those values for a participant [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice). The first participant’s observed value has age 50 years and cholesterol 249 mg/dL.
 
 > **NOTE:**
 >
@@ -195,7 +203,7 @@ dplyr::glimpse(wcgs)
 >
 > where $\mathbb{P}$ is the population distribution.
 >
-> Source: Wikipedia contributors [\[4\]](#ref-wikipedia_simple_random_sample).
+> Source: Wikipedia contributors [\[5\]](#ref-wikipedia_simple_random_sample).
 
 > **NOTE:**
 >
@@ -215,7 +223,7 @@ dplyr::glimpse(wcgs)
 
 > **NOTE:**
 >
-> *Remark 1* (Population parameters are fixed and usually unknown). A population parameter is fixed. It is usually unknown.
+> *Remark 2* (Population parameters are fixed and usually unknown). A population parameter is fixed. It is usually unknown.
 
 # 2 Summarizing a single variable
 
@@ -247,7 +255,7 @@ dplyr::glimpse(wcgs)
 > - if $n$ is odd, the median is $x_{((n+1)/2)}$;
 > - if $n$ is even, the median is $\frac{1}{2}\mathopen{}\left(x_{(n/2)} + x_{(n/2 + 1)}\right)\mathclose{}$.
 >
-> Source: Wikipedia contributors [\[5\]](#ref-wikipedia_median).
+> Source: Wikipedia contributors [\[6\]](#ref-wikipedia_median).
 
 > **NOTE:**
 >
@@ -268,7 +276,7 @@ dplyr::glimpse(wcgs)
 >
 > $$s^2 \stackrel{\text{def}}{=}\frac{1}{n-1} \sum_{i=1}^n(x_i- {\bar{x}})^2$$
 >
-> Source: Wikipedia contributors [\[6\]](#ref-wikipedia_variance).
+> Source: Wikipedia contributors [\[7\]](#ref-wikipedia_variance).
 
 > **NOTE:**
 >
@@ -276,11 +284,11 @@ dplyr::glimpse(wcgs)
 >
 > $$s \stackrel{\text{def}}{=}\sqrt{s^2}$$
 >
-> Source: Wikipedia contributors [\[7\]](#ref-wikipedia_standard_deviation).
+> Source: Wikipedia contributors [\[8\]](#ref-wikipedia_standard_deviation).
 
 > **NOTE:**
 >
-> *Remark 2* (Units of the standard deviation). The standard deviation has the same units as the observations, which makes it easier to interpret than the variance, whose units are squared.
+> *Remark 3* (Units of the standard deviation). The standard deviation has the same units as the observations, which makes it easier to interpret than the variance, whose units are squared.
 
 > **NOTE:**
 >
@@ -299,11 +307,11 @@ dplyr::glimpse(wcgs)
 >
 > **Definition 11 (Quartiles (first quartile, third quartile, 25th percentile, 75th percentile))** The **quartiles** are the **first quartile** $Q_1$ and the **third quartile** $Q_3$, the sample 0.25 and 0.75 quantiles ([sample quantile](nonparametric-models.llms.md#def-sample-quantile)). The first quartile is also called the **25th percentile**, and the third quartile is also called the **75th percentile**.
 >
-> Source: Wikipedia contributors [\[8\]](#ref-wikipedia_quartile).
+> Source: Wikipedia contributors [\[9\]](#ref-wikipedia_quartile).
 
 > **NOTE:**
 >
-> *Remark 3* (Quartiles in software). With an odd number of observations, the sample 0.5 quantile equals the [sample median](#def-sample-median); with an even number they can differ, because the median averages the two middle order statistics. Software packages compute quartiles with different quantile definitions, so they can disagree slightly for the same data ([quantile conventions](nonparametric-models.llms.md#rem-quantile-conventions)); R’s `quantile(type = 1)` matches this definition, and R’s default, `type = 7`, interpolates.
+> *Remark 4* (Quartiles in software). With an odd number of observations, the sample 0.5 quantile equals the [sample median](#def-sample-median); with an even number they can differ, because the median averages the two middle order statistics. Software packages compute quartiles with different quantile definitions, so they can disagree slightly for the same data ([quantile conventions](nonparametric-models.llms.md#rem-quantile-conventions)); R’s `quantile(type = 1)` matches this definition, and R’s default, `type = 7`, interpolates.
 
 > **NOTE:**
 >
@@ -311,7 +319,7 @@ dplyr::glimpse(wcgs)
 >
 > $$\text{IQR} \stackrel{\text{def}}{=}Q_3 - Q_1$$
 >
-> Source: Wikipedia contributors [\[9\]](#ref-wikipedia_interquartile_range).
+> Source: Wikipedia contributors [\[10\]](#ref-wikipedia_interquartile_range).
 
 > **NOTE:**
 >
@@ -409,8 +417,8 @@ For categorical variables with more than two levels, the natural descriptive sta
 
 > **NOTE:**
 >
-> - Hogg et al. [\[10, Sec. 6.1\]](#ref-hoggtanis2015), pp. 233–244 covers descriptive statistics.
-> - Rice [\[11, Secs. 10.4–10.5\]](#ref-rice2007mathematical), pp. 392–401 covers measures of location and dispersion.
+> - Hogg et al. [\[11, Sec. 6.1\]](#ref-hoggtanis2015), pp. 233–244 covers descriptive statistics.
+> - Rice [\[12, Secs. 10.4–10.5\]](#ref-rice2007mathematical), pp. 392–401 covers measures of location and dispersion.
 
 # 3 Graphical methods
 
@@ -422,7 +430,7 @@ Graphs can reveal features of a distribution that summary statistics miss, such 
 >
 > **Definition 14 (Histogram)** A **histogram** displays the distribution of a continuous variable by dividing the variable’s range into intervals and drawing a bar over each interval whose height is the number (or proportion) of observations in that interval.
 >
-> Source: Wikipedia contributors [\[12\]](#ref-wikipedia_histogram).
+> Source: Wikipedia contributors [\[13\]](#ref-wikipedia_histogram).
 
 > **NOTE:**
 >
@@ -452,7 +460,7 @@ Graphs can reveal features of a distribution that summary statistics miss, such 
 >
 > **Definition 16 (Density plot)** A **density plot** draws a smooth curve that estimates the probability density of a continuous variable, scaled so that the area under the curve is 1.
 >
-> Source: Wikipedia contributors [\[13\]](#ref-wikipedia_kernel_density_estimation).
+> Source: Wikipedia contributors [\[14\]](#ref-wikipedia_kernel_density_estimation).
 
 > **NOTE:**
 >
@@ -481,11 +489,11 @@ Graphs can reveal features of a distribution that summary statistics miss, such 
 > - the whiskers extend from the box to the most extreme observations within $1.5 \times \text{IQR}$ of the box;
 > - observations beyond the whiskers are plotted individually, as potential outliers.
 >
-> Source: Wikipedia contributors [\[14\]](#ref-wikipedia_box_plot).
+> Source: Wikipedia contributors [\[15\]](#ref-wikipedia_box_plot).
 
 > **NOTE:**
 >
-> *Remark 4* (Whisker rules). The $1.5 \times \text{IQR}$ whisker rule is the default in R’s [`boxplot()`](https://rdrr.io/r/graphics/boxplot.html) and [`ggplot2::geom_boxplot()`](https://ggplot2.tidyverse.org/reference/geom_boxplot.html); other software and authors use other rules, such as whiskers that run to the minimum and maximum.
+> *Remark 5* (Whisker rules). The $1.5 \times \text{IQR}$ whisker rule is the default in R’s [`boxplot()`](https://rdrr.io/r/graphics/boxplot.html) and [`ggplot2::geom_boxplot()`](https://ggplot2.tidyverse.org/reference/geom_boxplot.html); other software and authors use other rules, such as whiskers that run to the minimum and maximum.
 
 > **NOTE:**
 >
@@ -510,7 +518,7 @@ Graphs can reveal features of a distribution that summary statistics miss, such 
 >
 > **Definition 18 (Bar chart)** A **bar chart** displays the number or proportion of observations in each category of a categorical variable, as one bar per category.
 >
-> Source: Wikipedia contributors [\[15\]](#ref-wikipedia_bar_chart).
+> Source: Wikipedia contributors [\[16\]](#ref-wikipedia_bar_chart).
 
 > **NOTE:**
 >
@@ -534,7 +542,7 @@ Graphs can reveal features of a distribution that summary statistics miss, such 
 >
 > **Definition 19 (Normal quantile-quantile plot)** A **normal quantile-quantile (Q-Q) plot** plots the sorted observations ([order statistics](nonparametric-models.llms.md#def-order-statistics)) against the corresponding quantiles of a standard Gaussian distribution. If the variable is approximately Gaussian, the points fall close to a straight line.
 >
-> Source: Wikipedia contributors [\[16\]](#ref-wikipedia_q_q_plot).
+> Source: Wikipedia contributors [\[17\]](#ref-wikipedia_q_q_plot).
 
 > **NOTE:**
 >
@@ -557,10 +565,10 @@ In [Figure 5](#fig-qq-chol), the points curve above the reference line at the r
 
 > **NOTE:**
 >
-> - Hogg et al. [\[10, Sec. 6.2\]](#ref-hoggtanis2015), pp. 245–255 covers exploratory data analysis.
-> - Rice [\[11, Sec. 10.2.3\]](#ref-rice2007mathematical), pp. 385–388 covers quantile-quantile plots.
-> - Rice [\[11, Sec. 10.3\]](#ref-rice2007mathematical), pp. 389–391 covers histograms, density curves and stem-and-leaf plots.
-> - Rice [\[11, Sec. 10.6\]](#ref-rice2007mathematical), pp. 402–403 covers boxplots.
+> - Hogg et al. [\[11, Sec. 6.2\]](#ref-hoggtanis2015), pp. 245–255 covers exploratory data analysis.
+> - Rice [\[12, Sec. 10.2.3\]](#ref-rice2007mathematical), pp. 385–388 covers quantile-quantile plots.
+> - Rice [\[12, Sec. 10.3\]](#ref-rice2007mathematical), pp. 389–391 covers histograms, density curves and stem-and-leaf plots.
+> - Rice [\[12, Sec. 10.6\]](#ref-rice2007mathematical), pp. 402–403 covers boxplots.
 
 # 4 Bivariate relationships
 
@@ -570,7 +578,7 @@ In [Figure 5](#fig-qq-chol), the points curve above the reference line at the r
 >
 > **Definition 20 (Scatter plot)** A **scatter plot** displays the joint distribution of two continuous variables by plotting each observation as a point, with one variable on each axis.
 >
-> Source: Wikipedia contributors [\[17\]](#ref-wikipedia_scatter_plot).
+> Source: Wikipedia contributors [\[18\]](#ref-wikipedia_scatter_plot).
 
 > **NOTE:**
 >
@@ -603,11 +611,11 @@ In [Figure 5](#fig-qq-chol), the points curve above the reference line at the r
 >
 > It is defined when neither variable is constant, so that both sums of squares are positive.
 >
-> Source: Wikipedia contributors [\[18\]](#ref-wikipedia_pearson_correlation_coefficient).
+> Source: Wikipedia contributors [\[19\]](#ref-wikipedia_pearson_correlation_coefficient).
 
 > **NOTE:**
 >
-> *Remark 5* (The Pearson correlation coefficient estimates the population correlation). The Pearson correlation coefficient is a sample estimate of the [population correlation](correlation-regression.llms.md#def-population-correlation).
+> *Remark 6* (The Pearson correlation coefficient estimates the population correlation). The Pearson correlation coefficient is a sample estimate of the [population correlation](correlation-regression.llms.md#def-population-correlation).
 
 > **NOTE:**
 >
@@ -636,7 +644,7 @@ In [Figure 5](#fig-qq-chol), the points curve above the reference line at the r
 
 > **NOTE:**
 >
-> Rice [\[11, Sec. 10.7\]](#ref-rice2007mathematical), pp. 404–406 covers scatterplots.
+> Rice [\[12, Sec. 10.7\]](#ref-rice2007mathematical), pp. 404–406 covers scatterplots.
 
 ## 4.2 A continuous variable by a categorical variable
 
@@ -712,7 +720,7 @@ Side-by-side [box plots](#def-boxplot) compare the distribution of a continuous 
 > | Exposure = 0 |     $c$     |     $d$     | $c + d$ |
 > | Total        |   $a + c$   |   $b + d$   |   $n$   |
 >
-> Source: Wikipedia contributors [\[19\]](#ref-wikipedia_contingency_table).
+> Source: Wikipedia contributors [\[20\]](#ref-wikipedia_contingency_table).
 
 > **NOTE:**
 >
@@ -852,15 +860,15 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 >
 > Standardization is also called **z-scoring** or **standard scaling**.
 >
-> Source: Wikipedia contributors [\[20\]](#ref-wikipedia_standard_score).
+> Source: Wikipedia contributors [\[21\]](#ref-wikipedia_standard_score).
 
 > **NOTE:**
 >
-> *Remark 6* (Source: Standardization). James et al. [\[21, Sec. 4.7.6\]](#ref-james2021islr2e), p. 183. Géron [\[22, Ch. 2\]](#ref-geron2017hands) describes the same operation but says it divides by the variance; the standard deviation is used here, as in James et al. [\[21\]](#ref-james2021islr2e).
+> *Remark 7* (Source: Standardization). James et al. [\[22, Sec. 4.7.6\]](#ref-james2021islr2e), p. 183. Géron [\[23, Ch. 2\]](#ref-geron2017hands) describes the same operation but says it divides by the variance; the standard deviation is used here, as in James et al. [\[22\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
-> *Remark 7* (Standardized values have no units). In [Exercise 2](#exr-standardize), the standardized value of a cholesterol of 250 mg/dL is the number of sample standard deviations between 250 and the sample mean. Standardizing puts variables measured in different units on a comparable scale. For example, a salary in dollars and an age in years both become unitless numbers of standard deviations.
+> *Remark 8* (Standardized values have no units). In [Exercise 2](#exr-standardize), the standardized value of a cholesterol of 250 mg/dL is the number of sample standard deviations between 250 and the sample mean. Standardizing puts variables measured in different units on a comparable scale. For example, a salary in dollars and an age in years both become unitless numbers of standard deviations.
 
 > **NOTE:**
 >
@@ -882,7 +890,7 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 
 > **NOTE:**
 >
-> *Remark 8* (Source: Standardized values have sample mean 0 and sample standard deviation 1). Stated for the standardized Caravan variables in James et al. [\[21, Sec. 4.7.6\]](#ref-james2021islr2e), p. 183; the proof is the elementary calculation.
+> *Remark 9* (Source: Standardized values have sample mean 0 and sample standard deviation 1). Stated for the standardized Caravan variables in James et al. [\[22, Sec. 4.7.6\]](#ref-james2021islr2e), p. 183; the proof is the elementary calculation.
 
 > **NOTE:**
 >
@@ -904,13 +912,13 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 >
 > $$\frac{x_i- x_{\min}}{x_{\max} - x_{\min}}$$
 >
-> Source: Géron [\[22, Ch. 2\]](#ref-geron2017hands); Wikipedia contributors [\[23\]](#ref-wikipedia_feature_scaling).
+> Source: Géron [\[23, Ch. 2\]](#ref-geron2017hands); Wikipedia contributors [\[24\]](#ref-wikipedia_feature_scaling).
 
 > **NOTE:**
 >
-> *Remark 9* (Min-max scaling and outliers). Every min-max scaled value lies in $[0, 1]$: the minimum maps to $0$ and the maximum maps to $1$. For example, if median incomes range from 0 to 15, an income of 0 maps to $0$, and an income of 15 maps to $1$.
+> *Remark 10* (Min-max scaling and outliers). Every min-max scaled value lies in $[0, 1]$: the minimum maps to $0$ and the maximum maps to $1$. For example, if median incomes range from 0 to 15, an income of 0 maps to $0$, and an income of 15 maps to $1$.
 >
-> Min-max scaling is sensitive to outliers. For example, suppose one income of 100 is recorded by mistake. The maximum is then 100, so min-max scaling maps all the other incomes into $[0, 0.15]$. [Standardization](#def-standardization) changes them much less [\[22, Ch. 2\]](#ref-geron2017hands), “Feature Scaling”.
+> Min-max scaling is sensitive to outliers. For example, suppose one income of 100 is recorded by mistake. The maximum is then 100, so min-max scaling maps all the other incomes into $[0, 0.15]$. [Standardization](#def-standardization) changes them much less [\[23, Ch. 2\]](#ref-geron2017hands), “Feature Scaling”.
 
 > **NOTE:**
 >
@@ -1007,81 +1015,85 @@ Wikipedia contributors, “Statistical population — Wikipedia, the free encycl
 
 \[4\]
 
-Wikipedia contributors, “Simple random sample — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Simple_random_sample>
+G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
 
 \[5\]
 
-Wikipedia contributors, “Median — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Median>
+Wikipedia contributors, “Simple random sample — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Simple_random_sample>
 
 \[6\]
 
-Wikipedia contributors, “Variance — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Variance>
+Wikipedia contributors, “Median — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Median>
 
 \[7\]
 
-Wikipedia contributors, “Standard deviation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Standard_deviation>
+Wikipedia contributors, “Variance — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Variance>
 
 \[8\]
 
-Wikipedia contributors, “Quartile — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quartile>
+Wikipedia contributors, “Standard deviation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Standard_deviation>
 
 \[9\]
 
-Wikipedia contributors, “Interquartile range — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Interquartile_range>
+Wikipedia contributors, “Quartile — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quartile>
 
 \[10\]
 
-R. V. Hogg, E. A. Tanis, and D. L. Zimmerman, *Probability and statistical inference*, Tenth edition. Boston: Pearson, 2019.
+Wikipedia contributors, “Interquartile range — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Interquartile_range>
 
 \[11\]
 
-J. A. Rice, *Mathematical statistics and data analysis*, 3rd ed. Belmont, CA: Cengage Learning, 2007.
+R. V. Hogg, E. A. Tanis, and D. L. Zimmerman, *Probability and statistical inference*, Tenth edition. Boston: Pearson, 2019.
 
 \[12\]
 
-Wikipedia contributors, “Histogram — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Histogram>
+J. A. Rice, *Mathematical statistics and data analysis*, 3rd ed. Belmont, CA: Cengage Learning, 2007.
 
 \[13\]
 
-Wikipedia contributors, “Kernel density estimation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Kernel_density_estimation>
+Wikipedia contributors, “Histogram — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Histogram>
 
 \[14\]
 
-Wikipedia contributors, “Box plot — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Box_plot>
+Wikipedia contributors, “Kernel density estimation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Kernel_density_estimation>
 
 \[15\]
 
-Wikipedia contributors, “Bar chart — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bar_chart>
+Wikipedia contributors, “Box plot — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Box_plot>
 
 \[16\]
 
-Wikipedia contributors, “Q–q plot — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Q%E2%80%93Q_plot>
+Wikipedia contributors, “Bar chart — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bar_chart>
 
 \[17\]
 
-Wikipedia contributors, “Scatter plot — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Scatter_plot>
+Wikipedia contributors, “Q–q plot — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Q%E2%80%93Q_plot>
 
 \[18\]
 
-Wikipedia contributors, “Pearson correlation coefficient — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Pearson_correlation_coefficient>
+Wikipedia contributors, “Scatter plot — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Scatter_plot>
 
 \[19\]
 
-Wikipedia contributors, “Contingency table — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Contingency_table>
+Wikipedia contributors, “Pearson correlation coefficient — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Pearson_correlation_coefficient>
 
 \[20\]
 
-Wikipedia contributors, “Standard score — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Standard_score>
+Wikipedia contributors, “Contingency table — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Contingency_table>
 
 \[21\]
 
-G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
+Wikipedia contributors, “Standard score — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Standard_score>
 
 \[22\]
 
-A. Géron, *Hands-on machine learning with Scikit-Learn and TensorFlow*, 1st ed. O’Reilly Media, 2017.
+G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
 
 \[23\]
+
+A. Géron, *Hands-on machine learning with Scikit-Learn and TensorFlow*, 1st ed. O’Reilly Media, 2017.
+
+\[24\]
 
 Wikipedia contributors, “Feature scaling — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Feature_scaling>
 
