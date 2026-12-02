@@ -5,7 +5,7 @@ The **posterior distribution** of a parameter $\param$,
 given observed data $\vY = \vy$,
 is the [conditional distribution](https://morrison-lab.github.io/pds/expectation.html#def-cond-pdf)
 of $\param$ given $\vY = \vy$.
-Its density or probability mass function is written $\p(\param \mid \vy)$.
+Its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) or [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) is written $\p(\param \given \vy)$.
 
 Source: @wikipedia_posterior_probability.
 :::

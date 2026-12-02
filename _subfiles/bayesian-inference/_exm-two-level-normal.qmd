@@ -7,9 +7,9 @@ A two-level model specifies
 
 $$
 \ba
-Y_{ij} \mid \param_j &\sim \ndist{\param_j,\, \sdpar^2}
+Y_{ij} \given \param_j &\sim \ndist{\param_j,\, \sdpar^2}
 && \text{(data given group means)}\\
-\param_j \mid \mean, \sdbetween &\sim \ndist{\mean,\, \sdbetween^2}
+\param_j \given \mean, \sdbetween &\sim \ndist{\mean,\, \sdbetween^2}
 && \text{(group means given hyperparameters)}.
 \ea
 $$

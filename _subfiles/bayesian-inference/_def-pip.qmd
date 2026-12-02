@@ -7,6 +7,6 @@ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation)
 of the models that include it:
 
 $$
-\text{PIP}_j \eqdef \sum_{k:\, \predvar_j \in M_k} \p(M_k \mid \vy).
+\text{PIP}_j \eqdef \sum_{k:\, \predvar_j \in M_k} \p(M_k \given \vy).
 $$
 :::

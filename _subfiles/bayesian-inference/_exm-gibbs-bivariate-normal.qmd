@@ -10,7 +10,7 @@ As a function of $\param_1$,
 
 $$
 \ba
-\p(\param_1 \mid \param_2)
+\p(\param_1 \given \param_2)
 &\propto \expf{-\frac{\param_1^2 - 2\corpar\param_1\param_2}{2(1-\corpar^2)}}
 && \text{(dropping the factor with $\param_2^2$ only)}\\
 &= \expf{-\frac{(\param_1 - \corpar\param_2)^2 - \corpar^2\param_2^2}{2(1-\corpar^2)}}

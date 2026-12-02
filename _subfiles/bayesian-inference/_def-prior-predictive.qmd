@@ -2,11 +2,11 @@
 #### Prior predictive distribution
 
 The **prior predictive distribution** of the data $\vY$
-is the distribution of $\vY$ implied by the [prior](#def-prior) $\p(\param)$ and the model $\p(\vy \mid \param)$,
+is the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) of $\vY$ implied by the [prior](#def-prior) $\p(\param)$ and the model $\p(\vy \given \param)$,
 before any data are observed
 [@gelman2013bda, Section 1.3, p. 7, eq. 1.3]:
 
 $$
-\p(\vy) = \int \p(\vy \mid \param)\, \p(\param)\, d\param.
+\p(\vy) = \int \p(\vy \given \param)\, \p(\param)\, d\param.
 $$
 :::

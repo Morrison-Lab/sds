@@ -6,7 +6,7 @@ on a parameter space $\Paramspace$ of finite length (or volume),
 then, as a function of $\param \in \Paramspace$,
 
 $$
-\p(\param \mid \vy) \propto \Lik(\param),
+\p(\param \given \vy) \propto \Lik(\param),
 $$
 
 where $\Lik$ is the [likelihood](intro-MLEs.qmd#def-lik),
@@ -16,7 +16,7 @@ is a [maximum likelihood estimate](intro-MLEs.qmd#def-mle).
 
 ::: proof
 By @cor-bayes-proportional,
-$\p(\param \mid \vy) \propto \Lik(\param)\, \p(\param)$,
+$\p(\param \given \vy) \propto \Lik(\param)\, \p(\param)$,
 and $\p(\param)$ is the same constant for every $\param \in \Paramspace$.
 Multiplying a function by a positive constant does not change where it is maximized.
 :::

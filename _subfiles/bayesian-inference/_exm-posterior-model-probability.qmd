@@ -10,15 +10,15 @@ $$
 \end{aligned}
 $$
 
-and marginal likelihoods $\p(\vy \mid M_1) = 0.02$ and $\p(\vy \mid M_2) = 0.06$
+and [marginal likelihoods](bayesian-inference.qmd#def-marginal-likelihood) $\p(\vy \given M_1) = 0.02$ and $\p(\vy \given M_2) = 0.06$
 have posterior probabilities
 
 $$
 \begin{aligned}
-  \p(M_1 \mid \vy) &= 0.01 / (0.01 + 0.03) \\
+  \p(M_1 \given \vy) &= 0.01 / (0.01 + 0.03) \\
   &= 0.25
 \end{aligned}
 $$
 
-and $\p(M_2 \mid \vy) = 0.75$.
+and $\p(M_2 \given \vy) = 0.75$.
 :::

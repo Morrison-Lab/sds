@@ -4,9 +4,9 @@
 As a function of $\param$, with the data $\vy$ held fixed,
 
 $$
-\underbrace{\p(\param \mid \vy)}_{\text{posterior}}
+\underbrace{\p(\param \given \vy)}_{\text{posterior}}
 \;\propto\;
-\underbrace{\p(\vy \mid \param)}_{\text{likelihood}}
+\underbrace{\p(\vy \given \param)}_{\text{likelihood}}
 \cdot
 \underbrace{\p(\param)}_{\text{prior}}.
 $$ {#eq-bayes-proportional}

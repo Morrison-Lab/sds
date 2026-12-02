@@ -2,12 +2,12 @@
 #### Marginal likelihood (evidence)
 
 Given a prior $\p(\param)$
-and a model $\p(\vy \mid \param)$ for the data given $\param$,
+and a model $\p(\vy \given \param)$ for the data given $\param$,
 the **marginal likelihood** (also called the **evidence**)
 of observed data $\vy$ is
 
 $$
-\p(\vy) \eqdef \int_{\Paramspace} \p(\vy \mid \param)\, \p(\param)\, d\param,
+\p(\vy) \eqdef \int_{\Paramspace} \p(\vy \given \param)\, \p(\param)\, d\param,
 $$
 
 where $\Paramspace$ is the [parameter space](#def-parameter-space),

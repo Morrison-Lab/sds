@@ -10,7 +10,7 @@ call that observation $y = 1$,
 so
 
 $$
-\p(y = 1 \mid \param) = \param.
+\p(y = 1 \given \param) = \param.
 $$
 
 The [marginal likelihood](#def-marginal-likelihood) is an integral over $\param$:
@@ -18,7 +18,7 @@ The [marginal likelihood](#def-marginal-likelihood) is an integral over $\param$
 $$
 \ba
 \p(y = 1)
-&= \int_0^1 \p(y = 1 \mid \param)\, \p(\param)\, d\param
+&= \int_0^1 \p(y = 1 \given \param)\, \p(\param)\, d\param
 && \text{(definition of the marginal likelihood)}\\
 &= \int_0^1 \param \cdot 1\, d\param
 && \text{(substituting the likelihood and the prior)}\\
@@ -38,8 +38,8 @@ for $\param \in (0, 1)$:
 
 $$
 \ba
-\p(\param \mid y = 1)
-&= \frac{\p(y = 1 \mid \param)\, \p(\param)}{\p(y = 1)}
+\p(\param \given y = 1)
+&= \frac{\p(y = 1 \given \param)\, \p(\param)}{\p(y = 1)}
 && \text{(Bayes' theorem for parameters)}\\
 &= \frac{\param \cdot 1}{1/2}
 && \text{(substituting the likelihood, prior, and marginal likelihood)}\\
@@ -55,8 +55,8 @@ The posterior mean is
 
 $$
 \ba
-\E{\param \mid y = 1}
-&= \int_0^1 \param \cdot \p(\param \mid y = 1)\, d\param
+\condE{\param}{y = 1}
+&= \int_0^1 \param \cdot \p(\param \given y = 1)\, d\param
 && \text{(expectation under the posterior density)}\\
 &= \int_0^1 \param \cdot 2\param\, d\param
 && \text{(substituting the posterior density)}\\

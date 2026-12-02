@@ -6,19 +6,19 @@ and $Y^{\mathrm{new}} = 0$ if she did not.
 Given $\prob$,
 
 $$
-\Prf{Y^{\mathrm{new}} = 1 \mid \prob} = \prob.
+\condPr{Y^{\mathrm{new}} = 1}{\prob} = \prob.
 $$
 
-With the posterior $\p(\prob \mid \vy)$ of @exm-prior-posterior-figure,
+With the [posterior](bayesian-inference.qmd#def-posterior) $\p(\prob \given \vy)$ of @exm-prior-posterior-figure,
 
 $$
 \ba
-\Prf{Y^{\mathrm{new}} = 1 \mid \vy}
-&= \int_0^1 \Prf{Y^{\mathrm{new}} = 1 \mid \prob}\, \p(\prob \mid \vy)\, d\prob
+\condPr{Y^{\mathrm{new}} = 1}{\vy}
+&= \int_0^1 \condPr{Y^{\mathrm{new}} = 1}{\prob}\, \p(\prob \given \vy)\, d\prob
 && \text{(definition of the posterior predictive distribution)}\\
-&= \int_0^1 \prob\, \p(\prob \mid \vy)\, d\prob
+&= \int_0^1 \prob\, \p(\prob \given \vy)\, d\prob
 && \text{(Bernoulli model)}\\
-&= \E{\prob \mid \vy}
+&= \condE{\prob}{\vy}
 && \text{(definition of the posterior mean)}.
 \ea
 $$

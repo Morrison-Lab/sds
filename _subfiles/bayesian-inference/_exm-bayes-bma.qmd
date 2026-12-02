@@ -8,7 +8,7 @@ gives a large-sample approximation to the posterior model probabilities
 [@schwarz1978estimating] [@wikipedia_bayesian_information_criterion]:
 
 $$
-\p(M_k \mid \vy) \approx
+\p(M_k \given \vy) \approx
 \frac{\expf{-\tfrac{1}{2}\operatorname{BIC}_k}}{\sumto{l}{K} \expf{-\tfrac{1}{2}\operatorname{BIC}_l}}.
 $$
 

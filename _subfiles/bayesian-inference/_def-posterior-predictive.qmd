@@ -3,11 +3,11 @@
 
 The **posterior predictive distribution** of a new observation $Y^{\mathrm{new}}$,
 given observed data $\vY = \vy$,
-is the distribution of $Y^{\mathrm{new}}$ implied by the [posterior](#def-posterior) $\p(\param \mid \vy)$
-and the model $\p(y^{\mathrm{new}} \mid \param)$:
+is the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) of $Y^{\mathrm{new}}$ implied by the [posterior](#def-posterior) $\p(\param \given \vy)$
+and the model $\p(y^{\mathrm{new}} \given \param)$:
 
 $$
-\p(y^{\mathrm{new}} \mid \vy) = \int \p(y^{\mathrm{new}} \mid \param)\, \p(\param \mid \vy)\, d\param,
+\p(y^{\mathrm{new}} \given \vy) = \int \p(y^{\mathrm{new}} \given \param)\, \p(\param \given \vy)\, d\param,
 $$
 
 where $Y^{\mathrm{new}}$ and $\vY$ are independent given $\param$

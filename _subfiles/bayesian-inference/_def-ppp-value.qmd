@@ -6,7 +6,7 @@ is the posterior probability that a replicated data set
 gives a value of $T$ at least as large as the observed data do:
 
 $$
-p_B = \Prf{T(\vY^{\mathrm{rep}}) \ge T(\vy) \mid \vy},
+p_B = \condPr{T(\vY^{\mathrm{rep}}) \ge T(\vy)}{\vy},
 $$
 
 where the probability is over $\param$ drawn from its [posterior](#def-posterior)

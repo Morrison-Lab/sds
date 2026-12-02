@@ -12,7 +12,7 @@ The likelihood is
 
 $$
 \ba
-\p(\vx \mid \mean)
+\p(\vx \given \mean)
 &= \prodin (2\pi)^{-1/2} \expf{-\frac{1}{2}(\rvar_\iobs - \mean)^2}
 && \text{(independent Gaussian observations)}\\
 &= (2\pi)^{-n/2} \expf{-\frac{1}{2}\sumin (\rvar_\iobs - \mean)^2}
@@ -45,8 +45,8 @@ By @cor-bayes-proportional,
 
 $$
 \ba
-\p(\mean \mid \vx)
-&\propto \p(\vx \mid \mean)\, \p(\mean)
+\p(\mean \given \vx)
+&\propto \p(\vx \given \mean)\, \p(\mean)
 && \text{(posterior is proportional to likelihood times prior)}\\
 &\propto \expf{-\frac{1}{2}\paren{n \mean^2 - 2 \mean n \bar x}}
   \cdot \expf{-\frac{1}{2}\mean^2}
@@ -76,7 +76,7 @@ the density of a Gaussian distribution with mean $m$ and variance $1/(n+1)$,
 so the posterior is
 
 $$
-\mean \mid \vx \;\sim\; \ndist{\frac{n}{n+1}\rvarbar,\; \frac{1}{n+1}}.
+\mean \given \vx \;\sim\; \ndist{\frac{n}{n+1}\rvarbar,\; \frac{1}{n+1}}.
 $$ {#eq-normal-normal-exm-3}
 
 The posterior mean $\frac{n}{n+1}\rvarbar$ is the sample mean

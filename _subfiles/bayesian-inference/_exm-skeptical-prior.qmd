@@ -11,7 +11,7 @@ Reusing the likelihood from @exm-normal-normal:
 
 $$
 \ba
-\p(\mean \mid \vx)
+\p(\mean \given \vx)
 &\propto \expf{-\frac{1}{2}\paren{n \mean^2 - 2 \mean n \bar x}}
   \cdot \expf{-\frac{1}{2}\frac{\mean^2}{\sdprior^2}}
 && \text{(likelihood times prior)}\\
@@ -26,7 +26,7 @@ $$
 \ea
 $$
 
-So $\mean \mid \vx \sim \ndist{m_\sdprior,\; 1 / (n + 1/\sdprior^2)}$,
+So $\mean \given \vx \sim \ndist{m_\sdprior,\; 1 / (n + 1/\sdprior^2)}$,
 and $\sdprior = 1$ recovers @exm-normal-normal.
 The posterior mean
 

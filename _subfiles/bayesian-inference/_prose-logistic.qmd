@@ -2,7 +2,7 @@ For a binary outcome $\Outvar_\iobs \sim \Bernoulli(\prob_i)$
 with $\logit(\prob_i) = \dprod{\vxi}{\vcoef}$,
 the [logistic regression](https://morrison-lab.github.io/rme/chapters/logistic-regression.html) model,
 a Bayesian analysis places a prior on the coefficient vector $\vcoef$
-and samples the posterior $\p(\vcoef \mid \vy)$ by MCMC
+and [samples](exploratory-descriptive.qmd#def-sample) the [posterior](bayesian-inference.qmd#def-posterior) $\p(\vcoef \given \vy)$ by [MCMC](mcmc.qmd#def-mcmc)
 [@dobson4e, Chapter 14, p. 318].
 Each $\coef{x_j}$ is summarized by the mean and quantiles of its draws.
 No large-sample Gaussian approximation is needed:

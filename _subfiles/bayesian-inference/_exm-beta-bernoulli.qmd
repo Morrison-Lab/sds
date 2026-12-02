@@ -10,7 +10,7 @@ The likelihood is
 
 $$
 \ba
-\p(\vy \mid \prob)
+\p(\vy \given \prob)
 &= \prodin \prob^{\outvar_\iobs}(1-\prob)^{1-\outvar_\iobs}
 && \text{(independent Bernoulli observations)}\\
 &= \prob^{\sumin \outvar_\iobs}(1-\prob)^{n - \sumin \outvar_\iobs}
@@ -24,7 +24,7 @@ By @cor-bayes-proportional,
 
 $$
 \ba
-\p(\prob \mid \vy)
+\p(\prob \given \vy)
 &\propto \prob^{r}(1-\prob)^{n-r} \cdot \prob^{a-1}(1-\prob)^{b-1}
 && \text{(likelihood times prior)}\\
 &= \prob^{a + r - 1}(1-\prob)^{b + n - r - 1}
