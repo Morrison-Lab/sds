@@ -5,5 +5,7 @@ The [covariate](#def-covariate) $\Predvar$ in the definition of the [noise](#def
 The noise is defined only once the covariates in $\Predvar$ are chosen.
 Adding a covariate to $\Predvar$ can change the [mean function](#def-mean-function) $\truemean$,
 and with it the noise of the same [observation](exploratory-descriptive.qmd#def-observation).
+With no covariates, the mean function is the [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) $\E{\Outvar}$,
+and the noise is the [marginal noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) $\Outvar - \E{\Outvar}$.
 
 :::
