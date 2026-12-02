@@ -1,9 +1,15 @@
 ::: {#exm-observation-wcgs}
 #### One observation in the WCGS
 
-Each row of the `wcgs` data frame is one [observation](#def-observation):
+<!-- no-figure: the example reads two values from one row of the data -->
+
+Each row of the `wcgs` data frame holds the
+[observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization)
+of one [observation](#def-observation):
 the values recorded for one participant.
-The first participant's observation has
+The row is not the observation itself,
+which is the tuple of random variables that gives those values for a participant chosen at random.
+The first participant's observed value has
 age `r wcgs$age[1]` years and
 cholesterol `r wcgs$chol[1]` mg/dL.
 :::
