@@ -6,7 +6,7 @@ use @thm-lik-iid
 to write the [log-likelihood](#def-loglik) $\llik(\param)$
 as a sum over the observations.
 What does each term become
-if the $\Rvar_\iobs$ also share a common distribution $\p(X = x \mid \param)$?
+if the $\Rvar_\iobs$ also share a common [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $\p(X = x \given \param)$?
 :::
 
 {{< slidebreak >}}
@@ -18,9 +18,9 @@ $$
 \llik(\param)
 &\eqdef \log{\Lik(\param)}
 && \text{(definition of log-likelihood)}\\
-&= \log{\prodin \p(\Rvar_\iobs = \rvar_\iobs \mid \param)}
+&= \log{\prodin \p(\Rvar_\iobs = \rvar_\iobs \given \param)}
 && \text{(likelihood of an independent sample)}\\
-&= \sumin \log{\p(\Rvar_\iobs = \rvar_\iobs \mid \param)}
+&= \sumin \log{\p(\Rvar_\iobs = \rvar_\iobs \given \param)}
 && \text{(log of a product is a sum of logs)}
 \end{aligned}
 $$
@@ -28,9 +28,9 @@ $$
 With a common distribution,
 
 $$
-\p(\Rvar_\iobs = \rvar_\iobs \mid \param) = \p(X = \rvar_\iobs \mid \param),
+\p(\Rvar_\iobs = \rvar_\iobs \given \param) = \p(X = \rvar_\iobs \given \param),
 $$
 
-so each term is $\log{\p(X = \rvar_\iobs \mid \param)}$.
+so each term is $\log{\p(X = \rvar_\iobs \given \param)}$.
 
 :::

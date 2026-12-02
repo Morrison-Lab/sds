@@ -5,7 +5,7 @@ The **positive predictive value** of a diagnostic test is the [probability](http
 that the person tested has the disease ($D$),
 given that the test is [positive](#def-positive-classification) ($\posclass$):
 
-$$\text{PPV} \eqdef \Pr(D \mid \posclass)$$ {#eq-ppv}
+$$\text{PPV} \eqdef \condPr{D}{\posclass}$$ {#eq-ppv}
 
 Source: @wikipedia_positive_and_negative_predictive_values.
 :::

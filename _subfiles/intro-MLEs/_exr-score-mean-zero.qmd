@@ -1,7 +1,7 @@
 :::{#exr-score-mean-zero}
 #### Mean of the score
 
-Let $\vX$ be continuous with density $\p(\vx \mid \param)$
+Let $\vX$ be [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\p(\vx \given \param)$
 for a scalar parameter $\param$.
 Suppose that $\vX$ has a [range](https://morrison-lab.github.io/pds/random-variables.html#def-range) $\rangef{\vX}$
 that does not depend on $\param$,
@@ -14,20 +14,20 @@ Find the mean of the [score](#def-score).
 
 :::{#sol-score-mean-zero}
 
-The step that rewrites the derivative of $\log \p(\vx \mid \param)$ uses @lem-deriv-log-density:
+The step that rewrites the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\log \p(\vx \given \param)$ uses @lem-deriv-log-density:
 
 $$
 \begin{aligned}
 \E{\score}
-&= \int_{\rangef{\vX}} \score \, \p(\vx \mid \param) \, d\vx
+&= \int_{\rangef{\vX}} \score \, \p(\vx \given \param) \, d\vx
 && \text{(definition of expectation)}\\
-&= \int_{\rangef{\vX}} \paren{\deriv{\param} \log \p(\vx \mid \param)} \p(\vx \mid \param) \, d\vx
+&= \int_{\rangef{\vX}} \paren{\deriv{\param} \log \p(\vx \given \param)} \p(\vx \given \param) \, d\vx
 && \text{(definition of the score)}\\
-&= \int_{\rangef{\vX}} \frac{\deriv{\param} \p(\vx \mid \param)}{\p(\vx \mid \param)} \p(\vx \mid \param) \, d\vx
+&= \int_{\rangef{\vX}} \frac{\deriv{\param} \p(\vx \given \param)}{\p(\vx \given \param)} \p(\vx \given \param) \, d\vx
 && \text{(chain rule for $\log$)}\\
-&= \int_{\rangef{\vX}} \deriv{\param} \p(\vx \mid \param) \, d\vx
-&& \text{(cancel $\p(\vx \mid \param)$)}\\
-&= \deriv{\param} \int_{\rangef{\vX}} \p(\vx \mid \param) \, d\vx
+&= \int_{\rangef{\vX}} \deriv{\param} \p(\vx \given \param) \, d\vx
+&& \text{(cancel $\p(\vx \given \param)$)}\\
+&= \deriv{\param} \int_{\rangef{\vX}} \p(\vx \given \param) \, d\vx
 && \text{(exchange derivative and integral)}\\
 &= \deriv{\param} 1
 && \text{(a density integrates to 1)}\\

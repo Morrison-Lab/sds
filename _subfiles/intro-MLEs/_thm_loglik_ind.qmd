@@ -4,10 +4,10 @@
 
 For mutually independent data $\dsn{X}$:
 
-$$\llik(\param) = \sumin \log{\p(\Rvar_\iobs = \rvar_\iobs \mid \param)}$$ {#eq-loglik-ind}
+$$\llik(\param) = \sumin \log{\p(\Rvar_\iobs = \rvar_\iobs \given \param)}$$ {#eq-loglik-ind}
 
-If the $\Rvar_\iobs$ also share a common distribution $\p(X = x \mid \param)$,
-each term is $\log{\p(X = \rvar_\iobs \mid \param)}$.
+If the $\Rvar_\iobs$ also share a common [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $\p(X = x \given \param)$,
+each term is $\log{\p(X = \rvar_\iobs \given \param)}$.
 :::
 
 :::{.proof}

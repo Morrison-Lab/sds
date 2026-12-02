@@ -14,7 +14,7 @@ in terms of the observations' [likelihood components](#def-lik-factor).
 $$
 \begin{aligned}
 \Lik(\param)
-&= \prodin \p(\Rvar_\iobs = \rvar_\iobs \mid \param)
+&= \prodin \p(\Rvar_\iobs = \rvar_\iobs \given \param)
 && \text{(likelihood of an independent sample)}\\
 &= \prodin \Lik_\iobs(\param)
 && \text{(definition of likelihood components)}

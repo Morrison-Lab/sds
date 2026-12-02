@@ -14,7 +14,7 @@ and the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-ex
 
 :::{#sol-kl-slope}
 
-Write $\llik(\param) = \log \p(\vX \mid \param)$.
+Write $\llik(\param) = \log \p(\vX \given \param)$.
 
 $$
 \begin{aligned}

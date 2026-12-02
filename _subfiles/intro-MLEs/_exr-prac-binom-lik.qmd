@@ -5,7 +5,7 @@ Let $Y \sim \text{Binomial}(n, \prob)$,
 so that
 
 $$
-\p(Y = y \mid \prob) = \binom{n}{y} \prob^y (1-\prob)^{n-y},
+\p(Y = y \given \prob) = \binom{n}{y} \prob^y (1-\prob)^{n-y},
 \quad y \in \{0, 1, \ldots, n\}.
 $$
 

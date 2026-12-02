@@ -14,9 +14,9 @@ in terms of the distributions of the individual $\Rvar_\iobs$.
 $$
 \begin{aligned}
 \Lik(\param)
-&\eqdef \p(X_1 = x_1, \ldots, X_n = x_n \mid \param)
+&\eqdef \p(X_1 = x_1, \ldots, X_n = x_n \given \param)
 && \text{(definition of likelihood)}\\
-&= \prodin \p(\Rvar_\iobs = \rvar_\iobs \mid \param)
+&= \prodin \p(\Rvar_\iobs = \rvar_\iobs \given \param)
 && \text{(definition of mutual independence)}
 \end{aligned}
 $$

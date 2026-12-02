@@ -4,7 +4,7 @@
 Let $\dsn{X} \siid \text{Exponential}(\pmean)$,
 so that
 $$
-\p(X = x \mid \pmean) = \frac{1}{\pmean} e^{-x/\pmean},
+\p(X = x \given \pmean) = \frac{1}{\pmean} e^{-x/\pmean},
 \quad x > 0, \quad \pmean > 0.
 $$
 

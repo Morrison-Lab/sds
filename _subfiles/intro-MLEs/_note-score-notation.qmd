@@ -4,7 +4,7 @@
 #### Notation for the score function
 
 We often omit the arguments $\vx$ and $\theta$,
-writing $\score \eqdef \score(\vx \mid \theta) \eqdef \score(\theta)$.
+writing $\score \eqdef \score(\vx \given \theta) \eqdef \score(\theta)$.
 Some sources write $U$ or $S$ for the score function instead of $\score$;
 for example, @dobson4e write $U$.
 The [notation choices page](https://morrison-lab.github.io/macros/notation-choices.html#sec-score-notation)

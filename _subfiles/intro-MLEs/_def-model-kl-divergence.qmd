@@ -2,7 +2,7 @@
 #### Kullback--Leibler divergence between two parameter values
 
 Let $\vX$ be a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) random vector with
-[density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\p(\vx \mid \param)$
+[density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\p(\vx \given \param)$
 for a scalar parameter $\param$,
 and let $\param_0$ be the true parameter value.
 The
@@ -13,7 +13,7 @@ As a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) 
 
 $$
 \kldivf{\param_0}{\param}
-\eqdef \Expp_{\param_0}\sb{\log \frac{\p(\vX \mid \param_0)}{\p(\vX \mid \param)}}.
+\eqdef \Expp_{\param_0}\sb{\log \frac{\p(\vX \given \param_0)}{\p(\vX \given \param)}}.
 $$
 
 :::

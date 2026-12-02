@@ -34,6 +34,6 @@ but the width of the prediction interval shrinks only to $2 z_{1 - \siglevel/2} 
 more data pins down $\mean$,
 but cannot remove the randomness of the new observations.
 The same contrast holds in regression,
-between a confidence interval for the conditional mean $\E{Y \mid X = x}$
+between a confidence interval for the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation-function) $\condE{Y}{X = x}$
 and a prediction interval for a new outcome $Y$ at $X = x$.
 :::

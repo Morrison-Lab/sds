@@ -23,9 +23,9 @@ with the [probability](https://morrison-lab.github.io/pds/probability-basics.htm
 $$
 \ba
 \text{PPV}
-&\eqdef \Pr(D \mid \posclass)
+&\eqdef \condPr{D}{\posclass}
 && \text{(definition of PPV)} \\
-&= \frac{\Pr(\posclass \mid D) \cd \Pr(D)}{\Pr(\posclass)}
+&= \frac{\condPr{\posclass}{D} \cd \Pr(D)}{\Pr(\posclass)}
 && \text{(Bayes' theorem)} \\
 &= \frac{\text{sens} \cd \Pr(D)}{\Pr(\posclass)}
 && \text{(definition of sensitivity)} \\

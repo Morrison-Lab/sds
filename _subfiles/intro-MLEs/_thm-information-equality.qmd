@@ -7,12 +7,12 @@ and integration over the data can be exchanged.
 Then the score has mean zero,
 and its variance is the expected information:
 
-$$\E{\score(\vX \mid \vparam)} = \mathbf{0}_{p \times 1}$$ {#eq-score-mean-zero}
+$$\E{\score(\vX \given \vparam)} = \mathbf{0}_{p \times 1}$$ {#eq-score-mean-zero}
 
 $$
 \ba
 \einf(\vparam)
-&= \Covf{\score(\vX \mid \vparam)}\\
+&= \Covf{\score(\vX \given \vparam)}\\
 &= \E{\score \tp{\score}}
 \ea
 $$ {#eq-information-equality}
@@ -21,7 +21,7 @@ $$ {#eq-information-equality}
 
 ::: proof
 We give the proof for a scalar $\param$ and a continuous $\vX$ with density
-$\p(\vx \mid \param)$;
+$\p(\vx \given \param)$;
 the vector case applies the same steps to each pair of entries,
 and a discrete $\vX$ replaces integrals with sums.
 

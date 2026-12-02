@@ -1,7 +1,7 @@
 :::{#thm-score-mean-zero}
 #### Mean of the score
 
-Let $\vX$ be a continuous random vector with density $\p(\vx \mid \param)$
+Let $\vX$ be a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) [random vector](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\p(\vx \given \param)$
 for a scalar parameter $\param$.
 Suppose the set of possible data values does not depend on $\param$,
 and the order of differentiation with respect to $\param$

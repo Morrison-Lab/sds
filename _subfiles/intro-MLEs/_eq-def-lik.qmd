@@ -1,8 +1,8 @@
 $$
 \begin{aligned}
-\Lik(\param) &\eqdef \p(\vX = \vx \mid \Param = \param)
+\Lik(\param) &\eqdef \p(\vX = \vx \given \Param = \param)
 && \text{(definition of the likelihood)}\\
-&= \p(X_1 = x_1, \ldots, X_n = x_n \mid \Param = \param)
+&= \p(X_1 = x_1, \ldots, X_n = x_n \given \Param = \param)
 && \text{(write $\vX = \vx$ componentwise)}
 \end{aligned}
 $$

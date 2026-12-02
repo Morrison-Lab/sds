@@ -1,12 +1,12 @@
 :::{#lem-deriv-log-density}
 #### Derivative of a density through its logarithm
 
-Let $\p(\vx \mid \param)$ be a density
+Let $\p(\vx \given \param)$ be a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf)
 that is positive and differentiable in a scalar parameter $\param$.
 Then its derivative with respect to $\param$
 is the derivative of its logarithm times the density:
 
-$$\deriv{\param}\p(\vx \mid \param) = \paren{\deriv{\param} \log \p(\vx \mid \param)} \p(\vx \mid \param)$$
+$$\deriv{\param}\p(\vx \given \param) = \paren{\deriv{\param} \log \p(\vx \given \param)} \p(\vx \given \param)$$
 
 :::
 
