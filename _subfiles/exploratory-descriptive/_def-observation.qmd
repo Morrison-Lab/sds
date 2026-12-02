@@ -8,5 +8,5 @@ that gives the values of a study's variables
 on one unit [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice)
 from a [population](#def-population).
 
-Source: @CaseBerg01 [sec. 5.1].
+Source: @CaseBerg01 [Section 5.1].
 :::
