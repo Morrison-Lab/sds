@@ -1,0 +1,11 @@
+::: {#rem-observation-observed-value}
+#### Observation and observed value
+
+An [observation](#def-observation) is random:
+its value depends on which unit the [random choice](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) picks.
+The values recorded on the unit that the study actually picked
+are the observation's [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization),
+also called its [realization](https://morrison-lab.github.io/pds/random-variables.html#def-realization).
+An upper-case letter, such as $X_i$, denotes an observation,
+and the matching lower-case letter, such as $x_i$, denotes its observed value.
+:::

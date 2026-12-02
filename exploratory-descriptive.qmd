@@ -59,6 +59,10 @@ format:
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/exploratory-descriptive/_rem-observation-observed-value.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/exploratory-descriptive/_exm-observation-wcgs.qmd >}}
 
 {{< slidebreak >}}
