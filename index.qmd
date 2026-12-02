@@ -118,6 +118,8 @@ For graduate mathematical statistics: <!-- check-term-links: allow: "statistics"
 
 - @bickel2015mathematical,
   which develops [estimation](estimation.qmd#def-estimator), testing, and decision theory at the graduate level;
+- @bickel2015mathematicalII,
+  the second volume of the same text;
 - @CaseBerg01,
   a graduate text on [statistical inference](inference.qmd#def-inference);
 - @rice2007mathematical,
