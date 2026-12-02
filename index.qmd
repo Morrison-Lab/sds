@@ -98,17 +98,17 @@ that cover the same inference topics at a more mathematical level:
 
 For computer scientists and data scientists:
 
-- @baron2019probability, which pairs probability with statistics and Monte Carlo methods in R and Python;
+- @baron2019probability, which pairs [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) with statistics and Monte Carlo methods in R and Python <!-- check-term-links: allow: "statistics" names the subject, which has no definition page -->;
 - @forsyth2018probability, which emphasizes data representation, exploratory plots, inference, and machine learning tools;
-- @johnson2003probability, a gentle-paced text with simulation and discrete decision theory;
-- @wasserman2004all, a concise graduate-level course in statistical inference;
-- @bruce2020practical, a practical survey of exploratory analysis, sampling, experiments, regression, and classification;
+- @johnson2003probability, a gentle-paced text with simulation and discrete decision theory <!-- check-term-links: allow: "discrete" modifies decision theory, not a variable -->;
+- @wasserman2004all, a concise graduate-level course in [statistical inference](inference.qmd#def-inference);
+- @bruce2020practical, a practical survey of exploratory analysis, sampling, experiments, regression, and [classification](classification.qmd#def-classification);
 - @downey2025think, a free online text that teaches exploratory analysis and inference with Python simulation;
 - @efron2016computer, which surveys modern computer-age methods from the bootstrap to large-scale testing.
 
 For graduate mathematical statistics:
 
-- @bickel2015mathematical, which develops estimation, testing, and decision theory at the graduate level;
+- @bickel2015mathematical, which develops [estimation](estimation.qmd#def-estimator), testing, and decision theory at the graduate level;
 - @CaseBerg01, a graduate text on statistical inference;
 - @rice2007mathematical, an upper-division text on mathematical statistics and data analysis.
 
