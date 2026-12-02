@@ -45,6 +45,9 @@ exclude = [
   # The free PDF page of The Elements of Statistical Learning times out from CI runners
   # (every run on 2026-11-06, sds#544), although it answers 200 in under a second elsewhere
   "https://hastie.su.domains/ElemStatLearn/",
+  # YouTube refuses CI runners' requests with an HTTP/2 protocol error on some runs
+  # (sds#663 on 2026-12-02; mds and pds made the same exclusion); the links work in a browser.
+  "^https?://(www\\.)?youtube\\.com/",
 ]
 
 # `sds` is a symlink to the repository root, so include paths read
