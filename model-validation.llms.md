@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02 00:16:13 (PST)
+Last modified: 2026-12-02 01:23:10 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -269,7 +269,7 @@ Last modified: 2026-12-02 00:16:13 (PST)
 
 > **NOTE:**
 >
-> *Remark 4* (The noise depends on which covariates it is conditional on). The [covariate](#def-covariate) $X$ in the definition of the [noise](#def-noise) can be a vector of several covariates. The noise is defined only once the covariates in $X$ are chosen. Adding a covariate to $X$ can change the [mean function](#def-mean-function) $\mu$, and with it the noise of the same [observation](exploratory-descriptive.llms.md#def-observation).
+> *Remark 4* (The noise depends on which covariates it is conditional on). The [covariate](#def-covariate) $X$ in the definition of the [noise](#def-noise) can be a vector of several covariates. The noise is defined only once the covariates in $X$ are chosen. Adding a covariate to $X$ can change the [mean function](#def-mean-function) $\mu$, and with it the noise of the same [observation](exploratory-descriptive.llms.md#def-observation). With no covariates, the mean function is the [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function) ${\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$, and the noise is the [marginal noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) $Y- {\mathbb{E}\mathopen{}\left[Y\right]\mathclose{}}$.
 
 > **NOTE:**
 >
