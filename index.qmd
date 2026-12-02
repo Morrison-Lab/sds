@@ -94,37 +94,6 @@ that cover the same inference topics at a more mathematical level:
 - **STATS 305B**, [*Methods for Applied Statistics*](https://web.stanford.edu/class/stats305b/)
   (Jonathan Taylor): contingency tables, logistic regression and generalized linear models.
 
-# Textbooks and companion notes {.unnumbered}
-
-For computer scientists and data scientists:
-
-- @baron2019probability,
-  which pairs [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability)
-  with statistics and Monte Carlo methods in R and Python <!-- check-term-links: allow: "statistics" names the subject, which has no definition page -->;
-- @forsyth2018probability,
-  which emphasizes data representation, exploratory plots, inference, and machine learning tools;
-- @johnson2003probability,
-  a text with simulation and discrete decision theory <!-- check-term-links: allow: "discrete" modifies decision theory, not a variable -->;
-- @wasserman2004all,
-  a concise course in [statistical inference](inference.qmd#def-inference);
-- @bruce2020practical,
-  a practical survey of exploratory analysis, sampling, experiments, regression, and [classification](classification.qmd#def-classification);
-- @downey2025think,
-  a free online text that teaches exploratory analysis and inference with Python simulation;
-- @efron2016computer,
-  which surveys modern computer-age methods from the bootstrap to large-scale testing.
-
-For graduate mathematical statistics: <!-- check-term-links: allow: "statistics" names the subject, which has no definition page -->
-
-- @bickel2015mathematical,
-  which develops [estimation](estimation.qmd#def-estimator), testing, and decision theory at the graduate level;
-- @bickel2015mathematicalII,
-  the second volume of the same text;
-- @CaseBerg01,
-  a graduate text on [statistical inference](inference.qmd#def-inference);
-- @rice2007mathematical,
-  an upper-division text on mathematical statistics and data analysis <!-- check-term-links: allow: "statistics" names the subject, which has no definition page -->.
-
 # Origin
 
 These notes began as the statistics appendices of
@@ -177,8 +146,3 @@ through an `sds` symlink that points at the repository root.
 Quarto resolves `@id` cross-references only within one rendered page,
 so a host site that links to a result here
 uses an explicit link, such as `[text](estimation.qmd#def-bias)`.
-
-# References {.unnumbered}
-
-::: {#refs}
-:::
