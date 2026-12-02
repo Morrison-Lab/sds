@@ -1,0 +1,19 @@
+# Flags a sentence whose relation phrase ("proportional to", "approximately",
+# "at most", "less than", "equals") names a relation that the $$ display it
+# introduces does not show, and a result div title that does the same.
+# Diff-scoped and warn-only until more pull requests have run it
+# (Morrison-Lab/gha#2273).
+
+name: Check that prose names the relation its math shows
+
+on:
+  pull_request:
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-prose-math-relations.yml@v3
+    with:
+      macros-file: 'latex-macros/macros.qmd'
+      paths-ignore: '_extensions/**'
