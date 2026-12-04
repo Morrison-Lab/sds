@@ -1,0 +1,6 @@
+::: {#def-subpopulation}
+#### Subpopulation
+
+A **subpopulation** of a population (@def-population)
+is a [subset](https://morrison-lab.github.io/mcs/sets.html#def-subset) of the population's units.
+:::

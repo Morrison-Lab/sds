@@ -1,0 +1,15 @@
+::: {#fig-bar-smoke-subpopulation}
+
+```{r}
+#| fig-alt: "Bar chart of the number of men in the WCGS sample by smoking status at recruitment; the Yes bar counts the sample's members of the smokers subpopulation."
+wcgs |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = smoke) +
+  ggplot2::geom_bar(fill = "steelblue") +
+  ggplot2::labs(x = "Current smoker", y = "Number of men")
+```
+
+Number of men in the WCGS sample by smoking status;
+the "Yes" bar counts the smokers subpopulation's members in the sample
+
+:::
