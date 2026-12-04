@@ -33,6 +33,11 @@ jobs:
       # and Rothman et al. (2021), Modern Epidemiology, a Wolters Kluwer
       # textbook with no DOI (only an ISBN),
       # and Hoffman and Gelman (2014), an article in JMLR, which assigns no DOIs.
+      # Downey (2025), Think Stats, and Bruce et al. (2020), Practical
+      # Statistics for Data Scientists, are O'Reilly books with no DOI.
+      # Johnson (2003) has a Wiley DOI, 10.1002/9781118165836, but its
+      # CrossRef record gives the year as 1997, which the checker flags,
+      # so the entry links the publisher's page instead.
       # Move a key out of this list when a DOI is found and verified
       # against CrossRef.
       exclude-keys: >-
@@ -42,4 +47,5 @@ jobs:
         statrethink2e van2018flexible geron2017hands holm1979simple
         phipson2010permutation rao1945information cramer1946mathematical
         rice2007mathematical akaike1974new me4 hoffman2014nuts
-        evans2010probability silver2012signal
+        evans2010probability downey2025think bruce2020practical
+        johnson2003probability silver2012signal
