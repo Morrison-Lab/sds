@@ -226,6 +226,10 @@ format:
 {{< include sds/_subfiles/bayesian-inference/_note-dic-caveats.qmd >}}
 
 
+# Further reading {#sec-mcmc-reading}
+
+{{< include sds/_subfiles/bayesian-inference/_prose-mcmc-reading.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

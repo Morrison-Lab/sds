@@ -19,6 +19,15 @@ The following resources cover Bayesian inference in more depth.
 - [BAX 442](https://catalog.ucdavis.edu/search/?q=BAX+442):
   "Advanced Statistics"
 
+### Western Washington University courses
+
+- [MATH 457, Bayesian Statistics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165979)
+  covers [prior and posterior distributions](bayesian-inference.qmd#def-posterior),
+  [conjugate priors](bayesian-inference.qmd#def-conjugate-prior),
+  summarizing the posterior and making predictions,
+  [hierarchical models](bayesian-inference.qmd#def-hierarchical-model) and linear regression models,
+  and Monte Carlo methods, including [Gibbs sampling](mcmc.qmd#def-gibbs-sampler).
+
 ### Books
 
 - @rossbayes, a free online textbook

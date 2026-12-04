@@ -1,0 +1,10 @@
+Courses at Western Washington University:
+
+- [MATH 457, Bayesian Statistics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165979)
+  covers Monte Carlo methods for Bayesian inference,
+  including [Gibbs sampling](mcmc.qmd#def-gibbs-sampler).
+- [MATH 458, Stochastic Processes](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165980)
+  covers random walks,
+  [Markov chains](mcmc.qmd#def-markov-chain),
+  Poisson processes,
+  and Brownian motion.
