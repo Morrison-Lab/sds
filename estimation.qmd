@@ -305,6 +305,29 @@ Evans and Rosenthal's free textbook [@evans2010probability] covers [statistical 
 and [likelihood](intro-MLEs.qmd#def-lik) inference in Chapter 6.
 :::
 
+Texts for computer scientists and data scientists:
+
+- @baron2019probability,
+  with Monte Carlo methods in R and Python;
+- @forsyth2018probability,
+  with data representation, exploratory plots, and machine learning tools;
+- @johnson2003probability,
+  with simulation and decision theory;
+- @wasserman2004all,
+  a concise course in [statistical inference](inference.qmd#def-inference);
+- @bruce2020practical,
+  a practical survey of exploratory analysis, sampling, experiments, regression, and [classification](classification.qmd#def-classification);
+- @downey2025think,
+  a free online text with Python simulation;
+- @efron2016computer,
+  a survey of modern computer-age methods, from the bootstrap to large-scale testing.
+
+Graduate texts on the mathematical theory of [estimation](#def-estimator) and testing:
+
+- @bickel2015mathematical and @bickel2015mathematicalII,
+  the two volumes of one text;
+- @CaseBerg01.
+
 
 # References {.unnumbered}
 
