@@ -3,7 +3,8 @@
 
 The **prediction error** of a [prediction](#def-prediction) $\fitted$
 (such as $\predvalf{x}$ or a fitted value $\fitted_\iobs$)
-of an observed outcome $y$ is the prediction minus the outcome:
+of an observed outcome $y$ <!-- check-term-links: allow: outcome here is a regression response, not the sample-space outcome of the mds definition -->
+is the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) of the prediction from the outcome: <!-- check-term-links: allow: outcome here is a regression response, not the sample-space outcome of the mds definition -->
 
 $$\prederr \eqdef \fitted - y.$$
 :::
