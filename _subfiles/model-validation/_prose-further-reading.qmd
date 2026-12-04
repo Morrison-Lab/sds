@@ -7,3 +7,9 @@ and @hastie2009elements [sec.\ 7.10].
 A PDF of each book can be downloaded at no cost from the authors' webpages:
 [*An Introduction to Statistical Learning*](https://www.statlearning.com/) and
 [*The Elements of Statistical Learning*](https://hastie.su.domains/ElemStatLearn/).
+
+@silver2012signal, a book for a general audience,
+compares forecasts across many fields,
+and shows how a forecast
+that follows the [noise](#def-noise) in past [data](#def-data-set)
+[predicts](prediction.qmd#def-prediction) new [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) badly.
