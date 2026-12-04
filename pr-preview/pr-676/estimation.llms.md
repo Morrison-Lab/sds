@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02 15:08:21 (PST)
+Last modified: 2026-12-03 17:45:45 (PST)
 
 # 1 Scientific models
 
@@ -883,7 +883,7 @@ M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of unc
 
 \[19\]
 
-M. Baron, *Probability and statistics for computer scientists*, 3rd ed. Chapman and Hall/CRC, 2019. Available: <https://www.routledge.com/Probability-and-Statistics-for-Computer-Scientists/Baron/p/book/9781138044487>
+M. Baron, *Probability and statistics for computer scientists*, 3rd ed. Chapman and Hall/CRC, 2019. doi: [10.1201/9781315172286](https://doi.org/10.1201/9781315172286).
 
 \[20\]
 
@@ -891,7 +891,7 @@ D. Forsyth, *Probability and statistics for computer science*. Springer, 2018. d
 
 \[21\]
 
-J. L. Johnson, *Probability and statistics for computer science*. Wiley-Interscience, 2003.
+J. L. Johnson, *Probability and statistics for computer science*. Wiley-Interscience, 2003. Available: <https://www.wiley.com/en-us/Probability+and+Statistics+for+Computer+Science-p-9780471326724>
 
 \[22\]
 
@@ -899,7 +899,7 @@ L. Wasserman, *All of statistics: A concise course in statistical inference*. Sp
 
 \[23\]
 
-P. Bruce, A. Bruce, and P. Gedeck, *Practical statistics for data scientists: 50+ essential concepts using R and Python*, 2nd ed. O’Reilly Media, 2020.
+P. Bruce, A. Bruce, and P. Gedeck, *Practical statistics for data scientists: 50+ essential concepts using R and Python*, 2nd ed. O’Reilly Media, 2020. Available: <https://www.oreilly.com/library/view/practical-statistics-for/9781492072935/>
 
 \[24\]
 
@@ -911,10 +911,10 @@ B. Efron and T. Hastie, *Computer age statistical inference: Algorithms, evidenc
 
 \[26\]
 
-P. J. Bickel and K. A. Doksum, *Mathematical statistics: Basic ideas and selected topics, volume I*, 2nd ed. Chapman and Hall/CRC, 2015. Available: <https://www.routledge.com/Mathematical-Statistics-Basic-Ideas-and-Selected-Topics-Volume-I-Second/Bickel-Doksum/p/book/9781498723800>
+P. J. Bickel and K. A. Doksum, *Mathematical statistics: Basic ideas and selected topics, volume I*, 2nd ed. Chapman and Hall/CRC, 2015. doi: [10.1201/b18312](https://doi.org/10.1201/b18312).
 
 \[27\]
 
-P. J. Bickel and K. A. Doksum, *Mathematical statistics: Basic ideas and selected topics, volume II*. Chapman and Hall/CRC, 2015. Available: <https://www.routledge.com/Mathematical-Statistics-Basic-Ideas-and-Selected-Topics-Volume-II/Bickel-Doksum/p/book/9781498722681>
+P. J. Bickel and K. A. Doksum, *Mathematical statistics: Basic ideas and selected topics, volume II*. Chapman and Hall/CRC, 2015. doi: [10.1201/b19822](https://doi.org/10.1201/b19822).
 
 Back to top
