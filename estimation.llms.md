@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 22:50:39 (PST)
+Last modified: 2026-12-03 23:47:57 (PST)
 
 # 1 Scientific models
 
@@ -776,6 +776,21 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 >
 > Evans and Rosenthal’s free textbook [\[18\]](#ref-evans2010probability) covers [statistical inference](inference.llms.md#def-inference) in Chapter 5 and [likelihood](intro-MLEs.llms.md#def-lik) inference in Chapter 6.
 
+Texts for computer scientists and data scientists:
+
+- Baron [\[19\]](#ref-baron2019probability), with Monte Carlo methods in R and Python;
+- Forsyth [\[20\]](#ref-forsyth2018probability), with data representation, exploratory plots, and machine learning tools;
+- Johnson [\[21\]](#ref-johnson2003probability), with simulation and decision theory;
+- Wasserman [\[22\]](#ref-wasserman2004all), a concise course in [statistical inference](inference.llms.md#def-inference);
+- Bruce et al. [\[23\]](#ref-bruce2020practical), a practical survey of exploratory analysis, sampling, experiments, regression, and [classification](classification.llms.md#def-classification);
+- Downey [\[24\]](#ref-downey2025think), a free online text with Python simulation;
+- Efron and Hastie [\[25\]](#ref-efron2016computer), a survey of modern computer-age methods, from the bootstrap to large-scale testing.
+
+Graduate texts on the mathematical theory of [estimation](#def-estimator) and testing:
+
+- Bickel and Doksum [\[26\]](#ref-bickel2015mathematical) and Bickel and Doksum [\[27\]](#ref-bickel2015mathematicalII), the two volumes of one text;
+- 1.  
+
 # Definitions on this page
 
 - [Definition 1 (Scientific models)](#def-scientific-model)
@@ -865,5 +880,41 @@ Wikipedia contributors, “Standard error — Wikipedia, the free encyclopedia.�
 \[18\]
 
 M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
+
+\[19\]
+
+M. Baron, *Probability and statistics for computer scientists*, 3rd ed. Chapman and Hall/CRC, 2019. doi: [10.1201/9781315172286](https://doi.org/10.1201/9781315172286).
+
+\[20\]
+
+D. Forsyth, *Probability and statistics for computer science*. Springer, 2018. doi: [10.1007/978-3-319-64410-3](https://doi.org/10.1007/978-3-319-64410-3).
+
+\[21\]
+
+J. L. Johnson, *Probability and statistics for computer science*. Wiley-Interscience, 2003. Available: <https://www.wiley.com/en-us/Probability+and+Statistics+for+Computer+Science-p-9780471326724>
+
+\[22\]
+
+L. Wasserman, *All of statistics: A concise course in statistical inference*. Springer, 2004. doi: [10.1007/978-0-387-21736-9](https://doi.org/10.1007/978-0-387-21736-9).
+
+\[23\]
+
+P. Bruce, A. Bruce, and P. Gedeck, *Practical statistics for data scientists: 50+ essential concepts using R and Python*, 2nd ed. O’Reilly Media, 2020. Available: <https://www.oreilly.com/library/view/practical-statistics-for/9781492072935/>
+
+\[24\]
+
+A. B. Downey, *Think stats: Exploratory data analysis*, 3rd ed. O’Reilly Media, 2025. Available: <https://allendowney.github.io/ThinkStats/>
+
+\[25\]
+
+B. Efron and T. Hastie, *Computer age statistical inference: Algorithms, evidence, and data science*. Cambridge University Press, 2016. doi: [10.1017/CBO9781316576533](https://doi.org/10.1017/CBO9781316576533).
+
+\[26\]
+
+P. J. Bickel and K. A. Doksum, *Mathematical statistics: Basic ideas and selected topics, volume I*, 2nd ed. Chapman and Hall/CRC, 2015. doi: [10.1201/b18312](https://doi.org/10.1201/b18312).
+
+\[27\]
+
+P. J. Bickel and K. A. Doksum, *Mathematical statistics: Basic ideas and selected topics, volume II*. Chapman and Hall/CRC, 2015. doi: [10.1201/b19822](https://doi.org/10.1201/b19822).
 
 Back to top
