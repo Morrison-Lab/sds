@@ -8,8 +8,7 @@
 wcgs |>
   ggplot2::ggplot() +
   ggplot2::aes(x = smoke) +
-  ggplot2::geom_bar(fill = "steelblue") +
-  ggplot2::labs(x = "Current smoker", y = "Number of men")
+  ggplot2::geom_bar(fill = "steelblue")
 ```
 
 Number of men in the WCGS [sample](#def-sample) by smoking status;
