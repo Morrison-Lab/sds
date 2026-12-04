@@ -34,6 +34,16 @@
    "url": "https://morrison-lab.github.io/mcs/sets.html#def-closed-interval"
   },
   {
+   "id": "mcs/sets#def-subset",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-subset",
+   "kind": "def",
+   "title": "subset",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/sets.html#def-subset"
+  },
+  {
    "id": "mds/algebra-basics#def-square",
    "site": "mds",
    "page": "algebra-basics",
@@ -2511,6 +2521,15 @@
    "div": "def-standardization",
    "kind": "def",
    "title": "Standardization (z-scoring, standard scaling)",
+   "external": false
+  },
+  {
+   "id": "sds/exploratory-descriptive#def-subpopulation",
+   "site": "sds",
+   "page": "exploratory-descriptive",
+   "div": "def-subpopulation",
+   "kind": "def",
+   "title": "Subpopulation",
    "external": false
   },
   {
@@ -6317,6 +6336,14 @@
   [
    "sds/exploratory-descriptive#def-standardization",
    "sds/exploratory-descriptive#def-sample-sd"
+  ],
+  [
+   "sds/exploratory-descriptive#def-subpopulation",
+   "mcs/sets#def-subset"
+  ],
+  [
+   "sds/exploratory-descriptive#def-subpopulation",
+   "sds/exploratory-descriptive#def-population"
   ],
   [
    "sds/exploratory-descriptive#thm-standardized-mean-sd",

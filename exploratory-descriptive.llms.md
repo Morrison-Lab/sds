@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 11:30:35 (PST)
+Last modified: 2026-12-04 14:21:47 (PST)
 
 # 1 Introduction
 
@@ -215,11 +215,34 @@ dplyr::glimpse(wcgs)
 
 > **NOTE:**
 >
-> **Definition 6 (Population parameter)** A **population parameter** is a number computed from the population distribution ([Definition 2](#def-population-distribution)), such as its [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+> **Definition 6 (Subpopulation)** A **subpopulation** of a [population](#def-population) is a [subset](https://morrison-lab.github.io/mcs/sets.html#def-subset) of the population’s units.
 
 > **NOTE:**
 >
-> **Example 3 (A population parameter in the WCGS)** In [Example 2](#exm-population-sample-wcgs), the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of cholesterol is a [population parameter](#def-population-parameter). It describes all the men in the study’s population ([Definition 1](#def-population)). We know only the mean cholesterol of the sample ([Definition 4](#def-sample)) of the `wcgs` data, 226.4 mg/dL.
+> **Example 3 (Smokers in the WCGS)** The men in the WCGS [population](#def-population) of [Example 2](#exm-population-sample-wcgs) who smoked when they were recruited form a [subpopulation](#def-subpopulation). The `wcgs` [sample](#def-sample) holds 1502 of those smokers, out of its 3154 men, as [Figure 1](#fig-bar-smoke-subpopulation) shows.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > wcgs |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = smoke) +
+> >   ggplot2::geom_bar(fill = "steelblue")
+> > ```
+> >
+> > [![Bar chart of the number of men in the WCGS sample by smoking status at recruitment; the Yes bar counts the sample's members of the smokers subpopulation.](exploratory-descriptive_files/figure-html/unnamed-chunk-1-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-1-1.png "Figure 1: Number of men in the WCGS sample by smoking status; the “Yes” bar counts the members of the smokers subpopulation in the sample")
+> >
+> > Figure 1: Number of men in the WCGS [sample](#def-sample) by smoking status; the “Yes” bar counts the members of the smokers [subpopulation](#def-subpopulation) in the sample
+
+> **NOTE:**
+>
+> **Definition 7 (Population parameter)** A **population parameter** is a number computed from the population distribution ([Definition 2](#def-population-distribution)), such as its [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+
+> **NOTE:**
+>
+> **Example 4 (A population parameter in the WCGS)** In [Example 2](#exm-population-sample-wcgs), the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of cholesterol is a [population parameter](#def-population-parameter). It describes all the men in the study’s population ([Definition 1](#def-population)). We know only the mean cholesterol of the sample ([Definition 4](#def-sample)) of the `wcgs` data, 226.4 mg/dL.
 
 > **NOTE:**
 >
@@ -231,13 +254,13 @@ dplyr::glimpse(wcgs)
 
 > **NOTE:**
 >
-> **Definition 7 (Sample mean)** The **sample mean** of $n$ observations $x_1, \ldots, x_n$ is:
+> **Definition 8 (Sample mean)** The **sample mean** of $n$ observations $x_1, \ldots, x_n$ is:
 >
 > $${\bar{x}}\stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nx_i$$
 
 > **NOTE:**
 >
-> **Example 4 (Sample mean cholesterol in the WCGS)** Total cholesterol (`chol`) is missing for 12 of the 3154 WCGS participants. The sample mean of the remaining 3142 values is:
+> **Example 5 (Sample mean cholesterol in the WCGS)** Total cholesterol (`chol`) is missing for 12 of the 3154 WCGS participants. The sample mean of the remaining 3142 values is:
 >
 > ``` downlit
 > mean(wcgs$chol, na.rm = TRUE)
@@ -246,11 +269,11 @@ dplyr::glimpse(wcgs)
 
 > **NOTE:**
 >
-> **Example 5 (Sample mean versus population mean of cholesterol)** The [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of cholesterol is the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the population distribution ([Definition 2](#def-population-distribution)). It is a fixed number that we do not know. The sample mean ([Definition 7](#def-sample-mean)) of the `wcgs` data, 226.4 mg/dL, is computed from the observed data. A different [sample](#def-sample) from the same [population](#def-population) would give a different sample mean, while the population mean would not change.
+> **Example 6 (Sample mean versus population mean of cholesterol)** The [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of cholesterol is the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the population distribution ([Definition 2](#def-population-distribution)). It is a fixed number that we do not know. The sample mean ([Definition 8](#def-sample-mean)) of the `wcgs` data, 226.4 mg/dL, is computed from the observed data. A different [sample](#def-sample) from the same [population](#def-population) would give a different sample mean, while the population mean would not change.
 
 > **NOTE:**
 >
-> **Definition 8 (Sample median)** The **sample median** is the middle value when the observations are sorted in increasing order. In terms of the [order statistics](nonparametric-models.llms.md#def-order-statistics) $x_{(1)} \le \cdots \le x_{(n)}$:
+> **Definition 9 (Sample median)** The **sample median** is the middle value when the observations are sorted in increasing order. In terms of the [order statistics](nonparametric-models.llms.md#def-order-statistics) $x_{(1)} \le \cdots \le x_{(n)}$:
 >
 > - if $n$ is odd, the median is $x_{((n+1)/2)}$;
 > - if $n$ is even, the median is $\frac{1}{2}\mathopen{}\left(x_{(n/2)} + x_{(n/2 + 1)}\right)\mathclose{}$.
@@ -259,20 +282,20 @@ dplyr::glimpse(wcgs)
 
 > **NOTE:**
 >
-> **Example 6 (Median cholesterol in the WCGS)**  
+> **Example 7 (Median cholesterol in the WCGS)**  
 >
 > ``` downlit
 > median(wcgs$chol, na.rm = TRUE)
 > #> [1] 223
 > ```
 >
-> The median cholesterol is a little lower than the sample mean ([Example 4](#exm-sample-mean)). Cholesterol has a longer right tail than left tail (the maximum is 645 mg/dL), and the large values in that tail pull the sample mean upward but barely change which value is in the middle. A median is less sensitive to extreme values than a sample mean.
+> The median cholesterol is a little lower than the sample mean ([Example 5](#exm-sample-mean)). Cholesterol has a longer right tail than left tail (the maximum is 645 mg/dL), and the large values in that tail pull the sample mean upward but barely change which value is in the middle. A median is less sensitive to extreme values than a sample mean.
 
 ## 2.2 Measures of spread
 
 > **NOTE:**
 >
-> **Definition 9 (Sample variance)** The **sample variance** of $n \ge 2$ observations is:
+> **Definition 10 (Sample variance)** The **sample variance** of $n \ge 2$ observations is:
 >
 > $$s^2 \stackrel{\text{def}}{=}\frac{1}{n-1} \sum_{i=1}^n(x_i- {\bar{x}})^2$$
 >
@@ -280,7 +303,7 @@ dplyr::glimpse(wcgs)
 
 > **NOTE:**
 >
-> **Definition 10 (Sample standard deviation)** The **sample standard deviation** is the square root of the [sample variance](#def-sample-variance):
+> **Definition 11 (Sample standard deviation)** The **sample standard deviation** is the square root of the [sample variance](#def-sample-variance):
 >
 > $$s \stackrel{\text{def}}{=}\sqrt{s^2}$$
 >
@@ -292,7 +315,7 @@ dplyr::glimpse(wcgs)
 
 > **NOTE:**
 >
-> **Example 7 (Variance and standard deviation of cholesterol in the WCGS)**  
+> **Example 8 (Variance and standard deviation of cholesterol in the WCGS)**  
 >
 > ``` downlit
 > var(wcgs$chol, na.rm = TRUE)
@@ -305,7 +328,7 @@ dplyr::glimpse(wcgs)
 
 > **NOTE:**
 >
-> **Definition 11 (Quartiles (first quartile, third quartile, 25th percentile, 75th percentile))** The **quartiles** are the **first quartile** $Q_1$ and the **third quartile** $Q_3$, the sample 0.25 and 0.75 quantiles ([sample quantile](nonparametric-models.llms.md#def-sample-quantile)). The first quartile is also called the **25th percentile**, and the third quartile is also called the **75th percentile**.
+> **Definition 12 (Quartiles (first quartile, third quartile, 25th percentile, 75th percentile))** The **quartiles** are the **first quartile** $Q_1$ and the **third quartile** $Q_3$, the sample 0.25 and 0.75 quantiles ([sample quantile](nonparametric-models.llms.md#def-sample-quantile)). The first quartile is also called the **25th percentile**, and the third quartile is also called the **75th percentile**.
 >
 > Source: Wikipedia contributors [\[9\]](#ref-wikipedia_quartile).
 
@@ -315,7 +338,7 @@ dplyr::glimpse(wcgs)
 
 > **NOTE:**
 >
-> **Definition 12 (Interquartile range)** The **interquartile range** (IQR) is the difference between the third and first [quartiles](#def-quartiles):
+> **Definition 13 (Interquartile range)** The **interquartile range** (IQR) is the difference between the third and first [quartiles](#def-quartiles):
 >
 > $$\text{IQR} \stackrel{\text{def}}{=}Q_3 - Q_1$$
 >
@@ -323,7 +346,7 @@ dplyr::glimpse(wcgs)
 
 > **NOTE:**
 >
-> **Example 8 (Quartiles and IQR of cholesterol in the WCGS)**  
+> **Example 9 (Quartiles and IQR of cholesterol in the WCGS)**  
 >
 > ``` downlit
 > quantile(wcgs$chol, probs = c(0.25, 0.75), na.rm = TRUE, type = 1)
@@ -337,7 +360,7 @@ dplyr::glimpse(wcgs)
 
 ## 2.3 Summary statistics in R
 
-The [`summary()`](https://rdrr.io/r/base/summary.html) function reports the minimum, quartiles, mean, maximum, and number of missing values in one call; its quartiles use R’s default interpolating quantile rule (`type = 7`), so they can differ slightly from [Definition 11](#def-quartiles):
+The [`summary()`](https://rdrr.io/r/base/summary.html) function reports the minimum, quartiles, mean, maximum, and number of missing values in one call; its quartiles use R’s default interpolating quantile rule (`type = 7`), so they can differ slightly from [Definition 12](#def-quartiles):
 
 ``` downlit
 summary(wcgs$chol)
@@ -378,7 +401,7 @@ For a formatted table of several variables at once, [`gtsummary::tbl_summary()`]
 
 > **NOTE:**
 >
-> **Definition 13 (Sample proportion)** For a binary variable with values coded 1 (“success”) and 0, the **sample proportion** of successes is:
+> **Definition 14 (Sample proportion)** For a binary variable with values coded 1 (“success”) and 0, the **sample proportion** of successes is:
 >
 > $$\hat{p} \stackrel{\text{def}}{=}\frac{k}{n}$$
 >
@@ -386,7 +409,7 @@ For a formatted table of several variables at once, [`gtsummary::tbl_summary()`]
 
 > **NOTE:**
 >
-> **Example 9 (Proportion of WCGS participants with a CHD event)**  
+> **Example 10 (Proportion of WCGS participants with a CHD event)**  
 >
 > ``` downlit
 > table(wcgs$chd69)
@@ -428,13 +451,13 @@ Graphs can reveal features of a distribution that summary statistics miss, such 
 
 > **NOTE:**
 >
-> **Definition 14 (Histogram)** A **histogram** displays the distribution of a continuous variable by dividing the variable’s range into intervals and drawing a bar over each interval whose height is the number (or proportion) of observations in that interval.
+> **Definition 15 (Histogram)** A **histogram** displays the distribution of a continuous variable by dividing the variable’s range into intervals and drawing a bar over each interval whose height is the number (or proportion) of observations in that interval.
 >
 > Source: Wikipedia contributors [\[13\]](#ref-wikipedia_histogram).
 
 > **NOTE:**
 >
-> **Definition 15 (Bin)** A **bin** of a histogram is one of its intervals.
+> **Definition 16 (Bin)** A **bin** of a histogram is one of its intervals.
 
 > **NOTE:**
 >
@@ -448,17 +471,17 @@ Graphs can reveal features of a distribution that summary statistics miss, such 
 >   ggplot2::labs(x = "Cholesterol (mg/dL)", y = "Count")
 > ```
 >
-> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-8-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-8-1.png "Figure 1: Histogram of total cholesterol in the WCGS dataset")
+> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-9-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-9-1.png "Figure 2: Histogram of total cholesterol in the WCGS dataset")
 >
-> Figure 1: Histogram of total cholesterol in the WCGS dataset
+> Figure 2: Histogram of total cholesterol in the WCGS dataset
 
-[Figure 1](#fig-hist-chol) shows a single-peaked distribution with a longer right tail than left tail: 97% of the values lie between 150 and 350 mg/dL, but the largest value is 645 mg/dL.
+[Figure 2](#fig-hist-chol) shows a single-peaked distribution with a longer right tail than left tail: 97% of the values lie between 150 and 350 mg/dL, but the largest value is 645 mg/dL.
 
 ## 3.2 Density plots
 
 > **NOTE:**
 >
-> **Definition 16 (Density plot)** A **density plot** draws a smooth curve that estimates the probability density of a continuous variable, scaled so that the area under the curve is 1.
+> **Definition 17 (Density plot)** A **density plot** draws a smooth curve that estimates the probability density of a continuous variable, scaled so that the area under the curve is 1.
 >
 > Source: Wikipedia contributors [\[14\]](#ref-wikipedia_kernel_density_estimation).
 
@@ -474,15 +497,15 @@ Graphs can reveal features of a distribution that summary statistics miss, such 
 >   ggplot2::labs(x = "Cholesterol (mg/dL)", y = "Density")
 > ```
 >
-> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-9-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-9-1.png "Figure 2: Density plot of total cholesterol in the WCGS dataset")
+> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-10-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-10-1.png "Figure 3: Density plot of total cholesterol in the WCGS dataset")
 >
-> Figure 2: Density plot of total cholesterol in the WCGS dataset
+> Figure 3: Density plot of total cholesterol in the WCGS dataset
 
 ## 3.3 Box plots
 
 > **NOTE:**
 >
-> **Definition 17 (Box plot (box-and-whisker plot))** A **box plot** (or **box-and-whisker plot**) summarizes the distribution of a [continuous variable](data.llms.md#def-continuous-var):
+> **Definition 18 (Box plot (box-and-whisker plot))** A **box plot** (or **box-and-whisker plot**) summarizes the distribution of a [continuous variable](data.llms.md#def-continuous-var):
 >
 > - the box spans the first to the third [quartile](#def-quartiles), so its length is the [IQR](#def-IQR);
 > - a line inside the box marks the [median](#def-sample-median);
@@ -508,15 +531,15 @@ Graphs can reveal features of a distribution that summary statistics miss, such 
 >   ggplot2::theme(axis.text.x = ggplot2::element_blank())
 > ```
 >
-> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-10-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-10-1.png "Figure 3: Box plot of total cholesterol in the WCGS dataset")
+> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-11-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-11-1.png "Figure 4: Box plot of total cholesterol in the WCGS dataset")
 >
-> Figure 3: Box plot of total cholesterol in the WCGS dataset
+> Figure 4: Box plot of total cholesterol in the WCGS dataset
 
 ## 3.4 Bar charts
 
 > **NOTE:**
 >
-> **Definition 18 (Bar chart)** A **bar chart** displays the number or proportion of observations in each category of a categorical variable, as one bar per category.
+> **Definition 19 (Bar chart)** A **bar chart** displays the number or proportion of observations in each category of a categorical variable, as one bar per category.
 >
 > Source: Wikipedia contributors [\[16\]](#ref-wikipedia_bar_chart).
 
@@ -532,15 +555,15 @@ Graphs can reveal features of a distribution that summary statistics miss, such 
 >   ggplot2::labs(x = "Behavioral pattern", y = "Count")
 > ```
 >
-> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-11-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-11-1.png "Figure 4: Bar chart of behavioral pattern in the WCGS dataset")
+> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-12-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-12-1.png "Figure 5: Bar chart of behavioral pattern in the WCGS dataset")
 >
-> Figure 4: Bar chart of behavioral pattern in the WCGS dataset
+> Figure 5: Bar chart of behavioral pattern in the WCGS dataset
 
 ## 3.5 Normal quantile-quantile plots
 
 > **NOTE:**
 >
-> **Definition 19 (Normal quantile-quantile plot)** A **normal quantile-quantile (Q-Q) plot** plots the sorted observations ([order statistics](nonparametric-models.llms.md#def-order-statistics)) against the corresponding quantiles of a standard Gaussian distribution. If the variable is approximately Gaussian, the points fall close to a straight line.
+> **Definition 20 (Normal quantile-quantile plot)** A **normal quantile-quantile (Q-Q) plot** plots the sorted observations ([order statistics](nonparametric-models.llms.md#def-order-statistics)) against the corresponding quantiles of a standard Gaussian distribution. If the variable is approximately Gaussian, the points fall close to a straight line.
 >
 > Source: Wikipedia contributors [\[17\]](#ref-wikipedia_q_q_plot).
 
@@ -557,11 +580,11 @@ Graphs can reveal features of a distribution that summary statistics miss, such 
 >   ggplot2::labs(x = "Standard Gaussian quantiles", y = "Cholesterol (mg/dL)")
 > ```
 >
-> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-12-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-12-1.png "Figure 5: Normal Q-Q plot for total cholesterol in the WCGS dataset")
+> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-13-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-13-1.png "Figure 6: Normal Q-Q plot for total cholesterol in the WCGS dataset")
 >
-> Figure 5: Normal Q-Q plot for total cholesterol in the WCGS dataset
+> Figure 6: Normal Q-Q plot for total cholesterol in the WCGS dataset
 
-In [Figure 5](#fig-qq-chol), the points curve above the reference line at the right, which matches the long right tail in [Figure 1](#fig-hist-chol).
+In [Figure 6](#fig-qq-chol), the points curve above the reference line at the right, which matches the long right tail in [Figure 2](#fig-hist-chol).
 
 > **NOTE:**
 >
@@ -576,7 +599,7 @@ In [Figure 5](#fig-qq-chol), the points curve above the reference line at the r
 
 > **NOTE:**
 >
-> **Definition 20 (Scatter plot)** A **scatter plot** displays the joint distribution of two continuous variables by plotting each observation as a point, with one variable on each axis.
+> **Definition 21 (Scatter plot)** A **scatter plot** displays the joint distribution of two continuous variables by plotting each observation as a point, with one variable on each axis.
 >
 > Source: Wikipedia contributors [\[18\]](#ref-wikipedia_scatter_plot).
 
@@ -598,13 +621,13 @@ In [Figure 5](#fig-qq-chol), the points curve above the reference line at the r
 >   ggplot2::labs(x = "Systolic BP (mmHg)", y = "Cholesterol (mg/dL)")
 > ```
 >
-> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-13-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-13-1.png "Figure 6: Cholesterol versus systolic blood pressure in the WCGS dataset, with a least-squares line")
+> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-14-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-14-1.png "Figure 7: Cholesterol versus systolic blood pressure in the WCGS dataset, with a least-squares line")
 >
-> Figure 6: Cholesterol versus systolic blood pressure in the WCGS dataset, with a least-squares line
+> Figure 7: Cholesterol versus systolic blood pressure in the WCGS dataset, with a least-squares line
 
 > **NOTE:**
 >
-> **Definition 21 (Pearson correlation coefficient)** The **Pearson correlation coefficient** of $n$ paired observations $(x_1, y_1), \ldots, (x_n, y_n)$ is:
+> **Definition 22 (Pearson correlation coefficient)** The **Pearson correlation coefficient** of $n$ paired observations $(x_1, y_1), \ldots, (x_n, y_n)$ is:
 >
 > $$r \stackrel{\text{def}}{=}\frac{\sum_{i=1}^n(x_i- {\bar{x}})(y_i- {\bar{y}})}
 > {\sqrt{\sum_{i=1}^n(x_i- {\bar{x}})^2} \sqrt{\sum_{i=1}^n(y_i- {\bar{y}})^2}}$$
@@ -629,14 +652,14 @@ In [Figure 5](#fig-qq-chol), the points curve above the reference line at the r
 
 > **NOTE:**
 >
-> **Example 10 (Correlation between cholesterol and blood pressure in the WCGS)**  
+> **Example 11 (Correlation between cholesterol and blood pressure in the WCGS)**  
 >
 > ``` downlit
 > cor(wcgs$chol, wcgs$sbp, use = "complete.obs")
 > #> [1] 0.123061
 > ```
 >
-> The correlation is positive but small: cholesterol tends to be slightly higher in participants with higher systolic blood pressure, consistent with the shallow slope and wide scatter in [Figure 6](#fig-scatter-chol-sbp).
+> The correlation is positive but small: cholesterol tends to be slightly higher in participants with higher systolic blood pressure, consistent with the shallow slope and wide scatter in [Figure 7](#fig-scatter-chol-sbp).
 
 > **CAUTION:**
 >
@@ -648,7 +671,7 @@ In [Figure 5](#fig-qq-chol), the points curve above the reference line at the r
 
 ## 4.2 A continuous variable by a categorical variable
 
-Side-by-side [box plots](#def-boxplot) compare the distribution of a continuous variable across the groups defined by a categorical variable ([Figure 7](#fig-box-chol-by-smoke) and [Figure 8](#fig-box-chol-by-behpat)).
+Side-by-side [box plots](#def-boxplot) compare the distribution of a continuous variable across the groups defined by a categorical variable ([Figure 8](#fig-box-chol-by-smoke) and [Figure 9](#fig-box-chol-by-behpat)).
 
 > **NOTE:**
 >
@@ -663,9 +686,9 @@ Side-by-side [box plots](#def-boxplot) compare the distribution of a continuous 
 >   ggplot2::theme(legend.position = "none")
 > ```
 >
-> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-14-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-14-1.png "Figure 7: Box plots of cholesterol by smoking status in the WCGS dataset")
+> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-15-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-15-1.png "Figure 8: Box plots of cholesterol by smoking status in the WCGS dataset")
 >
-> Figure 7: Box plots of cholesterol by smoking status in the WCGS dataset
+> Figure 8: Box plots of cholesterol by smoking status in the WCGS dataset
 
 > **NOTE:**
 >
@@ -680,9 +703,9 @@ Side-by-side [box plots](#def-boxplot) compare the distribution of a continuous 
 >   ggplot2::theme(legend.position = "none")
 > ```
 >
-> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-15-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-15-1.png "Figure 8: Box plots of cholesterol by behavioral pattern in the WCGS dataset")
+> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-16-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-16-1.png "Figure 9: Box plots of cholesterol by behavioral pattern in the WCGS dataset")
 >
-> Figure 8: Box plots of cholesterol by behavioral pattern in the WCGS dataset
+> Figure 9: Box plots of cholesterol by behavioral pattern in the WCGS dataset
 
 [Table 3](#tbl-chol-by-chd) computes summary statistics separately for each group.
 
@@ -712,7 +735,7 @@ Side-by-side [box plots](#def-boxplot) compare the distribution of a continuous 
 
 > **NOTE:**
 >
-> **Definition 22 (Contingency table (cross-tabulation))** A **contingency table** (or **cross-tabulation**) displays the joint frequencies of two [categorical variables](data.llms.md#def-categorical-var): each cell counts the observations with one combination of categories. For two binary variables, the contingency table is a $2 \times 2$ table with cells $a$, $b$, $c$, and $d$:
+> **Definition 23 (Contingency table (cross-tabulation))** A **contingency table** (or **cross-tabulation**) displays the joint frequencies of two [categorical variables](data.llms.md#def-categorical-var): each cell counts the observations with one combination of categories. For two binary variables, the contingency table is a $2 \times 2$ table with cells $a$, $b$, $c$, and $d$:
 >
 > |              | Outcome = 1 | Outcome = 0 |  Total  |
 > |--------------|:-----------:|:-----------:|:-------:|
@@ -724,7 +747,7 @@ Side-by-side [box plots](#def-boxplot) compare the distribution of a continuous 
 
 > **NOTE:**
 >
-> **Example 11 (Smoking and CHD in the WCGS)**  
+> **Example 12 (Smoking and CHD in the WCGS)**  
 >
 > ``` downlit
 > table(Smoking = wcgs$smoke, CHD = wcgs$chd69)
@@ -783,7 +806,7 @@ The WCGS dataset already contains log-transformed versions of two variables:
 >   ggplot2::labs(x = "Systolic BP (mmHg)", y = "Count")
 > ```
 >
-> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-18-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-18-1.png "Figure 9 (a): Raw scale")
+> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-19-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-19-1.png "Figure 10 (a): Raw scale")
 >
 > \(a\) Raw scale
 >
@@ -798,11 +821,11 @@ The WCGS dataset already contains log-transformed versions of two variables:
 >   ggplot2::labs(x = "Systolic BP (mmHg), log scale", y = "Count")
 > ```
 >
-> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-19-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-19-1.png "Figure 9 (b): Log scale")
+> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-20-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-20-1.png "Figure 10 (b): Log scale")
 >
 > \(b\) Log scale
 >
-> Figure 9: Distribution of systolic blood pressure in the WCGS, on two scales. Both panels label the axis in mmHg; the right panel spaces the values logarithmically, so its histogram is the histogram of `lnsbp`.
+> Figure 10: Distribution of systolic blood pressure in the WCGS, on two scales. Both panels label the axis in mmHg; the right panel spaces the values logarithmically, so its histogram is the histogram of `lnsbp`.
 
 Show code
 
@@ -854,7 +877,7 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 
 > **NOTE:**
 >
-> **Definition 23 (Standardization (z-scoring, standard scaling))** Let $x_1, \ldots, x_n$ be $n \ge 2$ observations of a variable with [sample mean](#def-sample-mean) $\bar x$ and [sample standard deviation](#def-sample-sd) $s > 0$. The **standardized value** of $x_i$ is
+> **Definition 24 (Standardization (z-scoring, standard scaling))** Let $x_1, \ldots, x_n$ be $n \ge 2$ observations of a variable with [sample mean](#def-sample-mean) $\bar x$ and [sample standard deviation](#def-sample-sd) $s > 0$. The **standardized value** of $x_i$ is
 >
 > $$z_i \stackrel{\text{def}}{=}\frac{x_i- \bar x}{s}$$
 >
@@ -894,7 +917,7 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 
 > **NOTE:**
 >
-> **Example 12 (Standardizing cholesterol in R)** In R, [`scale()`](https://rdrr.io/r/base/scale.html) returns the standardized values of a column, as a one-column matrix. For the WCGS cholesterol values:
+> **Example 13 (Standardizing cholesterol in R)** In R, [`scale()`](https://rdrr.io/r/base/scale.html) returns the standardized values of a column, as a one-column matrix. For the WCGS cholesterol values:
 >
 > ``` downlit
 > z <- scale(wcgs$chol)[, 1]
@@ -908,7 +931,7 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 
 > **NOTE:**
 >
-> **Definition 24 (Min-max scaling)** Let $x_1, \ldots, x_n$ be observations of a variable with minimum $x_{\min}$ and maximum $x_{\max} > x_{\min}$. The **min-max scaled value** of $x_i$ is
+> **Definition 25 (Min-max scaling)** Let $x_1, \ldots, x_n$ be observations of a variable with minimum $x_{\min}$ and maximum $x_{\max} > x_{\min}$. The **min-max scaled value** of $x_i$ is
 >
 > $$\frac{x_i- x_{\min}}{x_{\max} - x_{\min}}$$
 >
@@ -922,7 +945,7 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 
 > **NOTE:**
 >
-> **Example 13 (Min-max scaling of cholesterol in the WCGS)**  
+> **Example 14 (Min-max scaling of cholesterol in the WCGS)**  
 >
 > ``` downlit
 > chol_range <- range(wcgs$chol, na.rm = TRUE)
@@ -979,25 +1002,26 @@ A typical exploratory data analysis proceeds as follows:
 - [Definition 3 (Observation)](#def-observation)
 - [Definition 4 (Sample)](#def-sample)
 - [Definition 5 (Random sample)](#def-random-sample)
-- [Definition 6 (Population parameter)](#def-population-parameter)
-- [Definition 7 (Sample mean)](#def-sample-mean)
-- [Definition 8 (Sample median)](#def-sample-median)
-- [Definition 9 (Sample variance)](#def-sample-variance)
-- [Definition 10 (Sample standard deviation)](#def-sample-sd)
-- [Definition 11 (Quartiles (first quartile, third quartile, 25th percentile, 75th percentile))](#def-quartiles)
-- [Definition 12 (Interquartile range)](#def-IQR)
-- [Definition 13 (Sample proportion)](#def-sample-proportion)
-- [Definition 14 (Histogram)](#def-histogram)
-- [Definition 15 (Bin)](#def-bin)
-- [Definition 16 (Density plot)](#def-density-plot)
-- [Definition 17 (Box plot (box-and-whisker plot))](#def-boxplot)
-- [Definition 18 (Bar chart)](#def-bar-chart)
-- [Definition 19 (Normal quantile-quantile plot)](#def-qq-plot)
-- [Definition 20 (Scatter plot)](#def-scatterplot)
-- [Definition 21 (Pearson correlation coefficient)](#def-pearson-r)
-- [Definition 22 (Contingency table (cross-tabulation))](#def-contingency-table)
-- [Definition 23 (Standardization (z-scoring, standard scaling))](#def-standardization)
-- [Definition 24 (Min-max scaling)](#def-min-max-scaling)
+- [Definition 6 (Subpopulation)](#def-subpopulation)
+- [Definition 7 (Population parameter)](#def-population-parameter)
+- [Definition 8 (Sample mean)](#def-sample-mean)
+- [Definition 9 (Sample median)](#def-sample-median)
+- [Definition 10 (Sample variance)](#def-sample-variance)
+- [Definition 11 (Sample standard deviation)](#def-sample-sd)
+- [Definition 12 (Quartiles (first quartile, third quartile, 25th percentile, 75th percentile))](#def-quartiles)
+- [Definition 13 (Interquartile range)](#def-IQR)
+- [Definition 14 (Sample proportion)](#def-sample-proportion)
+- [Definition 15 (Histogram)](#def-histogram)
+- [Definition 16 (Bin)](#def-bin)
+- [Definition 17 (Density plot)](#def-density-plot)
+- [Definition 18 (Box plot (box-and-whisker plot))](#def-boxplot)
+- [Definition 19 (Bar chart)](#def-bar-chart)
+- [Definition 20 (Normal quantile-quantile plot)](#def-qq-plot)
+- [Definition 21 (Scatter plot)](#def-scatterplot)
+- [Definition 22 (Pearson correlation coefficient)](#def-pearson-r)
+- [Definition 23 (Contingency table (cross-tabulation))](#def-contingency-table)
+- [Definition 24 (Standardization (z-scoring, standard scaling))](#def-standardization)
+- [Definition 25 (Min-max scaling)](#def-min-max-scaling)
 
 # References
 
