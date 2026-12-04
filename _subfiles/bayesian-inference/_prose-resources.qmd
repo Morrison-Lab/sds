@@ -41,4 +41,5 @@ The following resources cover Bayesian inference in more depth.
 - @evans2010probability,
   whose Chapter 7 covers Bayesian inference
 - @silver2012signal, a book for a general audience,
-  which argues for updating forecasts with [Bayes' theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes) as new evidence arrives <!-- check-term-links: allow: evidence here is new information in the everyday sense, not the marginal likelihood -->
+  which argues for updating forecasts with [Bayes' theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes)
+  as new evidence arrives <!-- check-term-links: allow: evidence here is new information in the everyday sense, not the marginal likelihood -->
