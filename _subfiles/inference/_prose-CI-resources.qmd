@@ -5,7 +5,7 @@ For more on confidence intervals:
 - {{< video https://www.youtube.com/watch?v=vq1KrE7gU5M >}}
 - [MATH 442, Mathematical Statistics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164375)
   at Western Washington University
-  covers limiting distributions,
+  covers limiting [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution),
   the [central limit theorem](https://morrison-lab.github.io/pds/limit-theorems.html#thm-clt),
   [confidence intervals](inference.qmd#def-confidence-interval),
   [hypothesis tests](inference.qmd#sec-hypothesis-tests),
