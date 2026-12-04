@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 23:51:41 (PST)
+Last modified: 2026-12-04 00:17:59 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -3013,7 +3013,7 @@ Sanchez [\[14\]](#ref-sanchez2020matrix4sl) reviews the matrix algebra behind st
 
 For [cross-validation](#def-kfold), see James et al. [\[6, Ch. 5\]](#ref-james2021islr2e) and Hastie et al. [\[4, Sec. 7.10\]](#ref-hastie2009elements). A PDF of each book can be downloaded at no cost from the authors’ webpages: [*An Introduction to Statistical Learning*](https://www.statlearning.com/) and [*The Elements of Statistical Learning*](https://hastie.su.domains/ElemStatLearn/).
 
-Silver [\[19\]](#ref-silver2012signal), a book for a general audience, compares forecasts of weather, elections, sports and the economy, and shows how a forecast that follows the [noise](#def-noise) in past [data](#def-data-set) [predicts](prediction.llms.md#def-prediction) new [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) badly.
+Silver [\[19\]](#ref-silver2012signal), a book for a general audience, compares forecasts across many fields, and shows how a forecast that follows the [noise](#def-noise) in past [data](#def-data-set) [predicts](prediction.llms.md#def-prediction) new [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) badly.
 
 # Definitions on this page
 
