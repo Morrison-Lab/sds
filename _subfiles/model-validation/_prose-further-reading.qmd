@@ -9,7 +9,7 @@ A PDF of each book can be downloaded at no cost from the authors' webpages:
 [*The Elements of Statistical Learning*](https://hastie.su.domains/ElemStatLearn/).
 
 @silver2012signal, a book for a general audience,
-compares forecasts of weather, elections, sports and the economy,
+compares forecasts across many fields,
 and shows how a forecast
 that follows the [noise](#def-noise) in past [data](#def-data-set)
 [predicts](prediction.qmd#def-prediction) new [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) badly.
