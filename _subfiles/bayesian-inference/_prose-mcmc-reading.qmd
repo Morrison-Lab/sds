@@ -6,5 +6,5 @@ Courses at Western Washington University:
 - [MATH 458, Stochastic Processes](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165980)
   covers random walks,
   [Markov chains](mcmc.qmd#def-markov-chain),
-  Poisson processes,
+  Poisson processes, <!-- check-term-links: allow: a Poisson process is a stochastic process, not the Poisson distribution that pds defines -->
   and Brownian motion.

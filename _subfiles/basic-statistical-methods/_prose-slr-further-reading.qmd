@@ -12,14 +12,14 @@ Courses at Western Washington University:
   with a statistical software package.
 - [MATH 443, Linear Statistical Models](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164376)
   covers the matrix algebra of linear models,
-  the multivariate normal distribution,
+  the [multivariate Gaussian distribution](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn),
   quadratic forms,
-  the Gauss-Markov theorem,
-  estimation in models of full and less than full rank,
+  the Gauss-Markov [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem),
+  [estimation](estimation.qmd#def-estimator) in models of full and less than full rank,
   and hypothesis tests in full-rank models.
 - [ECON 375, Introduction to Econometrics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=163492)
   covers multiple regression for estimating and testing economic models,
-  and the problems that arise with economic data.
+  and the problems that arise with economic [data](model-validation.qmd#def-data-set).
 - [ECON 475, Econometrics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=163515)
   continues ECON 375,
   and may cover simultaneous equations,
