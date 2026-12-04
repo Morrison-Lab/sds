@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 23:47:57 (PST)
+Last modified: 2026-12-04 11:30:35 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -2593,10 +2593,10 @@ Last modified: 2026-12-03 23:47:57 (PST)
 >   mtcars_loocv$degree[which.min(mtcars_loocv$formula)]
 > c(max_difference = loocv_max_diff, best_degree = mtcars_best_loocv)
 > #> max_difference    best_degree 
-> #>    8.88178e-15    2.00000e+00
+> #>    1.06581e-14    2.00000e+00
 > ```
 >
-> The two columns differ by at most 8.9e-15, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
+> The two columns differ by at most 1.1e-14, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
 
 > **NOTE:**
 >
@@ -3013,6 +3013,8 @@ Sanchez [\[14\]](#ref-sanchez2020matrix4sl) reviews the matrix algebra behind st
 
 For [cross-validation](#def-kfold), see James et al. [\[6, Ch. 5\]](#ref-james2021islr2e) and Hastie et al. [\[4, Sec. 7.10\]](#ref-hastie2009elements). A PDF of each book can be downloaded at no cost from the authors’ webpages: [*An Introduction to Statistical Learning*](https://www.statlearning.com/) and [*The Elements of Statistical Learning*](https://hastie.su.domains/ElemStatLearn/).
 
+Silver [\[19\]](#ref-silver2012signal), a book for a general audience, compares forecasts across many fields, and shows how a forecast that follows the [noise](#def-noise) in past [data](#def-data-set) [predicts](prediction.llms.md#def-prediction) new [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) badly.
+
 # Definitions on this page
 
 - [Definition 1 (Data set)](#def-data-set)
@@ -3161,5 +3163,9 @@ H. Akaike, “A new look at the statistical model identification,” *IEEE Trans
 \[18\]
 
 G. Schwarz, “Estimating the dimension of a model,” *The Annals of Statistics*, vol. 6, no. 2, pp. 461–464, 1978, doi: [10.1214/aos/1176344136](https://doi.org/10.1214/aos/1176344136).
+
+\[19\]
+
+N. Silver, *The signal and the noise: Why so many predictions fail—but some don’t*. Penguin Press, 2012. Available: <https://www.penguinrandomhouse.com/books/305826/the-signal-and-the-noise-by-nate-silver/>
 
 Back to top

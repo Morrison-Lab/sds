@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-03 23:47:57 (PST)</p>
+  <p class="date">Last modified: 2026-12-04 11:30:35 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -2946,10 +2946,10 @@ and cv_mse(), from _exm-kfold-simulated.qmd.
 <span id="cb39-3"><a aria-label="3"></a>  mtcars_loocv<span class="sc">$</span>degree[<span class="fu">which.min</span>(mtcars_loocv<span class="sc">$</span>formula)]</span>
 <span id="cb39-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">max_difference =</span> loocv_max_diff, <span class="at">best_degree =</span> mtcars_best_loocv)</span>
 <span id="cb39-5"><a aria-label="5"></a><span class="co">#&gt; max_difference    best_degree </span></span>
-<span id="cb39-6"><a aria-label="6"></a><span class="co">#&gt;    8.88178e-15    2.00000e+00</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb39-6"><a aria-label="6"></a><span class="co">#&gt;    1.06581e-14    2.00000e+00</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The two columns differ by at most 8.9e-15, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random (<a href="#/lem-loocv-not-random" class="quarto-xref">Lemma&nbsp;1</a>), rerunning it always gives the same choice.</p>
+<p>The two columns differ by at most 1.1e-14, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random (<a href="#/lem-loocv-not-random" class="quarto-xref">Lemma&nbsp;1</a>), rerunning it always gives the same choice.</p>
 </div>
 </section><section class="slide level2"><div id="rem-loocv" class="proof remark">
 <p><span class="proof-title"><em>Remark 37</em> (When to use leave-one-out cross-validation). </span>LOOCV is the <span class="math inline">\(k= n\)</span> end of <a href="#/rem-choosing-k" class="quarto-xref">Remark&nbsp;31</a>. By <a href="#/rem-cv-estimate" class="quarto-xref">Remark&nbsp;30</a>, <span class="math inline">\(\widehat{\operatorname{Err}}_{\text{CV}(n)}\)</span> estimates <span class="math inline">\({\operatorname{Err}^{g}\mathopen{}\left(n- 1\right)\mathclose{}}\)</span> for the fitting procedure <span class="math inline">\(g\)</span>: each <a href="#/def-fitted-model">fitted model</a> is fitted to <span class="math inline">\(n- 1\)</span> observations, so the bias of <span class="math inline">\(\widehat{\operatorname{Err}}_{\text{CV}(n)}\)</span> as an estimate of <span class="math inline">\({\operatorname{Err}^{g}\mathopen{}\left(n\right)\mathclose{}}\)</span> is the smallest of any <span class="math inline">\(k\)</span>. But the <span class="math inline">\(n\)</span> training sets are nearly identical, so the variance of <span class="math inline">\(\widehat{\operatorname{Err}}_{\text{CV}(n)}\)</span> can be larger than that of 5- or 10-fold cross-validation <span class="citation" data-cites="james2021islr2e"><a href="#/references" role="doc-biblioref" onclick="">[6, Sec. 5.1.4]</a></span>. For least squares fits, <a href="#/thm-loocv-shortcut" class="quarto-xref">Theorem&nbsp;9</a> computes LOOCV from a single fit; for most other fitting methods, LOOCV requires <span class="math inline">\(n\)</span> fits.</p>
@@ -3401,6 +3401,7 @@ assign_folds(), from _exm-kfold-simulated.qmd.
 <span class="header-section-number">11</span> Further reading</h2>
 </section><section class="slide level2"><p><span class="citation" data-cites="sanchez2020matrix4sl">Sanchez <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> reviews the matrix algebra behind statistical learning, including the covariance and correlation matrices that cross-products produce.</p>
 <p>For <a href="#/def-kfold">cross-validation</a>, see <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[6, Ch. 5]</a></span> and <span class="citation" data-cites="hastie2009elements">Hastie et al. <a href="#/references" role="doc-biblioref" onclick="">[4, Sec. 7.10]</a></span>. A PDF of each book can be downloaded at no cost from the authors’ webpages: <a href="https://www.statlearning.com/"><em>An Introduction to Statistical Learning</em></a> and <a href="https://hastie.su.domains/ElemStatLearn/"><em>The Elements of Statistical Learning</em></a>.</p>
+<p><span class="citation" data-cites="silver2012signal">Silver <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>, a book for a general audience, compares forecasts across many fields, and shows how a forecast that follows the <a href="#/def-noise">noise</a> in past <a href="#/def-data-set">data</a> <a href="./prediction.html#def-prediction">predicts</a> new <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome">outcomes</a> badly.</p>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-wikipedia_random_seed" class="csl-entry" role="listitem">
@@ -3484,6 +3485,11 @@ assign_folds(), from _exm-kfold-simulated.qmd.
 <div id="ref-schwarz1978estimating" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[18] </div>
 <div class="csl-right-inline">G. Schwarz, <span>“Estimating the dimension of a model,”</span> <em>The Annals of Statistics</em>, vol. 6, no. 2, pp. 461–464, 1978, doi: <a href="https://doi.org/10.1214/aos/1176344136">10.1214/aos/1176344136</a>.</div>
+</div>
+<div id="ref-silver2012signal" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[19] </div>
+<div class="csl-right-inline">N. Silver, <em>The signal and the noise: Why so many predictions fail—but some don’t</em>. Penguin Press, 2012. Available: <a href="https://www.penguinrandomhouse.com/books/305826/the-signal-and-the-noise-by-nate-silver/">https://www.penguinrandomhouse.com/books/305826/the-signal-and-the-noise-by-nate-silver/</a>
+</div>
 </div>
 </div>
 

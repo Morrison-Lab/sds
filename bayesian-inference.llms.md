@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-03 23:47:57 (PST)
+Last modified: 2026-12-04 11:30:35 (PST)
 
 This page introduces the Bayesian approach to statistical inference: it contrasts the frequentist and Bayesian paradigms, states Bayes’ theorem as a rule for updating beliefs about parameters, discusses how to choose a prior, and outlines hierarchical models [\[1, Ch. 12\]](#ref-dobson4e). For a video introduction, see Richard McElreath’s lecture [*Introduction to Bayesian Workflow*](https://www.youtube.com/watch?v=ztbYkBPDOgU) (Statistical Rethinking 2026, Lecture A01).
 
@@ -1580,6 +1580,7 @@ The following resources cover Bayesian inference in more depth.
 - Kéry et al. [\[25\]](#ref-kery-bayes-pop)
 - Hobbs and Hooten [\[26\]](#ref-HobbsN.Thompson2015Bmas), which has been used in [PLS 207](https://catalog.ucdavis.edu/search/?q=PLS+207)
 - Evans and Rosenthal [\[27\]](#ref-evans2010probability), whose Chapter 7 covers Bayesian inference
+- Silver [\[28\]](#ref-silver2012signal), a book for a general audience, which argues for updating forecasts with [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes) as new evidence arrives
 
 # Definitions on this page
 
@@ -1717,5 +1718,9 @@ N. T. Hobbs and M. B. Hooten, *Bayesian models: A statistical primer for ecologi
 \[27\]
 
 M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
+
+\[28\]
+
+N. Silver, *The signal and the noise: Why so many predictions fail—but some don’t*. Penguin Press, 2012. Available: <https://www.penguinrandomhouse.com/books/305826/the-signal-and-the-noise-by-nate-silver/>
 
 Back to top
