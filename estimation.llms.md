@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02 06:01:29 (PST)
+Last modified: 2026-12-03 22:50:39 (PST)
 
 # 1 Scientific models
 
@@ -144,7 +144,7 @@ To determine which estimator is best, we need to define *best*. Accuracy is usua
 
 > **NOTE:**
 >
-> **Definition 6 (Estimation error)** The **estimation error** of an [estimate](#def-estimate) $\hat{\theta}$ of a true value $\theta$ is the difference between the estimate and the estimand $\theta$:
+> **Definition 6 (Estimation error)** The **estimation error** of an [estimate](#def-estimate) $\hat{\theta}$ of a true value $\theta$ is the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) of the estimate from its [estimand](#def-estimand) $\theta$:
 >
 > $${\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}\hat{\theta}- \theta$$
 

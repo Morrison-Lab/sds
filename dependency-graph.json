@@ -544,6 +544,16 @@
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-cov"
   },
   {
+   "id": "pds/variance-covariance#def-deviation",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "def-deviation",
+   "kind": "def",
+   "title": "deviation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation"
+  },
+  {
    "id": "pds/variance-covariance#def-deviation-pop-mean",
    "site": "pds",
    "page": "variance-covariance",
@@ -6082,6 +6092,14 @@
   ],
   [
    "sds/estimation#def-estimation-error",
+   "pds/variance-covariance#def-deviation"
+  ],
+  [
+   "sds/estimation#def-estimation-error",
+   "sds/estimation#def-estimand"
+  ],
+  [
+   "sds/estimation#def-estimation-error",
    "sds/estimation#def-estimate"
   ],
   [
@@ -8587,6 +8605,10 @@
   [
    "sds/prediction#def-fitted-value",
    "sds/prediction#def-prediction"
+  ],
+  [
+   "sds/prediction#def-prediction-error",
+   "pds/variance-covariance#def-deviation"
   ],
   [
    "sds/prediction#def-prediction-error",

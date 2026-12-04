@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-02 06:01:29 (PST)
+Last modified: 2026-12-03 22:50:39 (PST)
 
 # 1 Predictions, fitted values, residuals, and prediction errors
 
@@ -50,7 +50,7 @@ Last modified: 2026-12-02 06:01:29 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Prediction error)** The **prediction error** of a [prediction](#def-prediction) $\hat y$ (such as ${\hat y\mathopen{}\left(x\right)\mathclose{}}$ or a fitted value $\hat y_i$) of an observed outcome $y$ is the prediction minus the outcome:
+> **Definition 4 (Prediction error)** The **prediction error** of a [prediction](#def-prediction) $\hat y$ (such as ${\hat y\mathopen{}\left(x\right)\mathclose{}}$ or a fitted value $\hat y_i$) of an observed outcome $y$ is the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) of the prediction from the outcome:
 >
 > $${{\varepsilon\mathopen{}\left(\hat{y}\right)\mathclose{}}}\stackrel{\text{def}}{=}\hat y- y.$$
 
