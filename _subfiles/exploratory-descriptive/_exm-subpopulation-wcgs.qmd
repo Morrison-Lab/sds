@@ -1,0 +1,11 @@
+::: {#exm-subpopulation-wcgs}
+#### Smokers in the WCGS
+
+The men in the WCGS [population](#def-population) of @exm-population-sample-wcgs who smoked when they were recruited
+form a [subpopulation](#def-subpopulation).
+The `wcgs` [sample](#def-sample) holds `r sum(wcgs$smoke == "Yes")` of those smokers,
+out of its `r nrow(wcgs)` men,
+as @fig-bar-smoke-subpopulation shows.
+
+{{< include sds/_subfiles/exploratory-descriptive/_fig-bar-smoke-subpopulation.qmd >}}
+:::
