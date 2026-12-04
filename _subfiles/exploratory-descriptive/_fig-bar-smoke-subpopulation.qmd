@@ -9,7 +9,7 @@ wcgs |>
   ggplot2::labs(x = "Current smoker", y = "Number of men")
 ```
 
-Number of men in the WCGS sample by smoking status;
-the "Yes" bar counts the smokers subpopulation's members in the sample
+Number of men in the WCGS [sample](#def-sample) by smoking status;
+the "Yes" bar counts the members of the smokers [subpopulation](#def-subpopulation) in the sample
 
 :::
