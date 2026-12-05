@@ -8,7 +8,7 @@ For the [linear regression model](correlation-regression.qmd#def-linear-regressi
 the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) $\vpredvar = \tp{\sb{`r mtcars$hp[1]`, `r mtcars$wt[1]`}}$ of the first car is not its own [design vector](#def-design-vector).
 It has $\inputdim = 2$ entries, not $\nparams = 3$,
 so it has no [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) with $\vcoef$,
-and it has no entry to pair with the intercept $\intcoef$.
+and it has no entry to pair with the intercept term $\intcoef$.
 The design vector of this input is $\vdesign(\vpredvar) = \tp{\sb{1, `r mtcars$hp[1]`, `r mtcars$wt[1]`}}$.
 
 :::

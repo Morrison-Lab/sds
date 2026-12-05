@@ -5,7 +5,7 @@
 A [covariate](#def-covariate) is a variable as it was measured, such as a person's age.
 The [preprocessing](#def-preprocessing) $\featmap$ turns the covariates into the [features](#def-feature),
 and in a [model family](#def-model-family) that uses features,
-the [design vector](#def-design-vector) lists one [input](https://morrison-lab.github.io/pds/expectation.html#def-input)'s features,
+the [design vector](#def-design-vector) lists one [input](https://morrison-lab.github.io/pds/expectation.html#def-input)'s features, <!-- check-term-links: allow: the verb to list, not a list data structure -->
 with its first entry, $1$, counted as a feature too.
 For the quadratic fit in @exm-feature,
 the covariate is age,
@@ -14,7 +14,7 @@ and the design vector is $\featmap\paren{\predvar} = \tp{\sb{1, \predvar, \predv
 @james2023introduction [Section 2.1, p. 15] names the inputs "predictors, independent variables, features, or sometimes just variables". <!-- check-term-links: allow: verbatim quotation of ISL --> <!-- check-avoided-words: allow -->
 The book calls a constructed term,
 such as $\text{age} \cdot \text{income}$ or $\text{age}^2$,
-another predictor
+another [predictor](#def-feature)
 [@james2023introduction, Section 3.3.2, p. 95; Section 7.3, p. 294].
 So the book does not separate covariates from features.
 These notes keep them apart
