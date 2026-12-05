@@ -1,0 +1,25 @@
+::: {#exm-design-vector}
+
+#### The design vector of the first car in `mtcars`
+
+<!-- no-figure: the example is one short vector, which the chunk prints -->
+
+The [linear regression models](correlation-regression.qmd#def-linear-regression) of fuel economy `mpg`
+on gross horsepower `hp` and weight `wt`, as in @exm-input-matrix, <!-- check-term-links: allow: a car's weight, not a weight in a weighted sum -->
+are indexed by the coefficient vector $\vcoef = \tp{\sb{\intcoef, \coef{\text{hp}}, \coef{\text{wt}}}}$, so $\nparams = 3$.
+At the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vpredvar = \tp{\sb{\text{hp}, \text{wt}}}$,
+the [mean function](#def-mean-function) that $\vcoef$ indexes has the value $\intcoef + \coef{\text{hp}} \cdot \text{hp} + \coef{\text{wt}} \cdot \text{wt}$,
+so the [design vector](#def-design-vector) of $\vpredvar$ is $\vdesign(\vpredvar) = \tp{\sb{1, \text{hp}, \text{wt}}}$.
+The first [observation](exploratory-descriptive.qmd#def-observation) in `mtcars`, the `r rownames(mtcars)[1]`,
+has $\text{hp} = `r mtcars$hp[1]`$ and $\text{wt} = `r mtcars$wt[1]`$,
+so its design vector is:
+
+```{r}
+#| label: exm-design-vector-chunk
+#| code-fold: false
+first_input <- c(mtcars$hp[1], mtcars$wt[1])
+first_design_vector <- c(1, first_input)
+first_design_vector
+```
+
+:::
