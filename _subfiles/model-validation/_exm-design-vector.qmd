@@ -4,12 +4,12 @@
 
 <!-- no-figure: the example is one short vector, which the chunk prints -->
 
-A [linear regression model](correlation-regression.qmd#def-linear-regression) of fuel economy `mpg`
+The [linear regression models](correlation-regression.qmd#def-linear-regression) of fuel economy `mpg`
 on gross horsepower `hp` and weight `wt`, as in @exm-input-matrix, <!-- check-term-links: allow: a car's weight, not a weight in a weighted sum -->
-has the coefficient vector $\vcoef = \tp{\sb{\intcoef, \coef{\text{hp}}, \coef{\text{wt}}}}$, so $\nparams = 3$.
-Its [mean function](#def-mean-function) at the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vpredvar = \tp{\sb{\text{hp}, \text{wt}}}$
-has the value $\intcoef + \coef{\text{hp}} \cdot \text{hp} + \coef{\text{wt}} \cdot \text{wt}$,
-so its [design vector](#def-design-vector) is $\vdesign(\vpredvar) = \tp{\sb{1, \text{hp}, \text{wt}}}$.
+are indexed by the coefficient vector $\vcoef = \tp{\sb{\intcoef, \coef{\text{hp}}, \coef{\text{wt}}}}$, so $\nparams = 3$.
+At the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vpredvar = \tp{\sb{\text{hp}, \text{wt}}}$,
+the [mean function](#def-mean-function) that $\vcoef$ indexes has the value $\intcoef + \coef{\text{hp}} \cdot \text{hp} + \coef{\text{wt}} \cdot \text{wt}$,
+so the [design vector](#def-design-vector) of $\vpredvar$ is $\vdesign(\vpredvar) = \tp{\sb{1, \text{hp}, \text{wt}}}$.
 The first [observation](exploratory-descriptive.qmd#def-observation) in `mtcars`, the `r rownames(mtcars)[1]`,
 has $\text{hp} = `r mtcars$hp[1]`$ and $\text{wt} = `r mtcars$wt[1]`$,
 so its design vector is:
