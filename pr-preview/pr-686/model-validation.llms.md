@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-05 04:54:36 (PST)
+Last modified: 2026-12-05 05:20:02 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -164,7 +164,7 @@ Last modified: 2026-12-05 04:54:36 (PST)
 >
 > **Example 10 (An input that is not its own design vector)**  
 >
-> For the [linear regression model](correlation-regression.llms.md#def-linear-regression) with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) in [Example 9](#exm-design-vector), the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left[110, 2.62\right]\mathclose{}}^{\top}$ of the first car is not its own [design vector](#def-design-vector). It has $p= 2$ entries, not $p^{*}= 3$, so it has no [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and it has no entry to pair with the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\beta_{0}$. The design vector of this input is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathopen{}\left[1, 110, 2.62\right]\mathclose{}}^{\top}$.
+> For the [linear regression models](correlation-regression.llms.md#def-linear-regression) with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) in [Example 9](#exm-design-vector), the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left[110, 2.62\right]\mathclose{}}^{\top}$ of the first car is not its own [design vector](#def-design-vector). It has $p= 2$ entries, not $p^{*}= 3$, so it has no [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and it has no entry to pair with the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\beta_{0}$. The design vector of this input is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathopen{}\left[1, 110, 2.62\right]\mathclose{}}^{\top}$.
 
 > **NOTE:**
 >
