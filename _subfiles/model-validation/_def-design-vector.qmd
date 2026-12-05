@@ -2,7 +2,7 @@
 
 #### Design vector (model vector, regressor vector)
 
-The **design vector** of an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vpredvar \in \reals^{\inputdim}$,
+The **design vector** of an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vpredvar \in \reals^{\ninputvars}$,
 also called its **model vector** or its **regressor vector**,
 for a [mean-function model family](#def-model-family) whose members are indexed by a coefficient vector $\vcoef \in \reals^{\nparams}$,
 is the vector $\vdesign(\vpredvar) \in \reals^{\nparams}$
