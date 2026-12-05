@@ -4,11 +4,11 @@
 
 <!-- no-figure: the example is one short vector, written out in the text -->
 
-For the [linear regression model](correlation-regression.qmd#def-linear-regression) with an [intercept](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-intercept) in @exm-design-vector,
-the [input](https://morrison-lab.github.io/pds/expectation.html#def-input) $\vpredvar = \tp{\sb{`r mtcars$hp[1]`, `r mtcars$wt[1]`}}$ of the first car is not its own [design vector](#def-design-vector).
+For the [linear regression model](correlation-regression.qmd#def-linear-regression) with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) in @exm-design-vector,
+the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vpredvar = \tp{\sb{`r mtcars$hp[1]`, `r mtcars$wt[1]`}}$ of the first car is not its own [design vector](#def-design-vector).
 It has $\inputdim = 2$ entries, not $\nparams = 3$,
 so it has no [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) with $\vcoef$,
-and it has no entry to pair with the intercept term $\intcoef$.
+and it has no entry to pair with the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\intcoef$.
 The design vector of this input is $\vdesign(\vpredvar) = \tp{\sb{1, `r mtcars$hp[1]`, `r mtcars$wt[1]`}}$.
 
 :::

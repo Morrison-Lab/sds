@@ -5,7 +5,7 @@
 A [covariate](#def-covariate) is a variable as it was measured, such as a person's age.
 The [preprocessing](#def-preprocessing) $\featmap$ turns the covariates into the [features](#def-feature),
 and in a [model family](#def-model-family) that uses features,
-the [design vector](#def-design-vector) lists one [input](https://morrison-lab.github.io/pds/expectation.html#def-input)'s features, <!-- check-term-links: allow: the verb to list, not a list data structure -->
+the [design vector](#def-design-vector) lists one [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)'s features, <!-- check-term-links: allow: the verb to list, not a list data structure -->
 with its first entry, $1$, counted as a feature too.
 For the quadratic fit in @exm-feature,
 the covariate is age,
