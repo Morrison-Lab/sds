@@ -2,3 +2,28 @@
 covers linear regression in depth,
 including inference for the coefficients and multiple predictors.
 @vittinghoff2e cover linear regression in Chapter 4.
+
+Courses at Western Washington University:
+
+- [MATH 342, Statistical Methods I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164354)
+  covers [chi-square tests](categorical-tests.qmd#def-chi-square-test),
+  simple and multiple [linear regression](correlation-regression.qmd#def-linear-regression),
+  and [one-way analysis of variance](basic-statistical-methods.qmd#def-one-way-anova),
+  with a statistical software package.
+- [MATH 443, Linear Statistical Models](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164376)
+  covers the [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) algebra of linear models,
+  the [multivariate Gaussian distribution](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn),
+  [quadratic forms](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-quadratic-form),
+  the Gauss-Markov [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem),
+  [estimation](estimation.qmd#def-estimator) in models of full and less than full [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank),
+  and hypothesis tests in full-rank models.
+- [ECON 375, Introduction to Econometrics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=163492)
+  covers multiple regression for estimating and testing economic models,
+  and the problems that arise with economic [data](model-validation.qmd#def-data-set).
+- [ECON 475, Econometrics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=163515)
+  continues ECON 375,
+  and may cover simultaneous equations,
+  discrete-choice models,
+  time series, <!-- check-term-links: allow: a time series is data indexed by time, not the infinite sum that mds calls a series -->
+  panel data,
+  and nonparametric methods.

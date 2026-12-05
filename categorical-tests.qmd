@@ -97,6 +97,11 @@ format:
   cover exact tests of independence, case-control association tests,
   and the transmission/disequilibrium test,
   with genetic examples.
+- [MATH 342, Statistical Methods I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164354)
+  at Western Washington University
+  covers [chi-square tests](#def-chi-square-test),
+  [linear regression](correlation-regression.qmd#def-linear-regression),
+  and [one-way analysis of variance](basic-statistical-methods.qmd#def-one-way-anova).
 
 
 # References {.unnumbered}
