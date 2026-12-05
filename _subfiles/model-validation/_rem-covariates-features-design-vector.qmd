@@ -7,7 +7,7 @@ The [preprocessing](#def-preprocessing) $\featmap$ turns the covariates into the
 and in a [model family](#def-model-family) that uses features,
 the [design vector](#def-design-vector) lists one [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)'s features.
 In a model family with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept),
-the design vector also has the entry $1$, which multiplies the intercept,
+the design vector also has the entry $1$, which multiplies the intercept term $\intcoef$,
 and these notes count that $1$ as a feature too.
 For the quadratic fit in @exm-feature,
 the covariate is age,
