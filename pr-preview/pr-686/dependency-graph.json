@@ -134,6 +134,16 @@
    "url": "https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#thm-dot-linear"
   },
   {
+   "id": "mds/linear-algebra-linear-maps#def-linear-map",
+   "site": "mds",
+   "page": "linear-algebra-linear-maps",
+   "div": "def-linear-map",
+   "kind": "def",
+   "title": "linear map",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-linear-map"
+  },
+  {
    "id": "mds/linear-algebra-vectors#def-dot-product",
    "site": "mds",
    "page": "linear-algebra-vectors",
@@ -7371,6 +7381,10 @@
   [
    "sds/model-validation#def-data-splits",
    "sds/model-validation#def-training-set"
+  ],
+  [
+   "sds/model-validation#def-design-vector",
+   "mds/linear-algebra-linear-maps#def-linear-map"
   ],
   [
    "sds/model-validation#def-design-vector",

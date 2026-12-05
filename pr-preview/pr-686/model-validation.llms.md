@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-05 04:03:33 (PST)
+Last modified: 2026-12-05 04:37:47 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -143,7 +143,7 @@ Last modified: 2026-12-05 04:03:33 (PST)
 
 > **NOTE:**
 >
-> **Definition 11 (Design vector (model vector, regressor vector))** The **design vector** of an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^{p}$, also called its **model vector** or its **regressor vector**, for a [mean-function model family](#def-model-family) whose members are indexed by a coefficient vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\in \mathbb{R}^{p^{*}}$, is the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \in \mathbb{R}^{p^{*}}$ whose [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) with every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is the value at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of the member that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ indexes:
+> **Definition 11 (Design vector (model vector, regressor vector))** The **design vector** of an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^{p}$, also called its **model vector** or its **regressor vector**, for a [mean-function model family](#def-model-family) whose members are indexed by a coefficient vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\in \mathbb{R}^{p^{*}}$ and whose value at each input is a [linear function](https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-linear-map) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, is the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \in \mathbb{R}^{p^{*}}$ whose [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) with every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is the value at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of the member that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ indexes:
 >
 > $$\mu_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}. \tag{6}$$
 
@@ -151,7 +151,7 @@ Last modified: 2026-12-05 04:03:33 (PST)
 >
 > **Example 9 (The design vector of the first car in `mtcars`)**  
 >
-> A [linear regression model](correlation-regression.llms.md#def-linear-regression) of fuel economy `mpg` on gross horsepower `hp` and weight `wt`, as in [Example 1](#exm-input-matrix), has the coefficient vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {\mathopen{}\left[\beta_{0}, \beta_{\text{hp}}, \beta_{\text{wt}}\right]\mathclose{}}^{\top}$, so $p^{*}= 3$. Its [mean function](#def-mean-function) at the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left[\text{hp}, \text{wt}\right]\mathclose{}}^{\top}$ has the value $\beta_{0}+ \beta_{\text{hp}} \cdot \text{hp} + \beta_{\text{wt}} \cdot \text{wt}$, so its [design vector](#def-design-vector) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathopen{}\left[1, \text{hp}, \text{wt}\right]\mathclose{}}^{\top}$. The first [observation](exploratory-descriptive.llms.md#def-observation) in `mtcars`, the Mazda RX4, has $\text{hp} = 110$ and $\text{wt} = 2.62$, so its design vector is:
+> The [linear regression models](correlation-regression.llms.md#def-linear-regression) of fuel economy `mpg` on gross horsepower `hp` and weight `wt`, as in [Example 1](#exm-input-matrix), are indexed by the coefficient vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {\mathopen{}\left[\beta_{0}, \beta_{\text{hp}}, \beta_{\text{wt}}\right]\mathclose{}}^{\top}$, so $p^{*}= 3$. At the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left[\text{hp}, \text{wt}\right]\mathclose{}}^{\top}$, the [mean function](#def-mean-function) that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ indexes has the value $\beta_{0}+ \beta_{\text{hp}} \cdot \text{hp} + \beta_{\text{wt}} \cdot \text{wt}$, so the [design vector](#def-design-vector) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathopen{}\left[1, \text{hp}, \text{wt}\right]\mathclose{}}^{\top}$. The first [observation](exploratory-descriptive.llms.md#def-observation) in `mtcars`, the Mazda RX4, has $\text{hp} = 110$ and $\text{wt} = 2.62$, so its design vector is:
 >
 > ``` downlit
 > first_input <- c(mtcars$hp[1], mtcars$wt[1])
@@ -168,7 +168,7 @@ Last modified: 2026-12-05 04:03:33 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Covariates, features and the design vector). A [covariate](#def-covariate) is a variable as it was measured, such as a person’s age. The [preprocessing](#def-preprocessing) $D$ turns the covariates into the [features](#def-feature), and in a [model family](#def-model-family) that uses features, the [design vector](#def-design-vector) lists one [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)’s features, with its first entry, $1$, counted as a feature too. For the quadratic fit in [Example 8](#exm-feature), the covariate is age, and the design vector is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(x) = {\mathopen{}\left[1, x, x^2\right]\mathclose{}}^{\top}$.
+> *Remark 2* (Covariates, features and the design vector). A [covariate](#def-covariate) is a variable as it was measured, such as a person’s age. The [preprocessing](#def-preprocessing) $D$ turns the covariates into the [features](#def-feature), and in a [model family](#def-model-family) that uses features, the [design vector](#def-design-vector) lists one [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)’s features. In a model family with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), the design vector also has the entry $1$, which multiplies the intercept, and these notes count that $1$ as a feature too. For the quadratic fit in [Example 8](#exm-feature), the covariate is age, and the design vector is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(x) = {\mathopen{}\left[1, x, x^2\right]\mathclose{}}^{\top}$.
 >
 > James et al. [\[2, p. 15\]](#ref-james2023introduction) names the inputs “predictors, independent variables, features, or sometimes just variables”. The book calls a constructed term, such as $\text{age} \cdot \text{income}$ or $\text{age}^2$, another [predictor](#def-feature) [\[2, pp. 95, 294\]](#ref-james2023introduction). So the book does not separate covariates from features. These notes keep them apart where the difference changes the count or the meaning of the inputs.
 
@@ -2624,10 +2624,10 @@ Last modified: 2026-12-05 04:03:33 (PST)
 >   mtcars_loocv$degree[which.min(mtcars_loocv$formula)]
 > c(max_difference = loocv_max_diff, best_degree = mtcars_best_loocv)
 > #> max_difference    best_degree 
-> #>    1.06581e-14    2.00000e+00
+> #>    8.88178e-15    2.00000e+00
 > ```
 >
-> The two columns differ by at most 1.1e-14, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
+> The two columns differ by at most 8.9e-15, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
 
 > **NOTE:**
 >
