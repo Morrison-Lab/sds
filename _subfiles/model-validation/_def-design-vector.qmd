@@ -1,0 +1,14 @@
+::: {#def-design-vector}
+
+#### Design vector (model vector, regressor vector)
+
+The **design vector** of an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\vpredvar \in \reals^{\ninputvars}$,
+also called its **model vector** or its **regressor vector**,
+for a [mean-function model family](#def-model-family) whose members are indexed by a coefficient vector $\vcoef \in \reals^{\nparams}$
+and whose value at each input is a [linear function](https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-linear-map) of $\vcoef$,
+is the vector $\vdesign(\vpredvar) \in \reals^{\nparams}$
+whose [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) with every $\vcoef$ is the value at $\vpredvar$ of the member that $\vcoef$ indexes:
+
+$$\mean_{\vcoef}\paren{\vpredvar} = \dprod{\vdesign(\vpredvar)}{\vcoef}.$$ {#eq-design-vector}
+
+:::
