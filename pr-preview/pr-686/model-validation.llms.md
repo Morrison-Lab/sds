@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-05 04:37:47 (PST)
+Last modified: 2026-12-05 04:54:36 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -168,7 +168,7 @@ Last modified: 2026-12-05 04:37:47 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Covariates, features and the design vector). A [covariate](#def-covariate) is a variable as it was measured, such as a person’s age. The [preprocessing](#def-preprocessing) $D$ turns the covariates into the [features](#def-feature), and in a [model family](#def-model-family) that uses features, the [design vector](#def-design-vector) lists one [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)’s features. In a model family with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), the design vector also has the entry $1$, which multiplies the intercept, and these notes count that $1$ as a feature too. For the quadratic fit in [Example 8](#exm-feature), the covariate is age, and the design vector is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(x) = {\mathopen{}\left[1, x, x^2\right]\mathclose{}}^{\top}$.
+> *Remark 2* (Covariates, features and the design vector). A [covariate](#def-covariate) is a variable as it was measured, such as a person’s age. The [preprocessing](#def-preprocessing) $D$ turns the covariates into the [features](#def-feature), and in a [model family](#def-model-family) that uses features, the [design vector](#def-design-vector) lists one [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)’s features. In a model family with an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\beta_{0}$, the design vector also has the entry $1$, which multiplies $\beta_{0}$, and these notes count that $1$ as a feature too. For the quadratic fit in [Example 8](#exm-feature), the covariate is age, and the design vector is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(x) = {\mathopen{}\left[1, x, x^2\right]\mathclose{}}^{\top}$.
 >
 > James et al. [\[2, p. 15\]](#ref-james2023introduction) names the inputs “predictors, independent variables, features, or sometimes just variables”. The book calls a constructed term, such as $\text{age} \cdot \text{income}$ or $\text{age}^2$, another [predictor](#def-feature) [\[2, pp. 95, 294\]](#ref-james2023introduction). So the book does not separate covariates from features. These notes keep them apart where the difference changes the count or the meaning of the inputs.
 
@@ -2624,10 +2624,10 @@ Last modified: 2026-12-05 04:37:47 (PST)
 >   mtcars_loocv$degree[which.min(mtcars_loocv$formula)]
 > c(max_difference = loocv_max_diff, best_degree = mtcars_best_loocv)
 > #> max_difference    best_degree 
-> #>    8.88178e-15    2.00000e+00
+> #>    1.06581e-14    2.00000e+00
 > ```
 >
-> The two columns differ by at most 8.9e-15, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
+> The two columns differ by at most 1.1e-14, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
 
 > **NOTE:**
 >
