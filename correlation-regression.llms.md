@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 14:21:47 (PST)
+Last modified: 2026-12-04 16:30:23 (PST)
 
 This page reviews two ways to relate two continuous variables: correlation coefficients, with tests of whether they differ from zero, and simple linear regression. It uses the $t$ reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
@@ -2042,6 +2042,13 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 ## 3.6 Further reading
 
 [Linear Models Overview](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html) covers linear regression in depth, including inference for the coefficients and multiple predictors. Vittinghoff et al. [\[1\]](#ref-vittinghoff2e) cover linear regression in Chapter 4.
+
+Courses at Western Washington University:
+
+- [MATH 342, Statistical Methods I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164354) covers [chi-square tests](categorical-tests.llms.md#def-chi-square-test), simple and multiple [linear regression](correlation-regression.llms.md#def-linear-regression), and [one-way analysis of variance](basic-statistical-methods.llms.md#def-one-way-anova), with a statistical software package.
+- [MATH 443, Linear Statistical Models](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164376) covers the [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) algebra of linear models, the [multivariate Gaussian distribution](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn), [quadratic forms](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-quadratic-form), the Gauss-Markov [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem), [estimation](estimation.llms.md#def-estimator) in models of full and less than full [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank), and hypothesis tests in full-rank models.
+- [ECON 375, Introduction to Econometrics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=163492) covers multiple regression for estimating and testing economic models, and the problems that arise with economic [data](model-validation.llms.md#def-data-set).
+- [ECON 475, Econometrics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=163515) continues ECON 375, and may cover simultaneous equations, discrete-choice models, time series, panel data, and nonparametric methods.
 
 # Definitions on this page
 

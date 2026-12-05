@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 14:21:47 (PST)
+Last modified: 2026-12-04 16:30:23 (PST)
 
 This page introduces the Bayesian approach to statistical inference: it contrasts the frequentist and Bayesian paradigms, states Bayes’ theorem as a rule for updating beliefs about parameters, discusses how to choose a prior, and outlines hierarchical models [\[1, Ch. 12\]](#ref-dobson4e). For a video introduction, see Richard McElreath’s lecture [*Introduction to Bayesian Workflow*](https://www.youtube.com/watch?v=ztbYkBPDOgU) (Statistical Rethinking 2026, Lecture A01).
 
@@ -1570,7 +1570,11 @@ The following resources cover Bayesian inference in more depth.
 - [POL 280](https://catalog.ucdavis.edu/search/?q=POL+280): “Bayesian Methods: for Social & Behavioral Sciences”
 - [BAX 442](https://catalog.ucdavis.edu/search/?q=BAX+442): “Advanced Statistics”
 
-### 6.0.2 Books
+### 6.0.2 Western Washington University courses
+
+- [MATH 457, Bayesian Statistics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165979) covers [prior and posterior distributions](bayesian-inference.llms.md#def-posterior), [conjugate priors](bayesian-inference.llms.md#def-conjugate-prior), summarizing the [posterior](bayesian-inference.llms.md#def-posterior) and making [predictions](prediction.llms.md#def-prediction), [hierarchical models](bayesian-inference.llms.md#def-hierarchical-model) and [linear regression models](correlation-regression.llms.md#def-linear-regression), and Monte Carlo methods, including [Gibbs sampling](mcmc.llms.md#def-gibbs-sampler).
+
+### 6.0.3 Books
 
 - Ross [\[21\]](#ref-rossbayes), a free online textbook
 - Aragon [\[22\]](#ref-aragon2018population), on population health thinking with Bayesian networks

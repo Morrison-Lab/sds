@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 14:21:47 (PST)
+Last modified: 2026-12-04 16:30:23 (PST)
 
 This page reviews tests for comparing groups on a categorical outcome: the chi-square test and Fisher’s exact test for contingency tables. It uses the chi-square reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
@@ -609,6 +609,7 @@ Tests of independence say whether two binary variables are associated, but not h
 # 3 Further reading
 
 - Sections 4.6 to 4.8 of Lange’s *Mathematical and Statistical Methods for Genetic Analysis* [\[11\]](#ref-lange2002genetic) cover exact tests of independence, case-control association tests, and the transmission/disequilibrium test, with genetic examples.
+- [MATH 342, Statistical Methods I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164354) at Western Washington University covers [chi-square tests](#def-chi-square-test), [linear regression](correlation-regression.llms.md#def-linear-regression), and [one-way analysis of variance](basic-statistical-methods.llms.md#def-one-way-anova).
 
 # Definitions on this page
 

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 14:21:47 (PST)
+Last modified: 2026-12-04 16:30:23 (PST)
 
 This page explains why most posterior distributions must be simulated, introduces Monte Carlo integration and Markov chains, describes the Metropolis–Hastings and Gibbs samplers, shows how to check a sampler’s output, and presents a criterion for comparing models [\[1, Ch. 13\]](#ref-dobson4e). It builds on the priors and posteriors defined on the [Bayesian Inference](bayesian-inference.llms.md) page. For a video introduction, see Richard McElreath’s lecture [*MCMC and Item Response Models*](https://www.youtube.com/watch?v=N_LRQUrdHag) (Statistical Rethinking 2026, Lecture A08).
 
@@ -594,6 +594,13 @@ The term ${\operatorname{dev}_{\mathrm{DIC}}\mathopen{}\left(\bar{\mathord{\smas
 > **NOTE:**
 >
 > *Remark 2* (Cautions about DIC). DIC should be used with care: it can behave poorly for models with weakly identified parameters or markedly non-Gaussian posteriors [\[1, Ch. 13\]](#ref-dobson4e), p. 306.
+
+# 5 Further reading
+
+Courses at Western Washington University:
+
+- [MATH 457, Bayesian Statistics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165979) covers Monte Carlo methods for Bayesian inference, including [Gibbs sampling](mcmc.llms.md#def-gibbs-sampler).
+- [MATH 458, Stochastic Processes](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165980) covers random walks, [Markov chains](mcmc.llms.md#def-markov-chain), Poisson processes, and Brownian motion.
 
 # Definitions on this page
 

@@ -1487,7 +1487,7 @@
     "href": "correlation-regression.html#further-reading",
     "title": "Correlation and Simple Linear Regression",
     "section": "\n3.6 Further reading",
-    "text": "3.6 Further reading\nLinear Models Overview covers linear regression in depth, including inference for the coefficients and multiple predictors. Vittinghoff et al. [1] cover linear regression in Chapter 4.",
+    "text": "3.6 Further reading\nLinear Models Overview covers linear regression in depth, including inference for the coefficients and multiple predictors. Vittinghoff et al. [1] cover linear regression in Chapter 4.\nCourses at Western Washington University:\n\n\nMATH 342, Statistical Methods I covers chi-square tests, simple and multiple linear regression, and one-way analysis of variance, with a statistical software package.\n\nMATH 443, Linear Statistical Models covers the matrix algebra of linear models, the multivariate Gaussian distribution, quadratic forms, the Gauss-Markov theorem, estimation in models of full and less than full rank, and hypothesis tests in full-rank models.\n\nECON 375, Introduction to Econometrics covers multiple regression for estimating and testing economic models, and the problems that arise with economic data.\n\nECON 475, Econometrics continues ECON 375, and may cover simultaneous equations, discrete-choice models, time series,  panel data, and nonparametric methods.",
     "crumbs": [
       "Dependency Tree",
       "Methods",

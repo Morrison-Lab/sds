@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 14:21:47 (PST)
+Last modified: 2026-12-04 16:30:23 (PST)
 
 # 1 Inference
 
@@ -297,6 +297,8 @@ For more on confidence intervals:
 - # An error occurred.
 
   Unable to execute JavaScript.
+
+- [MATH 442, Mathematical Statistics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164375) at Western Washington University covers limiting [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), the [central limit theorem](https://morrison-lab.github.io/pds/limit-theorems.html#thm-clt), [confidence intervals](inference.llms.md#def-confidence-interval), [hypothesis tests](inference.llms.md#sec-hypothesis-tests), [chi-square tests](categorical-tests.llms.md#def-chi-square-test), [maximum likelihood](intro-MLEs.llms.md#def-mle) methods, and [sufficiency](sufficiency.llms.md#def-sufficient).
 
 # 6 Interpretation of negative findings
 

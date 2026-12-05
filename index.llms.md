@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-04 14:21:47 (PST)
+Last modified: 2026-12-04 16:30:23 (PST)
 
 These notes collect the statistics that data science courses assume.
 
