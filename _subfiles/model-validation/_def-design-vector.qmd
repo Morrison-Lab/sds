@@ -1,0 +1,13 @@
+::: {#def-design-vector}
+
+#### Design vector (model vector, regressor vector)
+
+The **design vector** of an [input](anatomy.qmd#def-feature-vector) $\vpredvar \in \reals^{\ninputvars}$,
+also called its **model vector** or its **regressor vector**,
+for a [model](anatomy.qmd#def-model) with [parameter](big-ideas.qmd#def-parameter) vector $\vcoef \in \reals^{\nparams}$,
+is the vector $\vdesign(\vpredvar) \in \reals^{\nparams}$
+whose [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) with every $\vcoef$ is the model's [prediction](#def-prediction) for $\vpredvar$:
+
+$$\modmemf{\vpredvar} = \dprod{\vdesign(\vpredvar)}{\vcoef}.$$
+
+:::

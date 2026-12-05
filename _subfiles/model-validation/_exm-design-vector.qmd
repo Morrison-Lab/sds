@@ -1,0 +1,23 @@
+::: {#exm-design-vector}
+
+#### The design vector of one synthetic observation
+
+<!-- no-figure: the example is one short vector, which the chunk prints -->
+
+A [linear model](#def-linear-model) with an [intercept](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-intercept) on $\ninputvars = 2$ [features](anatomy.qmd#def-feature)
+has the [parameter](big-ideas.qmd#def-parameter) vector $\vcoef = \tp{[\coef{0}, \coef{1}, \coef{2}]}$, so $\nparams = 3$.
+Its [prediction](course-overview.qmd#def-prediction) is $\coef{0} + \coef{1} \predvar_1 + \coef{2} \predvar_2$,
+so its [design vector](#def-design-vector) is $\vdesign(\vpredvar) = \tp{[1, \predvar_1, \predvar_2]}$.
+The first [observation](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-observation) of [the synthetic data](#dat-synthetic)
+has $\predvar_1 = `r sprintf("%.3f", synthetic$x1[1])`$ and $\predvar_2 = `r sprintf("%.3f", synthetic$x2[1])`$,
+so its design vector is:
+
+```{r}
+#| label: exm-design-vector-chunk
+#| code-fold: false
+first_input <- c(synthetic$x1[1], synthetic$x2[1])
+first_design_vector <- c(1, first_input)
+first_design_vector
+```
+
+:::

@@ -1,0 +1,14 @@
+::: {#exm-not-design-vector}
+
+#### An input that is not its own design vector
+
+<!-- no-figure: the example is one short vector, written out in the text -->
+
+For the [linear model](#def-linear-model) with an [intercept](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-intercept) in @exm-design-vector,
+the [input](anatomy.qmd#def-feature-vector) $\vpredvar = \tp{[3, 5]}$ is not its own [design vector](#def-design-vector).
+It has $\ninputvars = 2$ entries, not $\nparams = 3$,
+so it has no [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) with $\vcoef$,
+and it has no entry to pair with the intercept $\coef{0}$.
+The design vector of this input is $\vdesign(\vpredvar) = \tp{[1, 3, 5]}$.
+
+:::
