@@ -354,7 +354,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-05 09:52:41 (PST)</p>
+  <p class="date">Last modified: 2026-12-07 13:45:04 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -615,7 +615,7 @@ Table&nbsp;2: Posterior of the proportion from JAGS, Stan and the Beta posterior
 <span class="header-section-number">4</span> Survival analysis</h2>
 </section><section class="slide level2"><p>Parametric survival models, such as those with exponential or Weibull event times, can be fit by Bayesian inference: priors are placed on the baseline-hazard parameters and the regression coefficients, and the posterior is sampled by MCMC <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, Ch. 14]</a>, p.&nbsp;327</span>. Censoring enters through the likelihood, exactly as in maximum likelihood estimation with the <a href="https://morrison-lab.github.io/rme/chapters/intro-to-survival-analysis.html#sec-likelihood-with-censoring">likelihood with censoring</a>: an observed event at time <span class="math inline">\(t\)</span> contributes its density <span class="math inline">\({\lambda}(t)\,\mathbb{S}(t)\)</span>, and an observation right-censored at time <span class="math inline">\(t\)</span> contributes its survival probability <span class="math inline">\(\mathbb{S}(t)\)</span>, where <span class="math inline">\({\lambda}\)</span> is the hazard and <span class="math inline">\(\mathbb{S}\)</span> the survival function.</p>
 </section><section class="slide level2"><p>When a model’s log-likelihood contribution <span class="math inline">\(\ell_i\)</span> for observation <span class="math inline">\(i\)</span> is not one of the distributions built into JAGS, the <em>zeros trick</em> supplies it. An observed value of 0 from a Poisson distribution with mean <span class="math inline">\(\phi_i\)</span> has probability <span class="math inline">\(e^{-\phi_i}\)</span>, and with <span class="math inline">\(\phi_i\stackrel{\text{def}}{=}C - \ell_i\)</span> for a constant <span class="math inline">\(C\)</span>,</p>
-<p><span class="math display">\[
+<p><span id="eqn-46ba0cae" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 e^{-\phi_i}
 &amp;= e^{-(C - \ell_i)}
@@ -625,13 +625,13 @@ e^{-\phi_i}
 &amp;\propto e^{\ell_i}
 &amp;&amp; \text{($C$ does not depend on the parameters)},
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>which is observation <span class="math inline">\(i\)</span>’s likelihood contribution. So declaring data <code>zeros[i] = 0</code> with <code>zeros[i] ~ dpois(C - loglik[i])</code> multiplies the likelihood by <span class="math inline">\(e^{\ell_i}\)</span>. The constant <span class="math inline">\(C\)</span> only has to be large enough to keep every <span class="math inline">\(\phi_i\)</span> positive.</p>
 </section><section class="slide level2"><div id="exm-bayes-survival" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Exponential survival regression fitted by Bayesian inference)</strong></span> We simulate <span class="math inline">\(N = 200\)</span> right-censored exponential survival times, with a binary covariate <span class="math inline">\(x_i\)</span> (say, treatment) and hazard <span class="math inline">\({\lambda}_i= {\operatorname{exp}\mathopen{}\left\{\beta_{0}+ \beta_{x} x_i\right\}\mathclose{}}\)</span>, where the log baseline hazard is <span class="math inline">\(\beta_{0}= \log 0.05\)</span> and the log hazard ratio is <span class="math inline">\(\beta_{x} = -0.7\)</span>. With event indicator <span class="math inline">\(\delta_i\)</span> (1 for an event, 0 for a censored time) and follow-up time <span class="math inline">\(t_i\)</span>, the exponential density is <span class="math inline">\({\lambda}_ie^{-{\lambda}_it}\)</span> and its survival function is <span class="math inline">\(e^{-{\lambda}_it}\)</span>, so observation <span class="math inline">\(i\)</span> contributes the log-likelihood</p>
-<p><span class="math display">\[
+<p><span id="eqn-03a73757" class="equation-anchor-auto"><span class="math display">\[
 \ell_i\stackrel{\text{def}}{=}\delta_i\log {\lambda}_i- {\lambda}_it_i.
-\]</span></p>
+\]</span></span></p>
 <p>JAGS has no built-in distribution for this contribution, so we fit it with the zeros trick. In the code, <code>beta0</code> and <code>beta1</code> are <span class="math inline">\(\beta_{0}\)</span> and <span class="math inline">\(\beta_{x}\)</span>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
@@ -786,46 +786,46 @@ e^{-\phi_i}
 </section><section class="slide level2"><p>When several candidate models are plausible, committing to a single “best” one ignores the uncertainty about which model is right. Bayesian model averaging instead averages over the models, weighting each by its posterior probability <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, Ch. 14]</a>, p.&nbsp;339</span>. This approach carries <em>model</em> uncertainty, not just parameter uncertainty, into the final inference. It is an alternative to choosing a single model by <a href="https://morrison-lab.github.io/rme/chapters/predictor-selection.html">predictor selection</a>.</p>
 </section><section class="slide level2"><div id="def-posterior-model-probability" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Posterior model probability)</strong></span> Let <span class="math inline">\(M_1, \ldots, M_K\)</span> be candidate models with prior probabilities <span class="math inline">\(\mathbb{p}(M_k)\)</span> summing to 1, and let <span class="math inline">\(\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid M_k)\)</span> be the <a href="./bayesian-inference.html#def-marginal-likelihood">marginal likelihood</a> of the data under model <span class="math inline">\(M_k\)</span>. The <strong>posterior model probability</strong> of <span class="math inline">\(M_k\)</span> is</p>
-<p><span class="math display">\[
+<p><span id="eqn-fbf76e8d" class="equation-anchor-auto"><span class="math display">\[
 \mathbb{p}(M_k \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}
 \frac{\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid M_k)\, \mathbb{p}(M_k)}{\sum_{l=1}^{K} \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid M_l)\, \mathbb{p}(M_l)}.
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-posterior-model-probability" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Posterior probabilities of two models)</strong></span> Two models with equal prior probabilities</p>
-<p><span class="math display">\[
+<p><span id="eqn-2f25045b" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
   \mathbb{p}(M_1) &amp;= \mathbb{p}(M_2) \\
   &amp;= 0.5
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and marginal likelihoods <span class="math inline">\(\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid M_1) = 0.02\)</span> and <span class="math inline">\(\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid M_2) = 0.06\)</span> have posterior probabilities</p>
-<p><span class="math display">\[
+<p><span id="eqn-f098979d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
   \mathbb{p}(M_1 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) &amp;= 0.01 / (0.01 + 0.03) \\
   &amp;= 0.25
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>and <span class="math inline">\(\mathbb{p}(M_2 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = 0.75\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-bma" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Bayesian model averaging)</strong></span> With the <a href="#/def-posterior-model-probability">posterior model probabilities</a> <span class="math inline">\(\mathbb{p}(M_k \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\)</span> of candidate models <span class="math inline">\(M_1, \ldots, M_K\)</span>, <strong>Bayesian model averaging</strong> estimates a quantity <span class="math inline">\(\Delta\)</span> that has the same meaning in every model by its posterior distribution averaged over the models:</p>
-<p><span class="math display">\[
+<p><span id="eqn-d2572b8f" class="equation-anchor-auto"><span class="math display">\[
 \mathbb{p}(\Delta\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \stackrel{\text{def}}{=}\sum_{k=1}^{K} \mathbb{p}(\Delta\mid M_k, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\, \mathbb{p}(M_k \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}).
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-pip" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Posterior inclusion probability)</strong></span> When the candidate models <span class="math inline">\(M_1, \ldots, M_K\)</span> of <a href="#/def-bma" class="quarto-xref">Definition&nbsp;2</a> differ in which <a href="./model-validation.html#def-covariate">predictors</a> they include, the <strong>posterior inclusion probability</strong> of a predictor <span class="math inline">\(x_j\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation">sum</a> of the <a href="#/def-posterior-model-probability">posterior model probabilities</a> of the models that include it:</p>
-<p><span class="math display">\[
+<p><span id="eqn-d17d6b6b" class="equation-anchor-auto"><span class="math display">\[
 \text{PIP}_j \stackrel{\text{def}}{=}\sum_{k:\, x_j \in M_k} \mathbb{p}(M_k \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}).
-\]</span></p>
+\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-bayes-bma" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (A BIC approximation to Bayesian model averaging)</strong></span> Marginal likelihoods are hard to compute, but with equal prior probabilities for the models, the <a href="https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#def-bic">Bayesian information criterion</a> gives a large-sample approximation to the posterior model probabilities <span class="citation" data-cites="schwarz1978estimating"><a href="#/references" role="doc-biblioref" onclick="">[8]</a></span> <span class="citation" data-cites="wikipedia_bayesian_information_criterion"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-33950bf3" class="equation-anchor-auto"><span class="math display">\[
 \mathbb{p}(M_k \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \approx
 \frac{{\operatorname{exp}\mathopen{}\left\{-\tfrac{1}{2}\operatorname{BIC}_k\right\}\mathclose{}}}{\sum_{l=1}^{K} {\operatorname{exp}\mathopen{}\left\{-\tfrac{1}{2}\operatorname{BIC}_l\right\}\mathclose{}}}.
-\]</span></p>
+\]</span></span></p>
 <p>We simulate data in which only <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> affect the outcome, fit a linear regression for every subset of the three predictors <span class="math inline">\(x_1\)</span>, <span class="math inline">\(x_2\)</span> and <span class="math inline">\(x_3\)</span>, and compute these approximate posterior model probabilities:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">2027</span>)</span>
@@ -938,18 +938,67 @@ e^{-\phi_i}
 
 
 <script>
-const defaultAnchorIconFallback = "#";
+function getQuartoHeadingAnchorIcon() {
+  const afterBodyScript = document.getElementById("quarto-html-after-body");
+  if (!afterBodyScript) {
+    return null;
+  }
+
+  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
+  return match ? match[1] : null;
+}
+
+// Quarto chain-link glyph from Bootstrap Icons.
+const chainLinkIconFallback = "\ue9cb";
+const headingAnchorIcon = getQuartoHeadingAnchorIcon();
+const defaultAnchorIconFallback =
+  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
 
 function getDefaultAnchorTemplate() {
-  const defaultAnchor = document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
+  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
+  const defaultAnchor =
+    document.querySelector(".anchored > a.anchorjs-link") ||
+    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
   if (!defaultAnchor) {
     return null;
   }
 
   return {
-    icon: defaultAnchor.getAttribute("data-anchorjs-icon"),
+    // Detect icon value from the template anchor's attribute or text.
+    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
+    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
     style: defaultAnchor.getAttribute("style")
   };
+}
+
+function normalizeAnchorIcon(icon) {
+  if (!icon || icon === "#") {
+    return defaultAnchorIconFallback;
+  }
+
+  return icon;
+}
+
+function createChainLinkSvgIcon() {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "equation-anchor-icon");
+
+  [
+    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
+    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
+    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
+  ].forEach(function (pathData) {
+    const path = document.createElementNS(svgNs, "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+
+  return svg;
 }
 
 function alignEquationAnchorWithDefault(anchor, template) {
@@ -958,12 +1007,19 @@ function alignEquationAnchorWithDefault(anchor, template) {
   }
 
   anchor.classList.remove("external");
+  anchor.classList.add("no-external");
 
-  if (template && template.icon) {
-    anchor.setAttribute("data-anchorjs-icon", template.icon);
+  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
+  if (normalizedIcon === chainLinkIconFallback) {
+    anchor.removeAttribute("data-anchorjs-icon");
     anchor.textContent = "";
-  } else if (!anchor.textContent) {
-    anchor.textContent = defaultAnchorIconFallback;
+    anchor.appendChild(createChainLinkSvgIcon());
+  } else if (template && template.hasDataIcon) {
+    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
+    anchor.textContent = normalizedIcon;
+  } else {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = normalizedIcon;
   }
 
   if (template && template.style) {
@@ -980,35 +1036,180 @@ function alignEquationAnchorsWithDefault() {
   });
 }
 
+function markCollapseTogglesExpanded(collapseEl) {
+  const toggleTargets = [];
+  if (collapseEl.id) {
+    toggleTargets.push("#" + collapseEl.id);
+  }
+
+  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
+  collapseEl.classList.forEach(function (className) {
+    if (!genericCollapseClasses.has(className)) {
+      toggleTargets.push("." + className);
+    }
+  });
+
+  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
+    if (
+      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
+      toggleTargets.includes(toggle.getAttribute("href"))
+    ) {
+      toggle.classList.remove("collapsed");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+}
+
+function expandCollapsedAncestors(target) {
+  if (!target) {
+    return;
+  }
+
+  const collapsedAncestors = [];
+  let current = target.parentElement;
+  while (current) {
+    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
+      collapsedAncestors.unshift(current);
+    }
+    current = current.parentElement;
+  }
+
+  collapsedAncestors.forEach(function (collapseEl) {
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+    } else {
+      collapseEl.classList.add("show");
+      collapseEl.style.height = "";
+    }
+
+    markCollapseTogglesExpanded(collapseEl);
+  });
+}
+
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
+function revealEquationHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
+  if (!id) {
+    return;
+  }
+
+  const target = document.getElementById(id) || legacyCounterTarget(id);
+  if (!target) {
+    return;
+  }
+
+  expandCollapsedAncestors(target);
+
+  window.setTimeout(function () {
+    target.scrollIntoView({ block: "center" });
+  }, 400);
+}
+
+function ensureEquationAnchorStyles() {
+  if (document.getElementById("equation-anchor-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.id = "equation-anchor-styles";
+  style.textContent = `
+    .equation-anchor-target {
+      --equation-anchor-offset: 1.2rem;
+      position: relative;
+      display: block;
+    }
+    .equation-anchor {
+      position: absolute;
+      left: calc(-1 * var(--equation-anchor-offset));
+      top: 50%;
+      transform: translateY(-50%);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+    .equation-anchor:hover {
+      opacity: 1;
+    }
+    .equation-anchor-icon {
+      width: 0.9em;
+      height: 0.9em;
+      vertical-align: -0.125em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  const equations = document.querySelectorAll("span[id^='eq-']");
-  equations.forEach(function (equation) {
-    if (equation.querySelector(".equation-anchor")) {
+  ensureEquationAnchorStyles();
+
+  let counter = 0;
+
+  document.querySelectorAll(".math.display").forEach(function (mathEl) {
+    // For labeled equations, Quarto wraps the math display span in an eq-* span.
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
+    const target = labeledContainer || mathEl.parentElement;
+
+    if (!target) {
       return;
     }
 
-    if (!equation.querySelector(".math.display")) {
+    // Skip if already processed.
+    if (target.querySelector(".equation-anchor")) {
       return;
     }
 
-    const id = equation.getAttribute("id");
+    // Use the labeled container's id, or assign an auto-generated id.
+    let id = labeledContainer ? labeledContainer.id : target.id;
     if (!id) {
-      return;
+      counter++;
+      id = "eq-anchor-" + counter;
+      target.id = id;
     }
 
-    equation.classList.add("equation-anchor-target");
+    target.classList.add("equation-anchor-target");
 
     const anchor = document.createElement("a");
     anchor.className = "equation-anchor anchorjs-link";
     anchor.href = "#" + id;
     anchor.setAttribute("aria-label", "Permalink to this equation");
-    equation.appendChild(anchor);
+    target.appendChild(anchor);
   });
 
   alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
 });
 
-window.addEventListener("load", alignEquationAnchorsWithDefault);
+window.addEventListener("load", function () {
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+window.addEventListener("hashchange", revealEquationHashTarget);
 </script><script>
 (function () {
   var css = [

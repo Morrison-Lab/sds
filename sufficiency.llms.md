@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-05 09:52:41 (PST)
+Last modified: 2026-12-07 13:45:04 (PST)
 
 A [statistic](#def-statistic) summarizes a sample, and some summaries lose nothing that matters for a parameter. This page defines such summaries, called sufficient statistics, and shows how to use one to improve an estimator without making it more biased.
 

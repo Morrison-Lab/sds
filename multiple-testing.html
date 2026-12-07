@@ -335,6 +335,26 @@ cookieconsent.run({
 })();
 </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-def.callout {
   border-left-color: #1B5E20;
 }
@@ -345,15 +365,39 @@ div.callout-def .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
+div.callout-fig.callout {
+  border-left-color: #757575;
 }
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-reading.callout {
+  border-left-color: #00695C;
+}
+div.callout-reading.callout-style-default .callout-header {
+  background-color: rgba(0, 105, 92, 0.13);
+}
+div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f518' !important;
+  background-image: none;
 }
 div.callout-cor.callout {
   border-left-color: #00838F;
@@ -375,35 +419,25 @@ div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-proof.callout {
-  border-left-color: #37474F;
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
 }
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
 }
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-fig.callout {
-  border-left-color: #757575;
+div.callout-solution.callout {
+  border-left-color: #4E342E;
 }
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
 }
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-videos.callout {
   border-left-color: #283593;
@@ -419,40 +453,6 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   content: '\f144' !important;
   background-image: none;
 }
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
-}
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
-}
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-reading.callout {
-  border-left-color: #00695C;
-}
-div.callout-reading.callout-style-default .callout-header {
-  background-color: rgba(0, 105, 92, 0.13);
-}
-div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f518' !important;
-  background-image: none;
-}
 div.callout-tbl.callout {
   border-left-color: #757575;
 }
@@ -463,16 +463,6 @@ div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-remark.callout {
   border-left-color: #AD1457;
 }
@@ -482,6 +472,16 @@ div.callout-remark.callout-style-default .callout-header {
 div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1094,7 +1094,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-05 09:52:41 (PST)</p>
+      <p class="date">Last modified: 2026-12-07 13:45:04 (PST)</p>
     </div>
   </div>
   
@@ -1164,7 +1164,7 @@ text-align: center;
 <div class="callout-body-container callout-body">
 <div id="sol-no-rejection-prob" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span>No test rejects exactly when every event <span class="math inline">\(A_j\)</span> fails to occur. Write <span class="math inline">\(A_j^c\)</span> for the complement of <span class="math inline">\(A_j\)</span>.</p>
-<p><span class="math display">\[
+<p><span id="eqn-79fcd76d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left(\text{no test rejects}\right)\mathclose{}}
 &amp;= {\Pr\mathopen{}\left(A_1^c \cap A_2^c \cap \cdots \cap A_m^c\right)\mathclose{}}
@@ -1178,7 +1178,7 @@ text-align: center;
 &amp;= \mathopen{}\left(1 - \alpha\right)\mathclose{}^m
 &amp;&amp; \text{(a product of $m$ equal factors)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1197,7 +1197,7 @@ text-align: center;
 <div class="callout-body-container callout-body">
 <div id="lem-no-rejection-prob" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 1 (Probability that no test rejects)</strong></span> Let <span class="math inline">\(A_1, \ldots, A_m\)</span> be independent events, where <span class="math inline">\(A_j\)</span> is the event that the <span class="math inline">\(j\)</span>th of <span class="math inline">\(m\)</span> tests rejects its true null hypothesis, and each has probability <span class="math inline">\(\Pr(A_j) = \alpha\)</span> (see <a href="./inference.html#def-significance-level">significance level</a>). Then the probability that none of the tests rejects is</p>
-<p><span class="math display">\[{\Pr\mathopen{}\left(\text{no test rejects}\right)\mathclose{}} = \mathopen{}\left(1 - \alpha\right)\mathclose{}^m.\]</span></p>
+<p><span id="eqn-9d4c0abc" class="equation-anchor-auto"><span class="math display">\[{\Pr\mathopen{}\left(\text{no test rejects}\right)\mathclose{}} = \mathopen{}\left(1 - \alpha\right)\mathclose{}^m.\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1234,7 +1234,7 @@ text-align: center;
 <div class="callout-body-container callout-body">
 <div id="thm-false-positive-prob" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (Probability of at least one false positive)</strong></span> Let <span class="math inline">\(A_1, \ldots, A_m\)</span> be independent events, where <span class="math inline">\(A_j\)</span> is the event that the <span class="math inline">\(j\)</span>th of <span class="math inline">\(m\)</span> tests rejects its true null hypothesis, and each has probability <span class="math inline">\(\alpha\)</span>. Then the probability that at least one test rejects is</p>
-<p><span class="math display">\[{\Pr\mathopen{}\left(A_1 \cup A_2 \cup \cdots \cup A_m\right)\mathclose{}} = 1 - \mathopen{}\left(1 - \alpha\right)\mathclose{}^m.\]</span></p>
+<p><span id="eqn-efedb642" class="equation-anchor-auto"><span class="math display">\[{\Pr\mathopen{}\left(A_1 \cup A_2 \cup \cdots \cup A_m\right)\mathclose{}} = 1 - \mathopen{}\left(1 - \alpha\right)\mathclose{}^m.\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1253,7 +1253,7 @@ text-align: center;
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The last line below is <a href="#lem-no-rejection-prob" class="quarto-xref">Lemma&nbsp;1</a>.</p>
-<p><span class="math display">\[
+<p><span id="eqn-0a8c2b07" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left(A_1 \cup \cdots \cup A_m\right)\mathclose{}}
 &amp;= 1 - {\Pr\mathopen{}\left(\mathopen{}\left(A_1 \cup \cdots \cup A_m\right)\mathclose{}^c\right)\mathclose{}}
@@ -1263,7 +1263,7 @@ text-align: center;
 &amp;= 1 - \mathopen{}\left(1 - \alpha\right)\mathclose{}^m
 &amp;&amp; \text{(probability that no test rejects)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1416,7 +1416,7 @@ Figure&nbsp;1: Histogram of the 2308 Welch t-test p-values comparing tumor class
 <div class="callout-body-container callout-body">
 <div id="def-rejection-counts" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Outcome counts of a family of tests)</strong></span> Suppose a procedure tests <span class="math inline">\(m\)</span> null hypotheses, <span class="math inline">\(m_0\)</span> of which are true. Count the outcomes as in <a href="#tbl-rejection-counts" class="quarto-xref">Table&nbsp;1</a>: <span class="math inline">\(V\)</span> true null hypotheses rejected (false positives), <span class="math inline">\(S\)</span> false null hypotheses rejected (true positives), <span class="math inline">\(U\)</span> true null hypotheses not rejected, and <span class="math inline">\(T\)</span> false null hypotheses not rejected. The total number of <strong>rejections</strong> is</p>
-<p><span class="math display">\[R \stackrel{\text{def}}{=}V + S.\]</span></p>
+<p><span id="eqn-15e3d640" class="equation-anchor-auto"><span class="math display">\[R \stackrel{\text{def}}{=}V + S.\]</span></span></p>
 <div class="callout callout-style-simple callout-tbl no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -1550,7 +1550,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="def-fwer" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Family-wise error rate)</strong></span> For a family of tests with <span class="math inline">\(V\)</span> false positives (<a href="#def-rejection-counts" class="quarto-xref">Definition&nbsp;1</a>), the <strong>family-wise error rate</strong> (FWER) is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of at least one false positive:</p>
-<p><span class="math display">\[\text{FWER} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(V \ge 1\right)\mathclose{}}.\]</span></p>
+<p><span id="eqn-1ef8169a" class="equation-anchor-auto"><span class="math display">\[\text{FWER} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(V \ge 1\right)\mathclose{}}.\]</span></span></p>
 <p>Source: <span class="citation" data-cites="wikipedia_family_wise_error_rate">Wikipedia contributors <a href="#ref-wikipedia_family_wise_error_rate" role="doc-biblioref">[6]</a></span>.</p>
 </div>
 </div>
@@ -1627,9 +1627,9 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="def-fdp" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (False discovery proportion)</strong></span> For a family of tests with <span class="math inline">\(V\)</span> false positives among <span class="math inline">\(R\)</span> rejections (<a href="#def-rejection-counts" class="quarto-xref">Definition&nbsp;1</a>), the <strong>false discovery proportion</strong> (FDP) is the fraction of rejections that are false positives, counted as 0 when there are no rejections:</p>
-<p><span class="math display">\[
+<p><span id="eqn-587dac22" class="equation-anchor-auto"><span class="math display">\[
 \text{FDP} \stackrel{\text{def}}{=}\frac{V}{\max(R, 1)}.
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1648,9 +1648,9 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="def-fdr" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (False discovery rate)</strong></span> The <strong>false discovery rate</strong> (FDR) is the expected value of the <a href="#def-fdp">false discovery proportion</a>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-4b52d2ad" class="equation-anchor-auto"><span class="math display">\[
 \text{FDR} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\text{FDP}\right]\mathclose{}}.
-\]</span></p>
+\]</span></span></p>
 <p>Source: <span class="citation" data-cites="wikipedia_false_discovery_rate">Wikipedia contributors <a href="#ref-wikipedia_false_discovery_rate" role="doc-biblioref">[7]</a></span>.</p>
 </div>
 </div>
@@ -1759,7 +1759,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="def-valid-p-value" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Valid p-value)</strong></span> A <a href="./inference.html#def-p-value">p-value</a> <span class="math inline">\(p\)</span> for a null hypothesis <span class="math inline">\(H_0\)</span> is <strong>valid</strong> if, when <span class="math inline">\(H_0\)</span> is true, it is stochastically no smaller than a uniform random variable:</p>
-<p><span class="math display">\[\Pr_{H_0}(p \le u) \le u \quad \text{for every } u \in [0, 1].\]</span></p>
+<p><span id="eqn-b116b50b" class="equation-anchor-auto"><span class="math display">\[\Pr_{H_0}(p \le u) \le u \quad \text{for every } u \in [0, 1].\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1851,7 +1851,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="def-bonferroni" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Bonferroni correction)</strong></span> Given <span class="math inline">\(m\)</span> null hypotheses <span class="math inline">\(H_1, \ldots, H_m\)</span> with p-values <span class="math inline">\(p_1, \ldots, p_m\)</span> and a level <span class="math inline">\(\alpha\)</span>, the <strong>Bonferroni correction</strong> rejects <span class="math inline">\(H_j\)</span> when its p-value is at most <span class="math inline">\(\alpha/ m\)</span>:</p>
-<p><span class="math display">\[\text{reject } H_j \iff p_j \le \frac{\alpha}{m}.\]</span></p>
+<p><span id="eqn-20c3343c" class="equation-anchor-auto"><span class="math display">\[\text{reject } H_j \iff p_j \le \frac{\alpha}{m}.\]</span></span></p>
 <p>Source: <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[4, Ch. 13]</a></span>; <span class="citation" data-cites="wikipedia_bonferroni_correction">Wikipedia contributors <a href="#ref-wikipedia_bonferroni_correction" role="doc-biblioref">[8]</a></span>.</p>
 </div>
 </div>
@@ -1987,7 +1987,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="exr-union-bound" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Indicator of a union)</strong></span> For events <span class="math inline">\(A_1, \ldots, A_k\)</span>, let <span class="math inline">\(\mathbb{1}_{A}\)</span> be the indicator of the event <span class="math inline">\(A\)</span>: it equals 1 if <span class="math inline">\(A\)</span> occurs and 0 if it does not. Show that, for every outcome,</p>
-<p><span class="math display">\[\mathbb{1}_{A_1 \cup \cdots \cup A_k} \le \mathbb{1}_{A_1} + \cdots + \mathbb{1}_{A_k}.\]</span></p>
+<p><span id="eqn-de983e53" class="equation-anchor-auto"><span class="math display">\[\mathbb{1}_{A_1 \cup \cdots \cup A_k} \le \mathbb{1}_{A_1} + \cdots + \mathbb{1}_{A_k}.\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2028,7 +2028,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="lem-indicator-union" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 2 (The indicator of a union is at most the sum of the indicators)</strong></span> For events <span class="math inline">\(A_1, \ldots, A_k\)</span>, let <span class="math inline">\(\mathbb{1}_{A}\)</span> be the indicator of the event <span class="math inline">\(A\)</span>: it equals 1 if <span class="math inline">\(A\)</span> occurs and 0 if it does not. Then, for every outcome,</p>
-<p><span class="math display">\[\mathbb{1}_{A_1 \cup \cdots \cup A_k} \le \mathbb{1}_{A_1} + \cdots + \mathbb{1}_{A_k}.\]</span></p>
+<p><span id="eqn-de983e53-2" class="equation-anchor-auto"><span class="math display">\[\mathbb{1}_{A_1 \cup \cdots \cup A_k} \le \mathbb{1}_{A_1} + \cdots + \mathbb{1}_{A_k}.\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2065,7 +2065,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="thm-union-bound" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Union bound)</strong></span> For any events <span class="math inline">\(A_1, \ldots, A_k\)</span>, the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of their union is at most the sum of their probabilities: <!-- check-term-links: allow --></p>
-<p><span class="math display">\[{\Pr\mathopen{}\left(A_1 \cup \cdots \cup A_k\right)\mathclose{}} \le \Pr(A_1) + \cdots + \Pr(A_k).\]</span></p>
+<p><span id="eqn-497714a9" class="equation-anchor-auto"><span class="math display">\[{\Pr\mathopen{}\left(A_1 \cup \cdots \cup A_k\right)\mathclose{}} \le \Pr(A_1) + \cdots + \Pr(A_k).\]</span></span></p>
 <p>Source: <span class="citation" data-cites="wikipedia_booles_inequality">Wikipedia contributors <a href="#ref-wikipedia_booles_inequality" role="doc-biblioref">[9]</a></span>.</p>
 </div>
 </div>
@@ -2085,7 +2085,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The inequality in the second line is <a href="#lem-indicator-union" class="quarto-xref">Lemma&nbsp;2</a>.</p>
-<p><span class="math display">\[
+<p><span id="eqn-aad10af7" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left(A_1 \cup \cdots \cup A_k\right)\mathclose{}}
 &amp;= {\mathbb{E}\mathopen{}\left[\mathbb{1}_{A_1 \cup \cdots \cup A_k}\right]\mathclose{}}
@@ -2097,7 +2097,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 &amp;= \Pr(A_1) + \cdots + \Pr(A_k)
 &amp;&amp; \text{(the expected value of an indicator is the probability of its event)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2152,7 +2152,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="sol-bonferroni-fwer" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span>The steps use the Bonferroni rule (<a href="#def-bonferroni" class="quarto-xref">Definition&nbsp;8</a>), the union bound (<a href="#thm-union-bound" class="quarto-xref">Theorem&nbsp;2</a>) and the validity of each p-value (<a href="#def-valid-p-value" class="quarto-xref">Definition&nbsp;7</a>).</p>
-<p><span class="math display">\[
+<p><span id="eqn-3b7fd27f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\Pr\mathopen{}\left(V \ge 1\right)\mathclose{}}
 &amp;= {\Pr\mathopen{}\left(\bigcup_{j \in \mathcal{I}_0} {\mathopen{}\left\{H_j \text{ is rejected}\right\}\mathclose{}}\right)\mathclose{}}
@@ -2166,7 +2166,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 &amp;= m_0 \cdot \frac{\alpha}{m}
 &amp;&amp; \text{(a sum of $m_0$ equal terms)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2185,7 +2185,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="lem-bonferroni-false-positive-prob" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 3 (Probability of a false positive under the Bonferroni correction)</strong></span> Let <span class="math inline">\(m\)</span> null hypotheses have valid p-values (<a href="#def-valid-p-value" class="quarto-xref">Definition&nbsp;7</a>), let <span class="math inline">\(\mathcal{I}_0\)</span> be the set of <span class="math inline">\(m_0\)</span> indices of the true null hypotheses, and let <span class="math inline">\(V\)</span> be the number of true null hypotheses that the <a href="#def-bonferroni">Bonferroni correction</a> at level <span class="math inline">\(\alpha\)</span> rejects. Then the probability that at least one true null hypothesis is rejected is at most <span class="math inline">\(m_0 \alpha/ m\)</span>:</p>
-<p><span class="math display">\[{\Pr\mathopen{}\left(V \ge 1\right)\mathclose{}} \le \frac{m_0 \alpha}{m}.\]</span></p>
+<p><span id="eqn-df813d36" class="equation-anchor-auto"><span class="math display">\[{\Pr\mathopen{}\left(V \ge 1\right)\mathclose{}} \le \frac{m_0 \alpha}{m}.\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2222,7 +2222,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="thm-bonferroni-fwer" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (The Bonferroni correction controls the FWER)</strong></span> If all p-values of true null hypotheses are valid (<a href="#def-valid-p-value" class="quarto-xref">Definition&nbsp;7</a>), the <a href="#def-bonferroni">Bonferroni correction</a> at level <span class="math inline">\(\alpha\)</span> satisfies</p>
-<p><span class="math display">\[\text{FWER} \le \frac{m_0}{m} \alpha\le \alpha,\]</span></p>
+<p><span id="eqn-aeb4df25" class="equation-anchor-auto"><span class="math display">\[\text{FWER} \le \frac{m_0}{m} \alpha\le \alpha,\]</span></span></p>
 <p>whatever the dependence between the p-values.</p>
 </div>
 </div>
@@ -2242,7 +2242,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The first line below is <a href="#def-fwer" class="quarto-xref">Definition&nbsp;2</a>, and the second is <a href="#lem-bonferroni-false-positive-prob" class="quarto-xref">Lemma&nbsp;3</a>.</p>
-<p><span class="math display">\[
+<p><span id="eqn-25814ff4" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \text{FWER}
 &amp;= {\Pr\mathopen{}\left(V \ge 1\right)\mathclose{}}
@@ -2252,7 +2252,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 &amp;\le \alpha
 &amp;&amp; \text{($m_0 \le m$, so $m_0 / m \le 1$)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The proof uses only the union bound and the validity of each p-value, so it needs no assumption about how the p-values depend on each other.</p>
 </div>
 </div>
@@ -2301,7 +2301,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="def-holm-cutoff" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 9 (Holm cutoff rank)</strong></span> Given <span class="math inline">\(m\)</span> null hypotheses with p-values and a level <span class="math inline">\(\alpha\)</span>, order the p-values from smallest to largest, <span class="math inline">\(p_{(1)} \le p_{(2)} \le \cdots \le p_{(m)}\)</span>, and let <span class="math inline">\(H_{(k)}\)</span> be the null hypothesis with p-value <span class="math inline">\(p_{(k)}\)</span>. The <strong>Holm cutoff rank</strong> <span class="math inline">\(k^*\)</span> is the first rank at which the p-value exceeds its threshold <span class="math inline">\(\alpha/ (m - k + 1)\)</span>, with <span class="math inline">\(k^* \stackrel{\text{def}}{=}m + 1\)</span> if there is no such rank:</p>
-<p><span class="math display">\[k^* \stackrel{\text{def}}{=}\min {\mathopen{}\left\{k : p_{(k)} &gt; \frac{\alpha}{m - k + 1}\right\}\mathclose{}}.\]</span></p>
+<p><span id="eqn-5e0fc597" class="equation-anchor-auto"><span class="math display">\[k^* \stackrel{\text{def}}{=}\min {\mathopen{}\left\{k : p_{(k)} &gt; \frac{\alpha}{m - k + 1}\right\}\mathclose{}}.\]</span></span></p>
 <p>Source: Holm <span class="citation" data-cites="holm1979simple"><a href="#ref-holm1979simple" role="doc-biblioref">[2]</a></span>.</p>
 </div>
 </div>
@@ -2486,7 +2486,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="exr-holm-threshold" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (A rejected true null hypothesis has a small p-value under Holm’s procedure)</strong></span> Let <span class="math inline">\(m\)</span> null hypotheses have p-values, and let <span class="math inline">\(\mathcal{I}_0\)</span> be the set of <span class="math inline">\(m_0 \ge 1\)</span> indices of the true null hypotheses. Show that if <a href="#def-holm">Holm’s procedure</a> at level <span class="math inline">\(\alpha\)</span> rejects at least one true null hypothesis, then the smallest p-value among the true null hypotheses is at most <span class="math inline">\(\alpha/ m_0\)</span>:</p>
-<p><span class="math display">\[\min_{j \in \mathcal{I}_0} p_j \le \frac{\alpha}{m_0}.\]</span></p>
+<p><span id="eqn-2e6ad8fb" class="equation-anchor-auto"><span class="math display">\[\min_{j \in \mathcal{I}_0} p_j \le \frac{\alpha}{m_0}.\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2508,19 +2508,19 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <ol type="1">
 <li>
 <p>Every hypothesis ranked before <span class="math inline">\(r\)</span> is false, and there are <span class="math inline">\(m - m_0\)</span> false null hypotheses, so</p>
-<p><span class="math display">\[r - 1 \le m - m_0.\]</span></p>
+<p><span id="eqn-b0868063" class="equation-anchor-auto"><span class="math display">\[r - 1 \le m - m_0.\]</span></span></p>
 </li>
 <li>
 <p>Adding <span class="math inline">\(1 - r + m_0\)</span> to both sides of the inequality in step 1 gives</p>
-<p><span class="math display">\[m_0 \le m - r + 1.\]</span></p>
+<p><span id="eqn-5800a1f0" class="equation-anchor-auto"><span class="math display">\[m_0 \le m - r + 1.\]</span></span></p>
 </li>
 <li>
 <p>Holm’s procedure rejects hypotheses in rank order, <span class="math inline">\(H_{(1)}, \ldots, H_{(k^* - 1)}\)</span>. A true null hypothesis has rank at least <span class="math inline">\(r\)</span>, so rejecting one means <span class="math inline">\(k^* - 1 \ge r\)</span>, that is <span class="math inline">\(k^* &gt; r\)</span>. Rank <span class="math inline">\(r\)</span> is therefore before the first failure, and</p>
-<p><span class="math display">\[p_{(r)} \le \frac{\alpha}{m - r + 1}.\]</span></p>
+<p><span id="eqn-30249097" class="equation-anchor-auto"><span class="math display">\[p_{(r)} \le \frac{\alpha}{m - r + 1}.\]</span></span></p>
 </li>
 <li>
 <p>Step 2 gives <span class="math inline">\(m - r + 1 \ge m_0\)</span>, so <span class="math inline">\(\alpha/ (m - r + 1) \le \alpha/ m_0\)</span>. Combining this with step 3,</p>
-<p><span class="math display">\[p_{(r)} \le \frac{\alpha}{m_0}.\]</span></p>
+<p><span id="eqn-c76fc31c" class="equation-anchor-auto"><span class="math display">\[p_{(r)} \le \frac{\alpha}{m_0}.\]</span></span></p>
 </li>
 </ol>
 <p>Since <span class="math inline">\(p_{(r)} = \min_{j \in \mathcal{I}_0} p_j\)</span>, the claim follows.</p>
@@ -2542,7 +2542,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="lem-holm-threshold" class="theorem lemma">
 <p><span class="theorem-title"><strong>Lemma 4 (A rejected true null hypothesis has a small p-value under Holm’s procedure)</strong></span> Let <span class="math inline">\(m\)</span> null hypotheses have p-values, and let <span class="math inline">\(\mathcal{I}_0\)</span> be the set of <span class="math inline">\(m_0 \ge 1\)</span> indices of the true null hypotheses. If <a href="#def-holm">Holm’s procedure</a> at level <span class="math inline">\(\alpha\)</span> rejects at least one true null hypothesis, then the smallest p-value among the true null hypotheses is at most <span class="math inline">\(\alpha/ m_0\)</span>:</p>
-<p><span class="math display">\[\min_{j \in \mathcal{I}_0} p_j \le \frac{\alpha}{m_0}.\]</span></p>
+<p><span id="eqn-2e6ad8fb-2" class="equation-anchor-auto"><span class="math display">\[\min_{j \in \mathcal{I}_0} p_j \le \frac{\alpha}{m_0}.\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2579,7 +2579,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="thm-holm-fwer" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 4 (Holm’s procedure controls the FWER)</strong></span> If all p-values of true null hypotheses are valid (<a href="#def-valid-p-value" class="quarto-xref">Definition&nbsp;7</a>), <a href="#def-holm">Holm’s procedure</a> at level <span class="math inline">\(\alpha\)</span> satisfies</p>
-<p><span class="math display">\[\text{FWER} \le \alpha,\]</span></p>
+<p><span id="eqn-e8047de9" class="equation-anchor-auto"><span class="math display">\[\text{FWER} \le \alpha,\]</span></span></p>
 <p>whatever the dependence between the p-values.</p>
 </div>
 </div>
@@ -2599,7 +2599,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>If <span class="math inline">\(m_0 = 0\)</span> there is no true null hypothesis to reject, so <span class="math inline">\(V = 0\)</span> and <span class="math inline">\(\text{FWER} = 0\)</span>. If <span class="math inline">\(m_0 \ge 1\)</span>, the event <span class="math inline">\(V \ge 1\)</span> means Holm’s procedure rejects a true null hypothesis, so by <a href="#lem-holm-threshold" class="quarto-xref">Lemma&nbsp;4</a> it is contained in the event <span class="math inline">\(\min_{j \in \mathcal{I}_0} p_j \le \alpha/ m_0\)</span>:</p>
-<p><span class="math display">\[
+<p><span id="eqn-3ece672a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \text{FWER}
 &amp;= {\Pr\mathopen{}\left(V \ge 1\right)\mathclose{}}
@@ -2617,7 +2617,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 &amp;= \alpha
 &amp;&amp; \text{($m_0 \cdot \frac{1}{m_0} = 1$)}
 \end{aligned}
-\]</span></p>
+\]</span></span></p>
 <p>The union bound is <a href="#thm-union-bound" class="quarto-xref">Theorem&nbsp;2</a> and validity is <a href="#def-valid-p-value" class="quarto-xref">Definition&nbsp;7</a>. As for the Bonferroni correction, no assumption about dependence is needed.</p>
 </div>
 </div>
@@ -2691,7 +2691,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="def-bh-cutoff" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 11 (Benjamini–Hochberg cutoff rank)</strong></span> Given <span class="math inline">\(m\)</span> null hypotheses with ordered p-values <span class="math inline">\(p_{(1)} \le \cdots \le p_{(m)}\)</span> (as in <a href="#def-holm-cutoff" class="quarto-xref">Definition&nbsp;9</a>) and a level <span class="math inline">\(q\)</span>, the <strong>Benjamini–Hochberg cutoff rank</strong> <span class="math inline">\(\hat k\)</span> is the largest rank whose p-value is at most <span class="math inline">\(k q / m\)</span>, with <span class="math inline">\(\hat k \stackrel{\text{def}}{=}0\)</span> if there is no such rank:</p>
-<p><span class="math display">\[\hat k \stackrel{\text{def}}{=}\max {\mathopen{}\left\{k : p_{(k)} \le \frac{k q}{m}\right\}\mathclose{}}.\]</span></p>
+<p><span id="eqn-46c2440e" class="equation-anchor-auto"><span class="math display">\[\hat k \stackrel{\text{def}}{=}\max {\mathopen{}\left\{k : p_{(k)} \le \frac{k q}{m}\right\}\mathclose{}}.\]</span></span></p>
 <p>Source: Benjamini and Hochberg <span class="citation" data-cites="benjamini1995controlling"><a href="#ref-benjamini1995controlling" role="doc-biblioref">[3]</a></span>.</p>
 </div>
 </div>
@@ -2889,7 +2889,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="thm-bh-fdr" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (The BH procedure controls the FDR under independence)</strong></span> Suppose the <span class="math inline">\(m\)</span> p-values are independent and each true null hypothesis has a p-value that is uniform on <span class="math inline">\([0, 1]\)</span>. Then the <a href="#def-bh">BH procedure</a> at level <span class="math inline">\(q\)</span> satisfies</p>
-<p><span class="math display">\[\text{FDR} = \frac{m_0}{m} q \le q.\]</span></p>
+<p><span id="eqn-93656579" class="equation-anchor-auto"><span class="math display">\[\text{FDR} = \frac{m_0}{m} q \le q.\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2973,7 +2973,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="def-adjusted-p-value" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 13 (Adjusted p-value)</strong></span> For a multiple testing procedure that takes a level <span class="math inline">\(c\)</span> (<span class="math inline">\(\alpha\)</span> for an FWER procedure, <span class="math inline">\(q\)</span> for an FDR procedure), the <strong>adjusted p-value</strong> <span class="math inline">\(\tilde p_j\)</span> of <span class="math inline">\(H_j\)</span> is the smallest level at which the procedure rejects <span class="math inline">\(H_j\)</span>, or <span class="math inline">\(1\)</span> if there is none:</p>
-<p><span class="math display">\[\tilde p_j \stackrel{\text{def}}{=}\min {\mathopen{}\left\{c \in [0, 1] : \text{the procedure at level } c \text{ rejects } H_j\right\}\mathclose{}}.\]</span></p>
+<p><span id="eqn-89daa962" class="equation-anchor-auto"><span class="math display">\[\tilde p_j \stackrel{\text{def}}{=}\min {\mathopen{}\left\{c \in [0, 1] : \text{the procedure at level } c \text{ rejects } H_j\right\}\mathclose{}}.\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3010,11 +3010,11 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div class="callout-body-container callout-body">
 <div id="exm-adjusted-p-value" class="theorem example">
 <p><span class="theorem-title"><strong>Example 14 (Adjusted p-values for the Khan genes)</strong></span> For the Bonferroni correction, <span class="math inline">\(H_j\)</span> is rejected at level <span class="math inline">\(c\)</span> exactly when <span class="math inline">\(m p_j \le c\)</span>, so <span class="math inline">\(\tilde p_j = \min{\mathopen{}\left\{1, m p_j\right\}\mathclose{}}\)</span>. For Holm’s procedure and BH the adjusted p-values are</p>
-<p><span class="math display">\[
+<p><span id="eqn-aa665ba5" class="equation-anchor-auto"><span class="math display">\[
 \tilde p_{(i)}^{\text{Holm}} = \max_{k \le i} \min{\mathopen{}\left\{1, (m - k + 1)\, p_{(k)}\right\}\mathclose{}},
 \qquad
 \tilde p_{(i)}^{\text{BH}} = \min_{k \ge i} \min{\mathopen{}\left\{1, \frac{m\, p_{(k)}}{k}\right\}\mathclose{}}.
-\]</span></p>
+\]</span></span></p>
 <p>R computes all three with <code><a href="https://rdrr.io/r/stats/p.adjust.html">p.adjust()</a></code>. For the first ten genes:</p>
 <div class="cell">
 <details class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
@@ -3510,18 +3510,67 @@ window.addEventListener("load", () => {
   moveTheoremDivAnchorsInlineWithRetry();
 });
 </script><script>
-const defaultAnchorIconFallback = "#";
+function getQuartoHeadingAnchorIcon() {
+  const afterBodyScript = document.getElementById("quarto-html-after-body");
+  if (!afterBodyScript) {
+    return null;
+  }
+
+  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
+  return match ? match[1] : null;
+}
+
+// Quarto chain-link glyph from Bootstrap Icons.
+const chainLinkIconFallback = "\ue9cb";
+const headingAnchorIcon = getQuartoHeadingAnchorIcon();
+const defaultAnchorIconFallback =
+  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
 
 function getDefaultAnchorTemplate() {
-  const defaultAnchor = document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
+  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
+  const defaultAnchor =
+    document.querySelector(".anchored > a.anchorjs-link") ||
+    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
   if (!defaultAnchor) {
     return null;
   }
 
   return {
-    icon: defaultAnchor.getAttribute("data-anchorjs-icon"),
+    // Detect icon value from the template anchor's attribute or text.
+    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
+    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
     style: defaultAnchor.getAttribute("style")
   };
+}
+
+function normalizeAnchorIcon(icon) {
+  if (!icon || icon === "#") {
+    return defaultAnchorIconFallback;
+  }
+
+  return icon;
+}
+
+function createChainLinkSvgIcon() {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "equation-anchor-icon");
+
+  [
+    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
+    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
+    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
+  ].forEach(function (pathData) {
+    const path = document.createElementNS(svgNs, "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+
+  return svg;
 }
 
 function alignEquationAnchorWithDefault(anchor, template) {
@@ -3530,12 +3579,19 @@ function alignEquationAnchorWithDefault(anchor, template) {
   }
 
   anchor.classList.remove("external");
+  anchor.classList.add("no-external");
 
-  if (template && template.icon) {
-    anchor.setAttribute("data-anchorjs-icon", template.icon);
+  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
+  if (normalizedIcon === chainLinkIconFallback) {
+    anchor.removeAttribute("data-anchorjs-icon");
     anchor.textContent = "";
-  } else if (!anchor.textContent) {
-    anchor.textContent = defaultAnchorIconFallback;
+    anchor.appendChild(createChainLinkSvgIcon());
+  } else if (template && template.hasDataIcon) {
+    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
+    anchor.textContent = normalizedIcon;
+  } else {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = normalizedIcon;
   }
 
   if (template && template.style) {
@@ -3552,35 +3608,180 @@ function alignEquationAnchorsWithDefault() {
   });
 }
 
+function markCollapseTogglesExpanded(collapseEl) {
+  const toggleTargets = [];
+  if (collapseEl.id) {
+    toggleTargets.push("#" + collapseEl.id);
+  }
+
+  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
+  collapseEl.classList.forEach(function (className) {
+    if (!genericCollapseClasses.has(className)) {
+      toggleTargets.push("." + className);
+    }
+  });
+
+  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
+    if (
+      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
+      toggleTargets.includes(toggle.getAttribute("href"))
+    ) {
+      toggle.classList.remove("collapsed");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+}
+
+function expandCollapsedAncestors(target) {
+  if (!target) {
+    return;
+  }
+
+  const collapsedAncestors = [];
+  let current = target.parentElement;
+  while (current) {
+    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
+      collapsedAncestors.unshift(current);
+    }
+    current = current.parentElement;
+  }
+
+  collapsedAncestors.forEach(function (collapseEl) {
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+    } else {
+      collapseEl.classList.add("show");
+      collapseEl.style.height = "";
+    }
+
+    markCollapseTogglesExpanded(collapseEl);
+  });
+}
+
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
+function revealEquationHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
+  if (!id) {
+    return;
+  }
+
+  const target = document.getElementById(id) || legacyCounterTarget(id);
+  if (!target) {
+    return;
+  }
+
+  expandCollapsedAncestors(target);
+
+  window.setTimeout(function () {
+    target.scrollIntoView({ block: "center" });
+  }, 400);
+}
+
+function ensureEquationAnchorStyles() {
+  if (document.getElementById("equation-anchor-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.id = "equation-anchor-styles";
+  style.textContent = `
+    .equation-anchor-target {
+      --equation-anchor-offset: 1.2rem;
+      position: relative;
+      display: block;
+    }
+    .equation-anchor {
+      position: absolute;
+      left: calc(-1 * var(--equation-anchor-offset));
+      top: 50%;
+      transform: translateY(-50%);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+    .equation-anchor:hover {
+      opacity: 1;
+    }
+    .equation-anchor-icon {
+      width: 0.9em;
+      height: 0.9em;
+      vertical-align: -0.125em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  const equations = document.querySelectorAll("span[id^='eq-']");
-  equations.forEach(function (equation) {
-    if (equation.querySelector(".equation-anchor")) {
+  ensureEquationAnchorStyles();
+
+  let counter = 0;
+
+  document.querySelectorAll(".math.display").forEach(function (mathEl) {
+    // For labeled equations, Quarto wraps the math display span in an eq-* span.
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
+    const target = labeledContainer || mathEl.parentElement;
+
+    if (!target) {
       return;
     }
 
-    if (!equation.querySelector(".math.display")) {
+    // Skip if already processed.
+    if (target.querySelector(".equation-anchor")) {
       return;
     }
 
-    const id = equation.getAttribute("id");
+    // Use the labeled container's id, or assign an auto-generated id.
+    let id = labeledContainer ? labeledContainer.id : target.id;
     if (!id) {
-      return;
+      counter++;
+      id = "eq-anchor-" + counter;
+      target.id = id;
     }
 
-    equation.classList.add("equation-anchor-target");
+    target.classList.add("equation-anchor-target");
 
     const anchor = document.createElement("a");
     anchor.className = "equation-anchor anchorjs-link";
     anchor.href = "#" + id;
     anchor.setAttribute("aria-label", "Permalink to this equation");
-    equation.appendChild(anchor);
+    target.appendChild(anchor);
   });
 
   alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
 });
 
-window.addEventListener("load", alignEquationAnchorsWithDefault);
+window.addEventListener("load", function () {
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+window.addEventListener("hashchange", revealEquationHashTarget);
 </script></section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main><!-- /main --><script>
 // Put each folded code cell inside the tab it belongs to.
 // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,

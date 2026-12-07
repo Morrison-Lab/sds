@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-05 09:52:41 (PST)
+Last modified: 2026-12-07 13:45:04 (PST)
 
 Before summarizing data, it helps to identify the **type** of each variable, since the appropriate descriptive methods depend on the type. Variables are broadly classified as either **numerical** or **categorical**, and within each class there are important subtypes.
 
