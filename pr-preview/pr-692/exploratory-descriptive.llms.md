@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 23:26:41 (PST)
+Last modified: 2026-12-08 00:07:15 (PST)
 
 # 1 Introduction
 
@@ -993,7 +993,7 @@ A typical exploratory data analysis proceeds as follows:
 
 # 7 Further reading
 
-[Plotting a Binary Outcome](https://morrison-lab.github.io/vds/chapters/binary-outcomes.html) shows how to plot a 0/1 outcome against a [continuous](data.llms.md#def-continuous-var) feature, where [scatterplot](exploratory-descriptive.llms.md#def-scatterplot) dots would pile into two stripes. It draws a rug and two [histograms](exploratory-descriptive.llms.md#def-histogram) of the WCGS data, in R and Python.
+[Plotting a Binary Outcome](https://morrison-lab.github.io/pdv/chapters/binary-outcomes.html) shows how to plot a 0/1 outcome against a [continuous](data.llms.md#def-continuous-var) feature, where [scatterplot](exploratory-descriptive.llms.md#def-scatterplot) dots would pile into two stripes. It draws a rug and two [histograms](exploratory-descriptive.llms.md#def-histogram) of the WCGS data, in R and Python.
 
 # Definitions on this page
 
