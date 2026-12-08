@@ -48,6 +48,9 @@ exclude = [
   # YouTube refuses CI runners' requests with an HTTP/2 protocol error on some runs
   # (sds#663 on 2026-12-02; mds and pds made the same exclusion); the links work in a browser.
   "^https?://(www\\.)?youtube\\.com/",
+  # Not a link: the data-json attribute of the joined tree in dependency-tree.qmd,
+  # a comma-separated list of graph files that lychee reads as one URL (as in mds).
+  "^https://morrison-lab\\.github\\.io/mcs/dependency-graph\\.json,https://morrison-lab\\.github\\.io/mds/dependency-graph\\.json,https://morrison-lab\\.github\\.io/pds/dependency-graph\\.json,dependency-graph\\.json$",
 ]
 
 # `sds` is a symlink to the repository root, so include paths read

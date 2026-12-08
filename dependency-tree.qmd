@@ -27,15 +27,15 @@ and click it to open its page.
 
 # With the prerequisites from the earlier notes {.unnumbered}
 
-These notes build on three earlier sets of notes:
+These notes build on the notes of three earlier courses:
 
 - [math for computer science](https://morrison-lab.github.io/mcs/dependency-tree.html)
 - [mathematics](https://morrison-lab.github.io/mds/dependency-tree.html)
 - [probability](https://morrison-lab.github.io/pds/dependency-tree.html)
 
 This tree joins all four, drawn the same way,
-except that each wedge is one set of notes.
-The rings layout puts each set of notes on a ring outside every set it uses,
+except that each wedge is one course's notes.
+The rings layout puts each course's notes on a ring outside the notes they use,
 and the layered layout puts each in a band.
 Hover over a dot or box to see its name
 and which notes it is in.
