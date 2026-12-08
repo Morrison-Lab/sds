@@ -9,7 +9,8 @@ format:
 Every definition and [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) in these notes is one dot or box, colored by kind.
 The radial layout, shown first, places and sizes each definition and theorem
 by how many of the others use it, directly or through a chain:
-the more that do, the nearer the center it sits and the bigger its dot.
+the more that do,
+the nearer the center it sits and the bigger its dot.
 So each one sits inside everything that uses it.
 Each wedge is a module, in the order of the sidebar,
 and each shaded part of a wedge is a page.
