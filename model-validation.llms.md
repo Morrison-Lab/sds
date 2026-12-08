@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-08 00:26:08 (PST)
+Last modified: 2026-12-08 12:29:56 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -1154,7 +1154,7 @@ Last modified: 2026-12-08 00:26:08 (PST)
 >
 > **Exercise 5 (Expected squared prediction error from three sources)** Let:
 >
-> - $\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}$ be a [new observation](#def-new-observation) relative to the random [training set](#def-training-set) $\mathcal{T}$, and
+> - $\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}$ be a [new observation](#def-new-observation), [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the random [training set](#def-training-set) $\mathcal{T}$, and
 > - ${\hat y\mathopen{}\left(x\right)\mathclose{}}$ be a [prediction](prediction.llms.md#def-prediction) at the [covariate](#def-covariate) value $x$.
 >
 > Assume:
@@ -1190,7 +1190,7 @@ Last modified: 2026-12-08 00:26:08 (PST)
 >
 > **Exercise 8 (Separate the noise)** Let:
 >
-> - $\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}$ be a [new observation](#def-new-observation) relative to the random [training set](#def-training-set) $\mathcal{T}$,
+> - $\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}$ be a [new observation](#def-new-observation), [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the random [training set](#def-training-set) $\mathcal{T}$,
 > - $\varepsilon$ be the [noise](#def-noise) of $Y_{*}$, and
 > - $\sigma^2\stackrel{\text{def}}{=}{\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}}$ be its [population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
 >
@@ -1271,7 +1271,7 @@ Last modified: 2026-12-08 00:26:08 (PST)
 >
 > **Theorem 5 (The pMSE of a prediction is the pMSE of the mean estimate plus the noise variance)** Let:
 >
-> - $\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}$ be a [new observation](#def-new-observation) relative to the random [training set](#def-training-set) $\mathcal{T}$,
+> - $\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}$ be a [new observation](#def-new-observation), [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the random [training set](#def-training-set) $\mathcal{T}$,
 > - $\varepsilon$ be the [noise](#def-noise) of $Y_{*}$, and
 > - $\sigma^2\stackrel{\text{def}}{=}{\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}}$ be its [population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
 >
@@ -1407,7 +1407,7 @@ Last modified: 2026-12-08 00:26:08 (PST)
 >
 > **Theorem 6 (Bias, variance and noise)** Let:
 >
-> - $\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}$ be a [new observation](#def-new-observation) relative to the random [training set](#def-training-set) $\mathcal{T}$,
+> - $\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}$ be a [new observation](#def-new-observation), [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the random [training set](#def-training-set) $\mathcal{T}$,
 > - $\varepsilon$ be the [noise](#def-noise) of $Y_{*}$, and
 > - $\sigma^2\stackrel{\text{def}}{=}{\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}}$ be its [population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), and
 > - ${\mathbb{B}\mathopen{}\left[\hat{y}\right]\mathclose{}}$ and ${\mathbb{V}\mathopen{}\left[\hat{y}\right]\mathclose{}}$ be short forms of the [bias](#def-prediction-bias) ${\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}$ and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(\hat{y}\right)\mathclose{}}$ of the [prediction](prediction.llms.md#def-prediction).
@@ -2624,10 +2624,10 @@ Last modified: 2026-12-08 00:26:08 (PST)
 >   mtcars_loocv$degree[which.min(mtcars_loocv$formula)]
 > c(max_difference = loocv_max_diff, best_degree = mtcars_best_loocv)
 > #> max_difference    best_degree 
-> #>    8.88178e-15    2.00000e+00
+> #>    1.06581e-14    2.00000e+00
 > ```
 >
-> The two columns differ by at most 8.9e-15, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
+> The two columns differ by at most 1.1e-14, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
 
 > **NOTE:**
 >

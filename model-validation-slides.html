@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-08 00:26:08 (PST)</p>
+  <p class="date">Last modified: 2026-12-08 12:29:56 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -1455,7 +1455,7 @@ Figure&nbsp;2: Miles per gallon against cylinders for the 392 cars of the <code>
 <p><span class="theorem-title"><strong>Exercise 5 (Expected squared prediction error from three sources)</strong></span> Let:</p>
 <ul>
 <li>
-<span class="math inline">\(\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}\)</span> be a <a href="#/def-new-observation">new observation</a> relative to the random <a href="#/def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span>, and</li>
+<span class="math inline">\(\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}\)</span> be a <a href="#/def-new-observation">new observation</a>, <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> of the random <a href="#/def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span>, and</li>
 <li>
 <span class="math inline">\({\hat y\mathopen{}\left(x\right)\mathclose{}}\)</span> be a <a href="./prediction.html#def-prediction">prediction</a> at the <a href="#/def-covariate">covariate</a> value <span class="math inline">\(x\)</span>.</li>
 </ul>
@@ -1488,7 +1488,7 @@ Figure&nbsp;2: Miles per gallon against cylinders for the 392 cars of the <code>
 <p><span class="theorem-title"><strong>Exercise 8 (Separate the noise)</strong></span> Let:</p>
 <ul>
 <li>
-<span class="math inline">\(\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}\)</span> be a <a href="#/def-new-observation">new observation</a> relative to the random <a href="#/def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span>,</li>
+<span class="math inline">\(\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}\)</span> be a <a href="#/def-new-observation">new observation</a>, <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> of the random <a href="#/def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span>,</li>
 <li>
 <span class="math inline">\(\varepsilon\)</span> be the <a href="#/def-noise">noise</a> of <span class="math inline">\(Y_{*}\)</span>, and</li>
 <li>
@@ -1566,7 +1566,7 @@ Y_{*}- {\hat y\mathopen{}\left(x\right)\mathclose{}}
 <p><span class="theorem-title"><strong>Theorem 5 (The pMSE of a prediction is the pMSE of the mean estimate plus the noise variance)</strong></span> Let:</p>
 <ul>
 <li>
-<span class="math inline">\(\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}\)</span> be a <a href="#/def-new-observation">new observation</a> relative to the random <a href="#/def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span>,</li>
+<span class="math inline">\(\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}\)</span> be a <a href="#/def-new-observation">new observation</a>, <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> of the random <a href="#/def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span>,</li>
 <li>
 <span class="math inline">\(\varepsilon\)</span> be the <a href="#/def-noise">noise</a> of <span class="math inline">\(Y_{*}\)</span>, and</li>
 <li>
@@ -1694,7 +1694,7 @@ Y_{*}- {\hat y\mathopen{}\left(x\right)\mathclose{}}
 <p><span class="theorem-title"><strong>Theorem 6 (Bias, variance and noise)</strong></span> Let:</p>
 <ul>
 <li>
-<span class="math inline">\(\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}\)</span> be a <a href="#/def-new-observation">new observation</a> relative to the random <a href="#/def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span>,</li>
+<span class="math inline">\(\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}\)</span> be a <a href="#/def-new-observation">new observation</a>, <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> of the random <a href="#/def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span>,</li>
 <li>
 <span class="math inline">\(\varepsilon\)</span> be the <a href="#/def-noise">noise</a> of <span class="math inline">\(Y_{*}\)</span>, and</li>
 <li>
@@ -2970,10 +2970,10 @@ and cv_mse(), from _exm-kfold-simulated.qmd.
 <span id="cb40-3"><a aria-label="3"></a>  mtcars_loocv<span class="sc">$</span>degree[<span class="fu">which.min</span>(mtcars_loocv<span class="sc">$</span>formula)]</span>
 <span id="cb40-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">max_difference =</span> loocv_max_diff, <span class="at">best_degree =</span> mtcars_best_loocv)</span>
 <span id="cb40-5"><a aria-label="5"></a><span class="co">#&gt; max_difference    best_degree </span></span>
-<span id="cb40-6"><a aria-label="6"></a><span class="co">#&gt;    8.88178e-15    2.00000e+00</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb40-6"><a aria-label="6"></a><span class="co">#&gt;    1.06581e-14    2.00000e+00</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The two columns differ by at most 8.9e-15, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random (<a href="#/lem-loocv-not-random" class="quarto-xref">Lemma&nbsp;1</a>), rerunning it always gives the same choice.</p>
+<p>The two columns differ by at most 1.1e-14, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random (<a href="#/lem-loocv-not-random" class="quarto-xref">Lemma&nbsp;1</a>), rerunning it always gives the same choice.</p>
 </div>
 </section><section class="slide level2"><div id="rem-loocv" class="proof remark">
 <p><span class="proof-title"><em>Remark 38</em> (When to use leave-one-out cross-validation). </span>LOOCV is the <span class="math inline">\(k= n\)</span> end of <a href="#/rem-choosing-k" class="quarto-xref">Remark&nbsp;32</a>. By <a href="#/rem-cv-estimate" class="quarto-xref">Remark&nbsp;31</a>, <span class="math inline">\(\widehat{\operatorname{Err}}_{\text{CV}(n)}\)</span> estimates <span class="math inline">\({\operatorname{Err}^{g}\mathopen{}\left(n- 1\right)\mathclose{}}\)</span> for the fitting procedure <span class="math inline">\(g\)</span>: each <a href="#/def-fitted-model">fitted model</a> is fitted to <span class="math inline">\(n- 1\)</span> observations, so the bias of <span class="math inline">\(\widehat{\operatorname{Err}}_{\text{CV}(n)}\)</span> as an estimate of <span class="math inline">\({\operatorname{Err}^{g}\mathopen{}\left(n\right)\mathclose{}}\)</span> is the smallest of any <span class="math inline">\(k\)</span>. But the <span class="math inline">\(n\)</span> training sets are nearly identical, so the variance of <span class="math inline">\(\widehat{\operatorname{Err}}_{\text{CV}(n)}\)</span> can be larger than that of 5- or 10-fold cross-validation <span class="citation" data-cites="james2021islr2e"><a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 5.1.4]</a></span>. For least squares fits, <a href="#/thm-loocv-shortcut" class="quarto-xref">Theorem&nbsp;9</a> computes LOOCV from a single fit; for most other fitting methods, LOOCV requires <span class="math inline">\(n\)</span> fits.</p>

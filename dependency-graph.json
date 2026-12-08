@@ -8176,6 +8176,10 @@
   ],
   [
    "sds/model-validation#thm-epe-decomposition",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/model-validation#thm-epe-decomposition",
    "pds/variance-covariance#def-variance"
   ],
   [
@@ -8221,6 +8225,10 @@
   [
    "sds/model-validation#thm-epe-decomposition",
    "sds/prediction#def-prediction"
+  ],
+  [
+   "sds/model-validation#thm-epe-split-noise",
+   "pds/independence#def-indpt"
   ],
   [
    "sds/model-validation#thm-epe-split-noise",
