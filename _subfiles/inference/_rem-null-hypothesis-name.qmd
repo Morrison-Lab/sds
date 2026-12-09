@@ -1,12 +1,12 @@
 ::: {#rem-null-hypothesis-name}
-#### "Null" does not mean "no effect"
+#### Why it is called the null hypothesis
 
 The [null hypothesis](#def-null-hypothesis) is whichever claim the test is set up to try to reject;
 it need not say that an effect is zero or absent.
 For example, $H_0: \param = \param_0$ is a null hypothesis for any value $\param_0$,
 not only for $\param_0 = 0$.
 Many null hypotheses do say that an effect is zero,
-so a reader who meets "null" next to "no effect" can take the two to be the same thing.
+so a reader who meets "null" next to "no effect" can read the two as one idea.
 @fisher1935design called this hypothesis the "null hypothesis",
 and wrote that it "is never proved or established, but is possibly disproved, in the course of experimentation".
 :::
