@@ -13,9 +13,9 @@ $$
 \mX
 \eqdef
 \begin{bmatrix}
-\tp{\vecf{x}_1} \\
+\tp{\vx_1} \\
 \vdots \\
-\tp{\vecf{x}_n}
+\tp{\vx_n}
 \end{bmatrix}.
 $$ {#eq-design-matrix}
 
