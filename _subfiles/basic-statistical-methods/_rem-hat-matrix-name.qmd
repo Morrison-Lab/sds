@@ -1,0 +1,24 @@
+::: {#rem-hat-matrix-name}
+#### Why it is called the hat matrix
+
+<!-- no-figure: a chain of matrix products -->
+
+The [hat matrix](#def-hat-matrix) turns the [outcome vector](model-validation.qmd#def-outcome-vector) into the [fitted values](prediction.qmd#def-fitted-value) of the [OLS](#def-ols) fit,
+by @thm-ols-slr-vector, @eq-design-matrix-gram, @eq-design-matrix-cross and @eq-hat-matrix:
+
+$$
+\begin{aligned}
+\mX\hvcoef
+&= \mX\inv{\tp{\mX}\mX}\tp{\mX}\voutvar
+&& \text{(substitute } \tp{\mX}\mX \text{ for } A \text{ and } \tp{\mX}\voutvar \text{ for } \v{c} \text{)}
+\\
+&= \matr{H}\voutvar
+&& \text{(definition of } \matr{H} \text{)}.
+\end{aligned}
+$$ {#eq-hat-matrix-fitted}
+
+[Multiplying](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matvec-mult) by $\matr{H}$ "puts a hat" on $\voutvar$,
+which is where the name comes from.
+In @exm-hat-matrix, $\matr{H}$ puts a hat on $\voutvar$
+by replacing each [outcome](model-validation.qmd#def-outcome-vector) with the [sample mean](exploratory-descriptive.qmd#def-sample-mean).
+:::

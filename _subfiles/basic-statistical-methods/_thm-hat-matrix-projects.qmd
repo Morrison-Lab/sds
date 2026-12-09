@@ -1,0 +1,20 @@
+::: {#thm-hat-matrix-projects}
+#### Hat matrix times a vector is its orthogonal projection onto the column space
+
+If $\mX$ is an $n \times q$ [design matrix](#def-design-matrix)
+with [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) $q$,
+then for every $\voutvar \in \reals^n$,
+$\matr{H} \voutvar$ is the [orthogonal projection](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-orthogonal-projection)
+of $\voutvar$ onto the [column space](https://morrison-lab.github.io/mds/linear-algebra-column-null-space.html#def-column-space) $\mathcal{C}(\mX)$:
+
+$$
+\matr{H} \voutvar \in \mathcal{C}(\mX)
+\quad \text{and} \quad
+\voutvar - \matr{H} \voutvar \in \mathcal{C}(\mX)^\perp.
+$$ {#eq-hat-matrix-projects}
+:::
+
+::: proof
+By @eq-hat-matrix, $\matr{H}$ is the [projection matrix onto the column space](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-column-space-projector) of $\mX$,
+so $\matr{H} \voutvar$ is [the orthogonal projection of $\voutvar$ onto $\mathcal{C}(\mX)$](https://morrison-lab.github.io/mds/linear-algebra-projections.html#thm-column-space-projector-projects).
+:::

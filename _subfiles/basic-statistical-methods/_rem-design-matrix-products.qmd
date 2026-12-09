@@ -1,0 +1,34 @@
+::: {#rem-design-matrix-products}
+#### Products with the design matrix
+
+<!-- no-figure: an identity between matrix products -->
+
+For a [design matrix](#def-design-matrix) $\mX$, the [product](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matvec-mult) $\mX\vcoef$ stacks the values $\tp{\vxi}\vcoef$ of all $n$ [observations](exploratory-descriptive.qmd#def-observation) into one $n \times 1$ [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-column-vector).
+The two [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in @thm-ols-slr-vector are products with $\mX$:
+
+$$
+\begin{aligned}
+A
+&= \sumin \vxi \tp{\vxi}
+&& \text{(definition of } A \text{)}
+\\
+&= \tp{\mX}\mX
+&& \text{(the rows of $\mX$ are the $\tp{\vxi}$)}
+\end{aligned}
+$$ {#eq-design-matrix-gram}
+
+and
+
+$$
+\begin{aligned}
+\v{c}
+&= \sumin \vxi \outvar_\iobs
+&& \text{(definition of } \v{c} \text{)}
+\\
+&= \tp{\mX}\voutvar
+&& \text{(the rows of $\mX$ are the $\tp{\vxi}$)}.
+\end{aligned}
+$$ {#eq-design-matrix-cross}
+
+So the [OLS estimates](#def-ols) are $\hvcoef = \inv{\tp{\mX}\mX}\tp{\mX}\voutvar$.
+:::

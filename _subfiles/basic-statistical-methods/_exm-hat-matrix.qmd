@@ -1,0 +1,24 @@
+::: {#exm-hat-matrix}
+#### The hat matrix of an intercept-only model
+
+<!-- no-figure: a 2 x 2 matrix product -->
+
+With $n = 2$ [observations](exploratory-descriptive.qmd#def-observation) and only an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term),
+the [design matrix](#def-design-matrix) is $\mX = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$,
+so $\tp{\mX}\mX = 2$ and
+
+$$
+\begin{aligned}
+\matr{H}
+&= \begin{bmatrix} 1 \\ 1 \end{bmatrix} \cd \frac{1}{2} \cd \begin{bmatrix} 1 & 1 \end{bmatrix}
+&& \text{(definition of } \matr{H} \text{)}
+\\
+&= \begin{bmatrix} 0.5 & 0.5 \\ 0.5 & 0.5 \end{bmatrix}.
+&& \text{(multiply the matrices)}
+\end{aligned}
+$$ {#eq-hat-matrix-intercept}
+
+For [outcomes](model-validation.qmd#def-outcome-vector) $\voutvar = (\outvar_1, \outvar_2)$,
+$\matr{H}\voutvar = (\outbar, \outbar)$ with $\outbar = (\outvar_1 + \outvar_2)/2$:
+the [hat matrix](#def-hat-matrix) replaces each outcome with the [sample mean](exploratory-descriptive.qmd#def-sample-mean).
+:::
