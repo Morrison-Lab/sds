@@ -321,6 +321,11 @@ format:
     # with callouty-theorem 1.5.0). HTML only: decks and handouts are unchanged.
     def-list: true
   docx:
+    # Pandoc has no macro definitions for Word, so it prints each formula
+    # as raw TeX and warns; these expand the macros first (macros#495).
+    filters:
+      - latex-macros/expand-macros.lua
+      - latex-macros/docx-vecf.lua
     number-sections: true
     number-depth: 4
     df-print: tibble
