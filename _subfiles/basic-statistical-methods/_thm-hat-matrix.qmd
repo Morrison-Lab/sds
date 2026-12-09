@@ -3,17 +3,17 @@
 
 If $\mX$ is an $n \times q$ [design matrix](#def-design-matrix)
 with [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) $q$,
-then the [hat matrix](#def-hat-matrix) $\matr{H}$
+then the [hat matrix](#def-hat-matrix) $\hatmat$
 is an [orthogonal projection matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-projection-matrix):
 
 $$
-\tp{\matr{H}} = \matr{H}
+\tp{\hatmat} = \hatmat
 \quad \text{and} \quad
-\matr{H}^2 = \matr{H}.
+\hatmat^2 = \hatmat.
 $$ {#eq-hat-matrix-projection}
 :::
 
 ::: proof
-By @eq-hat-matrix, $\matr{H}$ is the [projection matrix onto the column space](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-column-space-projector) of $\mX$,
+By @eq-hat-matrix, $\hatmat$ is the [projection matrix onto the column space](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-column-space-projector) of $\mX$,
 which is [an orthogonal projection matrix](https://morrison-lab.github.io/mds/linear-algebra-projections.html#thm-column-space-projector).
 :::
