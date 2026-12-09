@@ -202,6 +202,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log"
   },
   {
+   "id": "mds/algebra-polynomials#def-intercept-term",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-intercept-term",
+   "kind": "def",
+   "title": "intercept term",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term"
+  },
+  {
    "id": "mds/algebra-sums#def-ratio",
    "site": "mds",
    "page": "algebra-sums",
@@ -242,6 +252,16 @@
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative"
   },
   {
+   "id": "mds/linear-algebra-column-null-space#def-column-space",
+   "site": "mds",
+   "page": "linear-algebra-column-null-space",
+   "div": "def-column-space",
+   "kind": "def",
+   "title": "column space",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-column-null-space.html#def-column-space"
+  },
+  {
    "id": "mds/linear-algebra-direct-sums#thm-dot-linear",
    "site": "mds",
    "page": "linear-algebra-direct-sums",
@@ -260,6 +280,96 @@
    "title": "linear map",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-linear-map"
+  },
+  {
+   "id": "mds/linear-algebra-matrices#def-matrix",
+   "site": "mds",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix",
+   "kind": "def",
+   "title": "matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix"
+  },
+  {
+   "id": "mds/linear-algebra-matrices#def-matrix-column",
+   "site": "mds",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-column",
+   "kind": "def",
+   "title": "matrix column",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-column"
+  },
+  {
+   "id": "mds/linear-algebra-matrices#def-matrix-row",
+   "site": "mds",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-row",
+   "kind": "def",
+   "title": "matrix row",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row"
+  },
+  {
+   "id": "mds/linear-algebra-projections#def-column-space-projector",
+   "site": "mds",
+   "page": "linear-algebra-projections",
+   "div": "def-column-space-projector",
+   "kind": "def",
+   "title": "column space projector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-column-space-projector"
+  },
+  {
+   "id": "mds/linear-algebra-projections#def-orthogonal-projection",
+   "site": "mds",
+   "page": "linear-algebra-projections",
+   "div": "def-orthogonal-projection",
+   "kind": "def",
+   "title": "orthogonal projection",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-orthogonal-projection"
+  },
+  {
+   "id": "mds/linear-algebra-projections#thm-column-space-projector",
+   "site": "mds",
+   "page": "linear-algebra-projections",
+   "div": "thm-column-space-projector",
+   "kind": "thm",
+   "title": "column space projector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-projections.html#thm-column-space-projector"
+  },
+  {
+   "id": "mds/linear-algebra-projections#thm-column-space-projector-projects",
+   "site": "mds",
+   "page": "linear-algebra-projections",
+   "div": "thm-column-space-projector-projects",
+   "kind": "thm",
+   "title": "column space projector projects",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-projections.html#thm-column-space-projector-projects"
+  },
+  {
+   "id": "mds/linear-algebra-special-matrices#def-projection-matrix",
+   "site": "mds",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-projection-matrix",
+   "kind": "def",
+   "title": "projection matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-projection-matrix"
+  },
+  {
+   "id": "mds/linear-algebra-subspaces#def-rank",
+   "site": "mds",
+   "page": "linear-algebra-subspaces",
+   "div": "def-rank",
+   "kind": "def",
+   "title": "rank",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank"
   },
   {
    "id": "mds/linear-algebra-vectors#def-dot-product",
@@ -1812,6 +1922,26 @@
    "position": 4
   },
   {
+   "id": "sds/correlation-regression#def-design-matrix",
+   "site": "sds",
+   "page": "correlation-regression",
+   "div": "def-design-matrix",
+   "kind": "def",
+   "title": "Design matrix (model matrix)",
+   "external": false,
+   "position": 36
+  },
+  {
+   "id": "sds/correlation-regression#def-hat-matrix",
+   "site": "sds",
+   "page": "correlation-regression",
+   "div": "def-hat-matrix",
+   "kind": "def",
+   "title": "Hat matrix",
+   "external": false,
+   "position": 37
+  },
+  {
    "id": "sds/correlation-regression#def-homoskedastic",
    "site": "sds",
    "page": "correlation-regression",
@@ -1839,7 +1969,7 @@
    "kind": "def",
    "title": "Nested linear regression models",
    "external": false,
-   "position": 40
+   "position": 44
   },
   {
    "id": "sds/correlation-regression#def-normal-equations",
@@ -1869,7 +1999,7 @@
    "kind": "def",
    "title": "Partial F-test",
    "external": false,
-   "position": 41
+   "position": 45
   },
   {
    "id": "sds/correlation-regression#def-pearson-test",
@@ -1899,7 +2029,7 @@
    "kind": "def",
    "title": "Coefficient of determination",
    "external": false,
-   "position": 37
+   "position": 41
   },
   {
    "id": "sds/correlation-regression#def-rss",
@@ -1979,7 +2109,7 @@
    "kind": "def",
    "title": "Total sum of squares",
    "external": false,
-   "position": 36
+   "position": 40
   },
   {
    "id": "sds/correlation-regression#lem-normal-equations-vector",
@@ -2049,7 +2179,7 @@
    "kind": "lem",
    "title": "Residual sum of squares of the OLS fit",
    "external": false,
-   "position": 38
+   "position": 42
   },
   {
    "id": "sds/correlation-regression#lem-slr-mean-dot-product",
@@ -2112,6 +2242,26 @@
    "position": 22
   },
   {
+   "id": "sds/correlation-regression#thm-hat-matrix",
+   "site": "sds",
+   "page": "correlation-regression",
+   "div": "thm-hat-matrix",
+   "kind": "thm",
+   "title": "Hat matrix is an orthogonal projection matrix",
+   "external": false,
+   "position": 38
+  },
+  {
+   "id": "sds/correlation-regression#thm-hat-matrix-projects",
+   "site": "sds",
+   "page": "correlation-regression",
+   "div": "thm-hat-matrix-projects",
+   "kind": "thm",
+   "title": "Hat matrix times a vector is its orthogonal projection onto the column space",
+   "external": false,
+   "position": 39
+  },
+  {
    "id": "sds/correlation-regression#thm-mse-rss",
    "site": "sds",
    "page": "correlation-regression",
@@ -2149,7 +2299,7 @@
    "kind": "thm",
    "title": "Null distribution of the partial F statistic",
    "external": false,
-   "position": 42
+   "position": 46
   },
   {
    "id": "sds/correlation-regression#thm-pearson-test-null",
@@ -2169,7 +2319,7 @@
    "kind": "thm",
    "title": "$R^2$ of a simple linear regression",
    "external": false,
-   "position": 39
+   "position": 43
   },
   {
    "id": "sds/correlation-regression#thm-slr-additive",
@@ -6420,6 +6570,50 @@
    "sds/correlation-regression#def-centered-sums"
   ],
   [
+   "sds/correlation-regression#def-design-matrix",
+   "mcs/functions#def-function"
+  ],
+  [
+   "sds/correlation-regression#def-design-matrix",
+   "mds/algebra-polynomials#def-intercept-term"
+  ],
+  [
+   "sds/correlation-regression#def-design-matrix",
+   "mds/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "sds/correlation-regression#def-design-matrix",
+   "mds/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "sds/correlation-regression#def-design-matrix",
+   "mds/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "sds/correlation-regression#def-design-matrix",
+   "sds/correlation-regression#def-slr-covariate-vector"
+  ],
+  [
+   "sds/correlation-regression#def-design-matrix",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/correlation-regression#def-design-matrix",
+   "sds/model-validation#def-covariate"
+  ],
+  [
+   "sds/correlation-regression#def-hat-matrix",
+   "mds/linear-algebra-projections#def-column-space-projector"
+  ],
+  [
+   "sds/correlation-regression#def-hat-matrix",
+   "mds/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "sds/correlation-regression#def-hat-matrix",
+   "sds/correlation-regression#def-design-matrix"
+  ],
+  [
    "sds/correlation-regression#def-homoskedastic",
    "sds/correlation-regression#def-cond-gaussian"
   ],
@@ -6594,6 +6788,54 @@
   [
    "sds/correlation-regression#lem-sxy-expand",
    "sds/correlation-regression#def-centered-cross-product"
+  ],
+  [
+   "sds/correlation-regression#thm-hat-matrix",
+   "mds/linear-algebra-projections#def-column-space-projector"
+  ],
+  [
+   "sds/correlation-regression#thm-hat-matrix",
+   "mds/linear-algebra-projections#thm-column-space-projector"
+  ],
+  [
+   "sds/correlation-regression#thm-hat-matrix",
+   "mds/linear-algebra-special-matrices#def-projection-matrix"
+  ],
+  [
+   "sds/correlation-regression#thm-hat-matrix",
+   "mds/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "sds/correlation-regression#thm-hat-matrix",
+   "sds/correlation-regression#def-design-matrix"
+  ],
+  [
+   "sds/correlation-regression#thm-hat-matrix",
+   "sds/correlation-regression#def-hat-matrix"
+  ],
+  [
+   "sds/correlation-regression#thm-hat-matrix-projects",
+   "mds/linear-algebra-column-null-space#def-column-space"
+  ],
+  [
+   "sds/correlation-regression#thm-hat-matrix-projects",
+   "mds/linear-algebra-projections#def-column-space-projector"
+  ],
+  [
+   "sds/correlation-regression#thm-hat-matrix-projects",
+   "mds/linear-algebra-projections#def-orthogonal-projection"
+  ],
+  [
+   "sds/correlation-regression#thm-hat-matrix-projects",
+   "mds/linear-algebra-projections#thm-column-space-projector-projects"
+  ],
+  [
+   "sds/correlation-regression#thm-hat-matrix-projects",
+   "mds/linear-algebra-subspaces#def-rank"
+  ],
+  [
+   "sds/correlation-regression#thm-hat-matrix-projects",
+   "sds/correlation-regression#def-design-matrix"
   ],
   [
    "sds/correlation-regression#thm-mse-rss",

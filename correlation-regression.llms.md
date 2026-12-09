@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 08:07:19 (PST)
+Last modified: 2026-12-09 10:56:40 (PST)
 
 This page reviews two ways to relate two continuous variables: correlation coefficients, with tests of whether they differ from zero, and simple linear regression. It uses the $t$ reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
@@ -1686,11 +1686,148 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > - Casella and Berger [\[12, Sec. 11.3\]](#ref-CaseBerg01), pp. 539–562 covers simple linear regression.
 > - Rice [\[4, Sec. 14.2.1\]](#ref-rice2007mathematical), pp. 547–549 covers slope and intercept properties.
 
-## 3.3 Fitting a simple linear regression in R
+## 3.3 The design matrix and the hat matrix
 
 > **NOTE:**
 >
-> **Example 8 (Regression of fasting glucose on BMI in HERS)** The OLS estimates from [Theorem 5](#thm-ols-slr), and the slope from [Corollary 2](#cor-ols-slope-r), for the participants with a BMI measurement:
+> **Definition 17 (Design matrix (model matrix))**  
+>
+> In a regression model with $n$ [observations](exploratory-descriptive.llms.md#def-observation), whose observation $i$ has [covariate vector](#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ with $q$ entries, the **design matrix** (or **model matrix**) $\mathbf{X}$ is the $n \times q$ [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) whose $i$-th [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$:
+>
+> $$\mathbf{X}
+> \stackrel{\text{def}}{=}
+> \begin{bmatrix}
+> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1}^{\top} \\
+> \vdots \\
+> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_n}^{\top}
+> \end{bmatrix}.
+> \tag{3}$$
+>
+> The entries can be [covariates](model-validation.llms.md#def-covariate), a $1$ for the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), $0/1$ [columns](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-column) for categories, or [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of covariates, such as $x^2$.
+>
+> Source: Wikipedia contributors [\[13\]](#ref-wikipedia_design_matrix); Dobson and Barnett [\[14, Sec. 2.4\]](#ref-dobson4e).
+
+> **NOTE:**
+>
+> **Example 8 (The design matrix of a simple linear regression)**  
+>
+> In [simple linear regression](#def-slr) with [covariate](model-validation.llms.md#def-covariate) values $x_1 = 1$, $x_2 = 2$ and $x_3 = 3$, each [covariate vector](#def-slr-covariate-vector) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i= (1, x_i)$, so the [design matrix](#def-design-matrix) is
+>
+> $$\mathbf{X}= \begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix}.
+> \tag{4}$$
+>
+> Its first [column](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-column), all 1s, corresponds to the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and its second column holds the covariate values.
+
+> **NOTE:**
+>
+> *Remark 6* (Products with the design matrix).
+>
+> For a [design matrix](#def-design-matrix) $\mathbf{X}$, the [product](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matvec-mult) $\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ stacks the values ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ of all $n$ [observations](exploratory-descriptive.llms.md#def-observation) into one $n \times 1$ [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-column-vector). The two [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in [Theorem 6](#thm-ols-slr-vector) are products with $\mathbf{X}$:
+>
+> $$\begin{aligned}
+> A
+> &= \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}
+> && \text{(definition of } A \text{)}
+> \\
+> &= {\mathbf{X}}^{\top}\mathbf{X}
+> && \text{(the rows of $\mathbf{X}$ are the ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$)}
+> \end{aligned}
+> \tag{5}$$
+>
+> and
+>
+> $$\begin{aligned}
+> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}
+> &= \sum_{i=1}^n\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_iy_i
+> && \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \text{)}
+> \\
+> &= {\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> && \text{(the rows of $\mathbf{X}$ are the ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$)}.
+> \end{aligned}
+> \tag{6}$$
+>
+> So the [OLS estimates](#def-ols) are $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}{\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$.
+
+> **NOTE:**
+>
+> **Definition 18 (Hat matrix)** For an $n \times q$ [design matrix](#def-design-matrix) $\mathbf{X}$ with [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) $q$, the **hat matrix** is the [projection matrix onto the column space](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-column-space-projector) of $\mathbf{X}$:
+>
+> $$\underbrace{\mathbf{H}}_{n \times n}
+> \stackrel{\text{def}}{=}
+> \underbrace{\mathbf{X}}_{n \times q}
+> \underbrace{{\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}}_{q \times q}
+> \underbrace{{\mathbf{X}}^{\top}}_{q \times n}.
+> \tag{7}$$
+>
+> Source: Wikipedia contributors [\[15\]](#ref-wikipedia_projection_matrix).
+
+> **NOTE:**
+>
+> **Example 9 (The hat matrix of an intercept-only model)**  
+>
+> With $n = 2$ [observations](exploratory-descriptive.llms.md#def-observation) and only an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), the [design matrix](#def-design-matrix) is $\mathbf{X}= \begin{bmatrix} 1 \\ 1 \end{bmatrix}$, so ${\mathbf{X}}^{\top}\mathbf{X}= 2$ and
+>
+> $$\begin{aligned}
+> \mathbf{H}
+> &= \begin{bmatrix} 1 \\ 1 \end{bmatrix} \cdot\frac{1}{2} \cdot\begin{bmatrix} 1 & 1 \end{bmatrix}
+> && \text{(definition of } \mathbf{H} \text{)}
+> \\
+> &= \begin{bmatrix} 0.5 & 0.5 \\ 0.5 & 0.5 \end{bmatrix}.
+> && \text{(multiply the matrices)}
+> \end{aligned}
+> \tag{8}$$
+>
+> For [outcomes](model-validation.llms.md#def-outcome-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (y_1, y_2)$, $\mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= ({\bar{y}}, {\bar{y}})$ with ${\bar{y}}= (y_1 + y_2)/2$: the [hat matrix](#def-hat-matrix) replaces each outcome with the [sample mean](exploratory-descriptive.llms.md#def-sample-mean).
+
+> **NOTE:**
+>
+> *Remark 7* (Why it is called the hat matrix).
+>
+> The [hat matrix](#def-hat-matrix) turns the [outcome vector](model-validation.llms.md#def-outcome-vector) into the [fitted values](prediction.llms.md#def-fitted-value) of the [OLS](#def-ols) fit, by [Theorem 6](#thm-ols-slr-vector), [Equation 5](#eq-design-matrix-gram), [Equation 6](#eq-design-matrix-cross) and [Equation 7](#eq-hat-matrix):
+>
+> $$\begin{aligned}
+> \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+> &= \mathbf{X}{\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}{\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> && \text{(substitute } {\mathbf{X}}^{\top}\mathbf{X}\text{ for } A \text{ and } {\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\text{ for } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \text{)}
+> \\
+> &= \mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> && \text{(definition of } \mathbf{H} \text{)}.
+> \end{aligned}
+> \tag{9}$$
+>
+> [Multiplying](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matvec-mult) by $\mathbf{H}$ “puts a hat” on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, which is where the name comes from. In [Example 9](#exm-hat-matrix), $\mathbf{H}$ puts a hat on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ by replacing each [outcome](model-validation.llms.md#def-outcome-vector) with the [sample mean](exploratory-descriptive.llms.md#def-sample-mean).
+
+> **NOTE:**
+>
+> **Theorem 7 (Hat matrix is an orthogonal projection matrix)** If $\mathbf{X}$ is an $n \times q$ [design matrix](#def-design-matrix) with [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) $q$, then the [hat matrix](#def-hat-matrix) $\mathbf{H}$ is an [orthogonal projection matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-projection-matrix):
+>
+> $${\mathbf{H}}^{\top} = \mathbf{H}
+> \quad \text{and} \quad
+> \mathbf{H}^2 = \mathbf{H}.
+> \tag{10}$$
+
+> **NOTE:**
+>
+> *Proof*. By [Equation 7](#eq-hat-matrix), $\mathbf{H}$ is the [projection matrix onto the column space](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-column-space-projector) of $\mathbf{X}$, which is [an orthogonal projection matrix](https://morrison-lab.github.io/mds/linear-algebra-projections.html#thm-column-space-projector).
+
+> **NOTE:**
+>
+> **Theorem 8 (Hat matrix times a vector is its orthogonal projection onto the column space)** If $\mathbf{X}$ is an $n \times q$ [design matrix](#def-design-matrix) with [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) $q$, then for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^n$, $\mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is the [orthogonal projection](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-orthogonal-projection) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto the [column space](https://morrison-lab.github.io/mds/linear-algebra-column-null-space.html#def-column-space) $\mathcal{C}(\mathbf{X})$:
+>
+> $$\mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathcal{C}(\mathbf{X})
+> \quad \text{and} \quad
+> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathcal{C}(\mathbf{X})^\perp.
+> \tag{11}$$
+
+> **NOTE:**
+>
+> *Proof*. By [Equation 7](#eq-hat-matrix), $\mathbf{H}$ is the [projection matrix onto the column space](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-column-space-projector) of $\mathbf{X}$, so $\mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is [the orthogonal projection of](https://morrison-lab.github.io/mds/linear-algebra-projections.html#thm-column-space-projector-projects) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{C}(\mathbf{X})$.
+
+## 3.4 Fitting a simple linear regression in R
+
+> **NOTE:**
+>
+> **Example 10 (Regression of fasting glucose on BMI in HERS)** The OLS estimates from [Theorem 5](#thm-ols-slr), and the slope from [Corollary 2](#cor-ols-slope-r), for the participants with a BMI measurement:
 >
 > ``` downlit
 > hers_bmi <- hers |> dplyr::filter(!is.na(BMI))
@@ -1753,19 +1890,19 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 >
 > The estimated slope is $\hat{\beta}_{\text{BMI}} = 1.82$ mg/dL per kg/m²: mean fasting glucose is about 1.8 mg/dL higher among participants whose BMI is 1 kg/m² higher. The t statistic for the slope equals the correlation test statistic of [Example 1](#exm-hers-cor).
 
-## 3.4 The coefficient of determination
+## 3.5 The coefficient of determination
 
 > **NOTE:**
 >
-> **Definition 17 (Total sum of squares)** The **total sum of squares** of $y_1, \ldots, y_n$ is
+> **Definition 19 (Total sum of squares)** The **total sum of squares** of $y_1, \ldots, y_n$ is
 >
 > $$\text{TSS} \stackrel{\text{def}}{=}\sum_{i=1}^n(y_i- {\bar{y}})^2.$$
 >
-> Source: Wikipedia contributors [\[13\]](#ref-wikipedia_total_sum_of_squares).
+> Source: Wikipedia contributors [\[16\]](#ref-wikipedia_total_sum_of_squares).
 
 > **NOTE:**
 >
-> **Example 9 (Total sum of squares of three values)** For $y = 1, 2, 2$, $\bar y = 5/3$, so
+> **Example 11 (Total sum of squares of three values)** For $y = 1, 2, 2$, $\bar y = 5/3$, so
 >
 > $$\begin{aligned}
 > \text{TSS}
@@ -1779,15 +1916,15 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 
 > **NOTE:**
 >
-> **Definition 18 (Coefficient of determination)** The **coefficient of determination** of a model fitted with parameter estimate $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}$ is one minus the ratio of its [residual sum of squares](#def-rss) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}$ to the [total sum of squares](#def-tss) of its outcomes:
+> **Definition 20 (Coefficient of determination)** The **coefficient of determination** of a model fitted with parameter estimate $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}$ is one minus the ratio of its [residual sum of squares](#def-rss) at $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}$ to the [total sum of squares](#def-tss) of its outcomes:
 >
 > $$R^2 \stackrel{\text{def}}{=}1 - \frac{\text{RSS}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}})}{\text{TSS}}.$$
 >
-> Source: Wikipedia contributors [\[14\]](#ref-wikipedia_coefficient_of_determination).
+> Source: Wikipedia contributors [\[17\]](#ref-wikipedia_coefficient_of_determination).
 
 > **NOTE:**
 >
-> *Remark 6* (Interpreting the coefficient of determination). $R^2$ is often described as the proportion of the variation in $Y$ explained by the regression on $X$.
+> *Remark 8* (Interpreting the coefficient of determination). $R^2$ is often described as the proportion of the variation in $Y$ explained by the regression on $X$.
 
 > **NOTE:**
 >
@@ -1898,7 +2035,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 
 > **NOTE:**
 >
-> **Theorem 7 (**$R^2$ of a simple linear regression) For the OLS fit of a simple linear regression, with $S_{xx}> 0$ and $S_{yy}> 0$ ([Definition 14](#def-centered-sums)), $R^2$ is the square of the [Pearson correlation coefficient](exploratory-descriptive.llms.md#def-pearson-r) $r$ of the $x_i$ and $y_i$, and so lies between 0 and 1:
+> **Theorem 9 (**$R^2$ of a simple linear regression) For the OLS fit of a simple linear regression, with $S_{xx}> 0$ and $S_{yy}> 0$ ([Definition 14](#def-centered-sums)), $R^2$ is the square of the [Pearson correlation coefficient](exploratory-descriptive.llms.md#def-pearson-r) $r$ of the $x_i$ and $y_i$, and so lies between 0 and 1:
 >
 > $$\begin{aligned}
 > R^2 &= r^2, &
@@ -1911,7 +2048,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 
 > **NOTE:**
 >
-> **Example 10 (**$R^2$ for the regression of glucose on BMI in HERS) For the fit in [Example 8](#exm-hers-slr), $R^2$ computed from [Definition 18](#def-r-squared), the square of the Pearson correlation, and [`lm()`](https://rdrr.io/r/stats/lm.html)’s value agree:
+> **Example 12 (**$R^2$ for the regression of glucose on BMI in HERS) For the fit in [Example 10](#exm-hers-slr), $R^2$ computed from [Definition 20](#def-r-squared), the square of the Pearson correlation, and [`lm()`](https://rdrr.io/r/stats/lm.html)’s value agree:
 >
 > ``` downlit
 > fit <- lm(glucose ~ BMI, data = hers)
@@ -1932,17 +2069,17 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > - Hogg et al. [\[3, Sec. 7.6\]](#ref-hoggtanis2015), pp. 344–352 covers more regression.
 > - Rice [\[4, Sec. 14.2.2\]](#ref-rice2007mathematical), pp. 550–559 covers assessing the fit of a regression line.
 
-## 3.5 Comparing nested regression models
+## 3.6 Comparing nested regression models
 
 > **NOTE:**
 >
-> **Definition 19 (Nested linear regression models)** Let a [linear regression model](#def-linear-regression) have $p$ features and an [intercept](#def-slr-intercept). A second linear regression model is **nested** in it if it uses the same outcome and the same observations and is the special case in which $q$ of the $p$ coefficients equal $0$. The first model is the *larger* model, and the second is the *smaller* model; the smaller model has $p - q$ features.
+> **Definition 21 (Nested linear regression models)** Let a [linear regression model](#def-linear-regression) have $p$ features and an [intercept](#def-slr-intercept). A second linear regression model is **nested** in it if it uses the same outcome and the same observations and is the special case in which $q$ of the $p$ coefficients equal $0$. The first model is the *larger* model, and the second is the *smaller* model; the smaller model has $p - q$ features.
 >
 > Source: Vittinghoff et al. [\[1, Sec. 4.3\]](#ref-vittinghoff2e).
 
 > **NOTE:**
 >
-> **Example 11 (Nested models for fasting glucose in HERS)** In the HERS data, take the linear regression of `glucose` on `BMI` as the smaller model. The [larger model](#def-nested-regression-models) adds `age` and `exercise`, so $q = 2$:
+> **Example 13 (Nested models for fasting glucose in HERS)** In the HERS data, take the linear regression of `glucose` on `BMI` as the smaller model. The [larger model](#def-nested-regression-models) adds `age` and `exercise`, so $q = 2$:
 >
 > $$\begin{aligned}
 >   \text{smaller:}\quad \mu(\text{glucose})
@@ -1968,7 +2105,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 
 > **NOTE:**
 >
-> **Definition 20 (Partial F-test)** Let a smaller [linear regression model](#def-linear-regression) be [nested](#def-nested-regression-models) in a [larger model](#def-nested-regression-models) with $p$ features, so that they differ by $q$ coefficients, and let both be fitted by [ordinary least squares](#def-ols) to $n$ observations. Write $\text{RSS}_0$ and $\text{RSS}_1$ for the [residual sums of squares](#def-rss) of the smaller and the larger fit. The **partial F-test** of
+> **Definition 22 (Partial F-test)** Let a smaller [linear regression model](#def-linear-regression) be [nested](#def-nested-regression-models) in a [larger model](#def-nested-regression-models) with $p$ features, so that they differ by $q$ coefficients, and let both be fitted by [ordinary least squares](#def-ols) to $n$ observations. Write $\text{RSS}_0$ and $\text{RSS}_1$ for the [residual sums of squares](#def-rss) of the smaller and the larger fit. The **partial F-test** of
 >
 > $$\begin{aligned}
 >   H_0: \text{the } q \text{ coefficients are all } 0
@@ -1980,11 +2117,11 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 >
 > Its [p-value](inference.llms.md#def-p-value) is $\Pr(F^* \ge F)$, where $F^*$ has the $F_{q,\, n-p-1}$ distribution ([F-distribution](inference.llms.md#def-f-dist)).
 >
-> Source: Vittinghoff et al. [\[1, Sec. 4.3\]](#ref-vittinghoff2e) and Dobson and Barnett [\[15, Sec. 6.3\]](#ref-dobson4e).
+> Source: Vittinghoff et al. [\[1, Sec. 4.3\]](#ref-vittinghoff2e) and Dobson and Barnett [\[14, Sec. 6.3\]](#ref-dobson4e).
 
 > **NOTE:**
 >
-> **Theorem 8 (Null distribution of the partial F statistic)** Let the errors of the [larger model](#def-nested-regression-models) be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and Gaussian with mean $0$ and the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). If $H_0$ of [Definition 20](#def-partial-f-test) holds, then $F$ has the $F_{q,\, n-p-1}$ distribution for every number of observations $n > p + 1$.
+> **Theorem 10 (Null distribution of the partial F statistic)** Let the errors of the [larger model](#def-nested-regression-models) be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and Gaussian with mean $0$ and the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). If $H_0$ of [Definition 22](#def-partial-f-test) holds, then $F$ has the $F_{q,\, n-p-1}$ distribution for every number of observations $n > p + 1$.
 >
 > Source: Vittinghoff et al. [\[1, Sec. 4.3\]](#ref-vittinghoff2e).
 
@@ -1994,7 +2131,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 
 > **NOTE:**
 >
-> **Example 12 (Partial F-test of age and exercise in HERS)** For the models of [Example 11](#exm-hers-nested-models), [`anova()`](https://rdrr.io/r/stats/anova.html) gives the [partial F-test](#def-partial-f-test):
+> **Example 14 (Partial F-test of age and exercise in HERS)** For the models of [Example 13](#exm-hers-nested-models), [`anova()`](https://rdrr.io/r/stats/anova.html) gives the [partial F-test](#def-partial-f-test):
 >
 > ``` downlit
 > anova(fit_smaller, fit_larger) |>
@@ -2028,7 +2165,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 
 > **NOTE:**
 >
-> *Remark 7* (The partial F-test and the likelihood ratio test). Let the errors be Gaussian. The [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) of the error [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a model with [residual sum of squares](#def-rss) $\text{RSS}$ is $\text{RSS} / n$, so its maximized [log-likelihood](intro-MLEs.llms.md#def-loglik) is $-\tfrac{n}{2} \log(2\pi\, \text{RSS} / n) - \tfrac{n}{2}$. The [likelihood ratio statistic](intro-MLEs.llms.md#def-lrt-stat) of the [null hypothesis](inference.llms.md#def-null-hypothesis) $H_0$ in the [partial F-test](#def-partial-f-test) is then
+> *Remark 9* (The partial F-test and the likelihood ratio test). Let the errors be Gaussian. The [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) of the error [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a model with [residual sum of squares](#def-rss) $\text{RSS}$ is $\text{RSS} / n$, so its maximized [log-likelihood](intro-MLEs.llms.md#def-loglik) is $-\tfrac{n}{2} \log(2\pi\, \text{RSS} / n) - \tfrac{n}{2}$. The [likelihood ratio statistic](intro-MLEs.llms.md#def-lrt-stat) of the [null hypothesis](inference.llms.md#def-null-hypothesis) $H_0$ in the [partial F-test](#def-partial-f-test) is then
 >
 > $$\begin{aligned}
 >   \Lambda
@@ -2039,7 +2176,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 >
 > For large $n$ under $H_0$, the quantity $(\text{RSS}_0 - \text{RSS}_1) / \text{RSS}_1$ is near $0$, so $\log(1 + u) \approx u$ gives $\Lambda\approx n (\text{RSS}_0 - \text{RSS}_1) / \text{RSS}_1$. Also $q F = (n - p - 1) (\text{RSS}_0 - \text{RSS}_1) / \text{RSS}_1$, which is close to the same value when $n$ is much larger than $p$. Under $H_0$, $\Lambda$ and $q F$ therefore have approximately the $\chi^2_q$ distribution, but the F-test is exact for Gaussian errors at every $n$, while the [likelihood ratio test](intro-MLEs.llms.md#def-lrt-stat) holds only approximately.
 
-## 3.6 Further reading
+## 3.7 Further reading
 
 [Linear Models Overview](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html) covers linear regression in depth, including inference for the coefficients and multiple predictors. Vittinghoff et al. [\[1\]](#ref-vittinghoff2e) cover linear regression in Chapter 4.
 
@@ -2068,10 +2205,12 @@ Courses at Western Washington University:
 - [Definition 14 (Centered sums of squares)](#def-centered-sums)
 - [Definition 15 (Centered sum of cross-products)](#def-centered-cross-product)
 - [Definition 16 (Covariate vector)](#def-slr-covariate-vector)
-- [Definition 17 (Total sum of squares)](#def-tss)
-- [Definition 18 (Coefficient of determination)](#def-r-squared)
-- [Definition 19 (Nested linear regression models)](#def-nested-regression-models)
-- [Definition 20 (Partial F-test)](#def-partial-f-test)
+- [Definition 17 (Design matrix (model matrix))](#def-design-matrix)
+- [Definition 18 (Hat matrix)](#def-hat-matrix)
+- [Definition 19 (Total sum of squares)](#def-tss)
+- [Definition 20 (Coefficient of determination)](#def-r-squared)
+- [Definition 21 (Nested linear regression models)](#def-nested-regression-models)
+- [Definition 22 (Partial F-test)](#def-partial-f-test)
 
 # References
 
@@ -2125,14 +2264,22 @@ G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 200
 
 \[13\]
 
-Wikipedia contributors, “Total sum of squares — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Total_sum_of_squares>
+Wikipedia contributors, “Design matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Design_matrix>
 
 \[14\]
 
-Wikipedia contributors, “Coefficient of determination — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Coefficient_of_determination>
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
 
 \[15\]
 
-A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
+Wikipedia contributors, “Projection matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Projection_matrix>
+
+\[16\]
+
+Wikipedia contributors, “Total sum of squares — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Total_sum_of_squares>
+
+\[17\]
+
+Wikipedia contributors, “Coefficient of determination — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Coefficient_of_determination>
 
 Back to top
