@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-08 12:29:56 (PST)
+Last modified: 2026-12-08 16:54:33 (PST)
 
 [Estimation](estimation.llms.md) defines the accuracy of an estimator at one sample size, through its bias, variance and population mean squared error. This page asks two further questions: what happens to an estimator as the sample size grows, and how small can the variance of an unbiased estimator be?
 
@@ -49,7 +49,7 @@ Last modified: 2026-12-08 12:29:56 (PST)
 > && \text{(square both nonnegative sides)}\\
 > &\le \frac{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(\hat{\theta}- \theta\right)\mathclose{}}^{2}\right]\mathclose{}}}{\varepsilon^2}
 > && \text{(Markov's inequality, $a = \varepsilon^2 > 0$)}\\
-> &= \frac{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}}{\varepsilon^2}
+> &= \frac{{\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}}{\varepsilon^2}
 > && \text{(definition of the estimation error)}\\
 > &= \frac{{\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}}{\varepsilon^2}
 > && \text{(definition of the mean squared error)}

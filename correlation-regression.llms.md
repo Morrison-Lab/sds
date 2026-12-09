@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-08 12:29:56 (PST)
+Last modified: 2026-12-08 16:54:33 (PST)
 
 This page reviews two ways to relate two continuous variables: correlation coefficients, with tests of whether they differ from zero, and simple linear regression. It uses the $t$ reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
@@ -439,18 +439,18 @@ hers |> head()
 
 > **NOTE:**
 >
-> **Exercise 3 (Sample mean squared error and residual sum of squares)** For a regression model with conditional mean $\mu(x; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$, let $\hat y_i\stackrel{\text{def}}{=}\mu(x_i; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ be its predictions of $n \ge 1$ outcomes $y_1, \ldots, y_n$, and let $\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ ([Definition 11](#def-rss)) be taken over those same outcomes. Express the [sMSE](prediction.llms.md#def-prediction-mse) of these predictions in terms of $\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$, and $\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ in terms of that sMSE.
+> **Exercise 3 (Sample mean squared error and residual sum of squares)** For a regression model with conditional mean $\mu(x; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$, let $\hat{y}_i\stackrel{\text{def}}{=}\mu(x_i; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ be its predictions of $n \ge 1$ outcomes $y_1, \ldots, y_n$, and let $\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ ([Definition 11](#def-rss)) be taken over those same outcomes. Express the [sMSE](prediction.llms.md#def-prediction-mse) of these predictions in terms of $\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$, and $\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ in terms of that sMSE.
 
 > **NOTE:**
 >
 > *Solution 3*. First, each squared [prediction error](prediction.llms.md#def-prediction-error) equals the squared residual at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$:
 >
 > $$\begin{aligned}
-> {{\varepsilon_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2
-> &= (\hat y_i- y_i)^2
+> {{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2
+> &= (\hat{y}_i- y_i)^2
 > && \text{(definition of prediction error)}\\
 > &= \mathopen{}\left(\mu(x_i; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) - y_i\right)\mathclose{}^2
-> && \text{(definition of $\hat y_i$)}\\
+> && \text{(definition of $\hat{y}_i$)}\\
 > &= \mathopen{}\left(-\mathopen{}\left(y_i- \mu(x_i; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\right)\mathclose{}\right)\mathclose{}^2
 > && \text{(factor out $-1$)}\\
 > &= \mathopen{}\left(-\hat{\varepsilon}_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\right)\mathclose{}^2
@@ -463,11 +463,11 @@ hers |> head()
 > So the sMSE is the residual sum of squares divided by $n$:
 >
 > $$\begin{aligned}
-> {\operatorname{sMSE}\mathopen{}\left(\hat y\right)\mathclose{}}
-> &= \frac{1}{n}\sum_{i=1}^n{{\varepsilon_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2
+> {\operatorname{sMSE}\mathopen{}\left(\hat{y}\right)\mathclose{}}
+> &= \frac{1}{n}\sum_{i=1}^n{{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2
 > && \text{(definition of sMSE)}\\
 > &= \frac{1}{n}\sum_{i=1}^n\hat{\varepsilon}_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})^2
-> && \text{(${{\varepsilon_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2 = \hat{\varepsilon}_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})^2$)}\\
+> && \text{(${{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2 = \hat{\varepsilon}_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})^2$)}\\
 > &= \frac{1}{n} \text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})
 > && \text{(definition of RSS)}
 > \end{aligned}
@@ -476,26 +476,26 @@ hers |> head()
 > Solving for $\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$:
 >
 > $$\begin{aligned}
-> {\operatorname{sMSE}\mathopen{}\left(\hat y\right)\mathclose{}}
+> {\operatorname{sMSE}\mathopen{}\left(\hat{y}\right)\mathclose{}}
 > &= \frac{1}{n} \text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})
 > && \text{(result above)}\\
-> n \, {\operatorname{sMSE}\mathopen{}\left(\hat y\right)\mathclose{}}
+> n \, {\operatorname{sMSE}\mathopen{}\left(\hat{y}\right)\mathclose{}}
 > &= \text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})
 > && \text{(multiply both sides by $n$)}\\
 > \text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})
-> &= n \, {\operatorname{sMSE}\mathopen{}\left(\hat y\right)\mathclose{}}
+> &= n \, {\operatorname{sMSE}\mathopen{}\left(\hat{y}\right)\mathclose{}}
 > && \text{(swap the two sides)}
 > \end{aligned}$$
 
 > **NOTE:**
 >
-> **Theorem 4 (Sample mean squared error is the residual sum of squares divided by** $n$) For a regression model with conditional mean $\mu(x; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$, the [sMSE](prediction.llms.md#def-prediction-mse) of its predictions $\hat y_i= \mu(x_i; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ of $n \ge 1$ outcomes $y_1, \ldots, y_n$ and the residual sum of squares $\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ ([Definition 11](#def-rss)) over those same $n$ outcomes satisfy
+> **Theorem 4 (Sample mean squared error is the residual sum of squares divided by** $n$) For a regression model with conditional mean $\mu(x; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$, the [sMSE](prediction.llms.md#def-prediction-mse) of its predictions $\hat{y}_i= \mu(x_i; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ of $n \ge 1$ outcomes $y_1, \ldots, y_n$ and the residual sum of squares $\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ ([Definition 11](#def-rss)) over those same $n$ outcomes satisfy
 >
-> $${\operatorname{sMSE}\mathopen{}\left(\hat y\right)\mathclose{}} = \frac{1}{n} \text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}),$$
+> $${\operatorname{sMSE}\mathopen{}\left(\hat{y}\right)\mathclose{}} = \frac{1}{n} \text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}),$$
 >
 > and equivalently
 >
-> $$\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) = n \, {\operatorname{sMSE}\mathopen{}\left(\hat y\right)\mathclose{}}.$$
+> $$\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) = n \, {\operatorname{sMSE}\mathopen{}\left(\hat{y}\right)\mathclose{}}.$$
 
 > **NOTE:**
 >
@@ -1795,14 +1795,14 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 
 > **NOTE:**
 >
-> *Solution 20*. The [fitted values](prediction.llms.md#def-fitted-value) of the OLS fit are $\hat y_i= \hat{\beta}_{0}+ \hat{\beta}_{x} x_i$, so each [residual](prediction.llms.md#def-residual) is
+> *Solution 20*. The [fitted values](prediction.llms.md#def-fitted-value) of the OLS fit are $\hat{y}_i= \hat{\beta}_{0}+ \hat{\beta}_{x} x_i$, so each [residual](prediction.llms.md#def-residual) is
 >
 > $$\begin{aligned}
 > \hat{\varepsilon}_i
-> &= y_i- \hat y_i
+> &= y_i- \hat{y}_i
 > && \text{(definition of a residual)}\\
 > &= y_i- \mathopen{}\left(\hat{\beta}_{0}+ \hat{\beta}_{x} x_i\right)\mathclose{}
-> && \text{(substitute $\hat y_i$)}\\
+> && \text{(substitute $\hat{y}_i$)}\\
 > &= y_i- \mathopen{}\left({\bar{y}}- \hat{\beta}_{x} {\bar{x}}+ \hat{\beta}_{x} x_i\right)\mathclose{}
 > && \text{(substitute $\hat{\beta}_{0}$)}\\
 > &= y_i- {\bar{y}}+ \hat{\beta}_{x} {\bar{x}}- \hat{\beta}_{x} x_i

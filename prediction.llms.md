@@ -4,21 +4,21 @@ Code
 
 Published
 
-Last modified: 2026-12-08 12:29:56 (PST)
+Last modified: 2026-12-08 16:54:33 (PST)
 
 # 1 Predictions, fitted values, residuals, and prediction errors
 
 > **NOTE:**
 >
-> **Definition 1 (Prediction (predicted value))** A **prediction** (or **predicted value**) ${\hat y\mathopen{}\left(x\right)\mathclose{}}$ of an outcome $Y$ with covariate value $X = x$ is a number computed from $x$ and from data $(x_1, y_1), \ldots, (x_n, y_n)$ by a rule $g$, and used as a guess of $Y$:
+> **Definition 1 (Prediction (predicted value))** A **prediction** (or **predicted value**) ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ of an outcome $Y$ with covariate value $X = x$ is a number computed from $x$ and from data $(x_1, y_1), \ldots, (x_n, y_n)$ by a rule $g$, and used as a guess of $Y$:
 >
-> $${\hat y\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}g\mathopen{}\left(x; (x_1, y_1), \ldots, (x_n, y_n)\right)\mathclose{}.$$
+> $${\hat{y}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}g\mathopen{}\left(x; (x_1, y_1), \ldots, (x_n, y_n)\right)\mathclose{}.$$
 
 > **NOTE:**
 >
 > **Example 1 (Predicting with an estimated conditional mean)** Suppose a model specifies the conditional mean ${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$ as a function $\mu(x; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ of a parameter vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, and $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}$ is an estimate of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$. The usual prediction ([Definition 1](#def-prediction)) of $Y$ at $X = x$ is the estimated conditional mean:
 >
-> $${\hat y\mathopen{}\left(x\right)\mathclose{}} = \mu(x; \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}).$$
+> $${\hat{y}\mathopen{}\left(x\right)\mathclose{}} = \mu(x; \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}).$$
 
 > **NOTE:**
 >
@@ -28,15 +28,15 @@ Last modified: 2026-12-08 12:29:56 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Fitted value)** The **fitted value** $\hat y_i$ of observation $i$ is the [prediction](#def-prediction) at its own covariate value $x_i$:
+> **Definition 2 (Fitted value)** The **fitted value** $\hat{y}_i$ of observation $i$ is the [prediction](#def-prediction) at its own covariate value $x_i$:
 >
-> $$\hat y_i\stackrel{\text{def}}{=}{\hat y\mathopen{}\left(x_i\right)\mathclose{}}.$$
+> $$\hat{y}_i\stackrel{\text{def}}{=}{\hat{y}\mathopen{}\left(x_i\right)\mathclose{}}.$$
 
 > **NOTE:**
 >
 > *Remark 2* (Why the fitted value is the estimated conditional mean). The [fitted value](#def-fitted-value) is the prediction at the observed covariate value $x_i$, so for the prediction in [Example 1](#exm-prediction-cond-mean) it is the estimated conditional mean at $x_i$:
 >
-> $$\hat y_i= \mu(x_i; \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}).$$
+> $$\hat{y}_i= \mu(x_i; \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}).$$
 >
 > It is chosen for the reason in [Remark 1](#rem-why-cond-mean): the conditional mean is the best prediction under squared error loss.
 
@@ -44,27 +44,27 @@ Last modified: 2026-12-08 12:29:56 (PST)
 >
 > **Definition 3 (Residual)** The **residual** for observation $i$ is its observed outcome minus its [fitted value](#def-fitted-value):
 >
-> $$\hat{\varepsilon}_i\stackrel{\text{def}}{=}y_i- \hat y_i$$
+> $$\hat{\varepsilon}_i\stackrel{\text{def}}{=}y_i- \hat{y}_i$$
 >
 > Source: Wikipedia contributors [\[2\]](#ref-wikipedia_errors_and_residuals).
 
 > **NOTE:**
 >
-> **Definition 4 (Prediction error)** The **prediction error** of a [prediction](#def-prediction) $\hat y$ (such as ${\hat y\mathopen{}\left(x\right)\mathclose{}}$ or a fitted value $\hat y_i$) of an observed outcome $y$ is the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) of the prediction from the outcome:
+> **Definition 4 (Prediction error)** The **prediction error** of a [prediction](#def-prediction) $\hat{y}$ (such as ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ or a fitted value $\hat{y}_i$) of an observed outcome $y$ is the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) of the prediction from the outcome:
 >
-> $${{\varepsilon\mathopen{}\left(\hat{y}\right)\mathclose{}}}\stackrel{\text{def}}{=}\hat y- y.$$
+> $${{\mathbb{e}\mathopen{}\left(\hat{y}\right)\mathclose{}}}\stackrel{\text{def}}{=}\hat{y}- y.$$
 
 > **NOTE:**
 >
-> **Exercise 1 (Prediction error and residual)** For an observation $i$, write its [prediction error](#def-prediction-error) ${{\varepsilon_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}$ in terms of its [residual](#def-residual) $\hat{\varepsilon}_i$.
+> **Exercise 1 (Prediction error and residual)** For an observation $i$, write its [prediction error](#def-prediction-error) ${{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}$ in terms of its [residual](#def-residual) $\hat{\varepsilon}_i$.
 
 > **NOTE:**
 >
 > *Solution 1*. $$\begin{aligned}
-> {{\varepsilon_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}
-> &= \hat y_i- y_i
+> {{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}
+> &= \hat{y}_i- y_i
 > && \text{(definition of prediction error)}\\
-> &= -(y_i- \hat y_i)
+> &= -(y_i- \hat{y}_i)
 > && \text{(factor out $-1$)}\\
 > &= -\hat{\varepsilon}_i
 > && \text{(definition of residual)}
@@ -75,7 +75,7 @@ Last modified: 2026-12-08 12:29:56 (PST)
 >
 > **Theorem 1 (Prediction error is the negative of the residual)** For an observation $i$, the [prediction error](#def-prediction-error) of its [fitted value](#def-fitted-value) is the negative of its [residual](#def-residual):
 >
-> $${{\varepsilon_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}} = -\hat{\varepsilon}_i. \tag{2}$$
+> $${{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}} = -\hat{\varepsilon}_i. \tag{2}$$
 
 > **NOTE:**
 >
@@ -85,7 +85,7 @@ Last modified: 2026-12-08 12:29:56 (PST)
 >
 > **Corollary 1 (The residual is the negative of the prediction error)** For an observation $i$, its [residual](#def-residual) is the negative of the [prediction error](#def-prediction-error) of its [fitted value](#def-fitted-value):
 >
-> $$\hat{\varepsilon}_i= -{{\varepsilon_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}. \tag{3}$$
+> $$\hat{\varepsilon}_i= -{{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}. \tag{3}$$
 
 > **NOTE:**
 >
@@ -154,9 +154,9 @@ Last modified: 2026-12-08 12:29:56 (PST)
 > *Remark 3* (Prediction errors and residuals). The [prediction](#def-prediction) in [Definition 4](#def-prediction-error) can be a [fitted value](#def-fitted-value), for an [observation](exploratory-descriptive.llms.md#def-observation) used to [fit](model-validation.llms.md#def-fitting-procedure) the [model](model-validation.llms.md#def-fitted-model), or a prediction for an observation that was not used to fit the model. [Prediction error](#def-prediction-error) is oriented the same way as [estimation error](estimation.llms.md#def-estimation-error): estimate minus true value.
 >
 > $$\begin{aligned}
-> {{\varepsilon\mathopen{}\left(\hat{y}\right)\mathclose{}}}&= \hat y- y
+> {{\mathbb{e}\mathopen{}\left(\hat{y}\right)\mathclose{}}}&= \hat{y}- y
 > && \text{(prediction error)}\\
-> {\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}} &= \hat{\theta}- \theta
+> {\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} &= \hat{\theta}- \theta
 > && \text{(estimation error)}
 > \end{aligned}$$
 >
@@ -164,29 +164,29 @@ Last modified: 2026-12-08 12:29:56 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (Squared prediction error)** The **squared prediction error** ${{\mathopen{}\left({{\varepsilon\mathopen{}\left(\hat{y}\right)\mathclose{}}}\right)\mathclose{}}^{2}}$ of a [prediction](#def-prediction) $\hat y$ of an observed outcome $y$ is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of its [prediction error](#def-prediction-error) ${{\varepsilon\mathopen{}\left(\hat{y}\right)\mathclose{}}}$:
+> **Definition 5 (Squared prediction error)** The **squared prediction error** ${{\mathopen{}\left({{\mathbb{e}\mathopen{}\left(\hat{y}\right)\mathclose{}}}\right)\mathclose{}}^{2}}$ of a [prediction](#def-prediction) $\hat{y}$ of an observed outcome $y$ is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of its [prediction error](#def-prediction-error) ${{\mathbb{e}\mathopen{}\left(\hat{y}\right)\mathclose{}}}$:
 >
-> $${{\mathopen{}\left({{\varepsilon\mathopen{}\left(\hat{y}\right)\mathclose{}}}\right)\mathclose{}}^{2}}\stackrel{\text{def}}{=}{\mathopen{}\left(\hat y- y\right)\mathclose{}}^{2}. \tag{4}$$
+> $${{\mathopen{}\left({{\mathbb{e}\mathopen{}\left(\hat{y}\right)\mathclose{}}}\right)\mathclose{}}^{2}}\stackrel{\text{def}}{=}{\mathopen{}\left(\hat{y}- y\right)\mathclose{}}^{2}. \tag{4}$$
 
 > **NOTE:**
 >
 > **Example 3 (Squared prediction error of one prediction)**  
 >
-> For the [prediction](#def-prediction) $\hat y= 7$ of the observed outcome $y = 2$, the [prediction error](#def-prediction-error) is ${{\varepsilon\mathopen{}\left(\hat{y}\right)\mathclose{}}}= 7 - 2 = 5$, so the [squared prediction error](#def-squared-prediction-error) is
+> For the [prediction](#def-prediction) $\hat{y}= 7$ of the observed outcome $y = 2$, the [prediction error](#def-prediction-error) is ${{\mathbb{e}\mathopen{}\left(\hat{y}\right)\mathclose{}}}= 7 - 2 = 5$, so the [squared prediction error](#def-squared-prediction-error) is
 >
-> $${{\mathopen{}\left({{\varepsilon\mathopen{}\left(\hat{y}\right)\mathclose{}}}\right)\mathclose{}}^{2}}= {\mathopen{}\left(5\right)\mathclose{}}^{2} = 25. \tag{5}$$
+> $${{\mathopen{}\left({{\mathbb{e}\mathopen{}\left(\hat{y}\right)\mathclose{}}}\right)\mathclose{}}^{2}}= {\mathopen{}\left(5\right)\mathclose{}}^{2} = 25. \tag{5}$$
 
 > **NOTE:**
 >
-> *Remark 4* (Expected squared prediction error). The [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [squared prediction error](#def-squared-prediction-error) ${{\mathopen{}\left({{\varepsilon\mathopen{}\left(\hat{y}\right)\mathclose{}}}\right)\mathclose{}}^{2}}$ for a [new observation](model-validation.llms.md#def-new-observation) at a given [covariate](model-validation.llms.md#def-covariate) value is the [expected squared prediction error](model-validation.llms.md#def-epe).
+> *Remark 4* (Expected squared prediction error). The [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [squared prediction error](#def-squared-prediction-error) ${{\mathopen{}\left({{\mathbb{e}\mathopen{}\left(\hat{y}\right)\mathclose{}}}\right)\mathclose{}}^{2}}$ for a [new observation](model-validation.llms.md#def-new-observation) at a given [covariate](model-validation.llms.md#def-covariate) value is the [expected squared prediction error](model-validation.llms.md#def-epe).
 
 # 2 Sample mean squared error of predictions
 
 > **NOTE:**
 >
-> **Definition 6 (Mean squared error of predictions)** The **sample mean squared error (sMSE)** of predictions, also called their **mean squared error**, $\hat y_1, \ldots, \hat y_n$ of observed outcomes $y_1, \ldots, y_n$ is the mean of their squared [prediction errors](#def-prediction-error):
+> **Definition 6 (Mean squared error of predictions)** The **sample mean squared error (sMSE)** of predictions, also called their **mean squared error**, $\hat{y}_1, \ldots, \hat{y}_n$ of observed outcomes $y_1, \ldots, y_n$ is the mean of their squared [prediction errors](#def-prediction-error):
 >
-> $${\operatorname{sMSE}\mathopen{}\left(\hat y\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n{{\varepsilon_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2. \tag{6}$$
+> $${\operatorname{sMSE}\mathopen{}\left(\hat{y}\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n{{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2. \tag{6}$$
 >
 > Source: Wikipedia contributors [\[4\]](#ref-wikipedia_mean_squared_prediction_error).
 
@@ -194,15 +194,15 @@ Last modified: 2026-12-08 12:29:56 (PST)
 >
 > *Remark 5* (Prediction sMSE, estimator pMSE and RSS). [Definition 6](#def-prediction-mse) averages squared errors over observations, where the [pMSE of an estimator](estimation.llms.md#def-mse) takes an expectation over repeated samples. On the data used to fit the model, the sMSE of the fitted values is the [residual sum of squares](correlation-regression.llms.md#def-rss) divided by $n$ ([sMSE and RSS](correlation-regression.llms.md#thm-mse-rss)):
 >
-> $${\operatorname{sMSE}\mathopen{}\left(\hat y\right)\mathclose{}} = \frac{1}{n} \text{RSS}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}),
+> $${\operatorname{sMSE}\mathopen{}\left(\hat{y}\right)\mathclose{}} = \frac{1}{n} \text{RSS}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}),
 > \qquad
-> \text{RSS}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}) = n \, {\operatorname{sMSE}\mathopen{}\left(\hat y\right)\mathclose{}}.$$
+> \text{RSS}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}) = n \, {\operatorname{sMSE}\mathopen{}\left(\hat{y}\right)\mathclose{}}.$$
 
 > **NOTE:**
 >
 > **Example 4 (Fitted values, residuals, and prediction errors for three points)** Take the points $(0, 1)$, $(1, 2)$, $(2, 2)$ and the line with $\beta_{0}= 1$ and $\beta_{x} = 0.5$ from [the residual sum of squares example](correlation-regression.llms.md#exm-rss), and treat the line as the fitted model.
 >
-> | $x_i$ | $y_i$ | $\hat y_i= 1 + 0.5 x_i$ | $\hat{\varepsilon}_i= y_i- \hat y_i$ | ${{\varepsilon_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}} = \hat y_i- y_i$ |
+> | $x_i$ | $y_i$ | $\hat{y}_i= 1 + 0.5 x_i$ | $\hat{\varepsilon}_i= y_i- \hat{y}_i$ | ${{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}} = \hat{y}_i- y_i$ |
 > |:--:|:--:|:--:|:--:|:--:|
 > | 0 | 1 | 1 | 0 | 0 |
 > | 1 | 2 | 1.5 | 0.5 | $-0.5$ |
@@ -242,7 +242,7 @@ Last modified: 2026-12-08 12:29:56 (PST)
 > The sMSE of these predictions is
 >
 > $$\begin{aligned}
-> {\operatorname{sMSE}\mathopen{}\left(\hat y\right)\mathclose{}}
+> {\operatorname{sMSE}\mathopen{}\left(\hat{y}\right)\mathclose{}}
 > &= \frac{0^2 + (-0.5)^2 + 0^2}{3}\\
 > &= \frac{0.25}{3}\\
 > &\approx 0.083,

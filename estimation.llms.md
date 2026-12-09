@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-08 12:29:56 (PST)
+Last modified: 2026-12-08 16:54:33 (PST)
 
 # 1 Scientific models
 
@@ -146,14 +146,14 @@ To determine which estimator is best, we need to define *best*. Accuracy is usua
 >
 > **Definition 6 (Estimation error)** The **estimation error** of an [estimate](#def-estimate) $\hat{\theta}$ of a true value $\theta$ is the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) of the estimate from its [estimand](#def-estimand) $\theta$:
 >
-> $${\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}\hat{\theta}- \theta$$
+> $${\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}\hat{\theta}- \theta$$
 
 > **NOTE:**
 >
 > **Example 6 (Estimation error of a mean height)** Continuing [Example 3](#exm-estimate), suppose the population mean height of students at our school were actually $\mu= 172$ cm. Then the estimate $\hat{\mu}= 175$ cm would have estimation error:
 >
 > $$\begin{aligned}
-> {\varepsilon\mathopen{}\left(\hat{\mu}\right)\mathclose{}}
+> {\mathbb{e}\mathopen{}\left(\hat{\mu}\right)\mathclose{}}
 > &= \hat{\mu}- \mu
 > && \text{(definition of estimation error)}\\
 > &= 175 - 172
@@ -176,7 +176,7 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 >
 > **Definition 7 (Bias)** The **bias** of an estimator $\hat{\theta}$ for an estimand $\theta$ is the expected value of the [estimation error](#def-estimation-error):
 >
-> $${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right]\mathclose{}} \tag{1}$$
+> $${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right]\mathclose{}} \tag{1}$$
 >
 > Source: Wikipedia contributors [\[12\]](#ref-wikipedia_bias_of_an_estimator).
 
@@ -188,7 +188,7 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 >
 > *Solution 1*. $$\begin{aligned}
 > {\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
-> &\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right]\mathclose{}}
+> &\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right]\mathclose{}}
 > && \text{(definition of bias)}\\
 > &= {\mathbb{E}\mathopen{}\left[\hat{\theta}- \theta\right]\mathclose{}}
 > && \text{(definition of estimation error)}\\
@@ -250,7 +250,7 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 >
 > **Definition 8 (Mean squared error)** The **population mean squared error (pMSE)** of an estimator $\hat{\theta}$, also called its **mean squared error** or its **expected squared estimation error (ESEE)**, denoted ${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$ or ${\operatorname{ESEE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$, is the expectation of the square of the [estimation error](#def-estimation-error):
 >
-> $${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$$
+> $${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$$
 >
 > Source: Wikipedia contributors [\[13\]](#ref-wikipedia_mean_squared_error).
 
@@ -325,7 +325,7 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 >
 > *Solution 4*. $$\begin{aligned}
 > {\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
-> &\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> &\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 > && \text{(definition of MSE)}\\
 > &= {\mathbb{E}\mathopen{}\left[(\hat{\theta}- \theta)^2\right]\mathclose{}}
 > && \text{(definition of estimation error)}\\
@@ -357,15 +357,15 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 
 > **NOTE:**
 >
-> *Proof* (Shorter proof). Apply the [second moment is variance plus squared mean](https://morrison-lab.github.io/pds/variance-covariance.html#lem-second-moment-variance) lemma to the [estimation error](#def-estimation-error) $Z = {\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$:
+> *Proof* (Shorter proof). Apply the [second moment is variance plus squared mean](https://morrison-lab.github.io/pds/variance-covariance.html#lem-second-moment-variance) lemma to the [estimation error](#def-estimation-error) $Z = {\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$:
 >
 > $$\begin{aligned}
 > {\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 > && \text{(definition of pMSE)}\\
-> &= {\operatorname{Var}\mathopen{}\left({\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[{\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right]\mathclose{}}\right)\mathclose{}}^{2}
+> &= {\operatorname{Var}\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}} + {\mathopen{}\left({\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right]\mathclose{}}\right)\mathclose{}}^{2}
 > && \text{(second moment is variance plus squared mean)}\\
-> &= {\operatorname{Var}\mathopen{}\left({\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}} + {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}
+> &= {\operatorname{Var}\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}} + {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}
 > && \text{(definition of bias)}\\
 > &= {\operatorname{Var}\mathopen{}\left(\hat{\theta}- \theta\right)\mathclose{}} + {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}
 > && \text{(definition of estimation error)}\\
@@ -618,13 +618,13 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 >
 > **Definition 12 (Mean absolute error)** The **population mean absolute error (pMAE)** of an estimator, also called its **mean absolute error**, is the expectation of the absolute value of the [estimation error](#def-estimation-error):
 >
-> $${\operatorname{MAE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\mathopen{}\left|{\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right|\mathclose{}\right]\mathclose{}}$$
+> $${\operatorname{MAE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\mathopen{}\left|{\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right|\mathclose{}\right]\mathclose{}}$$
 >
 > Source: Wikipedia contributors [\[16\]](#ref-wikipedia_mean_absolute_error).
 
 > **NOTE:**
 >
-> **Example 12 (Population mean absolute error of a Gaussian estimator)** Suppose an estimator $\hat{\theta}$ has a Gaussian distribution with mean $\theta$ and standard deviation $\tau$, so that its estimation error ${\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = \hat{\theta}- \theta$ has the same distribution as $\tau Z$, where $Z$ has a standard Gaussian distribution with density $\phi(z) = (2\pi)^{-1/2} e^{-z^2/2}$. Then:
+> **Example 12 (Population mean absolute error of a Gaussian estimator)** Suppose an estimator $\hat{\theta}$ has a Gaussian distribution with mean $\theta$ and standard deviation $\tau$, so that its estimation error ${\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = \hat{\theta}- \theta$ has the same distribution as $\tau Z$, where $Z$ has a standard Gaussian distribution with density $\phi(z) = (2\pi)^{-1/2} e^{-z^2/2}$. Then:
 >
 > $$\begin{aligned}
 > {\operatorname{MAE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
@@ -689,12 +689,12 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 
 > **NOTE:**
 >
-> **Exercise 7 (Spread of the estimation error)** Find the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the [estimation error](#def-estimation-error) ${\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$ in terms of the [standard error](#def-SE) of $\hat{\theta}$.
+> **Exercise 7 (Spread of the estimation error)** Find the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the [estimation error](#def-estimation-error) ${\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$ in terms of the [standard error](#def-SE) of $\hat{\theta}$.
 
 > **NOTE:**
 >
 > *Solution 7*. $$\begin{aligned}
-> {\operatorname{Var}\mathopen{}\left({\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}
+> {\operatorname{Var}\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}
 > &= {\operatorname{Var}\mathopen{}\left(\hat{\theta}- \theta\right)\mathclose{}}
 > && \text{(definition of estimation error)}\\
 > &= {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
@@ -704,13 +704,13 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 > Taking square roots of both sides,
 >
 > $$\begin{aligned}
->   {\operatorname{SD}\mathopen{}\left({\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}} &= {\operatorname{SD}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \\
+>   {\operatorname{SD}\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}} &= {\operatorname{SD}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \\
 >   &= {\operatorname{SE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}.
 > \end{aligned}$$
 
 > **NOTE:**
 >
-> **Theorem 7 (Standard error is the spread of the estimation error)** $${\operatorname{SE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\operatorname{SD}\mathopen{}\left({\varepsilon\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}$$
+> **Theorem 7 (Standard error is the spread of the estimation error)** $${\operatorname{SE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\operatorname{SD}\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}$$
 
 > **NOTE:**
 >
