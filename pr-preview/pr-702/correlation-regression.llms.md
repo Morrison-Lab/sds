@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 09:10:39 (PST)
+Last modified: 2026-12-09 09:47:30 (PST)
 
 This page reviews two ways to relate two continuous variables: correlation coefficients, with tests of whether they differ from zero, and simple linear regression. It uses the $t$ reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
@@ -1703,7 +1703,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > \end{bmatrix}.
 > \tag{3}$$
 >
-> The entries can be [covariates](model-validation.llms.md#def-covariate), a $1$ for the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), $0/1$ columns for categories, or [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of covariates, such as $x^2$.
+> The entries can be [covariates](model-validation.llms.md#def-covariate), a $1$ for the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), $0/1$ [columns](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-column) for categories, or [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of covariates, such as $x^2$.
 >
 > Source: Wikipedia contributors [\[13\]](#ref-wikipedia_design_matrix); Dobson and Barnett [\[14, Sec. 2.4\]](#ref-dobson4e).
 
@@ -1716,13 +1716,13 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > $$\mathbf{X}= \begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix}.
 > \tag{4}$$
 >
-> Its first column of 1s corresponds to the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and its second column holds the covariate values.
+> Its first [column](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-column), all 1s, corresponds to the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and its second column holds the covariate values.
 
 > **NOTE:**
 >
 > *Remark 6* (Products with the design matrix).
 >
-> For a [design matrix](#def-design-matrix) $\mathbf{X}$, the product $\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ stacks the values ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ of all $n$ [observations](exploratory-descriptive.llms.md#def-observation) into one $n \times 1$ vector. The two sums in [Theorem 6](#thm-ols-slr-vector) are products with $\mathbf{X}$:
+> For a [design matrix](#def-design-matrix) $\mathbf{X}$, the [product](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matvec-mult) $\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ stacks the values ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ of all $n$ [observations](exploratory-descriptive.llms.md#def-observation) into one $n \times 1$ [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-column-vector). The two [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in [Theorem 6](#thm-ols-slr-vector) are products with $\mathbf{X}$:
 >
 > $$\begin{aligned}
 > A
@@ -1795,7 +1795,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > \end{aligned}
 > \tag{9}$$
 >
-> Multiplying by $\mathbf{H}$ “puts a hat” on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, which is where the name comes from. In [Example 9](#exm-hat-matrix), $\mathbf{H}$ puts a hat on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ by replacing each [outcome](model-validation.llms.md#def-outcome-vector) with the [sample mean](exploratory-descriptive.llms.md#def-sample-mean).
+> [Multiplying](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matvec-mult) by $\mathbf{H}$ “puts a hat” on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, which is where the name comes from. In [Example 9](#exm-hat-matrix), $\mathbf{H}$ puts a hat on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ by replacing each [outcome](model-validation.llms.md#def-outcome-vector) with the [sample mean](exploratory-descriptive.llms.md#def-sample-mean).
 
 > **NOTE:**
 >

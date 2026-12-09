@@ -292,6 +292,16 @@
    "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix"
   },
   {
+   "id": "mds/linear-algebra-matrices#def-matrix-column",
+   "site": "mds",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-column",
+   "kind": "def",
+   "title": "matrix column",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-column"
+  },
+  {
    "id": "mds/linear-algebra-matrices#def-matrix-row",
    "site": "mds",
    "page": "linear-algebra-matrices",
@@ -6570,6 +6580,10 @@
   [
    "sds/correlation-regression#def-design-matrix",
    "mds/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "sds/correlation-regression#def-design-matrix",
+   "mds/linear-algebra-matrices#def-matrix-column"
   ],
   [
    "sds/correlation-regression#def-design-matrix",
