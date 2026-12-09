@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 04:00:54 (PST)
+Last modified: 2026-12-09 08:07:19 (PST)
 
 # 1 Inference
 
@@ -40,13 +40,17 @@ There are two predominant paradigms for statistical inference:
 
 > **NOTE:**
 >
+> *Remark 1* (Why it is called the null hypothesis). The [null hypothesis](#def-null-hypothesis) is whichever claim the test is set up to try to reject; it need not say that an effect is zero or absent. For example, $H_0: \theta= \theta_0$ is a null hypothesis for any value $\theta_0$, not only for $\theta_0 = 0$. Many null hypotheses do say that an effect is zero, so a reader who meets “null” next to “no effect” can read the two as one idea. Fisher [\[3\]](#ref-fisher1935design) called this hypothesis the “null hypothesis”, and wrote that it “is never proved or established, but is possibly disproved, in the course of experimentation”.
+
+> **NOTE:**
+>
 > **Definition 3 (Alternative hypothesis)** The **alternative hypothesis**, written $H_1$ or $H_A$, is the claim that a hypothesis test weighs the data as evidence *for*, against the [null hypothesis](#def-null-hypothesis).
 
 > **NOTE:**
 >
 > **Definition 4 (Two-sided alternative)** For a null hypothesis that a parameter equals a value, such as $H_0: \theta= \theta_0$, the **two-sided alternative** is that the parameter differs from that value in either direction: $H_1: \theta\ne \theta_0$.
 >
-> Source: Wikipedia contributors [\[3\]](#ref-wikipedia_one_and_two_tailed_tests).
+> Source: Wikipedia contributors [\[4\]](#ref-wikipedia_one_and_two_tailed_tests).
 
 > **NOTE:**
 >
@@ -60,7 +64,7 @@ There are two predominant paradigms for statistical inference:
 >
 > **Definition 5 (Test statistic)** A **test statistic** $T$ is a function of the data whose distribution under the [null hypothesis](#def-null-hypothesis) is known, exactly or approximately, and whose larger values are more extreme, meaning less consistent with $H_0$ and more consistent with $H_1$.
 >
-> Source: Wikipedia contributors [\[4\]](#ref-wikipedia_test_statistic).
+> Source: Wikipedia contributors [\[5\]](#ref-wikipedia_test_statistic).
 
 > **NOTE:**
 >
@@ -70,25 +74,29 @@ There are two predominant paradigms for statistical inference:
 >
 > If the null hypothesis allows more than one distribution (a *composite* null hypothesis, such as $H_0: \mu_1 = \mu_0$ with unknown variances), the p-value is the largest such probability over those distributions, or an approximation to it.
 >
-> Source: Wikipedia contributors [\[5\]](#ref-wikipedia_p_value).
+> Source: Wikipedia contributors [\[6\]](#ref-wikipedia_p_value).
 
 > **NOTE:**
 >
-> *Remark 1* (A p-value is not the probability that the null hypothesis is true). A p-value is computed assuming $H_0$ is true, so it is not the probability that $H_0$ is true given the data.
+> *Remark 2* (A p-value is not the probability that the null hypothesis is true). A p-value is computed assuming $H_0$ is true, so it is not the probability that $H_0$ is true given the data.
 
 > **NOTE:**
 >
 > **Definition 7 (Significance level)** A hypothesis test with **significance level** $\alpha$ rejects the [null hypothesis](#def-null-hypothesis) when the [p-value](#def-p-value) is at most $\alpha$.
 >
-> Source: Wikipedia contributors [\[6\]](#ref-wikipedia_statistical_significance).
+> Source: Wikipedia contributors [\[7\]](#ref-wikipedia_statistical_significance).
 
 > **NOTE:**
 >
-> *Remark 2* (Choosing a significance level). $\alpha= 0.05$ is a common convention, not a rule. When $H_0$ is true and the p-value is computed exactly, a test with significance level $\alpha$ rejects $H_0$ with probability at most $\alpha$; for a test based on an approximate p-value, such as a large-sample test, this holds only approximately.
+> *Remark 3* (Choosing a significance level). $\alpha= 0.05$ is a common convention, not a rule. When $H_0$ is true and the p-value is computed exactly, a test with significance level $\alpha$ rejects $H_0$ with probability at most $\alpha$; for a test based on an approximate p-value, such as a large-sample test, this holds only approximately.
 
 > **NOTE:**
 >
 > **Definition 8 (Statistically significant)** A result is **statistically significant** at level $\alpha$ if it leads a test with [significance level](#def-significance-level) $\alpha$ to reject the null hypothesis.
+
+> **NOTE:**
+>
+> *Remark 4* (“Significant” does not mean large or important). In “[statistically significant](#def-statistically-significant)”, “significant” means that the data signify, that is, give evidence, that the [null hypothesis](#def-null-hypothesis) is false at the chosen [significance level](#def-significance-level). It does not mean that the effect is large or important: a tiny effect can give a small [p-value](#def-p-value) in a large [sample](exploratory-descriptive.llms.md#def-sample), and a large effect can give a large p-value in a small sample. The American Statistical Association’s statement on p-values puts it directly: “A p-value, or statistical significance, does not measure the size of an effect or the importance of a result” [\[8, p. 132\]](#ref-wasserstein2016asa). The [Interpretation of negative findings](#interpretation-of-negative-findings) section, later on this page, gives an example.
 
 > **NOTE:**
 >
@@ -116,14 +124,14 @@ There are two predominant paradigms for statistical inference:
 
 > **NOTE:**
 >
-> 5MinuteAI explains [hypothesis testing](https://www.youtube.com/watch?v=Plya_ZXkOvs) in five minutes, following the University of Washington’s CSE 312 [\[7\]](#ref-fiveminuteai_probstat).
+> 5MinuteAI explains [hypothesis testing](https://www.youtube.com/watch?v=Plya_ZXkOvs) in five minutes, following the University of Washington’s CSE 312 [\[9\]](#ref-fiveminuteai_probstat).
 
 > **NOTE:**
 >
-> - Hogg et al. [\[8, Sec. 8.1\]](#ref-hoggtanis2015), pp. 361–368 covers tests about one mean.
-> - Hogg et al. [\[8, Sec. 8.6\]](#ref-hoggtanis2015), pp. 403–409 covers power of a statistical test.
-> - Casella and Berger [\[9, Sec. 8.3\]](#ref-CaseBerg01), pp. 382–401 covers methods of evaluating tests.
-> - Rice [\[10, Sec. 9.2\]](#ref-rice2007mathematical), pp. 331–336 covers the Neyman–Pearson paradigm.
+> - Hogg et al. [\[10, Sec. 8.1\]](#ref-hoggtanis2015), pp. 361–368 covers tests about one mean.
+> - Hogg et al. [\[10, Sec. 8.6\]](#ref-hoggtanis2015), pp. 403–409 covers power of a statistical test.
+> - Casella and Berger [\[11, Sec. 8.3\]](#ref-CaseBerg01), pp. 382–401 covers methods of evaluating tests.
+> - Rice [\[12, Sec. 9.2\]](#ref-rice2007mathematical), pp. 331–336 covers the Neyman–Pearson paradigm.
 
 # 3 Reference distributions
 
@@ -133,7 +141,7 @@ The tests on this page compare a test statistic with one of three families of di
 >
 > **Definition 9 (Chi-square distribution)** Let $Z_1, \ldots, Z_k$ be independent random variables, each with the standard Gaussian distribution. The distribution of $\sum_{j=1}^{k} Z_j^2$ is the **chi-square distribution with** $k$ degrees of freedom, written $\chi^2_k$.
 >
-> Source: Wikipedia contributors [\[11\]](#ref-wikipedia_chi_squared_distribution).
+> Source: Wikipedia contributors [\[13\]](#ref-wikipedia_chi_squared_distribution).
 
 > **NOTE:**
 >
@@ -151,7 +159,7 @@ The tests on this page compare a test statistic with one of three families of di
 >
 > $$\frac{Z}{\sqrt{V/k}}$$
 >
-> is the **t-distribution with** $k$ degrees of freedom (or **Student’s t-distribution**), written $t_k$ [\[12\]](#ref-wikipedia_students_t_distribution).
+> is the **t-distribution with** $k$ degrees of freedom (or **Student’s t-distribution**), written $t_k$ [\[14\]](#ref-wikipedia_students_t_distribution).
 
 > **NOTE:**
 >
@@ -196,19 +204,19 @@ The tests on this page compare a test statistic with one of three families of di
 >
 > The probability is over repeated samples from the data-generating process, with $\theta$ held fixed. The interval is random and $\theta$ is not.
 >
-> Source: [\[9\]](#ref-CaseBerg01), Definitions 9.1.1, 9.1.4 and 9.1.5.
+> Source: [\[11\]](#ref-CaseBerg01), Definitions 9.1.1, 9.1.4 and 9.1.5.
 
 > **NOTE:**
 >
 > **Definition 13 (Coverage probability)** The **coverage probability** of an interval ${\mathopen{}\left[{L\mathopen{}\left(X\right)\mathclose{}}, {U\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}$ for a parameter $\theta$ is ${\Pr_{\theta}\mathopen{}\left(\theta\in {\mathopen{}\left[{L\mathopen{}\left(X\right)\mathclose{}}, {U\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}\right)\mathclose{}}$, computed over repeated samples with $\theta$ held fixed. A $100(1-\alpha)\%$ [confidence interval](#def-confidence-interval) has coverage probability at least $1 - \alpha$ for every $\theta$.
 >
-> Source: [\[9\]](#ref-CaseBerg01), Definition 9.1.4.
+> Source: [\[11\]](#ref-CaseBerg01), Definition 9.1.4.
 
 > **NOTE:**
 >
 > **Definition 14 (Confidence coefficient)** The **confidence coefficient** of an interval ${\mathopen{}\left[{L\mathopen{}\left(X\right)\mathclose{}}, {U\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}$ for a parameter $\theta$ is the infimum over $\theta$ of its [coverage probability](#def-coverage-probability), $\inf_{\theta} {\Pr_{\theta}\mathopen{}\left(\theta\in {\mathopen{}\left[{L\mathopen{}\left(X\right)\mathclose{}}, {U\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}\right)\mathclose{}}$.
 >
-> Source: [\[9\]](#ref-CaseBerg01), Definition 9.1.5.
+> Source: [\[11\]](#ref-CaseBerg01), Definition 9.1.5.
 
 > **NOTE:**
 >
@@ -226,7 +234,7 @@ The tests on this page compare a test statistic with one of three families of di
 >
 > A [confidence interval](#def-confidence-interval) is a confidence set whose values are [closed intervals](https://morrison-lab.github.io/mcs/sets.html#def-closed-interval).
 >
-> Source: [\[9, Sec. 9.1\]](#ref-CaseBerg01).
+> Source: [\[11, Sec. 9.1\]](#ref-CaseBerg01).
 
 > **NOTE:**
 >
@@ -248,7 +256,7 @@ The tests on this page compare a test statistic with one of three families of di
 
 > **NOTE:**
 >
-> *Remark 3* (Why most intervals are conservative). [Definition 12](#def-confidence-interval) requires the [coverage probability](#def-coverage-probability) to be at least $1 - \alpha$ at every $\theta$, which is the same as requiring the [confidence coefficient](#def-confidence-coefficient) to be at least $1 - \alpha$. The coverage probability can depend on $\theta$, and the confidence coefficient is its greatest [lower bound](https://morrison-lab.github.io/mcs/sets.html#def-bound), which the coverage probability need not attain at any $\theta$. An [exact](#def-exact-confidence-interval) interval has the same coverage probability at every $\theta$. [Discrete](data.llms.md#def-discrete-var) data take only countably many values, so they usually allow only a [conservative](#def-conservative-confidence-interval) interval, as [Example 7](#exm-conservative-interval) shows. A [confidence set](#def-confidence-set) drops the requirement that the region be an interval.
+> *Remark 5* (Why most intervals are conservative). [Definition 12](#def-confidence-interval) requires the [coverage probability](#def-coverage-probability) to be at least $1 - \alpha$ at every $\theta$, which is the same as requiring the [confidence coefficient](#def-confidence-coefficient) to be at least $1 - \alpha$. The coverage probability can depend on $\theta$, and the confidence coefficient is its greatest [lower bound](https://morrison-lab.github.io/mcs/sets.html#def-bound), which the coverage probability need not attain at any $\theta$. An [exact](#def-exact-confidence-interval) interval has the same coverage probability at every $\theta$. [Discrete](data.llms.md#def-discrete-var) data take only countably many values, so they usually allow only a [conservative](#def-conservative-confidence-interval) interval, as [Example 7](#exm-conservative-interval) shows. A [confidence set](#def-confidence-set) drops the requirement that the region be an interval.
 
 > **NOTE:**
 >
@@ -272,7 +280,7 @@ The tests on this page compare a test statistic with one of three families of di
 >
 > $$\text{margin of error} = \frac{{U\mathopen{}\left(X\right)\mathclose{}} - {L\mathopen{}\left(X\right)\mathclose{}}}{2}.$$
 >
-> Source: Wikipedia contributors [\[13\]](#ref-wikipedia_margin_of_error).
+> Source: Wikipedia contributors [\[15\]](#ref-wikipedia_margin_of_error).
 
 > **NOTE:**
 >
@@ -280,13 +288,13 @@ The tests on this page compare a test statistic with one of three families of di
 
 > **NOTE:**
 >
-> 5MinuteAI explains [confidence intervals](https://www.youtube.com/watch?v=XdaAhYUqWsg) in five minutes, following the University of Washington’s CSE 312 [\[7\]](#ref-fiveminuteai_probstat).
+> 5MinuteAI explains [confidence intervals](https://www.youtube.com/watch?v=XdaAhYUqWsg) in five minutes, following the University of Washington’s CSE 312 [\[9\]](#ref-fiveminuteai_probstat).
 
 > **NOTE:**
 >
-> - Hogg et al. [\[8, Sec. 7.1\]](#ref-hoggtanis2015), pp. 307–313 covers confidence intervals for means.
-> - Casella and Berger [\[9, Sec. 9.2\]](#ref-CaseBerg01), pp. 420–439 covers methods of finding interval estimators.
-> - Rice [\[10, Sec. 9.3\]](#ref-rice2007mathematical), pp. 337–338 covers duality of confidence intervals and hypothesis tests.
+> - Hogg et al. [\[10, Sec. 7.1\]](#ref-hoggtanis2015), pp. 307–313 covers confidence intervals for means.
+> - Casella and Berger [\[11, Sec. 9.2\]](#ref-CaseBerg01), pp. 420–439 covers methods of finding interval estimators.
+> - Rice [\[12, Sec. 9.3\]](#ref-rice2007mathematical), pp. 337–338 covers duality of confidence intervals and hypothesis tests.
 
 # 5 Further reading on confidence intervals
 
@@ -344,7 +352,7 @@ Conversely, even statistically significant evidence of a non-null value does not
 >
 > Figure 1: Interpretations of hypothetical 95% confidence intervals for a ratio (such as an odds ratio), relative to the null value 1 (dashed line). Adapted from a whiteboard sketch made in office hours.
 
-See also [\[14, Sec. 3.7\]](#ref-vittinghoff2e).
+See also [\[16, Sec. 3.7\]](#ref-vittinghoff2e).
 
 # Definitions on this page
 
@@ -380,49 +388,57 @@ Wikipedia contributors, “Statistical hypothesis test — Wikipedia, the free e
 
 \[3\]
 
-Wikipedia contributors, “One- and two-tailed tests — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/One-_and_two-tailed_tests>
+R. A. Fisher, *The design of experiments*. Edinburgh: Oliver; Boyd, 1935.
 
 \[4\]
 
-Wikipedia contributors, “Test statistic — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Test_statistic>
+Wikipedia contributors, “One- and two-tailed tests — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/One-_and_two-tailed_tests>
 
 \[5\]
 
-Wikipedia contributors, “P-value — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/P-value>
+Wikipedia contributors, “Test statistic — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Test_statistic>
 
 \[6\]
 
-Wikipedia contributors, “Statistical significance — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Statistical_significance>
+Wikipedia contributors, “P-value — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/P-value>
 
 \[7\]
 
-5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
+Wikipedia contributors, “Statistical significance — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Statistical_significance>
 
 \[8\]
 
-R. V. Hogg, E. A. Tanis, and D. L. Zimmerman, *Probability and statistical inference*, Tenth edition. Boston: Pearson, 2019.
+R. L. Wasserstein and N. A. Lazar, “The ASA statement on p-values: Context, process, and purpose,” *The American Statistician*, vol. 70, no. 2, pp. 129–133, 2016, doi: [10.1080/00031305.2016.1154108](https://doi.org/10.1080/00031305.2016.1154108).
 
 \[9\]
 
-G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
+5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
 
 \[10\]
 
-J. A. Rice, *Mathematical statistics and data analysis*, 3rd ed. Belmont, CA: Cengage Learning, 2007.
+R. V. Hogg, E. A. Tanis, and D. L. Zimmerman, *Probability and statistical inference*, Tenth edition. Boston: Pearson, 2019.
 
 \[11\]
 
-Wikipedia contributors, “Chi-squared distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Chi-squared_distribution>
+G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
 
 \[12\]
 
-Wikipedia contributors, “Student’s t-distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Student%27s_t-distribution>
+J. A. Rice, *Mathematical statistics and data analysis*, 3rd ed. Belmont, CA: Cengage Learning, 2007.
 
 \[13\]
 
-Wikipedia contributors, “Margin of error — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Margin_of_error>
+Wikipedia contributors, “Chi-squared distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Chi-squared_distribution>
 
 \[14\]
+
+Wikipedia contributors, “Student’s t-distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Student%27s_t-distribution>
+
+\[15\]
+
+Wikipedia contributors, “Margin of error — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Margin_of_error>
+
+\[16\]
 
 E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. doi: [10.1007/978-1-4614-1353-0](https://doi.org/10.1007/978-1-4614-1353-0).
 
