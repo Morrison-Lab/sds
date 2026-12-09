@@ -2,6 +2,124 @@
  "site": "sds",
  "base": "https://morrison-lab.github.io/sds/",
  "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
+ "modules": [
+  {
+   "title": "Describing Data",
+   "pages": [
+    {
+     "page": "data",
+     "title": "Types of Variables"
+    },
+    {
+     "page": "nonparametric-models",
+     "title": "Nonparametric Models"
+    },
+    {
+     "page": "exploratory-descriptive",
+     "title": "Exploratory Data Analysis"
+    }
+   ]
+  },
+  {
+   "title": "Inference",
+   "pages": [
+    {
+     "page": "estimation",
+     "title": "Estimation"
+    },
+    {
+     "page": "inference",
+     "title": "Statistical Inference"
+    },
+    {
+     "page": "intro-MLEs",
+     "title": "Introduction to Maximum Likelihood Inference"
+    },
+    {
+     "page": "estimator-properties",
+     "title": "Properties of Estimators"
+    },
+    {
+     "page": "simulation-studies",
+     "title": "Simulation Studies"
+    },
+    {
+     "page": "sufficiency",
+     "title": "Sufficiency and the Rao--Blackwell Theorem"
+    },
+    {
+     "page": "exponential-families",
+     "title": "Exponential Families"
+    }
+   ]
+  },
+  {
+   "title": "Methods",
+   "pages": [
+    {
+     "page": "basic-statistical-methods",
+     "title": "Comparing Means"
+    },
+    {
+     "page": "categorical-tests",
+     "title": "Comparing Proportions"
+    },
+    {
+     "page": "correlation-regression",
+     "title": "Correlation and Simple Linear Regression"
+    },
+    {
+     "page": "prediction",
+     "title": "Prediction"
+    },
+    {
+     "page": "model-validation",
+     "title": "Validating Predictions"
+    },
+    {
+     "page": "classification",
+     "title": "Classification and Diagnostic Tests"
+    },
+    {
+     "page": "logistic-inference",
+     "title": "Inference for Logistic Regression"
+    },
+    {
+     "page": "poisson-regression",
+     "title": "Poisson Regression"
+    },
+    {
+     "page": "bootstrap",
+     "title": "The Bootstrap"
+    },
+    {
+     "page": "permutation-tests",
+     "title": "Permutation Tests"
+    },
+    {
+     "page": "multiple-testing",
+     "title": "Multiple Testing"
+    }
+   ]
+  },
+  {
+   "title": "Bayesian",
+   "pages": [
+    {
+     "page": "bayesian-inference",
+     "title": "Bayesian Inference"
+    },
+    {
+     "page": "mcmc",
+     "title": "Markov Chain Monte Carlo"
+    },
+    {
+     "page": "bayesian-examples",
+     "title": "Fitting Models by Bayesian Inference with JAGS"
+    }
+   ]
+  }
+ ],
  "nodes": [
   {
    "id": "mcs/functions#def-function",
@@ -660,7 +778,8 @@
    "div": "def-ci-diff-means",
    "kind": "def",
    "title": "Welch confidence interval for a difference in means",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/basic-statistical-methods#def-mean-squares",
@@ -669,7 +788,8 @@
    "div": "def-mean-squares",
    "kind": "def",
    "title": "Mean squares",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "sds/basic-statistical-methods#def-one-sample-t-test",
@@ -678,7 +798,8 @@
    "div": "def-one-sample-t-test",
    "kind": "def",
    "title": "One-sample t-test",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/basic-statistical-methods#def-one-way-anova",
@@ -687,7 +808,8 @@
    "div": "def-one-way-anova",
    "kind": "def",
    "title": "One-way analysis of variance",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "sds/basic-statistical-methods#def-paired-t-test",
@@ -696,7 +818,8 @@
    "div": "def-paired-t-test",
    "kind": "def",
    "title": "Paired t-test",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/basic-statistical-methods#def-pooled-t-test",
@@ -705,7 +828,8 @@
    "div": "def-pooled-t-test",
    "kind": "def",
    "title": "Pooled two-sample t-test",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/basic-statistical-methods#def-pooled-variance",
@@ -714,7 +838,8 @@
    "div": "def-pooled-variance",
    "kind": "def",
    "title": "Pooled variance",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/basic-statistical-methods#def-ss-between",
@@ -723,7 +848,8 @@
    "div": "def-ss-between",
    "kind": "def",
    "title": "Between-group sum of squares",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "sds/basic-statistical-methods#def-ss-within",
@@ -732,7 +858,8 @@
    "div": "def-ss-within",
    "kind": "def",
    "title": "Within-group sum of squares",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "sds/basic-statistical-methods#def-two-sample-t-test",
@@ -741,7 +868,8 @@
    "div": "def-two-sample-t-test",
    "kind": "def",
    "title": "Welch's two-sample t-test",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/basic-statistical-methods#thm-anova-null",
@@ -750,7 +878,8 @@
    "div": "thm-anova-null",
    "kind": "thm",
    "title": "Null distribution of the ANOVA F statistic",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "sds/basic-statistical-methods#thm-one-sample-t-null",
@@ -759,7 +888,8 @@
    "div": "thm-one-sample-t-null",
    "kind": "thm",
    "title": "Null distribution of the one-sample t statistic",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/basic-statistical-methods#thm-pooled-t-null",
@@ -768,7 +898,8 @@
    "div": "thm-pooled-t-null",
    "kind": "thm",
    "title": "Null distribution of the pooled t statistic",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/bayesian-examples#def-bma",
@@ -777,7 +908,8 @@
    "div": "def-bma",
    "kind": "def",
    "title": "Bayesian model averaging",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/bayesian-examples#def-pip",
@@ -786,7 +918,8 @@
    "div": "def-pip",
    "kind": "def",
    "title": "Posterior inclusion probability",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/bayesian-examples#def-posterior-model-probability",
@@ -795,7 +928,8 @@
    "div": "def-posterior-model-probability",
    "kind": "def",
    "title": "Posterior model probability",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/bayesian-inference#cor-bayes-proportional",
@@ -804,7 +938,8 @@
    "div": "cor-bayes-proportional",
    "kind": "cor",
    "title": "The posterior is proportional to likelihood times prior",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/bayesian-inference#cor-flat-prior-posterior",
@@ -813,7 +948,8 @@
    "div": "cor-flat-prior-posterior",
    "kind": "cor",
    "title": "Under a flat prior, the posterior is proportional to the likelihood",
-   "external": false
+   "external": false,
+   "position": 18
   },
   {
    "id": "sds/bayesian-inference#cor-map-penalized",
@@ -822,7 +958,8 @@
    "div": "cor-map-penalized",
    "kind": "cor",
    "title": "The MAP estimate minimizes the negative log-likelihood plus a penalty",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "sds/bayesian-inference#cor-prior-support",
@@ -831,7 +968,8 @@
    "div": "cor-prior-support",
    "kind": "cor",
    "title": "The posterior cannot put probability where the prior puts none",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "sds/bayesian-inference#def-bayesian-paradigm",
@@ -840,7 +978,8 @@
    "div": "def-bayesian-paradigm",
    "kind": "def",
    "title": "Bayesian paradigm",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/bayesian-inference#def-conjugate-prior",
@@ -849,7 +988,8 @@
    "div": "def-conjugate-prior",
    "kind": "def",
    "title": "Conjugate prior",
-   "external": false
+   "external": false,
+   "position": 13
   },
   {
    "id": "sds/bayesian-inference#def-credible-interval",
@@ -858,7 +998,8 @@
    "div": "def-credible-interval",
    "kind": "def",
    "title": "Credible interval",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "sds/bayesian-inference#def-equal-tailed-interval",
@@ -867,7 +1008,8 @@
    "div": "def-equal-tailed-interval",
    "kind": "def",
    "title": "Equal-tailed credible interval",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "sds/bayesian-inference#def-flat-prior",
@@ -876,7 +1018,8 @@
    "div": "def-flat-prior",
    "kind": "def",
    "title": "Flat prior (uniform prior)",
-   "external": false
+   "external": false,
+   "position": 16
   },
   {
    "id": "sds/bayesian-inference#def-frequentist-paradigm",
@@ -885,7 +1028,8 @@
    "div": "def-frequentist-paradigm",
    "kind": "def",
    "title": "Frequentist paradigm",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/bayesian-inference#def-hierarchical-model",
@@ -894,7 +1038,8 @@
    "div": "def-hierarchical-model",
    "kind": "def",
    "title": "Hierarchical model (multilevel model)",
-   "external": false
+   "external": false,
+   "position": 26
   },
   {
    "id": "sds/bayesian-inference#def-hyperparameter",
@@ -903,7 +1048,8 @@
    "div": "def-hyperparameter",
    "kind": "def",
    "title": "Hyperparameter",
-   "external": false
+   "external": false,
+   "position": 27
   },
   {
    "id": "sds/bayesian-inference#def-hyperprior",
@@ -912,7 +1058,8 @@
    "div": "def-hyperprior",
    "kind": "def",
    "title": "Hyperprior",
-   "external": false
+   "external": false,
+   "position": 28
   },
   {
    "id": "sds/bayesian-inference#def-improper-prior",
@@ -921,7 +1068,8 @@
    "div": "def-improper-prior",
    "kind": "def",
    "title": "Improper prior",
-   "external": false
+   "external": false,
+   "position": 17
   },
   {
    "id": "sds/bayesian-inference#def-informative-prior",
@@ -930,7 +1078,8 @@
    "div": "def-informative-prior",
    "kind": "def",
    "title": "Informative prior",
-   "external": false
+   "external": false,
+   "position": 14
   },
   {
    "id": "sds/bayesian-inference#def-map",
@@ -939,7 +1088,8 @@
    "div": "def-map",
    "kind": "def",
    "title": "Maximum a posteriori estimate",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "sds/bayesian-inference#def-marginal-likelihood",
@@ -948,7 +1098,8 @@
    "div": "def-marginal-likelihood",
    "kind": "def",
    "title": "Marginal likelihood (evidence)",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/bayesian-inference#def-parameter-space",
@@ -957,7 +1108,8 @@
    "div": "def-parameter-space",
    "kind": "def",
    "title": "Parameter space",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/bayesian-inference#def-posterior",
@@ -966,7 +1118,8 @@
    "div": "def-posterior",
    "kind": "def",
    "title": "Posterior distribution",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/bayesian-inference#def-posterior-predictive",
@@ -975,7 +1128,8 @@
    "div": "def-posterior-predictive",
    "kind": "def",
    "title": "Posterior predictive distribution",
-   "external": false
+   "external": false,
+   "position": 21
   },
   {
    "id": "sds/bayesian-inference#def-posterior-predictive-check",
@@ -984,7 +1138,8 @@
    "div": "def-posterior-predictive-check",
    "kind": "def",
    "title": "Posterior predictive check",
-   "external": false
+   "external": false,
+   "position": 24
   },
   {
    "id": "sds/bayesian-inference#def-ppp-value",
@@ -993,7 +1148,8 @@
    "div": "def-ppp-value",
    "kind": "def",
    "title": "Posterior predictive p-value",
-   "external": false
+   "external": false,
+   "position": 25
   },
   {
    "id": "sds/bayesian-inference#def-prior",
@@ -1002,7 +1158,8 @@
    "div": "def-prior",
    "kind": "def",
    "title": "Prior distribution",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/bayesian-inference#def-prior-predictive",
@@ -1011,7 +1168,8 @@
    "div": "def-prior-predictive",
    "kind": "def",
    "title": "Prior predictive distribution",
-   "external": false
+   "external": false,
+   "position": 20
   },
   {
    "id": "sds/bayesian-inference#def-prior-predictive-check",
@@ -1020,7 +1178,8 @@
    "div": "def-prior-predictive-check",
    "kind": "def",
    "title": "Prior predictive check",
-   "external": false
+   "external": false,
+   "position": 23
   },
   {
    "id": "sds/bayesian-inference#def-skeptical-prior",
@@ -1029,7 +1188,8 @@
    "div": "def-skeptical-prior",
    "kind": "def",
    "title": "Skeptical prior",
-   "external": false
+   "external": false,
+   "position": 19
   },
   {
    "id": "sds/bayesian-inference#def-test-quantity",
@@ -1038,7 +1198,8 @@
    "div": "def-test-quantity",
    "kind": "def",
    "title": "Test quantity",
-   "external": false
+   "external": false,
+   "position": 22
   },
   {
    "id": "sds/bayesian-inference#def-weakly-informative-prior",
@@ -1047,7 +1208,8 @@
    "div": "def-weakly-informative-prior",
    "kind": "def",
    "title": "Weakly informative prior",
-   "external": false
+   "external": false,
+   "position": 15
   },
   {
    "id": "sds/bayesian-inference#thm-bayes-posterior",
@@ -1056,7 +1218,8 @@
    "div": "thm-bayes-posterior",
    "kind": "thm",
    "title": "Bayes' theorem for parameters",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/bootstrap#def-bca-acceleration",
@@ -1065,7 +1228,8 @@
    "div": "def-bca-acceleration",
    "kind": "def",
    "title": "Acceleration of the BCa interval",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/bootstrap#def-bca-bias-correction",
@@ -1074,7 +1238,8 @@
    "div": "def-bca-bias-correction",
    "kind": "def",
    "title": "Bias correction of the BCa interval",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/bootstrap#def-bootstrap-ci-bca",
@@ -1083,7 +1248,8 @@
    "div": "def-bootstrap-ci-bca",
    "kind": "def",
    "title": "Bias-corrected and accelerated bootstrap confidence interval",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/bootstrap#def-bootstrap-ci-normal",
@@ -1092,7 +1258,8 @@
    "div": "def-bootstrap-ci-normal",
    "kind": "def",
    "title": "Normal bootstrap confidence interval",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/bootstrap#def-bootstrap-ci-percentile",
@@ -1101,7 +1268,8 @@
    "div": "def-bootstrap-ci-percentile",
    "kind": "def",
    "title": "Percentile bootstrap confidence interval",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/bootstrap#def-bootstrap-distribution",
@@ -1110,7 +1278,8 @@
    "div": "def-bootstrap-distribution",
    "kind": "def",
    "title": "Bootstrap distribution",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/bootstrap#def-bootstrap-sample",
@@ -1119,7 +1288,8 @@
    "div": "def-bootstrap-sample",
    "kind": "def",
    "title": "Bootstrap sample",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/bootstrap#def-bootstrap-se",
@@ -1128,7 +1298,8 @@
    "div": "def-bootstrap-se",
    "kind": "def",
    "title": "Bootstrap standard error",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/categorical-tests#def-case",
@@ -1137,7 +1308,8 @@
    "div": "def-case",
    "kind": "def",
    "title": "Case",
-   "external": false
+   "external": false,
+   "position": 14
   },
   {
    "id": "sds/categorical-tests#def-case-control-study",
@@ -1146,7 +1318,8 @@
    "div": "def-case-control-study",
    "kind": "def",
    "title": "Case-control study",
-   "external": false
+   "external": false,
+   "position": 16
   },
   {
    "id": "sds/categorical-tests#def-chi-square-test",
@@ -1155,7 +1328,8 @@
    "div": "def-chi-square-test",
    "kind": "def",
    "title": "Pearson's chi-square test of independence",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/categorical-tests#def-control",
@@ -1164,7 +1338,8 @@
    "div": "def-control",
    "kind": "def",
    "title": "Control",
-   "external": false
+   "external": false,
+   "position": 15
   },
   {
    "id": "sds/categorical-tests#def-expected-count",
@@ -1173,7 +1348,8 @@
    "div": "def-expected-count",
    "kind": "def",
    "title": "Expected count under independence",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/categorical-tests#def-fishers-exact",
@@ -1182,7 +1358,8 @@
    "div": "def-fishers-exact",
    "kind": "def",
    "title": "Fisher's exact test",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/categorical-tests#def-odds-ratio",
@@ -1191,7 +1368,8 @@
    "div": "def-odds-ratio",
    "kind": "def",
    "title": "Odds ratio",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "sds/categorical-tests#def-outcome-risk",
@@ -1200,7 +1378,8 @@
    "div": "def-outcome-risk",
    "kind": "def",
    "title": "Risk of a binary outcome (also called the incidence proportion or cumulative incidence)",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/categorical-tests#def-reference-group",
@@ -1209,7 +1388,8 @@
    "div": "def-reference-group",
    "kind": "def",
    "title": "Reference group",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/categorical-tests#def-risk-difference",
@@ -1218,7 +1398,8 @@
    "div": "def-risk-difference",
    "kind": "def",
    "title": "Risk difference (also called the absolute risk reduction)",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/categorical-tests#def-risk-ratio",
@@ -1227,7 +1408,8 @@
    "div": "def-risk-ratio",
    "kind": "def",
    "title": "Risk ratio (also called the relative risk, relative risk ratio or probability ratio)",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "sds/categorical-tests#thm-chi-square-null",
@@ -1236,7 +1418,8 @@
    "div": "thm-chi-square-null",
    "kind": "thm",
    "title": "Large-sample null distribution of the chi-square statistic",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/categorical-tests#thm-conditional-odds-ratio-reversible",
@@ -1245,7 +1428,8 @@
    "div": "thm-conditional-odds-ratio-reversible",
    "kind": "thm",
    "title": "The conditional odds ratio is reversible",
-   "external": false
+   "external": false,
+   "position": 13
   },
   {
    "id": "sds/categorical-tests#thm-odds-ratio-cross-product",
@@ -1254,7 +1438,8 @@
    "div": "thm-odds-ratio-cross-product",
    "kind": "thm",
    "title": "The odds ratio as a ratio of cross products",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "sds/categorical-tests#thm-odds-ratio-reversible",
@@ -1263,7 +1448,8 @@
    "div": "thm-odds-ratio-reversible",
    "kind": "thm",
    "title": "The odds ratio is reversible",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "sds/categorical-tests#thm-risk-difference-switch-ref",
@@ -1272,7 +1458,8 @@
    "div": "thm-risk-difference-switch-ref",
    "kind": "thm",
    "title": "Switching the reference group in a risk difference",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/categorical-tests#thm-risk-ratio-switch-ref",
@@ -1281,7 +1468,8 @@
    "div": "thm-risk-ratio-switch-ref",
    "kind": "thm",
    "title": "Switching the reference group in a risk ratio",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "sds/classification#def-agent-only-rate",
@@ -1290,7 +1478,8 @@
    "div": "def-agent-only-rate",
    "kind": "def",
    "title": "Agent-only rate",
-   "external": false
+   "external": false,
+   "position": 21
   },
   {
    "id": "sds/classification#def-agreement-table",
@@ -1299,7 +1488,8 @@
    "div": "def-agreement-table",
    "kind": "def",
    "title": "Agreement table",
-   "external": false
+   "external": false,
+   "position": 16
   },
   {
    "id": "sds/classification#def-agreement-test-measures",
@@ -1308,7 +1498,8 @@
    "div": "def-agreement-test-measures",
    "kind": "def",
    "title": "Test measures estimated from an agreement table",
-   "external": false
+   "external": false,
+   "position": 22
   },
   {
    "id": "sds/classification#def-binary-classification",
@@ -1317,7 +1508,8 @@
    "div": "def-binary-classification",
    "kind": "def",
    "title": "Binary classification",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/classification#def-chance-agreement",
@@ -1326,7 +1518,8 @@
    "div": "def-chance-agreement",
    "kind": "def",
    "title": "Chance agreement",
-   "external": false
+   "external": false,
+   "position": 25
   },
   {
    "id": "sds/classification#def-class",
@@ -1335,7 +1528,8 @@
    "div": "def-class",
    "kind": "def",
    "title": "Class",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/classification#def-classification",
@@ -1344,7 +1538,8 @@
    "div": "def-classification",
    "kind": "def",
    "title": "Classification",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/classification#def-classification-rule",
@@ -1353,7 +1548,8 @@
    "div": "def-classification-rule",
    "kind": "def",
    "title": "Classification rule",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/classification#def-cohen-kappa",
@@ -1362,7 +1558,8 @@
    "div": "def-cohen-kappa",
    "kind": "def",
    "title": "Cohen's kappa",
-   "external": false
+   "external": false,
+   "position": 27
   },
   {
    "id": "sds/classification#def-estimated-chance-agreement",
@@ -1371,7 +1568,8 @@
    "div": "def-estimated-chance-agreement",
    "kind": "def",
    "title": "Estimated chance agreement",
-   "external": false
+   "external": false,
+   "position": 26
   },
   {
    "id": "sds/classification#def-estimated-cohen-kappa",
@@ -1380,7 +1578,8 @@
    "div": "def-estimated-cohen-kappa",
    "kind": "def",
    "title": "Estimated Cohen's kappa",
-   "external": false
+   "external": false,
+   "position": 28
   },
   {
    "id": "sds/classification#def-estimated-overall-agreement",
@@ -1389,7 +1588,8 @@
    "div": "def-estimated-overall-agreement",
    "kind": "def",
    "title": "Estimated overall agreement",
-   "external": false
+   "external": false,
+   "position": 18
   },
   {
    "id": "sds/classification#def-negative-agreement",
@@ -1398,7 +1598,8 @@
    "div": "def-negative-agreement",
    "kind": "def",
    "title": "Negative agreement",
-   "external": false
+   "external": false,
+   "position": 20
   },
   {
    "id": "sds/classification#def-negative-classification",
@@ -1407,7 +1608,8 @@
    "div": "def-negative-classification",
    "kind": "def",
    "title": "Negative classification",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/classification#def-npv",
@@ -1416,7 +1618,8 @@
    "div": "def-npv",
    "kind": "def",
    "title": "Negative predictive value (NPV)",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "sds/classification#def-overall-agreement",
@@ -1425,7 +1628,8 @@
    "div": "def-overall-agreement",
    "kind": "def",
    "title": "Overall agreement",
-   "external": false
+   "external": false,
+   "position": 17
   },
   {
    "id": "sds/classification#def-positive-agreement",
@@ -1434,7 +1638,8 @@
    "div": "def-positive-agreement",
    "kind": "def",
    "title": "Positive agreement",
-   "external": false
+   "external": false,
+   "position": 19
   },
   {
    "id": "sds/classification#def-positive-classification",
@@ -1443,7 +1648,8 @@
    "div": "def-positive-classification",
    "kind": "def",
    "title": "Positive classification",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/classification#def-ppv",
@@ -1452,7 +1658,8 @@
    "div": "def-ppv",
    "kind": "def",
    "title": "Positive predictive value (PPV)",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "sds/classification#def-predicted-probability",
@@ -1461,7 +1668,8 @@
    "div": "def-predicted-probability",
    "kind": "def",
    "title": "Predicted probability",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/classification#def-prevalence",
@@ -1470,7 +1678,8 @@
    "div": "def-prevalence",
    "kind": "def",
    "title": "Prevalence",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "sds/classification#def-sensitivity",
@@ -1479,7 +1688,8 @@
    "div": "def-sensitivity",
    "kind": "def",
    "title": "Sensitivity",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "sds/classification#def-specificity",
@@ -1488,7 +1698,8 @@
    "div": "def-specificity",
    "kind": "def",
    "title": "Specificity",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "sds/classification#thm-neg-agreement-harmonic",
@@ -1497,7 +1708,8 @@
    "div": "thm-neg-agreement-harmonic",
    "kind": "thm",
    "title": "Negative agreement is a harmonic mean",
-   "external": false
+   "external": false,
+   "position": 24
   },
   {
    "id": "sds/classification#thm-negative-classification-complement",
@@ -1506,7 +1718,8 @@
    "div": "thm-negative-classification-complement",
    "kind": "thm",
    "title": "Negative classification is the complement of positive classification",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/classification#thm-pos-agreement-harmonic",
@@ -1515,7 +1728,8 @@
    "div": "thm-pos-agreement-harmonic",
    "kind": "thm",
    "title": "Positive agreement is a harmonic mean",
-   "external": false
+   "external": false,
+   "position": 23
   },
   {
    "id": "sds/classification#thm-ppv-bayes",
@@ -1524,7 +1738,8 @@
    "div": "thm-ppv-bayes",
    "kind": "thm",
    "title": "PPV from Bayes' theorem",
-   "external": false
+   "external": false,
+   "position": 14
   },
   {
    "id": "sds/classification#thm-ppv-sens-spec-prev",
@@ -1533,7 +1748,8 @@
    "div": "thm-ppv-sens-spec-prev",
    "kind": "thm",
    "title": "PPV in terms of sensitivity, specificity, and prevalence",
-   "external": false
+   "external": false,
+   "position": 15
   },
   {
    "id": "sds/classification#thm-prob-positive",
@@ -1542,7 +1758,8 @@
    "div": "thm-prob-positive",
    "kind": "thm",
    "title": "Probability of a positive test",
-   "external": false
+   "external": false,
+   "position": 13
   },
   {
    "id": "sds/correlation-regression#cor-homoskedastic-deviations",
@@ -1551,7 +1768,8 @@
    "div": "cor-homoskedastic-deviations",
    "kind": "cor",
    "title": "Deviations in a homoskedastic model",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "sds/correlation-regression#cor-ols-slope-r",
@@ -1560,7 +1778,8 @@
    "div": "cor-ols-slope-r",
    "kind": "cor",
    "title": "OLS slope in terms of the correlation",
-   "external": false
+   "external": false,
+   "position": 35
   },
   {
    "id": "sds/correlation-regression#def-centered-cross-product",
@@ -1569,7 +1788,8 @@
    "div": "def-centered-cross-product",
    "kind": "def",
    "title": "Centered sum of cross-products",
-   "external": false
+   "external": false,
+   "position": 19
   },
   {
    "id": "sds/correlation-regression#def-centered-sums",
@@ -1578,7 +1798,8 @@
    "div": "def-centered-sums",
    "kind": "def",
    "title": "Centered sums of squares",
-   "external": false
+   "external": false,
+   "position": 18
   },
   {
    "id": "sds/correlation-regression#def-cond-gaussian",
@@ -1587,7 +1808,8 @@
    "div": "def-cond-gaussian",
    "kind": "def",
    "title": "Conditional Gaussian model",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/correlation-regression#def-homoskedastic",
@@ -1596,7 +1818,8 @@
    "div": "def-homoskedastic",
    "kind": "def",
    "title": "Homoskedastic model",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "sds/correlation-regression#def-linear-regression",
@@ -1605,7 +1828,8 @@
    "div": "def-linear-regression",
    "kind": "def",
    "title": "Linear regression model",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "sds/correlation-regression#def-nested-regression-models",
@@ -1614,7 +1838,8 @@
    "div": "def-nested-regression-models",
    "kind": "def",
    "title": "Nested linear regression models",
-   "external": false
+   "external": false,
+   "position": 40
   },
   {
    "id": "sds/correlation-regression#def-normal-equations",
@@ -1623,7 +1848,8 @@
    "div": "def-normal-equations",
    "kind": "def",
    "title": "Normal equations",
-   "external": false
+   "external": false,
+   "position": 17
   },
   {
    "id": "sds/correlation-regression#def-ols",
@@ -1632,7 +1858,8 @@
    "div": "def-ols",
    "kind": "def",
    "title": "Ordinary least squares",
-   "external": false
+   "external": false,
+   "position": 16
   },
   {
    "id": "sds/correlation-regression#def-partial-f-test",
@@ -1641,7 +1868,8 @@
    "div": "def-partial-f-test",
    "kind": "def",
    "title": "Partial F-test",
-   "external": false
+   "external": false,
+   "position": 41
   },
   {
    "id": "sds/correlation-regression#def-pearson-test",
@@ -1650,7 +1878,8 @@
    "div": "def-pearson-test",
    "kind": "def",
    "title": "Test of zero correlation",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/correlation-regression#def-population-correlation",
@@ -1659,7 +1888,8 @@
    "div": "def-population-correlation",
    "kind": "def",
    "title": "Population correlation",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/correlation-regression#def-r-squared",
@@ -1668,7 +1898,8 @@
    "div": "def-r-squared",
    "kind": "def",
    "title": "Coefficient of determination",
-   "external": false
+   "external": false,
+   "position": 37
   },
   {
    "id": "sds/correlation-regression#def-rss",
@@ -1677,7 +1908,8 @@
    "div": "def-rss",
    "kind": "def",
    "title": "Residual sum of squares",
-   "external": false
+   "external": false,
+   "position": 14
   },
   {
    "id": "sds/correlation-regression#def-slr",
@@ -1686,7 +1918,8 @@
    "div": "def-slr",
    "kind": "def",
    "title": "Simple linear regression model",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "sds/correlation-regression#def-slr-covariate-vector",
@@ -1695,7 +1928,8 @@
    "div": "def-slr-covariate-vector",
    "kind": "def",
    "title": "Covariate vector",
-   "external": false
+   "external": false,
+   "position": 28
   },
   {
    "id": "sds/correlation-regression#def-slr-deviation",
@@ -1704,7 +1938,8 @@
    "div": "def-slr-deviation",
    "kind": "def",
    "title": "Deviation from the conditional mean",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/correlation-regression#def-slr-intercept",
@@ -1713,7 +1948,8 @@
    "div": "def-slr-intercept",
    "kind": "def",
    "title": "Intercept",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "sds/correlation-regression#def-slr-slope",
@@ -1722,7 +1958,8 @@
    "div": "def-slr-slope",
    "kind": "def",
    "title": "Slope",
-   "external": false
+   "external": false,
+   "position": 13
   },
   {
    "id": "sds/correlation-regression#def-spearman-r",
@@ -1731,7 +1968,8 @@
    "div": "def-spearman-r",
    "kind": "def",
    "title": "Spearman rank correlation",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/correlation-regression#def-tss",
@@ -1740,7 +1978,8 @@
    "div": "def-tss",
    "kind": "def",
    "title": "Total sum of squares",
-   "external": false
+   "external": false,
+   "position": 36
   },
   {
    "id": "sds/correlation-regression#lem-normal-equations-vector",
@@ -1749,7 +1988,8 @@
    "div": "lem-normal-equations-vector",
    "kind": "lem",
    "title": "Normal equations in vector notation",
-   "external": false
+   "external": false,
+   "position": 31
   },
   {
    "id": "sds/correlation-regression#lem-rss-deriv-intercept",
@@ -1758,7 +1998,8 @@
    "div": "lem-rss-deriv-intercept",
    "kind": "lem",
    "title": "Derivative of RSS with respect to the intercept",
-   "external": false
+   "external": false,
+   "position": 23
   },
   {
    "id": "sds/correlation-regression#lem-rss-deriv-slope",
@@ -1767,7 +2008,8 @@
    "div": "lem-rss-deriv-slope",
    "kind": "lem",
    "title": "Derivative of RSS with respect to the slope",
-   "external": false
+   "external": false,
+   "position": 24
   },
   {
    "id": "sds/correlation-regression#lem-rss-gradient-vector",
@@ -1776,7 +2018,8 @@
    "div": "lem-rss-gradient-vector",
    "kind": "lem",
    "title": "Gradient of RSS in vector notation",
-   "external": false
+   "external": false,
+   "position": 30
   },
   {
    "id": "sds/correlation-regression#lem-rss-hessian",
@@ -1785,7 +2028,8 @@
    "div": "lem-rss-hessian",
    "kind": "lem",
    "title": "Second derivatives of RSS",
-   "external": false
+   "external": false,
+   "position": 26
   },
   {
    "id": "sds/correlation-regression#lem-rss-hessian-vector",
@@ -1794,7 +2038,8 @@
    "div": "lem-rss-hessian-vector",
    "kind": "lem",
    "title": "Hessian of RSS in vector notation",
-   "external": false
+   "external": false,
+   "position": 33
   },
   {
    "id": "sds/correlation-regression#lem-rss-ols-fit",
@@ -1803,7 +2048,8 @@
    "div": "lem-rss-ols-fit",
    "kind": "lem",
    "title": "Residual sum of squares of the OLS fit",
-   "external": false
+   "external": false,
+   "position": 38
   },
   {
    "id": "sds/correlation-regression#lem-slr-mean-dot-product",
@@ -1812,7 +2058,8 @@
    "div": "lem-slr-mean-dot-product",
    "kind": "lem",
    "title": "The conditional mean is a dot product",
-   "external": false
+   "external": false,
+   "position": 29
   },
   {
    "id": "sds/correlation-regression#lem-solve-normal-equations",
@@ -1821,7 +2068,8 @@
    "div": "lem-solve-normal-equations",
    "kind": "lem",
    "title": "Solution of the normal equations",
-   "external": false
+   "external": false,
+   "position": 25
   },
   {
    "id": "sds/correlation-regression#lem-solve-normal-equations-vector",
@@ -1830,7 +2078,8 @@
    "div": "lem-solve-normal-equations-vector",
    "kind": "lem",
    "title": "Solution of the normal equations in vector notation",
-   "external": false
+   "external": false,
+   "position": 32
   },
   {
    "id": "sds/correlation-regression#lem-sum-deviations-zero",
@@ -1839,7 +2088,8 @@
    "div": "lem-sum-deviations-zero",
    "kind": "lem",
    "title": "Deviations from the sample mean sum to zero",
-   "external": false
+   "external": false,
+   "position": 20
   },
   {
    "id": "sds/correlation-regression#lem-sxx-expand",
@@ -1848,7 +2098,8 @@
    "div": "lem-sxx-expand",
    "kind": "lem",
    "title": "Expanded centered sum of squares",
-   "external": false
+   "external": false,
+   "position": 21
   },
   {
    "id": "sds/correlation-regression#lem-sxy-expand",
@@ -1857,7 +2108,8 @@
    "div": "lem-sxy-expand",
    "kind": "lem",
    "title": "Expanded centered sum of cross-products",
-   "external": false
+   "external": false,
+   "position": 22
   },
   {
    "id": "sds/correlation-regression#thm-mse-rss",
@@ -1866,7 +2118,8 @@
    "div": "thm-mse-rss",
    "kind": "thm",
    "title": "Sample mean squared error is the residual sum of squares divided by $n$",
-   "external": false
+   "external": false,
+   "position": 15
   },
   {
    "id": "sds/correlation-regression#thm-ols-slr",
@@ -1875,7 +2128,8 @@
    "div": "thm-ols-slr",
    "kind": "thm",
    "title": "Closed-form OLS estimates",
-   "external": false
+   "external": false,
+   "position": 27
   },
   {
    "id": "sds/correlation-regression#thm-ols-slr-vector",
@@ -1884,7 +2138,8 @@
    "div": "thm-ols-slr-vector",
    "kind": "thm",
    "title": "OLS estimates in vector notation",
-   "external": false
+   "external": false,
+   "position": 34
   },
   {
    "id": "sds/correlation-regression#thm-partial-f-null",
@@ -1893,7 +2148,8 @@
    "div": "thm-partial-f-null",
    "kind": "thm",
    "title": "Null distribution of the partial F statistic",
-   "external": false
+   "external": false,
+   "position": 42
   },
   {
    "id": "sds/correlation-regression#thm-pearson-test-null",
@@ -1902,7 +2158,8 @@
    "div": "thm-pearson-test-null",
    "kind": "thm",
    "title": "Null distribution of the correlation t statistic",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/correlation-regression#thm-r-squared-slr",
@@ -1911,7 +2168,8 @@
    "div": "thm-r-squared-slr",
    "kind": "thm",
    "title": "$R^2$ of a simple linear regression",
-   "external": false
+   "external": false,
+   "position": 39
   },
   {
    "id": "sds/correlation-regression#thm-slr-additive",
@@ -1920,7 +2178,8 @@
    "div": "thm-slr-additive",
    "kind": "thm",
    "title": "Additive form of the conditional Gaussian model",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/correlation-regression#thm-slr-deviation-dist",
@@ -1929,7 +2188,8 @@
    "div": "thm-slr-deviation-dist",
    "kind": "thm",
    "title": "Distribution of the deviations",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/data#def-binary",
@@ -1938,7 +2198,8 @@
    "div": "def-binary",
    "kind": "def",
    "title": "Binary random variable",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "sds/data#def-binary-var",
@@ -1947,7 +2208,8 @@
    "div": "def-binary-var",
    "kind": "def",
    "title": "Binary variable",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "sds/data#def-categorical-var",
@@ -1956,7 +2218,8 @@
    "div": "def-categorical-var",
    "kind": "def",
    "title": "Categorical variable (qualitative variable)",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/data#def-continuous-var",
@@ -1965,7 +2228,8 @@
    "div": "def-continuous-var",
    "kind": "def",
    "title": "Continuous variable",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/data#def-count",
@@ -1974,7 +2238,8 @@
    "div": "def-count",
    "kind": "def",
    "title": "Count variable",
-   "external": false
+   "external": false,
+   "position": 13
   },
   {
    "id": "sds/data#def-discrete-var",
@@ -1983,7 +2248,8 @@
    "div": "def-discrete-var",
    "kind": "def",
    "title": "Discrete variable",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/data#def-dummy-variable",
@@ -1992,7 +2258,8 @@
    "div": "def-dummy-variable",
    "kind": "def",
    "title": "Dummy variables",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "sds/data#def-indicator-variable",
@@ -2001,7 +2268,8 @@
    "div": "def-indicator-variable",
    "kind": "def",
    "title": "Indicator variable",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "sds/data#def-interval-var",
@@ -2010,7 +2278,8 @@
    "div": "def-interval-var",
    "kind": "def",
    "title": "Interval variable",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/data#def-nominal-var",
@@ -2019,7 +2288,8 @@
    "div": "def-nominal-var",
    "kind": "def",
    "title": "Nominal variable",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/data#def-numerical-var",
@@ -2028,7 +2298,8 @@
    "div": "def-numerical-var",
    "kind": "def",
    "title": "Numerical variable (quantitative variable)",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/data#def-ordinal-var",
@@ -2037,7 +2308,8 @@
    "div": "def-ordinal-var",
    "kind": "def",
    "title": "Ordinal variable",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/data#def-ratio-var",
@@ -2046,7 +2318,8 @@
    "div": "def-ratio-var",
    "kind": "def",
    "title": "Ratio variable",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/data#def-reference-level",
@@ -2055,7 +2328,8 @@
    "div": "def-reference-level",
    "kind": "def",
    "title": "Reference level",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "sds/estimation#cor-se-rmse-unbiased",
@@ -2064,7 +2338,8 @@
    "div": "cor-se-rmse-unbiased",
    "kind": "cor",
    "title": "For unbiased estimators, SE equals pRMSE",
-   "external": false
+   "external": false,
+   "position": 21
   },
   {
    "id": "sds/estimation#cor-var-mse-bias",
@@ -2073,7 +2348,8 @@
    "div": "cor-var-mse-bias",
    "kind": "cor",
    "title": "Standard error squared equals pMSE minus squared bias",
-   "external": false
+   "external": false,
+   "position": 20
   },
   {
    "id": "sds/estimation#def-SE",
@@ -2082,7 +2358,8 @@
    "div": "def-SE",
    "kind": "def",
    "title": "Standard error",
-   "external": false
+   "external": false,
+   "position": 18
   },
   {
    "id": "sds/estimation#def-bias",
@@ -2091,7 +2368,8 @@
    "div": "def-bias",
    "kind": "def",
    "title": "Bias",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/estimation#def-biased",
@@ -2100,7 +2378,8 @@
    "div": "def-biased",
    "kind": "def",
    "title": "Biased estimator",
-   "external": false
+   "external": false,
+   "position": 15
   },
   {
    "id": "sds/estimation#def-estimand",
@@ -2109,7 +2388,8 @@
    "div": "def-estimand",
    "kind": "def",
    "title": "Estimand",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/estimation#def-estimate",
@@ -2118,7 +2398,8 @@
    "div": "def-estimate",
    "kind": "def",
    "title": "Estimate/estimated value",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/estimation#def-estimation-error",
@@ -2127,7 +2408,8 @@
    "div": "def-estimation-error",
    "kind": "def",
    "title": "Estimation error",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/estimation#def-estimator",
@@ -2136,7 +2418,8 @@
    "div": "def-estimator",
    "kind": "def",
    "title": "Estimator",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/estimation#def-mae",
@@ -2145,7 +2428,8 @@
    "div": "def-mae",
    "kind": "def",
    "title": "Mean absolute error",
-   "external": false
+   "external": false,
+   "position": 17
   },
   {
    "id": "sds/estimation#def-mse",
@@ -2154,7 +2438,8 @@
    "div": "def-mse",
    "kind": "def",
    "title": "Mean squared error",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "sds/estimation#def-rmse",
@@ -2163,7 +2448,8 @@
    "div": "def-rmse",
    "kind": "def",
    "title": "Root mean squared error",
-   "external": false
+   "external": false,
+   "position": 13
   },
   {
    "id": "sds/estimation#def-sampling-distribution",
@@ -2172,7 +2458,8 @@
    "div": "def-sampling-distribution",
    "kind": "def",
    "title": "Sampling distribution",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/estimation#def-scientific-model",
@@ -2181,7 +2468,8 @@
    "div": "def-scientific-model",
    "kind": "def",
    "title": "Scientific models",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/estimation#def-unbiased",
@@ -2190,7 +2478,8 @@
    "div": "def-unbiased",
    "kind": "def",
    "title": "Unbiased estimator",
-   "external": false
+   "external": false,
+   "position": 14
   },
   {
    "id": "sds/estimation#thm-bias-exprs",
@@ -2199,7 +2488,8 @@
    "div": "thm-bias-exprs",
    "kind": "thm",
    "title": "Bias equals expectation minus truth",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/estimation#thm-bias-sq-plus-var",
@@ -2208,7 +2498,8 @@
    "div": "thm-bias-sq-plus-var",
    "kind": "thm",
    "title": "Expanded squared bias plus variance",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "sds/estimation#thm-mse-bias-variance",
@@ -2217,7 +2508,8 @@
    "div": "thm-mse-bias-variance",
    "kind": "thm",
    "title": "Population mean squared error equals bias squared plus variance",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "sds/estimation#thm-mse-expand",
@@ -2226,7 +2518,8 @@
    "div": "thm-mse-expand",
    "kind": "thm",
    "title": "Expanded population mean squared error",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "sds/estimation#thm-se-error-sd",
@@ -2235,7 +2528,8 @@
    "div": "thm-se-error-sd",
    "kind": "thm",
    "title": "Standard error is the spread of the estimation error",
-   "external": false
+   "external": false,
+   "position": 19
   },
   {
    "id": "sds/estimation#thm-sq-bias-expand",
@@ -2244,7 +2538,8 @@
    "div": "thm-sq-bias-expand",
    "kind": "thm",
    "title": "Expanded squared bias",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "sds/estimation#thm-unbiased-props",
@@ -2253,7 +2548,8 @@
    "div": "thm-unbiased-props",
    "kind": "thm",
    "title": "Properties of unbiased estimators",
-   "external": false
+   "external": false,
+   "position": 16
   },
   {
    "id": "sds/estimator-properties#cor-sample-mean-consistent",
@@ -2262,7 +2558,8 @@
    "div": "cor-sample-mean-consistent",
    "kind": "cor",
    "title": "The sample mean is consistent",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/estimator-properties#def-consistent",
@@ -2271,7 +2568,8 @@
    "div": "def-consistent",
    "kind": "def",
    "title": "Consistent estimator",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/estimator-properties#def-efficient",
@@ -2280,7 +2578,8 @@
    "div": "def-efficient",
    "kind": "def",
    "title": "Efficient estimator",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/estimator-properties#def-relative-efficiency",
@@ -2289,7 +2588,8 @@
    "div": "def-relative-efficiency",
    "kind": "def",
    "title": "Relative efficiency",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/estimator-properties#lem-cov-estimator-score",
@@ -2298,7 +2598,8 @@
    "div": "lem-cov-estimator-score",
    "kind": "lem",
    "title": "Covariance of an unbiased estimator with the score",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/estimator-properties#lem-estimation-error-bound",
@@ -2307,7 +2608,8 @@
    "div": "lem-estimation-error-bound",
    "kind": "lem",
    "title": "Chance of a large estimation error",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/estimator-properties#thm-cramer-rao",
@@ -2316,7 +2618,8 @@
    "div": "thm-cramer-rao",
    "kind": "thm",
    "title": "Cram\u00e9r--Rao lower bound",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/estimator-properties#thm-mse-consistent",
@@ -2325,7 +2628,8 @@
    "div": "thm-mse-consistent",
    "kind": "thm",
    "title": "Vanishing population mean squared error implies consistency",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/exploratory-descriptive#def-IQR",
@@ -2334,7 +2638,8 @@
    "div": "def-IQR",
    "kind": "def",
    "title": "Interquartile range",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "sds/exploratory-descriptive#def-bar-chart",
@@ -2343,7 +2648,8 @@
    "div": "def-bar-chart",
    "kind": "def",
    "title": "Bar chart",
-   "external": false
+   "external": false,
+   "position": 18
   },
   {
    "id": "sds/exploratory-descriptive#def-bin",
@@ -2352,7 +2658,8 @@
    "div": "def-bin",
    "kind": "def",
    "title": "Bin",
-   "external": false
+   "external": false,
+   "position": 15
   },
   {
    "id": "sds/exploratory-descriptive#def-boxplot",
@@ -2361,7 +2668,8 @@
    "div": "def-boxplot",
    "kind": "def",
    "title": "Box plot (box-and-whisker plot)",
-   "external": false
+   "external": false,
+   "position": 17
   },
   {
    "id": "sds/exploratory-descriptive#def-contingency-table",
@@ -2370,7 +2678,8 @@
    "div": "def-contingency-table",
    "kind": "def",
    "title": "Contingency table (cross-tabulation)",
-   "external": false
+   "external": false,
+   "position": 23
   },
   {
    "id": "sds/exploratory-descriptive#def-density-plot",
@@ -2379,7 +2688,8 @@
    "div": "def-density-plot",
    "kind": "def",
    "title": "Density plot",
-   "external": false
+   "external": false,
+   "position": 16
   },
   {
    "id": "sds/exploratory-descriptive#def-histogram",
@@ -2388,7 +2698,8 @@
    "div": "def-histogram",
    "kind": "def",
    "title": "Histogram",
-   "external": false
+   "external": false,
+   "position": 14
   },
   {
    "id": "sds/exploratory-descriptive#def-min-max-scaling",
@@ -2397,7 +2708,8 @@
    "div": "def-min-max-scaling",
    "kind": "def",
    "title": "Min-max scaling",
-   "external": false
+   "external": false,
+   "position": 26
   },
   {
    "id": "sds/exploratory-descriptive#def-observation",
@@ -2406,7 +2718,8 @@
    "div": "def-observation",
    "kind": "def",
    "title": "Observation",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/exploratory-descriptive#def-pearson-r",
@@ -2415,7 +2728,8 @@
    "div": "def-pearson-r",
    "kind": "def",
    "title": "Pearson correlation coefficient",
-   "external": false
+   "external": false,
+   "position": 21
   },
   {
    "id": "sds/exploratory-descriptive#def-population",
@@ -2424,7 +2738,8 @@
    "div": "def-population",
    "kind": "def",
    "title": "Population",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/exploratory-descriptive#def-population-distribution",
@@ -2433,7 +2748,8 @@
    "div": "def-population-distribution",
    "kind": "def",
    "title": "Population distribution",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/exploratory-descriptive#def-population-parameter",
@@ -2442,7 +2758,8 @@
    "div": "def-population-parameter",
    "kind": "def",
    "title": "Population parameter",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/exploratory-descriptive#def-qq-plot",
@@ -2451,7 +2768,8 @@
    "div": "def-qq-plot",
    "kind": "def",
    "title": "Normal quantile-quantile plot",
-   "external": false
+   "external": false,
+   "position": 19
   },
   {
    "id": "sds/exploratory-descriptive#def-quartiles",
@@ -2460,7 +2778,8 @@
    "div": "def-quartiles",
    "kind": "def",
    "title": "Quartiles (first quartile, third quartile, 25th percentile, 75th percentile)",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "sds/exploratory-descriptive#def-random-sample",
@@ -2469,7 +2788,8 @@
    "div": "def-random-sample",
    "kind": "def",
    "title": "Random sample",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/exploratory-descriptive#def-sample",
@@ -2478,7 +2798,8 @@
    "div": "def-sample",
    "kind": "def",
    "title": "Sample",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/exploratory-descriptive#def-sample-mean",
@@ -2487,7 +2808,8 @@
    "div": "def-sample-mean",
    "kind": "def",
    "title": "Sample mean",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/exploratory-descriptive#def-sample-median",
@@ -2496,7 +2818,8 @@
    "div": "def-sample-median",
    "kind": "def",
    "title": "Sample median",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "sds/exploratory-descriptive#def-sample-proportion",
@@ -2505,7 +2828,8 @@
    "div": "def-sample-proportion",
    "kind": "def",
    "title": "Sample proportion",
-   "external": false
+   "external": false,
+   "position": 13
   },
   {
    "id": "sds/exploratory-descriptive#def-sample-sd",
@@ -2514,7 +2838,8 @@
    "div": "def-sample-sd",
    "kind": "def",
    "title": "Sample standard deviation",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "sds/exploratory-descriptive#def-sample-variance",
@@ -2523,7 +2848,8 @@
    "div": "def-sample-variance",
    "kind": "def",
    "title": "Sample variance",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "sds/exploratory-descriptive#def-scatterplot",
@@ -2532,7 +2858,8 @@
    "div": "def-scatterplot",
    "kind": "def",
    "title": "Scatter plot",
-   "external": false
+   "external": false,
+   "position": 20
   },
   {
    "id": "sds/exploratory-descriptive#def-standardization",
@@ -2541,7 +2868,8 @@
    "div": "def-standardization",
    "kind": "def",
    "title": "Standardization (z-scoring, standard scaling)",
-   "external": false
+   "external": false,
+   "position": 24
   },
   {
    "id": "sds/exploratory-descriptive#def-subpopulation",
@@ -2550,7 +2878,8 @@
    "div": "def-subpopulation",
    "kind": "def",
    "title": "Subpopulation",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/exploratory-descriptive#thm-pearson-r-range",
@@ -2559,7 +2888,8 @@
    "div": "thm-pearson-r-range",
    "kind": "thm",
    "title": "Range of the correlation coefficient",
-   "external": false
+   "external": false,
+   "position": 22
   },
   {
    "id": "sds/exploratory-descriptive#thm-standardized-mean-sd",
@@ -2568,7 +2898,8 @@
    "div": "thm-standardized-mean-sd",
    "kind": "thm",
    "title": "Standardized values have sample mean 0 and sample standard deviation 1",
-   "external": false
+   "external": false,
+   "position": 25
   },
   {
    "id": "sds/exponential-families#def-canonical-link",
@@ -2577,7 +2908,8 @@
    "div": "def-canonical-link",
    "kind": "def",
    "title": "Canonical link function",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/exponential-families#def-exponential-family",
@@ -2586,7 +2918,8 @@
    "div": "def-exponential-family",
    "kind": "def",
    "title": "Exponential family",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/exponential-families#def-natural-parameter",
@@ -2595,7 +2928,8 @@
    "div": "def-natural-parameter",
    "kind": "def",
    "title": "Natural parameter",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/exponential-families#thm-exponential-family-sufficient",
@@ -2604,7 +2938,8 @@
    "div": "thm-exponential-family-sufficient",
    "kind": "thm",
    "title": "The sum of the statistic is sufficient in an exponential family",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/exponential-families#thm-log-partition-mean",
@@ -2613,7 +2948,8 @@
    "div": "thm-log-partition-mean",
    "kind": "thm",
    "title": "The mean of the statistic is the derivative of the log-partition function",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/exponential-families#thm-log-partition-variance",
@@ -2622,7 +2958,8 @@
    "div": "thm-log-partition-variance",
    "kind": "thm",
    "title": "The variance of the statistic is the second derivative of the log-partition function",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/inference#def-alternative-hypothesis",
@@ -2631,7 +2968,8 @@
    "div": "def-alternative-hypothesis",
    "kind": "def",
    "title": "Alternative hypothesis",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/inference#def-approximate-ci",
@@ -2640,7 +2978,8 @@
    "div": "def-approximate-ci",
    "kind": "def",
    "title": "Approximate confidence interval",
-   "external": false
+   "external": false,
+   "position": 17
   },
   {
    "id": "sds/inference#def-chi-square-dist",
@@ -2649,7 +2988,8 @@
    "div": "def-chi-square-dist",
    "kind": "def",
    "title": "Chi-square distribution",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "sds/inference#def-confidence-coefficient",
@@ -2658,7 +2998,8 @@
    "div": "def-confidence-coefficient",
    "kind": "def",
    "title": "Confidence coefficient",
-   "external": false
+   "external": false,
+   "position": 13
   },
   {
    "id": "sds/inference#def-confidence-interval",
@@ -2667,7 +3008,8 @@
    "div": "def-confidence-interval",
    "kind": "def",
    "title": "Confidence interval",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "sds/inference#def-confidence-set",
@@ -2676,7 +3018,8 @@
    "div": "def-confidence-set",
    "kind": "def",
    "title": "Confidence set",
-   "external": false
+   "external": false,
+   "position": 16
   },
   {
    "id": "sds/inference#def-conservative-confidence-interval",
@@ -2685,7 +3028,8 @@
    "div": "def-conservative-confidence-interval",
    "kind": "def",
    "title": "Conservative confidence interval",
-   "external": false
+   "external": false,
+   "position": 15
   },
   {
    "id": "sds/inference#def-coverage-probability",
@@ -2694,7 +3038,8 @@
    "div": "def-coverage-probability",
    "kind": "def",
    "title": "Coverage probability",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "sds/inference#def-exact-confidence-interval",
@@ -2703,7 +3048,8 @@
    "div": "def-exact-confidence-interval",
    "kind": "def",
    "title": "Exact confidence interval",
-   "external": false
+   "external": false,
+   "position": 14
   },
   {
    "id": "sds/inference#def-f-dist",
@@ -2712,7 +3058,8 @@
    "div": "def-f-dist",
    "kind": "def",
    "title": "F-distribution",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "sds/inference#def-inference",
@@ -2721,7 +3068,8 @@
    "div": "def-inference",
    "kind": "def",
    "title": "Statistical inference",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/inference#def-margin-error",
@@ -2730,7 +3078,8 @@
    "div": "def-margin-error",
    "kind": "def",
    "title": "Margin of error, radius, half-width",
-   "external": false
+   "external": false,
+   "position": 18
   },
   {
    "id": "sds/inference#def-null-hypothesis",
@@ -2739,7 +3088,8 @@
    "div": "def-null-hypothesis",
    "kind": "def",
    "title": "Null hypothesis",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/inference#def-p-value",
@@ -2748,7 +3098,8 @@
    "div": "def-p-value",
    "kind": "def",
    "title": "p-value",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/inference#def-significance-level",
@@ -2757,7 +3108,8 @@
    "div": "def-significance-level",
    "kind": "def",
    "title": "Significance level",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/inference#def-statistically-significant",
@@ -2766,7 +3118,8 @@
    "div": "def-statistically-significant",
    "kind": "def",
    "title": "Statistically significant",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/inference#def-t-dist",
@@ -2775,7 +3128,8 @@
    "div": "def-t-dist",
    "kind": "def",
    "title": "t-distribution (Student's t-distribution)",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "sds/inference#def-test-statistic",
@@ -2784,7 +3138,8 @@
    "div": "def-test-statistic",
    "kind": "def",
    "title": "Test statistic",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/inference#def-two-sided-alternative",
@@ -2793,7 +3148,8 @@
    "div": "def-two-sided-alternative",
    "kind": "def",
    "title": "Two-sided alternative",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/intro-MLEs#cor-bernoulli-hessian-contribution-fraction",
@@ -2802,7 +3158,8 @@
    "div": "cor-bernoulli-hessian-contribution-fraction",
    "kind": "cor",
    "title": "Hessian contribution of one binary outcome as a squared deviation",
-   "external": false
+   "external": false,
+   "position": 51
   },
   {
    "id": "sds/intro-MLEs#cor-bernoulli-hessian-contribution-precision",
@@ -2811,7 +3168,8 @@
    "div": "cor-bernoulli-hessian-contribution-precision",
    "kind": "cor",
    "title": "Hessian contribution of one binary outcome in terms of the precision and deviation",
-   "external": false
+   "external": false,
+   "position": 50
   },
   {
    "id": "sds/intro-MLEs#cor-bernoulli-loglik-contribution-logodds",
@@ -2820,7 +3178,8 @@
    "div": "cor-bernoulli-loglik-contribution-logodds",
    "kind": "cor",
    "title": "Log-likelihood contribution of one binary outcome in terms of the log-odds",
-   "external": false
+   "external": false,
+   "position": 42
   },
   {
    "id": "sds/intro-MLEs#def-critical-point",
@@ -2829,7 +3188,8 @@
    "div": "def-critical-point",
    "kind": "def",
    "title": "Critical point",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/intro-MLEs#def-einf",
@@ -2838,7 +3198,8 @@
    "div": "def-einf",
    "kind": "def",
    "title": "Expected information matrix (Fisher information matrix, information matrix)",
-   "external": false
+   "external": false,
+   "position": 19
   },
   {
    "id": "sds/intro-MLEs#def-empirical-information",
@@ -2847,7 +3208,8 @@
    "div": "def-empirical-information",
    "kind": "def",
    "title": "Empirical information matrix",
-   "external": false
+   "external": false,
+   "position": 39
   },
   {
    "id": "sds/intro-MLEs#def-fisher-scoring",
@@ -2856,7 +3218,8 @@
    "div": "def-fisher-scoring",
    "kind": "def",
    "title": "Fisher scoring (method of scoring)",
-   "external": false
+   "external": false,
+   "position": 38
   },
   {
    "id": "sds/intro-MLEs#def-hessian",
@@ -2865,7 +3228,8 @@
    "div": "def-hessian",
    "kind": "def",
    "title": "Hessian",
-   "external": false
+   "external": false,
+   "position": 16
   },
   {
    "id": "sds/intro-MLEs#def-lik",
@@ -2874,7 +3238,8 @@
    "div": "def-lik",
    "kind": "def",
    "title": "Likelihood of a dataset",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/intro-MLEs#def-lik-factor",
@@ -2883,7 +3248,8 @@
    "div": "def-lik-factor",
    "kind": "def",
    "title": "Likelihood component (likelihood factor)",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/intro-MLEs#def-lik-obs",
@@ -2892,7 +3258,8 @@
    "div": "def-lik-obs",
    "kind": "def",
    "title": "Likelihood of a single observation",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/intro-MLEs#def-loglik",
@@ -2901,7 +3268,8 @@
    "div": "def-loglik",
    "kind": "def",
    "title": "Log-likelihood",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/intro-MLEs#def-lrt-stat",
@@ -2910,7 +3278,8 @@
    "div": "def-lrt-stat",
    "kind": "def",
    "title": "Likelihood ratio statistic",
-   "external": false
+   "external": false,
+   "position": 31
   },
   {
    "id": "sds/intro-MLEs#def-mle",
@@ -2919,7 +3288,8 @@
    "div": "def-mle",
    "kind": "def",
    "title": "Maximum likelihood estimate",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/intro-MLEs#def-model-kl-divergence",
@@ -2928,7 +3298,8 @@
    "div": "def-model-kl-divergence",
    "kind": "def",
    "title": "Kullback--Leibler divergence between two parameter values",
-   "external": false
+   "external": false,
+   "position": 25
   },
   {
    "id": "sds/intro-MLEs#def-newton-raphson",
@@ -2937,7 +3308,8 @@
    "div": "def-newton-raphson",
    "kind": "def",
    "title": "Newton-Raphson algorithm",
-   "external": false
+   "external": false,
+   "position": 37
   },
   {
    "id": "sds/intro-MLEs#def-oinf",
@@ -2946,7 +3318,8 @@
    "div": "def-oinf",
    "kind": "def",
    "title": "Observed information matrix",
-   "external": false
+   "external": false,
+   "position": 20
   },
   {
    "id": "sds/intro-MLEs#def-power",
@@ -2955,7 +3328,8 @@
    "div": "def-power",
    "kind": "def",
    "title": "Power",
-   "external": false
+   "external": false,
+   "position": 56
   },
   {
    "id": "sds/intro-MLEs#def-prediction-interval",
@@ -2964,7 +3338,8 @@
    "div": "def-prediction-interval",
    "kind": "def",
    "title": "Prediction interval",
-   "external": false
+   "external": false,
+   "position": 36
   },
   {
    "id": "sds/intro-MLEs#def-profile-loglik",
@@ -2973,7 +3348,8 @@
    "div": "def-profile-loglik",
    "kind": "def",
    "title": "Profile log-likelihood",
-   "external": false
+   "external": false,
+   "position": 55
   },
   {
    "id": "sds/intro-MLEs#def-score",
@@ -2982,7 +3358,8 @@
    "div": "def-score",
    "kind": "def",
    "title": "Score function",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "sds/intro-MLEs#def-score-equation",
@@ -2991,7 +3368,8 @@
    "div": "def-score-equation",
    "kind": "def",
    "title": "Score equation",
-   "external": false
+   "external": false,
+   "position": 15
   },
   {
    "id": "sds/intro-MLEs#def-wald-ci",
@@ -3000,7 +3378,8 @@
    "div": "def-wald-ci",
    "kind": "def",
    "title": "Wald confidence interval",
-   "external": false
+   "external": false,
+   "position": 28
   },
   {
    "id": "sds/intro-MLEs#def-wald-statistic-q",
@@ -3009,7 +3388,8 @@
    "div": "def-wald-statistic-q",
    "kind": "def",
    "title": "Wald statistic for several constraints",
-   "external": false
+   "external": false,
+   "position": 30
   },
   {
    "id": "sds/intro-MLEs#def-wald-test",
@@ -3018,7 +3398,8 @@
    "div": "def-wald-test",
    "kind": "def",
    "title": "Wald test",
-   "external": false
+   "external": false,
+   "position": 29
   },
   {
    "id": "sds/intro-MLEs#lem-bernoulli-precision-deriv",
@@ -3027,7 +3408,8 @@
    "div": "lem-bernoulli-precision-deriv",
    "kind": "lem",
    "title": "Derivative of the Bernoulli precision",
-   "external": false
+   "external": false,
+   "position": 49
   },
   {
    "id": "sds/intro-MLEs#lem-deriv-log-density",
@@ -3036,7 +3418,8 @@
    "div": "lem-deriv-log-density",
    "kind": "lem",
    "title": "Derivative of a density through its logarithm",
-   "external": false
+   "external": false,
+   "position": 21
   },
   {
    "id": "sds/intro-MLEs#lem-wilks-lrt-quadratic",
@@ -3045,7 +3428,8 @@
    "div": "lem-wilks-lrt-quadratic",
    "kind": "lem",
    "title": "Likelihood ratio statistic for a point null hypothesis",
-   "external": false
+   "external": false,
+   "position": 33
   },
   {
    "id": "sds/intro-MLEs#lem-wilks-std-gaussian",
@@ -3054,7 +3438,8 @@
    "div": "lem-wilks-std-gaussian",
    "kind": "lem",
    "title": "Standardizing an approximately Gaussian estimate",
-   "external": false
+   "external": false,
+   "position": 34
   },
   {
    "id": "sds/intro-MLEs#lem-wilks-taylor",
@@ -3063,7 +3448,8 @@
    "div": "lem-wilks-taylor",
    "kind": "lem",
    "title": "Quadratic approximation to the log-likelihood",
-   "external": false
+   "external": false,
+   "position": 32
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-hessian-contribution",
@@ -3072,7 +3458,8 @@
    "div": "thm-bernoulli-hessian-contribution",
    "kind": "thm",
    "title": "Hessian contribution of one binary outcome",
-   "external": false
+   "external": false,
+   "position": 48
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-hessian-nd",
@@ -3081,7 +3468,8 @@
    "div": "thm-bernoulli-hessian-nd",
    "kind": "thm",
    "title": "Negative definiteness of the Hessian of a binary sample",
-   "external": false
+   "external": false,
+   "position": 53
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-hessian-sum",
@@ -3090,7 +3478,8 @@
    "div": "thm-bernoulli-hessian-sum",
    "kind": "thm",
    "title": "Hessian of a binary sample",
-   "external": false
+   "external": false,
+   "position": 52
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-likelihood-one-group",
@@ -3099,7 +3488,8 @@
    "div": "thm-bernoulli-likelihood-one-group",
    "kind": "thm",
    "title": "Likelihood of binary outcomes with one event probability",
-   "external": false
+   "external": false,
+   "position": 40
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-loglik-contribution",
@@ -3108,7 +3498,8 @@
    "div": "thm-bernoulli-loglik-contribution",
    "kind": "thm",
    "title": "Log-likelihood contribution of one binary outcome",
-   "external": false
+   "external": false,
+   "position": 41
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-loglik-one-group",
@@ -3117,7 +3508,8 @@
    "div": "thm-bernoulli-loglik-one-group",
    "kind": "thm",
    "title": "Log-likelihood of binary outcomes with one event probability",
-   "external": false
+   "external": false,
+   "position": 43
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-mle",
@@ -3126,7 +3518,8 @@
    "div": "thm-bernoulli-mle",
    "kind": "thm",
    "title": "Maximum likelihood estimate of a binary sample",
-   "external": false
+   "external": false,
+   "position": 54
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-score",
@@ -3135,7 +3528,8 @@
    "div": "thm-bernoulli-score",
    "kind": "thm",
    "title": "Score function of a Bernoulli variable",
-   "external": false
+   "external": false,
+   "position": 44
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-score-contribution",
@@ -3144,7 +3538,8 @@
    "div": "thm-bernoulli-score-contribution",
    "kind": "thm",
    "title": "Score contribution of one binary outcome",
-   "external": false
+   "external": false,
+   "position": 45
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-score-equation",
@@ -3153,7 +3548,8 @@
    "div": "thm-bernoulli-score-equation",
    "kind": "thm",
    "title": "Solution of the score equation of a binary sample",
-   "external": false
+   "external": false,
+   "position": 47
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-score-sum",
@@ -3162,7 +3558,8 @@
    "div": "thm-bernoulli-score-sum",
    "kind": "thm",
    "title": "Score function of a binary sample",
-   "external": false
+   "external": false,
+   "position": 46
   },
   {
    "id": "sds/intro-MLEs#thm-deriv-llik-iid",
@@ -3171,7 +3568,8 @@
    "div": "thm-deriv-llik-iid",
    "kind": "thm",
    "title": "Derivative of the log-likelihood function for $\\iid$ data",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "sds/intro-MLEs#thm-dist-mle",
@@ -3180,7 +3578,8 @@
    "div": "thm-dist-mle",
    "kind": "thm",
    "title": "Central limit theorem for MLEs",
-   "external": false
+   "external": false,
+   "position": 27
   },
   {
    "id": "sds/intro-MLEs#thm-ds-lik-obs-lik",
@@ -3189,7 +3588,8 @@
    "div": "thm-ds-lik-obs-lik",
    "kind": "thm",
    "title": "Dataset likelihood as a product of observation likelihoods",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/intro-MLEs#thm-exp-score",
@@ -3198,7 +3598,8 @@
    "div": "thm-exp-score",
    "kind": "thm",
    "title": "Score function of an exponential variable",
-   "external": false
+   "external": false,
+   "position": 14
   },
   {
    "id": "sds/intro-MLEs#thm-fisher-kl-curvature",
@@ -3207,7 +3608,8 @@
    "div": "thm-fisher-kl-curvature",
    "kind": "thm",
    "title": "The expected information is the curvature of the Kullback--Leibler divergence",
-   "external": false
+   "external": false,
+   "position": 26
   },
   {
    "id": "sds/intro-MLEs#thm-gauss-score",
@@ -3216,7 +3618,8 @@
    "div": "thm-gauss-score",
    "kind": "thm",
    "title": "Score function of a Gaussian variable",
-   "external": false
+   "external": false,
+   "position": 13
   },
   {
    "id": "sds/intro-MLEs#thm-hessian-elements",
@@ -3225,7 +3628,8 @@
    "div": "thm-hessian-elements",
    "kind": "thm",
    "title": "Elements of the Hessian matrix",
-   "external": false
+   "external": false,
+   "position": 17
   },
   {
    "id": "sds/intro-MLEs#thm-hessian-score",
@@ -3234,7 +3638,8 @@
    "div": "thm-hessian-score",
    "kind": "thm",
    "title": "Hessian is the derivative of the transposed score",
-   "external": false
+   "external": false,
+   "position": 18
   },
   {
    "id": "sds/intro-MLEs#thm-information-equality",
@@ -3243,7 +3648,8 @@
    "div": "thm-information-equality",
    "kind": "thm",
    "title": "Mean and variance of the score",
-   "external": false
+   "external": false,
+   "position": 24
   },
   {
    "id": "sds/intro-MLEs#thm-lik-iid",
@@ -3252,7 +3658,8 @@
    "div": "thm-lik-iid",
    "kind": "thm",
    "title": "Likelihood of an independent sample",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/intro-MLEs#thm-loglik-iid",
@@ -3261,7 +3668,8 @@
    "div": "thm-loglik-iid",
    "kind": "thm",
    "title": "Log-likelihood of an independent sample",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "sds/intro-MLEs#thm-mle-use-log",
@@ -3270,7 +3678,8 @@
    "div": "thm-mle-use-log",
    "kind": "thm",
    "title": "Maximize the log-likelihood instead of the likelihood",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "sds/intro-MLEs#thm-pois-score",
@@ -3279,7 +3688,8 @@
    "div": "thm-pois-score",
    "kind": "thm",
    "title": "Score function of a Poisson variable",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "sds/intro-MLEs#thm-score-mean-zero",
@@ -3288,7 +3698,8 @@
    "div": "thm-score-mean-zero",
    "kind": "thm",
    "title": "Mean of the score",
-   "external": false
+   "external": false,
+   "position": 22
   },
   {
    "id": "sds/intro-MLEs#thm-score-second-moment",
@@ -3297,7 +3708,8 @@
    "div": "thm-score-second-moment",
    "kind": "thm",
    "title": "Second moment of the score",
-   "external": false
+   "external": false,
+   "position": 23
   },
   {
    "id": "sds/intro-MLEs#thm-wilks",
@@ -3306,7 +3718,8 @@
    "div": "thm-wilks",
    "kind": "thm",
    "title": "Wilks' theorem",
-   "external": false
+   "external": false,
+   "position": 35
   },
   {
    "id": "sds/logistic-inference#cor-deviance-drop-distribution",
@@ -3315,7 +3728,8 @@
    "div": "cor-deviance-drop-distribution",
    "kind": "cor",
    "title": "Distribution of the drop in deviance",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "sds/logistic-inference#cor-deviance-shift",
@@ -3324,7 +3738,8 @@
    "div": "cor-deviance-shift",
    "kind": "cor",
    "title": "The deviance is the saturated-model deviance shifted by a constant",
-   "external": false
+   "external": false,
+   "position": 18
   },
   {
    "id": "sds/logistic-inference#cor-logistic-odds-interval",
@@ -3333,7 +3748,8 @@
    "div": "cor-logistic-odds-interval",
    "kind": "cor",
    "title": "Interval for the odds factor of a logistic coefficient",
-   "external": false
+   "external": false,
+   "position": 21
   },
   {
    "id": "sds/logistic-inference#cor-logistic-odds-ratio",
@@ -3342,7 +3758,8 @@
    "div": "cor-logistic-odds-ratio",
    "kind": "cor",
    "title": "The odds ratio between two predictor vectors",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/logistic-inference#cor-logistic-wald",
@@ -3351,7 +3768,8 @@
    "div": "cor-logistic-wald",
    "kind": "cor",
    "title": "Wald interval for a logistic coefficient",
-   "external": false
+   "external": false,
+   "position": 20
   },
   {
    "id": "sds/logistic-inference#def-covariate-pattern",
@@ -3360,7 +3778,8 @@
    "div": "def-covariate-pattern",
    "kind": "def",
    "title": "Covariate pattern",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "sds/logistic-inference#def-deviance",
@@ -3369,7 +3788,8 @@
    "div": "def-deviance",
    "kind": "def",
    "title": "Deviance",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/logistic-inference#def-irls",
@@ -3378,7 +3798,8 @@
    "div": "def-irls",
    "kind": "def",
    "title": "Iteratively reweighted least squares (IRLS)",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/logistic-inference#def-logistic-regression",
@@ -3387,7 +3808,8 @@
    "div": "def-logistic-regression",
    "kind": "def",
    "title": "Logistic regression",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/logistic-inference#def-null-deviance",
@@ -3396,7 +3818,8 @@
    "div": "def-null-deviance",
    "kind": "def",
    "title": "Null deviance",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "sds/logistic-inference#def-odds-multiplier",
@@ -3405,7 +3828,8 @@
    "div": "def-odds-multiplier",
    "kind": "def",
    "title": "Odds multiplier",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/logistic-inference#def-pattern-events",
@@ -3414,7 +3838,8 @@
    "div": "def-pattern-events",
    "kind": "def",
    "title": "Events at a covariate pattern",
-   "external": false
+   "external": false,
+   "position": 13
   },
   {
    "id": "sds/logistic-inference#def-replicates",
@@ -3423,7 +3848,8 @@
    "div": "def-replicates",
    "kind": "def",
    "title": "Replicates",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "sds/logistic-inference#def-saturated-deviance",
@@ -3432,7 +3858,8 @@
    "div": "def-saturated-deviance",
    "kind": "def",
    "title": "Deviance relative to the saturated model",
-   "external": false
+   "external": false,
+   "position": 16
   },
   {
    "id": "sds/logistic-inference#def-saturated-model",
@@ -3441,7 +3868,8 @@
    "div": "def-saturated-model",
    "kind": "def",
    "title": "Saturated model (full model, maximal model)",
-   "external": false
+   "external": false,
+   "position": 14
   },
   {
    "id": "sds/logistic-inference#lem-logistic-log-odds",
@@ -3450,7 +3878,8 @@
    "div": "lem-logistic-log-odds",
    "kind": "lem",
    "title": "The log-odds in a logistic regression model",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/logistic-inference#thm-deviance-drop",
@@ -3459,7 +3888,8 @@
    "div": "thm-deviance-drop",
    "kind": "thm",
    "title": "The drop in deviance is the likelihood ratio statistic",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "sds/logistic-inference#thm-irls-newton",
@@ -3468,7 +3898,8 @@
    "div": "thm-irls-newton",
    "kind": "thm",
    "title": "An IRLS step is a Newton-Raphson step and a Fisher scoring step",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/logistic-inference#thm-logistic-mle-distribution",
@@ -3477,7 +3908,8 @@
    "div": "thm-logistic-mle-distribution",
    "kind": "thm",
    "title": "Approximate distribution of the fitted coefficients",
-   "external": false
+   "external": false,
+   "position": 19
   },
   {
    "id": "sds/logistic-inference#thm-odds-multiplier",
@@ -3486,7 +3918,8 @@
    "div": "thm-odds-multiplier",
    "kind": "thm",
    "title": "A change in the predictors multiplies the odds by its odds multiplier",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/logistic-inference#thm-saturated-deviance",
@@ -3495,7 +3928,8 @@
    "div": "thm-saturated-deviance",
    "kind": "thm",
    "title": "The deviance relative to the saturated model, from grouped counts",
-   "external": false
+   "external": false,
+   "position": 17
   },
   {
    "id": "sds/logistic-inference#thm-saturated-mle",
@@ -3504,7 +3938,8 @@
    "div": "thm-saturated-mle",
    "kind": "thm",
    "title": "The saturated model fits each pattern's observed proportion",
-   "external": false
+   "external": false,
+   "position": 15
   },
   {
    "id": "sds/mcmc#def-acceptance-ratio",
@@ -3513,7 +3948,8 @@
    "div": "def-acceptance-ratio",
    "kind": "def",
    "title": "Acceptance ratio",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/mcmc#def-bayes-deviance",
@@ -3522,7 +3958,8 @@
    "div": "def-bayes-deviance",
    "kind": "def",
    "title": "Deviance of a parameter value",
-   "external": false
+   "external": false,
+   "position": 14
   },
   {
    "id": "sds/mcmc#def-burnin",
@@ -3531,7 +3968,8 @@
    "div": "def-burnin",
    "kind": "def",
    "title": "Burn-in",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "sds/mcmc#def-dic",
@@ -3540,7 +3978,8 @@
    "div": "def-dic",
    "kind": "def",
    "title": "Deviance information criterion",
-   "external": false
+   "external": false,
+   "position": 17
   },
   {
    "id": "sds/mcmc#def-effective-parameters",
@@ -3549,7 +3988,8 @@
    "div": "def-effective-parameters",
    "kind": "def",
    "title": "Effective number of parameters",
-   "external": false
+   "external": false,
+   "position": 16
   },
   {
    "id": "sds/mcmc#def-full-conditional",
@@ -3558,7 +3998,8 @@
    "div": "def-full-conditional",
    "kind": "def",
    "title": "Full conditional distribution",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "sds/mcmc#def-gibbs-sampler",
@@ -3567,7 +4008,8 @@
    "div": "def-gibbs-sampler",
    "kind": "def",
    "title": "Gibbs sampler",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "sds/mcmc#def-markov-chain",
@@ -3576,7 +4018,8 @@
    "div": "def-markov-chain",
    "kind": "def",
    "title": "Markov chain",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/mcmc#def-mcmc",
@@ -3585,7 +4028,8 @@
    "div": "def-mcmc",
    "kind": "def",
    "title": "Markov chain Monte Carlo",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/mcmc#def-mean-bayes-deviance",
@@ -3594,7 +4038,8 @@
    "div": "def-mean-bayes-deviance",
    "kind": "def",
    "title": "Posterior mean deviance",
-   "external": false
+   "external": false,
+   "position": 15
   },
   {
    "id": "sds/mcmc#def-mh",
@@ -3603,7 +4048,8 @@
    "div": "def-mh",
    "kind": "def",
    "title": "Metropolis--Hastings algorithm",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "sds/mcmc#def-monte-carlo-estimate",
@@ -3612,7 +4058,8 @@
    "div": "def-monte-carlo-estimate",
    "kind": "def",
    "title": "Monte Carlo estimate",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/mcmc#def-proposal-distribution",
@@ -3621,7 +4068,8 @@
    "div": "def-proposal-distribution",
    "kind": "def",
    "title": "Proposal distribution",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/mcmc#def-psrf",
@@ -3630,7 +4078,8 @@
    "div": "def-psrf",
    "kind": "def",
    "title": "Potential scale reduction factor",
-   "external": false
+   "external": false,
+   "position": 13
   },
   {
    "id": "sds/mcmc#def-stationary-distribution",
@@ -3639,7 +4088,8 @@
    "div": "def-stationary-distribution",
    "kind": "def",
    "title": "Stationary distribution",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/mcmc#def-symmetric-proposal",
@@ -3648,7 +4098,8 @@
    "div": "def-symmetric-proposal",
    "kind": "def",
    "title": "Symmetric proposal",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/mcmc#def-trace-plot",
@@ -3657,7 +4108,8 @@
    "div": "def-trace-plot",
    "kind": "def",
    "title": "Trace plot",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "sds/mcmc#thm-ar1-stationary",
@@ -3666,7 +4118,8 @@
    "div": "thm-ar1-stationary",
    "kind": "thm",
    "title": "Stationary distribution of the autoregressive chain",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/model-validation#def-adjusted-r-squared",
@@ -3675,7 +4128,8 @@
    "div": "def-adjusted-r-squared",
    "kind": "def",
    "title": "Adjusted coefficient of determination",
-   "external": false
+   "external": false,
+   "position": 79
   },
   {
    "id": "sds/model-validation#def-aic",
@@ -3684,7 +4138,8 @@
    "div": "def-aic",
    "kind": "def",
    "title": "Akaike information criterion (AIC)",
-   "external": false
+   "external": false,
+   "position": 81
   },
   {
    "id": "sds/model-validation#def-average-fit",
@@ -3693,7 +4148,8 @@
    "div": "def-average-fit",
    "kind": "def",
    "title": "Expected prediction",
-   "external": false
+   "external": false,
+   "position": 38
   },
   {
    "id": "sds/model-validation#def-bias-variance-tradeoff",
@@ -3702,7 +4158,8 @@
    "div": "def-bias-variance-tradeoff",
    "kind": "def",
    "title": "Bias--variance trade-off",
-   "external": false
+   "external": false,
+   "position": 46
   },
   {
    "id": "sds/model-validation#def-bic",
@@ -3711,7 +4168,8 @@
    "div": "def-bic",
    "kind": "def",
    "title": "Bayesian information criterion (BIC)",
-   "external": false
+   "external": false,
+   "position": 82
   },
   {
    "id": "sds/model-validation#def-covariate",
@@ -3720,7 +4178,8 @@
    "div": "def-covariate",
    "kind": "def",
    "title": "Covariate",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/model-validation#def-cross-product-matrix",
@@ -3729,7 +4188,8 @@
    "div": "def-cross-product-matrix",
    "kind": "def",
    "title": "Cross-product matrix (sum-of-squares and cross-products matrix)",
-   "external": false
+   "external": false,
+   "position": 69
   },
   {
    "id": "sds/model-validation#def-cv-choice",
@@ -3738,7 +4198,8 @@
    "div": "def-cv-choice",
    "kind": "def",
    "title": "Cross-validation choice procedure",
-   "external": false
+   "external": false,
+   "position": 73
   },
   {
    "id": "sds/model-validation#def-cv-estimate",
@@ -3747,7 +4208,8 @@
    "div": "def-cv-estimate",
    "kind": "def",
    "title": "Cross-validation estimate",
-   "external": false
+   "external": false,
+   "position": 63
   },
   {
    "id": "sds/model-validation#def-cv-estimate-indexed",
@@ -3756,7 +4218,8 @@
    "div": "def-cv-estimate-indexed",
    "kind": "def",
    "title": "Cross-validation estimate of a named procedure",
-   "external": false
+   "external": false,
+   "position": 72
   },
   {
    "id": "sds/model-validation#def-cv-se",
@@ -3765,7 +4228,8 @@
    "div": "def-cv-se",
    "kind": "def",
    "title": "Fold-based standard error",
-   "external": false
+   "external": false,
+   "position": 75
   },
   {
    "id": "sds/model-validation#def-cv-se-indexed",
@@ -3774,7 +4238,8 @@
    "div": "def-cv-se-indexed",
    "kind": "def",
    "title": "Fold-based standard error of a named procedure",
-   "external": false
+   "external": false,
+   "position": 77
   },
   {
    "id": "sds/model-validation#def-data-set",
@@ -3783,7 +4248,8 @@
    "div": "def-data-set",
    "kind": "def",
    "title": "Data set",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/model-validation#def-data-splits",
@@ -3792,7 +4258,8 @@
    "div": "def-data-splits",
    "kind": "def",
    "title": "Training/validation/test split",
-   "external": false
+   "external": false,
+   "position": 48
   },
   {
    "id": "sds/model-validation#def-design-vector",
@@ -3801,7 +4268,8 @@
    "div": "def-design-vector",
    "kind": "def",
    "title": "Design vector (model vector, regressor vector)",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "sds/model-validation#def-distribution-model",
@@ -3810,7 +4278,8 @@
    "div": "def-distribution-model",
    "kind": "def",
    "title": "Distribution model",
-   "external": false
+   "external": false,
+   "position": 32
   },
   {
    "id": "sds/model-validation#def-distribution-model-family",
@@ -3819,7 +4288,8 @@
    "div": "def-distribution-model-family",
    "kind": "def",
    "title": "Distribution model family",
-   "external": false
+   "external": false,
+   "position": 33
   },
   {
    "id": "sds/model-validation#def-empirical-risk",
@@ -3828,7 +4298,8 @@
    "div": "def-empirical-risk",
    "kind": "def",
    "title": "Empirical risk",
-   "external": false
+   "external": false,
+   "position": 25
   },
   {
    "id": "sds/model-validation#def-epe",
@@ -3837,7 +4308,8 @@
    "div": "def-epe",
    "kind": "def",
    "title": "Expected prediction error at a covariate value",
-   "external": false
+   "external": false,
+   "position": 36
   },
   {
    "id": "sds/model-validation#def-epl",
@@ -3846,7 +4318,8 @@
    "div": "def-epl",
    "kind": "def",
    "title": "Expected prediction loss at a covariate value",
-   "external": false
+   "external": false,
+   "position": 35
   },
   {
    "id": "sds/model-validation#def-error-rate",
@@ -3855,7 +4328,8 @@
    "div": "def-error-rate",
    "kind": "def",
    "title": "Error rate (misclassification rate)",
-   "external": false
+   "external": false,
+   "position": 55
   },
   {
    "id": "sds/model-validation#def-expected-generalization-error",
@@ -3864,7 +4338,8 @@
    "div": "def-expected-generalization-error",
    "kind": "def",
    "title": "Expected generalization error (expected prediction error, expected test error)",
-   "external": false
+   "external": false,
+   "position": 28
   },
   {
    "id": "sds/model-validation#def-feature",
@@ -3873,7 +4348,8 @@
    "div": "def-feature",
    "kind": "def",
    "title": "Feature",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "sds/model-validation#def-fitted-distribution-model",
@@ -3882,7 +4358,8 @@
    "div": "def-fitted-distribution-model",
    "kind": "def",
    "title": "Fitted distribution model",
-   "external": false
+   "external": false,
+   "position": 34
   },
   {
    "id": "sds/model-validation#def-fitted-model",
@@ -3891,7 +4368,8 @@
    "div": "def-fitted-model",
    "kind": "def",
    "title": "Fitted model",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "sds/model-validation#def-fitting-procedure",
@@ -3900,7 +4378,8 @@
    "div": "def-fitting-procedure",
    "kind": "def",
    "title": "Fitting procedure",
-   "external": false
+   "external": false,
+   "position": 14
   },
   {
    "id": "sds/model-validation#def-flexibility",
@@ -3909,7 +4388,8 @@
    "div": "def-flexibility",
    "kind": "def",
    "title": "Flexibility",
-   "external": false
+   "external": false,
+   "position": 45
   },
   {
    "id": "sds/model-validation#def-fold-assignment",
@@ -3918,7 +4398,8 @@
    "div": "def-fold-assignment",
    "kind": "def",
    "title": "Fold assignment",
-   "external": false
+   "external": false,
+   "position": 60
   },
   {
    "id": "sds/model-validation#def-fold-mse",
@@ -3927,7 +4408,8 @@
    "div": "def-fold-mse",
    "kind": "def",
    "title": "Fold mean squared error",
-   "external": false
+   "external": false,
+   "position": 65
   },
   {
    "id": "sds/model-validation#def-fold-mse-indexed",
@@ -3936,7 +4418,8 @@
    "div": "def-fold-mse-indexed",
    "kind": "def",
    "title": "Fold mean squared error of a named procedure",
-   "external": false
+   "external": false,
+   "position": 76
   },
   {
    "id": "sds/model-validation#def-fold-out-fitted-model",
@@ -3945,7 +4428,8 @@
    "div": "def-fold-out-fitted-model",
    "kind": "def",
    "title": "Fold-out fitted model",
-   "external": false
+   "external": false,
+   "position": 61
   },
   {
    "id": "sds/model-validation#def-fold-size",
@@ -3954,7 +4438,8 @@
    "div": "def-fold-size",
    "kind": "def",
    "title": "Fold size",
-   "external": false
+   "external": false,
+   "position": 59
   },
   {
    "id": "sds/model-validation#def-folds",
@@ -3963,7 +4448,8 @@
    "div": "def-folds",
    "kind": "def",
    "title": "Folds",
-   "external": false
+   "external": false,
+   "position": 58
   },
   {
    "id": "sds/model-validation#def-generalization-error",
@@ -3972,7 +4458,8 @@
    "div": "def-generalization-error",
    "kind": "def",
    "title": "Generalization error",
-   "external": false
+   "external": false,
+   "position": 22
   },
   {
    "id": "sds/model-validation#def-held-out-set",
@@ -3981,7 +4468,8 @@
    "div": "def-held-out-set",
    "kind": "def",
    "title": "Held-out set (hold-out set)",
-   "external": false
+   "external": false,
+   "position": 23
   },
   {
    "id": "sds/model-validation#def-input-matrix",
@@ -3990,7 +4478,8 @@
    "div": "def-input-matrix",
    "kind": "def",
    "title": "Input matrix",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/model-validation#def-irreducible-error",
@@ -3999,7 +4488,8 @@
    "div": "def-irreducible-error",
    "kind": "def",
    "title": "Residual variance",
-   "external": false
+   "external": false,
+   "position": 41
   },
   {
    "id": "sds/model-validation#def-kfold",
@@ -4008,7 +4498,8 @@
    "div": "def-kfold",
    "kind": "def",
    "title": "$\\nfolds$-fold cross-validation",
-   "external": false
+   "external": false,
+   "position": 62
   },
   {
    "id": "sds/model-validation#def-leverage",
@@ -4017,7 +4508,8 @@
    "div": "def-leverage",
    "kind": "def",
    "title": "Leverage",
-   "external": false
+   "external": false,
+   "position": 70
   },
   {
    "id": "sds/model-validation#def-loocv",
@@ -4026,7 +4518,8 @@
    "div": "def-loocv",
    "kind": "def",
    "title": "Leave-one-out cross-validation",
-   "external": false
+   "external": false,
+   "position": 66
   },
   {
    "id": "sds/model-validation#def-mallows-cp",
@@ -4035,7 +4528,8 @@
    "div": "def-mallows-cp",
    "kind": "def",
    "title": "Mallows' $C_p$",
-   "external": false
+   "external": false,
+   "position": 80
   },
   {
    "id": "sds/model-validation#def-mean-function",
@@ -4044,7 +4538,8 @@
    "div": "def-mean-function",
    "kind": "def",
    "title": "Mean function",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/model-validation#def-model-family",
@@ -4053,7 +4548,8 @@
    "div": "def-model-family",
    "kind": "def",
    "title": "Mean-function model family",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/model-validation#def-model-selection",
@@ -4062,7 +4558,8 @@
    "div": "def-model-selection",
    "kind": "def",
    "title": "Model selection",
-   "external": false
+   "external": false,
+   "position": 49
   },
   {
    "id": "sds/model-validation#def-nested-cv",
@@ -4071,7 +4568,8 @@
    "div": "def-nested-cv",
    "kind": "def",
    "title": "Nested cross-validation",
-   "external": false
+   "external": false,
+   "position": 74
   },
   {
    "id": "sds/model-validation#def-new-observation",
@@ -4080,7 +4578,8 @@
    "div": "def-new-observation",
    "kind": "def",
    "title": "New observation",
-   "external": false
+   "external": false,
+   "position": 17
   },
   {
    "id": "sds/model-validation#def-noise",
@@ -4089,7 +4588,8 @@
    "div": "def-noise",
    "kind": "def",
    "title": "Noise of an outcome conditional on covariates",
-   "external": false
+   "external": false,
+   "position": 19
   },
   {
    "id": "sds/model-validation#def-objective-function",
@@ -4098,7 +4598,8 @@
    "div": "def-objective-function",
    "kind": "def",
    "title": "Objective function",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/model-validation#def-observation-loss",
@@ -4107,7 +4608,8 @@
    "div": "def-observation-loss",
    "kind": "def",
    "title": "Loss of a fitted model on an observation",
-   "external": false
+   "external": false,
+   "position": 21
   },
   {
    "id": "sds/model-validation#def-one-se-rule",
@@ -4116,7 +4618,8 @@
    "div": "def-one-se-rule",
    "kind": "def",
    "title": "One-standard-error rule",
-   "external": false
+   "external": false,
+   "position": 78
   },
   {
    "id": "sds/model-validation#def-outcome-vector",
@@ -4125,7 +4628,8 @@
    "div": "def-outcome-vector",
    "kind": "def",
    "title": "Outcome vector",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/model-validation#def-overfitting",
@@ -4134,7 +4638,8 @@
    "div": "def-overfitting",
    "kind": "def",
    "title": "Overfitting",
-   "external": false
+   "external": false,
+   "position": 27
   },
   {
    "id": "sds/model-validation#def-prediction-bias",
@@ -4143,7 +4648,8 @@
    "div": "def-prediction-bias",
    "kind": "def",
    "title": "Bias of a prediction",
-   "external": false
+   "external": false,
+   "position": 39
   },
   {
    "id": "sds/model-validation#def-prediction-function-family",
@@ -4152,7 +4658,8 @@
    "div": "def-prediction-function-family",
    "kind": "def",
    "title": "Prediction function family (hypothesis class, hypothesis space)",
-   "external": false
+   "external": false,
+   "position": 16
   },
   {
    "id": "sds/model-validation#def-prediction-rmse",
@@ -4161,7 +4668,8 @@
    "div": "def-prediction-rmse",
    "kind": "def",
    "title": "Root mean squared error of predictions",
-   "external": false
+   "external": false,
+   "position": 24
   },
   {
    "id": "sds/model-validation#def-prediction-rule",
@@ -4170,7 +4678,8 @@
    "div": "def-prediction-rule",
    "kind": "def",
    "title": "Prediction rule <!-- prose-allow: prediction rule -->",
-   "external": false
+   "external": false,
+   "position": 13
   },
   {
    "id": "sds/model-validation#def-predictive-model",
@@ -4179,7 +4688,8 @@
    "div": "def-predictive-model",
    "kind": "def",
    "title": "Predictive model",
-   "external": false
+   "external": false,
+   "position": 18
   },
   {
    "id": "sds/model-validation#def-preprocessing",
@@ -4188,7 +4698,8 @@
    "div": "def-preprocessing",
    "kind": "def",
    "title": "Preprocessing",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "sds/model-validation#def-random-seed",
@@ -4197,7 +4708,8 @@
    "div": "def-random-seed",
    "kind": "def",
    "title": "Random seed",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/model-validation#def-term-vector",
@@ -4206,7 +4718,8 @@
    "div": "def-term-vector",
    "kind": "def",
    "title": "Term vector",
-   "external": false
+   "external": false,
+   "position": 68
   },
   {
    "id": "sds/model-validation#def-test-error",
@@ -4215,7 +4728,8 @@
    "div": "def-test-error",
    "kind": "def",
    "title": "Test error",
-   "external": false
+   "external": false,
+   "position": 54
   },
   {
    "id": "sds/model-validation#def-test-error-rate",
@@ -4224,7 +4738,8 @@
    "div": "def-test-error-rate",
    "kind": "def",
    "title": "Test error rate",
-   "external": false
+   "external": false,
+   "position": 57
   },
   {
    "id": "sds/model-validation#def-test-set",
@@ -4233,7 +4748,8 @@
    "div": "def-test-set",
    "kind": "def",
    "title": "Test set",
-   "external": false
+   "external": false,
+   "position": 53
   },
   {
    "id": "sds/model-validation#def-training-error-rate",
@@ -4242,7 +4758,8 @@
    "div": "def-training-error-rate",
    "kind": "def",
    "title": "Training error rate",
-   "external": false
+   "external": false,
+   "position": 56
   },
   {
    "id": "sds/model-validation#def-training-mse",
@@ -4251,7 +4768,8 @@
    "div": "def-training-mse",
    "kind": "def",
    "title": "Training error",
-   "external": false
+   "external": false,
+   "position": 26
   },
   {
    "id": "sds/model-validation#def-training-set",
@@ -4260,7 +4778,8 @@
    "div": "def-training-set",
    "kind": "def",
    "title": "Training set",
-   "external": false
+   "external": false,
+   "position": 15
   },
   {
    "id": "sds/model-validation#def-tuning-parameter",
@@ -4269,7 +4788,8 @@
    "div": "def-tuning-parameter",
    "kind": "def",
    "title": "Tuning parameter",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "sds/model-validation#def-validation-choice",
@@ -4278,7 +4798,8 @@
    "div": "def-validation-choice",
    "kind": "def",
    "title": "Validation choice",
-   "external": false
+   "external": false,
+   "position": 52
   },
   {
    "id": "sds/model-validation#def-validation-error",
@@ -4287,7 +4808,8 @@
    "div": "def-validation-error",
    "kind": "def",
    "title": "Validation error",
-   "external": false
+   "external": false,
+   "position": 51
   },
   {
    "id": "sds/model-validation#def-validation-set",
@@ -4296,7 +4818,8 @@
    "div": "def-validation-set",
    "kind": "def",
    "title": "Validation set",
-   "external": false
+   "external": false,
+   "position": 50
   },
   {
    "id": "sds/model-validation#lem-loocv-not-random",
@@ -4305,7 +4828,8 @@
    "div": "lem-loocv-not-random",
    "kind": "lem",
    "title": "Leave-one-out cross-validation does not depend on the fold assignment",
-   "external": false
+   "external": false,
+   "position": 67
   },
   {
    "id": "sds/model-validation#thm-cv-estimate-by-fold",
@@ -4314,7 +4838,8 @@
    "div": "thm-cv-estimate-by-fold",
    "kind": "thm",
    "title": "The cross-validation estimate, fold by fold",
-   "external": false
+   "external": false,
+   "position": 64
   },
   {
    "id": "sds/model-validation#thm-epe-decomposition",
@@ -4323,7 +4848,8 @@
    "div": "thm-epe-decomposition",
    "kind": "thm",
    "title": "Bias, variance and noise",
-   "external": false
+   "external": false,
+   "position": 44
   },
   {
    "id": "sds/model-validation#thm-epe-split-noise",
@@ -4332,7 +4858,8 @@
    "div": "thm-epe-split-noise",
    "kind": "thm",
    "title": "The pMSE of a prediction is the pMSE of the mean estimate plus the noise variance",
-   "external": false
+   "external": false,
+   "position": 43
   },
   {
    "id": "sds/model-validation#thm-expected-error-epe",
@@ -4341,7 +4868,8 @@
    "div": "thm-expected-error-epe",
    "kind": "thm",
    "title": "The expected generalization error averages the loss at each covariate value",
-   "external": false
+   "external": false,
+   "position": 37
   },
   {
    "id": "sds/model-validation#thm-held-out-unbiased",
@@ -4350,7 +4878,8 @@
    "div": "thm-held-out-unbiased",
    "kind": "thm",
    "title": "The held-out sample mean loss estimates the generalization error",
-   "external": false
+   "external": false,
+   "position": 47
   },
   {
    "id": "sds/model-validation#thm-loocv-shortcut",
@@ -4359,7 +4888,8 @@
    "div": "thm-loocv-shortcut",
    "kind": "thm",
    "title": "Leave-one-out cross-validation for least squares",
-   "external": false
+   "external": false,
+   "position": 71
   },
   {
    "id": "sds/model-validation#thm-noise-mean-zero",
@@ -4368,7 +4898,8 @@
    "div": "thm-noise-mean-zero",
    "kind": "thm",
    "title": "The noise has population mean zero",
-   "external": false
+   "external": false,
+   "position": 20
   },
   {
    "id": "sds/model-validation#thm-prediction-bias-average-fit",
@@ -4377,7 +4908,8 @@
    "div": "thm-prediction-bias-average-fit",
    "kind": "thm",
    "title": "The bias as the expected prediction minus the mean function",
-   "external": false
+   "external": false,
+   "position": 40
   },
   {
    "id": "sds/model-validation#thm-residual-variance-more-covariates",
@@ -4386,7 +4918,8 @@
    "div": "thm-residual-variance-more-covariates",
    "kind": "thm",
    "title": "A further covariate cannot raise the average residual variance",
-   "external": false
+   "external": false,
+   "position": 42
   },
   {
    "id": "sds/multiple-testing#def-adjusted-p-value",
@@ -4395,7 +4928,8 @@
    "div": "def-adjusted-p-value",
    "kind": "def",
    "title": "Adjusted p-value",
-   "external": false
+   "external": false,
+   "position": 21
   },
   {
    "id": "sds/multiple-testing#def-bh",
@@ -4404,7 +4938,8 @@
    "div": "def-bh",
    "kind": "def",
    "title": "Benjamini--Hochberg procedure",
-   "external": false
+   "external": false,
+   "position": 19
   },
   {
    "id": "sds/multiple-testing#def-bh-cutoff",
@@ -4413,7 +4948,8 @@
    "div": "def-bh-cutoff",
    "kind": "def",
    "title": "Benjamini--Hochberg cutoff rank",
-   "external": false
+   "external": false,
+   "position": 18
   },
   {
    "id": "sds/multiple-testing#def-bonferroni",
@@ -4422,7 +4958,8 @@
    "div": "def-bonferroni",
    "kind": "def",
    "title": "Bonferroni correction",
-   "external": false
+   "external": false,
+   "position": 9
   },
   {
    "id": "sds/multiple-testing#def-fdp",
@@ -4431,7 +4968,8 @@
    "div": "def-fdp",
    "kind": "def",
    "title": "False discovery proportion",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/multiple-testing#def-fdr",
@@ -4440,7 +4978,8 @@
    "div": "def-fdr",
    "kind": "def",
    "title": "False discovery rate",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/multiple-testing#def-fdr-control",
@@ -4449,7 +4988,8 @@
    "div": "def-fdr-control",
    "kind": "def",
    "title": "Controlling the false discovery rate",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/multiple-testing#def-fwer",
@@ -4458,7 +4998,8 @@
    "div": "def-fwer",
    "kind": "def",
    "title": "Family-wise error rate",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/multiple-testing#def-fwer-control",
@@ -4467,7 +5008,8 @@
    "div": "def-fwer-control",
    "kind": "def",
    "title": "Controlling the family-wise error rate",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/multiple-testing#def-holm",
@@ -4476,7 +5018,8 @@
    "div": "def-holm",
    "kind": "def",
    "title": "Holm's step-down procedure",
-   "external": false
+   "external": false,
+   "position": 15
   },
   {
    "id": "sds/multiple-testing#def-holm-cutoff",
@@ -4485,7 +5028,8 @@
    "div": "def-holm-cutoff",
    "kind": "def",
    "title": "Holm cutoff rank",
-   "external": false
+   "external": false,
+   "position": 14
   },
   {
    "id": "sds/multiple-testing#def-rejection-counts",
@@ -4494,7 +5038,8 @@
    "div": "def-rejection-counts",
    "kind": "def",
    "title": "Outcome counts of a family of tests",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/multiple-testing#def-valid-p-value",
@@ -4503,7 +5048,8 @@
    "div": "def-valid-p-value",
    "kind": "def",
    "title": "Valid p-value",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "sds/multiple-testing#lem-bonferroni-false-positive-prob",
@@ -4512,7 +5058,8 @@
    "div": "lem-bonferroni-false-positive-prob",
    "kind": "lem",
    "title": "Probability of a false positive under the Bonferroni correction",
-   "external": false
+   "external": false,
+   "position": 12
   },
   {
    "id": "sds/multiple-testing#lem-holm-threshold",
@@ -4521,7 +5068,8 @@
    "div": "lem-holm-threshold",
    "kind": "lem",
    "title": "A rejected true null hypothesis has a small p-value under Holm's procedure",
-   "external": false
+   "external": false,
+   "position": 16
   },
   {
    "id": "sds/multiple-testing#lem-indicator-union",
@@ -4530,7 +5078,8 @@
    "div": "lem-indicator-union",
    "kind": "lem",
    "title": "The indicator of a union is at most the sum of the indicators",
-   "external": false
+   "external": false,
+   "position": 10
   },
   {
    "id": "sds/multiple-testing#lem-no-rejection-prob",
@@ -4539,7 +5088,8 @@
    "div": "lem-no-rejection-prob",
    "kind": "lem",
    "title": "Probability that no test rejects",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/multiple-testing#thm-bh-fdr",
@@ -4548,7 +5098,8 @@
    "div": "thm-bh-fdr",
    "kind": "thm",
    "title": "The BH procedure controls the FDR under independence",
-   "external": false
+   "external": false,
+   "position": 20
   },
   {
    "id": "sds/multiple-testing#thm-bonferroni-fwer",
@@ -4557,7 +5108,8 @@
    "div": "thm-bonferroni-fwer",
    "kind": "thm",
    "title": "The Bonferroni correction controls the FWER",
-   "external": false
+   "external": false,
+   "position": 13
   },
   {
    "id": "sds/multiple-testing#thm-false-positive-prob",
@@ -4566,7 +5118,8 @@
    "div": "thm-false-positive-prob",
    "kind": "thm",
    "title": "Probability of at least one false positive",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/multiple-testing#thm-holm-fwer",
@@ -4575,7 +5128,8 @@
    "div": "thm-holm-fwer",
    "kind": "thm",
    "title": "Holm's procedure controls the FWER",
-   "external": false
+   "external": false,
+   "position": 17
   },
   {
    "id": "sds/multiple-testing#thm-union-bound",
@@ -4584,7 +5138,8 @@
    "div": "thm-union-bound",
    "kind": "thm",
    "title": "Union bound",
-   "external": false
+   "external": false,
+   "position": 11
   },
   {
    "id": "sds/nonparametric-models#def-empirical-cdf",
@@ -4593,7 +5148,8 @@
    "div": "def-empirical-cdf",
    "kind": "def",
    "title": "Empirical CDF",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/nonparametric-models#def-empirical-distribution",
@@ -4602,7 +5158,8 @@
    "div": "def-empirical-distribution",
    "kind": "def",
    "title": "Empirical distribution",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/nonparametric-models#def-order-statistics",
@@ -4611,7 +5168,8 @@
    "div": "def-order-statistics",
    "kind": "def",
    "title": "Order statistics",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/nonparametric-models#def-sample-p-quantile",
@@ -4620,7 +5178,8 @@
    "div": "def-sample-p-quantile",
    "kind": "def",
    "title": "Sample $p$ quantile (sample $100p$th percentile)",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/nonparametric-models#def-sample-quantile",
@@ -4629,7 +5188,8 @@
    "div": "def-sample-quantile",
    "kind": "def",
    "title": "Sample quantile function (empirical quantile function)",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/nonparametric-models#thm-sample-quantile-order-statistics",
@@ -4638,7 +5198,8 @@
    "div": "thm-sample-quantile-order-statistics",
    "kind": "thm",
    "title": "Order-statistics form of the sample quantile",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/permutation-tests#def-exchangeable",
@@ -4647,7 +5208,8 @@
    "div": "def-exchangeable",
    "kind": "def",
    "title": "Exchangeable random variables",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/permutation-tests#def-monte-carlo-p-value",
@@ -4656,7 +5218,8 @@
    "div": "def-monte-carlo-p-value",
    "kind": "def",
    "title": "Monte Carlo permutation p-value",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/permutation-tests#def-permutation-distribution",
@@ -4665,7 +5228,8 @@
    "div": "def-permutation-distribution",
    "kind": "def",
    "title": "Permutation distribution",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/permutation-tests#def-permutation-p-value",
@@ -4674,7 +5238,8 @@
    "div": "def-permutation-p-value",
    "kind": "def",
    "title": "Permutation p-value",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/permutation-tests#lem-relabeling-count",
@@ -4683,7 +5248,8 @@
    "div": "lem-relabeling-count",
    "kind": "lem",
    "title": "Relabeling the data permutes the relabelings",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/permutation-tests#lem-top-k-count",
@@ -4692,7 +5258,8 @@
    "div": "lem-top-k-count",
    "kind": "lem",
    "title": "At most $k$ values have $k$ or fewer values at least as large",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/permutation-tests#thm-monte-carlo-p-valid",
@@ -4701,7 +5268,8 @@
    "div": "thm-monte-carlo-p-valid",
    "kind": "thm",
    "title": "The Monte Carlo permutation p-value is valid",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/permutation-tests#thm-permutation-p-valid",
@@ -4710,7 +5278,8 @@
    "div": "thm-permutation-p-valid",
    "kind": "thm",
    "title": "The permutation p-value is valid",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/poisson-regression#def-poisson-regression",
@@ -4719,7 +5288,8 @@
    "div": "def-poisson-regression",
    "kind": "def",
    "title": "Poisson regression model",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/poisson-regression#def-rate-ratio",
@@ -4728,7 +5298,8 @@
    "div": "def-rate-ratio",
    "kind": "def",
    "title": "Rate ratio",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/poisson-regression#thm-poisson-rate-ratio",
@@ -4737,7 +5308,8 @@
    "div": "thm-poisson-rate-ratio",
    "kind": "thm",
    "title": "Rate ratios in Poisson regression",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/prediction#cor-residual-prediction-error",
@@ -4746,7 +5318,8 @@
    "div": "cor-residual-prediction-error",
    "kind": "cor",
    "title": "The residual is the negative of the prediction error",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/prediction#def-fitted-value",
@@ -4755,7 +5328,8 @@
    "div": "def-fitted-value",
    "kind": "def",
    "title": "Fitted value",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/prediction#def-prediction",
@@ -4764,7 +5338,8 @@
    "div": "def-prediction",
    "kind": "def",
    "title": "Prediction (predicted value)",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/prediction#def-prediction-error",
@@ -4773,7 +5348,8 @@
    "div": "def-prediction-error",
    "kind": "def",
    "title": "Prediction error",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/prediction#def-prediction-mse",
@@ -4782,7 +5358,8 @@
    "div": "def-prediction-mse",
    "kind": "def",
    "title": "Mean squared error of predictions",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/prediction#def-residual",
@@ -4791,7 +5368,8 @@
    "div": "def-residual",
    "kind": "def",
    "title": "Residual",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/prediction#def-squared-prediction-error",
@@ -4800,7 +5378,8 @@
    "div": "def-squared-prediction-error",
    "kind": "def",
    "title": "Squared prediction error",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/prediction#thm-prediction-error-residual",
@@ -4809,7 +5388,8 @@
    "div": "thm-prediction-error-residual",
    "kind": "thm",
    "title": "Prediction error is the negative of the residual",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/simulation-studies#def-data-generating-process",
@@ -4818,7 +5398,8 @@
    "div": "def-data-generating-process",
    "kind": "def",
    "title": "Data-generating process",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/simulation-studies#def-monte-carlo-standard-error",
@@ -4827,7 +5408,8 @@
    "div": "def-monte-carlo-standard-error",
    "kind": "def",
    "title": "Monte Carlo standard error",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/simulation-studies#def-replication",
@@ -4836,7 +5418,8 @@
    "div": "def-replication",
    "kind": "def",
    "title": "Replication",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/simulation-studies#def-seed",
@@ -4845,7 +5428,8 @@
    "div": "def-seed",
    "kind": "def",
    "title": "Seed",
-   "external": false
+   "external": false,
+   "position": 8
   },
   {
    "id": "sds/simulation-studies#def-simulation-bias-estimate",
@@ -4854,7 +5438,8 @@
    "div": "def-simulation-bias-estimate",
    "kind": "def",
    "title": "Simulation estimate of the bias",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/simulation-studies#def-simulation-estimate",
@@ -4863,7 +5448,8 @@
    "div": "def-simulation-estimate",
    "kind": "def",
    "title": "Simulation estimate",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/simulation-studies#def-simulation-mse-estimate",
@@ -4872,7 +5458,8 @@
    "div": "def-simulation-mse-estimate",
    "kind": "def",
    "title": "Simulation estimate of the mean squared error",
-   "external": false
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/simulation-studies#def-simulation-study",
@@ -4881,7 +5468,8 @@
    "div": "def-simulation-study",
    "kind": "def",
    "title": "Simulation study",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/simulation-studies#thm-monte-carlo-se",
@@ -4890,7 +5478,8 @@
    "div": "thm-monte-carlo-se",
    "kind": "thm",
    "title": "Monte Carlo standard error of a simulation estimate",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/sufficiency#def-rao-blackwellized",
@@ -4899,7 +5488,8 @@
    "div": "def-rao-blackwellized",
    "kind": "def",
    "title": "Rao--Blackwellized estimator",
-   "external": false
+   "external": false,
+   "position": 3
   },
   {
    "id": "sds/sufficiency#def-statistic",
@@ -4908,7 +5498,8 @@
    "div": "def-statistic",
    "kind": "def",
    "title": "Statistic",
-   "external": false
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/sufficiency#def-sufficient",
@@ -4917,7 +5508,8 @@
    "div": "def-sufficient",
    "kind": "def",
    "title": "Sufficient statistic",
-   "external": false
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/sufficiency#lem-poisson-zero-rb",
@@ -4926,7 +5518,8 @@
    "div": "lem-poisson-zero-rb",
    "kind": "lem",
    "title": "Conditional probability of a zero given the Poisson sum",
-   "external": false
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/sufficiency#lem-rb-statistic",
@@ -4935,7 +5528,8 @@
    "div": "lem-rb-statistic",
    "kind": "lem",
    "title": "The Rao--Blackwellized estimator is a statistic",
-   "external": false
+   "external": false,
+   "position": 4
   },
   {
    "id": "sds/sufficiency#thm-factorization",
@@ -4944,7 +5538,8 @@
    "div": "thm-factorization",
    "kind": "thm",
    "title": "Factorization theorem",
-   "external": false
+   "external": false,
+   "position": 2
   },
   {
    "id": "sds/sufficiency#thm-rao-blackwell",
@@ -4953,7 +5548,8 @@
    "div": "thm-rao-blackwell",
    "kind": "thm",
    "title": "Rao--Blackwell theorem",
-   "external": false
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/sufficiency#thm-rb-unbiased",
@@ -4962,7 +5558,8 @@
    "div": "thm-rb-unbiased",
    "kind": "thm",
    "title": "Rao--Blackwellizing preserves unbiasedness",
-   "external": false
+   "external": false,
+   "position": 5
   }
  ],
  "edges": [
