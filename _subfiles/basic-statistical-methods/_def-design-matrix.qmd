@@ -20,7 +20,7 @@ $$
 $$ {#eq-design-matrix}
 
 The entries can be [covariates](model-validation.qmd#def-covariate), a $1$ for the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term),
-$0/1$ columns for categories,
+$0/1$ [columns](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-column) for categories,
 or [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of covariates, such as $\predvar^2$.
 
 Source: @wikipedia_design_matrix; @dobson4e [Section 2.4].

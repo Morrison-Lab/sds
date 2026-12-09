@@ -3,8 +3,8 @@
 
 <!-- no-figure: an identity between matrix products -->
 
-For a [design matrix](#def-design-matrix) $\mX$, the product $\mX\vcoef$ stacks the values $\tp{\vxi}\vcoef$ of all $n$ [observations](exploratory-descriptive.qmd#def-observation) into one $n \times 1$ vector.
-The two sums in @thm-ols-slr-vector are products with $\mX$:
+For a [design matrix](#def-design-matrix) $\mX$, the [product](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matvec-mult) $\mX\vcoef$ stacks the values $\tp{\vxi}\vcoef$ of all $n$ [observations](exploratory-descriptive.qmd#def-observation) into one $n \times 1$ [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-column-vector).
+The two [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in @thm-ols-slr-vector are products with $\mX$:
 
 $$
 \begin{aligned}

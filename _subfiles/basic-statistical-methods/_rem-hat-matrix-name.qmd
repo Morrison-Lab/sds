@@ -17,7 +17,7 @@ $$
 \end{aligned}
 $$ {#eq-hat-matrix-fitted}
 
-Multiplying by $\matr{H}$ "puts a hat" on $\voutvar$,
+[Multiplying](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matvec-mult) by $\matr{H}$ "puts a hat" on $\voutvar$,
 which is where the name comes from.
 In @exm-hat-matrix, $\matr{H}$ puts a hat on $\voutvar$
 by replacing each [outcome](model-validation.qmd#def-outcome-vector) with the [sample mean](exploratory-descriptive.qmd#def-sample-mean).
