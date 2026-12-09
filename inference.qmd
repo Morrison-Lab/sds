@@ -43,6 +43,10 @@ wcgs <- rmb::wcgs |> haven::as_factor()
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/inference/_rem-null-hypothesis-name.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/inference/_def-alternative-hypothesis.qmd >}}
 
 {{< slidebreak >}}
@@ -72,6 +76,10 @@ wcgs <- rmb::wcgs |> haven::as_factor()
 {{< slidebreak >}}
 
 {{< include sds/_subfiles/inference/_def-statistically-significant.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/inference/_rem-statistically-significant-name.qmd >}}
 
 {{< slidebreak >}}
 
