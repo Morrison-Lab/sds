@@ -6,7 +6,7 @@ it need not say that an effect is zero or absent.
 For example, $H_0: \param = \param_0$ is a null hypothesis for any value $\param_0$,
 not only for $\param_0 = 0$.
 Many null hypotheses do say that an effect is zero,
-which makes the name easy to misread.
+so a reader who meets "null" next to "no effect" can take the two to be the same thing.
 @fisher1935design called this hypothesis the "null hypothesis",
 and wrote that it "is never proved or established, but is possibly disproved, in the course of experimentation".
 :::

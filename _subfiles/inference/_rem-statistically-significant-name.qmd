@@ -9,5 +9,5 @@ a tiny effect can give a small [p-value](#def-p-value) in a large [sample](explo
 and a large effect can give a large p-value in a small sample.
 The American Statistical Association's statement on p-values puts it directly:
 "A p-value, or statistical significance, does not measure the size of an effect or the importance of a result" [@wasserstein2016asa, p. 132].
-[Interpretation of negative findings](#interpretation-of-negative-findings), later on this page, gives an example.
+The [Interpretation of negative findings](#interpretation-of-negative-findings) section, later on this page, gives an example.
 :::
