@@ -342,11 +342,19 @@ The login for the video site is posted
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/basic-statistical-methods/_rem-design-matrix-products.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/basic-statistical-methods/_def-hat-matrix.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include sds/_subfiles/basic-statistical-methods/_exm-hat-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_rem-hat-matrix-name.qmd >}}
 
 {{< slidebreak >}}
 
