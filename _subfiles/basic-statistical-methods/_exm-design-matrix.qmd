@@ -1,0 +1,16 @@
+::: {#exm-design-matrix}
+#### The design matrix of a simple linear regression
+
+<!-- no-figure: a matrix of the three covariate values -->
+
+In [simple linear regression](#def-slr) with [covariate](model-validation.qmd#def-covariate) values $\predvar_1 = 1$, $\predvar_2 = 2$ and $\predvar_3 = 3$,
+each [covariate vector](#def-slr-covariate-vector) is $\vxi = (1, \predvar_\iobs)$,
+so the [design matrix](#def-design-matrix) is
+
+$$
+\mX = \begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix}.
+$$ {#eq-design-matrix-slr}
+
+Its first column of 1s corresponds to the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term),
+and its second column holds the covariate values.
+:::
