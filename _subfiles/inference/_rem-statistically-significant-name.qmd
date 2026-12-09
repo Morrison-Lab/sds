@@ -4,7 +4,7 @@
 In "[statistically significant](#def-statistically-significant)", "significant" means that the data signify, <!-- check-term-links: allow: "means" is a verb here, and "data" is the plain word, whose definition (data set) is on a later page -->
 that is, give evidence, <!-- check-term-links: allow: the plain word, not the marginal-likelihood alias "evidence" -->
 that the [null hypothesis](#def-null-hypothesis) is false at the chosen [significance level](#def-significance-level).
-It does not mean that the effect is large or important:
+It does not mean that the effect is large or important: <!-- check-term-links: allow: "mean" is a verb here, not the average -->
 a tiny effect can give a small [p-value](#def-p-value) in a large [sample](exploratory-descriptive.qmd#def-sample),
 and a large effect can give a large p-value in a small sample.
 The American Statistical Association's statement on p-values puts it directly:
