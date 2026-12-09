@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 11:06:22 (PST)
+Last modified: 2026-12-09 15:40:51 (PST)
 
 This page reviews two ways to relate two continuous variables: correlation coefficients, with tests of whether they differ from zero, and simple linear regression. It uses the $t$ reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
@@ -1752,14 +1752,14 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 >
 > **Definition 18 (Hat matrix)** For an $n \times q$ [design matrix](#def-design-matrix) $\mathbf{X}$ with [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) $q$, the **hat matrix** is the [projection matrix onto the column space](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-column-space-projector) of $\mathbf{X}$:
 >
-> $$\underbrace{\mathbf{H}_{\mathbf{X}}}_{n \times n}
+> $$\underbrace{{\mathbf{H}}_{\mathbf{X}}}_{n \times n}
 > \stackrel{\text{def}}{=}
 > \underbrace{\mathbf{X}}_{n \times q}
 > \underbrace{{\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}}_{q \times q}
 > \underbrace{{\mathbf{X}}^{\top}}_{q \times n}.
 > \tag{7}$$
 >
-> When the design matrix is clear from context, $\mathbf{H}$ denotes $\mathbf{H}_{\mathbf{X}}$.
+> When the design matrix is clear from context, $\mathbf{H}$ denotes ${\mathbf{H}}_{\mathbf{X}}$.
 >
 > Source: Wikipedia contributors [\[15\]](#ref-wikipedia_projection_matrix).
 
@@ -1772,7 +1772,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > $$\begin{aligned}
 > \mathbf{H}
 > &= \begin{bmatrix} 1 \\ 1 \end{bmatrix} \cdot\frac{1}{2} \cdot\begin{bmatrix} 1 & 1 \end{bmatrix}
-> && \text{(definition of } \mathbf{H} \text{)}
+> && \text{(definition of } \mathbf{H}\text{)}
 > \\
 > &= \begin{bmatrix} 0.5 & 0.5 \\ 0.5 & 0.5 \end{bmatrix}.
 > && \text{(multiply the matrices)}
@@ -1793,7 +1793,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > && \text{(substitute } {\mathbf{X}}^{\top}\mathbf{X}\text{ for } A \text{ and } {\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\text{ for } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \text{)}
 > \\
 > &= \mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
-> && \text{(definition of } \mathbf{H} \text{)}.
+> && \text{(definition of } \mathbf{H}\text{)}.
 > \end{aligned}
 > \tag{9}$$
 >
@@ -1814,16 +1814,16 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 
 > **NOTE:**
 >
-> **Theorem 8 (Hat matrix times a vector is its orthogonal projection onto the column space)** If $\mathbf{X}$ is an $n \times q$ [design matrix](#def-design-matrix) with [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) $q$, then for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^n$, $\mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is the [orthogonal projection](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-orthogonal-projection) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto the [column space](https://morrison-lab.github.io/mds/linear-algebra-column-null-space.html#def-column-space) $\mathcal{C}(\mathbf{X})$:
+> **Theorem 8 (Hat matrix times a vector is its orthogonal projection onto the column space)** If $\mathbf{X}$ is an $n \times q$ [design matrix](#def-design-matrix) with [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) $q$, then for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^n$, $\mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is the [orthogonal projection](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-orthogonal-projection) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto the [column space](https://morrison-lab.github.io/mds/linear-algebra-column-null-space.html#def-column-space) $\mathcal{C}(\mathbf{X})$:
 >
-> $$\mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathcal{C}(\mathbf{X})
+> $$\mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathcal{C}(\mathbf{X})
 > \quad \text{and} \quad
-> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathcal{C}(\mathbf{X})^\perp.
+> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathcal{C}(\mathbf{X})^\perp.
 > \tag{11}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Equation 7](#eq-hat-matrix), $\mathbf{H}$ is the [projection matrix onto the column space](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-column-space-projector) of $\mathbf{X}$, so $\mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is [the orthogonal projection of](https://morrison-lab.github.io/mds/linear-algebra-projections.html#thm-column-space-projector-projects) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{C}(\mathbf{X})$.
+> *Proof*. By [Equation 7](#eq-hat-matrix), $\mathbf{H}$ is the [projection matrix onto the column space](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-column-space-projector) of $\mathbf{X}$, so $\mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is [the orthogonal projection of](https://morrison-lab.github.io/mds/linear-algebra-projections.html#thm-column-space-projector-projects) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{C}(\mathbf{X})$.
 
 ## 3.4 Fitting a simple linear regression in R
 
