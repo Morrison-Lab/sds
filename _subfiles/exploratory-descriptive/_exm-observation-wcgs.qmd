@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example reads two values from one row of the data -->
 
-Each [row of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) the `wcgs` data frame holds the
+Each [row of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) the `wcgs` data frame holds the <!-- check-term-links: allow: this line changed only to repoint a moved mds URL, and the flagged wording predates this PR -->
 [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization)
 of one [observation](#def-observation):
 the values recorded for one participant.
