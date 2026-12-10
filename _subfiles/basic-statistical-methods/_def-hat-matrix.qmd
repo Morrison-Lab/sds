@@ -6,12 +6,15 @@ with [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def
 the **hat matrix** is the [projection matrix onto the column space](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-column-space-projector) of $\mX$:
 
 $$
-\underbrace{\matr{H}}_{n \times n}
+\underbrace{\hatmatof{\mX}}_{n \times n}
 \eqdef
 \underbrace{\mX}_{n \times q}
 \underbrace{\inv{\tp{\mX}\mX}}_{q \times q}
 \underbrace{\tp{\mX}}_{q \times n}.
 $$ {#eq-hat-matrix}
+
+When the design matrix is clear from context,
+$\hatmat$ denotes $\hatmatof{\mX}$.
 
 Source: @wikipedia_projection_matrix.
 :::
