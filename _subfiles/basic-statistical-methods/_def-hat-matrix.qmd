@@ -2,8 +2,8 @@
 #### Hat matrix
 
 For an $n \times q$ [design matrix](#def-design-matrix) $\mX$
-with [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) $q$,
-the **hat matrix** is the [projection matrix onto the column space](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-column-space-projector) of $\mX$:
+with [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) $q$,
+the **hat matrix** is the [projection matrix onto the column space](https://morrison-lab.github.io/lads/linear-algebra-projections.html#def-column-space-projector) of $\mX$:
 
 $$
 \underbrace{\hatmatof{\mX}}_{n \times n}

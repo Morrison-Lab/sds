@@ -6,8 +6,8 @@
 In a regression model with $n$ [observations](exploratory-descriptive.qmd#def-observation),
 whose observation $i$ has [covariate vector](#def-slr-covariate-vector) $\vxi$ with $q$ entries,
 the **design matrix** (or **model matrix**) $\mX$
-is the $n \times q$ [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix)
-whose $i$-th [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) is $\tp{\vxi}$:
+is the $n \times q$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix)
+whose $i$-th [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) is $\tp{\vxi}$:
 
 $$
 \mX
@@ -20,7 +20,7 @@ $$
 $$ {#eq-design-matrix}
 
 The entries can be [covariates](model-validation.qmd#def-covariate), a $1$ for the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term),
-$0/1$ [columns](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-column) for categories,
+$0/1$ [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) for categories,
 or [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of covariates, such as $\predvar^2$.
 
 Source: @wikipedia_design_matrix; @dobson4e [Section 2.4].

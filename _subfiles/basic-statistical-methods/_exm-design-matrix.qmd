@@ -11,6 +11,6 @@ $$
 \mX = \begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix}.
 $$ {#eq-design-matrix-slr}
 
-Its first [column](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-column), all 1s, corresponds to the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term),
+Its first [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column), all 1s, corresponds to the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term),
 and its second column holds the covariate values.
 :::
