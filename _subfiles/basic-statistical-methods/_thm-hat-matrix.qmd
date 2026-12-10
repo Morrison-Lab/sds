@@ -2,9 +2,9 @@
 #### Hat matrix is an orthogonal projection matrix
 
 If $\mX$ is an $n \times q$ [design matrix](#def-design-matrix)
-with [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) $q$,
+with [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) $q$,
 then the [hat matrix](#def-hat-matrix) $\hatmat$
-is an [orthogonal projection matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-projection-matrix):
+is an [orthogonal projection matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-projection-matrix):
 
 $$
 \tp{\hatmat} = \hatmat
@@ -14,6 +14,6 @@ $$ {#eq-hat-matrix-projection}
 :::
 
 ::: proof
-By @eq-hat-matrix, $\hatmat$ is the [projection matrix onto the column space](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-column-space-projector) of $\mX$,
-which is [an orthogonal projection matrix](https://morrison-lab.github.io/mds/linear-algebra-projections.html#thm-column-space-projector).
+By @eq-hat-matrix, $\hatmat$ is the [projection matrix onto the column space](https://morrison-lab.github.io/lads/linear-algebra-projections.html#def-column-space-projector) of $\mX$,
+which is [an orthogonal projection matrix](https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-column-space-projector).
 :::

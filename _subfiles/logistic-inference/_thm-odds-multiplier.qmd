@@ -45,7 +45,7 @@ $$
 $$
 
 The first and fifth steps use @lem-logistic-log-odds,
-the third step uses the [linearity of the dot product](https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#thm-dot-linear),
+the third step uses the [linearity of the dot product](https://morrison-lab.github.io/lads/linear-algebra-orthogonal-complements.html#thm-dot-linear),
 and the last step uses @def-odds-multiplier.
 
 :::
