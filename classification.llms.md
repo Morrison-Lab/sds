@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 18:00:10 (PST)
+Last modified: 2026-12-10 05:33:57 (PST)
 
 # 1 Introduction
 
@@ -685,7 +685,7 @@ So far, we have compared a test with the true disease status. The same tools app
 
 > **NOTE:**
 >
-> **Exercise 5 (Positive agreement from PPV and sensitivity)** For an agreement table ([Definition 13](#def-agreement-table)) with $a > 0$, write the [harmonic mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-harmonic-mean) of the estimated positive predictive value and sensitivity ([Definition 19](#def-agreement-test-measures)) in terms of the table’s cells.
+> **Exercise 5 (Positive agreement from PPV and sensitivity)** For an agreement table ([Definition 13](#def-agreement-table)) with $a > 0$, write the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated positive predictive value and sensitivity ([Definition 19](#def-agreement-test-measures)) in terms of the table’s cells.
 
 > **NOTE:**
 >
@@ -720,7 +720,7 @@ So far, we have compared a test with the true disease status. The same tools app
 
 > **NOTE:**
 >
-> **Theorem 5 (Positive agreement is a harmonic mean)** For an agreement table with $a > 0$, the positive agreement ([Definition 16](#def-positive-agreement)) is the [harmonic mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-harmonic-mean) of the estimated positive predictive value and sensitivity ([Definition 19](#def-agreement-test-measures)):
+> **Theorem 5 (Positive agreement is a harmonic mean)** For an agreement table with $a > 0$, the positive agreement ([Definition 16](#def-positive-agreement)) is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated positive predictive value and sensitivity ([Definition 19](#def-agreement-test-measures)):
 >
 > $$p_{\text{pos}} = H\mathopen{}\left(\widehat{\text{PPV}}, \widehat{\text{sensitivity}}\right)\mathclose{}
 > \tag{46}$$
@@ -754,11 +754,11 @@ So far, we have compared a test with the true disease status. The same tools app
 > \end{aligned}
 > \tag{47}$$
 >
-> which matches [Example 12](#exm-positive-agreement). The lower positive predictive value (about 0.88) pulls the positive agreement down from the sensitivity (0.99), as in [the harmonic mean of 0.5 and 1](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#exm-harmonic-mean).
+> which matches [Example 12](#exm-positive-agreement). The lower positive predictive value (about 0.88) pulls the positive agreement down from the sensitivity (0.99), as in [the harmonic mean of 0.5 and 1](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#exm-harmonic-mean).
 
 > **NOTE:**
 >
-> **Exercise 6 (Negative agreement from NPV and specificity)** For an agreement table ([Definition 13](#def-agreement-table)) with $d > 0$, write the [harmonic mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-harmonic-mean) of the estimated negative predictive value and specificity ([Definition 19](#def-agreement-test-measures)) in terms of the table’s cells.
+> **Exercise 6 (Negative agreement from NPV and specificity)** For an agreement table ([Definition 13](#def-agreement-table)) with $d > 0$, write the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated negative predictive value and specificity ([Definition 19](#def-agreement-test-measures)) in terms of the table’s cells.
 
 > **NOTE:**
 >
@@ -793,7 +793,7 @@ So far, we have compared a test with the true disease status. The same tools app
 
 > **NOTE:**
 >
-> **Theorem 6 (Negative agreement is a harmonic mean)** For an agreement table with $d > 0$, the negative agreement ([Definition 17](#def-negative-agreement)) is the [harmonic mean](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-harmonic-mean) of the estimated negative predictive value and specificity ([Definition 19](#def-agreement-test-measures)):
+> **Theorem 6 (Negative agreement is a harmonic mean)** For an agreement table with $d > 0$, the negative agreement ([Definition 17](#def-negative-agreement)) is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated negative predictive value and specificity ([Definition 19](#def-agreement-test-measures)):
 >
 > $$p_{\text{neg}} = H\mathopen{}\left(\widehat{\text{NPV}}, \widehat{\text{specificity}}\right)\mathclose{}
 > \tag{49}$$

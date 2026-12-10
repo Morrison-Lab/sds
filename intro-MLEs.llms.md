@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 18:00:10 (PST)
+Last modified: 2026-12-10 05:33:57 (PST)
 
 # 1 Overview of maximum likelihood estimation
 
@@ -455,7 +455,7 @@ The score equation is one example of an **estimating equation**, an equation who
 
 > **NOTE:**
 >
-> **Definition 9 (Hessian)** The **Hessian matrix** of the log-likelihood function (the [Hessian](https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian) of the log-likelihood as a function of the parameters) is the matrix of its second derivatives with respect to the parameters:
+> **Definition 9 (Hessian)** The **Hessian matrix** of the log-likelihood function (the [Hessian](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian) of the log-likelihood as a function of the parameters) is the matrix of its second derivatives with respect to the parameters:
 >
 > $$\ell''\stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{\top}} \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})
 > \tag{8}$$
@@ -1829,7 +1829,7 @@ For $\operatorname{iid}$ data, $\frac{1}{n}I_e(\theta; \mathord{\smash[b]{\under
 
 > **NOTE:**
 >
-> *Remark 12* (The empirical information as an outer product of gradients). Each term $\ell'_i{\ell'_i}^{\top}$ of the [empirical information matrix](#def-empirical-information) is the [self outer product](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-self-outer-product) of the $i$th [observation](exploratory-descriptive.llms.md#def-observation)’s [score](#def-score). At a [maximum likelihood estimate](#def-mle) that solves the [score equation](#def-score-equation), the score $\ell'$ of the whole [sample](exploratory-descriptive.llms.md#def-sample) is the [zero vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-zero-vector), so the second term of the empirical information is the [zero matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-zero-matrix), and the empirical information is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of these self outer products. Econometrics sources call this sum the [outer product](https://morrison-lab.github.io/mds/linear-algebra-inner-products.html#def-outer-product) of [gradients](https://morrison-lab.github.io/mds/vector-calculus.html#def-vector-derivative), and the Berndt-Hall-Hall-Hausman (BHHH) algorithm uses it in place of the [observed information](#def-oinf) in each Newton-Raphson step [\[24\]](#ref-wikipedia_bhhh).
+> *Remark 12* (The empirical information as an outer product of gradients). Each term $\ell'_i{\ell'_i}^{\top}$ of the [empirical information matrix](#def-empirical-information) is the [self outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-self-outer-product) of the $i$th [observation](exploratory-descriptive.llms.md#def-observation)’s [score](#def-score). At a [maximum likelihood estimate](#def-mle) that solves the [score equation](#def-score-equation), the score $\ell'$ of the whole [sample](exploratory-descriptive.llms.md#def-sample) is the [zero vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector), so the second term of the empirical information is the [zero matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-zero-matrix), and the empirical information is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of these self outer products. Econometrics sources call this sum the [outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product) of [gradients](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-vector-derivative), and the Berndt-Hall-Hall-Hausman (BHHH) algorithm uses it in place of the [observed information](#def-oinf) in each Newton-Raphson step [\[24\]](#ref-wikipedia_bhhh).
 
 #### 2.0.6.2 Applying Newton-Raphson to the cyclone data
 

@@ -354,7 +354,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-09 18:00:10 (PST)</p>
+  <p class="date">Last modified: 2026-12-10 05:33:57 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -433,7 +433,7 @@ text-align: center;
 </section><section class="slide level2"><div id="exm-logistic-log-odds" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (The log-odds of recovery in the six-patient trial)</strong></span> &nbsp;</p>
 <!-- no-figure: the example checks one number -->
-<p>In the <a href="#/exm-logistic-regression">six-patient trial</a>, a treated patient has <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(1, 1\right)\mathclose{}}^{\top}\)</span>. Under the <a href="./intro-MLEs.html#def-mle">maximum likelihood fit</a>, the code computes the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of recovery, its <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds">log-odds</a>, and the <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product">dot product</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</p>
+<p>In the <a href="#/exm-logistic-regression">six-patient trial</a>, a treated patient has <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(1, 1\right)\mathclose{}}^{\top}\)</span>. Under the <a href="./intro-MLEs.html#def-mle">maximum likelihood fit</a>, the code computes the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of recovery, its <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds">log-odds</a>, and the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product">dot product</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># fitted probability of recovery for a treated patient (x = +1)</span></span>
 <span id="cb2-2"><a aria-label="2"></a>wf_treated_data <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">wf_x =</span> <span class="dv">1</span>)</span>
@@ -456,7 +456,7 @@ text-align: center;
 <li>
 <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> be a change in the <a href="https://morrison-lab.github.io/pds/expectation.html#def-input">predictor</a> vector, whose first entry is <span class="math inline">\(0\)</span>, because every predictor vector has first entry <span class="math inline">\(1\)</span>.</li>
 </ul>
-<p>The <strong>odds multiplier</strong> of <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function">exponential</a> of the <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product">dot product</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> with <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
+<p>The <strong>odds multiplier</strong> of <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function">exponential</a> of the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product">dot product</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> with <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>:</p>
 <p><span id="eqn-73e0762b" class="equation-anchor-auto"><span class="math display">\[
 {\theta_{\omega}\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}\text{e}^{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}.
 \]</span></span></p>
@@ -532,7 +532,7 @@ text-align: center;
 &amp;&amp; \text{(definition of the odds multiplier)}
 \end{aligned}
 \]</span></span></p>
-<p>The first and fifth steps use <a href="#/lem-logistic-log-odds" class="quarto-xref">Lemma&nbsp;1</a>, the third step uses the <a href="https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#thm-dot-linear">linearity of the dot product</a>, and the last step uses <a href="#/def-odds-multiplier" class="quarto-xref">Definition&nbsp;2</a>.</p>
+<p>The first and fifth steps use <a href="#/lem-logistic-log-odds" class="quarto-xref">Lemma&nbsp;1</a>, the third step uses the <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonal-complements.html#thm-dot-linear">linearity of the dot product</a>, and the last step uses <a href="#/def-odds-multiplier" class="quarto-xref">Definition&nbsp;2</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-thm-odds-multiplier" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (The treated odds from the control odds)</strong></span> &nbsp;</p>
@@ -623,7 +623,7 @@ text-align: center;
 <span id="cb7-18"><a aria-label="18"></a>LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,</span>
 <span id="cb7-19"><a aria-label="19"></a>OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE</span>
 <span id="cb7-20"><a aria-label="20"></a>SOFTWARE.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The source writes the logistic <a href="./intro-MLEs.html#def-score">score</a> and information, notes that Newton’s method and <a href="./intro-MLEs.html#def-fisher-scoring">Fisher scoring</a> coincide, and rewrites the step as a weighted least squares fit. Here the step is stated as a theorem and proved, with the step length fixed at <span class="math inline">\(1\)</span>. The example, using the six-patient trial, is new. The source’s treatment of general generalized linear models, Gauss-Newton and Levenberg-Marquardt is not part of this section. The general optimization methods behind <a href="#/def-irls">IRLS</a> are on the <a href="https://morrison-lab.github.io/mds/optimization.html">Optimization</a> page of the math notes.</p>
+<p>The source writes the logistic <a href="./intro-MLEs.html#def-score">score</a> and information, notes that Newton’s method and <a href="./intro-MLEs.html#def-fisher-scoring">Fisher scoring</a> coincide, and rewrites the step as a weighted least squares fit. Here the step is stated as a theorem and proved, with the step length fixed at <span class="math inline">\(1\)</span>. The example, using the six-patient trial, is new. The source’s treatment of general generalized linear models, Gauss-Newton and Levenberg-Marquardt is not part of this section. The general optimization methods behind <a href="#/def-irls">IRLS</a> are on the <a href="https://morrison-lab.github.io/vcods/optimization.html">Optimization</a> page of the math notes.</p>
 </div>
 </div>
 </div>
@@ -720,8 +720,8 @@ text-align: center;
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="co"># the maximum likelihood fit from glm()</span></span>
 <span id="cb9-2"><a aria-label="2"></a><span class="fu">coef</span>(<span class="fu">glm</span>(irls_y <span class="sc">~</span> irls_x[, <span class="dv">2</span>], <span class="at">family =</span> binomial))</span>
-<span id="cb9-3"><a aria-label="3"></a><span class="co">#&gt;  (Intercept)  irls_x[, 2] </span></span>
-<span id="cb9-4"><a aria-label="4"></a><span class="co">#&gt; -2.68880e-16  6.93147e-01</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-3"><a aria-label="3"></a><span class="co">#&gt; (Intercept) irls_x[, 2] </span></span>
+<span id="cb9-4"><a aria-label="4"></a><span class="co">#&gt; 9.69253e-17 6.93147e-01</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The first step moves the <a href="./correlation-regression.html#def-slr-slope">slope</a> to <span class="math inline">\(0.6667\)</span>, which is <span class="math inline">\(2/3\)</span> (<a href="#/exr-irls-step">the hand computation</a>). After six steps the slope is <span class="math inline">\(0.693147\)</span>, and <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> reports <span class="math inline">\(0.693147\)</span>. The slope settles at <span class="math inline">\(\ln 2 = 0.693147\)</span>, half the natural logarithm of the <a href="./basic-statistical-methods.html#def-odds-ratio">odds ratio</a> between the treatment group (recovery <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-odds">odds</a> <span class="math inline">\(2\)</span>) and the other group (recovery odds <span class="math inline">\(1/2\)</span>), since the groups are coded <span class="math inline">\(\pm 1\)</span>.</p>
 </div>

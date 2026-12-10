@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 18:00:10 (PST)
+Last modified: 2026-12-10 05:33:57 (PST)
 
 Theory often cannot give the [bias](estimation.llms.md#def-bias), [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) or coverage of an [estimator](estimation.llms.md#def-estimator) when the estimator or the data [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) is complicated. A [simulation study](#def-simulation-study) measures the same properties for any estimator a computer can run. It generates many [data sets](model-validation.llms.md#def-data-set) from a distribution whose parameters are known, applies the estimator to each, and summarizes the results.
 
@@ -60,7 +60,7 @@ This page defines the parts of a [simulation study](#def-simulation-study), show
 
 > **NOTE:**
 >
-> **Definition 4 (Simulation estimate)** A **simulation estimate** of the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ of an [estimate](estimation.llms.md#def-estimate) $T$ is the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of the [replications](#def-replication)’ [estimates](estimation.llms.md#def-estimate) $T_1, \ldots, T_M$:
+> **Definition 4 (Simulation estimate)** A **simulation estimate** of the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ of an [estimate](estimation.llms.md#def-estimate) $T$ is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the [replications](#def-replication)’ [estimates](estimation.llms.md#def-estimate) $T_1, \ldots, T_M$:
 >
 > $${{\bar{T}}_{M}} \stackrel{\text{def}}{=}\frac{1}{M}\sum_{m=1}^{M} T_m.$$
 
@@ -88,7 +88,7 @@ This page defines the parts of a [simulation study](#def-simulation-study), show
 
 > **NOTE:**
 >
-> **Definition 6 (Simulation estimate of the mean squared error)** Let $\theta$ be an [estimand](estimation.llms.md#def-estimand), let $\hat{\theta}$ be an [estimator](estimation.llms.md#def-estimator), and let $T_1, \ldots, T_M$ be its [estimates](estimation.llms.md#def-estimate) from $M$ [replications](#def-replication). The **[simulation estimate](#def-simulation-estimate) of the [mean squared error](estimation.llms.md#def-mse)** of $\hat{\theta}$ is the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) of the squared differences $\mathopen{}\left(T_m - \theta\right)\mathclose{}^2$:
+> **Definition 6 (Simulation estimate of the mean squared error)** Let $\theta$ be an [estimand](estimation.llms.md#def-estimand), let $\hat{\theta}$ be an [estimator](estimation.llms.md#def-estimator), and let $T_1, \ldots, T_M$ be its [estimates](estimation.llms.md#def-estimate) from $M$ [replications](#def-replication). The **[simulation estimate](#def-simulation-estimate) of the [mean squared error](estimation.llms.md#def-mse)** of $\hat{\theta}$ is the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the squared differences $\mathopen{}\left(T_m - \theta\right)\mathclose{}^2$:
 >
 > $$\frac{1}{M}\sum_{m=1}^{M} \mathopen{}\left(T_m - \theta\right)\mathclose{}^2.$$
 
@@ -102,7 +102,7 @@ This page defines the parts of a [simulation study](#def-simulation-study), show
 
 > **NOTE:**
 >
-> *Remark 1* (Simulation estimates in Bayesian inference). The [Monte Carlo estimate](bayesian-inference.llms.md#def-monte-carlo-estimate) of a [posterior](bayesian-inference.llms.md#def-posterior) [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is the same [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean), taken over draws from a [posterior distribution](bayesian-inference.llms.md#def-posterior) instead of over [replications](#def-replication) of a [data-generating process](#def-data-generating-process).
+> *Remark 1* (Simulation estimates in Bayesian inference). The [Monte Carlo estimate](bayesian-inference.llms.md#def-monte-carlo-estimate) of a [posterior](bayesian-inference.llms.md#def-posterior) [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is the same [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean), taken over draws from a [posterior distribution](bayesian-inference.llms.md#def-posterior) instead of over [replications](#def-replication) of a [data-generating process](#def-data-generating-process).
 
 # 4 Monte Carlo error
 
@@ -229,7 +229,7 @@ This page defines the parts of a [simulation study](#def-simulation-study), show
 >
 > The R [simulation estimate of the bias](#def-simulation-bias-estimate) is -0.392, with a [Monte Carlo standard error](#def-monte-carlo-standard-error) of 0.017. It is within 0.5 [Monte Carlo standard errors](#def-monte-carlo-standard-error) of the known [bias](estimation.llms.md#def-bias) -0.4. The Python run uses a different random number generator, so its [estimate](estimation.llms.md#def-estimate) differs slightly, but it too agrees with -0.4 up to its Monte Carlo standard error.
 >
-> [Figure 1](#fig-simulate-variance-bias) shows the [sampling distribution](estimation.llms.md#def-sampling-distribution) of $\hat{\sigma}^2$ that the [replications](#def-replication) trace out. Its [histogram](exploratory-descriptive.llms.md#def-histogram) uses 40 equal-width [bins](exploratory-descriptive.llms.md#def-bin), which put about 250 of the 10^{4} [estimates](estimation.llms.md#def-estimate) in the [average](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean) [bin](exploratory-descriptive.llms.md#def-bin). Fewer bins, such as 10, would hide the right skew of the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) in a few wide bars. More bins, such as 200, would leave about 50 estimates per bin on average, and random bar-to-bar variation would hide the shape. The bin count changes only the picture, not any number reported above.
+> [Figure 1](#fig-simulate-variance-bias) shows the [sampling distribution](estimation.llms.md#def-sampling-distribution) of $\hat{\sigma}^2$ that the [replications](#def-replication) trace out. Its [histogram](exploratory-descriptive.llms.md#def-histogram) uses 40 equal-width [bins](exploratory-descriptive.llms.md#def-bin), which put about 250 of the 10^{4} [estimates](estimation.llms.md#def-estimate) in the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) [bin](exploratory-descriptive.llms.md#def-bin). Fewer bins, such as 10, would hide the right skew of the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) in a few wide bars. More bins, such as 200, would leave about 50 estimates per bin on average, and random bar-to-bar variation would hide the shape. The bin count changes only the picture, not any number reported above.
 >
 > Show code
 >

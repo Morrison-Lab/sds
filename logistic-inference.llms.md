@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 18:00:10 (PST)
+Last modified: 2026-12-10 05:33:57 (PST)
 
 # 1 Introduction
 
@@ -89,7 +89,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 >
 > **Example 2 (The log-odds of recovery in the six-patient trial)**  
 >
-> In the [six-patient trial](#exm-logistic-regression), a treated patient has $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(1, 1\right)\mathclose{}}^{\top}$. Under the [maximum likelihood fit](intro-MLEs.llms.md#def-mle), the code computes the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of recovery, its [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds), and the [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
+> In the [six-patient trial](#exm-logistic-regression), a treated patient has $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(1, 1\right)\mathclose{}}^{\top}$. Under the [maximum likelihood fit](intro-MLEs.llms.md#def-mle), the code computes the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of recovery, its [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds), and the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
 >
 > ``` downlit
 > # fitted probability of recovery for a treated patient (x = +1)
@@ -113,7 +113,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 > - $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ be the coefficient vector of a [logistic regression model](#def-logistic-regression).
 > - $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be a change in the [predictor](https://morrison-lab.github.io/pds/expectation.html#def-input) vector, whose first entry is $0$, because every predictor vector has first entry $1$.
 >
-> The **odds multiplier** of $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
+> The **odds multiplier** of $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ with $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$:
 >
 > $${\theta_{\omega}\mathopen{}\left(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}\text{e}^{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}.$$
 
@@ -192,7 +192,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 > && \text{(definition of the odds multiplier)}
 > \end{aligned}$$
 >
-> The first and fifth steps use [Lemma 1](#lem-logistic-log-odds), the third step uses the [linearity of the dot product](https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#thm-dot-linear), and the last step uses [Definition 2](#def-odds-multiplier).
+> The first and fifth steps use [Lemma 1](#lem-logistic-log-odds), the third step uses the [linearity of the dot product](https://morrison-lab.github.io/lads/linear-algebra-orthogonal-complements.html#thm-dot-linear), and the last step uses [Definition 2](#def-odds-multiplier).
 
 > **NOTE:**
 >
@@ -287,7 +287,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 > SOFTWARE.
 > ```
 >
-> The source writes the logistic [score](intro-MLEs.llms.md#def-score) and information, notes that Newton’s method and [Fisher scoring](intro-MLEs.llms.md#def-fisher-scoring) coincide, and rewrites the step as a weighted least squares fit. Here the step is stated as a theorem and proved, with the step length fixed at $1$. The example, using the six-patient trial, is new. The source’s treatment of general generalized linear models, Gauss-Newton and Levenberg-Marquardt is not part of this section. The general optimization methods behind [IRLS](#def-irls) are on the [Optimization](https://morrison-lab.github.io/mds/optimization.html) page of the math notes.
+> The source writes the logistic [score](intro-MLEs.llms.md#def-score) and information, notes that Newton’s method and [Fisher scoring](intro-MLEs.llms.md#def-fisher-scoring) coincide, and rewrites the step as a weighted least squares fit. Here the step is stated as a theorem and proved, with the step length fixed at $1$. The example, using the six-patient trial, is new. The source’s treatment of general generalized linear models, Gauss-Newton and Levenberg-Marquardt is not part of this section. The general optimization methods behind [IRLS](#def-irls) are on the [Optimization](https://morrison-lab.github.io/vcods/optimization.html) page of the math notes.
 
 > **NOTE:**
 >
@@ -385,8 +385,8 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 > ``` downlit
 > # the maximum likelihood fit from glm()
 > coef(glm(irls_y ~ irls_x[, 2], family = binomial))
-> #>  (Intercept)  irls_x[, 2] 
-> #> -2.68880e-16  6.93147e-01
+> #> (Intercept) irls_x[, 2] 
+> #> 9.69253e-17 6.93147e-01
 > ```
 >
 > The first step moves the [slope](correlation-regression.llms.md#def-slr-slope) to $0.6667$, which is $2/3$ ([the hand computation](#exr-irls-step)). After six steps the slope is $0.693147$, and [`glm()`](https://rdrr.io/r/stats/glm.html) reports $0.693147$. The slope settles at $\ln 2 = 0.693147$, half the natural logarithm of the [odds ratio](basic-statistical-methods.llms.md#def-odds-ratio) between the treatment group (recovery [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) $2$) and the other group (recovery odds $1/2$), since the groups are coded $\pm 1$.

@@ -122,6 +122,156 @@
  ],
  "nodes": [
   {
+   "id": "lads/linear-algebra-column-null-space#def-column-space",
+   "site": "lads",
+   "page": "linear-algebra-column-null-space",
+   "div": "def-column-space",
+   "kind": "def",
+   "title": "column space",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-column-space"
+  },
+  {
+   "id": "lads/linear-algebra-linear-maps#def-linear-map",
+   "site": "lads",
+   "page": "linear-algebra-linear-maps",
+   "div": "def-linear-map",
+   "kind": "def",
+   "title": "linear map",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-linear-map"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-matrix",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix",
+   "kind": "def",
+   "title": "matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-matrix-column",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-column",
+   "kind": "def",
+   "title": "matrix column",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-matrix-row",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-row",
+   "kind": "def",
+   "title": "matrix row",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row"
+  },
+  {
+   "id": "lads/linear-algebra-orthogonal-complements#thm-dot-linear",
+   "site": "lads",
+   "page": "linear-algebra-orthogonal-complements",
+   "div": "thm-dot-linear",
+   "kind": "thm",
+   "title": "dot linear",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-orthogonal-complements.html#thm-dot-linear"
+  },
+  {
+   "id": "lads/linear-algebra-projections#def-column-space-projector",
+   "site": "lads",
+   "page": "linear-algebra-projections",
+   "div": "def-column-space-projector",
+   "kind": "def",
+   "title": "column space projector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-projections.html#def-column-space-projector"
+  },
+  {
+   "id": "lads/linear-algebra-projections#def-orthogonal-projection",
+   "site": "lads",
+   "page": "linear-algebra-projections",
+   "div": "def-orthogonal-projection",
+   "kind": "def",
+   "title": "orthogonal projection",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-projections.html#def-orthogonal-projection"
+  },
+  {
+   "id": "lads/linear-algebra-projections#thm-column-space-projector",
+   "site": "lads",
+   "page": "linear-algebra-projections",
+   "div": "thm-column-space-projector",
+   "kind": "thm",
+   "title": "column space projector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-column-space-projector"
+  },
+  {
+   "id": "lads/linear-algebra-projections#thm-column-space-projector-projects",
+   "site": "lads",
+   "page": "linear-algebra-projections",
+   "div": "thm-column-space-projector-projects",
+   "kind": "thm",
+   "title": "column space projector projects",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-column-space-projector-projects"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-projection-matrix",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-projection-matrix",
+   "kind": "def",
+   "title": "projection matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-projection-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-subspaces#def-rank",
+   "site": "lads",
+   "page": "linear-algebra-subspaces",
+   "div": "def-rank",
+   "kind": "def",
+   "title": "rank",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-dot-product",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-dot-product",
+   "kind": "def",
+   "title": "dot product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-harmonic-mean",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-harmonic-mean",
+   "kind": "def",
+   "title": "harmonic mean",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-mean",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-mean",
+   "kind": "def",
+   "title": "mean",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean"
+  },
+  {
    "id": "mcs/functions#def-function",
    "site": "mcs",
    "page": "functions",
@@ -250,176 +400,6 @@
    "title": "derivative",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative"
-  },
-  {
-   "id": "mds/linear-algebra-column-null-space#def-column-space",
-   "site": "mds",
-   "page": "linear-algebra-column-null-space",
-   "div": "def-column-space",
-   "kind": "def",
-   "title": "column space",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-column-null-space.html#def-column-space"
-  },
-  {
-   "id": "mds/linear-algebra-direct-sums#thm-dot-linear",
-   "site": "mds",
-   "page": "linear-algebra-direct-sums",
-   "div": "thm-dot-linear",
-   "kind": "thm",
-   "title": "dot linear",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-direct-sums.html#thm-dot-linear"
-  },
-  {
-   "id": "mds/linear-algebra-linear-maps#def-linear-map",
-   "site": "mds",
-   "page": "linear-algebra-linear-maps",
-   "div": "def-linear-map",
-   "kind": "def",
-   "title": "linear map",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-linear-map"
-  },
-  {
-   "id": "mds/linear-algebra-matrices#def-matrix",
-   "site": "mds",
-   "page": "linear-algebra-matrices",
-   "div": "def-matrix",
-   "kind": "def",
-   "title": "matrix",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix"
-  },
-  {
-   "id": "mds/linear-algebra-matrices#def-matrix-column",
-   "site": "mds",
-   "page": "linear-algebra-matrices",
-   "div": "def-matrix-column",
-   "kind": "def",
-   "title": "matrix column",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-column"
-  },
-  {
-   "id": "mds/linear-algebra-matrices#def-matrix-row",
-   "site": "mds",
-   "page": "linear-algebra-matrices",
-   "div": "def-matrix-row",
-   "kind": "def",
-   "title": "matrix row",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row"
-  },
-  {
-   "id": "mds/linear-algebra-projections#def-column-space-projector",
-   "site": "mds",
-   "page": "linear-algebra-projections",
-   "div": "def-column-space-projector",
-   "kind": "def",
-   "title": "column space projector",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-column-space-projector"
-  },
-  {
-   "id": "mds/linear-algebra-projections#def-orthogonal-projection",
-   "site": "mds",
-   "page": "linear-algebra-projections",
-   "div": "def-orthogonal-projection",
-   "kind": "def",
-   "title": "orthogonal projection",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-orthogonal-projection"
-  },
-  {
-   "id": "mds/linear-algebra-projections#thm-column-space-projector",
-   "site": "mds",
-   "page": "linear-algebra-projections",
-   "div": "thm-column-space-projector",
-   "kind": "thm",
-   "title": "column space projector",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-projections.html#thm-column-space-projector"
-  },
-  {
-   "id": "mds/linear-algebra-projections#thm-column-space-projector-projects",
-   "site": "mds",
-   "page": "linear-algebra-projections",
-   "div": "thm-column-space-projector-projects",
-   "kind": "thm",
-   "title": "column space projector projects",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-projections.html#thm-column-space-projector-projects"
-  },
-  {
-   "id": "mds/linear-algebra-special-matrices#def-projection-matrix",
-   "site": "mds",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-projection-matrix",
-   "kind": "def",
-   "title": "projection matrix",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-projection-matrix"
-  },
-  {
-   "id": "mds/linear-algebra-subspaces#def-rank",
-   "site": "mds",
-   "page": "linear-algebra-subspaces",
-   "div": "def-rank",
-   "kind": "def",
-   "title": "rank",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank"
-  },
-  {
-   "id": "mds/linear-algebra-vectors#def-dot-product",
-   "site": "mds",
-   "page": "linear-algebra-vectors",
-   "div": "def-dot-product",
-   "kind": "def",
-   "title": "dot product",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product"
-  },
-  {
-   "id": "mds/linear-algebra-vectors#def-harmonic-mean",
-   "site": "mds",
-   "page": "linear-algebra-vectors",
-   "div": "def-harmonic-mean",
-   "kind": "def",
-   "title": "harmonic mean",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-harmonic-mean"
-  },
-  {
-   "id": "mds/linear-algebra-vectors#def-mean",
-   "site": "mds",
-   "page": "linear-algebra-vectors",
-   "div": "def-mean",
-   "kind": "def",
-   "title": "mean",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-mean"
-  },
-  {
-   "id": "mds/optimization#def-optimization-algorithm",
-   "site": "mds",
-   "page": "optimization",
-   "div": "def-optimization-algorithm",
-   "kind": "def",
-   "title": "optimization algorithm",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/optimization.html#def-optimization-algorithm"
-  },
-  {
-   "id": "mds/vector-calculus#def-hessian",
-   "site": "mds",
-   "page": "vector-calculus",
-   "div": "def-hessian",
-   "kind": "def",
-   "title": "hessian",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/vector-calculus.html#def-hessian"
   },
   {
    "id": "pds/distributions#def-event-rate",
@@ -5710,6 +5690,26 @@
    "title": "Rao--Blackwellizing preserves unbiasedness",
    "external": false,
    "position": 5
+  },
+  {
+   "id": "vcods/optimization-constrained#def-optimization-algorithm",
+   "site": "vcods",
+   "page": "optimization-constrained",
+   "div": "def-optimization-algorithm",
+   "kind": "def",
+   "title": "optimization algorithm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/vcods/optimization-constrained.html#def-optimization-algorithm"
+  },
+  {
+   "id": "vcods/vector-calculus-hessian#def-hessian",
+   "site": "vcods",
+   "page": "vector-calculus-hessian",
+   "div": "def-hessian",
+   "kind": "def",
+   "title": "hessian",
+   "external": true,
+   "url": "https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian"
   }
  ],
  "edges": [
@@ -6447,7 +6447,7 @@
   ],
   [
    "sds/classification#thm-neg-agreement-harmonic",
-   "mds/linear-algebra-vectors#def-harmonic-mean"
+   "lads/linear-algebra-vectors#def-harmonic-mean"
   ],
   [
    "sds/classification#thm-neg-agreement-harmonic",
@@ -6483,7 +6483,7 @@
   ],
   [
    "sds/classification#thm-pos-agreement-harmonic",
-   "mds/linear-algebra-vectors#def-harmonic-mean"
+   "lads/linear-algebra-vectors#def-harmonic-mean"
   ],
   [
    "sds/classification#thm-pos-agreement-harmonic",
@@ -6571,23 +6571,23 @@
   ],
   [
    "sds/correlation-regression#def-design-matrix",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "sds/correlation-regression#def-design-matrix",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "sds/correlation-regression#def-design-matrix",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "sds/correlation-regression#def-design-matrix",
    "mcs/functions#def-function"
   ],
   [
    "sds/correlation-regression#def-design-matrix",
    "mds/algebra-polynomials#def-intercept-term"
-  ],
-  [
-   "sds/correlation-regression#def-design-matrix",
-   "mds/linear-algebra-matrices#def-matrix"
-  ],
-  [
-   "sds/correlation-regression#def-design-matrix",
-   "mds/linear-algebra-matrices#def-matrix-column"
-  ],
-  [
-   "sds/correlation-regression#def-design-matrix",
-   "mds/linear-algebra-matrices#def-matrix-row"
   ],
   [
    "sds/correlation-regression#def-design-matrix",
@@ -6603,11 +6603,11 @@
   ],
   [
    "sds/correlation-regression#def-hat-matrix",
-   "mds/linear-algebra-projections#def-column-space-projector"
+   "lads/linear-algebra-projections#def-column-space-projector"
   ],
   [
    "sds/correlation-regression#def-hat-matrix",
-   "mds/linear-algebra-subspaces#def-rank"
+   "lads/linear-algebra-subspaces#def-rank"
   ],
   [
    "sds/correlation-regression#def-hat-matrix",
@@ -6791,19 +6791,19 @@
   ],
   [
    "sds/correlation-regression#thm-hat-matrix",
-   "mds/linear-algebra-projections#def-column-space-projector"
+   "lads/linear-algebra-projections#def-column-space-projector"
   ],
   [
    "sds/correlation-regression#thm-hat-matrix",
-   "mds/linear-algebra-projections#thm-column-space-projector"
+   "lads/linear-algebra-projections#thm-column-space-projector"
   ],
   [
    "sds/correlation-regression#thm-hat-matrix",
-   "mds/linear-algebra-special-matrices#def-projection-matrix"
+   "lads/linear-algebra-special-matrices#def-projection-matrix"
   ],
   [
    "sds/correlation-regression#thm-hat-matrix",
-   "mds/linear-algebra-subspaces#def-rank"
+   "lads/linear-algebra-subspaces#def-rank"
   ],
   [
    "sds/correlation-regression#thm-hat-matrix",
@@ -6815,23 +6815,23 @@
   ],
   [
    "sds/correlation-regression#thm-hat-matrix-projects",
-   "mds/linear-algebra-column-null-space#def-column-space"
+   "lads/linear-algebra-column-null-space#def-column-space"
   ],
   [
    "sds/correlation-regression#thm-hat-matrix-projects",
-   "mds/linear-algebra-projections#def-column-space-projector"
+   "lads/linear-algebra-projections#def-column-space-projector"
   ],
   [
    "sds/correlation-regression#thm-hat-matrix-projects",
-   "mds/linear-algebra-projections#def-orthogonal-projection"
+   "lads/linear-algebra-projections#def-orthogonal-projection"
   ],
   [
    "sds/correlation-regression#thm-hat-matrix-projects",
-   "mds/linear-algebra-projections#thm-column-space-projector-projects"
+   "lads/linear-algebra-projections#thm-column-space-projector-projects"
   ],
   [
    "sds/correlation-regression#thm-hat-matrix-projects",
-   "mds/linear-algebra-subspaces#def-rank"
+   "lads/linear-algebra-subspaces#def-rank"
   ],
   [
    "sds/correlation-regression#thm-hat-matrix-projects",
@@ -7487,7 +7487,7 @@
   ],
   [
    "sds/intro-MLEs#def-hessian",
-   "mds/vector-calculus#def-hessian"
+   "vcods/vector-calculus-hessian#def-hessian"
   ],
   [
    "sds/intro-MLEs#def-mle",
@@ -7835,11 +7835,11 @@
   ],
   [
    "sds/logistic-inference#def-odds-multiplier",
-   "mds/algebra-exponentials#def-exponential-function"
+   "lads/linear-algebra-vectors#def-dot-product"
   ],
   [
    "sds/logistic-inference#def-odds-multiplier",
-   "mds/linear-algebra-vectors#def-dot-product"
+   "mds/algebra-exponentials#def-exponential-function"
   ],
   [
    "sds/logistic-inference#def-odds-multiplier",
@@ -7959,11 +7959,11 @@
   ],
   [
    "sds/logistic-inference#thm-odds-multiplier",
-   "mds/algebra-exponentials#def-natural-log"
+   "lads/linear-algebra-orthogonal-complements#thm-dot-linear"
   ],
   [
    "sds/logistic-inference#thm-odds-multiplier",
-   "mds/linear-algebra-direct-sums#thm-dot-linear"
+   "mds/algebra-exponentials#def-natural-log"
   ],
   [
    "sds/logistic-inference#thm-odds-multiplier",
@@ -8223,11 +8223,11 @@
   ],
   [
    "sds/model-validation#def-design-vector",
-   "mds/linear-algebra-linear-maps#def-linear-map"
+   "lads/linear-algebra-linear-maps#def-linear-map"
   ],
   [
    "sds/model-validation#def-design-vector",
-   "mds/linear-algebra-vectors#def-dot-product"
+   "lads/linear-algebra-vectors#def-dot-product"
   ],
   [
    "sds/model-validation#def-design-vector",
@@ -8399,10 +8399,6 @@
   ],
   [
    "sds/model-validation#def-fitting-procedure",
-   "mds/optimization#def-optimization-algorithm"
-  ],
-  [
-   "sds/model-validation#def-fitting-procedure",
    "sds/model-validation#def-data-set"
   ],
   [
@@ -8428,6 +8424,10 @@
   [
    "sds/model-validation#def-fitting-procedure",
    "sds/model-validation#def-tuning-parameter"
+  ],
+  [
+   "sds/model-validation#def-fitting-procedure",
+   "vcods/optimization-constrained#def-optimization-algorithm"
   ],
   [
    "sds/model-validation#def-flexibility",
@@ -9623,7 +9623,7 @@
   ],
   [
    "sds/simulation-studies#def-simulation-estimate",
-   "mds/linear-algebra-vectors#def-mean"
+   "lads/linear-algebra-vectors#def-mean"
   ],
   [
    "sds/simulation-studies#def-simulation-estimate",
@@ -9639,7 +9639,7 @@
   ],
   [
    "sds/simulation-studies#def-simulation-mse-estimate",
-   "mds/linear-algebra-vectors#def-mean"
+   "lads/linear-algebra-vectors#def-mean"
   ],
   [
    "sds/simulation-studies#def-simulation-mse-estimate",

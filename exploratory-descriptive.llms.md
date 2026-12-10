@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 18:00:10 (PST)
+Last modified: 2026-12-10 05:33:57 (PST)
 
 # 1 Introduction
 
@@ -189,7 +189,7 @@ dplyr::glimpse(wcgs)
 >
 > **Example 1 (One observation in the WCGS)**  
 >
-> Each [row of](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) the `wcgs` data frame holds the [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of one [observation](#def-observation): the values recorded for one participant. The [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) is not the observation itself, which is the tuple of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) that gives those values for a participant [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice). The first participant’s observed value has age 50 years and cholesterol 249 mg/dL.
+> Each [row of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) the `wcgs` data frame holds the [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of one [observation](#def-observation): the values recorded for one participant. The [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) is not the observation itself, which is the tuple of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) that gives those values for a participant [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice). The first participant’s observed value has age 50 years and cholesterol 249 mg/dL.
 
 > **NOTE:**
 >

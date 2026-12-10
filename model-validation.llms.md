@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 18:00:10 (PST)
+Last modified: 2026-12-10 05:33:57 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -111,7 +111,7 @@ Last modified: 2026-12-09 18:00:10 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (Exact and exhaustive searches)** For the residual sum of squares over the polynomials in [Example 4](#exm-objective-function), solving the [normal equations](correlation-regression.llms.md#def-normal-equations) is an [optimization algorithm](https://morrison-lab.github.io/mds/optimization.html#def-optimization-algorithm) $\mathcal{A}$ that finds the unique minimizer in one step.
+> **Example 5 (Exact and exhaustive searches)** For the residual sum of squares over the polynomials in [Example 4](#exm-objective-function), solving the [normal equations](correlation-regression.llms.md#def-normal-equations) is an [optimization algorithm](https://morrison-lab.github.io/vcods/optimization-constrained.html#def-optimization-algorithm) $\mathcal{A}$ that finds the unique minimizer in one step.
 >
 > Trying every member of a finite model family and keeping the one with the smallest value of the objective function is another, and it ends after the last member.
 
@@ -143,7 +143,7 @@ Last modified: 2026-12-09 18:00:10 (PST)
 
 > **NOTE:**
 >
-> **Definition 11 (Design vector (model vector, regressor vector))** The **design vector** of an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^{p}$, also called its **model vector** or its **regressor vector**, for a [mean-function model family](#def-model-family) whose members are indexed by a coefficient vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\in \mathbb{R}^{p^{*}}$ and whose value at each input is a [linear function](https://morrison-lab.github.io/mds/linear-algebra-linear-maps.html#def-linear-map) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, is the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \in \mathbb{R}^{p^{*}}$ whose [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) with every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is the value at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of the member that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ indexes:
+> **Definition 11 (Design vector (model vector, regressor vector))** The **design vector** of an [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^{p}$, also called its **model vector** or its **regressor vector**, for a [mean-function model family](#def-model-family) whose members are indexed by a coefficient vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\in \mathbb{R}^{p^{*}}$ and whose value at each input is a [linear function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-linear-map) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, is the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \in \mathbb{R}^{p^{*}}$ whose [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) with every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is the value at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of the member that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ indexes:
 >
 > $$\mu_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}. \tag{6}$$
 
@@ -164,7 +164,7 @@ Last modified: 2026-12-09 18:00:10 (PST)
 >
 > **Example 10 (An input that is not its own design vector)**  
 >
-> For the [linear regression models](correlation-regression.llms.md#def-linear-regression) with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) in [Example 9](#exm-design-vector), the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left[110, 2.62\right]\mathclose{}}^{\top}$ of the first car is not its own [design vector](#def-design-vector). It has $p= 2$ entries, not $p^{*}= 3$, so it has no [dot product](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-dot-product) with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and it has no entry to pair with the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\beta_{0}$. The design vector of this input is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathopen{}\left[1, 110, 2.62\right]\mathclose{}}^{\top}$.
+> For the [linear regression models](correlation-regression.llms.md#def-linear-regression) with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) in [Example 9](#exm-design-vector), the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left[110, 2.62\right]\mathclose{}}^{\top}$ of the first car is not its own [design vector](#def-design-vector). It has $p= 2$ entries, not $p^{*}= 3$, so it has no [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and it has no entry to pair with the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\beta_{0}$. The design vector of this input is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathopen{}\left[1, 110, 2.62\right]\mathclose{}}^{\top}$.
 
 > **NOTE:**
 >
@@ -215,7 +215,7 @@ Last modified: 2026-12-09 18:00:10 (PST)
 >
 > - [model family](#def-model-family) $\mathcal{H}$;
 > - [objective function](#def-objective-function) $\mathcal{J}$;
-> - [optimization algorithm](https://morrison-lab.github.io/mds/optimization.html#def-optimization-algorithm) $\mathcal{A}$;
+> - [optimization algorithm](https://morrison-lab.github.io/vcods/optimization-constrained.html#def-optimization-algorithm) $\mathcal{A}$;
 > - [random seed](#def-random-seed) $\mathfrak{s}$;
 > - [tuning parameters](#def-tuning-parameter) $\lambda$;
 > - [preprocessing](#def-preprocessing) $D$.
@@ -226,7 +226,7 @@ Last modified: 2026-12-09 18:00:10 (PST)
 >
 > - [model family](#def-model-family) $\mathcal{H}$: the polynomials of degree at most $d$;
 > - [objective function](#def-objective-function) $\mathcal{J}$: the [residual sum of squares](correlation-regression.llms.md#def-rss);
-> - [optimization algorithm](https://morrison-lab.github.io/mds/optimization.html#def-optimization-algorithm) $\mathcal{A}$: solving the [normal equations](correlation-regression.llms.md#def-normal-equations);
+> - [optimization algorithm](https://morrison-lab.github.io/vcods/optimization-constrained.html#def-optimization-algorithm) $\mathcal{A}$: solving the [normal equations](correlation-regression.llms.md#def-normal-equations);
 > - [random seed](#def-random-seed) $\mathfrak{s}$: none, since nothing is random;
 > - [tuning parameter](#def-tuning-parameter) $\lambda$: the degree $d$;
 > - [preprocessing](#def-preprocessing) $D$: none.
@@ -2624,10 +2624,10 @@ Last modified: 2026-12-09 18:00:10 (PST)
 >   mtcars_loocv$degree[which.min(mtcars_loocv$formula)]
 > c(max_difference = loocv_max_diff, best_degree = mtcars_best_loocv)
 > #> max_difference    best_degree 
-> #>    1.06581e-14    2.00000e+00
+> #>    8.88178e-15    2.00000e+00
 > ```
 >
-> The two columns differ by at most 1.1e-14, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
+> The two columns differ by at most 8.9e-15, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
 
 > **NOTE:**
 >
@@ -2657,7 +2657,7 @@ Last modified: 2026-12-09 18:00:10 (PST)
 >
 > - [model family](#def-model-family) $\mathcal{H}$: the polynomials of every candidate degree;
 > - [objective function](#def-objective-function) $\mathcal{J}$: the residual sum of squares within each candidate, and the [cross-validation estimate](#def-cv-estimate-indexed) between candidates;
-> - [optimization algorithm](https://morrison-lab.github.io/mds/optimization.html#def-optimization-algorithm) $\mathcal{A}$: the [normal equations](correlation-regression.llms.md#def-normal-equations) for each candidate, then keeping the candidate with the smallest cross-validation estimate of its [expected generalization error](#def-expected-generalization-error) ${\operatorname{Err}^{g_{d}}\mathopen{}\left(n\right)\mathclose{}}$;
+> - [optimization algorithm](https://morrison-lab.github.io/vcods/optimization-constrained.html#def-optimization-algorithm) $\mathcal{A}$: the [normal equations](correlation-regression.llms.md#def-normal-equations) for each candidate, then keeping the candidate with the smallest cross-validation estimate of its [expected generalization error](#def-expected-generalization-error) ${\operatorname{Err}^{g_{d}}\mathopen{}\left(n\right)\mathclose{}}$;
 > - [random seed](#def-random-seed) $\mathfrak{s}$: fixes the random [fold assignment](#def-fold-assignment);
 > - [tuning parameter](#def-tuning-parameter) $\lambda$: none, since cross-validation chooses the degree;
 > - [preprocessing](#def-preprocessing) $D$: none.

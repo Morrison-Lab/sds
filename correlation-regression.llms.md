@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 18:00:10 (PST)
+Last modified: 2026-12-10 05:33:57 (PST)
 
 This page reviews two ways to relate two continuous variables: correlation coefficients, with tests of whether they differ from zero, and simple linear regression. It uses the $t$ reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
@@ -1692,7 +1692,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 >
 > **Definition 17 (Design matrix (model matrix))**  
 >
-> In a regression model with $n$ [observations](exploratory-descriptive.llms.md#def-observation), whose observation $i$ has [covariate vector](#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ with $q$ entries, the **design matrix** (or **model matrix**) $\mathbf{X}$ is the $n \times q$ [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) whose $i$-th [row](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-row) is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$:
+> In a regression model with $n$ [observations](exploratory-descriptive.llms.md#def-observation), whose observation $i$ has [covariate vector](#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ with $q$ entries, the **design matrix** (or **model matrix**) $\mathbf{X}$ is the $n \times q$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) whose $i$-th [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$:
 >
 > $$\mathbf{X}
 > \stackrel{\text{def}}{=}
@@ -1703,7 +1703,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > \end{bmatrix}.
 > \tag{3}$$
 >
-> The entries can be [covariates](model-validation.llms.md#def-covariate), a $1$ for the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), $0/1$ [columns](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-column) for categories, or [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of covariates, such as $x^2$.
+> The entries can be [covariates](model-validation.llms.md#def-covariate), a $1$ for the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), $0/1$ [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) for categories, or [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of covariates, such as $x^2$.
 >
 > Source: Wikipedia contributors [\[13\]](#ref-wikipedia_design_matrix); Dobson and Barnett [\[14, Sec. 2.4\]](#ref-dobson4e).
 
@@ -1716,13 +1716,13 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > $$\mathbf{X}= \begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix}.
 > \tag{4}$$
 >
-> Its first [column](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix-column), all 1s, corresponds to the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and its second column holds the covariate values.
+> Its first [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column), all 1s, corresponds to the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and its second column holds the covariate values.
 
 > **NOTE:**
 >
 > *Remark 6* (Products with the design matrix).
 >
-> For a [design matrix](#def-design-matrix) $\mathbf{X}$, the [product](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matvec-mult) $\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ stacks the values ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ of all $n$ [observations](exploratory-descriptive.llms.md#def-observation) into one $n \times 1$ [vector](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-column-vector). The two [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in [Theorem 6](#thm-ols-slr-vector) are products with $\mathbf{X}$:
+> For a [design matrix](#def-design-matrix) $\mathbf{X}$, the [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matvec-mult) $\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ stacks the values ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ of all $n$ [observations](exploratory-descriptive.llms.md#def-observation) into one $n \times 1$ [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector). The two [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in [Theorem 6](#thm-ols-slr-vector) are products with $\mathbf{X}$:
 >
 > $$\begin{aligned}
 > A
@@ -1750,7 +1750,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 
 > **NOTE:**
 >
-> **Definition 18 (Hat matrix)** For an $n \times q$ [design matrix](#def-design-matrix) $\mathbf{X}$ with [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) $q$, the **hat matrix** is the [projection matrix onto the column space](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-column-space-projector) of $\mathbf{X}$:
+> **Definition 18 (Hat matrix)** For an $n \times q$ [design matrix](#def-design-matrix) $\mathbf{X}$ with [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) $q$, the **hat matrix** is the [projection matrix onto the column space](https://morrison-lab.github.io/lads/linear-algebra-projections.html#def-column-space-projector) of $\mathbf{X}$:
 >
 > $$\underbrace{{\mathbf{H}}_{\mathbf{X}}}_{n \times n}
 > \stackrel{\text{def}}{=}
@@ -1797,11 +1797,11 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > \end{aligned}
 > \tag{9}$$
 >
-> [Multiplying](https://morrison-lab.github.io/mds/linear-algebra-matrix-multiplication.html#def-matvec-mult) by $\mathbf{H}$ “puts a hat” on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, which is where the name comes from. In [Example 9](#exm-hat-matrix), $\mathbf{H}$ puts a hat on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ by replacing each [outcome](model-validation.llms.md#def-outcome-vector) with the [sample mean](exploratory-descriptive.llms.md#def-sample-mean).
+> [Multiplying](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matvec-mult) by $\mathbf{H}$ “puts a hat” on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, which is where the name comes from. In [Example 9](#exm-hat-matrix), $\mathbf{H}$ puts a hat on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ by replacing each [outcome](model-validation.llms.md#def-outcome-vector) with the [sample mean](exploratory-descriptive.llms.md#def-sample-mean).
 
 > **NOTE:**
 >
-> **Theorem 7 (Hat matrix is an orthogonal projection matrix)** If $\mathbf{X}$ is an $n \times q$ [design matrix](#def-design-matrix) with [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) $q$, then the [hat matrix](#def-hat-matrix) $\mathbf{H}$ is an [orthogonal projection matrix](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-projection-matrix):
+> **Theorem 7 (Hat matrix is an orthogonal projection matrix)** If $\mathbf{X}$ is an $n \times q$ [design matrix](#def-design-matrix) with [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) $q$, then the [hat matrix](#def-hat-matrix) $\mathbf{H}$ is an [orthogonal projection matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-projection-matrix):
 >
 > $${\mathbf{H}}^{\top} = \mathbf{H}
 > \quad \text{and} \quad
@@ -1810,11 +1810,11 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 
 > **NOTE:**
 >
-> *Proof*. By [Equation 7](#eq-hat-matrix), $\mathbf{H}$ is the [projection matrix onto the column space](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-column-space-projector) of $\mathbf{X}$, which is [an orthogonal projection matrix](https://morrison-lab.github.io/mds/linear-algebra-projections.html#thm-column-space-projector).
+> *Proof*. By [Equation 7](#eq-hat-matrix), $\mathbf{H}$ is the [projection matrix onto the column space](https://morrison-lab.github.io/lads/linear-algebra-projections.html#def-column-space-projector) of $\mathbf{X}$, which is [an orthogonal projection matrix](https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-column-space-projector).
 
 > **NOTE:**
 >
-> **Theorem 8 (Hat matrix times a vector is its orthogonal projection onto the column space)** If $\mathbf{X}$ is an $n \times q$ [design matrix](#def-design-matrix) with [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank) $q$, then for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^n$, $\mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is the [orthogonal projection](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-orthogonal-projection) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto the [column space](https://morrison-lab.github.io/mds/linear-algebra-column-null-space.html#def-column-space) $\mathcal{C}(\mathbf{X})$:
+> **Theorem 8 (Hat matrix times a vector is its orthogonal projection onto the column space)** If $\mathbf{X}$ is an $n \times q$ [design matrix](#def-design-matrix) with [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank) $q$, then for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^n$, $\mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is the [orthogonal projection](https://morrison-lab.github.io/lads/linear-algebra-projections.html#def-orthogonal-projection) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto the [column space](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-column-space) $\mathcal{C}(\mathbf{X})$:
 >
 > $$\mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathcal{C}(\mathbf{X})
 > \quad \text{and} \quad
@@ -1823,7 +1823,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 
 > **NOTE:**
 >
-> *Proof*. By [Equation 7](#eq-hat-matrix), $\mathbf{H}$ is the [projection matrix onto the column space](https://morrison-lab.github.io/mds/linear-algebra-projections.html#def-column-space-projector) of $\mathbf{X}$, so $\mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is [the orthogonal projection of](https://morrison-lab.github.io/mds/linear-algebra-projections.html#thm-column-space-projector-projects) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{C}(\mathbf{X})$.
+> *Proof*. By [Equation 7](#eq-hat-matrix), $\mathbf{H}$ is the [projection matrix onto the column space](https://morrison-lab.github.io/lads/linear-algebra-projections.html#def-column-space-projector) of $\mathbf{X}$, so $\mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is [the orthogonal projection of](https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-column-space-projector-projects) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{C}(\mathbf{X})$.
 
 ## 3.4 Fitting a simple linear regression in R
 
@@ -2185,7 +2185,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 Courses at Western Washington University:
 
 - [MATH 342, Statistical Methods I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164354) covers [chi-square tests](categorical-tests.llms.md#def-chi-square-test), simple and multiple [linear regression](correlation-regression.llms.md#def-linear-regression), and [one-way analysis of variance](basic-statistical-methods.llms.md#def-one-way-anova), with a statistical software package.
-- [MATH 443, Linear Statistical Models](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164376) covers the [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) algebra of linear models, the [multivariate Gaussian distribution](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn), [quadratic forms](https://morrison-lab.github.io/mds/linear-algebra-special-matrices.html#def-quadratic-form), the Gauss-Markov [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem), [estimation](estimation.llms.md#def-estimator) in models of full and less than full [rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-rank), and hypothesis tests in full-rank models.
+- [MATH 443, Linear Statistical Models](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164376) covers the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) algebra of linear models, the [multivariate Gaussian distribution](https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn), [quadratic forms](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form), the Gauss-Markov [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem), [estimation](estimation.llms.md#def-estimator) in models of full and less than full [rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank), and hypothesis tests in full-rank models.
 - [ECON 375, Introduction to Econometrics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=163492) covers multiple regression for estimating and testing economic models, and the problems that arise with economic [data](model-validation.llms.md#def-data-set).
 - [ECON 475, Econometrics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=163515) continues ECON 375, and may cover simultaneous equations, discrete-choice models, time series, panel data, and nonparametric methods.
 
