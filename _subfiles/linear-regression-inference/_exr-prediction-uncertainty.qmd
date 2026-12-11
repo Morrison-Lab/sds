@@ -1,0 +1,10 @@
+::: {#exr-prediction-uncertainty}
+
+#### Two questions about a $98$-horsepower car
+
+The [one-feature fit](#sec-auto-fits) [predicts](prediction.qmd#def-prediction) `r round(sum(py$beta_simple * c(1, 98)), 1)` miles per gallon
+for a car with $98$ horsepower.
+Which sources of error make that number uncertain
+as an [estimate](estimation.qmd#def-estimate) of the *average* `mpg` of all $98$-horsepower cars?
+
+:::

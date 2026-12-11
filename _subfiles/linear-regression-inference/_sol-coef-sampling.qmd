@@ -1,0 +1,9 @@
+::: {#sol-coef-sampling}
+
+No.
+Each [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) is $y_i = \dprod{\phi(\vx_i)}{\vcoef} + \noise_i$,
+and the [noise](model-validation.qmd#def-noise) terms $\noise_i$ differ from one [sample](exploratory-descriptive.qmd#def-sample) to the next.
+The estimate $\hvcoef = (\stprod{\design})^{-1} \tp{\design} \vy$ is a function of $\vy$,
+so it is a random variable too.
+
+:::

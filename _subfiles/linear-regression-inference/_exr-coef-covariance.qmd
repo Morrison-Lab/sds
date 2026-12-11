@@ -1,0 +1,22 @@
+::: {#exr-coef-covariance}
+
+#### The mean and covariance of the least squares estimate
+
+Suppose $\vy = \design \vcoef + \vnoise$,
+where $\design$ is a fixed $n \times p^*$ design matrix with full column rank,
+$\E{\vnoise} = \mathbf{0}_{n \times 1}$
+and $\Cov{\vnoise} = \sigma^2 \mathbf{I}_n$.
+Find the mean $\E{\hvcoef}$ and the
+[covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x)
+$\Cov{\hvcoef}$
+of the least squares estimate $\hvcoef = (\stprod{\design})^{-1} \tp{\design} \vy$.
+
+::: {.callout-tip}
+
+#### Hint
+
+First write $\hvcoef - \vcoef$ as a [matrix](https://morrison-lab.github.io/mds/linear-algebra-matrices.html#def-matrix) times $\vnoise$.
+
+:::
+
+:::

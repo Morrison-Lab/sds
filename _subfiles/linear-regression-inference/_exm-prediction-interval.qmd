@@ -1,0 +1,109 @@
+::: {#exm-prediction-interval}
+
+#### One car at $98$ horsepower
+
+Compute the prediction interval of @def-regression-prediction-interval at $98$ horsepower,
+compare it with R's `predict(..., interval = "prediction")`,
+and draw both intervals across the range of horsepower:
+
+::: {.panel-tabset}
+
+### Python
+
+```{python}
+#| code-fold: false
+pred_int = y_hat_0 + np.array([-1, 1]) * t_crit * sigma_simple * np.sqrt(1 + h_0)
+print(pred_int)
+```
+
+### R
+
+```{r}
+#| code-fold: show
+#| code-summary: "Code: the prediction interval at 98 horsepower from predict()"
+new_car <- tibble::tibble(horsepower = 98)
+predict(fit_simple, new_car, interval = "prediction")
+```
+
+:::
+
+@fig-prediction-bands draws the [confidence interval](inference.qmd#def-confidence-interval) and the [prediction interval](#def-regression-prediction-interval)
+at every horsepower from the smallest to the largest in the data:
+
+::: {#fig-prediction-bands}
+
+::: {.panel-tabset}
+
+### Python
+
+```{python}
+#| fig-alt: "Scatter plot of miles per gallon against horsepower for 392 cars with a downward fitted line. A narrow shaded band hugs the line; it is the confidence band. Two dashed curves sit about 10 miles per gallon above and below the line; they form the prediction band, and most of the points fall between them."
+#| code-summary: "Code: plot the confidence and prediction bands"
+# A function, so the plotting calls' return values are not printed.
+def plot_prediction_bands():
+    grid = np.linspace(horsepower.min(), horsepower.max(), 100)
+    Phi_grid = np.column_stack([np.ones_like(grid), grid])
+    fitted_grid = Phi_grid @ beta_simple
+    h_grid = np.sum(Phi_grid @ PtP_inv * Phi_grid, axis=1)
+    half_mean = t_crit * sigma_simple * np.sqrt(h_grid)
+    half_pred = t_crit * sigma_simple * np.sqrt(1 + h_grid)
+    fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+    ax.scatter(horsepower, y, s=12, alpha=0.4, color="grey");
+    ax.plot(grid, fitted_grid, color="C3", label="Fitted line");
+    ax.fill_between(grid, fitted_grid - half_mean, fitted_grid + half_mean,
+                    color="C3", alpha=0.3, label="95% confidence band");
+    ax.plot(grid, fitted_grid - half_pred, color="C0", linestyle="--",
+            label="95% prediction band");
+    ax.plot(grid, fitted_grid + half_pred, color="C0", linestyle="--");
+    ax.set_xlabel("Horsepower");
+    ax.set_ylabel("Miles per gallon");
+    fig.legend(loc="outside lower center", ncol=3);
+    plt.show()
+
+plot_prediction_bands()
+```
+
+### R
+
+```{r}
+#| fig-alt: "Scatter plot of miles per gallon against horsepower for 392 cars, drawn in R with ggplot2, with a downward fitted line, a narrow shaded confidence band around it, and wider dashed prediction-band curves that contain most of the points."
+#| code-summary: "Code: plot the confidence and prediction bands"
+library(ggplot2)
+
+grid <- tibble::tibble(horsepower = seq(min(auto$horsepower),
+                                    max(auto$horsepower), length.out = 100))
+band_mean <- predict(fit_simple, grid, interval = "confidence")
+band_pred <- predict(fit_simple, grid, interval = "prediction")
+bands <- tibble::tibble(grid, fit = band_mean[, "fit"],
+                    mean_lwr = band_mean[, "lwr"], mean_upr = band_mean[, "upr"],
+                    pred_lwr = band_pred[, "lwr"], pred_upr = band_pred[, "upr"])
+ggplot(bands, aes(horsepower)) +
+  geom_point(data = auto, aes(y = mpg), colour = "grey50", alpha = 0.6) +
+  geom_ribbon(aes(ymin = mean_lwr, ymax = mean_upr),
+              fill = "firebrick", alpha = 0.3) +
+  geom_line(aes(y = fit), colour = "firebrick") +
+  geom_line(aes(y = pred_lwr), colour = "steelblue", linetype = "dashed") +
+  geom_line(aes(y = pred_upr), colour = "steelblue", linetype = "dashed") +
+  labs(x = "Horsepower", y = "Miles per gallon")
+```
+
+:::
+
+Fuel economy against horsepower for the Auto data,
+with the [least squares](correlation-regression.qmd#def-ols) line,
+its 95% [confidence](inference.qmd#def-confidence-interval) band
+for the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome),
+and its 95% [prediction](#def-regression-prediction-interval) band.
+
+:::
+
+The prediction interval at $98$ horsepower runs from `r round(py$pred_int[1], 1)`
+to `r round(py$pred_int[2], 1)` miles per gallon,
+about `r round(diff(py$pred_int) / diff(py$mean_ci))` times as wide as the confidence interval
+of @exm-mean-confidence-interval.
+The number of cars controls the width of the confidence band,
+which would shrink toward the line with more data.
+The prediction band would not shrink below about $\pm 2\hat\sigma$,
+because no amount of data removes a new car's own noise.
+
+:::

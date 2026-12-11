@@ -1,0 +1,61 @@
+::: {#sol-coef-covariance}
+
+Let $\mathbf{A} = (\stprod{\design})^{-1} \tp{\design}$, a fixed $p^* \times n$ matrix.
+Substitute the model for $\vy$:
+
+$$
+\begin{aligned}
+\hvcoef
+&= \mathbf{A} (\design \vcoef + \vnoise)
+&& \text{(substitute } \vy = \design\vcoef + \vnoise \text{)} \\
+&= (\stprod{\design})^{-1} \stprod{\design} \vcoef + \mathbf{A} \vnoise
+&& \text{(distribute)} \\
+&= \vcoef + \mathbf{A} \vnoise
+&& \text{(} (\stprod{\design})^{-1} \stprod{\design} = \mathbf{I}_{p^*} \text{)}
+\end{aligned}
+$$ {#eq-coef-covariance-substitute}
+
+The mean follows from linearity of expectation:
+
+$$
+\begin{aligned}
+\E{\hvcoef}
+&= \vcoef + \mathbf{A} \, \E{\vnoise}
+&& \text{(linearity; } \mathbf{A} \text{ is fixed)} \\
+&= \vcoef
+&& \text{(} \E{\vnoise} = \mathbf{0} \text{)}
+\end{aligned}
+$$ {#eq-coef-covariance-mean}
+
+So $\hvcoef$ is unbiased.
+For the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov), $\hvcoef - \E{\hvcoef} = \mathbf{A}\vnoise$:
+
+$$
+\begin{aligned}
+\Cov{\hvcoef}
+&= \E{(\mathbf{A}\vnoise)\pt{\mathbf{A}\vnoise}}
+&& \text{(definition of covariance)} \\
+&= \E{(\mathbf{A}\vnoise) \, \tp{\vnoise} \, \tp{\mathbf{A}}}
+&& \text{(the transpose of a product reverses its factors)} \\
+&= \E{\mathbf{A} \soprod{\vnoise} \tp{\mathbf{A}}}
+&& \text{(matrix multiplication is associative)} \\
+&= \oprod{\mathbf{A} \, \E{\soprod{\vnoise}}}{\mathbf{A}}
+&& \text{(linearity; } \mathbf{A} \text{ is fixed)} \\
+&= \oprod{\mathbf{A} \, \Cov{\vnoise}}{\mathbf{A}}
+&& \text{(} \E{\soprod{\vnoise}} = \Cov{\vnoise} \text{, since } \E{\vnoise} = \mathbf{0} \text{)} \\
+&= \oprod{\mathbf{A} \, (\sigma^2 \mathbf{I}_n)}{\mathbf{A}}
+&& \text{(} \Cov{\vnoise} = \sigma^2 \mathbf{I}_n \text{, by assumption)} \\
+&= \sigma^2 \, \oprod{\mathbf{A} \mathbf{I}_n}{\mathbf{A}}
+&& \text{(a scalar factor moves to the front)} \\
+&= \sigma^2 \, \oprod{\mathbf{A}}{\mathbf{A}}
+&& \text{(} \mathbf{A} \mathbf{I}_n = \mathbf{A} \text{)} \\
+&= \sigma^2 (\stprod{\design})^{-1} \stprod{\design} (\stprod{\design})^{-1}
+&& \text{(substitute } \mathbf{A} \text{ and } \tp{\mathbf{A}} = \design (\stprod{\design})^{-1} \text{, as } \stprod{\design} \text{ is symmetric)} \\
+&= \sigma^2 \, \mathbf{I}_{p^*} (\stprod{\design})^{-1}
+&& \text{(} (\stprod{\design})^{-1} \stprod{\design} = \mathbf{I}_{p^*} \text{)} \\
+&= \sigma^2 (\stprod{\design})^{-1}
+&& \text{(} \mathbf{I}_{p^*} \text{ times a matrix is that matrix)}
+\end{aligned}
+$$ {#eq-coef-covariance-cov}
+
+:::

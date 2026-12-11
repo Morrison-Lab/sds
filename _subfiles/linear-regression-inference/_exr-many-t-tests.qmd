@@ -1,0 +1,20 @@
+::: {#exr-many-t-tests}
+
+#### Why not just check each $t$-test?
+
+Suppose a model has $p = 100$ features,
+and none of them is related to the response:
+
+$$
+\begin{aligned}
+\coef{1} &= \coef{2} \\
+&= \cdots \\
+&= \coef{100} \\
+&= 0.
+\end{aligned}
+$$
+
+We run the $t$-test of @def-coef-t-test on each coefficient at level $0.05$.
+About how many of the $100$ $p$-values will fall below $0.05$?
+
+:::

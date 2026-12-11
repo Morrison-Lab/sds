@@ -1,0 +1,8 @@
+::: {#exr-prediction-uncertainty-part3}
+
+#### Two questions about a $98$-horsepower car (part 3)
+
+Use the setup of @exr-prediction-uncertainty.
+Which of the two should we be less sure about?
+
+:::

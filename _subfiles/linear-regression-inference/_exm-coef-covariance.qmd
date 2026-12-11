@@ -1,0 +1,83 @@
+::: {#exm-coef-covariance}
+
+#### Checking the slope's variance by simulation
+
+<!-- no-figure: the example compares two standard deviations; a histogram of the simulated slopes is tracked in lds#2953 -->
+
+Take the [design matrix](correlation-regression.qmd#def-design-matrix) of the [one-feature fit](#sec-auto-fits)
+(an intercept and `horsepower` for the $392$ Auto cars),
+treat its fitted coefficients as the true $\vcoef$,
+and take $\sigma$ to be its residual standard error.
+Simulate $2000$ new [response vectors](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $\vy = \design\vcoef + \vnoise$
+with $\vnoise \sim \Normal(\mathbf{0}, \sigma^2 \mathbf{I}_n)$,
+refit each one,
+and compare the standard deviation of the $2000$ slopes
+with $\sqrt{\sigma^2 [(\stprod{\design})^{-1}]_{11}}$ from @thm-coef-covariance:
+
+::: {.panel-tabset}
+
+### Python
+
+```{python}
+#| code-fold: false
+residuals_simple = y - Phi_simple @ beta_simple
+sigma_simple = np.sqrt(np.sum(residuals_simple ** 2) / (n - 2))
+PtP_inv = np.linalg.inv(Phi_simple.T @ Phi_simple)
+sd_theory = sigma_simple * np.sqrt(PtP_inv[1, 1])
+
+rng = np.random.default_rng(571)
+n_sims = 2000
+sim_slopes = np.empty(n_sims)
+sim_ses = np.empty(n_sims)
+for sim in range(n_sims):
+    y_sim = Phi_simple @ beta_simple + rng.normal(0, sigma_simple, n)
+    b_sim = PtP_inv @ Phi_simple.T @ y_sim
+    rse_sim = np.sqrt(np.sum((y_sim - Phi_simple @ b_sim) ** 2) / (n - 2))
+    sim_slopes[sim] = b_sim[1]
+    sim_ses[sim] = rse_sim * np.sqrt(PtP_inv[1, 1])
+
+from scipy import stats
+
+# The simulated slopes are exactly Gaussian, so (N - 1) s^2 / sd^2 follows
+# a chi-squared distribution with N - 1 degrees of freedom;
+# inverting that statement gives a 95% interval for the true standard deviation.
+sd_sim = np.std(sim_slopes, ddof=1)
+sd_sim_ci = sd_sim * np.sqrt((n_sims - 1) / stats.chi2.ppf([0.975, 0.025], df=n_sims - 1))
+print(sd_theory, sd_sim, sd_sim_ci)
+```
+
+### R
+
+```{r}
+#| code-fold: false
+design <- model.matrix(fit_simple)
+sigma_simple <- summary(fit_simple)$sigma
+xtx_inv <- solve(crossprod(design))
+sd_theory <- sigma_simple * sqrt(xtx_inv[2, 2])
+
+set.seed(571)
+sim_fits <- replicate(2000, {
+  y_sim <- fitted(fit_simple) + rnorm(nrow(design), 0, sigma_simple)
+  coef(summary(lm(y_sim ~ design - 1)))[2, c("Estimate", "Std. Error")]
+})
+sd_sim <- sd(sim_fits["Estimate", ])
+n_sims <- ncol(sim_fits)
+# The simulated slopes are exactly Gaussian, so (N - 1) s^2 / sd^2 follows
+# a chi-squared distribution with N - 1 degrees of freedom;
+# inverting that statement gives a 95% interval for the true standard deviation.
+chi_sq <- qchisq(c(0.975, 0.025), df = n_sims - 1)
+sd_sim_ci <- sd_sim * sqrt((n_sims - 1) / chi_sq)
+c(theory = sd_theory, simulated = sd_sim,
+  lower = sd_sim_ci[1], upper = sd_sim_ci[2])
+```
+
+:::
+
+The formula gives `r signif(py$sd_theory, 3)`,
+and the $2000$ simulated slopes have standard deviation
+`r signif(sd(py$sim_slopes), 3)`,
+with a $95\%$ confidence interval from `r signif(py$sd_sim_ci[1], 3)` to `r signif(py$sd_sim_ci[2], 3)`.
+The interval measures only the simulation error of using $2000$ draws, and it uses the exact chi-squared distribution of a Gaussian sample's variance.
+The formula's value `r if (py$sd_sim_ci[1] <= py$sd_theory && py$sd_theory <= py$sd_sim_ci[2]) "lies inside it, so the two agree to within simulation error" else "lies outside it, so the two differ by more than simulation error"`.
+
+:::

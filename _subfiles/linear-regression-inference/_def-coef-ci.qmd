@@ -1,0 +1,19 @@
+::: {#def-coef-ci}
+
+#### Confidence interval for a coefficient
+
+The $95\%$ [confidence interval](inference.qmd#def-confidence-interval)
+for $\coef{j}$ is
+
+$$
+\hcoef{j} \pm t_{n - p^*}(0.975) \, \hse{\hcoef{j}}.
+$$
+
+Over repeated samples,
+$95\%$ of the intervals built this way contain the true $\coef{j}$,
+by @thm-coef-ci-coverage.
+For large $n$, $t_{n - p^*}(0.975)$ is close to $2$,
+and @james2023introduction [Section 3.1.2, p. 75] writes the interval as
+$\hcoef{j} \pm 2 \, \hse{\hcoef{j}}$.
+
+:::

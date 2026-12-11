@@ -1,0 +1,74 @@
+The examples on this page use four [least squares](correlation-regression.qmd#def-ols) fits to the [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto) [@james2021islr2e],
+each of a car's miles per gallon (`mpg`) on some of its [features](model-validation.qmd#def-feature):
+
+- the one-feature fit, on `horsepower`;
+- the two-feature fit, on `horsepower` and `weight`;
+- the [quadratic](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-quadratic-cubic) fit, on `horsepower` and its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square);
+- the origin fit, on `weight` and [indicators](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) for European and Japanese cars.
+
+[The Auto lab](https://morrison-lab.github.io/lds/chapters/linear-regression-auto.html#sec-auto-lab) makes the same fits step by step.
+
+::: {.panel-tabset group="language"}
+
+### Python
+
+```{python}
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+from scipy import stats
+
+# ISLP's load_data("Auto") reads this same file.
+Auto = pd.read_csv("data/auto.csv")
+mpg = Auto["mpg"]
+y = mpg.to_numpy()
+horsepower = Auto["horsepower"].to_numpy(float)
+weight = Auto["weight"].to_numpy(float)
+n = len(y)
+origin = Auto["origin"].to_numpy()
+european = (origin == 2).astype(float)
+japanese = (origin == 3).astype(float)
+place = Auto["origin"].map({1: "American", 2: "European", 3: "Japanese"})
+origin_columns = pd.get_dummies(place, drop_first=True, dtype=float)
+```
+
+{{< include sds/_subfiles/linear-regression-inference/_code-auto-ols-helpers.qmd >}}
+
+```{python}
+beta_simple, Phi_simple = fit([horsepower])
+beta_multiple, Phi_multiple = fit([horsepower, weight])
+beta_quadratic, Phi_quadratic = fit([horsepower, horsepower ** 2])
+beta_origin_weight, Phi_origin_weight = fit([weight, european, japanese])
+fits = {
+    "one-feature": beta_simple,
+    "two-feature": beta_multiple,
+    "quadratic": beta_quadratic,
+    "origin": beta_origin_weight,
+}
+for name, beta in fits.items():
+    print(f"{name}: {np.round(beta, 4)}")
+```
+
+### R
+
+```{r}
+#| message: false
+library(tidymodels) # nolint: undesirable_function_linter
+
+auto <- readr::read_csv("data/auto.csv", show_col_types = FALSE)
+lm_spec <- linear_reg() |> set_engine("lm")
+fit_simple <- lm(mpg ~ horsepower, data = auto)
+fit_multiple <- lm(mpg ~ horsepower + weight, data = auto)
+fit_quadratic <- lm(mpg ~ horsepower + I(horsepower^2), data = auto)
+fit_origin_weight <- lm(mpg ~ weight + factor(origin), data = auto)
+fits <- list(
+  one_feature = fit_simple,
+  two_feature = fit_multiple,
+  quadratic = fit_quadratic,
+  origin = fit_origin_weight
+)
+fits |> map(coef)
+```
+
+:::

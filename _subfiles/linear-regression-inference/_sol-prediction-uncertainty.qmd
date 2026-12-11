@@ -1,0 +1,9 @@
+::: {#sol-prediction-uncertainty}
+
+In @exr-prediction-uncertainty, the average `mpg` at $98$ horsepower is $\dprod{\phi(\vx_0)}{\vcoef}$,
+with $\phi(\vx_0) = \tp{[1, 98]}$.
+Its [estimate](estimation.qmd#def-estimate) $\dprod{\phi(\vx_0)}{\hvcoef}$ is off only because
+$\hvcoef$ differs from $\vcoef$:
+the reducible error of the [error decomposition](https://morrison-lab.github.io/lds/chapters/linear-regression.html#prp-error-decomposition).
+
+:::

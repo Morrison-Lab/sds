@@ -1,0 +1,18 @@
+::: {#thm-coef-ci-coverage}
+
+#### The coefficient interval has probability $0.95$ of containing the coefficient
+
+Let $c = t_{n-p^*}(0.975)$.
+Under the assumptions of @thm-coef-t-distribution,
+
+$$
+\Pf{\hcoef{j} - c \, \hse{\hcoef{j}} \le \coef{j} \le \hcoef{j} + c \, \hse{\hcoef{j}}} = 0.95.
+$$
+
+The interval is random, and $\coef{j}$ is fixed.
+
+:::
+
+::: proof
+This is the solution to @exr-coef-ci: see @sol-coef-ci.
+:::

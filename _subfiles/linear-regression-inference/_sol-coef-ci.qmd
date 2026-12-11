@@ -1,0 +1,24 @@
+::: {#sol-coef-ci}
+
+Write $c = t_{n-p^*}(0.975)$ for the $97.5$th percentile of $t_{n-p^*}$.
+By @thm-coef-t-distribution, $T_j \sim t_{n-p^*}$,
+and the $t$ distribution is symmetric about $0$, so
+
+$$
+\begin{aligned}
+0.95
+&= \Pf{-c \le T_j \le c}
+&& \text{(definition of } c \text{; symmetry)} \\
+&= \Pf{-c \le \frac{\hcoef{j} - \coef{j}}{\hse{\hcoef{j}}} \le c}
+&& \text{(definition of } T_j \text{)} \\
+&= \Pf{-c \, \hse{\hcoef{j}} \le \hcoef{j} - \coef{j} \le c \, \hse{\hcoef{j}}}
+&& \text{(multiply by } \hse{\hcoef{j}} > 0 \text{)} \\
+&= \Pf{\hcoef{j} - c \, \hse{\hcoef{j}} \le \coef{j} \le \hcoef{j} + c \, \hse{\hcoef{j}}}
+&& \text{(rearrange for } \coef{j} \text{)}
+\end{aligned}
+$$
+
+So the interval $\hcoef{j} \pm c \, \hse{\hcoef{j}}$ contains $\coef{j}$ with probability $0.95$.
+The interval is random, and $\coef{j}$ is fixed.
+
+:::

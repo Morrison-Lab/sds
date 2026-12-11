@@ -1,0 +1,33 @@
+::: {#exm-standard-error}
+
+#### Standard errors when $\sigma$ is known
+
+In the simulation of @exm-coef-covariance, the noise level $\sigma$ is known,
+so we can compute the standard errors of @def-standard-error exactly:
+
+::: {.panel-tabset}
+
+### Python
+
+```{python}
+#| code-fold: false
+se_known_sigma = sigma_simple * np.sqrt(np.diag(PtP_inv))
+print(se_known_sigma)
+```
+
+### R
+
+```{r}
+#| code-fold: false
+se_known_sigma <- sigma_simple * sqrt(diag(xtx_inv))
+se_known_sigma
+```
+
+:::
+
+The slope's standard error is `r signif(py$se_known_sigma[2], 3)`.
+It is one fixed number for the whole simulation,
+and it matches the spread of the $2000$ simulated slopes,
+whose standard deviation is `r signif(sd(py$sim_slopes), 3)`.
+
+:::

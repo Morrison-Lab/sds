@@ -1,0 +1,291 @@
+---
+title: "Inference for Linear Regression Coefficients"
+format:
+  html: default
+  revealjs:
+    output-file: linear-regression-inference-slides.html
+    shift-heading-level-by: 1
+  pdf:
+    output-file: linear-regression-inference-handout.pdf
+  docx:
+    output-file: linear-regression-inference-handout.docx
+resources:
+  - data/auto.csv
+---
+
+{{< include sds/_subfiles/shared-config.qmd >}}
+
+```{r}
+# The Python chunks import numpy, pandas, matplotlib, scipy and statsmodels;
+# reticulate provisions them.
+library(reticulate) # nolint: undesirable_function_linter
+py_packages <- c("numpy", "pandas", "matplotlib", "scipy", "statsmodels")
+py_require(py_packages)
+# A positive number in scientific notation, for display math: 2.4\times10^{2}.
+sci <- function(v) { # nolint: function_location_linter
+  e <- v |> log10() |> floor()
+  m <- signif(v / 10^e, 2)
+  carry <- m >= 10
+  if (carry) {
+    m <- m / 10
+    e <- e + 1
+  }
+  sprintf("%.1f\\times10^{%d}", m, e)
+}
+```
+
+::: {.callout-note appearance='simple' collapse=true}
+## Source
+
+Each section of this page follows [@james2023introduction, Chapter 3].
+:::
+
+# Fitted models on the Auto data {#sec-auto-fits}
+
+{{< include sds/_subfiles/linear-regression-inference/_setup-auto-fits.qmd >}}
+
+{{< slidebreak >}}
+
+# Inference for the coefficients {#sec-inference}
+
+{{< slidebreak >}}
+
+## How precise is a coefficient?
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include sds/_subfiles/linear-regression-inference/_exr-coef-sampling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_sol-coef-sampling.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exr-coef-sampling-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_sol-coef-sampling-part2.qmd >}}
+
+{{< slidebreak >}}
+
+## The covariance of the least squares estimate
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include sds/_subfiles/linear-regression-inference/_exr-coef-covariance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_sol-coef-covariance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_thm-coef-covariance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-coef-covariance.qmd >}}
+
+{{< slidebreak >}}
+
+## Standard errors
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include sds/_subfiles/linear-regression-inference/_def-standard-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-standard-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_def-estimated-standard-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-estimated-standard-error.qmd >}}
+
+{{< slidebreak >}}
+
+## The $t$ distribution of a coefficient
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include sds/_subfiles/linear-regression-inference/_thm-coef-t-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-coef-t-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+## Confidence intervals
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include sds/_subfiles/linear-regression-inference/_exr-coef-ci.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_sol-coef-ci.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_thm-coef-ci-coverage.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-coef-ci-coverage.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_def-coef-ci.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-coef-ci.qmd >}}
+
+{{< slidebreak >}}
+
+## Testing whether a coefficient is zero
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include sds/_subfiles/linear-regression-inference/_def-coef-t-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-coef-t-test.qmd >}}
+
+{{< slidebreak >}}
+
+## Is any feature useful?
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include sds/_subfiles/linear-regression-inference/_exr-many-t-tests.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_sol-many-t-tests.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exr-many-t-tests-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_sol-many-t-tests-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_def-f-statistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-f-statistic.qmd >}}
+
+{{< slidebreak >}}
+
+## Testing a group of features
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include sds/_subfiles/linear-regression-inference/_partial-f-test-link.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-partial-f-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_rem-partial-f-test-special-cases.qmd >}}
+
+{{< slidebreak >}}
+
+## Confidence and prediction intervals
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include sds/_subfiles/linear-regression-inference/_exr-prediction-uncertainty.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_sol-prediction-uncertainty.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exr-prediction-uncertainty-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_sol-prediction-uncertainty-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exr-prediction-uncertainty-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_sol-prediction-uncertainty-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exr-prediction-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_sol-prediction-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exr-prediction-variance-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_sol-prediction-variance-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_thm-prediction-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-prediction-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_thm-prediction-error-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-prediction-error-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_def-mean-confidence-interval.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-mean-confidence-interval.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_def-regression-prediction-interval.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-prediction-interval.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_thm-prediction-interval-wider.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-prediction-interval-wider.qmd >}}
+
+{{< slidebreak >}}

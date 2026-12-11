@@ -1,0 +1,17 @@
+::: {#def-regression-prediction-interval}
+
+#### Prediction interval for a new response of a linear regression
+
+<!-- local-definition-ok: the 95% prediction interval of a linear regression fitted by least squares, the regression case of the general prediction interval in intro-MLEs.qmd -->
+
+The $95\%$ **[prediction interval](intro-MLEs.qmd#def-prediction-interval)** for a single new response $y_0$ at input $\vx_0$ is
+
+$$
+\hat{y}_0 \pm t_{n-p^*}(0.975) \, \hat\sigma \sqrt{1 + \tp{\phi_0} (\stprod{\design})^{-1} \phi_0}.
+$$
+
+If the noise is Gaussian,
+it contains the new response $y_0$ with probability $0.95$
+[@wikipedia_prediction_interval].
+
+:::

@@ -1,0 +1,15 @@
+::: {#exr-prediction-variance}
+
+#### The variance of a prediction
+
+Under the assumptions of @thm-coef-covariance,
+let $\phi_0 = \phi(\vx_0)$ be the feature vector of a new input,
+let $\hat{y}_0 = \dprod{\phi_0}{\hvcoef}$,
+and let $y_0 = \dprod{\phi_0}{\vcoef} + \noise_0$,
+where $\noise_0$ has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$
+and is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [training](model-validation.qmd#def-fitting-procedure) [noise](model-validation.qmd#def-noise) $\vnoise$.
+Find
+
+$\Var{\eoutvar_0}$, and
+
+:::

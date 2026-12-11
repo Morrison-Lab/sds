@@ -1,0 +1,14 @@
+::: {#def-mean-confidence-interval}
+
+#### Confidence interval for the mean response
+
+The $95\%$ confidence interval for the mean response $\dprod{\phi_0}{\vcoef}$ at a new input $\vx_0$ is
+
+$$
+\hat{y}_0 \pm t_{n-p^*}(0.975) \, \hat\sigma \sqrt{\tp{\phi_0} (\stprod{\design})^{-1} \phi_0},
+$$
+
+where $\hat{y}_0 = \dprod{\phi_0}{\hvcoef}$ and $\hat\sigma$ is the residual standard error.
+It is @def-coef-ci with the variance of @thm-prediction-variance in place of $\Var{\hcoef{j}}$.
+
+:::

@@ -1,0 +1,9 @@
+::: {#exr-coef-ci}
+
+#### An interval that catches the true coefficient
+
+Use @thm-coef-t-distribution to find an interval,
+computed from the data,
+that contains the true $\coef{j}$ with probability $0.95$.
+
+:::

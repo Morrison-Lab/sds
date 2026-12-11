@@ -1,0 +1,19 @@
+::: {#exm-prediction-error-variance}
+
+#### The variance of a prediction error
+
+Continue @exm-prediction-variance, with $\sigma^2 = 4$ and $\phi_0 = \tp{[1, 3.5]}$ for the inputs $x = 1, \dots, 5$.
+
+```{r}
+#| label: exm-prediction-error-variance-chunk
+pe_Phi <- cbind(1, 1:5)
+pe_phi0 <- c(1, 3.5)
+pe_sigma2 <- 4
+pe_h0 <- drop(t(pe_phi0) %*% solve(t(pe_Phi) %*% pe_Phi) %*% pe_phi0)
+c(var_prediction = pe_sigma2 * pe_h0, var_error = pe_sigma2 * (1 + pe_h0))
+```
+
+By @thm-prediction-error-variance, $\Var{y_0 - \hat{y}_0} = 4 \times (1 + `r round(pe_h0, 3)`) = `r round(pe_sigma2 * (1 + pe_h0), 3)`$.
+Of this, $4$ is the new response's own noise, which no amount of training data removes.
+
+:::
