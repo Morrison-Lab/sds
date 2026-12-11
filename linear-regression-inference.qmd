@@ -37,7 +37,7 @@ sci <- function(v) { # nolint: function_location_linter
 ::: {.callout-note appearance='simple' collapse=true}
 ## Source
 
-The sections follow [@james2023introduction, Chapter 3].
+Each section of this page follows [@james2023introduction, Chapter 3].
 :::
 
 # Fitted models on the Auto data {#sec-auto-fits}
