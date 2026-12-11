@@ -69,6 +69,10 @@
      "title": "Correlation and Simple Linear Regression"
     },
     {
+     "page": "linear-regression-inference",
+     "title": "Inference for Linear Regression Coefficients"
+    },
+    {
      "page": "prediction",
      "title": "Prediction"
     },
@@ -400,6 +404,16 @@
    "title": "derivative",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative"
+  },
+  {
+   "id": "mds/linear-algebra-subspaces#def-full-column-rank",
+   "site": "mds",
+   "page": "linear-algebra-subspaces",
+   "div": "def-full-column-rank",
+   "kind": "def",
+   "title": "full column rank",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-full-column-rank"
   },
   {
    "id": "pds/distributions#def-event-rate",
@@ -3850,6 +3864,136 @@
    "title": "Wilks' theorem",
    "external": false,
    "position": 35
+  },
+  {
+   "id": "sds/linear-regression-inference#def-coef-ci",
+   "site": "sds",
+   "page": "linear-regression-inference",
+   "div": "def-coef-ci",
+   "kind": "def",
+   "title": "Confidence interval for a coefficient",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "sds/linear-regression-inference#def-coef-t-test",
+   "site": "sds",
+   "page": "linear-regression-inference",
+   "div": "def-coef-t-test",
+   "kind": "def",
+   "title": "The $t$-test for a coefficient",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "sds/linear-regression-inference#def-estimated-standard-error",
+   "site": "sds",
+   "page": "linear-regression-inference",
+   "div": "def-estimated-standard-error",
+   "kind": "def",
+   "title": "Estimated standard error",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "sds/linear-regression-inference#def-f-statistic",
+   "site": "sds",
+   "page": "linear-regression-inference",
+   "div": "def-f-statistic",
+   "kind": "def",
+   "title": "The $F$-test that any feature is useful",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "sds/linear-regression-inference#def-mean-confidence-interval",
+   "site": "sds",
+   "page": "linear-regression-inference",
+   "div": "def-mean-confidence-interval",
+   "kind": "def",
+   "title": "Confidence interval for the mean response",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "sds/linear-regression-inference#def-regression-prediction-interval",
+   "site": "sds",
+   "page": "linear-regression-inference",
+   "div": "def-regression-prediction-interval",
+   "kind": "def",
+   "title": "Prediction interval for a new response of a linear regression",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "sds/linear-regression-inference#def-standard-error",
+   "site": "sds",
+   "page": "linear-regression-inference",
+   "div": "def-standard-error",
+   "kind": "def",
+   "title": "Standard error of a coefficient",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "sds/linear-regression-inference#thm-coef-ci-coverage",
+   "site": "sds",
+   "page": "linear-regression-inference",
+   "div": "thm-coef-ci-coverage",
+   "kind": "thm",
+   "title": "The coefficient interval has probability $0.95$ of containing the coefficient",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "sds/linear-regression-inference#thm-coef-covariance",
+   "site": "sds",
+   "page": "linear-regression-inference",
+   "div": "thm-coef-covariance",
+   "kind": "thm",
+   "title": "The least squares estimate is unbiased, with covariance the noise variance times $(\\stprod{\\design})^{-1}$",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "sds/linear-regression-inference#thm-coef-t-distribution",
+   "site": "sds",
+   "page": "linear-regression-inference",
+   "div": "thm-coef-t-distribution",
+   "kind": "thm",
+   "title": "The standardized coefficient has a $t$ distribution",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "sds/linear-regression-inference#thm-prediction-error-variance",
+   "site": "sds",
+   "page": "linear-regression-inference",
+   "div": "thm-prediction-error-variance",
+   "kind": "thm",
+   "title": "The variance of a least squares prediction error at a new input is the noise variance plus the variance of the prediction",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "sds/linear-regression-inference#thm-prediction-interval-wider",
+   "site": "sds",
+   "page": "linear-regression-inference",
+   "div": "thm-prediction-interval-wider",
+   "kind": "thm",
+   "title": "The prediction interval is wider than the confidence interval",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "sds/linear-regression-inference#thm-prediction-variance",
+   "site": "sds",
+   "page": "linear-regression-inference",
+   "div": "thm-prediction-variance",
+   "kind": "thm",
+   "title": "The variance of a least squares prediction at a new input $\\phi_0$ is the noise variance times $\\tp{\\phi_0} (\\stprod{\\design})^{-1} \\phi_0$",
+   "external": false,
+   "position": 8
   },
   {
    "id": "sds/logistic-inference#cor-deviance-drop-distribution",
@@ -7768,6 +7912,154 @@
   [
    "sds/intro-MLEs#thm-wilks",
    "sds/intro-MLEs#thm-dist-mle"
+  ],
+  [
+   "sds/linear-regression-inference#def-coef-ci",
+   "sds/inference#def-confidence-interval"
+  ],
+  [
+   "sds/linear-regression-inference#def-coef-ci",
+   "sds/linear-regression-inference#thm-coef-ci-coverage"
+  ],
+  [
+   "sds/linear-regression-inference#def-coef-t-test",
+   "sds/inference#def-null-hypothesis"
+  ],
+  [
+   "sds/linear-regression-inference#def-coef-t-test",
+   "sds/inference#def-p-value"
+  ],
+  [
+   "sds/linear-regression-inference#def-coef-t-test",
+   "sds/linear-regression-inference#thm-coef-t-distribution"
+  ],
+  [
+   "sds/linear-regression-inference#def-estimated-standard-error",
+   "sds/linear-regression-inference#def-standard-error"
+  ],
+  [
+   "sds/linear-regression-inference#def-f-statistic",
+   "sds/inference#def-f-dist"
+  ],
+  [
+   "sds/linear-regression-inference#def-mean-confidence-interval",
+   "sds/linear-regression-inference#def-coef-ci"
+  ],
+  [
+   "sds/linear-regression-inference#def-mean-confidence-interval",
+   "sds/linear-regression-inference#thm-prediction-variance"
+  ],
+  [
+   "sds/linear-regression-inference#def-regression-prediction-interval",
+   "sds/intro-MLEs#def-prediction-interval"
+  ],
+  [
+   "sds/linear-regression-inference#def-standard-error",
+   "sds/estimation#def-SE"
+  ],
+  [
+   "sds/linear-regression-inference#def-standard-error",
+   "sds/linear-regression-inference#thm-coef-covariance"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-ci-coverage",
+   "sds/linear-regression-inference#thm-coef-t-distribution"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-covariance",
+   "mds/linear-algebra-subspaces#def-full-column-rank"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-covariance",
+   "pds/variance-covariance#def-cov"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-covariance",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-covariance",
+   "sds/correlation-regression#def-design-matrix"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-covariance",
+   "sds/correlation-regression#def-ols"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-covariance",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-covariance",
+   "sds/estimation#def-unbiased"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-covariance",
+   "sds/model-validation#def-noise"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-t-distribution",
+   "sds/inference#def-t-dist"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-t-distribution",
+   "sds/linear-regression-inference#thm-coef-covariance"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-error-variance",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-error-variance",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-error-variance",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-error-variance",
+   "sds/linear-regression-inference#thm-prediction-variance"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-error-variance",
+   "sds/model-validation#def-fitting-procedure"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-error-variance",
+   "sds/model-validation#def-noise"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-wider",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-wider",
+   "sds/inference#def-confidence-interval"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-wider",
+   "sds/inference#def-margin-error"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-wider",
+   "sds/linear-regression-inference#def-mean-confidence-interval"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-wider",
+   "sds/linear-regression-inference#def-regression-prediction-interval"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-variance",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-variance",
+   "sds/linear-regression-inference#thm-coef-covariance"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-variance",
+   "sds/prediction#def-prediction"
   ],
   [
    "sds/logistic-inference#cor-deviance-drop-distribution",
