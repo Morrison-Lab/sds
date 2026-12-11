@@ -1,0 +1,13 @@
+::: {#def-standard-error}
+
+#### Standard error of a coefficient
+
+The **standard error** of $\hcoef{j}$ is its standard deviation over repeated samples,
+
+$$
+\SE{\hcoef{j}} = \sigma \sqrt{\sb{(\stprod{\design})^{-1}}_{jj}},
+$$
+
+by @thm-coef-covariance.
+
+:::

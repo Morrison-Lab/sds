@@ -1,0 +1,54 @@
+::: {#exm-coef-t-distribution}
+
+#### Checking the $t$ distribution by simulation
+
+For each of the $2000$ simulated samples of @exm-coef-covariance,
+compute $T_1 = (\hcoef{1} - \coef{1}) / \hse{\hcoef{1}}$.
+By @thm-coef-t-distribution,
+about $5\%$ of them should land outside $\pm t_{n-2}(0.975)$,
+the $97.5$th percentile of $t_{n-2}$:
+
+::: {.panel-tabset}
+
+### Python
+
+```{python}
+#| code-fold: false
+from scipy import stats
+
+t_sim = (sim_slopes - beta_simple[1]) / sim_ses
+t_crit = stats.t.ppf(0.975, df=n - 2)
+n_outside = int(np.sum(np.abs(t_sim) > t_crit))
+# An exact (Clopper-Pearson) 95% interval for the proportion outside.
+outside_ci = stats.binomtest(n_outside, len(t_sim)).proportion_ci(
+    confidence_level=0.95, method="exact")
+outside_lo, outside_hi = outside_ci.low, outside_ci.high
+print(t_crit, n_outside / len(t_sim), outside_lo, outside_hi)
+```
+
+### R
+
+```{r}
+#| code-fold: false
+t_sim <- (sim_fits["Estimate", ] - coef(fit_simple)[["horsepower"]]) /
+  sim_fits["Std. Error", ]
+t_crit <- qt(0.975, df = fit_simple$df.residual)
+n_outside <- sum(abs(t_sim) > t_crit)
+# binom.test gives an exact (Clopper-Pearson) 95% interval
+# for the proportion outside.
+outside_ci <- binom.test(n_outside, length(t_sim))$conf.int
+c(t_crit = t_crit, outside = n_outside / length(t_sim),
+  lower = outside_ci[1], upper = outside_ci[2])
+```
+
+:::
+
+With $n - 2 =$ `r nrow(py$Auto) - 2` degrees of freedom,
+$t_{n-2}(0.975) =$ `r round(py$t_crit, 3)`,
+and `r sprintf("%.1f", 100 * mean(abs(py$t_sim) > py$t_crit))`% of the simulated $T_1$ values land outside $\pm$ `r round(py$t_crit, 3)`,
+with an exact $95\%$ confidence interval for that proportion from
+`r sprintf("%.1f", 100 * py$outside_lo)`% to `r sprintf("%.1f", 100 * py$outside_hi)`%.
+The interval `r if (py$outside_lo <= 0.05 && py$outside_hi >= 0.05) "covers" else "misses"` the nominal $5\%$,
+and it measures only the simulation error of $2000$ draws.
+
+:::

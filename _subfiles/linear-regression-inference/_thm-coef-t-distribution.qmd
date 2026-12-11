@@ -1,0 +1,26 @@
+::: {#thm-coef-t-distribution}
+
+#### The standardized coefficient has a $t$ distribution
+
+Under the assumptions of @thm-coef-covariance,
+suppose also that the noise is Gaussian, $\veps \sim \Normal(\mathbf{0}, \sigma^2 \mathbf{I}_n)$.
+Then for each coefficient,
+
+$$
+T_j = \frac{\hcoef{j} - \coef{j}}{\hse{\hcoef{j}}} \sim t_{n - p^*},
+$$
+
+the [$t$ distribution](inference.qmd#def-t-dist)
+with $n - p^*$ degrees of freedom
+[@james2023introduction, Section 3.1.2, p. 77].
+
+:::
+
+::: notes
+The proof needs the distribution of $\hat\sigma^2$
+and its independence from $\hvcoef$,
+which these notes do not cover.
+@james2023introduction [Section 3.1.2] states the result for simple linear regression,
+and [the rme notes](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#wald-tests-and-confidence-intervals)
+state it for multiple regression.
+:::

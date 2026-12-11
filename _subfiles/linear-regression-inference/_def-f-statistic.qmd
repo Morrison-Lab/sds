@@ -1,0 +1,35 @@
+::: {#def-f-statistic}
+
+#### The $F$-test that any feature is useful
+
+To test
+
+$$
+H_0: \coef{j} = 0 \text{ for every } j \in \{1, \ldots, p\}
+\quad
+\text{against}
+\quad
+H_A: \text{at least one } \coef{j} \neq 0,
+$$
+
+compute the **$F$-statistic**
+
+$$
+F = \frac{(\text{TSS} - \text{RSS}) / p}{\text{RSS} / (n - p - 1)},
+$$
+
+where $\text{TSS} = \sum_i (y_i - \bar{y})^2$ is the total sum of squares
+and $\text{RSS} = \sum_i (y_i - \hat{y}_i)^2$ is the residual sum of squares
+[@james2023introduction, Section 3.2.2, p. 84].
+If $H_0$ holds and the noise is Gaussian,
+$F$ has the [$F$ distribution](inference.qmd#def-f-dist)
+with $p$ and $n - p - 1$ degrees of freedom
+[@james2023introduction, Section 3.2.2, p. 85].
+The $p$-value is $\Pf{F_{p, n-p-1} \ge F}$.
+
+The numerator is the drop in squared error per feature,
+and the denominator is $\hat\sigma^2$, the squared residual standard error.
+Under $H_0$, both estimate $\sigma^2$, so $F$ is near $1$;
+when some feature is useful, the numerator is larger, and so is $F$.
+
+:::

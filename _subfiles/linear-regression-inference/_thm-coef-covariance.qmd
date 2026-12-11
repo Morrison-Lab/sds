@@ -1,0 +1,24 @@
+::: {#thm-coef-covariance}
+
+#### The least squares estimate is unbiased, with covariance the noise variance times $(\stprod{\design})^{-1}$
+
+If $\vy = \design \vcoef + \vnoise$
+with the [design matrix](correlation-regression.qmd#def-design-matrix) $\design$ fixed and of [full column rank](https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-full-column-rank),
+$\E{\vnoise} = \mathbf{0}_{n \times 1}$ and $\Cov{\vnoise} = \sigma^2 \mathbf{I}_n$,
+then the [least squares](correlation-regression.qmd#def-ols) [estimate](estimation.qmd#def-estimate) $\hvcoef$ is [unbiased](estimation.qmd#def-unbiased),
+and its [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) is the [noise](model-validation.qmd#def-noise) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ times $(\stprod{\design})^{-1}$:
+
+$$
+\E{\hvcoef} = \vcoef,
+\qquad
+\Cov{\hvcoef} = \sigma^2 \underbrace{(\stprod{\design})^{-1}}_{p^* \times p^*}.
+$$
+
+In particular, $\Var{\hcoef{j}} = \sigma^2 \sb{(\stprod{\design})^{-1}}_{jj}$
+[@james2023introduction, Section 3.1.2, for simple regression].
+
+:::
+
+::: proof
+By @sol-coef-covariance.
+:::

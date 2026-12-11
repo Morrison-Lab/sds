@@ -1,0 +1,7 @@
+::: {#sol-prediction-uncertainty-part3}
+
+We should be less sure about the single car,
+because its [prediction error](prediction.qmd#def-prediction-error) adds the [noise](model-validation.qmd#def-noise) $\noise_0$ to the error in $\hvcoef$ <!-- check-term-links: allow: the error in the coefficient estimate is not the defined iterate error -->
+[@james2023introduction, Section 3.2.2, p. 90].
+
+:::

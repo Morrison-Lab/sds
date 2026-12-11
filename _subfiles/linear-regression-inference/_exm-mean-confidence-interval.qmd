@@ -1,0 +1,38 @@
+::: {#exm-mean-confidence-interval}
+
+#### Average fuel economy at $98$ horsepower
+
+<!-- no-figure: the example computes one interval and compares it with R's -->
+
+For the [one-feature fit](#sec-auto-fits) and $\phi_0 = \tp{[1, 98]}$,
+compute the confidence interval of @def-mean-confidence-interval,
+and compare it with R's `predict(..., interval = "confidence")`:
+
+::: {.panel-tabset}
+
+### Python
+
+```{python}
+#| code-fold: false
+# PtP_inv and sigma_simple come from the covariance example,
+# and t_crit from the t-distribution example, earlier in this chapter.
+phi_0 = np.array([1, 98])
+y_hat_0 = phi_0 @ beta_simple
+h_0 = phi_0 @ PtP_inv @ phi_0
+mean_ci = y_hat_0 + np.array([-1, 1]) * t_crit * sigma_simple * np.sqrt(h_0)
+print(y_hat_0, mean_ci)
+```
+
+### R
+
+```{r}
+#| code-fold: false
+predict(fit_simple, tibble::tibble(horsepower = 98), interval = "confidence")
+```
+
+:::
+
+The interval runs from `r round(py$mean_ci[1], 2)` to `r round(py$mean_ci[2], 2)` miles per gallon.
+It is narrow, because $392$ cars pin down the line well near $98$ horsepower.
+
+:::

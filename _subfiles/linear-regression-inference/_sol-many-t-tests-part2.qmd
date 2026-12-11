@@ -1,0 +1,9 @@
+::: {#sol-many-t-tests-part2}
+
+If we declared a relationship whenever any one $p$-value was small,
+we would almost always find one.
+We need a single test of all the [coefficients](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) together,
+whose chance of a false alarm is $0.05$ no matter how many [features](model-validation.qmd#def-feature) there are
+[@james2023introduction, Section 3.2.2, p. 86].
+
+:::

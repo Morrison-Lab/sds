@@ -1,0 +1,24 @@
+::: {#rem-partial-f-test-special-cases}
+
+#### Two special cases of the partial $F$-test
+
+For two values of $q$, the [partial $F$-statistic](correlation-regression.qmd#def-partial-f-test)
+reduces to the [$F$-statistic](#def-f-statistic) or the [$t$-statistic](#def-coef-t-test) defined earlier on this page
+[@james2023introduction, Section 3.2.2, p. 85, Equation 3.24 and footnote 7]:
+
+- **The case $q = \ninputvars$:**
+  the smaller [model](correlation-regression.qmd#def-linear-regression) keeps none of the $\ninputvars$ [features](model-validation.qmd#def-feature),
+  and its [residual sum of squares](correlation-regression.qmd#def-rss)
+  is the [total sum of squares](correlation-regression.qmd#def-tss),
+  so the partial $F$-statistic is the $F$-statistic.
+- **The case $q = 1$:**
+  the partial $F$-statistic is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of
+  that feature's $t$-statistic.
+
+::: notes
+[The rme notes](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#sec-partial-F-test)
+derive this [test](correlation-regression.qmd#def-partial-f-test)
+and connect it to the [likelihood ratio test](intro-MLEs.qmd#def-lrt-stat).
+:::
+
+:::

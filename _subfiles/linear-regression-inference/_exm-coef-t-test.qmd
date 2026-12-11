@@ -1,0 +1,48 @@
+::: {#exm-coef-t-test}
+
+#### Does horsepower matter once weight is in the model?
+
+<!-- no-figure: the example computes one t-statistic and its p-value -->
+
+For the [two-feature fit](#sec-auto-fits),
+compute the $t$-statistic and $p$-value for `horsepower` from @def-coef-t-test,
+and compare them with the table from R's parameters package:
+
+::: {.panel-tabset}
+
+### Python
+
+```{python}
+#| code-fold: false
+p_star = Phi_multiple.shape[1]
+rse_multiple = np.sqrt(
+    np.sum((y - Phi_multiple @ beta_multiple) ** 2) / (n - p_star)
+)
+se_multiple = rse_multiple * np.sqrt(
+    np.diag(np.linalg.inv(Phi_multiple.T @ Phi_multiple))
+)
+t_multiple = beta_multiple / se_multiple
+p_multiple = 2 * stats.t.sf(np.abs(t_multiple), df=n - p_star)
+print(t_multiple)
+print(p_multiple)
+```
+
+### R
+
+```{r}
+#| code-fold: false
+parameters::parameters(fit_multiple) |>
+  parameters::print_md(digits = 4)
+```
+
+:::
+
+For `horsepower`, $t =$ `r round(py$t_multiple[2], 2)`
+with $n - p^* =$ `r nrow(py$Auto) - 3` degrees of freedom,
+so $p = `r sci(py$p_multiple[2])`$.
+Even with `weight` held fixed, the data are unlikely under $H_0: \coef{\text{hp}} = 0$.
+The $t$-statistic for `horsepower` is much smaller in size than in the one-feature fit,
+where it was `r round(py$beta_simple[2] / py$se_simple[2], 1)`,
+because `horsepower` and `weight` carry much of the same information.
+
+:::

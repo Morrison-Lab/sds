@@ -1,0 +1,30 @@
+::: {#def-coef-t-test}
+
+#### The $t$-test for a coefficient
+
+To test the [null hypothesis](inference.qmd#def-null-hypothesis)
+$H_0: \coef{j} = 0$
+(feature $j$ adds nothing to the model that already contains the other features)
+against $H_A: \coef{j} \neq 0$,
+compute the **$t$-statistic**
+
+$$
+t_j = \frac{\hcoef{j}}{\hse{\hcoef{j}}}.
+$$
+
+Under $H_0$, $t_j$ has the $t_{n-p^*}$ distribution, by @thm-coef-t-distribution.
+The [$p$-value](inference.qmd#def-p-value)
+is the probability, under $H_0$, of a statistic at least as far from $0$:
+
+$$
+\begin{aligned}
+p
+&= \Pf{\abs{T_{n-p^*}} \ge |t_j|} \\
+&= 2 \, \Pf{T_{n-p^*} \ge |t_j|}.
+\end{aligned}
+$$
+
+A small $p$-value is evidence against $H_0$
+[@james2023introduction, Section 3.1.2, p. 77].
+
+:::

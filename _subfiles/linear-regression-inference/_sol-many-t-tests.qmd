@@ -1,0 +1,7 @@
+::: {#sol-many-t-tests}
+
+Under $H_0: \coef{j} = 0$, each $p$-value falls below $0.05$ with probability $0.05$.
+So we expect about $100 \times 0.05 = 5$ of them to fall below $0.05$ by chance,
+even though no feature is related to the response.
+
+:::

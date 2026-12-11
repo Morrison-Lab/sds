@@ -1,0 +1,27 @@
+::: {#exm-coef-ci-coverage}
+
+#### Coverage of the coefficient interval in simulation
+
+<!-- no-figure: the example's result is one coverage proportion, printed by the chunk -->
+
+Simulate $5000$ [data sets](model-validation.qmd#def-data-set) of $n = 30$ [points](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-real-coordinate-space) from $y = 1 + 2x + \noise$ with $\noise \sim \ndist{0, 1}$.
+For each, build the $95\%$ interval for the slope of @def-coef-ci and check whether it contains the true slope $2$.
+
+```{r}
+#| label: exm-coef-ci-coverage-chunk
+# Save and restore the random seed, so this example does not change later random output.
+ci_old_seed <- if (exists(".Random.seed", globalenv())) get(".Random.seed", globalenv())
+set.seed(571)
+ci_covered <- replicate(5000, {
+  x <- runif(30)
+  y <- 1 + 2 * x + rnorm(30)
+  ci <- confint(lm(y ~ x))["x", ]
+  ci[1] <= 2 && 2 <= ci[2]
+})
+if (!is.null(ci_old_seed)) assign(".Random.seed", ci_old_seed, globalenv())
+mean(ci_covered)
+```
+
+The intervals contain the true slope in `r round(100 * mean(ci_covered), 1)`% of the data sets, close to the stated $95\%$.
+
+:::

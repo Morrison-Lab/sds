@@ -1,0 +1,42 @@
+::: {#exm-partial-f-test}
+
+#### Does origin matter once weight is known?
+
+<!-- no-figure: the example computes one F-statistic and its p-value -->
+
+The [origin fit](#sec-auto-fits)
+fits `mpg` on `weight` and the two origin indicators.
+Test whether the two indicators together add anything to `weight` alone,
+so $q = 2$ and $p = 3$:
+
+::: {.panel-tabset}
+
+### Python
+
+```{python}
+#| code-fold: false
+beta_weight, Phi_weight = fit([weight])
+rss_0 = np.sum((y - Phi_weight @ beta_weight) ** 2)
+rss_1 = np.sum((y - Phi_origin_weight @ beta_origin_weight) ** 2)
+f_origin = ((rss_0 - rss_1) / 2) / (rss_1 / (n - 3 - 1))
+print(f_origin, stats.f.sf(f_origin, 2, n - 3 - 1))
+```
+
+### R
+
+```{r}
+#| code-fold: false
+fit_weight <- lm(mpg ~ weight, data = auto)
+anova(fit_weight, fit_origin_weight) |>
+  parameters::parameters() |>
+  parameters::print_md(footer = "")
+```
+
+:::
+
+$F =$ `r round(py$f_origin, 2)` on $2$ and `r nrow(py$Auto) - 4` degrees of freedom,
+with $p =$ `r signif(stats::pf(py$f_origin, 2, nrow(py$Auto) - 4, lower.tail = FALSE), 2)`.
+The data are unlikely if origin adds nothing once weight is known,
+even though [the Auto lab](https://morrison-lab.github.io/lds/chapters/linear-regression-auto.html#sol-lab-origin) found that weight explains much of the raw gap between origins.
+
+:::

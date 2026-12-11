@@ -1,0 +1,16 @@
+::: {#thm-prediction-error-variance}
+
+#### The variance of a least squares prediction error at a new input is the noise variance plus the variance of the prediction
+
+In the setting of @thm-prediction-variance, let $y_0 = \dprod{\phi_0}{\vcoef} + \noise_0$, where $\noise_0$ has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ and is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [training](model-validation.qmd#def-fitting-procedure) [noise](model-validation.qmd#def-noise).
+Then
+
+$$
+\Var{y_0 - \hat{y}_0} = \sigma^2 \paren{1 + \tp{\phi_0} (\stprod{\design})^{-1} \phi_0}.
+$$
+
+:::
+
+::: proof
+This is the solution to @exr-prediction-variance-part2: see @sol-prediction-variance.
+:::

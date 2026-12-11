@@ -1,0 +1,46 @@
+::: {#exm-estimated-standard-error}
+
+#### The slope's estimated standard error for the Auto data
+
+<!-- no-figure: the example computes one standard error and compares it with R's -->
+
+For the [one-feature fit](#sec-auto-fits),
+compute $\hse{\hcoef{1}}$ from @def-estimated-standard-error,
+and compare it with the standard error in the table from R's parameters package:
+
+::: {.panel-tabset}
+
+### Python
+
+```{python}
+#| code-fold: false
+se_simple = sigma_simple * np.sqrt(np.diag(PtP_inv))
+print(se_simple)
+```
+
+### R
+
+```{r}
+#| code-fold: false
+se_by_hand <- sigma_simple * sqrt(diag(xtx_inv))
+se_by_hand
+parameters::parameters(fit_simple) |>
+  parameters::print_md(digits = 4)
+```
+
+:::
+
+The residual standard error is $\hat\sigma =$ `r round(py$sigma_simple, 2)`,
+and $\hse{\hcoef{1}} =$ `r signif(py$se_simple[2], 3)`,
+the same value as the standard error column of the parameters table.
+It also equals the standard error of @exm-standard-error,
+because that simulation set $\sigma$ to this same $\hat\sigma$.
+The slope $\hcoef{1} =$ `r round(py$beta_simple[2], 3)`
+is about `r round(abs(py$beta_simple[2]) / py$se_simple[2])` standard errors away from $0$.
+
+Unlike the standard error, the estimate changes from one data set to the next.
+Across the $2000$ simulated data sets of @exm-coef-covariance,
+$\hse{\hcoef{1}}$ ranges from `r signif(min(py$sim_ses), 3)` to `r signif(max(py$sim_ses), 3)`,
+around the standard error `r signif(py$se_known_sigma[2], 3)` of @exm-standard-error.
+
+:::

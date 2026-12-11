@@ -1,0 +1,7 @@
+::: {#sol-coef-sampling-part2}
+
+The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd)
+of $\hcoef{1}$ over repeated [samples](exploratory-descriptive.qmd#def-sample) describes how much the [slope](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-slope) changes.
+A small standard deviation shows that one sample pins the slope down well.
+
+:::

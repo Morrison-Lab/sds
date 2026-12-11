@@ -1,0 +1,41 @@
+::: {#exm-f-statistic}
+
+#### The $F$-test for horsepower and weight
+
+<!-- no-figure: the example computes one F-statistic and its p-value -->
+
+For the [two-feature fit](#sec-auto-fits),
+compute $F$ and its $p$-value from @def-f-statistic,
+and compare them with the $F$-statistic that `broom::glance()` reports in R:
+
+::: {.panel-tabset}
+
+### Python
+
+```{python}
+#| code-fold: false
+tss = np.sum((y - y.mean()) ** 2)
+rss_multiple = np.sum((y - Phi_multiple @ beta_multiple) ** 2)
+p_features = 2
+f_multiple = ((tss - rss_multiple) / p_features) / (
+    rss_multiple / (n - p_features - 1)
+)
+print(f_multiple, stats.f.sf(f_multiple, p_features, n - p_features - 1))
+```
+
+### R
+
+```{r}
+#| code-fold: false
+broom::glance(fit_multiple) |>
+  dplyr::select(statistic, p.value, df, df.residual)
+```
+
+:::
+
+$F =$ `r round(py$f_multiple, 1)` on $2$ and `r nrow(py$Auto) - 3` degrees of freedom,
+far above $1$.
+Its $p$-value is below $10^{-100}$,
+so at least one of `horsepower` and `weight` is related to `mpg`.
+
+:::

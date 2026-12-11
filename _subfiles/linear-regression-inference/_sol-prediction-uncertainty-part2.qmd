@@ -1,0 +1,7 @@
+::: {#sol-prediction-uncertainty-part2}
+
+One car's `mpg` is $\outvar_0 = \dprod{\phi(\vx_0)}{\vcoef} + \noise_0$.
+The guess has the same error from $\hvcoef$,
+plus the car's own [noise](model-validation.qmd#def-noise) $\noise_0$, whose [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is the [residual variance](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-residual-variance).
+
+:::

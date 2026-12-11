@@ -1,0 +1,9 @@
+::: {#exr-prediction-uncertainty-part2}
+
+#### Two questions about a $98$-horsepower car (part 2)
+
+Use the setup of @exr-prediction-uncertainty.
+Which sources of error make that number uncertain
+as a guess at the `mpg` of *one particular* $98$-horsepower car?
+
+:::

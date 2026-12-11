@@ -1,0 +1,9 @@
+::: {#exr-coef-sampling-part2}
+
+#### How much would the slope change with new data? (part 2)
+
+Use the setup of @exr-coef-sampling.
+
+What would describe how much the [slope](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-slope) changes from one sample of cars to another?
+
+:::

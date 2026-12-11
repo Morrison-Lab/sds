@@ -1,0 +1,45 @@
+::: {#exm-prediction-interval-wider}
+
+#### Both intervals at every car
+
+For each car of the `Auto` data, take its own horsepower as $\vx_0$.
+Compute the width of the confidence interval for the mean response and of the prediction interval,
+and check that the prediction interval is wider at every car,
+with the width ratio of @thm-prediction-interval-wider:
+
+::: {.panel-tabset}
+
+### Python
+
+```{python}
+#| code-fold: false
+# Phi_simple, PtP_inv, sigma_simple and t_crit come from the examples earlier in this chapter.
+h_cars = np.sum(Phi_simple @ PtP_inv * Phi_simple, axis=1)
+width_mean = 2 * t_crit * sigma_simple * np.sqrt(h_cars)
+width_pred = 2 * t_crit * sigma_simple * np.sqrt(1 + h_cars)
+ratio_cars = width_pred / width_mean
+print(np.all(width_pred > width_mean), ratio_cars.min(), ratio_cars.max())
+```
+
+### R
+
+```{r}
+#| code-fold: false
+conf_cars <- predict(fit_simple, auto, interval = "confidence")
+pred_cars <- predict(fit_simple, auto, interval = "prediction")
+width_conf <- conf_cars[, "upr"] - conf_cars[, "lwr"]
+width_pred <- pred_cars[, "upr"] - pred_cars[, "lwr"]
+c(all_wider = all(width_pred > width_conf),
+  min_ratio = min(width_pred / width_conf),
+  max_ratio = max(width_pred / width_conf))
+```
+
+:::
+
+The prediction interval is wider than the confidence interval at `r sum(py$width_pred > py$width_mean)` of the `r length(py$width_pred)` cars.
+The ratio of widths runs from `r round(min(py$ratio_cars), 1)` to `r round(max(py$ratio_cars), 1)`.
+It is smallest where $\leverage{0}$ is largest, at the extreme horsepower values,
+where the fitted line is least certain.
+Even there, the new car's own noise makes the prediction interval wider.
+
+:::

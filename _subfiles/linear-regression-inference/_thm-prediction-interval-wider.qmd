@@ -1,0 +1,31 @@
+::: {#thm-prediction-interval-wider}
+
+#### The prediction interval is wider than the confidence interval
+
+At the same input $\vx_0$ and the same level,
+the prediction interval of @def-regression-prediction-interval is wider than the confidence interval for the mean response of @def-mean-confidence-interval.
+With $\leverage{0} = \tp{\phi_0} (\stprod{\design})^{-1} \phi_0$,
+the width $w_{\text{pred}}$ of the prediction interval and the width $w_{\text{conf}}$ of the [confidence interval](inference.qmd#def-confidence-interval) have the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) <!-- check-term-links: allow: width means the length of an interval, not the width of a network -->
+
+$$
+\frac{w_{\text{pred}}}{w_{\text{conf}}} = \sqrt{\frac{1 + \leverage{0}}{\leverage{0}}} > 1
+$$
+
+[@james2023introduction, Section 3.2.2, p. 90].
+
+:::
+
+::: proof
+Both intervals have the center $\hat{y}_0$ and use the same $t_{n-p^*}(0.975)$ and $\hat\sigma$.
+Their [half-width](inference.qmd#def-margin-error)s are
+
+$$
+t_{n-p^*}(0.975) \, \hat\sigma \sqrt{\leverage{0}}
+\quad \text{and} \quad
+t_{n-p^*}(0.975) \, \hat\sigma \sqrt{1 + \leverage{0}}.
+$$
+
+Because $1 + \leverage{0} > \leverage{0}$, the second is larger.
+The ratio of the two is $\sqrt{(1 + \leverage{0}) / \leverage{0}}$.
+The extra $1$ is the variance of the new response's own noise.
+:::

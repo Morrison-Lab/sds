@@ -1,0 +1,17 @@
+::: {#def-estimated-standard-error}
+
+#### Estimated standard error
+
+In practice the noise level $\sigma$ in @def-standard-error is unknown.
+Replacing it by the [residual standard error](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-residual-standard-error),
+$\hat\sigma = \text{RSE}$,
+gives the **estimated standard error**
+
+$$
+\hse{\hcoef{j}} = \hat\sigma \sqrt{\sb{(\stprod{\design})^{-1}}_{jj}}.
+$$
+
+Software output, and most books, call $\hse{\hcoef{j}}$ "the standard error" too
+[@james2023introduction, Section 3.1.2, p. 75].
+
+:::

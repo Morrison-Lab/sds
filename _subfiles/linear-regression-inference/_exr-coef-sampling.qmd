@@ -1,0 +1,10 @@
+::: {#exr-coef-sampling}
+
+#### How much would the slope change with new data?
+
+The [one-feature fit](#sec-auto-fits) has a [slope](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-slope) of `r round(py$beta_simple[2], 3)`
+miles per gallon per horsepower to $392$ cars.
+Suppose we measured $392$ different cars of the same kinds and fitted the same model.
+Would we get the same slope?
+
+:::

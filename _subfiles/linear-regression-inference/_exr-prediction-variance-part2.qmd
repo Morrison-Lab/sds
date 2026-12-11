@@ -1,0 +1,9 @@
+::: {#exr-prediction-variance-part2}
+
+#### The variance of a prediction (part 2)
+
+Use the setup of @exr-prediction-variance.
+
+$\Var{\outvar_0 - \eoutvar_0}$.
+
+:::

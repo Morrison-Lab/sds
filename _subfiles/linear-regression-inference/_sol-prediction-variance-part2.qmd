@@ -1,0 +1,22 @@
+::: {#sol-prediction-variance-part2}
+
+$\Outvar_0 - \est{\Outvar}_0 = \dprod{\phi_0}{\vcoef} + \noise_0 - \est{\Outvar}_0$,
+and $\dprod{\phi_0}{\vcoef}$ is a [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function).
+The new [noise](model-validation.qmd#def-noise) $\noise_0$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\hvcoef$,
+which depends only on the [training](model-validation.qmd#def-fitting-procedure) noise, so
+
+$$
+\begin{aligned}
+\Var{\Outvar_0 - \est{\Outvar}_0}
+&= \Var{\noise_0} + \Var{\est{\Outvar}_0}
+&& \text{(constants add no variance; independent terms)} \\
+&= \sigma^2 + \sigma^2 \leverage{0}
+&& (\href{https://morrison-lab.github.io/lds/chapters/linear-regression-inference.html#sol-prediction-variance}{\text{variance of the prediction}}) \\
+&= \sigma^2 \paren{1 + \leverage{0}}
+&& \text{(factor out } \sigma^2 \text{)}
+\end{aligned}
+$$ {#eq-prediction-variance-part2-steps}
+
+The extra $1$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-residual-variance) of @sol-prediction-uncertainty-part2.
+
+:::

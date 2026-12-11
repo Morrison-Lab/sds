@@ -84,6 +84,8 @@ website:
             href: categorical-tests.qmd
           - text: "Correlation & Regression"
             href: correlation-regression.qmd
+          - text: "Inference for Linear Regression Coefficients"
+            href: linear-regression-inference.qmd
           - text: "Prediction"
             href: prediction.qmd
           - text: "Validating Predictions"
@@ -155,6 +157,8 @@ website:
             href: categorical-tests.qmd
           - text: "Correlation & Regression"
             href: correlation-regression.qmd
+          - text: "Inference for Linear Regression Coefficients"
+            href: linear-regression-inference.qmd
           - text: "Prediction"
             href: prediction.qmd
           - text: "Validating Predictions"

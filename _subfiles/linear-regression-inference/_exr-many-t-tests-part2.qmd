@@ -1,0 +1,10 @@
+::: {#exr-many-t-tests-part2}
+
+#### Why not just check each $t$-test? (part 2)
+
+Use the setup of @exr-many-t-tests.
+
+What does that say about using the separate $t$-tests
+to decide whether any [feature](model-validation.qmd#def-feature) is related to the [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome)?
+
+:::

@@ -1,0 +1,4 @@
+The next example, @exm-partial-f-test, uses
+the [partial $F$-test](correlation-regression.qmd#def-partial-f-test)
+to ask whether $q$ [features](model-validation.qmd#def-feature), taken together, add anything
+to a [linear regression model](correlation-regression.qmd#def-linear-regression) that already contains the other $\ninputvars - q$.

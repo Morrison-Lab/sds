@@ -1,0 +1,37 @@
+::: {#exm-coef-ci}
+
+#### A confidence interval for the horsepower slope
+
+<!-- no-figure: the example computes one interval and compares it with R's -->
+
+Compute the $95\%$ [confidence interval](inference.qmd#def-confidence-interval) for the [slope](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-slope) of the [one-feature fit](#sec-auto-fits)
+from @def-coef-ci,
+and compare it with the 95% confidence interval columns of the table from R's parameters package:
+
+::: {.panel-tabset}
+
+### Python
+
+```{python}
+#| code-fold: false
+ci_slope = beta_simple[1] + np.array([-1, 1]) * t_crit * se_simple[1]
+print(ci_slope)
+```
+
+### R
+
+```{r}
+#| code-fold: false
+coef(fit_simple)[["horsepower"]] + c(-1, 1) * t_crit * se_by_hand[[2]]
+parameters::parameters(fit_simple) |>
+  parameters::print_md(digits = 4, ci_digits = 4)
+```
+
+:::
+
+The interval runs from `r round(py$ci_slope[1], 3)` to `r round(py$ci_slope[2], 3)`
+miles per gallon per horsepower.
+Every value in the interval is negative,
+so the interval excludes a slope of zero.
+
+:::

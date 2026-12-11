@@ -1,0 +1,16 @@
+::: {#thm-prediction-variance}
+
+#### The variance of a least squares prediction at a new input $\phi_0$ is the noise variance times $\tp{\phi_0} (\stprod{\design})^{-1} \phi_0$
+
+Under the assumptions of @thm-coef-covariance, let $\phi_0 = \phi(\vx_0)$ be the feature vector of a new input and $\hat{y}_0 = \dprod{\phi_0}{\hvcoef}$.
+Then the [prediction](prediction.qmd#def-prediction)'s [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is
+
+$$
+\Var{\hat{y}_0} = \sigma^2 \, \tp{\phi_0} (\stprod{\design})^{-1} \phi_0.
+$$
+
+:::
+
+::: proof
+This is the solution to @exr-prediction-variance: see @sol-prediction-variance.
+:::
