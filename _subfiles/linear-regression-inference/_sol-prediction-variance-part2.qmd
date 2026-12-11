@@ -11,12 +11,13 @@ $$
 &= \Var{\noise_0} + \Var{\est{\Outvar}_0}
 && \text{(constants add no variance; independent terms)} \\
 &= \sigma^2 + \sigma^2 \leverage{0}
-&& (\href{\#sol-prediction-variance}{\text{variance of the prediction}}) \\
+&& \text{(variance of the prediction)} \\
 &= \sigma^2 \paren{1 + \leverage{0}}
 && \text{(factor out } \sigma^2 \text{)}
 \end{aligned}
 $$ {#eq-prediction-variance-part2-steps}
 
+The second step uses the [variance of the prediction](#sol-prediction-variance).
 The extra $1$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-residual-variance) of @sol-prediction-uncertainty-part2.
 
 :::
