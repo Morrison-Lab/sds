@@ -575,7 +575,7 @@ the [loss of each observation under the model fit without its fold](https://morr
 A fold's [fold mean squared error](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-mse) is the [mean squared error](prediction.qmd#def-prediction-mse) on that fold of the model fit without it.
 []{#def-fold-mse}[]{#eq-fold-mse}[]{#rem-source-fold-mse}
 
-Cross-validation targets the [expected generalization error](#def-expected-generalization-error) of a model fit to the $\nobs - \foldsize{\ifold}$ observations outside a fold, [not the generalization error of the model fit to all $\nobs$](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-cv-estimate),
+[Cross-validation](#def-kfold) targets the [expected generalization error](#def-expected-generalization-error) of a model fit to the $\nobs - \foldsize{\ifold}$ observations outside a fold, [not the generalization error of the model fit to all $\nobs$](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-cv-estimate),
 and [the number of folds trades bias against variance and computation](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-choosing-k).
 []{#rem-cv-estimate}[]{#rem-choosing-k}
 
