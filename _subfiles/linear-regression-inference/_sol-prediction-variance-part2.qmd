@@ -18,6 +18,6 @@ $$
 $$ {#eq-prediction-variance-part2-steps}
 
 The second step uses the [variance of the prediction](#sol-prediction-variance).
-The extra $1$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-residual-variance) of @sol-prediction-uncertainty-part2.
+The extra $1$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of @sol-prediction-uncertainty-part2.
 
 :::
