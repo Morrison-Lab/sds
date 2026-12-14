@@ -526,16 +526,6 @@
    "url": "https://morrison-lab.github.io/pds/expectation.html#def-new-observation"
   },
   {
-   "id": "pds/expectation#def-outcome",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-outcome",
-   "kind": "def",
-   "title": "outcome",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-outcome"
-  },
-  {
    "id": "pds/expectation#def-prediction",
    "site": "pds",
    "page": "expectation",
@@ -9371,7 +9361,7 @@
   ],
   [
    "sds/model-validation#thm-residual-variance-more-covariates",
-   "pds/expectation#def-outcome"
+   "pds/loss-risk#def-outcome"
   ],
   [
    "sds/model-validation#thm-residual-variance-more-covariates",

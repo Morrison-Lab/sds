@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-14 02:53:21 (PST)
+Last modified: 2026-12-14 03:37:05 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -991,7 +991,7 @@ Last modified: 2026-12-14 02:53:21 (PST)
 
 > **NOTE:**
 >
-> **Exercise 4 (Condition on one more covariate)** Let $X$ and $Z$ be [covariates](#def-covariate) of one [observation](exploratory-descriptive.llms.md#def-observation) from a [population](exploratory-descriptive.llms.md#def-population), and let $Y$ be its [outcome](https://morrison-lab.github.io/pds/expectation.html#def-outcome), with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$. The [residual variance](#def-irreducible-error) given $X$, averaged over the covariate values, is ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}$. Measuring the further covariate $Z$ replaces it by ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X, Z\right)\mathclose{}}\right]\mathclose{}}$. Comparing the two says whether measuring $Z$ can shrink the part of the outcome that no [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) removes.
+> **Exercise 4 (Condition on one more covariate)** Let $X$ and $Z$ be [covariates](#def-covariate) of one [observation](exploratory-descriptive.llms.md#def-observation) from a [population](exploratory-descriptive.llms.md#def-population), and let $Y$ be its [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome), with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$. The [residual variance](#def-irreducible-error) given $X$, averaged over the covariate values, is ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}$. Measuring the further covariate $Z$ replaces it by ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X, Z\right)\mathclose{}}\right]\mathclose{}}$. Comparing the two says whether measuring $Z$ can shrink the part of the outcome that no [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) removes.
 >
 > > **TIP:**
 > >
@@ -1031,7 +1031,7 @@ Last modified: 2026-12-14 02:53:21 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (A further covariate cannot raise the average residual variance)** Let $X$ and $Z$ be [covariates](#def-covariate) of one [observation](exploratory-descriptive.llms.md#def-observation) from a [population](exploratory-descriptive.llms.md#def-population), and let $Y$ be its [outcome](https://morrison-lab.github.io/pds/expectation.html#def-outcome), with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$.
+> **Theorem 4 (A further covariate cannot raise the average residual variance)** Let $X$ and $Z$ be [covariates](#def-covariate) of one [observation](exploratory-descriptive.llms.md#def-observation) from a [population](exploratory-descriptive.llms.md#def-population), and let $Y$ be its [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome), with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$.
 >
 > The [residual variance](#def-irreducible-error) of $Y$ given $X$ and $Z$, averaged over the covariate values, is at most the residual variance given $X$ alone, averaged in the same way:
 >
@@ -1054,7 +1054,7 @@ Last modified: 2026-12-14 02:53:21 (PST)
 
 > **NOTE:**
 >
-> **Example 32 (The residual variance of mpg given cylinders, with and without origin)** Treat the 392 cars of the `Auto` data [\[7\]](#ref-james2021islr2e) as the whole [population](exploratory-descriptive.llms.md#def-population) of cars, with [outcome](https://morrison-lab.github.io/pds/expectation.html#def-outcome) `mpg`. The [mean function](#def-mean-function) of `mpg` given `cylinders` is then the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) `mpg` of the cars with each number of cylinders, and the [residual variance](#def-irreducible-error) at each number of cylinders is the [population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of `mpg` among those cars. Averaging the residual variance over the cars gives ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}$, with $X$ the number of cylinders. Adding the [covariate](#def-covariate) $Z$, `origin` (American, European or Japanese), splits each group of cars by where they were built:
+> **Example 32 (The residual variance of mpg given cylinders, with and without origin)** Treat the 392 cars of the `Auto` data [\[7\]](#ref-james2021islr2e) as the whole [population](exploratory-descriptive.llms.md#def-population) of cars, with [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) `mpg`. The [mean function](#def-mean-function) of `mpg` given `cylinders` is then the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) `mpg` of the cars with each number of cylinders, and the [residual variance](#def-irreducible-error) at each number of cylinders is the [population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of `mpg` among those cars. Averaging the residual variance over the cars gives ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}$, with $X$ the number of cylinders. Adding the [covariate](#def-covariate) $Z$, `origin` (American, European or Japanese), splits each group of cars by where they were built:
 >
 > ## R
 >
@@ -2546,10 +2546,10 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 >   mtcars_loocv$degree[which.min(mtcars_loocv$formula)]
 > c(max_difference = loocv_max_diff, best_degree = mtcars_best_loocv)
 > #> max_difference    best_degree 
-> #>    8.88178e-15    2.00000e+00
+> #>    1.06581e-14    2.00000e+00
 > ```
 >
-> The two columns differ by at most 8.9e-15, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
+> The two columns differ by at most 1.1e-14, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
 
 > **NOTE:**
 >
