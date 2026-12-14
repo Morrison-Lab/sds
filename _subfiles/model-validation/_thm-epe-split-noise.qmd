@@ -9,7 +9,7 @@ Let:
 
 Assume:
 
-- the new [covariate](#def-covariate) value $\newpredvar$ equals the covariate value $\predvar$ of the [prediction](prediction.qmd#def-prediction) and
+- the new [covariate](#def-covariate) value $\newpredvar$ equals the covariate value $\predvar$ of the [prediction](prediction.qmd#def-prediction) $\predvalf{\predvar}$, and <!-- check-term-links: allow: "equals" here is ordinary equality of two values, not the equality of complex numbers that mds defines -->
 - the population variance $\varpar$ is finite.
 
 Then, given $\newpredvar = \predvar$,

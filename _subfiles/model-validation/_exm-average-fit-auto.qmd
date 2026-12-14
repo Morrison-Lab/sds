@@ -4,7 +4,7 @@
 
 Treat the 392 cars of the `Auto` data [@james2021islr2e] as the whole world of cars.
 A [training set](#def-training-set) is 30 cars drawn at random from it, and the learning algorithm fits the line of `mpg` on `cylinders`.
-Draw 2000 [training sets](#def-training-set), fit a line to each, and record each line's [intercept](correlation-regression.qmd#def-slr-intercept), [slope](correlation-regression.qmd#def-slr-slope) and [prediction](prediction.qmd#def-prediction) at 4 cylinders.
+Draw 2000 [training sets](#def-training-set), fit a line to each, and record each line's [intercept term](correlation-regression.qmd#def-slr-intercept), [slope](correlation-regression.qmd#def-slr-slope), and [prediction](prediction.qmd#def-prediction) at 4 cylinders.
 Both tabs draw with the `SyncRNG` package [@vandenburg2024syncrng], a random number generator with the same algorithm in R and Python, from the same seed, so they pick the same cars:
 
 ::: {.panel-tabset}
