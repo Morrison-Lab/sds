@@ -17,4 +17,42 @@ c(var_prediction = pe_sigma2 * pe_h0, var_error = pe_sigma2 * (1 + pe_h0))
 By @thm-prediction-error-variance, $\Var{y_0 - \hat{y}_0} = 4 \times (1 + `r round(pe_h0, 3)`) = `r round(pe_sigma2 * (1 + pe_h0), 3)`$.
 Of this, $4$ is the new response's own noise, which no amount of training data removes.
 
+```{r}
+#| label: fig-prediction-error-variance
+#| fig-cap: >-
+#|   The variance of the prediction (solid) and of the prediction error (dashed)
+#|   as the new input moves, for the inputs 1 to 5 with noise variance 4.
+#|   The gap between the curves is always 4, the new response's own noise.
+#| fig-alt: >-
+#|   Two U-shaped curves against the new input from 0 to 6. The solid curve,
+#|   the variance of the prediction, is lowest at 0.8 where the new input is 3.
+#|   The dashed curve, the variance of the prediction error, has the same shape
+#|   shifted up by 4, so it is lowest at 4.8. The vertical gap between them is
+#|   4 at every input.
+pe_coef <- pe_design |>
+  crossprod() |>
+  solve() |>
+  as.vector()
+pe_x0 <- seq(0, 6, length.out = 121)
+pe_h <- pe_coef[1] + 2 * pe_coef[2] * pe_x0 + pe_coef[4] * pe_x0^2
+pe_pred <- tibble::tibble(
+  x0 = pe_x0,
+  quantity = "prediction",
+  variance = pe_sigma2 * pe_h
+)
+pe_err <- tibble::tibble(
+  x0 = pe_x0,
+  quantity = "prediction error",
+  variance = pe_sigma2 + pe_sigma2 * pe_h
+)
+pe_curves <- dplyr::bind_rows(pe_pred, pe_err)
+attr(pe_curves$x0, "label") <- "New input"
+attr(pe_curves$variance, "label") <- "Variance"
+attr(pe_curves$quantity, "label") <- "Variance of the"
+pe_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x0, y = variance, linetype = quantity) +
+  ggplot2::geom_line()
+```
+
 :::
