@@ -4,7 +4,8 @@
 Let $\paren{\Predvar, \Outvar}$ be the [covariate](#def-covariate) and the outcome of one observation from a [population](exploratory-descriptive.qmd#def-population),
 and let $\noise$ be its [noise](#def-noise).
 
-The **residual variance** (or **irreducible error**) at the covariate value $\predvar$
+<!-- wiktionary-link: allow: Wikipedia's "Residual variance" redirects to "Explained variation", a different sense; the two words are linked separately -->
+The **[residual](https://en.wiktionary.org/wiki/residual) [variance](https://en.wiktionary.org/wiki/variance)** (or **irreducible error**) at the covariate value $\predvar$
 is the [conditional population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) of the noise given $\Predvar = \predvar$:
 
 $$
