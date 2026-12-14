@@ -11,7 +11,7 @@ is the same for every [fold assignment](https://morrison-lab.github.io/lds/chapt
 
 ::: proof
 This is the solution to @exr-loocv, part 3, worked in @sol-loocv.
-It uses [the cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair) and @eq-fold-out-fitted-model.
+It uses [the per-pair form of the cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair) and @eq-fold-out-fitted-model.
 
 Each step below changes one thing.
 
@@ -30,10 +30,10 @@ Each step below changes one thing.
 4. This model is fitted to every observation except observation $i$,
    and it does not involve $\foldof{i}$ itself.
    (Step 3 depends on $i$ and $\fitproc$ only.)
-5. Hence each term $\sqf{\fittedwo{\foldof{i}}{\predvar_\iobs} - \outvar_\iobs}$ of [the cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair) is the same
+5. Hence each term $\sqf{\fittedwo{\foldof{i}}{\predvar_\iobs} - \outvar_\iobs}$ of [the per-pair form of the cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair) is the same
    for every fold assignment.
    (Each term depends only on the fitted model in step 4, $\predvar_\iobs$ and $\outvar_\iobs$.)
-6. Therefore the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over $i \in I$ in [the cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair),
+6. Therefore the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over $i \in I$ in [the per-pair form of the cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair),
    and its factor $1/n$, are the same for every fold assignment:
 
    $$

@@ -21,16 +21,3 @@ In **$\nfolds$-fold cross-validation**:
 
 Source: @wikipedia_cross_validation_statistics.
 :::
-
-{{< slidebreak >}}
-
-::: {#rem-kfold-vs-validation-set}
-#### Cross-validation instead of a single validation set
-
-If data are limited,
-$\nfolds$-fold cross-validation
-can replace the single validation set of @def-data-splits
-for more stable tuning.
-In [the four-fold exercise](https://morrison-lab.github.io/lds/chapters/resampling.html#exr-kfold), $\nfolds = 4$ [folds](#def-folds) of 8 cars each
-give 4 fits on 24 cars each.
-:::

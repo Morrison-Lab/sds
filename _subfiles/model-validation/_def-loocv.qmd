@@ -7,7 +7,8 @@ so that each of the $\nobs$ [folds](#def-folds) holds one observation,
 and the [fold-out fitted model](#def-fold-out-fitted-model) $\fittedwo{\foldof{\iobs}}{\cdot}$
 of observation $\iobs$'s [fold](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment)
 is fitted to all observations except observation $\iobs$.
-Its [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) ([the cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair) with $\nfolds = \nobs$) is
+Its [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) is
+[the per-pair form of the cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair) with $\nfolds = \nobs$:
 
 $$
 \cvest{\nobs} = \frac{1}{\nobs} \sum_{\iobs \in \obsidx} \sqf{\fittedwo{\foldof{\iobs}}{\predvar_{\iobs}} - \outvar_{\iobs}}.
