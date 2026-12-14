@@ -1,0 +1,58 @@
+# Settings for gha's content-checks.yml, which runs every bundled diff-scoped
+# content check in one job (gha#1848; reference page:
+# https://morrison-lab.github.io/gha/reference/content-checks.html).
+# The per-check values below copy what this repo's own per-check callers set,
+# so both report the same findings while the pilot runs (gha#2440).
+defaults:
+  # `**`, not `*`: gha's matcher stops a single `*` at a `/`.
+  # `sds/**` is the self-referential symlink (see CLAUDE.md).
+  paths-ignore: '_extensions/**,**/outtakes/**,latex-macros/**,sds/**'
+checks:
+  # The bundle cannot fetch the mds and pds terms this repo's own
+  # check-term-links.yml loads, so that caller keeps running it.
+  check-term-links: false
+  check-avoided-words:
+    fail: false
+  check-citation-authors:
+    fail: false
+  check-code-messages:
+    fail: true
+  check-contour-3d:
+    fail: false
+  check-definition-equations:
+    fail: true
+  check-definition-expectation:
+    fail: false
+  check-duplicate-definitions:
+    sites: mcs mds pds
+  check-exm-figures:
+    fail: false
+  check-fform-paren:
+    fail: true
+    macros-file: latex-macros/macros.qmd
+  check-function-graphs:
+    fail: false
+  check-local-macros:
+    fail: true
+    library: latex-macros/macros.qmd
+  check-merge-drops:
+    fail: true
+  check-new-line-breaks:
+    fail: true
+    globs: '*.md *.qmd'
+  check-one-div-per-subfile:
+    fail: true
+  check-proof-statements:
+    fail: true
+  check-prose-math-relations:
+    macros-file: latex-macros/macros.qmd
+  check-restated-results:
+    globs: '*.qmd'
+  check-result-definition-links:
+    fail: false
+  check-results-in-remarks:
+    fail: false
+  check-title-references:
+    fail: false
+  check-unexplained-contrasts:
+    fail: true
