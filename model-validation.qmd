@@ -556,9 +556,9 @@ reticulate::py_require(
 
 {{< include sds/_subfiles/model-validation/_def-folds.qmd >}}
 
-[Observation](exploratory-descriptive.qmd#def-observation) $\iobs$'s [fold assignment](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment), written $\foldof{\iobs}$,
+[Observation](exploratory-descriptive.qmd#def-observation) $\iobs$'s [fold assignment](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment), denoted $\foldof{\iobs}$,
 is the index of the [fold](#def-folds) that holds that observation.
-Fold $\fold{\ifold}$'s [fold size](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-size), written $\foldsize{\ifold}$,
+Fold $\fold{\ifold}$'s [fold size](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-size), denoted $\foldsize{\ifold}$,
 is the number of observations in that fold.
 []{#def-fold-assignment}[]{#eq-fold-assignment}[]{#rem-source-fold-assignment}[]{#def-fold-size}[]{#eq-fold-size}[]{#exr-kfold}[]{#sol-kfold}
 
@@ -587,7 +587,7 @@ of the model fit without it.
 [Cross-validation](#def-kfold) targets the [expected generalization error](#def-expected-generalization-error)
 of a model fit to the $\nobs - \foldsize{\ifold}$ observations outside fold $\fold{\ifold}$,
 [not the generalization error of the model fit to all $\nobs$](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-cv-estimate),
-and [the number of folds trades bias against variance and computation](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-choosing-k).
+and [the number of folds changes its bias, its variance and the number of fits it needs](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-choosing-k).
 []{#rem-cv-estimate}[]{#rem-choosing-k}
 
 {{< slidebreak >}}
