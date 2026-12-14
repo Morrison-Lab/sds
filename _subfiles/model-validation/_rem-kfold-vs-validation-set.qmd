@@ -1,0 +1,11 @@
+::: {#rem-kfold-vs-validation-set}
+#### Cross-validation instead of a single validation set
+
+If data are limited,
+$\nfolds$-fold cross-validation
+can replace the single validation set of @def-data-splits
+for more stable tuning.
+For example, dividing the 32 cars of `mtcars` into $\nfolds = 4$ [folds](#def-folds) of 8 cars each
+gives 4 fits on 24 cars each,
+and every car is in the validation fold of exactly one of them.
+:::
