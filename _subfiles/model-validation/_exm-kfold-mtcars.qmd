@@ -103,7 +103,7 @@ mtcars_cv_long |>
   ggplot2::geom_point()
 ```
 
-[Square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the 4-fold [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) against degree,
+[Square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the 4-fold [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) against [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree),
 one line for each of `r n_repeats` random [fold assignments](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment)
 :::
 
