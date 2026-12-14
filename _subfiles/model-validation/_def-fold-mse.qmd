@@ -2,8 +2,8 @@
 #### Fold mean squared error
 
 The **fold mean squared error** $\foldmse{\ifold}$ of [fold](#def-folds) $\fold{\ifold}$
-is the [sMSE](prediction.qmd#def-prediction-mse)
-of the [fold-out fitted model](#def-fold-out-fitted-model)'s [predictions](prediction.qmd#def-prediction)
+is the [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse)
+of the [fold-out fitted model](#def-fold-out-fitted-model)'s [predictions](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value)
 for the $\foldsize{\ifold}$ ([fold size](#def-fold-size)) observations in that fold:
 
 $$

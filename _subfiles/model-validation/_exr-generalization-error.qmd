@@ -12,7 +12,7 @@ independently of $\trainset$.
    that $\fitted$ would incur over all such new cars,
    as an expectation.
    Then write it for squared-error loss,
-   as the average squared [prediction error](prediction.qmd#def-prediction-error).
+   as the average squared [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error).
 2. Which parts of your expression do you know,
    and which do you not know?
 3. The training sRMSE of @exr-overfitting

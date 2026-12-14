@@ -2,7 +2,7 @@
 #### Cross-validation estimate
 
 The **$\nfolds$-fold cross-validation estimate** $\cvest{\nfolds}$
-is the [sMSE](prediction.qmd#def-prediction-mse)
+is the [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse)
 of the predictions that each observation $\iobs \in \obsidx$ of the training set receives
 from the [fold-out fitted model](#def-fold-out-fitted-model) of its
 [fold assignment](#def-fold-assignment) $\foldof{\iobs}$

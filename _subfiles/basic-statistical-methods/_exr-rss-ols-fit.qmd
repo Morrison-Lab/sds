@@ -12,9 +12,9 @@ in terms of $\sspred$, $\ssout$ and $\sspredout$.
 
 :::{#sol-rss-ols-fit}
 
-The [fitted values](prediction.qmd#def-fitted-value)
+The [fitted values](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value)
 of the OLS fit are $\fitted_\iobs = \hintcoef + \hcoef{x} \predvar_\iobs$,
-so each [residual](prediction.qmd#def-residual) is
+so each [residual](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-residual) is
 
 $$
 \begin{aligned}

@@ -3,9 +3,9 @@
 
 <!-- prose-allow: prediction rule -->
 A **prediction rule** is a [fitted model](#def-fitted-model) $\emodmem$
-that is used to [predict](prediction.qmd#def-prediction) the outcome
+that is used to [predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) the outcome
 at a new [covariate](#def-covariate) value $\predvar$.
-Its [prediction](prediction.qmd#def-prediction) is $\emodmem\paren{\predvar}$.
+Its [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) is $\emodmem\paren{\predvar}$.
 
 In words,
 the prediction rule takes a new covariate value

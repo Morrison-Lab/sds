@@ -4,7 +4,7 @@
 Let:
 
 - $\paren{\newpredvar, \newoutvar}$ be a [new observation](#def-new-observation), [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the random [training set](#def-training-set) $\trainset$, and
-- $\predvalf{\predvar}$ be a [prediction](prediction.qmd#def-prediction) at the [covariate](#def-covariate) value $\predvar$.
+- $\predvalf{\predvar}$ be a [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) at the [covariate](#def-covariate) value $\predvar$.
 
 Assume:
 

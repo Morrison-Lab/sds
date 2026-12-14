@@ -1,7 +1,7 @@
 :::{#rem-cv-estimate}
 #### What the cross-validation estimate estimates
 
-Each [prediction](prediction.qmd#def-prediction) in @eq-cv-estimate comes from a [fitted model](#def-fitted-model)
+Each [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) in @eq-cv-estimate comes from a [fitted model](#def-fitted-model)
 that did not see the observation it predicts,
 so each squared error is scored as in @thm-held-out-unbiased.
 But the model for [fold](#def-folds) $\fold{\ifold}$ was fitted to $\nobs - \foldsize{\ifold}$ observations,

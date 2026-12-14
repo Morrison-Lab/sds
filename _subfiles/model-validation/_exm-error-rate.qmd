@@ -6,7 +6,7 @@ as distributed in R's `MASS` package [@venables2002modern].
 The outcome `low` is 1 for a birth weight under 2.5 kg and 0 otherwise.
 We fit a [logistic regression](logistic-inference.qmd#def-logistic-regression) of `low` on the mother's age, weight at her last menstrual period, smoking status,
 history of hypertension, and presence of uterine irritability.
-The [fitted model](#def-fitted-model) [predicts](prediction.qmd#def-prediction) `low = 1`
+The [fitted model](#def-fitted-model) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) `low = 1`
 when its fitted [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) exceeds 0.5.
 We use every third row as the [test set](#def-test-set)
 and fit on the remaining rows, the [training set](#def-training-set).

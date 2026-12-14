@@ -5,7 +5,7 @@ Let $\Predvar$ and $Z$ be [covariates](#def-covariate) of one [observation](expl
 and let $\Outvar$ be its [outcome](https://morrison-lab.github.io/pds/expectation.html#def-outcome), with $\E{\Outvar^2} < \infty$.
 The [residual variance](#def-irreducible-error) given $\Predvar$, averaged over the covariate values, is $\E{\Var{\Outvar \mid \Predvar}}$.
 Measuring the further covariate $Z$ replaces it by $\E{\Var{\Outvar \mid \Predvar, Z}}$.
-Comparing the two says whether measuring $Z$ can shrink the part of the outcome that no [prediction](prediction.qmd#def-prediction) removes.
+Comparing the two says whether measuring $Z$ can shrink the part of the outcome that no [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) removes.
 
 ::: {.callout-tip title="Hint"}
 Apply the [law of total variance](https://morrison-lab.github.io/pds/variance-covariance.html#thm-total-variance) [conditional on](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) $\Predvar = \predvar$,

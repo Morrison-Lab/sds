@@ -7,8 +7,8 @@ which is the predicted probability (@def-predicted-probability) of the [class](#
 
 $$\ep_1(\posclass) \approx 0.88$$ {#eq-predicted-probability-exm}
 
-The [classification rule](#def-classification-rule) of @exm-classification [predicts](prediction.qmd#def-prediction) "has COVID-19" for this person,
-and the predicted probability says how sure that [prediction](prediction.qmd#def-prediction) is:
+The [classification rule](#def-classification-rule) of @exm-classification [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) "has COVID-19" for this person,
+and the predicted probability says how sure that [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) is:
 about 88%, not 100%.
 
 <!-- no-figure: a single number reused from the PPV example -->
