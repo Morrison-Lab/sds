@@ -5,7 +5,7 @@ Let a [training set](#def-training-set) $\trainset$, indexed by $\obsidx$,
 be divided into [folds](#def-folds) $\fold{1}, \ldots, \fold{\nfolds}$.
 The **cross-validation estimate of procedure** $\fitproc$ on $\trainset$,
 $\cvestoff{\nfolds}{\fitproc}{\trainset}$,
-is the [cross-validation estimate](#def-cv-estimate)
+is the [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate)
 computed with [fold-out fitted models](#def-fold-out-fitted-model) that $\fitproc$ produces from $\trainset$:
 
 $$

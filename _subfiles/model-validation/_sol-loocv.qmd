@@ -7,7 +7,7 @@
    With one car per fold,
    every assignment of cars to folds produces the same 32 fits,
    only numbered differently,
-   and @eq-cv-estimate does not depend on the numbering.
+   and [the per-pair form of the cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair) does not depend on the numbering.
    Unlike @exm-kfold-mtcars,
    the estimate is not random.
 
