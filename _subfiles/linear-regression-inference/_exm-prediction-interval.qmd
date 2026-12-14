@@ -66,17 +66,27 @@ plot_prediction_bands()
 ### R
 
 ```{r}
-#| fig-alt: "Scatter plot of miles per gallon against horsepower for 392 cars, drawn in R with ggplot2, with a downward fitted line, a narrow shaded confidence band around it, and wider dashed prediction-band curves that contain most of the points."
+#| fig-alt: >
+#|   Scatter plot of miles per gallon against horsepower for 392 cars,
+#|   drawn in R with ggplot2, with a downward fitted line,
+#|   a narrow shaded confidence band around it,
+#|   and wider dashed prediction-band curves that contain most of the points.
 #| code-summary: "Code: plot the confidence and prediction bands"
 library(ggplot2)
 
-grid <- tibble::tibble(horsepower = seq(min(auto$horsepower),
-                                    max(auto$horsepower), length.out = 100))
+grid <- tibble::tibble(
+  horsepower = seq(min(auto$horsepower), max(auto$horsepower), length.out = 100)
+)
 band_mean <- predict(fit_simple, grid, interval = "confidence")
 band_pred <- predict(fit_simple, grid, interval = "prediction")
-bands <- tibble::tibble(grid, fit = band_mean[, "fit"],
-                    mean_lwr = band_mean[, "lwr"], mean_upr = band_mean[, "upr"],
-                    pred_lwr = band_pred[, "lwr"], pred_upr = band_pred[, "upr"])
+bands <- tibble::tibble(
+  grid,
+  fit = band_mean[, "fit"],
+  mean_lwr = band_mean[, "lwr"],
+  mean_upr = band_mean[, "upr"],
+  pred_lwr = band_pred[, "lwr"],
+  pred_upr = band_pred[, "upr"]
+)
 ggplot(bands, aes(horsepower)) +
   geom_point(data = auto, aes(y = mpg), colour = "grey50", alpha = 0.6) +
   geom_ribbon(aes(ymin = mean_lwr, ymax = mean_upr),
