@@ -3,7 +3,7 @@
 
 [LOOCV](#def-loocv) uses the largest possible number of [folds](#def-folds), $\nfolds = \nobs$,
 so it sits at one end of [the choice of the number of folds](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-choosing-k).
-Cross-validation [targets the expected generalization error](#rem-cv-estimate) of a fit to the observations outside a fold,
+[Cross-validation](#def-kfold) [targets the expected generalization error](#rem-cv-estimate) of a fit to the [observations](exploratory-descriptive.qmd#def-observation) outside a fold,
 so $\cvest{\nobs}$ [estimates](estimation.qmd#def-estimate) $\expgenerr{\fitproc}{\nobs - 1}$
 for the [fitting procedure](#def-fitting-procedure) $\fitproc$:
 each [fitted model](#def-fitted-model) is fitted to $\nobs - 1$ observations,
