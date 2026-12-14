@@ -11,12 +11,15 @@ For each, build the $95\%$ interval for the slope of @def-coef-ci and check whet
 #| label: exm-coef-ci-coverage-chunk
 # with_seed() restores the random seed afterwards,
 # so this example does not change later random output.
-ci_covered <- withr::with_seed(571, replicate(5000, {
-  x <- runif(30)
-  y <- 1 + 2 * x + rnorm(30)
-  ci <- confint(lm(y ~ x))["x", ]
-  ci[1] <= 2 && 2 <= ci[2]
-}))
+ci_covered <- 5000 |>
+  replicate(expr = {
+    x <- runif(30)
+    y <- 1 + 2 * x + rnorm(30)
+    fit <- lm(y ~ x)
+    ci <- confint(fit, "x")
+    ci[1] <= 2 && 2 <= ci[2]
+  }) |>
+  withr::with_seed(seed = 571)
 mean(ci_covered)
 ```
 
