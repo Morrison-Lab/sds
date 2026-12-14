@@ -2,7 +2,9 @@ Suppose $\dsn{X} \siid \ndist{\mean, \varpar}$ with $\varpar$ known,
 and we want to predict the sample mean $\bar X^*$ of $m$ new observations
 from the same distribution,
 independent of the first $n$.
+<!-- check-literal-math-letters: allow -->
 The MLE of $\mean$ is the sample mean $\hmean = \bar X$.
+<!-- check-literal-math-letters: allow -->
 The difference $\bar X^* - \hmean$
 (the negative of the [prediction error](prediction.qmd#def-prediction-error))
 is a difference of independent Gaussian variables, so:
