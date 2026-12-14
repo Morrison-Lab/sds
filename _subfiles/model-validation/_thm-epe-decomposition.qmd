@@ -10,7 +10,7 @@ Let:
 
 Assume:
 
-- the new [covariate](#def-covariate) value $\newpredvar$ equals the covariate value $\predvar$ of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value),
+- the new [covariate](#def-covariate) value $\newpredvar$ equals the covariate value $\predvar$ of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value), <!-- check-term-links: allow: "equals" is ordinary equality, not the equality of complex numbers that mds defines -->
 - the population variance $\varpar$ is finite, and
 - the expected squared prediction $\E{\sqf{\predval}}$ is finite.
 

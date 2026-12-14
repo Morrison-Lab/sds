@@ -5,7 +5,7 @@ Each error defined below holds for any [loss](#def-observation-loss).
 The examples, exercises and the bias-variance decomposition use *squared-error loss*,
 $\lossf{\outvar, \hat{\outvar}} = \sqf{\hat{\outvar} - \outvar}$,
 unless they say otherwise.
-Then the loss on an [observation](exploratory-descriptive.qmd#def-observation) is the square of its [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error),
+Then the loss on an [observation](exploratory-descriptive.qmd#def-observation) is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of its [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error),
 $\obsloss{\iobs} = \prederri{\iobs}^2$,
 and each average loss below is a sample mean squared error.
 
