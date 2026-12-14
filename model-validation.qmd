@@ -574,16 +574,15 @@ is the number of observations in that fold.
 
 {{< include sds/_subfiles/model-validation/_rem-kfold-vs-validation-set.qmd >}}
 
-The [$\nfolds$-fold cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate)
-is the [sample mean](exploratory-descriptive.qmd#def-sample-mean), over all observations,
+The summary [prediction-error](prediction.qmd#def-prediction-error) measure in the last step of @def-kfold
+is usually the [$\nfolds$-fold cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate),
+which is the [sample mean](exploratory-descriptive.qmd#def-sample-mean), over all observations,
 of [the loss of each observation under the model fit without its fold](https://morrison-lab.github.io/lds/chapters/resampling.html#thm-cv-estimate-by-pair).
 []{#def-cv-estimate}[]{#eq-cv-estimate}[]{#rem-source-cv-estimate}[]{#exr-cv-estimate-by-fold}[]{#sol-cv-estimate-by-fold}[]{#exr-cv-estimate-by-fold-simplify}[]{#sol-cv-estimate-by-fold-simplify}[]{#thm-cv-estimate-by-fold}[]{#eq-cv-estimate-by-fold}
-
 A fold's [fold mean squared error](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-mse)
 is the [mean squared error](prediction.qmd#def-prediction-mse) on that fold
 of the model fit without it.
 []{#def-fold-mse}[]{#eq-fold-mse}[]{#rem-source-fold-mse}
-
 [Cross-validation](#def-kfold) targets the [expected generalization error](#def-expected-generalization-error)
 of a model fit to the $\nobs - \foldsize{\ifold}$ observations outside fold $\fold{\ifold}$,
 [not the generalization error of the model fit to all $\nobs$](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-cv-estimate),

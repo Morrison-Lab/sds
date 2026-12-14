@@ -6,10 +6,9 @@ assign_folds() and cv_mse(), from _exm-kfold-simulated.qmd.
 :::{#exm-kfold-mtcars}
 #### Four-fold cross-validation of the `mtcars` polynomials
 
-This example applies the $\nfolds = 4$ [folds](#def-folds) of [the four-fold exercise](https://morrison-lab.github.io/lds/chapters/resampling.html#exr-kfold)
-to the four polynomial models of @exr-overfitting,
-now using all $\nobs = 32$ cars
-and the `cv_mse()` function of @exm-kfold-simulated.
+This example divides all $\nobs = 32$ cars into $\nfolds = 4$ [folds](#def-folds) of 8 cars each,
+and applies [$\nfolds$-fold cross-validation](#def-kfold) to the four [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) models of @exr-overfitting,
+using the `cv_mse()` function of @exm-kfold-simulated.
 The fold assignment is random,
 so the estimate is too;
 to show how much,
