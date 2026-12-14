@@ -1,8 +1,11 @@
 :::{#rem-loocv}
 #### When to use leave-one-out cross-validation
 
-LOOCV is the $\nfolds = \nobs$ end of @rem-choosing-k.
-By @rem-cv-estimate, $\cvest{\nobs}$ estimates $\expgenerr{\fitproc}{\nobs - 1}$ for the fitting procedure $\fitproc$:
+[LOOCV](#def-loocv) uses the largest possible number of [folds](#def-folds), $\nfolds = \nobs$,
+so it sits at one end of [the choice of the number of folds](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-choosing-k).
+[Cross-validation](#def-kfold) [targets the expected generalization error](#rem-cv-estimate) of a fit to the [observations](exploratory-descriptive.qmd#def-observation) outside a fold,
+so $\cvest{\nobs}$ [estimates](estimation.qmd#def-estimate) $\expgenerr{\fitproc}{\nobs - 1}$
+for the [fitting procedure](#def-fitting-procedure) $\fitproc$:
 each [fitted model](#def-fitted-model) is fitted to $\nobs - 1$ observations,
 so the bias of $\cvest{\nobs}$ as an estimate of $\expgenerr{\fitproc}{\nobs}$ is the smallest of any $\nfolds$.
 But the $\nobs$ training sets are nearly identical,

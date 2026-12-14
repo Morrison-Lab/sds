@@ -155,6 +155,10 @@ mcs -> mds -> pds -> sds -+-> lds  (prediction-focused statistics)
   link to the mcs page, not to the mds stub that redirects there (Morrison-Lab/mcs#60).
 - sds may link to lds, rme, win or cie only as further reading on advanced topics,
   never to define or explain something an sds page needs.
+  The exception is the pages that [sds#710](https://github.com/Morrison-Lab/sds/issues/710) is moving to lds
+  (prediction, model validation and classification):
+  until each move finishes, those pages link to the lds definitions that replaced their copies,
+  as Ezra chose on 2026-12-13 ("Merge into lds pages").
 
 ## Relationship to rme
 
