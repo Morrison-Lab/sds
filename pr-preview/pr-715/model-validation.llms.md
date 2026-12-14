@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-14 02:53:24 (PST)
+Last modified: 2026-12-14 14:11:44 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -77,7 +77,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Covariate)** A **covariate** $x$ is a variable whose value is used to [predict](prediction.llms.md#def-prediction) the outcome $y$.
+> **Definition 4 (Covariate)** A **[covariate](https://en.wiktionary.org/wiki/covariate)** $x$ is a variable whose value is used to [predict](prediction.llms.md#def-prediction) the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y$.
 
 > **NOTE:**
 >
@@ -279,7 +279,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 
 > **NOTE:**
 >
-> **Definition 19 (Predictive model)** A **predictive model** is a [model family](#def-model-family) or [fitted model](#def-fitted-model) whose purpose is to [predict](prediction.llms.md#def-prediction) the outcomes of [new observations](#def-new-observation). Its quality is judged by its [prediction error](prediction.llms.md#def-prediction-error) on new observations, not by whether its form describes how the outcome arises.
+> **Definition 19 (Predictive model)** A **[predictive model](https://en.wikipedia.org/wiki/Predictive_modelling)** is a [model family](#def-model-family) or [fitted model](#def-fitted-model) whose purpose is to [predict](prediction.llms.md#def-prediction) the [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) of [new observations](#def-new-observation). Its quality is judged by its [prediction error](prediction.llms.md#def-prediction-error) on new observations, not by whether its form describes how the outcome arises.
 
 > **NOTE:**
 >
@@ -340,14 +340,24 @@ Last modified: 2026-12-14 02:53:24 (PST)
 
 > **NOTE:**
 >
-> *Remark 6* (Squared-error loss). Each error defined below holds for any [loss](#def-observation-loss). The examples, exercises and the bias-variance decomposition use *squared-error loss*, ${L\mathopen{}\left(y, \hat{y}\right)\mathclose{}} = {\mathopen{}\left(\hat{y} - y\right)\mathclose{}}^{2}$, unless they say otherwise. Then the loss on an [observation](exploratory-descriptive.llms.md#def-observation) is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of its [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error), $\ell_{i} = {{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2$, and each average loss below is a sample mean squared error.
+> *Remark 6* (Squared-error loss). Each error that this page defines can use any [loss](#def-observation-loss). The examples, the exercises, and the bias-variance decomposition use [*squared-error loss*](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss) unless they say otherwise:
+>
+> $${L\mathopen{}\left(y, \hat{y}\right)\mathclose{}} = {\mathopen{}\left(\hat{y} - y\right)\mathclose{}}^{2}
+> \tag{14}$$
+>
+> Then the loss on an [observation](exploratory-descriptive.llms.md#def-observation) is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of its [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error):
+>
+> $$\ell_{i} = {{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2
+> \tag{15}$$
+>
+> So each average loss below is a [sample mean squared error](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse).
 
 > **NOTE:**
 >
 > **Definition 22 (Generalization error)** The **generalization error** of a [fitted model](#def-fitted-model) $\hat{y}$ fitted to a [training set](#def-training-set) $\mathcal{T}$ is its expected [loss](#def-observation-loss) $\ell_{*}$ on a [new observation](#def-new-observation) $(X_{*}, Y_{*})$, with $\mathcal{T}$ held fixed:
 >
 > $$\operatorname{Err}_{\mathcal{T}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\ell_{*} \mid \mathcal{T}\right]\mathclose{}}.
-> \tag{14}$$
+> \tag{16}$$
 >
 > Source: Wikipedia contributors [\[6\]](#ref-wikipedia_generalization_error).
 
@@ -360,7 +370,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > **Definition 23 (Held-out set (hold-out set))** A **held-out set** for a [training set](#def-training-set) $\mathcal{T}$ is a list of $m$ further observations, none of them in $\mathcal{T}$, that the [fitting procedure](#def-fitting-procedure) does not use and on which the [fitted model](#def-fitted-model) $\hat{y}$ is scored:
 >
 > $$\mathopen{}\left((x_{*,1}, y_{*,1}), \ldots, (x_{*,m}, y_{*,m})\right)\mathclose{}.
-> \tag{15}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
@@ -371,14 +381,14 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > **Definition 24 (Root mean squared error of predictions)** The **sample root mean squared error (sRMSE)** of predictions, also called their **root mean squared error**, $\hat{y}_1, \ldots, \hat{y}_n$ of observed outcomes $y_1, \ldots, y_n$ is the square root of their [sMSE](prediction.llms.md#def-prediction-mse):
 >
 > $${\operatorname{sRMSE}\mathopen{}\left(\hat{y}\right)\mathclose{}} \stackrel{\text{def}}{=}\sqrt{{\operatorname{sMSE}\mathopen{}\left(\hat{y}\right)\mathclose{}}}.
-> \tag{16}$$
+> \tag{18}$$
 
 > **NOTE:**
 >
 > **Definition 25 (Empirical risk)** The **empirical risk** of a [fitted model](#def-fitted-model) $\hat{y}$ on a set of $n$ observations is the [sample mean](exploratory-descriptive.llms.md#def-sample-mean) of its [loss](#def-observation-loss) on those observations, the data counterpart of the [risk](https://morrison-lab.github.io/pds/expectation.html#def-risk), which is the expected loss:
 >
 > $${\hat{R}\mathopen{}\left(\hat{y}\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{n} \sum_{i=1}^n\ell_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}.
-> \tag{17}$$
+> \tag{19}$$
 >
 > A subscript names the set the empirical risk is evaluated on, as in $\hat{R}_{\mathcal{T}}$ for a [training set](#def-training-set) $\mathcal{T}$.
 
@@ -441,7 +451,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > **Definition 26 (Training error)** The **training error** of a [fitted model](#def-fitted-model) $\hat{y}$ is its [empirical risk](#def-empirical-risk) $\hat{R}_{\mathcal{T}}\mathopen{}\left(\hat{y}\right)\mathclose{}$ on the [training set](#def-training-set) $\mathcal{T}$ used to fit it:
 >
 > $$\overline{\operatorname{err}}\stackrel{\text{def}}{=}\hat{R}_{\mathcal{T}}\mathopen{}\left(\hat{y}\right)\mathclose{}.
-> \tag{18}$$
+> \tag{20}$$
 
 > **NOTE:**
 >
@@ -544,7 +554,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 >
 >     For squared-error loss, the loss is the squared prediction error:
 >
->     $${\mathbb{E}\mathopen{}\left[{{\mathbb{e}_{*}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2 \mid \mathcal{T}\right]\mathclose{}}. \tag{19}$$
+>     $${\mathbb{E}\mathopen{}\left[{{\mathbb{e}_{*}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2 \mid \mathcal{T}\right]\mathclose{}}. \tag{21}$$
 >
 > 2.  The fitted model $\hat{y}$ is known, because we fitted it. The joint distribution of $(X_{*}, Y_{*})$ is unknown, so the expectation cannot be computed. If we knew that distribution, we would not need data to [estimate](estimation.llms.md#def-estimate) the [true mean function](#def-mean-function) ${\mu\mathopen{}\left(x\right)\mathclose{}}$ of the outcome variable given the input value $x$.
 >
@@ -557,7 +567,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > $${\operatorname{Err}^{g}\mathopen{}\left(n\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\operatorname{Err}_{\mathcal{T}}\right]\mathclose{}},
 > \quad
 > \mathcal{T}= \mathopen{}\left((X_{i}, Y_{i})\right)\mathclose{}_{i\in I}, \quad \mathopen{}\left|I\right|\mathclose{} = n.
-> \tag{20}$$
+> \tag{22}$$
 
 > **NOTE:**
 >
@@ -569,7 +579,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 >
 > $${\mu_{P}\mathopen{}\left(x\right)\mathclose{}}
 > \stackrel{\text{def}}{=}{\mathbb{E}_{P}\mathopen{}\left[Y\mid X= x\right]\mathclose{}}.
-> \tag{21}$$
+> \tag{23}$$
 
 > **NOTE:**
 >
@@ -577,13 +587,13 @@ Last modified: 2026-12-14 02:53:24 (PST)
 >
 > $$Y\mid X= x
 > \sim {\operatorname{N}\mathopen{}\left({h\mathopen{}\left(x\right)\mathclose{}}, \sigma^2\right)\mathclose{}}.
-> \tag{22}$$
+> \tag{24}$$
 >
-> The mean parameter of a normal distribution is its mean, so [Equation 25](#eq-distribution-model-mean-function) gives
+> The mean parameter of a normal distribution is its mean, so [Equation 27](#eq-distribution-model-mean-function) gives
 >
 > $${\mu_{P}\mathopen{}\left(x\right)\mathclose{}}
 > = {h\mathopen{}\left(x\right)\mathclose{}}.
-> \tag{23}$$
+> \tag{25}$$
 >
 > The mean function $h$ is the component of $P$ that says where the outcome is centered, and $\sigma^2$ is the component that says how far it spreads.
 
@@ -592,11 +602,11 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > **Definition 30 (Distribution model family)** A **distribution model family** $\mathcal{P}$ is a set of [distribution models](#def-distribution-model). The [mean functions](#def-mean-function) of its members form the set
 >
 > $$\mathopen{}\left\{\mu_{P} : P\in \mathcal{P}\right\}\mathclose{}.
-> \tag{24}$$
+> \tag{26}$$
 
 > **NOTE:**
 >
-> **Example 23 (Normal distribution models with polynomial mean functions)** The normal distribution models of [Example 25](#exm-distribution-model) whose mean function $h$ is a polynomial of degree at most $d$, with any variance $\sigma^2> 0$, form a [distribution model family](#def-distribution-model-family) $\mathcal{P}$. By [Equation 27](#eq-normal-distribution-model-mean-function), the set of mean functions in [Equation 28](#eq-distribution-model-family-mean-functions) is the set of polynomials of degree at most $d$ of [Example 3](#exm-model-family).
+> **Example 23 (Normal distribution models with polynomial mean functions)** The normal distribution models of [Example 25](#exm-distribution-model) whose mean function $h$ is a polynomial of degree at most $d$, with any variance $\sigma^2> 0$, form a [distribution model family](#def-distribution-model-family) $\mathcal{P}$. By [Equation 29](#eq-normal-distribution-model-mean-function), the set of mean functions in [Equation 30](#eq-distribution-model-family-mean-functions) is the set of polynomials of degree at most $d$ of [Example 3](#exm-model-family).
 
 > **NOTE:**
 >
@@ -612,7 +622,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 >
 > $${\mu_{P}\mathopen{}\left(x\right)\mathclose{}}
 > \stackrel{\text{def}}{=}{\mathbb{E}_{P}\mathopen{}\left[Y\mid X= x\right]\mathclose{}}.
-> \tag{25}$$
+> \tag{27}$$
 
 > **NOTE:**
 >
@@ -620,13 +630,13 @@ Last modified: 2026-12-14 02:53:24 (PST)
 >
 > $$Y\mid X= x
 > \sim {\operatorname{N}\mathopen{}\left({h\mathopen{}\left(x\right)\mathclose{}}, \sigma^2\right)\mathclose{}}.
-> \tag{26}$$
+> \tag{28}$$
 >
-> The mean parameter of a normal distribution is its mean, so [Equation 25](#eq-distribution-model-mean-function) gives
+> The mean parameter of a normal distribution is its mean, so [Equation 27](#eq-distribution-model-mean-function) gives
 >
 > $${\mu_{P}\mathopen{}\left(x\right)\mathclose{}}
 > = {h\mathopen{}\left(x\right)\mathclose{}}.
-> \tag{27}$$
+> \tag{29}$$
 >
 > The mean function $h$ is the component of $P$ that says where the outcome is centered, and $\sigma^2$ is the component that says how far it spreads.
 
@@ -635,11 +645,11 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > **Definition 33 (Distribution model family)** A **distribution model family** $\mathcal{P}$ is a set of [distribution models](#def-distribution-model). The [mean functions](#def-mean-function) of its members form the set
 >
 > $$\mathopen{}\left\{\mu_{P} : P\in \mathcal{P}\right\}\mathclose{}.
-> \tag{28}$$
+> \tag{30}$$
 
 > **NOTE:**
 >
-> **Example 26 (Normal distribution models with polynomial mean functions)** The normal distribution models of [Example 25](#exm-distribution-model) whose mean function $h$ is a polynomial of degree at most $d$, with any variance $\sigma^2> 0$, form a [distribution model family](#def-distribution-model-family) $\mathcal{P}$. By [Equation 27](#eq-normal-distribution-model-mean-function), the set of mean functions in [Equation 28](#eq-distribution-model-family-mean-functions) is the set of polynomials of degree at most $d$ of [Example 3](#exm-model-family).
+> **Example 26 (Normal distribution models with polynomial mean functions)** The normal distribution models of [Example 25](#exm-distribution-model) whose mean function $h$ is a polynomial of degree at most $d$, with any variance $\sigma^2> 0$, form a [distribution model family](#def-distribution-model-family) $\mathcal{P}$. By [Equation 29](#eq-normal-distribution-model-mean-function), the set of mean functions in [Equation 30](#eq-distribution-model-family-mean-functions) is the set of polynomials of degree at most $d$ of [Example 3](#exm-model-family).
 
 > **NOTE:**
 >
@@ -654,7 +664,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > **Definition 35 (Expected prediction loss at a covariate value)** The **expected prediction loss at** $x$ of a [fitted model](#def-fitted-model) $\hat{y}= {\hat{y}_{\mathcal{T}}}$ is the expected [loss](#def-observation-loss) $\ell_{*}\mathopen{}\left(\hat{y}\right)\mathclose{}$ of the fitted model at a [new observation](#def-new-observation) $(X_{*}, Y_{*})$ with $X_{*}= x$. The fitted model comes from a [fitting procedure](#def-fitting-procedure) $g$ applied to a random [training set](#def-training-set) $\mathcal{T}$ of $n$ [observations](exploratory-descriptive.llms.md#def-observation), drawn independently of $(X_{*}, Y_{*})$, so the fitted model is random. The expected loss is taken over $\mathcal{T}$ and over $Y_{*}$, so its value depends on $g$ and $n$:
 >
 > $${\operatorname{EPL}^{g}_{n}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\ell_{*}\mathopen{}\left({\hat{y}_{\mathcal{T}}}\right)\mathclose{} \mid X_{*}= x\right]\mathclose{}}.
-> \tag{29}$$
+> \tag{31}$$
 
 > **NOTE:**
 >
@@ -665,7 +675,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > **Definition 36 (Expected prediction error at a covariate value)** The **expected prediction error at** $x$ (**EPE**; also the **expected squared prediction error**, **ESPE**) of a [fitted model](#def-fitted-model) $\hat{y}= {\hat{y}_{\mathcal{T}}}$ is the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of its squared [prediction error](prediction.llms.md#def-prediction-error) ${\mathbb{e}_{*}\mathopen{}\left(\hat{y}\right)\mathclose{}} = {\hat{y}\mathopen{}\left(X_{*}\right)\mathclose{}} - Y_{*}$ at a [new observation](#def-new-observation) with $X_{*}= x$. The fitted model comes from a [fitting procedure](#def-fitting-procedure) $g$ applied to a random [training set](#def-training-set) $\mathcal{T}$ of $n$ [observations](exploratory-descriptive.llms.md#def-observation), drawn independently of $(X_{*}, Y_{*})$, so the fitted model is random. The expected value is taken over $\mathcal{T}$ and over $Y_{*}$, so its value depends on $g$ and $n$:
 >
 > $${\operatorname{EPE}^{g}_{n}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathbb{e}_{*}\mathopen{}\left({\hat{y}_{\mathcal{T}}}\right)\mathclose{}}^2 \mid X_{*}= x\right]\mathclose{}}.
-> \tag{30}$$
+> \tag{32}$$
 
 > **NOTE:**
 >
@@ -702,14 +712,14 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > && \text{(definition)}
 > \end{aligned}$$
 >
-> The steps labeled “definition” apply [Equation 20](#eq-expected-generalization-error), [Equation 14](#eq-generalization-error) and [Equation 29](#eq-epl), in that order. Here $\ell_{*}$ abbreviates $\ell_{*}\mathopen{}\left(\hat{y}\right)\mathclose{}$, the [loss](#def-observation-loss) of the [fitted model](#def-fitted-model) ${\hat{y}\mathopen{}\left(X_{*}\right)\mathclose{}} = {{\hat{y}_{\mathcal{T}}}\mathopen{}\left(X_{*}\right)\mathclose{}}$ ([Equation 10](#eq-prediction-rule)) on the new observation. The two steps labeled “iterated expectations” use the [law of iterated expectations](https://morrison-lab.github.io/pds/expectation.html#thm-lie), the first conditioning on $\mathcal{T}$ and the second on $X_{*}$. The last line needs $\mathcal{T}$ to be independent of $(X_{*}, Y_{*})$: then, given $X_{*}= x$, $\mathcal{T}$ still has its unconditional distribution, as [Definition 35](#def-epl) requires.
+> The steps labeled “definition” apply [Equation 22](#eq-expected-generalization-error), [Equation 16](#eq-generalization-error) and [Equation 31](#eq-epl), in that order. Here $\ell_{*}$ abbreviates $\ell_{*}\mathopen{}\left(\hat{y}\right)\mathclose{}$, the [loss](#def-observation-loss) of the [fitted model](#def-fitted-model) ${\hat{y}\mathopen{}\left(X_{*}\right)\mathclose{}} = {{\hat{y}_{\mathcal{T}}}\mathopen{}\left(X_{*}\right)\mathclose{}}$ ([Equation 10](#eq-prediction-rule)) on the new observation. The two steps labeled “iterated expectations” use the [law of iterated expectations](https://morrison-lab.github.io/pds/expectation.html#thm-lie), the first conditioning on $\mathcal{T}$ and the second on $X_{*}$. The last line needs $\mathcal{T}$ to be independent of $(X_{*}, Y_{*})$: then, given $X_{*}= x$, $\mathcal{T}$ still has its unconditional distribution, as [Definition 35](#def-epl) requires.
 
 > **NOTE:**
 >
 > **Theorem 2 (The expected generalization error averages the loss at each covariate value)** If the random [training set](#def-training-set) $\mathcal{T}$ is independent of the new observation $(X_{*}, Y_{*})$, the [expected generalization error](#def-expected-generalization-error) of a [fitting procedure](#def-fitting-procedure) $g$ is the mean of its [expected prediction loss at](#def-epl) $x$ over the distribution of $X_{*}$:
 >
 > $${\operatorname{Err}^{g}\mathopen{}\left(n\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\operatorname{EPL}^{g}_{n}\mathopen{}\left(X_{*}\right)\mathclose{}}\right]\mathclose{}}.
-> \tag{31}$$
+> \tag{33}$$
 
 > **NOTE:**
 >
@@ -720,7 +730,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > **Definition 37 (Expected prediction)** Let $g$ be a [fitting procedure](#def-fitting-procedure), and let $\mathcal{T}$ be a random [training set](#def-training-set). The **expected prediction** of $g$ at a covariate value $x$ is the value ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ of the [fitted model](#def-fitted-model) $\hat{y}$ at $x$, averaged over the population distribution of all training sets that might have been collected:
 >
 > $${\mu_{\hat{y}}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[{\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right]\mathclose{}}}.
-> \tag{32}$$
+> \tag{34}$$
 
 > **NOTE:**
 >
@@ -737,7 +747,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 
 > **NOTE:**
 >
-> **Example 29 (The expected prediction of a line on cylinders)** Treat the 392 cars of the `Auto` data [\[7\]](#ref-james2021islr2e) as the whole world of cars. A [training set](#def-training-set) is 30 cars drawn at random from it, and the learning algorithm fits the line of `mpg` on `cylinders`. Draw 2000 [training sets](#def-training-set), fit a line to each, and record each line’s [intercept](correlation-regression.llms.md#def-slr-intercept), [slope](correlation-regression.llms.md#def-slr-slope) and [prediction](prediction.llms.md#def-prediction) at 4 cylinders. Both tabs draw with the `SyncRNG` package [\[11\]](#ref-vandenburg2024syncrng), a random number generator with the same algorithm in R and Python, from the same seed, so they pick the same cars:
+> **Example 29 (The expected prediction of a line on cylinders)** Treat the 392 cars of the `Auto` data [\[7\]](#ref-james2021islr2e) as the whole world of cars. A [training set](#def-training-set) is 30 cars drawn at random from it, and the learning algorithm fits the line of `mpg` on `cylinders`. Draw 2000 [training sets](#def-training-set), fit a line to each, and record each line’s [intercept term](correlation-regression.llms.md#def-slr-intercept), [slope](correlation-regression.llms.md#def-slr-slope), and [prediction](prediction.llms.md#def-prediction) at 4 cylinders. Both tabs draw with the `SyncRNG` package [\[11\]](#ref-vandenburg2024syncrng), a random number generator with the same algorithm in R and Python, from the same seed, so they pick the same cars:
 >
 > ## Python
 >
@@ -804,7 +814,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > #> 28.720 23.890 32.740  0.031
 > ```
 >
-> No single [training set](#def-training-set) produces the [expected prediction](#def-average-fit). The 2000 lines [predict](prediction.llms.md#def-prediction) anywhere from 23.9 to 32.7 miles per gallon for a four-cylinder car, and their mean, 28.7, is the expected prediction ${\mu_{\hat{y}}\mathopen{}\left(4\right)\mathclose{}}$ of [Equation 32](#eq-average-fit), with a 95% Monte Carlo [confidence interval](inference.llms.md#def-confidence-interval) of 28.66 to 28.78 (1.96 Monte Carlo [standard errors](estimation.llms.md#def-SE) either side). The two tabs print the same numbers up to rounding.
+> No single [training set](#def-training-set) produces the [expected prediction](#def-average-fit). The 2000 lines [predict](prediction.llms.md#def-prediction) anywhere from 23.9 to 32.7 miles per gallon for a four-cylinder car, and their mean, 28.7, is the expected prediction ${\mu_{\hat{y}}\mathopen{}\left(4\right)\mathclose{}}$ of [Equation 34](#eq-average-fit), with a 95% Monte Carlo [confidence interval](inference.llms.md#def-confidence-interval) of 28.66 to 28.78 (1.96 Monte Carlo [standard errors](estimation.llms.md#def-SE) either side). The two tabs print the same numbers up to rounding.
 >
 > [Figure 1](#fig-average-fit-auto) plots 100 of the 2000 lines, their pointwise average, and the true [mean function](#def-mean-function):
 >
@@ -903,7 +913,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 >
 > $${\operatorname{Bias}\mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
 > = {\mathbb{E}\mathopen{}\left[{\mathbb{e}_{*}\mathopen{}\left({\hat{y}_{\mathcal{T}}}\right)\mathclose{}} \mid X_{*}= x\right]\mathclose{}}.
-> \tag{33}$$
+> \tag{35}$$
 
 > **NOTE:**
 >
@@ -911,11 +921,11 @@ Last modified: 2026-12-14 02:53:24 (PST)
 
 > **NOTE:**
 >
-> *Remark 15* (The bias as an iterated expectation and as integrals). The [new observation](#def-new-observation) is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [training set](#def-training-set). So by the [law of iterated expectations](https://morrison-lab.github.io/pds/expectation.html#thm-lie), the expectation in [Equation 33](#eq-prediction-bias) can be taken in two steps: first over the new outcome with the training set fixed, then over the [training sets](#def-training-set).
+> *Remark 15* (The bias as an iterated expectation and as integrals). The [new observation](#def-new-observation) is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [training set](#def-training-set). So by the [law of iterated expectations](https://morrison-lab.github.io/pds/expectation.html#thm-lie), the expectation in [Equation 35](#eq-prediction-bias) can be taken in two steps: first over the new outcome with the training set fixed, then over the [training sets](#def-training-set).
 >
 > $${\operatorname{Bias}\mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
 > = {\mathbb{E}_{\mathcal{T}}\mathopen{}\left[{\mathbb{E}_{Y_{*}}\mathopen{}\left[{\mathbb{e}_{*}\mathopen{}\left({\hat{y}_{\mathcal{T}}}\right)\mathclose{}} \mid \mathcal{T}, X_{*}= x\right]\mathclose{}}\right]\mathclose{}}.
-> \tag{34}$$
+> \tag{36}$$
 >
 > The training set consists of $n$ [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid) pairs $\mathopen{}\left(X_i, Y_i\right)\mathclose{}$, so its density is the product of the densities of its pairs. When the variables are [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), the two steps are integrals. The inner integral runs over the new outcome $y$, and the outer integral runs over the values $\mathopen{}\left(x_i, y_i\right)\mathclose{}$ of the training pairs, which determine the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$:
 >
@@ -924,7 +934,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > \mathopen{}\left(\int \mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}} - y\right)\mathclose{} \mathbb{p}(Y_{*}= y\mid X_{*}= x) \, dy\right)\mathclose{}
 > \prod_{i= 1}^{n} \mathbb{p}(X_i= x_i,\, Y_i= y_i)
 > \, dx_1 \, dy_1 \cdots dx_n\, dy_n.
-> \tag{35}$$
+> \tag{37}$$
 >
 > For [discrete variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv), the integrals are sums.
 
@@ -934,7 +944,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 >
 > $${\operatorname{Bias}\mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
 > = {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}}.
-> \tag{36}$$
+> \tag{38}$$
 
 > **NOTE:**
 >
@@ -947,7 +957,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > &= {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mathbb{E}\mathopen{}\left[Y_{*}\right]\mathclose{}} && \text{(linearity of expectation)} \\
 > &= {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}} && \text{(the noise has mean zero)} .
 > \end{aligned}
-> \tag{37}$$
+> \tag{39}$$
 
 > **NOTE:**
 >
@@ -970,10 +980,10 @@ Last modified: 2026-12-14 02:53:24 (PST)
 >
 > **Definition 39 (Residual variance)** Let $\mathopen{}\left(X, Y\right)\mathclose{}$ be the [covariate](#def-covariate) and the outcome of one observation from a [population](exploratory-descriptive.llms.md#def-population), and let $\varepsilon$ be its [noise](#def-noise).
 >
-> The **residual variance** (or **irreducible error**) at the covariate value $x$ is the [conditional population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) of the noise given $X= x$:
+> The **[residual](https://en.wiktionary.org/wiki/residual) [variance](https://en.wiktionary.org/wiki/variance)** (or **irreducible error**) at the covariate value $x$ is the [conditional population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance) of the noise given $X= x$:
 >
 > $$\sigma^2\stackrel{\text{def}}{=}{\operatorname{Var}\mathopen{}\left(\varepsilon\mid X= x\right)\mathclose{}}.
-> \tag{38}$$
+> \tag{40}$$
 >
 > It is a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), a component of the [expected squared prediction error](#def-epe), and not an error. It is irreducible only given the [covariates](#def-covariate) the [prediction](prediction.llms.md#def-prediction) uses: a further covariate that [predicts](prediction.llms.md#def-prediction) the outcome moves part of the spread out of the noise and into the [mean function](#def-mean-function), so the residual variance depends on which covariates are measured. Because ${\operatorname{Var}\mathopen{}\left(\varepsilon\mid X= x\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y\mid X= x\right)\mathclose{}}$, the residual variance averaged over the covariate values of [new observations](#def-new-observation) is ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}$. It is a population quantity, not the [estimate](estimation.llms.md#def-estimate) computed from the [residuals](prediction.llms.md#def-residual) of a [fitted model](#def-fitted-model).
 >
@@ -1013,9 +1023,9 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > $${\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}
 > = {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X, Z\right)\mathclose{}} \mid X\right]\mathclose{}}
 > + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y\mid X, Z\right]\mathclose{}} \mid X\right)\mathclose{}}.
-> \tag{39}$$
+> \tag{41}$$
 >
-> Take the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of both sides of [Equation 39](#eq-total-variance-given-covariate) over $X$. Two random variables that agree with probability one have the same expectation:
+> Take the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of both sides of [Equation 41](#eq-total-variance-given-covariate) over $X$. Two random variables that agree with probability one have the same expectation:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}
@@ -1034,7 +1044,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > The [residual variance](#def-irreducible-error) of $Y$ given $X$ and $Z$, averaged over the covariate values, is at most the residual variance given $X$ alone, averaged in the same way:
 >
 > $${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X, Z\right)\mathclose{}}\right]\mathclose{}} \le {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}.
-> \tag{40}$$
+> \tag{42}$$
 
 > **NOTE:**
 >
@@ -1180,7 +1190,9 @@ Last modified: 2026-12-14 02:53:24 (PST)
 
 > **NOTE:**
 >
-> **Exercise 7 (Which sources of error a better method can reduce)** Make the assumptions of [Exercise 5](#exr-epe-three-sources). Which of the three quantities (the squared [bias](#def-prediction-bias), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$, and the [population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ of the [noise](#def-noise)) can a better [prediction](prediction.llms.md#def-prediction) method reduce, and which cannot?
+> **Exercise 7 (Which sources of error a better method can reduce)** Make the assumptions of [Exercise 5](#exr-epe-three-sources).
+>
+> Which of the three quantities (the squared [bias](#def-prediction-bias), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$, and the [population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ of the [noise](#def-noise)) can a better [prediction](prediction.llms.md#def-prediction) method reduce, and which cannot?
 
 > **NOTE:**
 >
@@ -1261,11 +1273,11 @@ Last modified: 2026-12-14 02:53:24 (PST)
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 > = \sigma^2+ {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}.
-> \tag{41}$$
+> \tag{43}$$
 >
 > The noise has [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ by [Theorem 1](#thm-noise-mean-zero), so the algebra used only one hypothesis about the [new observation](#def-new-observation): it is independent of the [training set](#def-training-set). Independence holds for a fresh observation, and it fails for an observation the procedure was trained on, whose noise helped determine the prediction. It also fails when the new observation depends on the training data (for example, a later time in the same series), or when the same [test set](#def-test-set) was used to choose the procedure.
 >
-> The algebra did not use that the new pair has the same [population distribution](exploratory-descriptive.llms.md#def-population-distribution) as the training data. Suppose the new pair came from a [population](exploratory-descriptive.llms.md#def-population) whose mean function differed from the training population’s. Then [Equation 41](#eq-epe-after-noise) would still hold, with the new population’s mean function and noise variance. Its [estimation-error](estimation.llms.md#def-estimation-error) term would include the [bias](estimation.llms.md#def-bias) from that difference. So it would no longer measure how well the procedure [estimates](estimation.llms.md#def-estimate) the training population’s mean function.
+> The algebra did not use that the new pair has the same [population distribution](exploratory-descriptive.llms.md#def-population-distribution) as the training data. Suppose the new pair came from a [population](exploratory-descriptive.llms.md#def-population) whose mean function differed from the training population’s. Then [Equation 43](#eq-epe-after-noise) would still hold, with the new population’s mean function and noise variance. Its [estimation-error](estimation.llms.md#def-estimation-error) term would include the [bias](estimation.llms.md#def-bias) from that difference. So it would no longer measure how well the procedure [estimates](estimation.llms.md#def-estimate) the training population’s mean function.
 
 > **NOTE:**
 >
@@ -1277,14 +1289,14 @@ Last modified: 2026-12-14 02:53:24 (PST)
 >
 > Assume:
 >
-> - the new [covariate](#def-covariate) value $X_{*}$ equals the covariate value $x$ of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) and
+> - the new [covariate](#def-covariate) value $X_{*}$ equals the covariate value $x$ of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$, and
 > - the population variance $\sigma^2$ is finite.
 >
 > Then, given $X_{*}= x$, the [expected squared prediction error](#def-epe) (ESPE) of ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ is the sum of two terms. The first is the [residual variance](#def-irreducible-error) $\sigma^2$. The second is the [expected squared estimation error](estimation.llms.md#def-mse) (ESEE) of ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ as an [estimator](estimation.llms.md#def-estimator) of ${\mu\mathopen{}\left(x\right)\mathclose{}}$:
 >
 > $${\operatorname{ESPE}\mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
 > = \sigma^2+ {\operatorname{ESEE}\mathopen{}\left({{\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}}\right)\mathclose{}}.
-> \tag{42}$$
+> \tag{44}$$
 
 > **NOTE:**
 >
@@ -1323,13 +1335,13 @@ Last modified: 2026-12-14 02:53:24 (PST)
 
 > **NOTE:**
 >
-> **Exercise 9 (Separate the bias)** [Equation 41](#eq-epe-after-noise) leaves one term that still mixes two ideas:
+> **Exercise 9 (Separate the bias)** [Equation 43](#eq-epe-after-noise) leaves one term that still mixes two ideas:
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - \hat{y}\right)\mathclose{}}^{2}\right]\mathclose{}}.$$
 >
 > A prediction can miss ${\mu\mathopen{}\left(x\right)\mathclose{}}$ because its [expected prediction](#def-average-fit) is off, or because it gives a different result for every training set. These are different failures with different fixes, so the term should split into one piece for each.
 >
-> Split it with the same technique as before: add and subtract the expected prediction ${{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}$ ([Equation 32](#eq-average-fit)), expand, and take the expectation term by term.
+> Split it with the same technique as before: add and subtract the expected prediction ${{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}$ ([Equation 34](#eq-average-fit)), expand, and take the expectation term by term.
 >
 > Which of the three terms is not random at all, and what makes the cross term zero this time?
 
@@ -1399,7 +1411,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - \hat{y}\right)\mathclose{}}^{2}\right]\mathclose{}}
 > = {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{y}\right)\mathclose{}}.
-> \tag{43}$$
+> \tag{45}$$
 >
 > Neither cross term needed the noise to be normal, and neither assumed anything about the fitting procedure: $g$ can be a line, a tree or a neural network. This split is specific to squared-error loss, the loss of this chapter’s examples.
 
@@ -1422,7 +1434,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 >
 > $${\operatorname{EPE}^{g}_{n}\mathopen{}\left(x\right)\mathclose{}} = {\mathopen{}\left({\mathbb{B}\mathopen{}\left[\hat{y}\right]\mathclose{}}\right)\mathclose{}}^{2}
 > + {\mathbb{V}\mathopen{}\left[\hat{y}\right]\mathclose{}} + \sigma^2.
-> \tag{44}$$
+> \tag{46}$$
 
 > **NOTE:**
 >
@@ -1453,7 +1465,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > && \text{(definition of the variance)}
 > \end{aligned}$$
 >
-> Substituting the split of the pMSE into [Equation 42](#eq-epe-split-noise):
+> Substituting the split of the pMSE into [Equation 44](#eq-epe-split-noise):
 >
 > $$\begin{aligned}
 > {\operatorname{EPE}^{g}_{n}\mathopen{}\left(x\right)\mathclose{}}
@@ -1476,7 +1488,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > **Definition 40 (Flexibility)** Let $g_{1}$ and $g_{2}$ be [fitting procedures](#def-fitting-procedure) that each choose, by least squares, a [fitted model](#def-fitted-model) from a set of candidate [functions](https://morrison-lab.github.io/mcs/functions.html#def-function), $\mathcal{G}_{1}$ and $\mathcal{G}_{2}$ respectively. The procedure $g_{2}$ is **at least as flexible** as $g_{1}$ if every candidate of $g_{1}$ is also a candidate of $g_{2}$:
 >
 > $$\mathcal{G}_{1} \subseteq \mathcal{G}_{2}.
-> \tag{45}$$
+> \tag{47}$$
 
 > **NOTE:**
 >
@@ -1488,7 +1500,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 
 > **NOTE:**
 >
-> **Definition 41 (Bias–variance trade-off)** Let $g_{1}, \ldots, g_{L}$ be [fitting procedures](#def-fitting-procedure), each [at least as flexible](#def-flexibility) as the one before, and let $\mathcal{T}$ be a random [training set](#def-training-set). At a covariate value $x$, with $\mu$ the [mean function](#def-mean-function), there is a **bias–variance trade-off** among them when, from each procedure to the next, the squared [bias](#def-prediction-bias) of the [prediction](prediction.llms.md#def-prediction) does not rise and its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) does not fall:
+> **Definition 41 (Bias–variance trade-off)** Let $g_{1}, \ldots, g_{L}$ be [fitting procedures](#def-fitting-procedure), each [at least as flexible](#def-flexibility) as the one before, and let $\mathcal{T}$ be a random [training set](#def-training-set). At a covariate value $x$, with $\mu$ the [mean function](#def-mean-function), there is a **[bias](https://en.wiktionary.org/wiki/bias)–[variance](https://en.wiktionary.org/wiki/variance) [trade-off](https://en.wiktionary.org/wiki/trade-off)** among them when, from each procedure to the next, the squared [bias](#def-prediction-bias) of the [prediction](prediction.llms.md#def-prediction) does not rise and its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) does not fall:
 >
 > $$\begin{aligned}
 > {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left({{\hat{y}_{l+ 1}}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2} &\le {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left({{\hat{y}_{l}}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2},
@@ -1496,7 +1508,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > {\operatorname{Var}\mathopen{}\left({{\hat{y}_{l+ 1}}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}} &\ge {\operatorname{Var}\mathopen{}\left({{\hat{y}_{l}}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}},
 > \qquad l= 1, \ldots, L- 1.
 > \end{aligned}
-> \tag{46}$$
+> \tag{48}$$
 >
 > Source: James et al. [\[7, Sec. 2.2.2\]](#ref-james2021islr2e); Wikipedia contributors [\[12\]](#ref-wikipedia_bias_variance_tradeoff).
 
@@ -1518,7 +1530,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 
 > **NOTE:**
 >
-> *Solution 10*. Given $\mathcal{T}$, the [fitted model](#def-fitted-model) $\hat{y}$ is fixed. Each held-out pair has the same distribution as $(X_{*}, Y_{*})$ and is independent of $\mathcal{T}$, so each loss has conditional expectation ${\mathbb{E}\mathopen{}\left[\ell_{*,j} \mid \mathcal{T}\right]\mathclose{}} = \operatorname{Err}_{\mathcal{T}}$ by [Equation 14](#eq-generalization-error). Then
+> *Solution 10*. Given $\mathcal{T}$, the [fitted model](#def-fitted-model) $\hat{y}$ is fixed. Each held-out pair has the same distribution as $(X_{*}, Y_{*})$ and is independent of $\mathcal{T}$, so each loss has conditional expectation ${\mathbb{E}\mathopen{}\left[\ell_{*,j} \mid \mathcal{T}\right]\mathclose{}} = \operatorname{Err}_{\mathcal{T}}$ by [Equation 16](#eq-generalization-error). Then
 >
 > $$\begin{aligned}
 > & {\mathbb{E}\mathopen{}\left[\frac{1}{m}\sum_{j=1}^{m} \ell_{*,j} \mid \mathcal{T}\right]\mathclose{}}
@@ -1681,7 +1693,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > \\
 > & \mathcal{T}= \mathopen{}\left((x_{i}, y_{i})\right)\mathclose{}_{i\in I_{\text{train}}}.
 > \end{aligned}
-> \tag{47}$$
+> \tag{49}$$
 >
 > Source: James et al. [\[7, pp. 198–201\]](#ref-james2021islr2e); Wikipedia contributors [\[4\]](#ref-wikipedia_training_validation_and_test_data_sets).
 
@@ -1704,7 +1716,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > **Definition 44 (Validation set)** The **validation set** of a [training/validation/test split](#def-data-splits) is the [held-out set](#def-held-out-set) of observations indexed by $I_{\text{val}}$, used for [model selection](#def-model-selection) among candidate [fitted models](#def-fitted-model) fitted to the training set:
 >
 > $$\mathopen{}\left((x_{i}, y_{i})\right)\mathclose{}_{i\in I_{\text{val}}}.
-> \tag{48}$$
+> \tag{50}$$
 >
 > Source: Wikipedia contributors [\[4\]](#ref-wikipedia_training_validation_and_test_data_sets).
 
@@ -1713,7 +1725,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > **Definition 45 (Validation error)** The **validation error** of a [fitted model](#def-fitted-model) $\hat{y}$ fitted to a [training set](#def-training-set) $\mathcal{T}$ is its sample mean [loss](#def-observation-loss) $\ell_{i}$ on the [validation set](#def-validation-set), indexed by $I_{\text{val}}$:
 >
 > $$\overline{\operatorname{err}}_{\text{val}}\stackrel{\text{def}}{=}\frac{1}{\mathopen{}\left|I_{\text{val}}\right|\mathclose{}}\sum_{i\in I_{\text{val}}} \ell_{i}.
-> \tag{49}$$
+> \tag{51}$$
 
 > **NOTE:**
 >
@@ -1721,14 +1733,14 @@ Last modified: 2026-12-14 02:53:24 (PST)
 >
 > $$\hat{l} \stackrel{\text{def}}{=}\arg \min_{l} \frac{1}{\mathopen{}\left|I_{\text{val}}\right|\mathclose{}}\sum_{i\in I_{\text{val}}}
 > {L\mathopen{}\left(y_{i}, {{\hat{y}_{l}}\mathopen{}\left(x_{i}\right)\mathclose{}}\right)\mathclose{}}.
-> \tag{50}$$
+> \tag{52}$$
 
 > **NOTE:**
 >
 > **Definition 47 (Test set)** The **test set** of a [training/validation/test split](#def-data-splits) is the [held-out set](#def-held-out-set) of observations indexed by $I_{\text{test}}$, on which the [fitted model](#def-fitted-model) ${\hat{y}_{\hat{l}}}$ that the [validation choice](#def-validation-choice) picks is scored:
 >
 > $$\mathopen{}\left((x_{i}, y_{i})\right)\mathclose{}_{i\in I_{\text{test}}}.
-> \tag{51}$$
+> \tag{53}$$
 >
 > Source: Wikipedia contributors [\[4\]](#ref-wikipedia_training_validation_and_test_data_sets).
 
@@ -1737,7 +1749,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > **Definition 48 (Test error)** The **test error** of a [fitted model](#def-fitted-model) $\hat{y}$ fitted to a [training set](#def-training-set) $\mathcal{T}$ is its sample mean [loss](#def-observation-loss) $\ell_{i}$ on the [test set](#def-test-set), indexed by $I_{\text{test}}$:
 >
 > $$\overline{\operatorname{err}}_{\text{test}}\stackrel{\text{def}}{=}\frac{1}{\mathopen{}\left|I_{\text{test}}\right|\mathclose{}}\sum_{i\in I_{\text{test}}} \ell_{i}.
-> \tag{52}$$
+> \tag{54}$$
 
 > **NOTE:**
 >
@@ -2085,7 +2097,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > **Definition 52 (Folds)** A division of a [training set](#def-training-set) $\mathcal{T}$, indexed by $I$, into $k$ **folds** is a partition of $I$ into $k$ nonempty, disjoint subsets $\mathcal{F}_{1}, \ldots, \mathcal{F}_{k}$:
 >
 > $$\mathcal{F}_{1} \cup \cdots \cup \mathcal{F}_{k} = I.
-> \tag{53}$$
+> \tag{55}$$
 
 > **NOTE:**
 >
@@ -2098,7 +2110,7 @@ Last modified: 2026-12-14 02:53:24 (PST)
 > **Definition 53 (Fold-out fitted model)** For [fold](#def-folds) $\mathcal{F}_{j}$, the **fold-out fitted model** ${\hat{y}^{(-j)}\mathopen{}\left(\cdot\right)\mathclose{}}$ is the [fitted model](#def-fitted-model) that a [fitting procedure](#def-fitting-procedure) $g$ produces from the observations outside that fold:
 >
 > $${\hat{y}^{(-j)}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{{\hat{y}_{\mathopen{}\left((x_{i}, y_{i})\right)\mathclose{}_{i\in I\setminus \mathcal{F}_{j}}}}\mathopen{}\left(x\right)\mathclose{}}.
-> \tag{54}$$
+> \tag{56}$$
 
 > **NOTE:**
 >
@@ -2417,7 +2429,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > **Definition 55 (Leave-one-out cross-validation)** **Leave-one-out cross-validation (LOOCV)** is $k$-fold cross-validation with $k= n$, so that each of the $n$ [folds](#def-folds) holds one observation, and the [fold-out fitted model](#def-fold-out-fitted-model) ${\hat{y}^{(-{\kappa\mathopen{}\left(i\right)\mathclose{}})}\mathopen{}\left(\cdot\right)\mathclose{}}$ of observation $i$’s [fold](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment) is fitted to all observations except observation $i$. Its [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) is [the per-pair form of the cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair) with $k= n$:
 >
 > $$\widehat{\operatorname{Err}}_{\text{CV}(n)} = \frac{1}{n} \sum_{i\in I} {\mathopen{}\left({\hat{y}^{(-{\kappa\mathopen{}\left(i\right)\mathclose{}})}\mathopen{}\left(x_{i}\right)\mathclose{}} - y_{i}\right)\mathclose{}}^{2}.
-> \tag{55}$$
+> \tag{57}$$
 >
 > Source: James et al. [\[7, Sec. 5.1.2\]](#ref-james2021islr2e); Wikipedia contributors [\[14\]](#ref-wikipedia_cross_validation_statistics).
 
@@ -2427,15 +2439,15 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> *Proof*. This is the solution to [Exercise 12](#exr-loocv), part 3, worked in [Solution 12](#sol-loocv). It uses [the per-pair form of the cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair) and [Equation 54](#eq-fold-out-fitted-model).
+> *Proof*. This is the solution to [Exercise 12](#exr-loocv), part 3, worked in [Solution 12](#sol-loocv). It uses [the per-pair form of the cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair) and [Equation 56](#eq-fold-out-fitted-model).
 >
 > Each step below changes one thing.
 >
-> 1.  With $k = n$, the $n$ nonempty, disjoint [folds](#def-folds) of [Equation 53](#eq-folds) partition the $n$ indices of $I$, so each fold holds exactly one index. (A partition of $n$ indices into $n$ nonempty, disjoint subsets has one index per subset.)
+> 1.  With $k = n$, the $n$ nonempty, disjoint [folds](#def-folds) of [Equation 55](#eq-folds) partition the $n$ indices of $I$, so each fold holds exactly one index. (A partition of $n$ indices into $n$ nonempty, disjoint subsets has one index per subset.)
 >
 > 2.  For [observation](exploratory-descriptive.llms.md#def-observation) $i$, [the fold assignment](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-fold-assignment) gives $i \in \mathcal{F}_{{\kappa\mathopen{}\left(i\right)\mathclose{}}}$, so $\mathcal{F}_{{\kappa\mathopen{}\left(i\right)\mathclose{}}} = {\mathopen{}\left\{i\right\}\mathclose{}}$. (Fold ${\kappa\mathopen{}\left(i\right)\mathclose{}}$ holds one index, and that index is $i$.)
 >
-> 3.  Let $g$ be the [fitting procedure](#def-fitting-procedure), which maps a [training set](#def-training-set) to a [fitted model](#def-fitted-model). The [fold-out fitted model](#def-fold-out-fitted-model) of observation $i$ is then ${\hat{y}^{(-{\kappa\mathopen{}\left(i\right)\mathclose{}})}\mathopen{}\left(x\right)\mathclose{}} = {{\hat{y}_{\mathopen{}\left((x_{i'}, y_{i'})\right)\mathclose{}_{i' \in I \setminus {\mathopen{}\left\{i\right\}\mathclose{}}}}}\mathopen{}\left(x\right)\mathclose{}}$. ([Equation 54](#eq-fold-out-fitted-model) with $\mathcal{F}_{{\kappa\mathopen{}\left(i\right)\mathclose{}}} = {\mathopen{}\left\{i\right\}\mathclose{}}$.)
+> 3.  Let $g$ be the [fitting procedure](#def-fitting-procedure), which maps a [training set](#def-training-set) to a [fitted model](#def-fitted-model). The [fold-out fitted model](#def-fold-out-fitted-model) of observation $i$ is then ${\hat{y}^{(-{\kappa\mathopen{}\left(i\right)\mathclose{}})}\mathopen{}\left(x\right)\mathclose{}} = {{\hat{y}_{\mathopen{}\left((x_{i'}, y_{i'})\right)\mathclose{}_{i' \in I \setminus {\mathopen{}\left\{i\right\}\mathclose{}}}}}\mathopen{}\left(x\right)\mathclose{}}$. ([Equation 56](#eq-fold-out-fitted-model) with $\mathcal{F}_{{\kappa\mathopen{}\left(i\right)\mathclose{}}} = {\mathopen{}\left\{i\right\}\mathclose{}}$.)
 >
 > 4.  This model is fitted to every observation except observation $i$, and it does not involve ${\kappa\mathopen{}\left(i\right)\mathclose{}}$ itself. (Step 3 depends on $i$ and $g$ only.)
 >
@@ -2452,7 +2464,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > **Definition 56 (Term vector)** Consider a model whose mean is a linear combination of $p^{*}$ terms $t_{1}(x), \ldots, t_{p^{*}}(x)$ of the covariate value, such as $1$, $x$ and $x^2$. The **term vector** $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}$ of observation $i$ is the column of its terms:
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i} \stackrel{\text{def}}{=}{\mathopen{}\left(t_{1}(x_{i}), \ldots, t_{p^{*}}(x_{i})\right)\mathclose{}}^{\top}.
-> \tag{56}$$
+> \tag{58}$$
 
 > **NOTE:**
 >
@@ -2463,7 +2475,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > **Definition 57 (Cross-product matrix (sum-of-squares and cross-products matrix))** The **cross-product matrix** $A$ of [term vectors](#def-term-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}$, $i\in I$, of a training set indexed by $I$, is the sum of their outer products:
 >
 > $$A\stackrel{\text{def}}{=}\sum_{i\in I} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}}^{\top}.
-> \tag{57}$$
+> \tag{59}$$
 
 > **NOTE:**
 >
@@ -2486,7 +2498,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > **Definition 58 (Leverage)** Consider a linear model fitted by [ordinary least squares](correlation-regression.llms.md#def-ols), with [term vectors](#def-term-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}$, $i\in I$, and an invertible [cross-product matrix](#def-cross-product-matrix) $A$. The **leverage** of observation $i$ is [\[16\]](#ref-wikipedia_leverage_statistics)
 >
 > $$h_{i} \stackrel{\text{def}}{=}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}}^{\top} A^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}.
-> \tag{58}$$
+> \tag{60}$$
 >
 > Source: Wikipedia contributors [\[16\]](#ref-wikipedia_leverage_statistics).
 
@@ -2499,7 +2511,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > **Theorem 8 (Leave-one-out cross-validation for least squares)** For a linear model fitted by [ordinary least squares](correlation-regression.llms.md#def-ols) with every [leverage](#def-leverage) $h_{i} < 1$, the [leave-one-out estimate](#def-loocv) can be computed from the single fit to all $n$ observations, from its [fitted values](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value) $\hat{y}_{i}$, their [prediction errors](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) ${{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}} = \hat{y}_{i} - y_{i}$, and the leverages:
 >
 > $$\widehat{\operatorname{Err}}_{\text{CV}(n)} = \frac{1}{n} \sum_{i\in I} {\mathopen{}\left(\frac{{{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}}{1 - h_{i}}\right)\mathclose{}}^{2}.
-> \tag{59}$$
+> \tag{61}$$
 
 > **NOTE:**
 >
@@ -2511,7 +2523,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> **Example 41 (Leave-one-out cross-validation of the `mtcars` polynomials)** This example computes $\widehat{\operatorname{Err}}_{\text{CV}(32)}$ for the four `mtcars` polynomials of [Exercise 1](#exr-overfitting) in two ways: by fitting each model 32 times, as in [Equation 55](#eq-loocv), and by the single-fit formula of [Theorem 8](#thm-loocv-shortcut), with the leverages from [`hatvalues()`](https://rdrr.io/r/stats/influence.measures.html).
+> **Example 41 (Leave-one-out cross-validation of the `mtcars` polynomials)** This example computes $\widehat{\operatorname{Err}}_{\text{CV}(32)}$ for the four `mtcars` polynomials of [Exercise 1](#exr-overfitting) in two ways: by fitting each model 32 times, as in [Equation 57](#eq-loocv), and by the single-fit formula of [Theorem 8](#thm-loocv-shortcut), with the leverages from [`hatvalues()`](https://rdrr.io/r/stats/influence.measures.html).
 >
 > ``` downlit
 > loocv_by_formula <- function(formula, data) {
@@ -2561,7 +2573,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 >
 > $${\widehat{\operatorname{Err}}^{g}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{n} \sum_{i\in I}
 > {\mathopen{}\left({\hat{y}^{(-{\kappa\mathopen{}\left(i\right)\mathclose{}})}\mathopen{}\left(x_{i}\right)\mathclose{}} - y_{i}\right)\mathclose{}}^{2}.
-> \tag{60}$$
+> \tag{62}$$
 
 > **NOTE:**
 >
@@ -2569,7 +2581,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 >
 > $${g^{\text{CV}}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \stackrel{\text{def}}{=}
 > {\hat{y}_{\min \arg \min_{l} {\widehat{\operatorname{Err}}^{g_{l}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}}}.
-> \tag{61}$$
+> \tag{63}$$
 
 > **NOTE:**
 >
@@ -2587,7 +2599,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > **Definition 61 (Nested cross-validation)** **Nested cross-validation** is $k$-fold cross-validation of the [cross-validation choice procedure](#def-cv-choice) $g^{\text{CV}}$: its estimate on a training set $\mathcal{T}$ is
 >
 > $${\widehat{\operatorname{Err}}^{g^{\text{CV}}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}.
-> \tag{62}$$
+> \tag{64}$$
 
 > **NOTE:**
 >
@@ -2610,7 +2622,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > **Definition 62 (Fold-based standard error)** The **fold-based standard error** $\operatorname{SE}_{\text{CV}(k)}$ of a $k$-fold [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) is the [sample standard deviation](exploratory-descriptive.llms.md#def-sample-sd) of the $k$ [fold sMSEs](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-mse), divided by $\sqrt{k}$:
 >
 > $$\operatorname{SE}_{\text{CV}(k)} \stackrel{\text{def}}{=}\frac{{\mathop{\widehat{\operatorname{SD}}}\nolimits\mathopen{}\left(\operatorname{MSE}_{1}, \ldots, \operatorname{MSE}_{k}\right)\mathclose{}}}{\sqrt{k}}.
-> \tag{63}$$
+> \tag{65}$$
 
 > **NOTE:**
 >
@@ -2618,7 +2630,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> *Remark 38* (The fold-based standard error is only a rough guide). Hastie et al. [\[5, Sec. 7.10.1\]](#ref-hastie2009elements) draw standard-error bars computed from the per-fold errors as in [Equation 63](#eq-cv-se). That formula treats the $k$ fold errors as if they were independent, which they are not: every pair of folds shares $k- 2$ folds of training data. So $\operatorname{SE}_{\text{CV}(k)}$ is a rough indication of how much $\widehat{\operatorname{Err}}_{\text{CV}(k)}$ might change with a different sample, not a [standard error](estimation.llms.md#def-SE) of $\widehat{\operatorname{Err}}_{\text{CV}(k)}$.
+> *Remark 38* (The fold-based standard error is only a rough guide). Hastie et al. [\[5, Sec. 7.10.1\]](#ref-hastie2009elements) draw standard-error bars computed from the per-fold errors as in [Equation 65](#eq-cv-se). That formula treats the $k$ fold errors as if they were independent, which they are not: every pair of folds shares $k- 2$ folds of training data. So $\operatorname{SE}_{\text{CV}(k)}$ is a rough indication of how much $\widehat{\operatorname{Err}}_{\text{CV}(k)}$ might change with a different sample, not a [standard error](estimation.llms.md#def-SE) of $\widehat{\operatorname{Err}}_{\text{CV}(k)}$.
 
 > **NOTE:**
 >
@@ -2626,21 +2638,21 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 >
 > $${\operatorname{MSE}^{g}_{j}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{n_{j}} \sum_{i\in \mathcal{F}_{j}}
 > {\mathopen{}\left({\hat{y}^{(-j)}\mathopen{}\left(x_{i}\right)\mathclose{}} - y_{i}\right)\mathclose{}}^{2}.
-> \tag{64}$$
+> \tag{66}$$
 
 > **NOTE:**
 >
 > **Definition 64 (Fold-based standard error of a named procedure)** The **fold-based standard error of procedure** $g$ on a training set $\mathcal{T}$, ${\operatorname{SE}^{g}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}$, is the [fold-based standard error](#def-cv-se) computed from the [fold sMSEs of](#def-fold-mse-indexed) $g$:
 >
 > $${\operatorname{SE}^{g}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{{\mathop{\widehat{\operatorname{SD}}}\nolimits\mathopen{}\left({\operatorname{MSE}^{g}_{1}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}, \ldots, {\operatorname{MSE}^{g}_{k}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}\right)\mathclose{}}}{\sqrt{k}}.
-> \tag{65}$$
+> \tag{67}$$
 
 > **NOTE:**
 >
 > **Definition 65 (One-standard-error rule)** Let $g_{1}, \ldots, g_{L}$ be candidate [fitting procedures](#def-fitting-procedure), each [at least as flexible](#def-flexibility) as the one before, cross-validated on a training set $\mathcal{T}$ with the same folds, and let $g_{l^*}$ be the one with the smallest [cross-validation estimate](#def-cv-estimate-indexed). The **one-standard-error rule** chooses the smallest $l$ whose estimate is within one [fold-based standard error](#def-cv-se-indexed) of the smallest:
 >
 > $${\widehat{\operatorname{Err}}^{g_{l}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \le {\widehat{\operatorname{Err}}^{g_{l^*}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} + {\operatorname{SE}^{g_{l^*}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}.
-> \tag{66}$$
+> \tag{68}$$
 >
 > Source: [\[5, Sec. 7.10.1\]](#ref-hastie2009elements), [\[7, Sec. 6.1.3\]](#ref-james2021islr2e).
 
@@ -2704,9 +2716,9 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Ten-fold cross-validation estimate against polynomial degree from 1 to 10, with error bars of one fold-based standard error. A dashed horizontal line sits one fold-based standard error above the smallest estimate.](model-validation_files/figure-html/one-se-rule-plot-1.png)](model-validation_files/figure-html/one-se-rule-plot-1.png "Figure 10: 10-fold cross-validation estimates, with bars of one fold-based standard error (Equation 63). The dashed line is one fold-based standard error above the smallest estimate.")
+> > [![Ten-fold cross-validation estimate against polynomial degree from 1 to 10, with error bars of one fold-based standard error. A dashed horizontal line sits one fold-based standard error above the smallest estimate.](model-validation_files/figure-html/one-se-rule-plot-1.png)](model-validation_files/figure-html/one-se-rule-plot-1.png "Figure 10: 10-fold cross-validation estimates, with bars of one fold-based standard error (Equation 65). The dashed line is one fold-based standard error above the smallest estimate.")
 > >
-> > Figure 10: 10-fold cross-validation estimates, with bars of one [fold-based standard error](#def-cv-se) ([Equation 63](#eq-cv-se)). The dashed line is one fold-based standard error above the smallest estimate.
+> > Figure 10: 10-fold cross-validation estimates, with bars of one [fold-based standard error](#def-cv-se) ([Equation 65](#eq-cv-se)). The dashed line is one fold-based standard error above the smallest estimate.
 >
 > The smallest estimate is at degree 8. The lowest degree within one fold-based standard error of it is degree 3, which is the one-standard-error rule’s choice. The rule prefers the simpler model when the data cannot clearly tell it apart from the degree with the smallest estimate. Because the data are simulated, we can check both choices against the estimated generalization pRMSE of [Example 34](#exm-train-test-error-simulated) for each: 0.335 for degree 8 and 0.315 for degree 3.
 
@@ -2872,7 +2884,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 >
 > Answer the following:
 >
-> 1.  What is the smallest possible generalization error ([Equation 14](#eq-generalization-error)) of any [fitted model](#def-fitted-model) for $Y$ here?
+> 1.  What is the smallest possible generalization error ([Equation 16](#eq-generalization-error)) of any [fitted model](#def-fitted-model) for $Y$ here?
 > 2.  Simulate the analyst’s procedure. What cross-validation estimate does it report?
 > 3.  Repeat the simulation, but carry out step 1 inside each fold, using only that fold’s training observations. What estimate does this give?
 >

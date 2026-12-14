@@ -8395,6 +8395,10 @@
   ],
   [
    "sds/model-validation#def-covariate",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/model-validation#def-covariate",
    "sds/prediction#def-prediction"
   ],
   [
@@ -8984,6 +8988,10 @@
   [
    "sds/model-validation#def-prediction-rule",
    "sds/prediction#def-prediction"
+  ],
+  [
+   "sds/model-validation#def-predictive-model",
+   "pds/loss-risk#def-outcome"
   ],
   [
    "sds/model-validation#def-predictive-model",

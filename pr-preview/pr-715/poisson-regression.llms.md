@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-14 02:53:24 (PST)
+Last modified: 2026-12-14 14:11:44 (PST)
 
 # 1 The model
 
@@ -546,7 +546,7 @@ The exercises follow the [Poisson regression](poisson-regression.llms.md#def-poi
 > >
 > > [`lm()`](https://rdrr.io/r/stats/lm.html) in R and `smf.ols()` in Python [fit](model-validation.llms.md#def-fitted-model) the [linear regression](correlation-regression.llms.md#def-linear-regression). [`fitted()`](https://rdrr.io/r/stats/fitted.values.html) in R returns the [fitted values](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value) of a model, and the `fittedvalues` attribute of a `statsmodels` fit holds them in Python.
 >
-> For each of the two [fitted models](model-validation.llms.md#def-fitted-model), count the hours with a negative [fitted value](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value).
+> Count the hours with a negative [fitted value](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value) under each of the two [fitted models](model-validation.llms.md#def-fitted-model).
 
 > **NOTE:**
 >
