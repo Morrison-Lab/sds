@@ -1,6 +1,6 @@
 :::{#def-covariate}
 #### Covariate
 
-A **covariate** $\predvar$ is a variable whose value is used to [predict](prediction.qmd#def-prediction) the outcome $\outvar$.
+A **[covariate](https://en.wiktionary.org/wiki/covariate)** $\predvar$ is a variable whose value is used to [predict](prediction.qmd#def-prediction) the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $\outvar$.
 
 :::
