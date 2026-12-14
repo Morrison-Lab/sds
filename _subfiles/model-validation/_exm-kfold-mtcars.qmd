@@ -72,7 +72,7 @@ in each of `r n_repeats` random fold assignments
 :::{#fig-cv-mtcars-repeats}
 
 ```{r}
-#| label: fig-cv-mtcars-repeats-plot
+#| label: cv-mtcars-repeats-plot
 #| fig-alt: >
 #|   Line plot of the square root of the 4-fold cross-validation estimate,
 #|   in mpg, against polynomial degree 1 to 4,
