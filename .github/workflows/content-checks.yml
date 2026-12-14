@@ -10,11 +10,10 @@ on:
   pull_request:
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
   check:
+    permissions:
+      contents: read
     uses: Morrison-Lab/gha/.github/workflows/content-checks.yml@v3
     # with:
     #   config: '.github/content-checks.yml'   # where the config file is
