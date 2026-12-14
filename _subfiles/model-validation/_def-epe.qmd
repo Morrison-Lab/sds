@@ -4,7 +4,7 @@
 The **expected prediction error at $\predvar$**
 (**EPE**; also the **expected squared prediction error**, **ESPE**)
 of a [fitted model](#def-fitted-model) $\fitted = \fitmodf{\trainset}$
-is the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of its squared [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error)
+is the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of its [squared prediction error](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-squared-prediction-error)
 $\prederrif{*}{\fitted} = \predvalf{\newpredvar} - \newoutvar$
 at a [new observation](#def-new-observation) with $\newpredvar = \predvar$.
 The fitted model comes from a [fitting procedure](#def-fitting-procedure) $\fitproc$

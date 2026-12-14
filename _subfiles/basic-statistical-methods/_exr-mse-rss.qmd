@@ -14,7 +14,7 @@ and $\text{RSS}(\vparam)$ in terms of that sMSE.
 
 :::{#sol-mse-rss}
 
-First, each squared [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error)
+First, each [squared prediction error](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-squared-prediction-error)
 equals the squared residual at $\vparam$:
 
 $$
