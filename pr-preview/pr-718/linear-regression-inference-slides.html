@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-13 18:52:21 (PST)</p>
+  <p class="date">Last modified: 2026-12-13 20:06:57 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -933,18 +933,19 @@ T_j = \frac{\hat{\beta}_{j} - \beta_{j}}{{\mathop{\widehat{\operatorname{se}}}\n
 <!-- no-figure: the example's result is one coverage proportion, printed by the chunk -->
 <p>Simulate <span class="math inline">\(5000\)</span> <a href="./model-validation.html#def-data-set">data sets</a> of <span class="math inline">\(n = 30\)</span> <a href="https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-real-coordinate-space">points</a> from <span class="math inline">\(y = 1 + 2x + \varepsilon\)</span> with <span class="math inline">\(\varepsilon\sim {\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}\)</span>. For each, build the <span class="math inline">\(95\%\)</span> interval for the slope of <a href="#/def-coef-ci" class="quarto-xref">Definition&nbsp;3</a> and check whether it contains the true slope <span class="math inline">\(2\)</span>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="co"># Save and restore the random seed, so this example does not change later random output.</span></span>
-<span id="cb14-2"><a aria-label="2"></a>ci_old_seed <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">exists</span>(<span class="st">".Random.seed"</span>, <span class="fu">globalenv</span>())) <span class="fu">get</span>(<span class="st">".Random.seed"</span>, <span class="fu">globalenv</span>())</span>
-<span id="cb14-3"><a aria-label="3"></a><span class="fu">set.seed</span>(<span class="dv">571</span>)</span>
-<span id="cb14-4"><a aria-label="4"></a>ci_covered <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, {</span>
-<span id="cb14-5"><a aria-label="5"></a>  x <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">30</span>)</span>
-<span id="cb14-6"><a aria-label="6"></a>  y <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">30</span>)</span>
-<span id="cb14-7"><a aria-label="7"></a>  ci <span class="ot">&lt;-</span> <span class="fu">confint</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x))[<span class="st">"x"</span>, ]</span>
-<span id="cb14-8"><a aria-label="8"></a>  ci[<span class="dv">1</span>] <span class="sc">&lt;=</span> <span class="dv">2</span> <span class="sc">&amp;&amp;</span> <span class="dv">2</span> <span class="sc">&lt;=</span> ci[<span class="dv">2</span>]</span>
-<span id="cb14-9"><a aria-label="9"></a>})</span>
-<span id="cb14-10"><a aria-label="10"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.null</span>(ci_old_seed)) <span class="fu">assign</span>(<span class="st">".Random.seed"</span>, ci_old_seed, <span class="fu">globalenv</span>())</span>
-<span id="cb14-11"><a aria-label="11"></a><span class="fu">mean</span>(ci_covered)</span>
-<span id="cb14-12"><a aria-label="12"></a><span class="co">#&gt; [1] 0.9532</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="co"># with_seed() restores the random seed afterwards,</span></span>
+<span id="cb14-2"><a aria-label="2"></a><span class="co"># so this example does not change later random output.</span></span>
+<span id="cb14-3"><a aria-label="3"></a>ci_covered <span class="ot">&lt;-</span> <span class="dv">5000</span> <span class="sc">|&gt;</span></span>
+<span id="cb14-4"><a aria-label="4"></a>  <span class="fu">replicate</span>(<span class="at">expr =</span> {</span>
+<span id="cb14-5"><a aria-label="5"></a>    x <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">30</span>)</span>
+<span id="cb14-6"><a aria-label="6"></a>    y <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">30</span>)</span>
+<span id="cb14-7"><a aria-label="7"></a>    fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x)</span>
+<span id="cb14-8"><a aria-label="8"></a>    ci <span class="ot">&lt;-</span> <span class="fu">confint</span>(fit, <span class="st">"x"</span>)</span>
+<span id="cb14-9"><a aria-label="9"></a>    ci[<span class="dv">1</span>] <span class="sc">&lt;=</span> <span class="dv">2</span> <span class="sc">&amp;&amp;</span> <span class="dv">2</span> <span class="sc">&lt;=</span> ci[<span class="dv">2</span>]</span>
+<span id="cb14-10"><a aria-label="10"></a>  }) <span class="sc">|&gt;</span></span>
+<span id="cb14-11"><a aria-label="11"></a>  withr<span class="sc">::</span><span class="fu">with_seed</span>(<span class="at">seed =</span> <span class="dv">571</span>)</span>
+<span id="cb14-12"><a aria-label="12"></a><span class="fu">mean</span>(ci_covered)</span>
+<span id="cb14-13"><a aria-label="13"></a><span class="co">#&gt; [1] 0.9532</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The intervals contain the true slope in 95.3% of the data sets, close to the stated <span class="math inline">\(95\%\)</span>.</p>
@@ -1380,16 +1381,45 @@ F = \frac{(\text{TSS} - \text{RSS}) / p}{\text{RSS} / (n - p - 1)},
 </section><section class="slide level2"><div id="exm-prediction-variance" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (The variance of a prediction at a new input)</strong></span> Fit a line to the inputs <span class="math inline">\(x = 1, 2, 3, 4, 5\)</span> with noise variance <span class="math inline">\(\sigma^2 = 4\)</span>, and predict at <span class="math inline">\(x_0 = 3.5\)</span>, so <span class="math inline">\(\phi_0 = {[1, 3.5]}^{\top}\)</span>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>pv_Phi <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>)</span>
-<span id="cb23-2"><a aria-label="2"></a>pv_phi0 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">3.5</span>)</span>
-<span id="cb23-3"><a aria-label="3"></a>pv_sigma2 <span class="ot">&lt;-</span> <span class="dv">4</span></span>
-<span id="cb23-4"><a aria-label="4"></a>pv_h0 <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">t</span>(pv_phi0) <span class="sc">%*%</span> <span class="fu">solve</span>(<span class="fu">t</span>(pv_Phi) <span class="sc">%*%</span> pv_Phi) <span class="sc">%*%</span> pv_phi0)</span>
-<span id="cb23-5"><a aria-label="5"></a><span class="fu">c</span>(<span class="at">h0 =</span> pv_h0, <span class="at">var_prediction =</span> pv_sigma2 <span class="sc">*</span> pv_h0)</span>
-<span id="cb23-6"><a aria-label="6"></a><span class="co">#&gt;             h0 var_prediction </span></span>
-<span id="cb23-7"><a aria-label="7"></a><span class="co">#&gt;          0.225          0.900</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a><span class="co"># cbind() builds a design matrix here, not a data frame.</span></span>
+<span id="cb23-2"><a aria-label="2"></a>pv_design <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>) <span class="co"># nolint: undesirable_function_linter.</span></span>
+<span id="cb23-3"><a aria-label="3"></a>pv_phi0 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">3.5</span>)</span>
+<span id="cb23-4"><a aria-label="4"></a>pv_sigma2 <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb23-5"><a aria-label="5"></a>pv_h0 <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">t</span>(pv_phi0) <span class="sc">%*%</span> <span class="fu">solve</span>(<span class="fu">t</span>(pv_design) <span class="sc">%*%</span> pv_design) <span class="sc">%*%</span> pv_phi0)</span>
+<span id="cb23-6"><a aria-label="6"></a><span class="fu">c</span>(<span class="at">h0 =</span> pv_h0, <span class="at">var_prediction =</span> pv_sigma2 <span class="sc">*</span> pv_h0)</span>
+<span id="cb23-7"><a aria-label="7"></a><span class="co">#&gt;             h0 var_prediction </span></span>
+<span id="cb23-8"><a aria-label="8"></a><span class="co">#&gt;          0.225          0.900</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>By <a href="#/thm-prediction-variance" class="quarto-xref">Theorem&nbsp;4</a>, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\hat{y}_0\right)\mathclose{}} = 4 \times 0.225 = 0.9\)</span>. The variance is smallest at the center of the inputs, <span class="math inline">\(x_0 = 3\)</span>, and grows as <span class="math inline">\(x_0\)</span> moves away from it.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>pv_coef <span class="ot">&lt;-</span> pv_design <span class="sc">|&gt;</span></span>
+<span id="cb24-2"><a aria-label="2"></a>  <span class="fu">crossprod</span>() <span class="sc">|&gt;</span></span>
+<span id="cb24-3"><a aria-label="3"></a>  <span class="fu">solve</span>() <span class="sc">|&gt;</span></span>
+<span id="cb24-4"><a aria-label="4"></a>  <span class="fu">as.vector</span>()</span>
+<span id="cb24-5"><a aria-label="5"></a>pv_x0 <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">6</span>, <span class="at">length.out =</span> <span class="dv">121</span>)</span>
+<span id="cb24-6"><a aria-label="6"></a>pv_h <span class="ot">&lt;-</span> pv_coef[<span class="dv">1</span>] <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> pv_coef[<span class="dv">2</span>] <span class="sc">*</span> pv_x0 <span class="sc">+</span> pv_coef[<span class="dv">4</span>] <span class="sc">*</span> pv_x0<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb24-7"><a aria-label="7"></a>pv_curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x0 =</span> pv_x0, <span class="at">variance =</span> pv_sigma2 <span class="sc">*</span> pv_h)</span>
+<span id="cb24-8"><a aria-label="8"></a><span class="fu">attr</span>(pv_curve<span class="sc">$</span>x0, <span class="st">"label"</span>) <span class="ot">&lt;-</span> <span class="st">"New input"</span></span>
+<span id="cb24-9"><a aria-label="9"></a><span class="fu">attr</span>(pv_curve<span class="sc">$</span>variance, <span class="st">"label"</span>) <span class="ot">&lt;-</span> <span class="st">"Variance of the prediction"</span></span>
+<span id="cb24-10"><a aria-label="10"></a>pv_point <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x0 =</span> <span class="fl">3.5</span>, <span class="at">variance =</span> pv_sigma2 <span class="sc">*</span> pv_h0)</span>
+<span id="cb24-11"><a aria-label="11"></a>pv_curve <span class="sc">|&gt;</span></span>
+<span id="cb24-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb24-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x0, <span class="at">y =</span> variance) <span class="sc">+</span></span>
+<span id="cb24-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb24-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">3</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
+<span id="cb24-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> pv_point, <span class="at">size =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-prediction-variance" class="quarto-float quarto-figure quarto-figure-center" alt="A U-shaped curve of the variance of the prediction against the new input from 0 to 6. The curve is lowest, at 0.8, where the new input is 3, and rises to 4.4 at 0 and at 6. A dot sits on the curve at 3.5, slightly above the minimum, and a dotted vertical line marks the input 3.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-prediction-variance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The variance of the prediction as the new input moves, for the inputs 1 to 5 with noise variance 4. The dot marks the prediction at 3.5, and the dotted line marks the center of the inputs, 3.
+</figcaption><div aria-describedby="fig-prediction-variance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="linear-regression-inference_files/figure-html/fig-prediction-variance-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The variance of the prediction as the new input moves, for the inputs 1 to 5 with noise variance 4. The dot marks the prediction at 3.5, and the dotted line marks the center of the inputs, 3."><img data-src="linear-regression-inference_files/figure-html/fig-prediction-variance-1.png" alt="A U-shaped curve of the variance of the prediction against the new input from 0 to 6. The curve is lowest, at 0.8, where the new input is 3, and rises to 4.4 at 0 and at 6. A dot sits on the curve at 3.5, slightly above the minimum, and a dotted vertical line marks the input 3." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
 </div>
 </section><section class="slide level2"><div id="thm-prediction-error-variance" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5 (The variance of a least squares prediction error at a new input is the noise variance plus the variance of the prediction)</strong></span> In the setting of <a href="#/thm-prediction-variance" class="quarto-xref">Theorem&nbsp;4</a>, let <span class="math inline">\(y_0 = \phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \varepsilon_0\)</span>, where <span class="math inline">\(\varepsilon_0\)</span> has <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> <span class="math inline">\(0\)</span> and <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> <span class="math inline">\(\sigma^2\)</span> and is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> of the <a href="./model-validation.html#def-fitting-procedure">training</a> <a href="./model-validation.html#def-noise">noise</a>. Then</p>
@@ -1403,16 +1433,53 @@ F = \frac{(\text{TSS} - \text{RSS}) / p}{\text{RSS} / (n - p - 1)},
 </section><section class="slide level2"><div id="exm-prediction-error-variance" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (The variance of a prediction error)</strong></span> Continue <a href="#/exm-prediction-variance" class="quarto-xref">Example&nbsp;10</a>, with <span class="math inline">\(\sigma^2 = 4\)</span> and <span class="math inline">\(\phi_0 = {[1, 3.5]}^{\top}\)</span> for the inputs <span class="math inline">\(x = 1, \dots, 5\)</span>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>pe_Phi <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>)</span>
-<span id="cb24-2"><a aria-label="2"></a>pe_phi0 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">3.5</span>)</span>
-<span id="cb24-3"><a aria-label="3"></a>pe_sigma2 <span class="ot">&lt;-</span> <span class="dv">4</span></span>
-<span id="cb24-4"><a aria-label="4"></a>pe_h0 <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">t</span>(pe_phi0) <span class="sc">%*%</span> <span class="fu">solve</span>(<span class="fu">t</span>(pe_Phi) <span class="sc">%*%</span> pe_Phi) <span class="sc">%*%</span> pe_phi0)</span>
-<span id="cb24-5"><a aria-label="5"></a><span class="fu">c</span>(<span class="at">var_prediction =</span> pe_sigma2 <span class="sc">*</span> pe_h0, <span class="at">var_error =</span> pe_sigma2 <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> pe_h0))</span>
-<span id="cb24-6"><a aria-label="6"></a><span class="co">#&gt; var_prediction      var_error </span></span>
-<span id="cb24-7"><a aria-label="7"></a><span class="co">#&gt;            0.9            4.9</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a><span class="co"># cbind() builds a design matrix here, not a data frame.</span></span>
+<span id="cb25-2"><a aria-label="2"></a>pe_design <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>) <span class="co"># nolint: undesirable_function_linter.</span></span>
+<span id="cb25-3"><a aria-label="3"></a>pe_phi0 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="fl">3.5</span>)</span>
+<span id="cb25-4"><a aria-label="4"></a>pe_sigma2 <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb25-5"><a aria-label="5"></a>pe_h0 <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">t</span>(pe_phi0) <span class="sc">%*%</span> <span class="fu">solve</span>(<span class="fu">t</span>(pe_design) <span class="sc">%*%</span> pe_design) <span class="sc">%*%</span> pe_phi0)</span>
+<span id="cb25-6"><a aria-label="6"></a><span class="fu">c</span>(<span class="at">var_prediction =</span> pe_sigma2 <span class="sc">*</span> pe_h0, <span class="at">var_error =</span> pe_sigma2 <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> pe_h0))</span>
+<span id="cb25-7"><a aria-label="7"></a><span class="co">#&gt; var_prediction      var_error </span></span>
+<span id="cb25-8"><a aria-label="8"></a><span class="co">#&gt;            0.9            4.9</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>By <a href="#/thm-prediction-error-variance" class="quarto-xref">Theorem&nbsp;5</a>, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(y_0 - \hat{y}_0\right)\mathclose{}} = 4 \times (1 + 0.225) = 4.9\)</span>. Of this, <span class="math inline">\(4\)</span> is the new response’s own noise, which no amount of training data removes.</p>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>pe_coef <span class="ot">&lt;-</span> pe_design <span class="sc">|&gt;</span></span>
+<span id="cb26-2"><a aria-label="2"></a>  <span class="fu">crossprod</span>() <span class="sc">|&gt;</span></span>
+<span id="cb26-3"><a aria-label="3"></a>  <span class="fu">solve</span>() <span class="sc">|&gt;</span></span>
+<span id="cb26-4"><a aria-label="4"></a>  <span class="fu">as.vector</span>()</span>
+<span id="cb26-5"><a aria-label="5"></a>pe_x0 <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">6</span>, <span class="at">length.out =</span> <span class="dv">121</span>)</span>
+<span id="cb26-6"><a aria-label="6"></a>pe_h <span class="ot">&lt;-</span> pe_coef[<span class="dv">1</span>] <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> pe_coef[<span class="dv">2</span>] <span class="sc">*</span> pe_x0 <span class="sc">+</span> pe_coef[<span class="dv">4</span>] <span class="sc">*</span> pe_x0<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb26-7"><a aria-label="7"></a>pe_pred <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb26-8"><a aria-label="8"></a>  <span class="at">x0 =</span> pe_x0,</span>
+<span id="cb26-9"><a aria-label="9"></a>  <span class="at">quantity =</span> <span class="st">"prediction"</span>,</span>
+<span id="cb26-10"><a aria-label="10"></a>  <span class="at">variance =</span> pe_sigma2 <span class="sc">*</span> pe_h</span>
+<span id="cb26-11"><a aria-label="11"></a>)</span>
+<span id="cb26-12"><a aria-label="12"></a>pe_err <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb26-13"><a aria-label="13"></a>  <span class="at">x0 =</span> pe_x0,</span>
+<span id="cb26-14"><a aria-label="14"></a>  <span class="at">quantity =</span> <span class="st">"prediction error"</span>,</span>
+<span id="cb26-15"><a aria-label="15"></a>  <span class="at">variance =</span> pe_sigma2 <span class="sc">+</span> pe_sigma2 <span class="sc">*</span> pe_h</span>
+<span id="cb26-16"><a aria-label="16"></a>)</span>
+<span id="cb26-17"><a aria-label="17"></a>pe_curves <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(pe_pred, pe_err)</span>
+<span id="cb26-18"><a aria-label="18"></a><span class="fu">attr</span>(pe_curves<span class="sc">$</span>x0, <span class="st">"label"</span>) <span class="ot">&lt;-</span> <span class="st">"New input"</span></span>
+<span id="cb26-19"><a aria-label="19"></a><span class="fu">attr</span>(pe_curves<span class="sc">$</span>variance, <span class="st">"label"</span>) <span class="ot">&lt;-</span> <span class="st">"Variance"</span></span>
+<span id="cb26-20"><a aria-label="20"></a><span class="fu">attr</span>(pe_curves<span class="sc">$</span>quantity, <span class="st">"label"</span>) <span class="ot">&lt;-</span> <span class="st">"Variance of the"</span></span>
+<span id="cb26-21"><a aria-label="21"></a>pe_curves <span class="sc">|&gt;</span></span>
+<span id="cb26-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb26-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x0, <span class="at">y =</span> variance, <span class="at">linetype =</span> quantity) <span class="sc">+</span></span>
+<span id="cb26-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-prediction-error-variance" class="quarto-float quarto-figure quarto-figure-center" alt="Two U-shaped curves against the new input from 0 to 6. The solid curve, the variance of the prediction, is lowest at 0.8 where the new input is 3. The dashed curve, the variance of the prediction error, has the same shape shifted up by 4, so it is lowest at 4.8. The vertical gap between them is 4 at every input.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-prediction-error-variance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The variance of the prediction (solid) and of the prediction error (dashed) as the new input moves, for the inputs 1 to 5 with noise variance 4. The gap between the curves is always 4, the new response’s own noise.
+</figcaption><div aria-describedby="fig-prediction-error-variance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="linear-regression-inference_files/figure-html/fig-prediction-error-variance-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The variance of the prediction (solid) and of the prediction error (dashed) as the new input moves, for the inputs 1 to 5 with noise variance 4. The gap between the curves is always 4, the new response’s own noise."><img data-src="linear-regression-inference_files/figure-html/fig-prediction-error-variance-1.png" alt="Two U-shaped curves against the new input from 0 to 6. The solid curve, the variance of the prediction, is lowest at 0.8 where the new input is 3. The dashed curve, the variance of the prediction error, has the same shape shifted up by 4, so it is lowest at 4.8. The vertical gap between them is 4 at every input." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
 </div>
 </section><section class="slide level2"><div id="def-mean-confidence-interval" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Confidence interval for the mean response)</strong></span> The <span class="math inline">\(95\%\)</span> confidence interval for the mean response <span class="math inline">\(\phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> at a new input <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0\)</span> is</p>
@@ -1433,21 +1500,21 @@ F = \frac{(\text{TSS} - \text{RSS}) / p}{\text{RSS} / (n - p - 1)},
 <div class="tab-content">
 <div id="tabset-10-1">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a aria-label="1"></a><span class="co"># PtP_inv and sigma_simple come from the covariance example,</span></span>
-<span id="cb25-2"><a aria-label="2"></a><span class="co"># and t_crit from the t-distribution example, earlier in this chapter.</span></span>
-<span id="cb25-3"><a aria-label="3"></a>phi_0 <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">98</span>])</span>
-<span id="cb25-4"><a aria-label="4"></a>y_hat_0 <span class="op">=</span> phi_0 <span class="op">@</span> beta_simple</span>
-<span id="cb25-5"><a aria-label="5"></a>h_0 <span class="op">=</span> phi_0 <span class="op">@</span> PtP_inv <span class="op">@</span> phi_0</span>
-<span id="cb25-6"><a aria-label="6"></a>mean_ci <span class="op">=</span> y_hat_0 <span class="op">+</span> np.array([<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>]) <span class="op">*</span> t_crit <span class="op">*</span> sigma_simple <span class="op">*</span> np.sqrt(h_0)</span>
-<span id="cb25-7"><a aria-label="7"></a><span class="bu">print</span>(y_hat_0, mean_ci)</span>
-<span id="cb25-8"><a aria-label="8"></a><span class="co">#&gt; 24.467077152512417 [23.97307896 24.96107534]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a aria-label="1"></a><span class="co"># PtP_inv and sigma_simple come from the covariance example,</span></span>
+<span id="cb27-2"><a aria-label="2"></a><span class="co"># and t_crit from the t-distribution example, earlier in this chapter.</span></span>
+<span id="cb27-3"><a aria-label="3"></a>phi_0 <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">98</span>])</span>
+<span id="cb27-4"><a aria-label="4"></a>y_hat_0 <span class="op">=</span> phi_0 <span class="op">@</span> beta_simple</span>
+<span id="cb27-5"><a aria-label="5"></a>h_0 <span class="op">=</span> phi_0 <span class="op">@</span> PtP_inv <span class="op">@</span> phi_0</span>
+<span id="cb27-6"><a aria-label="6"></a>mean_ci <span class="op">=</span> y_hat_0 <span class="op">+</span> np.array([<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>]) <span class="op">*</span> t_crit <span class="op">*</span> sigma_simple <span class="op">*</span> np.sqrt(h_0)</span>
+<span id="cb27-7"><a aria-label="7"></a><span class="bu">print</span>(y_hat_0, mean_ci)</span>
+<span id="cb27-8"><a aria-label="8"></a><span class="co">#&gt; 24.467077152512417 [23.97307896 24.96107534]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div id="tabset-10-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a><span class="fu">predict</span>(fit_simple, tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">horsepower =</span> <span class="dv">98</span>), <span class="at">interval =</span> <span class="st">"confidence"</span>)</span>
-<span id="cb26-2"><a aria-label="2"></a><span class="co">#&gt;       fit     lwr     upr</span></span>
-<span id="cb26-3"><a aria-label="3"></a><span class="co">#&gt; 1 24.4671 23.9731 24.9611</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a><span class="fu">predict</span>(fit_simple, tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">horsepower =</span> <span class="dv">98</span>), <span class="at">interval =</span> <span class="st">"confidence"</span>)</span>
+<span id="cb28-2"><a aria-label="2"></a><span class="co">#&gt;       fit     lwr     upr</span></span>
+<span id="cb28-3"><a aria-label="3"></a><span class="co">#&gt; 1 24.4671 23.9731 24.9611</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1473,65 +1540,76 @@ F = \frac{(\text{TSS} - \text{RSS}) / p}{\text{RSS} / (n - p - 1)},
 <div class="tab-content">
 <div id="tabset-11-1">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a aria-label="1"></a>pred_int <span class="op">=</span> y_hat_0 <span class="op">+</span> np.array([<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>]) <span class="op">*</span> t_crit <span class="op">*</span> sigma_simple <span class="op">*</span> np.sqrt(<span class="dv">1</span> <span class="op">+</span> h_0)</span>
-<span id="cb27-2"><a aria-label="2"></a><span class="bu">print</span>(pred_int)</span>
-<span id="cb27-3"><a aria-label="3"></a><span class="co">#&gt; [14.80939607 34.12475823]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a aria-label="1"></a>pred_int <span class="op">=</span> y_hat_0 <span class="op">+</span> np.array([<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>]) <span class="op">*</span> t_crit <span class="op">*</span> sigma_simple <span class="op">*</span> np.sqrt(<span class="dv">1</span> <span class="op">+</span> h_0)</span>
+<span id="cb29-2"><a aria-label="2"></a><span class="bu">print</span>(pred_int)</span>
+<span id="cb29-3"><a aria-label="3"></a><span class="co">#&gt; [14.80939607 34.12475823]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div id="tabset-11-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>Code: the prediction interval at 98 horsepower from predict()</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>new_car <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">horsepower =</span> <span class="dv">98</span>)</span>
-<span id="cb28-2"><a aria-label="2"></a><span class="fu">predict</span>(fit_simple, new_car, <span class="at">interval =</span> <span class="st">"prediction"</span>)</span>
-<span id="cb28-3"><a aria-label="3"></a><span class="co">#&gt;       fit     lwr     upr</span></span>
-<span id="cb28-4"><a aria-label="4"></a><span class="co">#&gt; 1 24.4671 14.8094 34.1248</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Code: the prediction interval at 98 horsepower from predict()</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>new_car <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">horsepower =</span> <span class="dv">98</span>)</span>
+<span id="cb30-2"><a aria-label="2"></a><span class="fu">predict</span>(fit_simple, new_car, <span class="at">interval =</span> <span class="st">"prediction"</span>)</span>
+<span id="cb30-3"><a aria-label="3"></a><span class="co">#&gt;       fit     lwr     upr</span></span>
+<span id="cb30-4"><a aria-label="4"></a><span class="co">#&gt; 1 24.4671 14.8094 34.1248</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
 </div>
-<p><a href="#/fig-prediction-bands" class="quarto-xref">Figure&nbsp;1</a> draws the <a href="./inference.html#def-confidence-interval">confidence interval</a> and the <a href="#/def-regression-prediction-interval">prediction interval</a> at every horsepower from the smallest to the largest in the data:</p>
-<details class="code-fold"><summary>Code: plot the confidence and prediction bands</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a aria-label="1"></a><span class="co"># A function, so the plotting calls' return values are not printed.</span></span>
-<span id="cb29-2"><a aria-label="2"></a><span class="kw">def</span> plot_prediction_bands():</span>
-<span id="cb29-3"><a aria-label="3"></a>    grid <span class="op">=</span> np.linspace(horsepower.<span class="bu">min</span>(), horsepower.<span class="bu">max</span>(), <span class="dv">100</span>)</span>
-<span id="cb29-4"><a aria-label="4"></a>    Phi_grid <span class="op">=</span> np.column_stack([np.ones_like(grid), grid])</span>
-<span id="cb29-5"><a aria-label="5"></a>    fitted_grid <span class="op">=</span> Phi_grid <span class="op">@</span> beta_simple</span>
-<span id="cb29-6"><a aria-label="6"></a>    h_grid <span class="op">=</span> np.<span class="bu">sum</span>(Phi_grid <span class="op">@</span> PtP_inv <span class="op">*</span> Phi_grid, axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb29-7"><a aria-label="7"></a>    half_mean <span class="op">=</span> t_crit <span class="op">*</span> sigma_simple <span class="op">*</span> np.sqrt(h_grid)</span>
-<span id="cb29-8"><a aria-label="8"></a>    half_pred <span class="op">=</span> t_crit <span class="op">*</span> sigma_simple <span class="op">*</span> np.sqrt(<span class="dv">1</span> <span class="op">+</span> h_grid)</span>
-<span id="cb29-9"><a aria-label="9"></a>    fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb29-10"><a aria-label="10"></a>    ax.scatter(horsepower, y, s<span class="op">=</span><span class="dv">12</span>, alpha<span class="op">=</span><span class="fl">0.4</span>, color<span class="op">=</span><span class="st">"grey"</span>)<span class="op">;</span></span>
-<span id="cb29-11"><a aria-label="11"></a>    ax.plot(grid, fitted_grid, color<span class="op">=</span><span class="st">"C3"</span>, label<span class="op">=</span><span class="st">"Fitted line"</span>)<span class="op">;</span></span>
-<span id="cb29-12"><a aria-label="12"></a>    ax.fill_between(grid, fitted_grid <span class="op">-</span> half_mean, fitted_grid <span class="op">+</span> half_mean,</span>
-<span id="cb29-13"><a aria-label="13"></a>                    color<span class="op">=</span><span class="st">"C3"</span>, alpha<span class="op">=</span><span class="fl">0.3</span>, label<span class="op">=</span><span class="st">"95</span><span class="sc">% c</span><span class="st">onfidence band"</span>)<span class="op">;</span></span>
-<span id="cb29-14"><a aria-label="14"></a>    ax.plot(grid, fitted_grid <span class="op">-</span> half_pred, color<span class="op">=</span><span class="st">"C0"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>,</span>
-<span id="cb29-15"><a aria-label="15"></a>            label<span class="op">=</span><span class="st">"95% prediction band"</span>)<span class="op">;</span></span>
-<span id="cb29-16"><a aria-label="16"></a>    ax.plot(grid, fitted_grid <span class="op">+</span> half_pred, color<span class="op">=</span><span class="st">"C0"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)<span class="op">;</span></span>
-<span id="cb29-17"><a aria-label="17"></a>    ax.set_xlabel(<span class="st">"Horsepower"</span>)<span class="op">;</span></span>
-<span id="cb29-18"><a aria-label="18"></a>    ax.set_ylabel(<span class="st">"Miles per gallon"</span>)<span class="op">;</span></span>
-<span id="cb29-19"><a aria-label="19"></a>    fig.legend(loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncol<span class="op">=</span><span class="dv">3</span>)<span class="op">;</span></span>
-<span id="cb29-20"><a aria-label="20"></a>    plt.show()</span>
-<span id="cb29-21"><a aria-label="21"></a></span>
-<span id="cb29-22"><a aria-label="22"></a>plot_prediction_bands()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>Code: plot the confidence and prediction bands</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb30-2"><a aria-label="2"></a></span>
-<span id="cb30-3"><a aria-label="3"></a>grid <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">horsepower =</span> <span class="fu">seq</span>(<span class="fu">min</span>(auto<span class="sc">$</span>horsepower),</span>
-<span id="cb30-4"><a aria-label="4"></a>                                    <span class="fu">max</span>(auto<span class="sc">$</span>horsepower), <span class="at">length.out =</span> <span class="dv">100</span>))</span>
-<span id="cb30-5"><a aria-label="5"></a>band_mean <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit_simple, grid, <span class="at">interval =</span> <span class="st">"confidence"</span>)</span>
-<span id="cb30-6"><a aria-label="6"></a>band_pred <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit_simple, grid, <span class="at">interval =</span> <span class="st">"prediction"</span>)</span>
-<span id="cb30-7"><a aria-label="7"></a>bands <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(grid, <span class="at">fit =</span> band_mean[, <span class="st">"fit"</span>],</span>
-<span id="cb30-8"><a aria-label="8"></a>                    <span class="at">mean_lwr =</span> band_mean[, <span class="st">"lwr"</span>], <span class="at">mean_upr =</span> band_mean[, <span class="st">"upr"</span>],</span>
-<span id="cb30-9"><a aria-label="9"></a>                    <span class="at">pred_lwr =</span> band_pred[, <span class="st">"lwr"</span>], <span class="at">pred_upr =</span> band_pred[, <span class="st">"upr"</span>])</span>
-<span id="cb30-10"><a aria-label="10"></a><span class="fu">ggplot</span>(bands, <span class="fu">aes</span>(horsepower)) <span class="sc">+</span></span>
-<span id="cb30-11"><a aria-label="11"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> auto, <span class="fu">aes</span>(<span class="at">y =</span> mpg), <span class="at">colour =</span> <span class="st">"grey50"</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
-<span id="cb30-12"><a aria-label="12"></a>  <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> mean_lwr, <span class="at">ymax =</span> mean_upr),</span>
-<span id="cb30-13"><a aria-label="13"></a>              <span class="at">fill =</span> <span class="st">"firebrick"</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
-<span id="cb30-14"><a aria-label="14"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> fit), <span class="at">colour =</span> <span class="st">"firebrick"</span>) <span class="sc">+</span></span>
-<span id="cb30-15"><a aria-label="15"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> pred_lwr), <span class="at">colour =</span> <span class="st">"steelblue"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb30-16"><a aria-label="16"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> pred_upr), <span class="at">colour =</span> <span class="st">"steelblue"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb30-17"><a aria-label="17"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Horsepower"</span>, <span class="at">y =</span> <span class="st">"Miles per gallon"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="#/fig-prediction-bands" class="quarto-xref">Figure&nbsp;3</a> draws the <a href="./inference.html#def-confidence-interval">confidence interval</a> and the <a href="#/def-regression-prediction-interval">prediction interval</a> at every horsepower from the smallest to the largest in the data:</p>
+<details class="code-fold"><summary>Code: plot the confidence and prediction bands</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a aria-label="1"></a><span class="co"># A function, so the plotting calls' return values are not printed.</span></span>
+<span id="cb31-2"><a aria-label="2"></a><span class="kw">def</span> plot_prediction_bands():</span>
+<span id="cb31-3"><a aria-label="3"></a>    grid <span class="op">=</span> np.linspace(horsepower.<span class="bu">min</span>(), horsepower.<span class="bu">max</span>(), <span class="dv">100</span>)</span>
+<span id="cb31-4"><a aria-label="4"></a>    Phi_grid <span class="op">=</span> np.column_stack([np.ones_like(grid), grid])</span>
+<span id="cb31-5"><a aria-label="5"></a>    fitted_grid <span class="op">=</span> Phi_grid <span class="op">@</span> beta_simple</span>
+<span id="cb31-6"><a aria-label="6"></a>    h_grid <span class="op">=</span> np.<span class="bu">sum</span>(Phi_grid <span class="op">@</span> PtP_inv <span class="op">*</span> Phi_grid, axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb31-7"><a aria-label="7"></a>    half_mean <span class="op">=</span> t_crit <span class="op">*</span> sigma_simple <span class="op">*</span> np.sqrt(h_grid)</span>
+<span id="cb31-8"><a aria-label="8"></a>    half_pred <span class="op">=</span> t_crit <span class="op">*</span> sigma_simple <span class="op">*</span> np.sqrt(<span class="dv">1</span> <span class="op">+</span> h_grid)</span>
+<span id="cb31-9"><a aria-label="9"></a>    fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb31-10"><a aria-label="10"></a>    ax.scatter(horsepower, y, s<span class="op">=</span><span class="dv">12</span>, alpha<span class="op">=</span><span class="fl">0.4</span>, color<span class="op">=</span><span class="st">"grey"</span>)<span class="op">;</span></span>
+<span id="cb31-11"><a aria-label="11"></a>    ax.plot(grid, fitted_grid, color<span class="op">=</span><span class="st">"C3"</span>, label<span class="op">=</span><span class="st">"Fitted line"</span>)<span class="op">;</span></span>
+<span id="cb31-12"><a aria-label="12"></a>    ax.fill_between(grid, fitted_grid <span class="op">-</span> half_mean, fitted_grid <span class="op">+</span> half_mean,</span>
+<span id="cb31-13"><a aria-label="13"></a>                    color<span class="op">=</span><span class="st">"C3"</span>, alpha<span class="op">=</span><span class="fl">0.3</span>, label<span class="op">=</span><span class="st">"95</span><span class="sc">% c</span><span class="st">onfidence band"</span>)<span class="op">;</span></span>
+<span id="cb31-14"><a aria-label="14"></a>    ax.plot(grid, fitted_grid <span class="op">-</span> half_pred, color<span class="op">=</span><span class="st">"C0"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>,</span>
+<span id="cb31-15"><a aria-label="15"></a>            label<span class="op">=</span><span class="st">"95% prediction band"</span>)<span class="op">;</span></span>
+<span id="cb31-16"><a aria-label="16"></a>    ax.plot(grid, fitted_grid <span class="op">+</span> half_pred, color<span class="op">=</span><span class="st">"C0"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)<span class="op">;</span></span>
+<span id="cb31-17"><a aria-label="17"></a>    ax.set_xlabel(<span class="st">"Horsepower"</span>)<span class="op">;</span></span>
+<span id="cb31-18"><a aria-label="18"></a>    ax.set_ylabel(<span class="st">"Miles per gallon"</span>)<span class="op">;</span></span>
+<span id="cb31-19"><a aria-label="19"></a>    fig.legend(loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncol<span class="op">=</span><span class="dv">3</span>)<span class="op">;</span></span>
+<span id="cb31-20"><a aria-label="20"></a>    plt.show()</span>
+<span id="cb31-21"><a aria-label="21"></a></span>
+<span id="cb31-22"><a aria-label="22"></a>plot_prediction_bands()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>Code: plot the confidence and prediction bands</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb32-2"><a aria-label="2"></a></span>
+<span id="cb32-3"><a aria-label="3"></a>hp_min <span class="ot">&lt;-</span> <span class="fu">min</span>(auto<span class="sc">$</span>horsepower)</span>
+<span id="cb32-4"><a aria-label="4"></a>hp_max <span class="ot">&lt;-</span> <span class="fu">max</span>(auto<span class="sc">$</span>horsepower)</span>
+<span id="cb32-5"><a aria-label="5"></a>hp_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(hp_min, hp_max, <span class="at">length.out =</span> <span class="dv">100</span>)</span>
+<span id="cb32-6"><a aria-label="6"></a>grid <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">horsepower =</span> hp_grid)</span>
+<span id="cb32-7"><a aria-label="7"></a>band_mean <span class="ot">&lt;-</span> fit_simple <span class="sc">|&gt;</span></span>
+<span id="cb32-8"><a aria-label="8"></a>  <span class="fu">predict</span>(grid, <span class="at">interval =</span> <span class="st">"confidence"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb32-9"><a aria-label="9"></a>  tibble<span class="sc">::</span><span class="fu">as_tibble</span>()</span>
+<span id="cb32-10"><a aria-label="10"></a>band_pred <span class="ot">&lt;-</span> fit_simple <span class="sc">|&gt;</span></span>
+<span id="cb32-11"><a aria-label="11"></a>  <span class="fu">predict</span>(grid, <span class="at">interval =</span> <span class="st">"prediction"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb32-12"><a aria-label="12"></a>  tibble<span class="sc">::</span><span class="fu">as_tibble</span>()</span>
+<span id="cb32-13"><a aria-label="13"></a>bands <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb32-14"><a aria-label="14"></a>  grid,</span>
+<span id="cb32-15"><a aria-label="15"></a>  <span class="at">fit =</span> band_mean<span class="sc">$</span>fit,</span>
+<span id="cb32-16"><a aria-label="16"></a>  <span class="at">mean_lwr =</span> band_mean<span class="sc">$</span>lwr,</span>
+<span id="cb32-17"><a aria-label="17"></a>  <span class="at">mean_upr =</span> band_mean<span class="sc">$</span>upr,</span>
+<span id="cb32-18"><a aria-label="18"></a>  <span class="at">pred_lwr =</span> band_pred<span class="sc">$</span>lwr,</span>
+<span id="cb32-19"><a aria-label="19"></a>  <span class="at">pred_upr =</span> band_pred<span class="sc">$</span>upr</span>
+<span id="cb32-20"><a aria-label="20"></a>)</span>
+<span id="cb32-21"><a aria-label="21"></a><span class="fu">ggplot</span>(bands, <span class="fu">aes</span>(horsepower)) <span class="sc">+</span></span>
+<span id="cb32-22"><a aria-label="22"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> auto, <span class="fu">aes</span>(<span class="at">y =</span> mpg), <span class="at">colour =</span> <span class="st">"grey50"</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb32-23"><a aria-label="23"></a>  <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> mean_lwr, <span class="at">ymax =</span> mean_upr),</span>
+<span id="cb32-24"><a aria-label="24"></a>              <span class="at">fill =</span> <span class="st">"firebrick"</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb32-25"><a aria-label="25"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> fit), <span class="at">colour =</span> <span class="st">"firebrick"</span>) <span class="sc">+</span></span>
+<span id="cb32-26"><a aria-label="26"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> pred_lwr), <span class="at">colour =</span> <span class="st">"steelblue"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb32-27"><a aria-label="27"></a>  <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">y =</span> pred_upr), <span class="at">colour =</span> <span class="st">"steelblue"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb32-28"><a aria-label="28"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Horsepower"</span>, <span class="at">y =</span> <span class="st">"Miles per gallon"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-prediction-bands" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-prediction-bands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Fuel economy against horsepower for the Auto data, with the <a href="./correlation-regression.html#def-ols">least squares</a> line, its 95% <a href="./inference.html#def-confidence-interval">confidence</a> band for the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome">response</a>, and its 95% <a href="#/def-regression-prediction-interval">prediction</a> band.
+Figure&nbsp;3: Fuel economy against horsepower for the Auto data, with the <a href="./correlation-regression.html#def-ols">least squares</a> line, its 95% <a href="./inference.html#def-confidence-interval">confidence</a> band for the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome">response</a>, and its 95% <a href="#/def-regression-prediction-interval">prediction</a> band.
 </figcaption><div aria-describedby="fig-prediction-bands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="panel-tabset">
 <ul id="tabset-12" class="panel-tabset-tabby">
@@ -1543,7 +1621,7 @@ Figure&nbsp;1: Fuel economy against horsepower for the Auto data, with the <a hr
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="linear-regression-inference_files/figure-html/unnamed-chunk-26-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Fuel economy against horsepower for the Auto data, with the least squares line, its 95% confidence band for the mean response, and its 95% prediction band."><img data-src="linear-regression-inference_files/figure-html/unnamed-chunk-26-1.png" alt="Scatter plot of miles per gallon against horsepower for 392 cars with a downward fitted line. A narrow shaded band hugs the line; it is the confidence band. Two dashed curves sit about 10 miles per gallon above and below the line; they form the prediction band, and most of the points fall between them." width="576"></a></p>
+<figure><p><a href="linear-regression-inference_files/figure-html/unnamed-chunk-26-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Fuel economy against horsepower for the Auto data, with the least squares line, its 95% confidence band for the mean response, and its 95% prediction band."><img data-src="linear-regression-inference_files/figure-html/unnamed-chunk-26-1.png" alt="Scatter plot of miles per gallon against horsepower for 392 cars with a downward fitted line. A narrow shaded band hugs the line; it is the confidence band. Two dashed curves sit about 10 miles per gallon above and below the line; they form the prediction band, and most of the points fall between them." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -1553,7 +1631,7 @@ Figure&nbsp;1: Fuel economy against horsepower for the Auto data, with the <a hr
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="linear-regression-inference_files/figure-html/unnamed-chunk-27-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: Fuel economy against horsepower for the Auto data, with the least squares line, its 95% confidence band for the mean response, and its 95% prediction band."><img data-src="linear-regression-inference_files/figure-html/unnamed-chunk-27-3.png" alt="Scatter plot of miles per gallon against horsepower for 392 cars, drawn in R with ggplot2, with a downward fitted line, a narrow shaded confidence band around it, and wider dashed prediction-band curves that contain most of the points." width="672"></a></p>
+<figure><p><a href="linear-regression-inference_files/figure-html/unnamed-chunk-27-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;3: Fuel economy against horsepower for the Auto data, with the least squares line, its 95% confidence band for the mean response, and its 95% prediction band."><img data-src="linear-regression-inference_files/figure-html/unnamed-chunk-27-3.png" alt="Scatter plot of miles per gallon against horsepower for 392 cars, drawn in R with ggplot2, with a downward fitted line, a narrow shaded confidence band around it, and wider dashed prediction-band curves that contain most of the points. " width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1592,26 +1670,26 @@ t_{n-p^*}(0.975) \, \hat\sigma \sqrt{1 + h_{0}}.
 <div class="tab-content">
 <div id="tabset-13-1">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a aria-label="1"></a><span class="co"># Phi_simple, PtP_inv, sigma_simple and t_crit come from the examples earlier in this chapter.</span></span>
-<span id="cb31-2"><a aria-label="2"></a>h_cars <span class="op">=</span> np.<span class="bu">sum</span>(Phi_simple <span class="op">@</span> PtP_inv <span class="op">*</span> Phi_simple, axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb31-3"><a aria-label="3"></a>width_mean <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> t_crit <span class="op">*</span> sigma_simple <span class="op">*</span> np.sqrt(h_cars)</span>
-<span id="cb31-4"><a aria-label="4"></a>width_pred <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> t_crit <span class="op">*</span> sigma_simple <span class="op">*</span> np.sqrt(<span class="dv">1</span> <span class="op">+</span> h_cars)</span>
-<span id="cb31-5"><a aria-label="5"></a>ratio_cars <span class="op">=</span> width_pred <span class="op">/</span> width_mean</span>
-<span id="cb31-6"><a aria-label="6"></a><span class="bu">print</span>(np.<span class="bu">all</span>(width_pred <span class="op">&gt;</span> width_mean), ratio_cars.<span class="bu">min</span>(), ratio_cars.<span class="bu">max</span>())</span>
-<span id="cb31-7"><a aria-label="7"></a><span class="co">#&gt; True 5.883031030489702 19.82234421472044</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a aria-label="1"></a><span class="co"># Phi_simple, PtP_inv, sigma_simple and t_crit come from the examples earlier in this chapter.</span></span>
+<span id="cb33-2"><a aria-label="2"></a>h_cars <span class="op">=</span> np.<span class="bu">sum</span>(Phi_simple <span class="op">@</span> PtP_inv <span class="op">*</span> Phi_simple, axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb33-3"><a aria-label="3"></a>width_mean <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> t_crit <span class="op">*</span> sigma_simple <span class="op">*</span> np.sqrt(h_cars)</span>
+<span id="cb33-4"><a aria-label="4"></a>width_pred <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> t_crit <span class="op">*</span> sigma_simple <span class="op">*</span> np.sqrt(<span class="dv">1</span> <span class="op">+</span> h_cars)</span>
+<span id="cb33-5"><a aria-label="5"></a>ratio_cars <span class="op">=</span> width_pred <span class="op">/</span> width_mean</span>
+<span id="cb33-6"><a aria-label="6"></a><span class="bu">print</span>(np.<span class="bu">all</span>(width_pred <span class="op">&gt;</span> width_mean), ratio_cars.<span class="bu">min</span>(), ratio_cars.<span class="bu">max</span>())</span>
+<span id="cb33-7"><a aria-label="7"></a><span class="co">#&gt; True 5.883031030489702 19.82234421472044</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div id="tabset-13-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>conf_cars <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit_simple, auto, <span class="at">interval =</span> <span class="st">"confidence"</span>)</span>
-<span id="cb32-2"><a aria-label="2"></a>pred_cars <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit_simple, auto, <span class="at">interval =</span> <span class="st">"prediction"</span>)</span>
-<span id="cb32-3"><a aria-label="3"></a>width_conf <span class="ot">&lt;-</span> conf_cars[, <span class="st">"upr"</span>] <span class="sc">-</span> conf_cars[, <span class="st">"lwr"</span>]</span>
-<span id="cb32-4"><a aria-label="4"></a>width_pred <span class="ot">&lt;-</span> pred_cars[, <span class="st">"upr"</span>] <span class="sc">-</span> pred_cars[, <span class="st">"lwr"</span>]</span>
-<span id="cb32-5"><a aria-label="5"></a><span class="fu">c</span>(<span class="at">all_wider =</span> <span class="fu">all</span>(width_pred <span class="sc">&gt;</span> width_conf),</span>
-<span id="cb32-6"><a aria-label="6"></a>  <span class="at">min_ratio =</span> <span class="fu">min</span>(width_pred <span class="sc">/</span> width_conf),</span>
-<span id="cb32-7"><a aria-label="7"></a>  <span class="at">max_ratio =</span> <span class="fu">max</span>(width_pred <span class="sc">/</span> width_conf))</span>
-<span id="cb32-8"><a aria-label="8"></a><span class="co">#&gt; all_wider min_ratio max_ratio </span></span>
-<span id="cb32-9"><a aria-label="9"></a><span class="co">#&gt;   1.00000   5.88303  19.82234</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>conf_cars <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit_simple, auto, <span class="at">interval =</span> <span class="st">"confidence"</span>)</span>
+<span id="cb34-2"><a aria-label="2"></a>pred_cars <span class="ot">&lt;-</span> <span class="fu">predict</span>(fit_simple, auto, <span class="at">interval =</span> <span class="st">"prediction"</span>)</span>
+<span id="cb34-3"><a aria-label="3"></a>width_conf <span class="ot">&lt;-</span> conf_cars[, <span class="st">"upr"</span>] <span class="sc">-</span> conf_cars[, <span class="st">"lwr"</span>]</span>
+<span id="cb34-4"><a aria-label="4"></a>width_pred <span class="ot">&lt;-</span> pred_cars[, <span class="st">"upr"</span>] <span class="sc">-</span> pred_cars[, <span class="st">"lwr"</span>]</span>
+<span id="cb34-5"><a aria-label="5"></a><span class="fu">c</span>(<span class="at">all_wider =</span> <span class="fu">all</span>(width_pred <span class="sc">&gt;</span> width_conf),</span>
+<span id="cb34-6"><a aria-label="6"></a>  <span class="at">min_ratio =</span> <span class="fu">min</span>(width_pred <span class="sc">/</span> width_conf),</span>
+<span id="cb34-7"><a aria-label="7"></a>  <span class="at">max_ratio =</span> <span class="fu">max</span>(width_pred <span class="sc">/</span> width_conf))</span>
+<span id="cb34-8"><a aria-label="8"></a><span class="co">#&gt; all_wider min_ratio max_ratio </span></span>
+<span id="cb34-9"><a aria-label="9"></a><span class="co">#&gt;   1.00000   5.88303  19.82234</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
