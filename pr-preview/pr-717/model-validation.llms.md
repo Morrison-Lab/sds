@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-13 20:56:17 (PST)
+Last modified: 2026-12-13 21:51:59 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -2335,6 +2335,39 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > >
 > > Table 5: Degree with the smallest 4-fold cross-validated sRMSE in each of 5 random fold assignments
 >
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > mtcars_cv_long <-
+> >   mtcars_cv |>
+> >   tidyr::pivot_longer(
+> >     -repeat_id,
+> >     names_to = "degree",
+> >     names_prefix = "degree_",
+> >     values_to = "rmse"
+> >   ) |>
+> >   dplyr::mutate(
+> >     degree = as.integer(degree),
+> >     repeat_id = factor(repeat_id)
+> >   )
+> > attr(mtcars_cv_long$degree, "label") <- "Polynomial degree"
+> > attr(mtcars_cv_long$rmse, "label") <-
+> >   "Square root of the cross-validation estimate (mpg)"
+> > attr(mtcars_cv_long$repeat_id, "label") <- "Fold assignment"
+> >
+> > mtcars_cv_long |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = degree, y = rmse, colour = repeat_id) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_point()
+> > ```
+> >
+> > [![Line plot of the square root of the 4-fold cross-validation estimate, in mpg, against polynomial degree 1 to 4, with one line for each of 5 random fold assignments. The lines differ in level and shape, so the estimate for a degree depends on the fold assignment.](model-validation_files/figure-html/cv-mtcars-repeats-plot-1.png)](model-validation_files/figure-html/cv-mtcars-repeats-plot-1.png "Figure 9: Square root of the 4-fold cross-validation estimate against degree, one line for each of 5 random fold assignments")
+> >
+> > Figure 9: [Square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the 4-fold [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) against [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree), one line for each of 5 random [fold assignments](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment)
+>
 > Show code
 >
 > ``` downlit
@@ -2359,7 +2392,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > mtcars_cv_range
 > ```
 >
-> Each row of [Table 4](#tbl-cv-mtcars-repeats) holds, for each degree, the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) $\widehat{\operatorname{Err}}_{\text{CV}(4)}$ for one [fold assignment](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment). Across fold assignments, the estimate for one degree varied by as much as 0.32 mpg, but every assignment chose degree 2: the estimates moved, and the winner did not. A single run of $k$-fold cross-validation reports one of these rows, so a small difference between two models’ estimates may not survive a different split.
+> Each row of [Table 4](#tbl-cv-mtcars-repeats) holds, for each degree, the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) $\widehat{\operatorname{Err}}_{\text{CV}(4)}$ for one [fold assignment](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment). [Figure 9](#fig-cv-mtcars-repeats) plots the same [estimates](estimation.llms.md#def-estimate), one line per fold assignment. Across fold assignments, the estimate for one degree varied by as much as 0.32 mpg, but every assignment chose degree 2: the estimates moved, and the winner did not. A single run of $k$-fold cross-validation reports one of these rows, so a small difference between two models’ estimates may not survive a different split.
 
 # 7 Leave-one-out cross-validation
 
@@ -2671,9 +2704,9 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Ten-fold cross-validation estimate against polynomial degree from 1 to 10, with error bars of one fold-based standard error. A dashed horizontal line sits one fold-based standard error above the smallest estimate.](model-validation_files/figure-html/one-se-rule-plot-1.png)](model-validation_files/figure-html/one-se-rule-plot-1.png "Figure 9: 10-fold cross-validation estimates, with bars of one fold-based standard error (Equation 63). The dashed line is one fold-based standard error above the smallest estimate.")
+> > [![Ten-fold cross-validation estimate against polynomial degree from 1 to 10, with error bars of one fold-based standard error. A dashed horizontal line sits one fold-based standard error above the smallest estimate.](model-validation_files/figure-html/one-se-rule-plot-1.png)](model-validation_files/figure-html/one-se-rule-plot-1.png "Figure 10: 10-fold cross-validation estimates, with bars of one fold-based standard error (Equation 63). The dashed line is one fold-based standard error above the smallest estimate.")
 > >
-> > Figure 9: 10-fold cross-validation estimates, with bars of one [fold-based standard error](#def-cv-se) ([Equation 63](#eq-cv-se)). The dashed line is one fold-based standard error above the smallest estimate.
+> > Figure 10: 10-fold cross-validation estimates, with bars of one [fold-based standard error](#def-cv-se) ([Equation 63](#eq-cv-se)). The dashed line is one fold-based standard error above the smallest estimate.
 >
 > The smallest estimate is at degree 8. The lowest degree within one fold-based standard error of it is degree 3, which is the one-standard-error rule’s choice. The rule prefers the simpler model when the data cannot clearly tell it apart from the degree with the smallest estimate. Because the data are simulated, we can check both choices against the estimated generalization pRMSE of [Example 34](#exm-train-test-error-simulated) for each: 0.335 for degree 8 and 0.315 for degree 3.
 

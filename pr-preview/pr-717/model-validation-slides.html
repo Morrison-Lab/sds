@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-13 20:56:17 (PST)</p>
+  <p class="date">Last modified: 2026-12-13 21:51:59 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -2685,26 +2685,63 @@ Table&nbsp;5: Degree with the smallest 4-fold cross-validated sRMSE in each of 5
 </div>
 </figure>
 </div>
-<div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a>mtcars_cv_range <span class="ot">&lt;-</span></span>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a>mtcars_cv_long <span class="ot">&lt;-</span></span>
 <span id="cb38-2"><a aria-label="2"></a>  mtcars_cv <span class="sc">|&gt;</span></span>
-<span id="cb38-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(</span>
-<span id="cb38-4"><a aria-label="4"></a>    dplyr<span class="sc">::</span><span class="fu">across</span>(dplyr<span class="sc">::</span><span class="fu">starts_with</span>(<span class="st">"degree_"</span>), \(v) <span class="fu">diff</span>(<span class="fu">range</span>(v)))</span>
-<span id="cb38-5"><a aria-label="5"></a>  )</span>
-<span id="cb38-6"><a aria-label="6"></a>mtcars_chosen <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(mtcars_cv_best<span class="sc">$</span>degree))</span>
-<span id="cb38-7"><a aria-label="7"></a>mtcars_choice_text <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">length</span>(mtcars_chosen) <span class="sc">==</span> <span class="dv">1</span>) {</span>
-<span id="cb38-8"><a aria-label="8"></a>  <span class="fu">paste0</span>(</span>
-<span id="cb38-9"><a aria-label="9"></a>    <span class="st">"but every assignment chose degree "</span>, mtcars_chosen,</span>
-<span id="cb38-10"><a aria-label="10"></a>    <span class="st">": the estimates moved, and the winner did not"</span></span>
-<span id="cb38-11"><a aria-label="11"></a>  )</span>
-<span id="cb38-12"><a aria-label="12"></a>} <span class="cf">else</span> {</span>
-<span id="cb38-13"><a aria-label="13"></a>  <span class="fu">paste0</span>(</span>
-<span id="cb38-14"><a aria-label="14"></a>    <span class="st">"and the chosen degree was "</span>,</span>
-<span id="cb38-15"><a aria-label="15"></a>    knitr<span class="sc">::</span><span class="fu">combine_words</span>(mtcars_chosen, <span class="at">and =</span> <span class="st">" or "</span>),</span>
-<span id="cb38-16"><a aria-label="16"></a>    <span class="st">", depending on how the cars happened to be split"</span></span>
-<span id="cb38-17"><a aria-label="17"></a>  )</span>
-<span id="cb38-18"><a aria-label="18"></a>}</span>
-<span id="cb38-19"><a aria-label="19"></a>mtcars_cv_range</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb38-3"><a aria-label="3"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb38-4"><a aria-label="4"></a>    <span class="sc">-</span>repeat_id,</span>
+<span id="cb38-5"><a aria-label="5"></a>    <span class="at">names_to =</span> <span class="st">"degree"</span>,</span>
+<span id="cb38-6"><a aria-label="6"></a>    <span class="at">names_prefix =</span> <span class="st">"degree_"</span>,</span>
+<span id="cb38-7"><a aria-label="7"></a>    <span class="at">values_to =</span> <span class="st">"rmse"</span></span>
+<span id="cb38-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb38-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb38-10"><a aria-label="10"></a>    <span class="at">degree =</span> <span class="fu">as.integer</span>(degree),</span>
+<span id="cb38-11"><a aria-label="11"></a>    <span class="at">repeat_id =</span> <span class="fu">factor</span>(repeat_id)</span>
+<span id="cb38-12"><a aria-label="12"></a>  )</span>
+<span id="cb38-13"><a aria-label="13"></a><span class="fu">attr</span>(mtcars_cv_long<span class="sc">$</span>degree, <span class="st">"label"</span>) <span class="ot">&lt;-</span> <span class="st">"Polynomial degree"</span></span>
+<span id="cb38-14"><a aria-label="14"></a><span class="fu">attr</span>(mtcars_cv_long<span class="sc">$</span>rmse, <span class="st">"label"</span>) <span class="ot">&lt;-</span></span>
+<span id="cb38-15"><a aria-label="15"></a>  <span class="st">"Square root of the cross-validation estimate (mpg)"</span></span>
+<span id="cb38-16"><a aria-label="16"></a><span class="fu">attr</span>(mtcars_cv_long<span class="sc">$</span>repeat_id, <span class="st">"label"</span>) <span class="ot">&lt;-</span> <span class="st">"Fold assignment"</span></span>
+<span id="cb38-17"><a aria-label="17"></a></span>
+<span id="cb38-18"><a aria-label="18"></a>mtcars_cv_long <span class="sc">|&gt;</span></span>
+<span id="cb38-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb38-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> degree, <span class="at">y =</span> rmse, <span class="at">colour =</span> repeat_id) <span class="sc">+</span></span>
+<span id="cb38-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb38-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-cv-mtcars-repeats" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-cv-mtcars-repeats-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">Square root</a> of the 4-fold <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate">cross-validation estimate</a> against <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree">degree</a>, one line for each of 5 random <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment">fold assignments</a>
+</figcaption><div aria-describedby="fig-cv-mtcars-repeats-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="model-validation_files/figure-html/cv-mtcars-repeats-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;9: Square root of the 4-fold cross-validation estimate against degree, one line for each of 5 random fold assignments"><img data-src="model-validation_files/figure-html/cv-mtcars-repeats-plot-1.png" alt="Line plot of the square root of the 4-fold cross-validation estimate, in mpg, against polynomial degree 1 to 4, with one line for each of 5 random fold assignments. The lines differ in level and shape, so the estimate for a degree depends on the fold assignment." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<div class="cell">
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a>mtcars_cv_range <span class="ot">&lt;-</span></span>
+<span id="cb39-2"><a aria-label="2"></a>  mtcars_cv <span class="sc">|&gt;</span></span>
+<span id="cb39-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(</span>
+<span id="cb39-4"><a aria-label="4"></a>    dplyr<span class="sc">::</span><span class="fu">across</span>(dplyr<span class="sc">::</span><span class="fu">starts_with</span>(<span class="st">"degree_"</span>), \(v) <span class="fu">diff</span>(<span class="fu">range</span>(v)))</span>
+<span id="cb39-5"><a aria-label="5"></a>  )</span>
+<span id="cb39-6"><a aria-label="6"></a>mtcars_chosen <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(mtcars_cv_best<span class="sc">$</span>degree))</span>
+<span id="cb39-7"><a aria-label="7"></a>mtcars_choice_text <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">length</span>(mtcars_chosen) <span class="sc">==</span> <span class="dv">1</span>) {</span>
+<span id="cb39-8"><a aria-label="8"></a>  <span class="fu">paste0</span>(</span>
+<span id="cb39-9"><a aria-label="9"></a>    <span class="st">"but every assignment chose degree "</span>, mtcars_chosen,</span>
+<span id="cb39-10"><a aria-label="10"></a>    <span class="st">": the estimates moved, and the winner did not"</span></span>
+<span id="cb39-11"><a aria-label="11"></a>  )</span>
+<span id="cb39-12"><a aria-label="12"></a>} <span class="cf">else</span> {</span>
+<span id="cb39-13"><a aria-label="13"></a>  <span class="fu">paste0</span>(</span>
+<span id="cb39-14"><a aria-label="14"></a>    <span class="st">"and the chosen degree was "</span>,</span>
+<span id="cb39-15"><a aria-label="15"></a>    knitr<span class="sc">::</span><span class="fu">combine_words</span>(mtcars_chosen, <span class="at">and =</span> <span class="st">" or "</span>),</span>
+<span id="cb39-16"><a aria-label="16"></a>    <span class="st">", depending on how the cars happened to be split"</span></span>
+<span id="cb39-17"><a aria-label="17"></a>  )</span>
+<span id="cb39-18"><a aria-label="18"></a>}</span>
+<span id="cb39-19"><a aria-label="19"></a>mtcars_cv_range</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -2713,7 +2750,7 @@ Table&nbsp;5: Degree with the smallest 4-fold cross-validated sRMSE in each of 5
 </div>
 </div>
 </div>
-<p>Each row of <a href="#/tbl-cv-mtcars-repeats" class="quarto-xref">Table&nbsp;4</a> holds, for each degree, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> of the <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate">cross-validation estimate</a> <span class="math inline">\(\widehat{\operatorname{Err}}_{\text{CV}(4)}\)</span> for one <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment">fold assignment</a>. Across fold assignments, the estimate for one degree varied by as much as 0.32 mpg, but every assignment chose degree 2: the estimates moved, and the winner did not. A single run of <span class="math inline">\(k\)</span>-fold cross-validation reports one of these rows, so a small difference between two models’ estimates may not survive a different split.</p>
+<p>Each row of <a href="#/tbl-cv-mtcars-repeats" class="quarto-xref">Table&nbsp;4</a> holds, for each degree, the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> of the <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate">cross-validation estimate</a> <span class="math inline">\(\widehat{\operatorname{Err}}_{\text{CV}(4)}\)</span> for one <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment">fold assignment</a>. <a href="#/fig-cv-mtcars-repeats" class="quarto-xref">Figure&nbsp;9</a> plots the same <a href="./estimation.html#def-estimate">estimates</a>, one line per fold assignment. Across fold assignments, the estimate for one degree varied by as much as 0.32 mpg, but every assignment chose degree 2: the estimates moved, and the winner did not. A single run of <span class="math inline">\(k\)</span>-fold cross-validation reports one of these rows, so a small difference between two models’ estimates may not survive a different split.</p>
 </div>
 </section><section id="sec-loocv" class="slide level2" data-number="7"><h2>
 <span class="header-section-number">7</span> Leave-one-out cross-validation</h2>
@@ -2830,26 +2867,26 @@ and cv_mse(), from _exm-kfold-simulated.qmd.
 --><div id="exm-loocv-shortcut" class="theorem example">
 <p><span class="theorem-title"><strong>Example 41 (Leave-one-out cross-validation of the <code>mtcars</code> polynomials)</strong></span> This example computes <span class="math inline">\(\widehat{\operatorname{Err}}_{\text{CV}(32)}\)</span> for the four <code>mtcars</code> polynomials of <a href="#/exr-overfitting" class="quarto-xref">Exercise&nbsp;1</a> in two ways: by fitting each model 32 times, as in <a href="#/eq-loocv" class="quarto-xref">Equation&nbsp;55</a>, and by the single-fit formula of <a href="#/thm-loocv-shortcut" class="quarto-xref">Theorem&nbsp;8</a>, with the leverages from <code><a href="https://rdrr.io/r/stats/influence.measures.html">hatvalues()</a></code>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a>loocv_by_formula <span class="ot">&lt;-</span> <span class="cf">function</span>(formula, data) {</span>
-<span id="cb39-2"><a aria-label="2"></a>  fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(formula, <span class="at">data =</span> data)</span>
-<span id="cb39-3"><a aria-label="3"></a>  pred_error <span class="ot">&lt;-</span> <span class="fu">fitted</span>(fit) <span class="sc">-</span> stats<span class="sc">::</span><span class="fu">model.response</span>(<span class="fu">model.frame</span>(fit))</span>
-<span id="cb39-4"><a aria-label="4"></a>  <span class="fu">mean</span>((pred_error <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">hatvalues</span>(fit)))<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb39-5"><a aria-label="5"></a>}</span>
-<span id="cb39-6"><a aria-label="6"></a></span>
-<span id="cb39-7"><a aria-label="7"></a>mtcars_loocv <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">degree =</span> mtcars_degrees) <span class="sc">|&gt;</span></span>
-<span id="cb39-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb39-9"><a aria-label="9"></a>    <span class="at">refitting =</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(</span>
-<span id="cb39-10"><a aria-label="10"></a>      degree,</span>
-<span id="cb39-11"><a aria-label="11"></a>      \(d) <span class="fu">cv_mse</span>(mpg <span class="sc">~</span> <span class="fu">poly</span>(wt, d), mtcars, <span class="at">folds =</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(mtcars)))</span>
-<span id="cb39-12"><a aria-label="12"></a>    ),</span>
-<span id="cb39-13"><a aria-label="13"></a>    <span class="at">formula =</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(</span>
-<span id="cb39-14"><a aria-label="14"></a>      degree,</span>
-<span id="cb39-15"><a aria-label="15"></a>      \(d) <span class="fu">loocv_by_formula</span>(mpg <span class="sc">~</span> <span class="fu">poly</span>(wt, d), mtcars)</span>
-<span id="cb39-16"><a aria-label="16"></a>    ),</span>
-<span id="cb39-17"><a aria-label="17"></a>    <span class="at">loocv_rmse =</span> <span class="fu">sqrt</span>(formula)</span>
-<span id="cb39-18"><a aria-label="18"></a>  )</span>
-<span id="cb39-19"><a aria-label="19"></a></span>
-<span id="cb39-20"><a aria-label="20"></a>mtcars_loocv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a>loocv_by_formula <span class="ot">&lt;-</span> <span class="cf">function</span>(formula, data) {</span>
+<span id="cb40-2"><a aria-label="2"></a>  fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(formula, <span class="at">data =</span> data)</span>
+<span id="cb40-3"><a aria-label="3"></a>  pred_error <span class="ot">&lt;-</span> <span class="fu">fitted</span>(fit) <span class="sc">-</span> stats<span class="sc">::</span><span class="fu">model.response</span>(<span class="fu">model.frame</span>(fit))</span>
+<span id="cb40-4"><a aria-label="4"></a>  <span class="fu">mean</span>((pred_error <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">hatvalues</span>(fit)))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb40-5"><a aria-label="5"></a>}</span>
+<span id="cb40-6"><a aria-label="6"></a></span>
+<span id="cb40-7"><a aria-label="7"></a>mtcars_loocv <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">degree =</span> mtcars_degrees) <span class="sc">|&gt;</span></span>
+<span id="cb40-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb40-9"><a aria-label="9"></a>    <span class="at">refitting =</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(</span>
+<span id="cb40-10"><a aria-label="10"></a>      degree,</span>
+<span id="cb40-11"><a aria-label="11"></a>      \(d) <span class="fu">cv_mse</span>(mpg <span class="sc">~</span> <span class="fu">poly</span>(wt, d), mtcars, <span class="at">folds =</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(mtcars)))</span>
+<span id="cb40-12"><a aria-label="12"></a>    ),</span>
+<span id="cb40-13"><a aria-label="13"></a>    <span class="at">formula =</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(</span>
+<span id="cb40-14"><a aria-label="14"></a>      degree,</span>
+<span id="cb40-15"><a aria-label="15"></a>      \(d) <span class="fu">loocv_by_formula</span>(mpg <span class="sc">~</span> <span class="fu">poly</span>(wt, d), mtcars)</span>
+<span id="cb40-16"><a aria-label="16"></a>    ),</span>
+<span id="cb40-17"><a aria-label="17"></a>    <span class="at">loocv_rmse =</span> <span class="fu">sqrt</span>(formula)</span>
+<span id="cb40-18"><a aria-label="18"></a>  )</span>
+<span id="cb40-19"><a aria-label="19"></a></span>
+<span id="cb40-20"><a aria-label="20"></a>mtcars_loocv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -2859,12 +2896,12 @@ and cv_mse(), from _exm-kfold-simulated.qmd.
 </div>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-label="1"></a>loocv_max_diff <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">abs</span>(mtcars_loocv<span class="sc">$</span>refitting <span class="sc">-</span> mtcars_loocv<span class="sc">$</span>formula))</span>
-<span id="cb40-2"><a aria-label="2"></a>mtcars_best_loocv <span class="ot">&lt;-</span></span>
-<span id="cb40-3"><a aria-label="3"></a>  mtcars_loocv<span class="sc">$</span>degree[<span class="fu">which.min</span>(mtcars_loocv<span class="sc">$</span>formula)]</span>
-<span id="cb40-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">max_difference =</span> loocv_max_diff, <span class="at">best_degree =</span> mtcars_best_loocv)</span>
-<span id="cb40-5"><a aria-label="5"></a><span class="co">#&gt; max_difference    best_degree </span></span>
-<span id="cb40-6"><a aria-label="6"></a><span class="co">#&gt;    1.06581e-14    2.00000e+00</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a>loocv_max_diff <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">abs</span>(mtcars_loocv<span class="sc">$</span>refitting <span class="sc">-</span> mtcars_loocv<span class="sc">$</span>formula))</span>
+<span id="cb41-2"><a aria-label="2"></a>mtcars_best_loocv <span class="ot">&lt;-</span></span>
+<span id="cb41-3"><a aria-label="3"></a>  mtcars_loocv<span class="sc">$</span>degree[<span class="fu">which.min</span>(mtcars_loocv<span class="sc">$</span>formula)]</span>
+<span id="cb41-4"><a aria-label="4"></a><span class="fu">c</span>(<span class="at">max_difference =</span> loocv_max_diff, <span class="at">best_degree =</span> mtcars_best_loocv)</span>
+<span id="cb41-5"><a aria-label="5"></a><span class="co">#&gt; max_difference    best_degree </span></span>
+<span id="cb41-6"><a aria-label="6"></a><span class="co">#&gt;    1.06581e-14    2.00000e+00</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The two columns differ by at most 1.1e-14, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random (<a href="#/lem-loocv-not-random" class="quarto-xref">Lemma&nbsp;1</a>), rerunning it always gives the same choice.</p>
@@ -2974,30 +3011,30 @@ from _exm-train-test-error-simulated.qmd.
 --><div id="exm-one-se-rule" class="theorem example">
 <p><span class="theorem-title"><strong>Example 43 (The one-standard-error rule for the simulated polynomials)</strong></span> This example applies 10-fold cross-validation to the simulated training set of <a href="#/exm-train-test-error-simulated" class="quarto-xref">Example&nbsp;34</a>, records the sMSE in each fold, and applies <a href="#/def-one-se-rule" class="quarto-xref">Definition&nbsp;65</a> to the ten degrees.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">10</span>)</span>
-<span id="cb41-2"><a aria-label="2"></a>sim_folds_ten <span class="ot">&lt;-</span> <span class="fu">assign_folds</span>(<span class="fu">nrow</span>(sim_train), <span class="at">k =</span> <span class="dv">10</span>)</span>
-<span id="cb41-3"><a aria-label="3"></a></span>
-<span id="cb41-4"><a aria-label="4"></a>sim_cv_ten <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">degree =</span> sim_degrees) <span class="sc">|&gt;</span></span>
-<span id="cb41-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb41-6"><a aria-label="6"></a>    <span class="at">fold_mse =</span> purrr<span class="sc">::</span><span class="fu">map</span>(</span>
-<span id="cb41-7"><a aria-label="7"></a>      degree,</span>
-<span id="cb41-8"><a aria-label="8"></a>      \(d) {</span>
-<span id="cb41-9"><a aria-label="9"></a>        sq_errors <span class="ot">&lt;-</span> <span class="fu">cv_squared_errors</span>(y <span class="sc">~</span> <span class="fu">poly</span>(x, d), sim_train, sim_folds_ten)</span>
-<span id="cb41-10"><a aria-label="10"></a>        <span class="fu">as.numeric</span>(<span class="fu">tapply</span>(sq_errors, sim_folds_ten, mean))</span>
-<span id="cb41-11"><a aria-label="11"></a>      }</span>
-<span id="cb41-12"><a aria-label="12"></a>    ),</span>
-<span id="cb41-13"><a aria-label="13"></a>    <span class="at">cv =</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(fold_mse, mean),</span>
-<span id="cb41-14"><a aria-label="14"></a>    <span class="at">se =</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(fold_mse, \(v) <span class="fu">sd</span>(v) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(v)))</span>
-<span id="cb41-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb41-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="sc">-</span>fold_mse)</span>
-<span id="cb41-17"><a aria-label="17"></a></span>
-<span id="cb41-18"><a aria-label="18"></a>sim_min <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">slice_min</span>(sim_cv_ten, cv, <span class="at">n =</span> <span class="dv">1</span>)</span>
-<span id="cb41-19"><a aria-label="19"></a>sim_one_se <span class="ot">&lt;-</span></span>
-<span id="cb41-20"><a aria-label="20"></a>  sim_cv_ten <span class="sc">|&gt;</span></span>
-<span id="cb41-21"><a aria-label="21"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(cv <span class="sc">&lt;=</span> sim_min<span class="sc">$</span>cv <span class="sc">+</span> sim_min<span class="sc">$</span>se) <span class="sc">|&gt;</span></span>
-<span id="cb41-22"><a aria-label="22"></a>  dplyr<span class="sc">::</span><span class="fu">slice_min</span>(degree, <span class="at">n =</span> <span class="dv">1</span>)</span>
-<span id="cb41-23"><a aria-label="23"></a></span>
-<span id="cb41-24"><a aria-label="24"></a>sim_cv_ten</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">10</span>)</span>
+<span id="cb42-2"><a aria-label="2"></a>sim_folds_ten <span class="ot">&lt;-</span> <span class="fu">assign_folds</span>(<span class="fu">nrow</span>(sim_train), <span class="at">k =</span> <span class="dv">10</span>)</span>
+<span id="cb42-3"><a aria-label="3"></a></span>
+<span id="cb42-4"><a aria-label="4"></a>sim_cv_ten <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">degree =</span> sim_degrees) <span class="sc">|&gt;</span></span>
+<span id="cb42-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb42-6"><a aria-label="6"></a>    <span class="at">fold_mse =</span> purrr<span class="sc">::</span><span class="fu">map</span>(</span>
+<span id="cb42-7"><a aria-label="7"></a>      degree,</span>
+<span id="cb42-8"><a aria-label="8"></a>      \(d) {</span>
+<span id="cb42-9"><a aria-label="9"></a>        sq_errors <span class="ot">&lt;-</span> <span class="fu">cv_squared_errors</span>(y <span class="sc">~</span> <span class="fu">poly</span>(x, d), sim_train, sim_folds_ten)</span>
+<span id="cb42-10"><a aria-label="10"></a>        <span class="fu">as.numeric</span>(<span class="fu">tapply</span>(sq_errors, sim_folds_ten, mean))</span>
+<span id="cb42-11"><a aria-label="11"></a>      }</span>
+<span id="cb42-12"><a aria-label="12"></a>    ),</span>
+<span id="cb42-13"><a aria-label="13"></a>    <span class="at">cv =</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(fold_mse, mean),</span>
+<span id="cb42-14"><a aria-label="14"></a>    <span class="at">se =</span> purrr<span class="sc">::</span><span class="fu">map_dbl</span>(fold_mse, \(v) <span class="fu">sd</span>(v) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(v)))</span>
+<span id="cb42-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb42-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="sc">-</span>fold_mse)</span>
+<span id="cb42-17"><a aria-label="17"></a></span>
+<span id="cb42-18"><a aria-label="18"></a>sim_min <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">slice_min</span>(sim_cv_ten, cv, <span class="at">n =</span> <span class="dv">1</span>)</span>
+<span id="cb42-19"><a aria-label="19"></a>sim_one_se <span class="ot">&lt;-</span></span>
+<span id="cb42-20"><a aria-label="20"></a>  sim_cv_ten <span class="sc">|&gt;</span></span>
+<span id="cb42-21"><a aria-label="21"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(cv <span class="sc">&lt;=</span> sim_min<span class="sc">$</span>cv <span class="sc">+</span> sim_min<span class="sc">$</span>se) <span class="sc">|&gt;</span></span>
+<span id="cb42-22"><a aria-label="22"></a>  dplyr<span class="sc">::</span><span class="fu">slice_min</span>(degree, <span class="at">n =</span> <span class="dv">1</span>)</span>
+<span id="cb42-23"><a aria-label="23"></a></span>
+<span id="cb42-24"><a aria-label="24"></a>sim_cv_ten</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -3007,32 +3044,32 @@ from _exm-train-test-error-simulated.qmd.
 </div>
 </div>
 <p>With 30 observations and 10 folds, each fold holds 3 observations, so all ten folds have equal size and <code>cv</code> is the <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate">cross-validation estimate</a> <span class="math inline">\(\widehat{\operatorname{Err}}_{\text{CV}(10)}\)</span>.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-label="1"></a>sim_cv_ten <span class="sc">|&gt;</span></span>
-<span id="cb42-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(degree, cv)) <span class="sc">+</span></span>
-<span id="cb42-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
-<span id="cb42-4"><a aria-label="4"></a>    <span class="at">yintercept =</span> sim_min<span class="sc">$</span>cv <span class="sc">+</span> sim_min<span class="sc">$</span>se,</span>
-<span id="cb42-5"><a aria-label="5"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
-<span id="cb42-6"><a aria-label="6"></a>  ) <span class="sc">+</span></span>
-<span id="cb42-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_errorbar</span>(</span>
-<span id="cb42-8"><a aria-label="8"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">ymin =</span> cv <span class="sc">-</span> se, <span class="at">ymax =</span> cv <span class="sc">+</span> se),</span>
-<span id="cb42-9"><a aria-label="9"></a>    <span class="at">width =</span> <span class="fl">0.2</span></span>
-<span id="cb42-10"><a aria-label="10"></a>  ) <span class="sc">+</span></span>
-<span id="cb42-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb42-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> sim_degrees) <span class="sc">+</span></span>
-<span id="cb42-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
-<span id="cb42-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
-<span id="cb42-15"><a aria-label="15"></a>    <span class="at">x =</span> <span class="st">"polynomial degree"</span>,</span>
-<span id="cb42-16"><a aria-label="16"></a>    <span class="at">y =</span> <span class="st">"10-fold CV estimate (log scale)"</span></span>
-<span id="cb42-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
-<span id="cb42-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a>sim_cv_ten <span class="sc">|&gt;</span></span>
+<span id="cb43-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(degree, cv)) <span class="sc">+</span></span>
+<span id="cb43-3"><a aria-label="3"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb43-4"><a aria-label="4"></a>    <span class="at">yintercept =</span> sim_min<span class="sc">$</span>cv <span class="sc">+</span> sim_min<span class="sc">$</span>se,</span>
+<span id="cb43-5"><a aria-label="5"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb43-6"><a aria-label="6"></a>  ) <span class="sc">+</span></span>
+<span id="cb43-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_errorbar</span>(</span>
+<span id="cb43-8"><a aria-label="8"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">ymin =</span> cv <span class="sc">-</span> se, <span class="at">ymax =</span> cv <span class="sc">+</span> se),</span>
+<span id="cb43-9"><a aria-label="9"></a>    <span class="at">width =</span> <span class="fl">0.2</span></span>
+<span id="cb43-10"><a aria-label="10"></a>  ) <span class="sc">+</span></span>
+<span id="cb43-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb43-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> sim_degrees) <span class="sc">+</span></span>
+<span id="cb43-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_log10</span>() <span class="sc">+</span></span>
+<span id="cb43-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(</span>
+<span id="cb43-15"><a aria-label="15"></a>    <span class="at">x =</span> <span class="st">"polynomial degree"</span>,</span>
+<span id="cb43-16"><a aria-label="16"></a>    <span class="at">y =</span> <span class="st">"10-fold CV estimate (log scale)"</span></span>
+<span id="cb43-17"><a aria-label="17"></a>  ) <span class="sc">+</span></span>
+<span id="cb43-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-one-se-rule" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-one-se-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: 10-fold cross-validation estimates, with bars of one <a href="#/def-cv-se">fold-based standard error</a> (<a href="#/eq-cv-se" class="quarto-xref">Equation&nbsp;63</a>). The dashed line is one fold-based standard error above the smallest estimate.
+Figure&nbsp;10: 10-fold cross-validation estimates, with bars of one <a href="#/def-cv-se">fold-based standard error</a> (<a href="#/eq-cv-se" class="quarto-xref">Equation&nbsp;63</a>). The dashed line is one fold-based standard error above the smallest estimate.
 </figcaption><div aria-describedby="fig-one-se-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="model-validation_files/figure-html/one-se-rule-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;9: 10-fold cross-validation estimates, with bars of one fold-based standard error (Equation&nbsp;63). The dashed line is one fold-based standard error above the smallest estimate."><img data-src="model-validation_files/figure-html/one-se-rule-plot-1.png" alt="Ten-fold cross-validation estimate against polynomial degree from 1 to 10, with error bars of one fold-based standard error. A dashed horizontal line sits one fold-based standard error above the smallest estimate." width="672"></a></p>
+<figure><p><a href="model-validation_files/figure-html/one-se-rule-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;10: 10-fold cross-validation estimates, with bars of one fold-based standard error (Equation&nbsp;63). The dashed line is one fold-based standard error above the smallest estimate."><img data-src="model-validation_files/figure-html/one-se-rule-plot-1.png" alt="Ten-fold cross-validation estimate against polynomial degree from 1 to 10, with error bars of one fold-based standard error. A dashed horizontal line sits one fold-based standard error above the smallest estimate." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -3059,29 +3096,29 @@ so it renders before them.
 --><div id="exm-adjusted-r-squared" class="theorem example">
 <p><span class="theorem-title"><strong>Example 44 (Adjusted coefficient of determination of nested <code>mtcars</code> models)</strong></span> The <code>mtcars</code> <a href="#/def-data-set">data set</a> has the fuel economy <code>mpg</code> of 32 cars from the 1974 <em>Motor Trend</em> magazine. This example fits four <a href="./correlation-regression.html#def-nested-regression-models">nested</a> linear models of <code>mpg</code>, each adding one predictor to the one before, and computes <a href="#/def-adjusted-r-squared" class="quarto-xref">Definition&nbsp;66</a> from its formula.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a>mtcars_formulas <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb43-2"><a aria-label="2"></a>  mpg <span class="sc">~</span> wt,</span>
-<span id="cb43-3"><a aria-label="3"></a>  mpg <span class="sc">~</span> wt <span class="sc">+</span> hp,</span>
-<span id="cb43-4"><a aria-label="4"></a>  mpg <span class="sc">~</span> wt <span class="sc">+</span> hp <span class="sc">+</span> qsec,</span>
-<span id="cb43-5"><a aria-label="5"></a>  mpg <span class="sc">~</span> wt <span class="sc">+</span> hp <span class="sc">+</span> qsec <span class="sc">+</span> drat</span>
-<span id="cb43-6"><a aria-label="6"></a>)</span>
-<span id="cb43-7"><a aria-label="7"></a>mtcars_fits <span class="ot">&lt;-</span> <span class="fu">lapply</span>(mtcars_formulas, lm, <span class="at">data =</span> mtcars)</span>
-<span id="cb43-8"><a aria-label="8"></a>mtcars_full_sigma2 <span class="ot">&lt;-</span> <span class="fu">summary</span>(mtcars_fits[[<span class="dv">4</span>]])<span class="sc">$</span>sigma<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb43-9"><a aria-label="9"></a></span>
-<span id="cb43-10"><a aria-label="10"></a>mtcars_tss <span class="ot">&lt;-</span> <span class="fu">sum</span>((mtcars<span class="sc">$</span>mpg <span class="sc">-</span> <span class="fu">mean</span>(mtcars<span class="sc">$</span>mpg))<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb43-11"><a aria-label="11"></a>mtcars_criteria <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb43-12"><a aria-label="12"></a>  <span class="at">predictors =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
-<span id="cb43-13"><a aria-label="13"></a>  <span class="at">r_squared =</span> <span class="fu">vapply</span>(mtcars_fits, \(f) <span class="fu">summary</span>(f)<span class="sc">$</span>r.squared, <span class="fu">numeric</span>(<span class="dv">1</span>)),</span>
-<span id="cb43-14"><a aria-label="14"></a>  <span class="at">adj_r_squared =</span> <span class="fu">vapply</span>(</span>
-<span id="cb43-15"><a aria-label="15"></a>    mtcars_fits,</span>
-<span id="cb43-16"><a aria-label="16"></a>    \(f) {</span>
-<span id="cb43-17"><a aria-label="17"></a>      df <span class="ot">&lt;-</span> <span class="fu">nrow</span>(mtcars) <span class="sc">-</span> <span class="fu">length</span>(<span class="fu">coef</span>(f))</span>
-<span id="cb43-18"><a aria-label="18"></a>      <span class="dv">1</span> <span class="sc">-</span> (<span class="fu">sum</span>(<span class="fu">resid</span>(f)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> df) <span class="sc">/</span> (mtcars_tss <span class="sc">/</span> (<span class="fu">nrow</span>(mtcars) <span class="sc">-</span> <span class="dv">1</span>))</span>
-<span id="cb43-19"><a aria-label="19"></a>    },</span>
-<span id="cb43-20"><a aria-label="20"></a>    <span class="fu">numeric</span>(<span class="dv">1</span>)</span>
-<span id="cb43-21"><a aria-label="21"></a>  )</span>
-<span id="cb43-22"><a aria-label="22"></a>)</span>
-<span id="cb43-23"><a aria-label="23"></a>mtcars_criteria</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>mtcars_formulas <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb44-2"><a aria-label="2"></a>  mpg <span class="sc">~</span> wt,</span>
+<span id="cb44-3"><a aria-label="3"></a>  mpg <span class="sc">~</span> wt <span class="sc">+</span> hp,</span>
+<span id="cb44-4"><a aria-label="4"></a>  mpg <span class="sc">~</span> wt <span class="sc">+</span> hp <span class="sc">+</span> qsec,</span>
+<span id="cb44-5"><a aria-label="5"></a>  mpg <span class="sc">~</span> wt <span class="sc">+</span> hp <span class="sc">+</span> qsec <span class="sc">+</span> drat</span>
+<span id="cb44-6"><a aria-label="6"></a>)</span>
+<span id="cb44-7"><a aria-label="7"></a>mtcars_fits <span class="ot">&lt;-</span> <span class="fu">lapply</span>(mtcars_formulas, lm, <span class="at">data =</span> mtcars)</span>
+<span id="cb44-8"><a aria-label="8"></a>mtcars_full_sigma2 <span class="ot">&lt;-</span> <span class="fu">summary</span>(mtcars_fits[[<span class="dv">4</span>]])<span class="sc">$</span>sigma<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb44-9"><a aria-label="9"></a></span>
+<span id="cb44-10"><a aria-label="10"></a>mtcars_tss <span class="ot">&lt;-</span> <span class="fu">sum</span>((mtcars<span class="sc">$</span>mpg <span class="sc">-</span> <span class="fu">mean</span>(mtcars<span class="sc">$</span>mpg))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb44-11"><a aria-label="11"></a>mtcars_criteria <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb44-12"><a aria-label="12"></a>  <span class="at">predictors =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
+<span id="cb44-13"><a aria-label="13"></a>  <span class="at">r_squared =</span> <span class="fu">vapply</span>(mtcars_fits, \(f) <span class="fu">summary</span>(f)<span class="sc">$</span>r.squared, <span class="fu">numeric</span>(<span class="dv">1</span>)),</span>
+<span id="cb44-14"><a aria-label="14"></a>  <span class="at">adj_r_squared =</span> <span class="fu">vapply</span>(</span>
+<span id="cb44-15"><a aria-label="15"></a>    mtcars_fits,</span>
+<span id="cb44-16"><a aria-label="16"></a>    \(f) {</span>
+<span id="cb44-17"><a aria-label="17"></a>      df <span class="ot">&lt;-</span> <span class="fu">nrow</span>(mtcars) <span class="sc">-</span> <span class="fu">length</span>(<span class="fu">coef</span>(f))</span>
+<span id="cb44-18"><a aria-label="18"></a>      <span class="dv">1</span> <span class="sc">-</span> (<span class="fu">sum</span>(<span class="fu">resid</span>(f)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> df) <span class="sc">/</span> (mtcars_tss <span class="sc">/</span> (<span class="fu">nrow</span>(mtcars) <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb44-19"><a aria-label="19"></a>    },</span>
+<span id="cb44-20"><a aria-label="20"></a>    <span class="fu">numeric</span>(<span class="dv">1</span>)</span>
+<span id="cb44-21"><a aria-label="21"></a>  )</span>
+<span id="cb44-22"><a aria-label="22"></a>)</span>
+<span id="cb44-23"><a aria-label="23"></a>mtcars_criteria</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -3106,15 +3143,15 @@ from _exm-adjusted-r-squared.qmd, so it renders after that one.
 --><div id="exm-mallows-cp" class="theorem example">
 <p><span class="theorem-title"><strong>Example 45 (Mallows’ <span class="math inline">\(C_p\)</span> of nested <code>mtcars</code> models)</strong></span> This example computes <a href="#/def-mallows-cp" class="quarto-xref">Definition&nbsp;67</a> for the four models of <a href="#/exm-adjusted-r-squared" class="quarto-xref">Example&nbsp;44</a>. The <a href="./estimation.html#def-estimate">estimate</a> <span class="math inline">\(\hat{\sigma^2}\)</span> of the <a href="#/def-noise">noise</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> is the <a href="./prediction.html#def-residual">residual</a> variance of the model with all four predictors, 6.45.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-label="1"></a>mtcars_cp <span class="ot">&lt;-</span> <span class="fu">vapply</span>(</span>
-<span id="cb44-2"><a aria-label="2"></a>  <span class="fu">seq_along</span>(mtcars_fits),</span>
-<span id="cb44-3"><a aria-label="3"></a>  \(k) {</span>
-<span id="cb44-4"><a aria-label="4"></a>    rss <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">resid</span>(mtcars_fits[[k]])<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb44-5"><a aria-label="5"></a>    (rss <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> k <span class="sc">*</span> mtcars_full_sigma2) <span class="sc">/</span> <span class="fu">nrow</span>(mtcars)</span>
-<span id="cb44-6"><a aria-label="6"></a>  },</span>
-<span id="cb44-7"><a aria-label="7"></a>  <span class="fu">numeric</span>(<span class="dv">1</span>)</span>
-<span id="cb44-8"><a aria-label="8"></a>)</span>
-<span id="cb44-9"><a aria-label="9"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">predictors =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">cp =</span> mtcars_cp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a>mtcars_cp <span class="ot">&lt;-</span> <span class="fu">vapply</span>(</span>
+<span id="cb45-2"><a aria-label="2"></a>  <span class="fu">seq_along</span>(mtcars_fits),</span>
+<span id="cb45-3"><a aria-label="3"></a>  \(k) {</span>
+<span id="cb45-4"><a aria-label="4"></a>    rss <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">resid</span>(mtcars_fits[[k]])<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb45-5"><a aria-label="5"></a>    (rss <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> k <span class="sc">*</span> mtcars_full_sigma2) <span class="sc">/</span> <span class="fu">nrow</span>(mtcars)</span>
+<span id="cb45-6"><a aria-label="6"></a>  },</span>
+<span id="cb45-7"><a aria-label="7"></a>  <span class="fu">numeric</span>(<span class="dv">1</span>)</span>
+<span id="cb45-8"><a aria-label="8"></a>)</span>
+<span id="cb45-9"><a aria-label="9"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">predictors =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">cp =</span> mtcars_cp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -3139,16 +3176,16 @@ so it renders after that one.
 --><div id="exm-aic" class="theorem example">
 <p><span class="theorem-title"><strong>Example 46 (AIC of nested <code>mtcars</code> models)</strong></span> This example computes <a href="#/def-aic" class="quarto-xref">Definition&nbsp;68</a> for the four models of <a href="#/exm-adjusted-r-squared" class="quarto-xref">Example&nbsp;44</a>, each fitted by <a href="./intro-MLEs.html#def-mle">maximum likelihood</a> with Gaussian <a href="#/def-noise">noise</a>. The number of <a href="./estimation.html#def-estimate">estimated</a> parameters is the number of coefficients plus one for the noise <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a>mtcars_aic <span class="ot">&lt;-</span> <span class="fu">vapply</span>(</span>
-<span id="cb45-2"><a aria-label="2"></a>  mtcars_fits,</span>
-<span id="cb45-3"><a aria-label="3"></a>  \(f) <span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(f)) <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> (<span class="fu">length</span>(<span class="fu">coef</span>(f)) <span class="sc">+</span> <span class="dv">1</span>),</span>
-<span id="cb45-4"><a aria-label="4"></a>  <span class="fu">numeric</span>(<span class="dv">1</span>)</span>
-<span id="cb45-5"><a aria-label="5"></a>)</span>
-<span id="cb45-6"><a aria-label="6"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb45-7"><a aria-label="7"></a>  <span class="at">predictors =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
-<span id="cb45-8"><a aria-label="8"></a>  <span class="at">aic =</span> mtcars_aic,</span>
-<span id="cb45-9"><a aria-label="9"></a>  <span class="at">r_aic =</span> <span class="fu">vapply</span>(mtcars_fits, AIC, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
-<span id="cb45-10"><a aria-label="10"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a>mtcars_aic <span class="ot">&lt;-</span> <span class="fu">vapply</span>(</span>
+<span id="cb46-2"><a aria-label="2"></a>  mtcars_fits,</span>
+<span id="cb46-3"><a aria-label="3"></a>  \(f) <span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(f)) <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> (<span class="fu">length</span>(<span class="fu">coef</span>(f)) <span class="sc">+</span> <span class="dv">1</span>),</span>
+<span id="cb46-4"><a aria-label="4"></a>  <span class="fu">numeric</span>(<span class="dv">1</span>)</span>
+<span id="cb46-5"><a aria-label="5"></a>)</span>
+<span id="cb46-6"><a aria-label="6"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb46-7"><a aria-label="7"></a>  <span class="at">predictors =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
+<span id="cb46-8"><a aria-label="8"></a>  <span class="at">aic =</span> mtcars_aic,</span>
+<span id="cb46-9"><a aria-label="9"></a>  <span class="at">r_aic =</span> <span class="fu">vapply</span>(mtcars_fits, AIC, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb46-10"><a aria-label="10"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -3173,19 +3210,19 @@ so it renders after that one.
 --><div id="exm-bic" class="theorem example">
 <p><span class="theorem-title"><strong>Example 47 (BIC of nested <code>mtcars</code> models)</strong></span> This example computes <a href="#/def-bic" class="quarto-xref">Definition&nbsp;69</a> for the four models of <a href="#/exm-adjusted-r-squared" class="quarto-xref">Example&nbsp;44</a>, with <span class="math inline">\(p^{*}\)</span> counted as in <a href="#/exm-aic" class="quarto-xref">Example&nbsp;46</a>.</p>
 <div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-label="1"></a>mtcars_bic <span class="ot">&lt;-</span> <span class="fu">vapply</span>(</span>
-<span id="cb46-2"><a aria-label="2"></a>  mtcars_fits,</span>
-<span id="cb46-3"><a aria-label="3"></a>  \(f) {</span>
-<span id="cb46-4"><a aria-label="4"></a>    <span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(f)) <span class="sc">+</span></span>
-<span id="cb46-5"><a aria-label="5"></a>      (<span class="fu">length</span>(<span class="fu">coef</span>(f)) <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">log</span>(<span class="fu">nrow</span>(mtcars))</span>
-<span id="cb46-6"><a aria-label="6"></a>  },</span>
-<span id="cb46-7"><a aria-label="7"></a>  <span class="fu">numeric</span>(<span class="dv">1</span>)</span>
-<span id="cb46-8"><a aria-label="8"></a>)</span>
-<span id="cb46-9"><a aria-label="9"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb46-10"><a aria-label="10"></a>  <span class="at">predictors =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
-<span id="cb46-11"><a aria-label="11"></a>  <span class="at">bic =</span> mtcars_bic,</span>
-<span id="cb46-12"><a aria-label="12"></a>  <span class="at">r_bic =</span> <span class="fu">vapply</span>(mtcars_fits, BIC, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
-<span id="cb46-13"><a aria-label="13"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a aria-label="1"></a>mtcars_bic <span class="ot">&lt;-</span> <span class="fu">vapply</span>(</span>
+<span id="cb47-2"><a aria-label="2"></a>  mtcars_fits,</span>
+<span id="cb47-3"><a aria-label="3"></a>  \(f) {</span>
+<span id="cb47-4"><a aria-label="4"></a>    <span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> <span class="fu">as.numeric</span>(<span class="fu">logLik</span>(f)) <span class="sc">+</span></span>
+<span id="cb47-5"><a aria-label="5"></a>      (<span class="fu">length</span>(<span class="fu">coef</span>(f)) <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">log</span>(<span class="fu">nrow</span>(mtcars))</span>
+<span id="cb47-6"><a aria-label="6"></a>  },</span>
+<span id="cb47-7"><a aria-label="7"></a>  <span class="fu">numeric</span>(<span class="dv">1</span>)</span>
+<span id="cb47-8"><a aria-label="8"></a>)</span>
+<span id="cb47-9"><a aria-label="9"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb47-10"><a aria-label="10"></a>  <span class="at">predictors =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
+<span id="cb47-11"><a aria-label="11"></a>  <span class="at">bic =</span> mtcars_bic,</span>
+<span id="cb47-12"><a aria-label="12"></a>  <span class="at">r_bic =</span> <span class="fu">vapply</span>(mtcars_fits, BIC, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb47-13"><a aria-label="13"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -3241,56 +3278,56 @@ assign_folds(), from _exm-kfold-simulated.qmd.
 <li><p>and 3. The function below runs one data set through both procedures. The only difference is whether the screening step sees the whole data set (<code>"outside"</code>) or only the training folds (<code>"inside"</code>).</p></li>
 </ol>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a aria-label="1"></a>top_predictors <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y, n_keep) {</span>
-<span id="cb47-2"><a aria-label="2"></a>  <span class="fu">order</span>(<span class="fu">abs</span>(stats<span class="sc">::</span><span class="fu">cor</span>(x, y)), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)[<span class="fu">seq_len</span>(n_keep)]</span>
-<span id="cb47-3"><a aria-label="3"></a>}</span>
-<span id="cb47-4"><a aria-label="4"></a></span>
-<span id="cb47-5"><a aria-label="5"></a>screened_cv <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y, folds, n_keep, screen) {</span>
-<span id="cb47-6"><a aria-label="6"></a>  <span class="cf">if</span> (screen <span class="sc">==</span> <span class="st">"outside"</span>) {</span>
-<span id="cb47-7"><a aria-label="7"></a>    keep <span class="ot">&lt;-</span> <span class="fu">top_predictors</span>(x, y, n_keep)</span>
-<span id="cb47-8"><a aria-label="8"></a>  }</span>
-<span id="cb47-9"><a aria-label="9"></a>  sq_errors <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">length</span>(y))</span>
-<span id="cb47-10"><a aria-label="10"></a>  <span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">unique</span>(folds)) {</span>
-<span id="cb47-11"><a aria-label="11"></a>    in_fold <span class="ot">&lt;-</span> folds <span class="sc">==</span> j</span>
-<span id="cb47-12"><a aria-label="12"></a>    <span class="cf">if</span> (screen <span class="sc">==</span> <span class="st">"inside"</span>) {</span>
-<span id="cb47-13"><a aria-label="13"></a>      keep <span class="ot">&lt;-</span> <span class="fu">top_predictors</span>(x[<span class="sc">!</span>in_fold, ], y[<span class="sc">!</span>in_fold], n_keep)</span>
-<span id="cb47-14"><a aria-label="14"></a>    }</span>
-<span id="cb47-15"><a aria-label="15"></a>    train <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb47-16"><a aria-label="16"></a>      <span class="at">y =</span> y[<span class="sc">!</span>in_fold],</span>
-<span id="cb47-17"><a aria-label="17"></a>      tibble<span class="sc">::</span><span class="fu">as_tibble</span>(x[<span class="sc">!</span>in_fold, keep])</span>
-<span id="cb47-18"><a aria-label="18"></a>    )</span>
-<span id="cb47-19"><a aria-label="19"></a>    fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> ., <span class="at">data =</span> train)</span>
-<span id="cb47-20"><a aria-label="20"></a>    held_out <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">as_tibble</span>(x[in_fold, keep])</span>
-<span id="cb47-21"><a aria-label="21"></a>    sq_errors[in_fold] <span class="ot">&lt;-</span> (<span class="fu">predict</span>(fit, <span class="at">newdata =</span> held_out) <span class="sc">-</span> y[in_fold])<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb47-22"><a aria-label="22"></a>  }</span>
-<span id="cb47-23"><a aria-label="23"></a>  <span class="fu">mean</span>(sq_errors)</span>
-<span id="cb47-24"><a aria-label="24"></a>}</span>
-<span id="cb47-25"><a aria-label="25"></a></span>
-<span id="cb47-26"><a aria-label="26"></a><span class="fu">set.seed</span>(<span class="dv">7102</span>)</span>
-<span id="cb47-27"><a aria-label="27"></a>n_obs <span class="ot">&lt;-</span> <span class="dv">50</span></span>
-<span id="cb47-28"><a aria-label="28"></a>n_predictors <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
-<span id="cb47-29"><a aria-label="29"></a>n_sims <span class="ot">&lt;-</span> <span class="dv">50</span></span>
-<span id="cb47-30"><a aria-label="30"></a></span>
-<span id="cb47-31"><a aria-label="31"></a>screening_results <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(<span class="fu">seq_len</span>(n_sims), \(s) {</span>
-<span id="cb47-32"><a aria-label="32"></a>  x <span class="ot">&lt;-</span> <span class="fu">matrix</span>(stats<span class="sc">::</span><span class="fu">rnorm</span>(n_obs <span class="sc">*</span> n_predictors), n_obs, n_predictors)</span>
-<span id="cb47-33"><a aria-label="33"></a>  <span class="fu">colnames</span>(x) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"x"</span>, <span class="fu">seq_len</span>(n_predictors))</span>
-<span id="cb47-34"><a aria-label="34"></a>  y <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(n_obs)</span>
-<span id="cb47-35"><a aria-label="35"></a>  folds <span class="ot">&lt;-</span> <span class="fu">assign_folds</span>(n_obs, <span class="at">k =</span> <span class="dv">5</span>)</span>
-<span id="cb47-36"><a aria-label="36"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb47-37"><a aria-label="37"></a>    <span class="at">sim =</span> s,</span>
-<span id="cb47-38"><a aria-label="38"></a>    <span class="at">outside =</span> <span class="fu">screened_cv</span>(x, y, folds, <span class="at">n_keep =</span> <span class="dv">10</span>, <span class="at">screen =</span> <span class="st">"outside"</span>),</span>
-<span id="cb47-39"><a aria-label="39"></a>    <span class="at">inside =</span> <span class="fu">screened_cv</span>(x, y, folds, <span class="at">n_keep =</span> <span class="dv">10</span>, <span class="at">screen =</span> <span class="st">"inside"</span>)</span>
-<span id="cb47-40"><a aria-label="40"></a>  )</span>
-<span id="cb47-41"><a aria-label="41"></a>}) <span class="sc">|&gt;</span></span>
-<span id="cb47-42"><a aria-label="42"></a>  purrr<span class="sc">::</span><span class="fu">list_rbind</span>()</span>
-<span id="cb47-43"><a aria-label="43"></a></span>
-<span id="cb47-44"><a aria-label="44"></a>screening_summary <span class="ot">&lt;-</span></span>
-<span id="cb47-45"><a aria-label="45"></a>  screening_results <span class="sc">|&gt;</span></span>
-<span id="cb47-46"><a aria-label="46"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(</span>
-<span id="cb47-47"><a aria-label="47"></a>    dplyr<span class="sc">::</span><span class="fu">across</span>(<span class="fu">c</span>(outside, inside), mean)</span>
-<span id="cb47-48"><a aria-label="48"></a>  )</span>
-<span id="cb47-49"><a aria-label="49"></a></span>
-<span id="cb47-50"><a aria-label="50"></a>screening_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-label="1"></a>top_predictors <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y, n_keep) {</span>
+<span id="cb48-2"><a aria-label="2"></a>  <span class="fu">order</span>(<span class="fu">abs</span>(stats<span class="sc">::</span><span class="fu">cor</span>(x, y)), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)[<span class="fu">seq_len</span>(n_keep)]</span>
+<span id="cb48-3"><a aria-label="3"></a>}</span>
+<span id="cb48-4"><a aria-label="4"></a></span>
+<span id="cb48-5"><a aria-label="5"></a>screened_cv <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y, folds, n_keep, screen) {</span>
+<span id="cb48-6"><a aria-label="6"></a>  <span class="cf">if</span> (screen <span class="sc">==</span> <span class="st">"outside"</span>) {</span>
+<span id="cb48-7"><a aria-label="7"></a>    keep <span class="ot">&lt;-</span> <span class="fu">top_predictors</span>(x, y, n_keep)</span>
+<span id="cb48-8"><a aria-label="8"></a>  }</span>
+<span id="cb48-9"><a aria-label="9"></a>  sq_errors <span class="ot">&lt;-</span> <span class="fu">numeric</span>(<span class="fu">length</span>(y))</span>
+<span id="cb48-10"><a aria-label="10"></a>  <span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">unique</span>(folds)) {</span>
+<span id="cb48-11"><a aria-label="11"></a>    in_fold <span class="ot">&lt;-</span> folds <span class="sc">==</span> j</span>
+<span id="cb48-12"><a aria-label="12"></a>    <span class="cf">if</span> (screen <span class="sc">==</span> <span class="st">"inside"</span>) {</span>
+<span id="cb48-13"><a aria-label="13"></a>      keep <span class="ot">&lt;-</span> <span class="fu">top_predictors</span>(x[<span class="sc">!</span>in_fold, ], y[<span class="sc">!</span>in_fold], n_keep)</span>
+<span id="cb48-14"><a aria-label="14"></a>    }</span>
+<span id="cb48-15"><a aria-label="15"></a>    train <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb48-16"><a aria-label="16"></a>      <span class="at">y =</span> y[<span class="sc">!</span>in_fold],</span>
+<span id="cb48-17"><a aria-label="17"></a>      tibble<span class="sc">::</span><span class="fu">as_tibble</span>(x[<span class="sc">!</span>in_fold, keep])</span>
+<span id="cb48-18"><a aria-label="18"></a>    )</span>
+<span id="cb48-19"><a aria-label="19"></a>    fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> ., <span class="at">data =</span> train)</span>
+<span id="cb48-20"><a aria-label="20"></a>    held_out <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">as_tibble</span>(x[in_fold, keep])</span>
+<span id="cb48-21"><a aria-label="21"></a>    sq_errors[in_fold] <span class="ot">&lt;-</span> (<span class="fu">predict</span>(fit, <span class="at">newdata =</span> held_out) <span class="sc">-</span> y[in_fold])<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb48-22"><a aria-label="22"></a>  }</span>
+<span id="cb48-23"><a aria-label="23"></a>  <span class="fu">mean</span>(sq_errors)</span>
+<span id="cb48-24"><a aria-label="24"></a>}</span>
+<span id="cb48-25"><a aria-label="25"></a></span>
+<span id="cb48-26"><a aria-label="26"></a><span class="fu">set.seed</span>(<span class="dv">7102</span>)</span>
+<span id="cb48-27"><a aria-label="27"></a>n_obs <span class="ot">&lt;-</span> <span class="dv">50</span></span>
+<span id="cb48-28"><a aria-label="28"></a>n_predictors <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb48-29"><a aria-label="29"></a>n_sims <span class="ot">&lt;-</span> <span class="dv">50</span></span>
+<span id="cb48-30"><a aria-label="30"></a></span>
+<span id="cb48-31"><a aria-label="31"></a>screening_results <span class="ot">&lt;-</span> purrr<span class="sc">::</span><span class="fu">map</span>(<span class="fu">seq_len</span>(n_sims), \(s) {</span>
+<span id="cb48-32"><a aria-label="32"></a>  x <span class="ot">&lt;-</span> <span class="fu">matrix</span>(stats<span class="sc">::</span><span class="fu">rnorm</span>(n_obs <span class="sc">*</span> n_predictors), n_obs, n_predictors)</span>
+<span id="cb48-33"><a aria-label="33"></a>  <span class="fu">colnames</span>(x) <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"x"</span>, <span class="fu">seq_len</span>(n_predictors))</span>
+<span id="cb48-34"><a aria-label="34"></a>  y <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">rnorm</span>(n_obs)</span>
+<span id="cb48-35"><a aria-label="35"></a>  folds <span class="ot">&lt;-</span> <span class="fu">assign_folds</span>(n_obs, <span class="at">k =</span> <span class="dv">5</span>)</span>
+<span id="cb48-36"><a aria-label="36"></a>  tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb48-37"><a aria-label="37"></a>    <span class="at">sim =</span> s,</span>
+<span id="cb48-38"><a aria-label="38"></a>    <span class="at">outside =</span> <span class="fu">screened_cv</span>(x, y, folds, <span class="at">n_keep =</span> <span class="dv">10</span>, <span class="at">screen =</span> <span class="st">"outside"</span>),</span>
+<span id="cb48-39"><a aria-label="39"></a>    <span class="at">inside =</span> <span class="fu">screened_cv</span>(x, y, folds, <span class="at">n_keep =</span> <span class="dv">10</span>, <span class="at">screen =</span> <span class="st">"inside"</span>)</span>
+<span id="cb48-40"><a aria-label="40"></a>  )</span>
+<span id="cb48-41"><a aria-label="41"></a>}) <span class="sc">|&gt;</span></span>
+<span id="cb48-42"><a aria-label="42"></a>  purrr<span class="sc">::</span><span class="fu">list_rbind</span>()</span>
+<span id="cb48-43"><a aria-label="43"></a></span>
+<span id="cb48-44"><a aria-label="44"></a>screening_summary <span class="ot">&lt;-</span></span>
+<span id="cb48-45"><a aria-label="45"></a>  screening_results <span class="sc">|&gt;</span></span>
+<span id="cb48-46"><a aria-label="46"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(</span>
+<span id="cb48-47"><a aria-label="47"></a>    dplyr<span class="sc">::</span><span class="fu">across</span>(<span class="fu">c</span>(outside, inside), mean)</span>
+<span id="cb48-48"><a aria-label="48"></a>  )</span>
+<span id="cb48-49"><a aria-label="49"></a></span>
+<span id="cb48-50"><a aria-label="50"></a>screening_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
