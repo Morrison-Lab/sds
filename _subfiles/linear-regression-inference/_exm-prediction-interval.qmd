@@ -74,18 +74,23 @@ plot_prediction_bands()
 #| code-summary: "Code: plot the confidence and prediction bands"
 library(ggplot2)
 
-grid <- tibble::tibble(
-  horsepower = seq(min(auto$horsepower), max(auto$horsepower), length.out = 100)
-)
-band_mean <- predict(fit_simple, grid, interval = "confidence")
-band_pred <- predict(fit_simple, grid, interval = "prediction")
+hp_min <- min(auto$horsepower)
+hp_max <- max(auto$horsepower)
+hp_grid <- seq(hp_min, hp_max, length.out = 100)
+grid <- tibble::tibble(horsepower = hp_grid)
+band_mean <- fit_simple |>
+  predict(grid, interval = "confidence") |>
+  tibble::as_tibble()
+band_pred <- fit_simple |>
+  predict(grid, interval = "prediction") |>
+  tibble::as_tibble()
 bands <- tibble::tibble(
   grid,
-  fit = band_mean[, "fit"],
-  mean_lwr = band_mean[, "lwr"],
-  mean_upr = band_mean[, "upr"],
-  pred_lwr = band_pred[, "lwr"],
-  pred_upr = band_pred[, "upr"]
+  fit = band_mean$fit,
+  mean_lwr = band_mean$lwr,
+  mean_upr = band_mean$upr,
+  pred_lwr = band_pred$lwr,
+  pred_upr = band_pred$upr
 )
 ggplot(bands, aes(horsepower)) +
   geom_point(data = auto, aes(y = mpg), colour = "grey50", alpha = 0.6) +
