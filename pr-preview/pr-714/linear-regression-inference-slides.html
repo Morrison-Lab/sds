@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-14 03:37:05 (PST)</p>
+  <p class="date">Last modified: 2026-12-14 14:11:23 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -1312,7 +1312,8 @@ F = \frac{(\text{TSS} - \text{RSS}) / p}{\text{RSS} / (n - p - 1)},
 <span class="header-section-number">2.9</span> Confidence and prediction intervals</h3>
 <!-- heading shares the slide; do not re-flag -->
 <div id="exr-prediction-uncertainty" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Two questions about a <span class="math inline">\(98\)</span>-horsepower car)</strong></span> The <a href="#/sec-auto-fits">one-feature fit</a> <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value">predicts</a> 24.5 miles per gallon for a car with <span class="math inline">\(98\)</span> horsepower. Which sources of error make that number uncertain as an <a href="./estimation.html#def-estimate">estimate</a> of the <em>average</em> <code>mpg</code> of all <span class="math inline">\(98\)</span>-horsepower cars?</p>
+<p><span class="theorem-title"><strong>Exercise 7 (Two questions about a <span class="math inline">\(98\)</span>-horsepower car)</strong></span> The <a href="#/sec-auto-fits">one-feature fit</a> <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value">predicts</a> 24.5 miles per gallon for a car with <span class="math inline">\(98\)</span> horsepower.</p>
+<p>Which sources of error make that number uncertain as an <a href="./estimation.html#def-estimate">estimate</a> of the <em>average</em> <code>mpg</code> of all <span class="math inline">\(98\)</span>-horsepower cars?</p>
 </div>
 </section><section class="slide level2"><div id="sol-prediction-uncertainty" class="proof solution">
 <p><span class="proof-title"><em>Solution 7</em>. </span>In <a href="#/exr-prediction-uncertainty" class="quarto-xref">Exercise&nbsp;7</a>, the average <code>mpg</code> at <span class="math inline">\(98\)</span> horsepower is <span class="math inline">\(\phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, with <span class="math inline">\(\phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0) = {[1, 98]}^{\top}\)</span>. Its <a href="./estimation.html#def-estimate">estimate</a> <span class="math inline">\(\phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0) \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> is off only because <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span> differs from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>: the reducible error of the <a href="https://morrison-lab.github.io/lds/chapters/linear-regression.html#prp-error-decomposition">error decomposition</a>.</p>

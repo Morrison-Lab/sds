@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-14 03:37:05 (PST)
+Last modified: 2026-12-14 14:11:23 (PST)
 
 Show code
 
@@ -767,7 +767,9 @@ The next example, [Example 9](#exm-partial-f-test), uses the [partial](correlat
 
 > **NOTE:**
 >
-> **Exercise 7 (Two questions about a** $98$-horsepower car) The [one-feature fit](#sec-auto-fits) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) 24.5 miles per gallon for a car with $98$ horsepower. Which sources of error make that number uncertain as an [estimate](estimation.llms.md#def-estimate) of the *average* `mpg` of all $98$-horsepower cars?
+> **Exercise 7 (Two questions about a** $98$-horsepower car) The [one-feature fit](#sec-auto-fits) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) 24.5 miles per gallon for a car with $98$ horsepower.
+>
+> Which sources of error make that number uncertain as an [estimate](estimation.llms.md#def-estimate) of the *average* `mpg` of all $98$-horsepower cars?
 
 > **NOTE:**
 >
