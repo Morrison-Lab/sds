@@ -19,7 +19,7 @@ Each step below changes one thing.
    partition the $n$ indices of $I$,
    so each fold holds exactly one index.
    (A partition of $n$ indices into $n$ nonempty, disjoint subsets has one index per subset.)
-2. For observation $i$, [the fold assignment](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-fold-assignment) gives $i \in \fold{\foldof{i}}$,
+2. For [observation](exploratory-descriptive.qmd#def-observation) $i$, [the fold assignment](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-fold-assignment) gives $i \in \fold{\foldof{i}}$,
    so $\fold{\foldof{i}} = \set{i}$.
    (Fold $\foldof{i}$ holds one index, and that index is $i$.)
 3. Let $\fitproc$ be the [fitting procedure](#def-fitting-procedure),
@@ -33,7 +33,7 @@ Each step below changes one thing.
 5. Hence each term $\sqf{\fittedwo{\foldof{i}}{\predvar_\iobs} - \outvar_\iobs}$ of [the cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair) is the same
    for every fold assignment.
    (Each term depends only on the fitted model in step 4, $\predvar_\iobs$ and $\outvar_\iobs$.)
-6. Therefore the sum over $i \in I$ in [the cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair),
+6. Therefore the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over $i \in I$ in [the cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair),
    and its factor $1/n$, are the same for every fold assignment:
 
    $$

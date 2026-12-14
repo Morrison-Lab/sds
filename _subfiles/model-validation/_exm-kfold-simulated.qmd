@@ -16,7 +16,7 @@ using only those 30 observations.
 The function `assign_folds()` assigns each observation to a fold at random,
 `cv_squared_errors()` fits the model once per fold without that fold
 and returns each observation's squared prediction error,
-and `cv_mse()` averages them, which is [the cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair).
+and `cv_mse()` takes their [sample mean](exploratory-descriptive.qmd#def-sample-mean), which is [the cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair).
 
 ```{r}
 #| label: cv-mse-function

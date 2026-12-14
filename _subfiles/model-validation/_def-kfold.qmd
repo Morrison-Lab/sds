@@ -31,6 +31,6 @@ If data are limited,
 $\nfolds$-fold cross-validation
 can replace the single validation set of @def-data-splits
 for more stable tuning.
-In [the four-fold exercise](https://morrison-lab.github.io/lds/chapters/resampling.html#exr-kfold), $\nfolds = 4$ folds of 8 cars each
+In [the four-fold exercise](https://morrison-lab.github.io/lds/chapters/resampling.html#exr-kfold), $\nfolds = 4$ [folds](#def-folds) of 8 cars each
 give 4 fits on 24 cars each.
 :::
