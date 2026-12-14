@@ -616,6 +616,16 @@
    "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-input"
   },
   {
+   "id": "pds/loss-risk#def-outcome",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-outcome",
+   "kind": "def",
+   "title": "outcome",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-outcome"
+  },
+  {
    "id": "pds/probability-basics#def-complement",
    "site": "pds",
    "page": "probability-basics",
@@ -8385,6 +8395,10 @@
   ],
   [
    "sds/model-validation#def-covariate",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/model-validation#def-covariate",
    "sds/prediction#def-prediction"
   ],
   [
@@ -8974,6 +8988,10 @@
   [
    "sds/model-validation#def-prediction-rule",
    "sds/prediction#def-prediction"
+  ],
+  [
+   "sds/model-validation#def-predictive-model",
+   "pds/loss-risk#def-outcome"
   ],
   [
    "sds/model-validation#def-predictive-model",
