@@ -139,7 +139,7 @@ the cross-validation estimate is
 `r round(sim_cv_ratio_top, 1)` times the estimated generalization pRMSE.
 
 Part of that gap has a known cause.
-[Cross-validation targets the expected generalization error of a fit to the observations outside a fold](#rem-cv-estimate).
+Cross-validation [targets the expected generalization error](#rem-cv-estimate) of a fit to the observations outside a fold.
 So, with $\fitproc$ the [least-squares](correlation-regression.qmd#def-ols) fit of a degree-`r max(sim_degrees)` polynomial,
 the cross-validation estimate here targets $\expgenerr{\fitproc}{`r sim_n_fit`}$,
 not the expected generalization error of a fit to 30 points.
