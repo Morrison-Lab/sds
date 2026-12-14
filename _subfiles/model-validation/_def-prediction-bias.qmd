@@ -1,6 +1,8 @@
 :::{#def-prediction-bias}
 #### Bias of a prediction
 
+<!-- local-definition-ok: the bias of a prediction of a random new outcome, where def-bias is the bias of an estimator of a fixed parameter -->
+
 Let $\fitproc$ be a [fitting procedure](#def-fitting-procedure),
 and let $\trainset$ be a random [training set](#def-training-set).
 At a covariate value $\predvar$,
