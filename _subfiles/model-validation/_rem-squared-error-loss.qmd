@@ -2,7 +2,8 @@
 #### Squared-error loss
 
 Each error defined below holds for any [loss](#def-observation-loss).
-The examples, the exercises, and the bias-variance decomposition use [*squared-error loss*](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss) unless they say otherwise:
+The examples, the exercises, and the bias-variance decomposition use [*squared-error loss*](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss)
+unless they say otherwise:
 
 $$
 \lossf{\outvar, \hat{\outvar}} = \sqf{\hat{\outvar} - \outvar}
