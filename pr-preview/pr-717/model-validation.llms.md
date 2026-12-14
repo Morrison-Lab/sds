@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-13 23:16:34 (PST)
+Last modified: 2026-12-13 23:30:11 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -2120,7 +2120,11 @@ Last modified: 2026-12-13 23:16:34 (PST)
 >
 > *Remark 27* (Cross-validation instead of a single validation set). If data are limited, $k$-fold cross-validation can replace the single validation set of [Definition 42](#def-data-splits) for more stable tuning. For example, dividing the 32 cars of `mtcars` into $k= 4$ [folds](#def-folds) of 8 cars each gives 4 fits on 24 cars each, and every car is in the validation fold of exactly one of them.
 
-The summary [prediction-error](prediction.llms.md#def-prediction-error) measure in the last step of [Definition 54](#def-kfold) is usually the $k$-fold cross-validation estimate, which is the [sample mean](exploratory-descriptive.llms.md#def-sample-mean), over all observations, of [the loss of each observation under the model fit without its fold](https://morrison-lab.github.io/lds/chapters/resampling.html#thm-cv-estimate-by-pair). A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-mse) is the [mean squared error](prediction.llms.md#def-prediction-mse) on that fold of the model fit without it. [Cross-validation](#def-kfold) targets the [expected generalization error](#def-expected-generalization-error) of a model fit to the $n- n_{j}$ observations outside fold $\mathcal{F}_{j}$, [not the generalization error of the model fit to all](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-cv-estimate) $n$, and [the number of folds changes its bias, its variance and the number of fits it needs](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-choosing-k).
+The summary [prediction-error](prediction.llms.md#def-prediction-error) measure in the last step of [Definition 54](#def-kfold) is usually the $k$-fold cross-validation estimate, which is the [sample mean](exploratory-descriptive.llms.md#def-sample-mean), over all observations, of [the loss of each observation under the model fit without its fold](https://morrison-lab.github.io/lds/chapters/resampling.html#thm-cv-estimate-by-pair).
+
+A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-mse) is the [mean squared error](prediction.llms.md#def-prediction-mse) on that fold of the model fit without it.
+
+[Cross-validation](#def-kfold) targets the [expected generalization error](#def-expected-generalization-error) of a model fit to the $n- n_{j}$ observations outside fold $\mathcal{F}_{j}$, [not the generalization error of the model fit to all](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-cv-estimate) $n$, and [the number of folds changes its bias, its variance and the number of fits it needs](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-choosing-k).
 
 > **NOTE:**
 >
@@ -2230,7 +2234,7 @@ The summary [prediction-error](prediction.llms.md#def-prediction-error) measure 
 >
 > The cross-validation estimate is smallest at degree 3, and the estimated generalization error at degree 5. Unlike the training error, the cross-validation estimate does not keep falling as the degree grows, so it does not simply reward higher degrees. It is not an [estimate](estimation.llms.md#def-estimate) of $\operatorname{Err}_{\mathcal{T}}$ for the fit to all 30 [observations](exploratory-descriptive.llms.md#def-observation), though, because each of its fits uses only 24 observations. At degree 10, polynomials fitted to 24 points predict their held-out points much worse than the fit to all 30 predicts new data: the cross-validation estimate is 4.1 times the estimated generalization pRMSE.
 >
-> Part of that gap has a known cause. [Cross-validation targets the expected generalization error of a fit to the observations outside a fold](#rem-cv-estimate). So, with $g$ the [least-squares](correlation-regression.llms.md#def-ols) fit of a degree-10 polynomial, the cross-validation estimate here targets ${\operatorname{Err}^{g}\mathopen{}\left(24\right)\mathclose{}}$, not the expected generalization error of a fit to 30 points. A simulation of many training sets of each size shows how much the size alone matters at this degree.
+> Part of that gap has a known cause. [Cross-validation](#def-kfold) [targets the expected generalization error](#rem-cv-estimate) of a fit to the observations outside a [fold](#def-folds). So, with $g$ the [least-squares](correlation-regression.llms.md#def-ols) fit of a degree-10 polynomial, the cross-validation estimate here targets ${\operatorname{Err}^{g}\mathopen{}\left(24\right)\mathclose{}}$, not the expected generalization error of a fit to 30 points. A simulation of many training sets of each size shows how much the size alone matters at this degree.
 >
 > Show code
 >
@@ -2540,14 +2544,14 @@ The summary [prediction-error](prediction.llms.md#def-prediction-error) measure 
 >   mtcars_loocv$degree[which.min(mtcars_loocv$formula)]
 > c(max_difference = loocv_max_diff, best_degree = mtcars_best_loocv)
 > #> max_difference    best_degree 
-> #>    1.06581e-14    2.00000e+00
+> #>    8.88178e-15    2.00000e+00
 > ```
 >
-> The two columns differ by at most 1.1e-14, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
+> The two columns differ by at most 8.9e-15, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
 
 > **NOTE:**
 >
-> *Remark 33* (When to use leave-one-out cross-validation). [LOOCV](#def-loocv) uses the largest possible number of [folds](#def-folds), $k= n$, so it sits at one end of [the choice of the number of folds](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-choosing-k). Since [cross-validation targets the expected generalization error of a fit to the observations outside a fold](#rem-cv-estimate), $\widehat{\operatorname{Err}}_{\text{CV}(n)}$ [estimates](estimation.llms.md#def-estimate) ${\operatorname{Err}^{g}\mathopen{}\left(n- 1\right)\mathclose{}}$ for the [fitting procedure](#def-fitting-procedure) $g$: each [fitted model](#def-fitted-model) is fitted to $n- 1$ observations, so the bias of $\widehat{\operatorname{Err}}_{\text{CV}(n)}$ as an estimate of ${\operatorname{Err}^{g}\mathopen{}\left(n\right)\mathclose{}}$ is the smallest of any $k$. But the $n$ training sets are nearly identical, so the variance of $\widehat{\operatorname{Err}}_{\text{CV}(n)}$ can be larger than that of 5- or 10-fold cross-validation [\[7, Sec. 5.1.4\]](#ref-james2021islr2e). For least squares fits, [Theorem 8](#thm-loocv-shortcut) computes LOOCV from a single fit; for most other fitting methods, LOOCV requires $n$ fits.
+> *Remark 33* (When to use leave-one-out cross-validation). [LOOCV](#def-loocv) uses the largest possible number of [folds](#def-folds), $k= n$, so it sits at one end of [the choice of the number of folds](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-choosing-k). [Cross-validation](#def-kfold) [targets the expected generalization error](#rem-cv-estimate) of a fit to the [observations](exploratory-descriptive.llms.md#def-observation) outside a fold, so $\widehat{\operatorname{Err}}_{\text{CV}(n)}$ [estimates](estimation.llms.md#def-estimate) ${\operatorname{Err}^{g}\mathopen{}\left(n- 1\right)\mathclose{}}$ for the [fitting procedure](#def-fitting-procedure) $g$: each [fitted model](#def-fitted-model) is fitted to $n- 1$ observations, so the bias of $\widehat{\operatorname{Err}}_{\text{CV}(n)}$ as an estimate of ${\operatorname{Err}^{g}\mathopen{}\left(n\right)\mathclose{}}$ is the smallest of any $k$. But the $n$ training sets are nearly identical, so the variance of $\widehat{\operatorname{Err}}_{\text{CV}(n)}$ can be larger than that of 5- or 10-fold cross-validation [\[7, Sec. 5.1.4\]](#ref-james2021islr2e). For least squares fits, [Theorem 8](#thm-loocv-shortcut) computes LOOCV from a single fit; for most other fitting methods, LOOCV requires $n$ fits.
 
 # 8 Choosing a model by cross-validation
 
