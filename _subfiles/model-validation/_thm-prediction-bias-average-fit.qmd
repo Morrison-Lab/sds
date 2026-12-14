@@ -1,7 +1,7 @@
 :::{#thm-prediction-bias-average-fit}
 #### The bias as the expected prediction minus the mean function
 
-The [bias](#def-prediction-bias) of the [prediction](prediction.qmd#def-prediction) at $\predvar$
+The [bias](#def-prediction-bias) of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) at $\predvar$
 is the [expected prediction](#def-average-fit) minus the [mean function](#def-mean-function) value:
 
 $$
