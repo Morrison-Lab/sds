@@ -3,7 +3,7 @@
 
 Let a least squares regression model with $\inputdim$ predictors be fitted to $\nobs$ observations,
 and let $\est{\varpar}$ be an [estimate](estimation.qmd#def-estimate) of the [noise](#def-noise) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$,
-usually the [residual variance](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-residual-variance) of the model with all the predictors under consideration.
+usually the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the model with all the predictors under consideration.
 **Mallows' $C_p$** of the [fitted model](#def-fitted-model) is
 
 $$

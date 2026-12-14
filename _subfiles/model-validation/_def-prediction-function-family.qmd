@@ -4,6 +4,6 @@
 A **prediction function family** $\predfam$
 (also called a **hypothesis class** or a **hypothesis space**)
 is a set of functions,
-each of which maps a [covariate](#def-covariate) value $\predvar$ to a [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) of the [outcome](https://morrison-lab.github.io/pds/expectation.html#def-outcome).
+each of which maps a [covariate](#def-covariate) value $\predvar$ to a [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) of the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome).
 
 :::
