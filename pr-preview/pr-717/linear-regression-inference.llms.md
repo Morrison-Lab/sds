@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-13 19:18:16 (PST)
+Last modified: 2026-12-13 20:56:17 (PST)
 
 Show code
 
@@ -530,16 +530,17 @@ The proof needs the distribution of $\hat\sigma^2$ and its independence from $\h
 > Show code
 >
 > ``` downlit
-> # Save and restore the random seed, so this example does not change later random output.
-> ci_old_seed <- if (exists(".Random.seed", globalenv())) get(".Random.seed", globalenv())
-> set.seed(571)
-> ci_covered <- replicate(5000, {
->   x <- runif(30)
->   y <- 1 + 2 * x + rnorm(30)
->   ci <- confint(lm(y ~ x))["x", ]
->   ci[1] <= 2 && 2 <= ci[2]
-> })
-> if (!is.null(ci_old_seed)) assign(".Random.seed", ci_old_seed, globalenv())
+> # with_seed() restores the random seed afterwards,
+> # so this example does not change later random output.
+> ci_covered <- 5000 |>
+>   replicate(expr = {
+>     x <- runif(30)
+>     y <- 1 + 2 * x + rnorm(30)
+>     fit <- lm(y ~ x)
+>     ci <- confint(fit, "x")
+>     ci[1] <= 2 && 2 <= ci[2]
+>   }) |>
+>   withr::with_seed(seed = 571)
 > mean(ci_covered)
 > #> [1] 0.9532
 > ```
@@ -852,16 +853,44 @@ The next example, [Example 9](#exm-partial-f-test), uses the [partial](correlat
 > Show code
 >
 > ``` downlit
-> pv_Phi <- cbind(1, 1:5)
+> # cbind() builds a design matrix here, not a data frame.
+> pv_design <- cbind(1, 1:5) # nolint: undesirable_function_linter.
 > pv_phi0 <- c(1, 3.5)
 > pv_sigma2 <- 4
-> pv_h0 <- drop(t(pv_phi0) %*% solve(t(pv_Phi) %*% pv_Phi) %*% pv_phi0)
+> pv_h0 <- drop(t(pv_phi0) %*% solve(t(pv_design) %*% pv_design) %*% pv_phi0)
 > c(h0 = pv_h0, var_prediction = pv_sigma2 * pv_h0)
 > #>             h0 var_prediction 
 > #>          0.225          0.900
 > ```
 >
 > By [Theorem 4](#thm-prediction-variance), ${\operatorname{Var}\mathopen{}\left(\hat{y}_0\right)\mathclose{}} = 4 \times 0.225 = 0.9$. The variance is smallest at the center of the inputs, $x_0 = 3$, and grows as $x_0$ moves away from it.
+>
+> Show code
+>
+> ``` downlit
+> pv_coef <- pv_design |>
+>   crossprod() |>
+>   solve() |>
+>   as.vector()
+> pv_x0 <- seq(0, 6, length.out = 121)
+> pv_h <- pv_coef[1] + 2 * pv_coef[2] * pv_x0 + pv_coef[4] * pv_x0^2
+> pv_curve <- tibble::tibble(x0 = pv_x0, variance = pv_sigma2 * pv_h)
+> attr(pv_curve$x0, "label") <- "New input"
+> attr(pv_curve$variance, "label") <- "Variance of the prediction"
+> pv_point <- tibble::tibble(x0 = 3.5, variance = pv_sigma2 * pv_h0)
+> pv_curve |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = x0, y = variance) +
+>   ggplot2::geom_line() +
+>   ggplot2::geom_vline(xintercept = 3, linetype = "dotted") +
+>   ggplot2::geom_point(data = pv_point, size = 2)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A U-shaped curve of the variance of the prediction against the new input from 0 to 6. The curve is lowest, at 0.8, where the new input is 3, and rises to 4.4 at 0 and at 6. A dot sits on the curve at 3.5, slightly above the minimum, and a dotted vertical line marks the input 3.](linear-regression-inference_files/figure-html/fig-prediction-variance-1.png)](linear-regression-inference_files/figure-html/fig-prediction-variance-1.png "Figure 1: The variance of the prediction as the new input moves, for the inputs 1 to 5 with noise variance 4. The dot marks the prediction at 3.5, and the dotted line marks the center of the inputs, 3.")
+> >
+> > Figure 1: The variance of the prediction as the new input moves, for the inputs 1 to 5 with noise variance 4. The dot marks the prediction at 3.5, and the dotted line marks the center of the inputs, 3.
 
 > **NOTE:**
 >
@@ -880,16 +909,52 @@ The next example, [Example 9](#exm-partial-f-test), uses the [partial](correlat
 > Show code
 >
 > ``` downlit
-> pe_Phi <- cbind(1, 1:5)
+> # cbind() builds a design matrix here, not a data frame.
+> pe_design <- cbind(1, 1:5) # nolint: undesirable_function_linter.
 > pe_phi0 <- c(1, 3.5)
 > pe_sigma2 <- 4
-> pe_h0 <- drop(t(pe_phi0) %*% solve(t(pe_Phi) %*% pe_Phi) %*% pe_phi0)
+> pe_h0 <- drop(t(pe_phi0) %*% solve(t(pe_design) %*% pe_design) %*% pe_phi0)
 > c(var_prediction = pe_sigma2 * pe_h0, var_error = pe_sigma2 * (1 + pe_h0))
 > #> var_prediction      var_error 
 > #>            0.9            4.9
 > ```
 >
 > By [Theorem 5](#thm-prediction-error-variance), ${\operatorname{Var}\mathopen{}\left(y_0 - \hat{y}_0\right)\mathclose{}} = 4 \times (1 + 0.225) = 4.9$. Of this, $4$ is the new response’s own noise, which no amount of training data removes.
+>
+> Show code
+>
+> ``` downlit
+> pe_coef <- pe_design |>
+>   crossprod() |>
+>   solve() |>
+>   as.vector()
+> pe_x0 <- seq(0, 6, length.out = 121)
+> pe_h <- pe_coef[1] + 2 * pe_coef[2] * pe_x0 + pe_coef[4] * pe_x0^2
+> pe_pred <- tibble::tibble(
+>   x0 = pe_x0,
+>   quantity = "prediction",
+>   variance = pe_sigma2 * pe_h
+> )
+> pe_err <- tibble::tibble(
+>   x0 = pe_x0,
+>   quantity = "prediction error",
+>   variance = pe_sigma2 + pe_sigma2 * pe_h
+> )
+> pe_curves <- dplyr::bind_rows(pe_pred, pe_err)
+> attr(pe_curves$x0, "label") <- "New input"
+> attr(pe_curves$variance, "label") <- "Variance"
+> attr(pe_curves$quantity, "label") <- "Variance of the"
+> pe_curves |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = x0, y = variance, linetype = quantity) +
+>   ggplot2::geom_line()
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Two U-shaped curves against the new input from 0 to 6. The solid curve, the variance of the prediction, is lowest at 0.8 where the new input is 3. The dashed curve, the variance of the prediction error, has the same shape shifted up by 4, so it is lowest at 4.8. The vertical gap between them is 4 at every input.](linear-regression-inference_files/figure-html/fig-prediction-error-variance-1.png)](linear-regression-inference_files/figure-html/fig-prediction-error-variance-1.png "Figure 2: The variance of the prediction (solid) and of the prediction error (dashed) as the new input moves, for the inputs 1 to 5 with noise variance 4. The gap between the curves is always 4, the new response’s own noise.")
+> >
+> > Figure 2: The variance of the prediction (solid) and of the prediction error (dashed) as the new input moves, for the inputs 1 to 5 with noise variance 4. The gap between the curves is always 4, the new response’s own noise.
 
 > **NOTE:**
 >
@@ -961,7 +1026,7 @@ The next example, [Example 9](#exm-partial-f-test), uses the [partial](correlat
 > #> 1 24.4671 14.8094 34.1248
 > ```
 >
-> [Figure 1](#fig-prediction-bands) draws the [confidence interval](inference.llms.md#def-confidence-interval) and the [prediction interval](#def-regression-prediction-interval) at every horsepower from the smallest to the largest in the data:
+> [Figure 3](#fig-prediction-bands) draws the [confidence interval](inference.llms.md#def-confidence-interval) and the [prediction interval](#def-regression-prediction-interval) at every horsepower from the smallest to the largest in the data:
 >
 > > **NOTE:**
 > >
@@ -997,13 +1062,24 @@ The next example, [Example 9](#exm-partial-f-test), uses the [partial](correlat
 > > ``` downlit
 > > library(ggplot2)
 > >
-> > grid <- tibble::tibble(horsepower = seq(min(auto$horsepower),
-> >                                     max(auto$horsepower), length.out = 100))
-> > band_mean <- predict(fit_simple, grid, interval = "confidence")
-> > band_pred <- predict(fit_simple, grid, interval = "prediction")
-> > bands <- tibble::tibble(grid, fit = band_mean[, "fit"],
-> >                     mean_lwr = band_mean[, "lwr"], mean_upr = band_mean[, "upr"],
-> >                     pred_lwr = band_pred[, "lwr"], pred_upr = band_pred[, "upr"])
+> > hp_min <- min(auto$horsepower)
+> > hp_max <- max(auto$horsepower)
+> > hp_grid <- seq(hp_min, hp_max, length.out = 100)
+> > grid <- tibble::tibble(horsepower = hp_grid)
+> > band_mean <- fit_simple |>
+> >   predict(grid, interval = "confidence") |>
+> >   tibble::as_tibble()
+> > band_pred <- fit_simple |>
+> >   predict(grid, interval = "prediction") |>
+> >   tibble::as_tibble()
+> > bands <- tibble::tibble(
+> >   grid,
+> >   fit = band_mean$fit,
+> >   mean_lwr = band_mean$lwr,
+> >   mean_upr = band_mean$upr,
+> >   pred_lwr = band_pred$lwr,
+> >   pred_upr = band_pred$upr
+> > )
 > > ggplot(bands, aes(horsepower)) +
 > >   geom_point(data = auto, aes(y = mpg), colour = "grey50", alpha = 0.6) +
 > >   geom_ribbon(aes(ymin = mean_lwr, ymax = mean_upr),
@@ -1016,13 +1092,13 @@ The next example, [Example 9](#exm-partial-f-test), uses the [partial](correlat
 > >
 > > ## Python
 > >
-> > [![Scatter plot of miles per gallon against horsepower for 392 cars with a downward fitted line. A narrow shaded band hugs the line; it is the confidence band. Two dashed curves sit about 10 miles per gallon above and below the line; they form the prediction band, and most of the points fall between them.](linear-regression-inference_files/figure-html/unnamed-chunk-26-1.png)](linear-regression-inference_files/figure-html/unnamed-chunk-26-1.png "Figure 1: Fuel economy against horsepower for the Auto data, with the least squares line, its 95% confidence band for the mean response, and its 95% prediction band.")
+> > [![Scatter plot of miles per gallon against horsepower for 392 cars with a downward fitted line. A narrow shaded band hugs the line; it is the confidence band. Two dashed curves sit about 10 miles per gallon above and below the line; they form the prediction band, and most of the points fall between them.](linear-regression-inference_files/figure-html/unnamed-chunk-26-1.png)](linear-regression-inference_files/figure-html/unnamed-chunk-26-1.png "Figure 3: Fuel economy against horsepower for the Auto data, with the least squares line, its 95% confidence band for the mean response, and its 95% prediction band.")
 > >
 > > ## R
 > >
-> > [![Scatter plot of miles per gallon against horsepower for 392 cars, drawn in R with ggplot2, with a downward fitted line, a narrow shaded confidence band around it, and wider dashed prediction-band curves that contain most of the points.](linear-regression-inference_files/figure-html/unnamed-chunk-27-3.png)](linear-regression-inference_files/figure-html/unnamed-chunk-27-3.png "Figure 1: Fuel economy against horsepower for the Auto data, with the least squares line, its 95% confidence band for the mean response, and its 95% prediction band.")
+> > [![Scatter plot of miles per gallon against horsepower for 392 cars, drawn in R with ggplot2, with a downward fitted line, a narrow shaded confidence band around it, and wider dashed prediction-band curves that contain most of the points. ](linear-regression-inference_files/figure-html/unnamed-chunk-27-3.png)](linear-regression-inference_files/figure-html/unnamed-chunk-27-3.png "Figure 3: Fuel economy against horsepower for the Auto data, with the least squares line, its 95% confidence band for the mean response, and its 95% prediction band.")
 > >
-> > Figure 1: Fuel economy against horsepower for the Auto data, with the [least squares](correlation-regression.llms.md#def-ols) line, its 95% [confidence](inference.llms.md#def-confidence-interval) band for the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome), and its 95% [prediction](#def-regression-prediction-interval) band.
+> > Figure 3: Fuel economy against horsepower for the Auto data, with the [least squares](correlation-regression.llms.md#def-ols) line, its 95% [confidence](inference.llms.md#def-confidence-interval) band for the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome), and its 95% [prediction](#def-regression-prediction-interval) band.
 >
 > The prediction interval at $98$ horsepower runs from 14.8 to 34.1 miles per gallon, about 20 times as wide as the confidence interval of [Example 12](#exm-mean-confidence-interval). The number of cars controls the width of the confidence band, which would shrink toward the line with more data. The prediction band would not shrink below about $\pm 2\hat\sigma$, because no amount of data removes a new car’s own noise.
 
