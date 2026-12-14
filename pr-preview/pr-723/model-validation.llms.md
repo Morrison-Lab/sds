@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-14 12:46:10 (PST)
+Last modified: 2026-12-14 13:22:50 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -340,7 +340,7 @@ Last modified: 2026-12-14 12:46:10 (PST)
 
 > **NOTE:**
 >
-> *Remark 6* (Squared-error loss). Each error defined below holds for any [loss](#def-observation-loss). The examples, the exercises, and the bias-variance decomposition use [*squared-error loss*](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss) unless they say otherwise:
+> *Remark 6* (Squared-error loss). Each error that this page defines can use any [loss](#def-observation-loss). The examples, the exercises, and the bias-variance decomposition use [*squared-error loss*](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss) unless they say otherwise:
 >
 > $${L\mathopen{}\left(y, \hat{y}\right)\mathclose{}} = {\mathopen{}\left(\hat{y} - y\right)\mathclose{}}^{2}
 > \tag{14}$$
