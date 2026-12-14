@@ -69,6 +69,44 @@ Degree with the smallest 4-fold cross-validated sRMSE
 in each of `r n_repeats` random fold assignments
 :::
 
+:::{#fig-cv-mtcars-repeats}
+
+```{r}
+#| label: fig-cv-mtcars-repeats-plot
+#| fig-alt: >
+#|   Line plot of the square root of the 4-fold cross-validation estimate,
+#|   in mpg, against polynomial degree 1 to 4,
+#|   with one line for each of 5 random fold assignments.
+#|   The lines differ in level and shape,
+#|   so the estimate for a degree depends on the fold assignment.
+mtcars_cv_long <-
+  mtcars_cv |>
+  tidyr::pivot_longer(
+    -repeat_id,
+    names_to = "degree",
+    names_prefix = "degree_",
+    values_to = "rmse"
+  ) |>
+  dplyr::mutate(
+    degree = as.integer(degree),
+    repeat_id = factor(repeat_id)
+  )
+attr(mtcars_cv_long$degree, "label") <- "Polynomial degree"
+attr(mtcars_cv_long$rmse, "label") <-
+  "Square root of the cross-validation estimate (mpg)"
+attr(mtcars_cv_long$repeat_id, "label") <- "Fold assignment"
+
+mtcars_cv_long |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = degree, y = rmse, colour = repeat_id) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point()
+```
+
+Square root of the 4-fold cross-validation estimate against degree,
+one line for each of `r n_repeats` random fold assignments
+:::
+
 ```{r}
 #| label: cv-mtcars-summary
 mtcars_cv_range <-
@@ -95,6 +133,7 @@ mtcars_cv_range
 Each row of @tbl-cv-mtcars-repeats holds, for each degree,
 the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) $\cvest{4}$
 for one [fold assignment](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment).
+@fig-cv-mtcars-repeats plots the same estimates, one line per fold assignment.
 Across fold assignments,
 the estimate for one degree varied by as much as
 `r round(max(unlist(mtcars_cv_range)), 2)` mpg,
