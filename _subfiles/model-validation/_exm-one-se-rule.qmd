@@ -44,7 +44,7 @@ sim_cv_ten
 With 30 observations and 10 folds,
 each fold holds 3 observations,
 so all ten folds have equal size
-and `cv` is $\cvest{10}$ (@rem-cv-estimate).
+and `cv` is $\cvest{10}$ ([what the cross-validation estimate estimates](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-cv-estimate)).
 
 :::{#fig-one-se-rule}
 

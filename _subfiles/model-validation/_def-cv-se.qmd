@@ -2,9 +2,9 @@
 #### Fold-based standard error
 
 The **fold-based standard error** $\cvse{\nfolds}$
-of a $\nfolds$-fold [cross-validation estimate](#def-cv-estimate)
+of a $\nfolds$-fold [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate)
 is the [sample standard deviation](exploratory-descriptive.qmd#def-sample-sd)
-of the $\nfolds$ [fold sMSEs](#def-fold-mse),
+of the $\nfolds$ [fold sMSEs](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-mse),
 divided by $\sqrt{\nfolds}$:
 
 $$

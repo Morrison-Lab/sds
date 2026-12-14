@@ -554,23 +554,11 @@ reticulate::py_require(
 
 # $k$-fold cross-validation {#sec-kfold}
 
-{{< include sds/_subfiles/model-validation/_exr-kfold.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/model-validation/_sol-kfold.qmd >}}
-
-{{< slidebreak >}}
-
 {{< include sds/_subfiles/model-validation/_def-folds.qmd >}}
 
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/model-validation/_def-fold-size.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/model-validation/_def-fold-assignment.qmd >}}
+Each observation's [fold assignment](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment) names the fold that holds it,
+and a fold's [fold size](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-size) is the number of observations in it.
+[]{#def-fold-assignment}[]{#eq-fold-assignment}[]{#rem-source-fold-assignment}[]{#def-fold-size}[]{#eq-fold-size}[]{#exr-kfold}[]{#sol-kfold}
 
 {{< slidebreak >}}
 
@@ -580,41 +568,16 @@ reticulate::py_require(
 
 {{< include sds/_subfiles/model-validation/_def-kfold.qmd >}}
 
-{{< slidebreak >}}
+The [$\nfolds$-fold cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) averages, over all observations,
+the [loss of each observation under the model fit without its fold](https://morrison-lab.github.io/lds/chapters/resampling.html#thm-cv-estimate-by-pair).
+[]{#def-cv-estimate}[]{#eq-cv-estimate}[]{#rem-source-cv-estimate}[]{#exr-cv-estimate-by-fold}[]{#sol-cv-estimate-by-fold}[]{#exr-cv-estimate-by-fold-simplify}[]{#sol-cv-estimate-by-fold-simplify}[]{#thm-cv-estimate-by-fold}[]{#eq-cv-estimate-by-fold}
 
-{{< include sds/_subfiles/model-validation/_def-cv-estimate.qmd >}}
+With the squared-error loss, a fold's [fold mean squared error](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-mse) is the mean squared error on that fold of the model fit without it.
+[]{#def-fold-mse}[]{#eq-fold-mse}[]{#rem-source-fold-mse}
 
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/model-validation/_exr-cv-estimate-by-fold.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/model-validation/_sol-cv-estimate-by-fold.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/model-validation/_exr-cv-estimate-by-fold-simplify.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/model-validation/_sol-cv-estimate-by-fold-simplify.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/model-validation/_thm-cv-estimate-by-fold.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/model-validation/_def-fold-mse.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/model-validation/_rem-cv-estimate.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/model-validation/_rem-choosing-k.qmd >}}
+The estimate targets the expected risk of a model fit to the $\nobs - \foldsize{\ifold}$ observations outside a fold, [not the risk of the model fit to all $\nobs$](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-cv-estimate),
+and [the number of folds trades bias against variance and computation](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-choosing-k).
+[]{#rem-cv-estimate}[]{#rem-choosing-k}
 
 {{< slidebreak >}}
 

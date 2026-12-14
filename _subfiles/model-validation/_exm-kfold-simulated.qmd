@@ -16,7 +16,7 @@ using only those 30 observations.
 The function `assign_folds()` assigns each observation to a fold at random,
 `cv_squared_errors()` fits the model once per fold without that fold
 and returns each observation's squared prediction error,
-and `cv_mse()` averages them, which is @eq-cv-estimate.
+and `cv_mse()` averages them, which is [the cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair).
 
 ```{r}
 #| label: cv-mse-function
@@ -130,7 +130,7 @@ Unlike the training error,
 the cross-validation estimate does not keep falling as the degree grows,
 so it does not simply reward higher degrees.
 It is not an estimate of $\generr_{\trainset}$ for the fit to all 30 observations, though
-(@rem-cv-estimate).
+([what the cross-validation estimate estimates](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-cv-estimate)).
 Each of its fits uses only `r sim_n_fit` observations.
 At degree `r max(sim_degrees)`,
 polynomials fitted to `r sim_n_fit` points predict their held-out points
@@ -139,7 +139,7 @@ the cross-validation estimate is
 `r round(sim_cv_ratio_top, 1)` times the estimated generalization pRMSE.
 
 Part of that gap is expected:
-by @rem-cv-estimate,
+by [what the cross-validation estimate estimates](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-cv-estimate),
 with $\fitproc$ the least-squares fit of a degree-`r max(sim_degrees)` polynomial,
 the cross-validation estimate targets $\expgenerr{\fitproc}{`r sim_n_fit`}$,
 not the expected generalization error of a fit to 30 points.

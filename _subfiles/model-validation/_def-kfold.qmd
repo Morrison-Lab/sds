@@ -5,7 +5,7 @@ step 1 links "folds" to @def-folds and allows nearly equal sizes,
 since n need not be a multiple of k;
 step 2 indexes folds by j, as @def-folds does,
 and names the fold-out fitted model of @def-fold-out-fitted-model;
-rme's remark that k = 5 or 10 is typical is in @rem-choosing-k.
+rme's remark that k = 5 or 10 is typical is in [choosing the number of folds](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-choosing-k).
 -->
 :::{#def-kfold}
 #### $\nfolds$-fold cross-validation
@@ -31,6 +31,6 @@ If data are limited,
 $\nfolds$-fold cross-validation
 can replace the single validation set of @def-data-splits
 for more stable tuning.
-In @exr-kfold, $\nfolds = 4$ folds of 8 cars each
+In [the four-fold exercise](https://morrison-lab.github.io/lds/chapters/resampling.html#exr-kfold), $\nfolds = 4$ folds of 8 cars each
 give 4 fits on 24 cars each.
 :::
