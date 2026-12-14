@@ -10,11 +10,11 @@ A count is never negative.
 #### Hint
 
 `lm()` in R and `smf.ols()` in Python [fit](model-validation.qmd#def-fitted-model) the [linear regression](correlation-regression.qmd#def-linear-regression).
-`fitted()` in R returns the [fitted values](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value) of a model,
+`fitted()` in R returns the [fitted values](prediction.qmd#def-fitted-value) of a model,
 and the `fittedvalues` attribute of a `statsmodels` fit holds them in Python.
 
 :::
 
-For each of the two [fitted models](model-validation.qmd#def-fitted-model), count the hours with a negative [fitted value](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value).
+For each of the two [fitted models](model-validation.qmd#def-fitted-model), count the hours with a negative [fitted value](prediction.qmd#def-fitted-value).
 
 :::
