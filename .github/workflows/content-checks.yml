@@ -4,12 +4,14 @@
 # tag slide, with no change to this file. Turn checks off or set their inputs
 # in .github/content-checks.yml (see the reference page for its format).
 # No push trigger: a push has no base to diff against, so every check would skip.
-# Only contents:read is needed (the default), so no permissions block is required.
 name: Content checks
 
 on:
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   check:
