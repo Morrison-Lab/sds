@@ -28,4 +28,5 @@ format:
 </script>
 ```
 
-This page moved to [Fitted values, residuals and prediction errors](https://morrison-lab.github.io/lds/chapters/course-overview.html#sec-predictions) in the Machine Learning notes, and the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) is defined in the Probability notes. <!-- check-term-links: allow: names the pds site, not the probability term -->
+This page moved to [Fitted values, residuals and prediction errors](https://morrison-lab.github.io/lds/chapters/course-overview.html#sec-predictions) in the Machine Learning notes.
+The [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) is defined in the Probability notes. <!-- check-term-links: allow: names the pds site, not the probability term -->
