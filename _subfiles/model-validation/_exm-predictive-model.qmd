@@ -1,7 +1,7 @@
 :::{#exm-predictive-model}
 #### Polynomials as predictive models
 
-The polynomials of @exm-prediction-function-family are a [predictive model](#def-predictive-model) when we choose among them by their [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) on [new observations](#def-new-observation).
+The [polynomials](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) of @exm-prediction-function-family are a [predictive model](#def-predictive-model) when we choose among them by their [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) on [new observations](#def-new-observation).
 They are not a [scientific model](estimation.qmd#def-scientific-model) of the outcome:
 a polynomial of high degree can [predict](prediction.qmd#def-prediction) well without describing any physical condition or change.
 

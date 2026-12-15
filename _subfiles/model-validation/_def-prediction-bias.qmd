@@ -1,5 +1,6 @@
 :::{#def-prediction-bias}
 #### Bias of a prediction
+<!-- local-definition-ok: the bias of a prediction of a new random outcome, averaged over training sets, not the bias of an estimator of a fixed estimand -->
 
 Let $\fitproc$ be a [fitting procedure](#def-fitting-procedure),
 and let $\trainset$ be a random [training set](#def-training-set).
@@ -8,7 +9,7 @@ the prediction $\predvalf{\predvar}$ is a random variable,
 because it depends on the random training data.
 Let $\paren{\newpredvar, \newoutvar}$ be a [new observation](#def-new-observation) with $\newpredvar = \predvar$.
 The **bias** of the prediction
-is the expected [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error)
+is the expected [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) <!-- check-term-links: allow: the mean of the signed error, not the defined expected squared prediction error -->
 of the prediction $\predvalf{\predvar}$ of the new outcome $\newoutvar$.
 The expectation averages over [training sets](#def-training-set) and over the new outcome:
 
