@@ -1,7 +1,7 @@
 ::: {#sol-prediction-uncertainty-part3}
 
 We should be less sure about the single car,
-because its [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) adds the [noise](model-validation.qmd#def-noise) $\noise_0$ to the error in $\hvcoef$
+because its [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) adds the [noise](model-validation.qmd#def-noise) $\noise_0$ to the error in $\hvcoef$ <!-- check-forward-crossrefs: allow: this PR only repoints the prediction-error link, and def-noise leaves model-validation with the next sds#710 batch -->
 [@james2023introduction, Section 3.2.2, p. 90].
 
 :::
