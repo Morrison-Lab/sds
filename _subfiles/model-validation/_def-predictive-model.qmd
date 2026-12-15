@@ -2,7 +2,7 @@
 #### Predictive model
 
 A **[predictive model](https://en.wikipedia.org/wiki/Predictive_modelling)** is a [model family](#def-model-family) or [fitted model](#def-fitted-model) whose purpose is to [predict](prediction.qmd#def-prediction) the [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) of [new observations](#def-new-observation).
-Its quality is judged by its [prediction error](prediction.qmd#def-prediction-error) on new observations,
+Its quality is judged by its [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) on new observations,
 not by whether its form describes how the outcome arises.
 
 :::
