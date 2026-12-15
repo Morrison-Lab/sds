@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-14 02:53:27 (PST)
+Last modified: 2026-12-15 12:23:05 (PST)
 
 # 1 Overview of maximum likelihood estimation
 
@@ -1215,7 +1215,7 @@ See also [\[1, Sec. 5.7\]](#ref-dobson4e) and <https://online.stat.psu.edu/stat5
 >
 > Source: Wikipedia contributors [\[23\]](#ref-wikipedia_prediction_interval).
 
-Suppose $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ with $\sigma^2$ known, and we want to predict the sample mean $\bar X^*$ of $m$ new observations from the same distribution, independent of the first $n$. The MLE of $\mu$ is $\hat{\mu}= \bar X$, and the difference $\bar X^* - \hat{\mu}$ (the negative of the [prediction error](prediction.llms.md#def-prediction-error)) is a difference of independent Gaussian variables, so:
+Suppose $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ with $\sigma^2$ known, and we want to predict the sample mean $\bar X^*$ of $m$ new observations from the same distribution, independent of the first $n$. The MLE of $\mu$ is the sample mean $\hat{\mu}= \bar X$. The difference $\bar X^* - \hat{\mu}$ (the negative of the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error)) is a difference of independent Gaussian variables, so:
 
 $$\begin{aligned}
 {\operatorname{Var}\mathopen{}\left(\bar X^* - \hat{\mu}\right)\mathclose{}}

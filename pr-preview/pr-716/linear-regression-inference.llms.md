@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-14 02:53:27 (PST)
+Last modified: 2026-12-15 12:23:05 (PST)
 
 Show code
 
@@ -767,7 +767,9 @@ The next example, [Example 9](#exm-partial-f-test), uses the [partial](correlat
 
 > **NOTE:**
 >
-> **Exercise 7 (Two questions about a** $98$-horsepower car) The [one-feature fit](#sec-auto-fits) [predicts](prediction.llms.md#def-prediction) 24.5 miles per gallon for a car with $98$ horsepower. Which sources of error make that number uncertain as an [estimate](estimation.llms.md#def-estimate) of the *average* `mpg` of all $98$-horsepower cars?
+> **Exercise 7 (Two questions about a** $98$-horsepower car) The [one-feature fit](#sec-auto-fits) [predicts](prediction.llms.md#def-prediction) 24.5 miles per gallon for a car with $98$ horsepower.
+>
+> Which sources of error make that number uncertain as an [estimate](estimation.llms.md#def-estimate) of the *average* `mpg` of all $98$-horsepower cars?
 
 > **NOTE:**
 >
@@ -787,7 +789,7 @@ The next example, [Example 9](#exm-partial-f-test), uses the [partial](correlat
 
 > **NOTE:**
 >
-> *Solution 9*. We should be less sure about the single car, because its [prediction error](prediction.llms.md#def-prediction-error) adds the [noise](model-validation.llms.md#def-noise) $\varepsilon_0$ to the error in $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 90.
+> *Solution 9*. We should be less sure about the single car, because its [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) adds the [noise](model-validation.llms.md#def-noise) $\varepsilon_0$ to the error in $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 90.
 
 > **NOTE:**
 >

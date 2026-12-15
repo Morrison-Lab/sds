@@ -335,25 +335,89 @@ cookieconsent.run({
 })();
 </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
-div.callout-cnj.callout {
-  border-left-color: #558B2F;
+div.callout-remark.callout {
+  border-left-color: #AD1457;
 }
-div.callout-cnj.callout-style-default .callout-header {
-  background-color: rgba(85, 139, 47, 0.13);
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
 }
-div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-prp.callout {
-  border-left-color: #827717;
+div.callout-def.callout {
+  border-left-color: #1B5E20;
 }
-div.callout-prp.callout-style-default .callout-header {
-  background-color: rgba(130, 119, 23, 0.13);
+div.callout-def.callout-style-default .callout-header {
+  background-color: rgba(27, 94, 32, 0.13);
 }
-div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-reading.callout {
+  border-left-color: #00695C;
+}
+div.callout-reading.callout-style-default .callout-header {
+  background-color: rgba(0, 105, 92, 0.13);
+}
+div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f518' !important;
+  background-image: none;
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-tbl.callout {
+  border-left-color: #757575;
+}
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-lem.callout {
+  border-left-color: #1565C0;
+}
+div.callout-lem.callout-style-default .callout-header {
+  background-color: rgba(21, 101, 192, 0.13);
+}
+div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-exr.callout {
   border-left-color: #FFA500;
@@ -379,40 +443,6 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   content: '\f144' !important;
   background-image: none;
 }
-div.callout-lem.callout {
-  border-left-color: #1565C0;
-}
-div.callout-lem.callout-style-default .callout-header {
-  background-color: rgba(21, 101, 192, 0.13);
-}
-div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-reading.callout {
-  border-left-color: #00695C;
-}
-div.callout-reading.callout-style-default .callout-header {
-  background-color: rgba(0, 105, 92, 0.13);
-}
-div.callout-reading .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-reading.callout-style-default .callout-icon::before, div.callout-reading.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f518' !important;
-  background-image: none;
-}
-div.callout-cor.callout {
-  border-left-color: #00838F;
-}
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
-}
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
 div.callout-exm.callout {
   border-left-color: #6A1B9A;
 }
@@ -423,45 +453,25 @@ div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-def.callout {
-  border-left-color: #1B5E20;
+div.callout-cnj.callout {
+  border-left-color: #558B2F;
 }
-div.callout-def.callout-style-default .callout-header {
-  background-color: rgba(27, 94, 32, 0.13);
+div.callout-cnj.callout-style-default .callout-header {
+  background-color: rgba(85, 139, 47, 0.13);
 }
-div.callout-def .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-proof.callout {
-  border-left-color: #37474F;
+div.callout-prp.callout {
+  border-left-color: #827717;
 }
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
+div.callout-prp.callout-style-default .callout-header {
+  background-color: rgba(130, 119, 23, 0.13);
 }
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-solution.callout {
   border-left-color: #4E342E;
@@ -472,16 +482,6 @@ div.callout-solution.callout-style-default .callout-header {
 div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1087,7 +1087,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-14 02:53:27 (PST)</p>
+      <p class="date">Last modified: 2026-12-15 12:23:05 (PST)</p>
     </div>
   </div>
   
@@ -1241,7 +1241,7 @@ text-align: center;
 <div id="callout-6" class="callout-6-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-covariate" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Covariate)</strong></span> A <strong>covariate</strong> <span class="math inline">\(x\)</span> is a variable whose value is used to <a href="./prediction.html#def-prediction">predict</a> the outcome <span class="math inline">\(y\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 4 (Covariate)</strong></span> A <strong><a href="https://en.wiktionary.org/wiki/covariate">covariate</a></strong> <span class="math inline">\(x\)</span> is a variable whose value is used to <a href="./prediction.html#def-prediction">predict</a> the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome">outcome</a> <span class="math inline">\(y\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1901,7 +1901,7 @@ h\mapsto {\mathcal{J}\mathopen{}\left(h; \mathcal{D}\right)\mathclose{}}, \quad 
 <div id="callout-38" class="callout-38-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-predictive-model" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 19 (Predictive model)</strong></span> A <strong>predictive model</strong> is a <a href="#def-model-family">model family</a> or <a href="#def-fitted-model">fitted model</a> whose purpose is to <a href="./prediction.html#def-prediction">predict</a> the outcomes of <a href="#def-new-observation">new observations</a>. Its quality is judged by its <a href="./prediction.html#def-prediction-error">prediction error</a> on new observations, not by whether its form describes how the outcome arises.</p>
+<p><span class="theorem-title"><strong>Definition 19 (Predictive model)</strong></span> A <strong><a href="https://en.wikipedia.org/wiki/Predictive_modelling">predictive model</a></strong> is a <a href="#def-model-family">model family</a> or <a href="#def-fitted-model">fitted model</a> whose purpose is to <a href="./prediction.html#def-prediction">predict</a> the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome">outcomes</a> of <a href="#def-new-observation">new observations</a>. Its quality is judged by its <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error">prediction error</a> on new observations, not by whether its form describes how the outcome arises.</p>
 </div>
 </div>
 </div>
@@ -1919,7 +1919,7 @@ h\mapsto {\mathcal{J}\mathopen{}\left(h; \mathcal{D}\right)\mathclose{}}, \quad 
 <div id="callout-39" class="callout-39-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-predictive-model" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (Polynomials as predictive models)</strong></span> The polynomials of <a href="#exm-prediction-function-family" class="quarto-xref">Example&nbsp;14</a> are a <a href="#def-predictive-model">predictive model</a> when we choose among them by their <a href="./prediction.html#def-prediction-error">prediction error</a> on <a href="#def-new-observation">new observations</a>. They are not a <a href="./estimation.html#def-scientific-model">scientific model</a> of the outcome: a polynomial of high degree can <a href="./prediction.html#def-prediction">predict</a> well without describing any physical condition or change.</p>
+<p><span class="theorem-title"><strong>Example 16 (Polynomials as predictive models)</strong></span> The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial">polynomials</a> of <a href="#exm-prediction-function-family" class="quarto-xref">Example&nbsp;14</a> are a <a href="#def-predictive-model">predictive model</a> when we choose among them by their <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error">prediction error</a> on <a href="#def-new-observation">new observations</a>. They are not a <a href="./estimation.html#def-scientific-model">scientific model</a> of the outcome: a polynomial of high degree can <a href="./prediction.html#def-prediction">predict</a> well without describing any physical condition or change.</p>
 </div>
 </div>
 </div>
@@ -2087,7 +2087,15 @@ h\mapsto {\mathcal{J}\mathopen{}\left(h; \mathcal{D}\right)\mathclose{}}, \quad 
 <div id="callout-47" class="callout-47-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-squared-error-loss" class="proof remark">
-<p><span class="proof-title"><em>Remark 6</em> (Squared-error loss). </span>Each error defined below holds for any <a href="#def-observation-loss">loss</a>. The examples, exercises and the bias-variance decomposition use <em>squared-error loss</em>, <span class="math inline">\({L\mathopen{}\left(y, \hat{y}\right)\mathclose{}} = {\mathopen{}\left(\hat{y} - y\right)\mathclose{}}^{2}\)</span>, unless they say otherwise. Then the loss on an observation is the square of its <a href="./prediction.html#def-prediction-error">prediction error</a>, <span class="math inline">\(\ell_{i} = {{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2\)</span>, and each average loss below is a sample mean squared error.</p>
+<p><span class="proof-title"><em>Remark 6</em> (Squared-error loss). </span>Each error that this page defines can use any <a href="#def-observation-loss">loss</a>. The examples, the exercises, and the bias-variance decomposition use <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss"><em>squared-error loss</em></a> unless they say otherwise:</p>
+<p><span id="eq-squared-error-loss"><span class="math display">\[
+{L\mathopen{}\left(y, \hat{y}\right)\mathclose{}} = {\mathopen{}\left(\hat{y} - y\right)\mathclose{}}^{2}
+\tag{14}\]</span></span></p>
+<p>Then the loss on an <a href="./exploratory-descriptive.html#def-observation">observation</a> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a> of its <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error">prediction error</a>:</p>
+<p><span id="eq-squared-error-observation-loss"><span class="math display">\[
+\ell_{i} = {{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2
+\tag{15}\]</span></span></p>
+<p>So each average loss below is a <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse">sample mean squared error</a>.</p>
 </div>
 </div>
 </div>
@@ -2108,7 +2116,7 @@ h\mapsto {\mathcal{J}\mathopen{}\left(h; \mathcal{D}\right)\mathclose{}}, \quad 
 <p><span class="theorem-title"><strong>Definition 22 (Generalization error)</strong></span> The <strong>generalization error</strong> of a <a href="#def-fitted-model">fitted model</a> <span class="math inline">\(\hat{y}\)</span> fitted to a <a href="#def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span> is its expected <a href="#def-observation-loss">loss</a> <span class="math inline">\(\ell_{*}\)</span> on a <a href="#def-new-observation">new observation</a> <span class="math inline">\((X_{*}, Y_{*})\)</span>, with <span class="math inline">\(\mathcal{T}\)</span> held fixed:</p>
 <p><span id="eq-generalization-error"><span class="math display">\[
 \operatorname{Err}_{\mathcal{T}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\ell_{*} \mid \mathcal{T}\right]\mathclose{}}.
-\tag{14}\]</span></span></p>
+\tag{16}\]</span></span></p>
 <p>Source: <span class="citation" data-cites="wikipedia_generalization_error">Wikipedia contributors <a href="#ref-wikipedia_generalization_error" role="doc-biblioref">[6]</a></span>.</p>
 </div>
 </div>
@@ -2148,7 +2156,7 @@ h\mapsto {\mathcal{J}\mathopen{}\left(h; \mathcal{D}\right)\mathclose{}}, \quad 
 <p><span class="theorem-title"><strong>Definition 23 (Held-out set (hold-out set))</strong></span> A <strong>held-out set</strong> for a <a href="#def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span> is a list of <span class="math inline">\(m\)</span> further observations, none of them in <span class="math inline">\(\mathcal{T}\)</span>, that the <a href="#def-fitting-procedure">fitting procedure</a> does not use and on which the <a href="#def-fitted-model">fitted model</a> <span class="math inline">\(\hat{y}\)</span> is scored:</p>
 <p><span id="eq-held-out-set"><span class="math display">\[
 \mathopen{}\left((x_{*,1}, y_{*,1}), \ldots, (x_{*,m}, y_{*,m})\right)\mathclose{}.
-\tag{15}\]</span></span></p>
+\tag{17}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2184,10 +2192,10 @@ h\mapsto {\mathcal{J}\mathopen{}\left(h; \mathcal{D}\right)\mathclose{}}, \quad 
 <div id="callout-52" class="callout-52-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-prediction-rmse" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 24 (Root mean squared error of predictions)</strong></span> The <strong>sample root mean squared error (sRMSE)</strong> of predictions, also called their <strong>root mean squared error</strong>, <span class="math inline">\(\hat{y}_1, \ldots, \hat{y}_n\)</span> of observed outcomes <span class="math inline">\(y_1, \ldots, y_n\)</span> is the square root of their <a href="./prediction.html#def-prediction-mse">sMSE</a>:</p>
+<p><span class="theorem-title"><strong>Definition 24 (Root mean squared error of predictions)</strong></span> The <strong>sample root mean squared error (sRMSE)</strong> of predictions, also called their <strong>root mean squared error</strong>, <span class="math inline">\(\hat{y}_1, \ldots, \hat{y}_n\)</span> of observed outcomes <span class="math inline">\(y_1, \ldots, y_n\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root">square root</a> of their <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse">sMSE</a>:</p>
 <p><span id="eq-prediction-rmse"><span class="math display">\[
 {\operatorname{sRMSE}\mathopen{}\left(\hat{y}\right)\mathclose{}} \stackrel{\text{def}}{=}\sqrt{{\operatorname{sMSE}\mathopen{}\left(\hat{y}\right)\mathclose{}}}.
-\tag{16}\]</span></span></p>
+\tag{18}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2208,7 +2216,7 @@ h\mapsto {\mathcal{J}\mathopen{}\left(h; \mathcal{D}\right)\mathclose{}}, \quad 
 <p><span class="theorem-title"><strong>Definition 25 (Empirical risk)</strong></span> The <strong>empirical risk</strong> of a <a href="#def-fitted-model">fitted model</a> <span class="math inline">\(\hat{y}\)</span> on a set of <span class="math inline">\(n\)</span> observations is the <a href="./exploratory-descriptive.html#def-sample-mean">sample mean</a> of its <a href="#def-observation-loss">loss</a> on those observations, the data counterpart of the <a href="https://morrison-lab.github.io/pds/expectation.html#def-risk">risk</a>, which is the expected loss:</p>
 <p><span id="eq-empirical-risk"><span class="math display">\[
 {\hat{R}\mathopen{}\left(\hat{y}\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{n} \sum_{i=1}^n\ell_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}.
-\tag{17}\]</span></span></p>
+\tag{19}\]</span></span></p>
 <p>A subscript names the set the empirical risk is evaluated on, as in <span class="math inline">\(\hat{R}_{\mathcal{T}}\)</span> for a <a href="#def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span>.</p>
 </div>
 </div>
@@ -2229,7 +2237,7 @@ h\mapsto {\mathcal{J}\mathopen{}\left(h; \mathcal{D}\right)\mathclose{}}, \quad 
 <div id="exm-empirical-risk" class="theorem example">
 <p><span class="theorem-title"><strong>Example 19 (Empirical risk of a birth-weight model under squared error)</strong></span> &nbsp;</p>
 <!-- no-figure: the example reports two empirical risks as numbers -->
-<p>The <code>birthwt</code> data record the birth weight in grams of babies born at Baystate Medical Center in Springfield, Massachusetts <span class="citation" data-cites="hosmer1989applied"><a href="#ref-hosmer1989applied" role="doc-biblioref">[8]</a></span>, as distributed in R’s <code>MASS</code> package <span class="citation" data-cites="venables2002modern"><a href="#ref-venables2002modern" role="doc-biblioref">[9]</a></span>. We fit a <a href="./basic-statistical-methods.html#def-linear-regression">linear regression</a> of birth weight on the mother’s weight at her last menstrual period and her smoking status. We use every third row as the <a href="#def-held-out-set">held-out set</a> and fit on the remaining rows, the <a href="#def-training-set">training set</a>. The <a href="#def-observation-loss">loss</a> is the squared error, so the <a href="#def-empirical-risk">empirical risk</a> is the mean of the squared <a href="./prediction.html#def-prediction-error">prediction errors</a>.</p>
+<p>The <code>birthwt</code> data record the birth weight in grams of babies born at Baystate Medical Center in Springfield, Massachusetts <span class="citation" data-cites="hosmer1989applied"><a href="#ref-hosmer1989applied" role="doc-biblioref">[8]</a></span>, as distributed in R’s <code>MASS</code> package <span class="citation" data-cites="venables2002modern"><a href="#ref-venables2002modern" role="doc-biblioref">[9]</a></span>. We fit a <a href="./basic-statistical-methods.html#def-linear-regression">linear regression</a> of birth weight on the mother’s weight at her last menstrual period and her smoking status. We use every third row as the <a href="#def-held-out-set">held-out set</a> and fit on the remaining rows, the <a href="#def-training-set">training set</a>. The <a href="#def-observation-loss">loss</a> is the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss">squared error</a>, so the <a href="#def-empirical-risk">empirical risk</a> is the mean of the squared <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error">prediction errors</a>.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li>
@@ -2303,7 +2311,7 @@ h\mapsto {\mathcal{J}\mathopen{}\left(h; \mathcal{D}\right)\mathclose{}}, \quad 
 <p><span class="theorem-title"><strong>Definition 26 (Training error)</strong></span> The <strong>training error</strong> of a <a href="#def-fitted-model">fitted model</a> <span class="math inline">\(\hat{y}\)</span> is its <a href="#def-empirical-risk">empirical risk</a> <span class="math inline">\(\hat{R}_{\mathcal{T}}\mathopen{}\left(\hat{y}\right)\mathclose{}\)</span> on the <a href="#def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span> used to fit it:</p>
 <p><span id="eq-training-mse"><span class="math display">\[
 \overline{\operatorname{err}}\stackrel{\text{def}}{=}\hat{R}_{\mathcal{T}}\mathopen{}\left(\hat{y}\right)\mathclose{}.
-\tag{18}\]</span></span></p>
+\tag{20}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2493,7 +2501,7 @@ h\mapsto {\mathcal{J}\mathopen{}\left(h; \mathcal{D}\right)\mathclose{}}, \quad 
 <div id="exr-generalization-error" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Score a fitted model on a car it has not seen)</strong></span> A <a href="#def-fitted-model">fitted model</a> <span class="math inline">\(\hat{y}\)</span> has been fitted to a <a href="#def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span> of <span class="math inline">\(n\)</span> observations, such as the 20 training cars of <a href="#exr-overfitting" class="quarto-xref">Exercise&nbsp;1</a>. A new car <span class="math inline">\((X_{*}, Y_{*})\)</span> is then drawn from the same population, independently of <span class="math inline">\(\mathcal{T}\)</span>.</p>
 <ol type="1">
-<li>Holding <span class="math inline">\(\mathcal{T}\)</span> fixed, write the average <a href="#def-observation-loss">loss</a> <span class="math inline">\(\ell_{*}\)</span> that <span class="math inline">\(\hat{y}\)</span> would incur over all such new cars, as an expectation. Then write it for squared-error loss, as the average squared <a href="./prediction.html#def-prediction-error">prediction error</a>.</li>
+<li>Holding <span class="math inline">\(\mathcal{T}\)</span> fixed, write the average <a href="#def-observation-loss">loss</a> <span class="math inline">\(\ell_{*}\)</span> that <span class="math inline">\(\hat{y}\)</span> would incur over all such new cars, as an expectation. Then write it for squared-error loss, as the average squared <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error">prediction error</a>.</li>
 <li>Which parts of your expression do you know, and which do you not know?</li>
 <li>The training sRMSE of <a href="#exr-overfitting" class="quarto-xref">Exercise&nbsp;1</a> is the square root of the <a href="#def-training-mse">training error</a> <span class="math inline">\(\overline{\operatorname{err}}\)</span> under squared-error loss. What does <span class="math inline">\(\overline{\operatorname{err}}\)</span> use in place of your expectation?</li>
 </ol>
@@ -2520,7 +2528,7 @@ h\mapsto {\mathcal{J}\mathopen{}\left(h; \mathcal{D}\right)\mathclose{}}, \quad 
 <p>Average the loss over the distribution of <span class="math inline">\((X_{*}, Y_{*})\)</span>, with <span class="math inline">\(\mathcal{T}\)</span>, and so the <a href="#def-fitted-model">fitted model</a> <span class="math inline">\(\hat{y}\)</span>, held fixed:</p>
 <p><span id="eqn-45743f5f" class="equation-anchor-auto"><span class="math display">\[{\mathbb{E}\mathopen{}\left[\ell_{*} \mid \mathcal{T}\right]\mathclose{}}.\]</span></span></p>
 <p>For squared-error loss, the loss is the squared prediction error:</p>
-<p><span id="eq-generalization-error-conditional"><span class="math display">\[{\mathbb{E}\mathopen{}\left[{{\mathbb{e}_{*}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2 \mid \mathcal{T}\right]\mathclose{}}. \tag{19}\]</span></span></p>
+<p><span id="eq-generalization-error-conditional"><span class="math display">\[{\mathbb{E}\mathopen{}\left[{{\mathbb{e}_{*}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2 \mid \mathcal{T}\right]\mathclose{}}. \tag{21}\]</span></span></p>
 </li>
 <li><p>The fitted model <span class="math inline">\(\hat{y}\)</span> is known, because we fitted it. The joint distribution of <span class="math inline">\((X_{*}, Y_{*})\)</span> is unknown, so the expectation cannot be computed. If we knew that distribution, we would not need data to <a href="./estimation.html#def-estimate">estimate</a> the <a href="#def-mean-function">true mean function</a> <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}}\)</span> of the outcome variable given the input value <span class="math inline">\(x\)</span>.</p></li>
 <li><p>The training error <span class="math inline">\(\overline{\operatorname{err}}\)</span> replaces the expectation over new cars with an average over the <span class="math inline">\(n\)</span> training cars. Those cars are draws from the same population, but they are not independent of <span class="math inline">\(\mathcal{T}\)</span>: they <em>are</em> <span class="math inline">\(\mathcal{T}\)</span>, and <span class="math inline">\(\hat{y}\)</span> was chosen to fit them.</p></li>
@@ -2547,7 +2555,7 @@ h\mapsto {\mathcal{J}\mathopen{}\left(h; \mathcal{D}\right)\mathclose{}}, \quad 
 {\operatorname{Err}^{g}\mathopen{}\left(n\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\operatorname{Err}_{\mathcal{T}}\right]\mathclose{}},
 \quad
 \mathcal{T}= \mathopen{}\left((X_{i}, Y_{i})\right)\mathclose{}_{i\in I}, \quad \mathopen{}\left|I\right|\mathclose{} = n.
-\tag{20}\]</span></span></p>
+\tag{22}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2587,7 +2595,7 @@ h\mapsto {\mathcal{J}\mathopen{}\left(h; \mathcal{D}\right)\mathclose{}}, \quad 
 <p><span id="eq-distribution-model-mean-function"><span class="math display">\[
 {\mu_{P}\mathopen{}\left(x\right)\mathclose{}}
 \stackrel{\text{def}}{=}{\mathbb{E}_{P}\mathopen{}\left[Y\mid X= x\right]\mathclose{}}.
-\tag{21}\]</span></span></p>
+\tag{23}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2609,12 +2617,12 @@ h\mapsto {\mathcal{J}\mathopen{}\left(h; \mathcal{D}\right)\mathclose{}}, \quad 
 <p><span id="eq-normal-distribution-model"><span class="math display">\[
 Y\mid X= x
 \sim {\operatorname{N}\mathopen{}\left({h\mathopen{}\left(x\right)\mathclose{}}, \sigma^2\right)\mathclose{}}.
-\tag{22}\]</span></span></p>
-<p>The mean parameter of a normal distribution is its mean, so <a href="#eq-distribution-model-mean-function" class="quarto-xref">Equation&nbsp;25</a> gives</p>
+\tag{24}\]</span></span></p>
+<p>The mean parameter of a normal distribution is its mean, so <a href="#eq-distribution-model-mean-function" class="quarto-xref">Equation&nbsp;27</a> gives</p>
 <p><span id="eq-normal-distribution-model-mean-function"><span class="math display">\[
 {\mu_{P}\mathopen{}\left(x\right)\mathclose{}}
 = {h\mathopen{}\left(x\right)\mathclose{}}.
-\tag{23}\]</span></span></p>
+\tag{25}\]</span></span></p>
 <p>The mean function <span class="math inline">\(h\)</span> is the component of <span class="math inline">\(P\)</span> that says where the outcome is centered, and <span class="math inline">\(\sigma^2\)</span> is the component that says how far it spreads.</p>
 </div>
 </div>
@@ -2636,7 +2644,7 @@ Y\mid X= x
 <p><span class="theorem-title"><strong>Definition 30 (Distribution model family)</strong></span> A <strong>distribution model family</strong> <span class="math inline">\(\mathcal{P}\)</span> is a set of <a href="#def-distribution-model">distribution models</a>. The <a href="#def-mean-function">mean functions</a> of its members form the set</p>
 <p><span id="eq-distribution-model-family-mean-functions"><span class="math display">\[
 \mathopen{}\left\{\mu_{P} : P\in \mathcal{P}\right\}\mathclose{}.
-\tag{24}\]</span></span></p>
+\tag{26}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2654,7 +2662,7 @@ Y\mid X= x
 <div id="callout-69" class="callout-69-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-distribution-model-family" class="theorem example">
-<p><span class="theorem-title"><strong>Example 23 (Normal distribution models with polynomial mean functions)</strong></span> The normal distribution models of <a href="#exm-distribution-model" class="quarto-xref">Example&nbsp;25</a> whose mean function <span class="math inline">\(h\)</span> is a polynomial of degree at most <span class="math inline">\(d\)</span>, with any variance <span class="math inline">\(\sigma^2&gt; 0\)</span>, form a <a href="#def-distribution-model-family">distribution model family</a> <span class="math inline">\(\mathcal{P}\)</span>. By <a href="#eq-normal-distribution-model-mean-function" class="quarto-xref">Equation&nbsp;27</a>, the set of mean functions in <a href="#eq-distribution-model-family-mean-functions" class="quarto-xref">Equation&nbsp;28</a> is the set of polynomials of degree at most <span class="math inline">\(d\)</span> of <a href="#exm-model-family" class="quarto-xref">Example&nbsp;3</a>.</p>
+<p><span class="theorem-title"><strong>Example 23 (Normal distribution models with polynomial mean functions)</strong></span> The normal distribution models of <a href="#exm-distribution-model" class="quarto-xref">Example&nbsp;25</a> whose mean function <span class="math inline">\(h\)</span> is a polynomial of degree at most <span class="math inline">\(d\)</span>, with any variance <span class="math inline">\(\sigma^2&gt; 0\)</span>, form a <a href="#def-distribution-model-family">distribution model family</a> <span class="math inline">\(\mathcal{P}\)</span>. By <a href="#eq-normal-distribution-model-mean-function" class="quarto-xref">Equation&nbsp;29</a>, the set of mean functions in <a href="#eq-distribution-model-family-mean-functions" class="quarto-xref">Equation&nbsp;30</a> is the set of polynomials of degree at most <span class="math inline">\(d\)</span> of <a href="#exm-model-family" class="quarto-xref">Example&nbsp;3</a>.</p>
 </div>
 </div>
 </div>
@@ -2712,7 +2720,7 @@ Y\mid X= x
 <p><span id="eq-distribution-model-mean-function"><span class="math display">\[
 {\mu_{P}\mathopen{}\left(x\right)\mathclose{}}
 \stackrel{\text{def}}{=}{\mathbb{E}_{P}\mathopen{}\left[Y\mid X= x\right]\mathclose{}}.
-\tag{25}\]</span></span></p>
+\tag{27}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2734,12 +2742,12 @@ Y\mid X= x
 <p><span id="eq-normal-distribution-model"><span class="math display">\[
 Y\mid X= x
 \sim {\operatorname{N}\mathopen{}\left({h\mathopen{}\left(x\right)\mathclose{}}, \sigma^2\right)\mathclose{}}.
-\tag{26}\]</span></span></p>
-<p>The mean parameter of a normal distribution is its mean, so <a href="#eq-distribution-model-mean-function" class="quarto-xref">Equation&nbsp;25</a> gives</p>
+\tag{28}\]</span></span></p>
+<p>The mean parameter of a normal distribution is its mean, so <a href="#eq-distribution-model-mean-function" class="quarto-xref">Equation&nbsp;27</a> gives</p>
 <p><span id="eq-normal-distribution-model-mean-function"><span class="math display">\[
 {\mu_{P}\mathopen{}\left(x\right)\mathclose{}}
 = {h\mathopen{}\left(x\right)\mathclose{}}.
-\tag{27}\]</span></span></p>
+\tag{29}\]</span></span></p>
 <p>The mean function <span class="math inline">\(h\)</span> is the component of <span class="math inline">\(P\)</span> that says where the outcome is centered, and <span class="math inline">\(\sigma^2\)</span> is the component that says how far it spreads.</p>
 </div>
 </div>
@@ -2761,7 +2769,7 @@ Y\mid X= x
 <p><span class="theorem-title"><strong>Definition 33 (Distribution model family)</strong></span> A <strong>distribution model family</strong> <span class="math inline">\(\mathcal{P}\)</span> is a set of <a href="#def-distribution-model">distribution models</a>. The <a href="#def-mean-function">mean functions</a> of its members form the set</p>
 <p><span id="eq-distribution-model-family-mean-functions"><span class="math display">\[
 \mathopen{}\left\{\mu_{P} : P\in \mathcal{P}\right\}\mathclose{}.
-\tag{28}\]</span></span></p>
+\tag{30}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2779,7 +2787,7 @@ Y\mid X= x
 <div id="callout-75" class="callout-75-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-distribution-model-family" class="theorem example">
-<p><span class="theorem-title"><strong>Example 26 (Normal distribution models with polynomial mean functions)</strong></span> The normal distribution models of <a href="#exm-distribution-model" class="quarto-xref">Example&nbsp;25</a> whose mean function <span class="math inline">\(h\)</span> is a polynomial of degree at most <span class="math inline">\(d\)</span>, with any variance <span class="math inline">\(\sigma^2&gt; 0\)</span>, form a <a href="#def-distribution-model-family">distribution model family</a> <span class="math inline">\(\mathcal{P}\)</span>. By <a href="#eq-normal-distribution-model-mean-function" class="quarto-xref">Equation&nbsp;27</a>, the set of mean functions in <a href="#eq-distribution-model-family-mean-functions" class="quarto-xref">Equation&nbsp;28</a> is the set of polynomials of degree at most <span class="math inline">\(d\)</span> of <a href="#exm-model-family" class="quarto-xref">Example&nbsp;3</a>.</p>
+<p><span class="theorem-title"><strong>Example 26 (Normal distribution models with polynomial mean functions)</strong></span> The normal distribution models of <a href="#exm-distribution-model" class="quarto-xref">Example&nbsp;25</a> whose mean function <span class="math inline">\(h\)</span> is a polynomial of degree at most <span class="math inline">\(d\)</span>, with any variance <span class="math inline">\(\sigma^2&gt; 0\)</span>, form a <a href="#def-distribution-model-family">distribution model family</a> <span class="math inline">\(\mathcal{P}\)</span>. By <a href="#eq-normal-distribution-model-mean-function" class="quarto-xref">Equation&nbsp;29</a>, the set of mean functions in <a href="#eq-distribution-model-family-mean-functions" class="quarto-xref">Equation&nbsp;30</a> is the set of polynomials of degree at most <span class="math inline">\(d\)</span> of <a href="#exm-model-family" class="quarto-xref">Example&nbsp;3</a>.</p>
 </div>
 </div>
 </div>
@@ -2836,7 +2844,7 @@ Y\mid X= x
 <p><span class="theorem-title"><strong>Definition 35 (Expected prediction loss at a covariate value)</strong></span> The <strong>expected prediction loss at <span class="math inline">\(x\)</span></strong> of a <a href="#def-fitted-model">fitted model</a> <span class="math inline">\(\hat{y}= {\hat{y}_{\mathcal{T}}}\)</span> is the expected <a href="#def-observation-loss">loss</a> <span class="math inline">\(\ell_{*}\mathopen{}\left(\hat{y}\right)\mathclose{}\)</span> of the fitted model at a <a href="#def-new-observation">new observation</a> <span class="math inline">\((X_{*}, Y_{*})\)</span> with <span class="math inline">\(X_{*}= x\)</span>. The fitted model comes from a <a href="#def-fitting-procedure">fitting procedure</a> <span class="math inline">\(g\)</span> applied to a random <a href="#def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span> of <span class="math inline">\(n\)</span> <a href="./exploratory-descriptive.html#def-observation">observations</a>, drawn independently of <span class="math inline">\((X_{*}, Y_{*})\)</span>, so the fitted model is random. The expected loss is taken over <span class="math inline">\(\mathcal{T}\)</span> and over <span class="math inline">\(Y_{*}\)</span>, so its value depends on <span class="math inline">\(g\)</span> and <span class="math inline">\(n\)</span>:</p>
 <p><span id="eq-epl"><span class="math display">\[
 {\operatorname{EPL}^{g}_{n}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\ell_{*}\mathopen{}\left({\hat{y}_{\mathcal{T}}}\right)\mathclose{} \mid X_{*}= x\right]\mathclose{}}.
-\tag{29}\]</span></span></p>
+\tag{31}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2872,10 +2880,10 @@ Y\mid X= x
 <div id="callout-80" class="callout-80-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-epe" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 36 (Expected prediction error at a covariate value)</strong></span> The <strong>expected prediction error at <span class="math inline">\(x\)</span></strong> (<strong>EPE</strong>; also the <strong>expected squared prediction error</strong>, <strong>ESPE</strong>) of a <a href="#def-fitted-model">fitted model</a> <span class="math inline">\(\hat{y}= {\hat{y}_{\mathcal{T}}}\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected value</a> of its squared <a href="./prediction.html#def-prediction-error">prediction error</a> <span class="math inline">\({\mathbb{e}_{*}\mathopen{}\left(\hat{y}\right)\mathclose{}} = {\hat{y}\mathopen{}\left(X_{*}\right)\mathclose{}} - Y_{*}\)</span> at a <a href="#def-new-observation">new observation</a> with <span class="math inline">\(X_{*}= x\)</span>. The fitted model comes from a <a href="#def-fitting-procedure">fitting procedure</a> <span class="math inline">\(g\)</span> applied to a random <a href="#def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span> of <span class="math inline">\(n\)</span> <a href="./exploratory-descriptive.html#def-observation">observations</a>, drawn independently of <span class="math inline">\((X_{*}, Y_{*})\)</span>, so the fitted model is random. The expected value is taken over <span class="math inline">\(\mathcal{T}\)</span> and over <span class="math inline">\(Y_{*}\)</span>, so its value depends on <span class="math inline">\(g\)</span> and <span class="math inline">\(n\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 36 (Expected prediction error at a covariate value)</strong></span> The <strong>expected prediction error at <span class="math inline">\(x\)</span></strong> (<strong>EPE</strong>; also the <strong>expected squared prediction error</strong>, <strong>ESPE</strong>) of a <a href="#def-fitted-model">fitted model</a> <span class="math inline">\(\hat{y}= {\hat{y}_{\mathcal{T}}}\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expected value</a> of its squared <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error">prediction error</a> <span class="math inline">\({\mathbb{e}_{*}\mathopen{}\left(\hat{y}\right)\mathclose{}} = {\hat{y}\mathopen{}\left(X_{*}\right)\mathclose{}} - Y_{*}\)</span> at a <a href="#def-new-observation">new observation</a> with <span class="math inline">\(X_{*}= x\)</span>. The fitted model comes from a <a href="#def-fitting-procedure">fitting procedure</a> <span class="math inline">\(g\)</span> applied to a random <a href="#def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span> of <span class="math inline">\(n\)</span> <a href="./exploratory-descriptive.html#def-observation">observations</a>, drawn independently of <span class="math inline">\((X_{*}, Y_{*})\)</span>, so the fitted model is random. The expected value is taken over <span class="math inline">\(\mathcal{T}\)</span> and over <span class="math inline">\(Y_{*}\)</span>, so its value depends on <span class="math inline">\(g\)</span> and <span class="math inline">\(n\)</span>:</p>
 <p><span id="eq-epe"><span class="math display">\[
 {\operatorname{EPE}^{g}_{n}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathbb{e}_{*}\mathopen{}\left({\hat{y}_{\mathcal{T}}}\right)\mathclose{}}^2 \mid X_{*}= x\right]\mathclose{}}.
-\tag{30}\]</span></span></p>
+\tag{32}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -2968,7 +2976,7 @@ Y\mid X= x
 &amp;&amp; \text{(definition)}
 \end{aligned}
 \]</span></span></p>
-<p>The steps labeled “definition” apply <a href="#eq-expected-generalization-error" class="quarto-xref">Equation&nbsp;20</a>, <a href="#eq-generalization-error" class="quarto-xref">Equation&nbsp;14</a> and <a href="#eq-epl" class="quarto-xref">Equation&nbsp;29</a>, in that order. Here <span class="math inline">\(\ell_{*}\)</span> abbreviates <span class="math inline">\(\ell_{*}\mathopen{}\left(\hat{y}\right)\mathclose{}\)</span>, the <a href="#def-observation-loss">loss</a> of the <a href="#def-fitted-model">fitted model</a> <span class="math inline">\({\hat{y}\mathopen{}\left(X_{*}\right)\mathclose{}} = {{\hat{y}_{\mathcal{T}}}\mathopen{}\left(X_{*}\right)\mathclose{}}\)</span> (<a href="#eq-prediction-rule" class="quarto-xref">Equation&nbsp;10</a>) on the new observation. The two steps labeled “iterated expectations” use the <a href="https://morrison-lab.github.io/pds/expectation.html#thm-lie">law of iterated expectations</a>, the first conditioning on <span class="math inline">\(\mathcal{T}\)</span> and the second on <span class="math inline">\(X_{*}\)</span>. The last line needs <span class="math inline">\(\mathcal{T}\)</span> to be independent of <span class="math inline">\((X_{*}, Y_{*})\)</span>: then, given <span class="math inline">\(X_{*}= x\)</span>, <span class="math inline">\(\mathcal{T}\)</span> still has its unconditional distribution, as <a href="#def-epl" class="quarto-xref">Definition&nbsp;35</a> requires.</p>
+<p>The steps labeled “definition” apply <a href="#eq-expected-generalization-error" class="quarto-xref">Equation&nbsp;22</a>, <a href="#eq-generalization-error" class="quarto-xref">Equation&nbsp;16</a> and <a href="#eq-epl" class="quarto-xref">Equation&nbsp;31</a>, in that order. Here <span class="math inline">\(\ell_{*}\)</span> abbreviates <span class="math inline">\(\ell_{*}\mathopen{}\left(\hat{y}\right)\mathclose{}\)</span>, the <a href="#def-observation-loss">loss</a> of the <a href="#def-fitted-model">fitted model</a> <span class="math inline">\({\hat{y}\mathopen{}\left(X_{*}\right)\mathclose{}} = {{\hat{y}_{\mathcal{T}}}\mathopen{}\left(X_{*}\right)\mathclose{}}\)</span> (<a href="#eq-prediction-rule" class="quarto-xref">Equation&nbsp;10</a>) on the new observation. The two steps labeled “iterated expectations” use the <a href="https://morrison-lab.github.io/pds/expectation.html#thm-lie">law of iterated expectations</a>, the first conditioning on <span class="math inline">\(\mathcal{T}\)</span> and the second on <span class="math inline">\(X_{*}\)</span>. The last line needs <span class="math inline">\(\mathcal{T}\)</span> to be independent of <span class="math inline">\((X_{*}, Y_{*})\)</span>: then, given <span class="math inline">\(X_{*}= x\)</span>, <span class="math inline">\(\mathcal{T}\)</span> still has its unconditional distribution, as <a href="#def-epl" class="quarto-xref">Definition&nbsp;35</a> requires.</p>
 </div>
 </div>
 </div>
@@ -2989,7 +2997,7 @@ Y\mid X= x
 <p><span class="theorem-title"><strong>Theorem 2 (The expected generalization error averages the loss at each covariate value)</strong></span> If the random <a href="#def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span> is independent of the new observation <span class="math inline">\((X_{*}, Y_{*})\)</span>, the <a href="#def-expected-generalization-error">expected generalization error</a> of a <a href="#def-fitting-procedure">fitting procedure</a> <span class="math inline">\(g\)</span> is the mean of its <a href="#def-epl">expected prediction loss at <span class="math inline">\(x\)</span></a> over the distribution of <span class="math inline">\(X_{*}\)</span>:</p>
 <p><span id="eq-expected-error-epe"><span class="math display">\[
 {\operatorname{Err}^{g}\mathopen{}\left(n\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[{\operatorname{EPL}^{g}_{n}\mathopen{}\left(X_{*}\right)\mathclose{}}\right]\mathclose{}}.
-\tag{31}\]</span></span></p>
+\tag{33}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3028,7 +3036,7 @@ Y\mid X= x
 <p><span class="theorem-title"><strong>Definition 37 (Expected prediction)</strong></span> Let <span class="math inline">\(g\)</span> be a <a href="#def-fitting-procedure">fitting procedure</a>, and let <span class="math inline">\(\mathcal{T}\)</span> be a random <a href="#def-training-set">training set</a>. The <strong>expected prediction</strong> of <span class="math inline">\(g\)</span> at a covariate value <span class="math inline">\(x\)</span> is the value <span class="math inline">\({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\)</span> of the <a href="#def-fitted-model">fitted model</a> <span class="math inline">\(\hat{y}\)</span> at <span class="math inline">\(x\)</span>, averaged over the population distribution of all training sets that might have been collected:</p>
 <p><span id="eq-average-fit"><span class="math display">\[
 {\mu_{\hat{y}}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[{\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right]\mathclose{}}}.
-\tag{32}\]</span></span></p>
+\tag{34}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3088,7 +3096,7 @@ Y\mid X= x
 <div id="callout-90" class="callout-90-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-average-fit-auto" class="theorem example">
-<p><span class="theorem-title"><strong>Example 29 (The expected prediction of a line on cylinders)</strong></span> Treat the 392 cars of the <code>Auto</code> data <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[7]</a></span> as the whole world of cars. A <a href="#def-training-set">training set</a> is 30 cars drawn at random from it, and the learning algorithm fits the line of <code>mpg</code> on <code>cylinders</code>. Draw 2000 <a href="#def-training-set">training sets</a>, fit a line to each, and record each line’s <a href="./correlation-regression.html#def-slr-intercept">intercept</a>, <a href="./correlation-regression.html#def-slr-slope">slope</a> and <a href="./prediction.html#def-prediction">prediction</a> at 4 cylinders. Both tabs draw with the <code>SyncRNG</code> package <span class="citation" data-cites="vandenburg2024syncrng"><a href="#ref-vandenburg2024syncrng" role="doc-biblioref">[11]</a></span>, a random number generator with the same algorithm in R and Python, from the same seed, so they pick the same cars:</p>
+<p><span class="theorem-title"><strong>Example 29 (The expected prediction of a line on cylinders)</strong></span> Treat the 392 cars of the <code>Auto</code> data <span class="citation" data-cites="james2021islr2e"><a href="#ref-james2021islr2e" role="doc-biblioref">[7]</a></span> as the whole world of cars. A <a href="#def-training-set">training set</a> is 30 cars drawn at random from it, and the learning algorithm fits the line of <code>mpg</code> on <code>cylinders</code>. Draw 2000 <a href="#def-training-set">training sets</a>, fit a line to each, and record each line’s <a href="./correlation-regression.html#def-slr-intercept">intercept term</a>, <a href="./correlation-regression.html#def-slr-slope">slope</a>, and <a href="./prediction.html#def-prediction">prediction</a> at 4 cylinders. Both tabs draw with the <code>SyncRNG</code> package <span class="citation" data-cites="vandenburg2024syncrng"><a href="#ref-vandenburg2024syncrng" role="doc-biblioref">[11]</a></span>, a random number generator with the same algorithm in R and Python, from the same seed, so they pick the same cars:</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Python</a></li>
@@ -3158,7 +3166,7 @@ Y\mid X= x
 </div>
 </div>
 </div>
-<p>No single <a href="#def-training-set">training set</a> produces the <a href="#def-average-fit">expected prediction</a>. The 2000 lines <a href="./prediction.html#def-prediction">predict</a> anywhere from 23.9 to 32.7 miles per gallon for a four-cylinder car, and their mean, 28.7, is the expected prediction <span class="math inline">\({\mu_{\hat{y}}\mathopen{}\left(4\right)\mathclose{}}\)</span> of <a href="#eq-average-fit" class="quarto-xref">Equation&nbsp;32</a>, with a 95% Monte Carlo <a href="./inference.html#def-confidence-interval">confidence interval</a> of 28.66 to 28.78 (1.96 Monte Carlo <a href="./estimation.html#def-SE">standard errors</a> either side). The two tabs print the same numbers up to rounding.</p>
+<p>No single <a href="#def-training-set">training set</a> produces the <a href="#def-average-fit">expected prediction</a>. The 2000 lines <a href="./prediction.html#def-prediction">predict</a> anywhere from 23.9 to 32.7 miles per gallon for a four-cylinder car, and their mean, 28.7, is the expected prediction <span class="math inline">\({\mu_{\hat{y}}\mathopen{}\left(4\right)\mathclose{}}\)</span> of <a href="#eq-average-fit" class="quarto-xref">Equation&nbsp;34</a>, with a 95% Monte Carlo <a href="./inference.html#def-confidence-interval">confidence interval</a> of 28.66 to 28.78 (1.96 Monte Carlo <a href="./estimation.html#def-SE">standard errors</a> either side). The two tabs print the same numbers up to rounding.</p>
 <p><a href="#fig-average-fit-auto" class="quarto-xref">Figure&nbsp;1</a> plots 100 of the 2000 lines, their pointwise average, and the true <a href="#def-mean-function">mean function</a>:</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist">
@@ -3285,11 +3293,13 @@ Figure&nbsp;1: The fitted lines of 100 of the 2000 training sets (grey), their p
 <div id="callout-91" class="callout-91-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-prediction-bias" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 38 (Bias of a prediction)</strong></span> Let <span class="math inline">\(g\)</span> be a <a href="#def-fitting-procedure">fitting procedure</a>, and let <span class="math inline">\(\mathcal{T}\)</span> be a random <a href="#def-training-set">training set</a>. At a covariate value <span class="math inline">\(x\)</span>, the prediction <span class="math inline">\({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\)</span> is a random variable, because it depends on the random training data. Let <span class="math inline">\(\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}\)</span> be a <a href="#def-new-observation">new observation</a> with <span class="math inline">\(X_{*}= x\)</span>. The <strong>bias</strong> of the prediction is the expected <a href="./prediction.html#def-prediction-error">prediction error</a> of the prediction <span class="math inline">\({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\)</span> of the new outcome <span class="math inline">\(Y_{*}\)</span>. The expectation averages over <a href="#def-training-set">training sets</a> and over the new outcome:</p>
+<p><span class="theorem-title"><strong>Definition 38 (Bias of a prediction)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: the bias of a prediction of a new random outcome, averaged over training sets, not the bias of an estimator of a fixed estimand -->
+<p>Let <span class="math inline">\(g\)</span> be a <a href="#def-fitting-procedure">fitting procedure</a>, and let <span class="math inline">\(\mathcal{T}\)</span> be a random <a href="#def-training-set">training set</a>. At a covariate value <span class="math inline">\(x\)</span>, the prediction <span class="math inline">\({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\)</span> is a random variable, because it depends on the random training data. Let <span class="math inline">\(\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}\)</span> be a <a href="#def-new-observation">new observation</a> with <span class="math inline">\(X_{*}= x\)</span>. The <strong>bias</strong> of the prediction is the expected <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error">prediction error</a> <!-- check-term-links: allow: the mean of the signed error, not the defined expected squared prediction error --> of the prediction <span class="math inline">\({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\)</span> of the new outcome <span class="math inline">\(Y_{*}\)</span>. The expectation averages over <a href="#def-training-set">training sets</a> and over the new outcome:</p>
 <p><span id="eq-prediction-bias"><span class="math display">\[
 {\operatorname{Bias}\mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
 = {\mathbb{E}\mathopen{}\left[{\mathbb{e}_{*}\mathopen{}\left({\hat{y}_{\mathcal{T}}}\right)\mathclose{}} \mid X_{*}= x\right]\mathclose{}}.
-\tag{33}\]</span></span></p>
+\tag{35}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3307,7 +3317,7 @@ Figure&nbsp;1: The fitted lines of 100 of the 2000 training sets (grey), their p
 <div id="callout-92" class="callout-92-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-prediction-bias-signed" class="proof remark">
-<p><span class="proof-title"><em>Remark 14</em> (The bias is signed, not squared). </span>The <a href="#def-prediction-bias">bias</a> is an expected <a href="./prediction.html#def-prediction-error">prediction error</a>, so it is signed, not squared. It is not the <a href="#def-epe">expected squared prediction error</a>.</p>
+<p><span class="proof-title"><em>Remark 14</em> (The bias is signed, not squared). </span>The <a href="#def-prediction-bias">bias</a> is an expected <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error">prediction error</a>, so it is signed, not squared. <!-- check-term-links: allow: the mean of the signed error, not the defined expected squared prediction error --> It is not the <a href="#def-epe">expected squared prediction error</a>.</p>
 </div>
 </div>
 </div>
@@ -3325,11 +3335,11 @@ Figure&nbsp;1: The fitted lines of 100 of the 2000 training sets (grey), their p
 <div id="callout-93" class="callout-93-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-prediction-bias-integral" class="proof remark">
-<p><span class="proof-title"><em>Remark 15</em> (The bias as an iterated expectation and as integrals). </span>The <a href="#def-new-observation">new observation</a> is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> of the <a href="#def-training-set">training set</a>. So by the <a href="https://morrison-lab.github.io/pds/expectation.html#thm-lie">law of iterated expectations</a>, the expectation in <a href="#eq-prediction-bias" class="quarto-xref">Equation&nbsp;33</a> can be taken in two steps: first over the new outcome with the training set fixed, then over the <a href="#def-training-set">training sets</a>.</p>
+<p><span class="proof-title"><em>Remark 15</em> (The bias as an iterated expectation and as integrals). </span>The <a href="#def-new-observation">new observation</a> is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> of the <a href="#def-training-set">training set</a>. So by the <a href="https://morrison-lab.github.io/pds/expectation.html#thm-lie">law of iterated expectations</a>, the expectation in <a href="#eq-prediction-bias" class="quarto-xref">Equation&nbsp;35</a> can be taken in two steps: first over the new outcome with the training set fixed, then over the <a href="#def-training-set">training sets</a>.</p>
 <p><span id="eq-prediction-bias-iterated"><span class="math display">\[
 {\operatorname{Bias}\mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
 = {\mathbb{E}_{\mathcal{T}}\mathopen{}\left[{\mathbb{E}_{Y_{*}}\mathopen{}\left[{\mathbb{e}_{*}\mathopen{}\left({\hat{y}_{\mathcal{T}}}\right)\mathclose{}} \mid \mathcal{T}, X_{*}= x\right]\mathclose{}}\right]\mathclose{}}.
-\tag{34}\]</span></span></p>
+\tag{36}\]</span></span></p>
 <p>The training set consists of <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-iid">independent and identically distributed</a> pairs <span class="math inline">\(\mathopen{}\left(X_i, Y_i\right)\mathclose{}\)</span>, so its density is the product of the densities of its pairs. When the variables are <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv">continuous</a>, the two steps are integrals. The inner integral runs over the new outcome <span class="math inline">\(y\)</span>, and the outer integral runs over the values <span class="math inline">\(\mathopen{}\left(x_i, y_i\right)\mathclose{}\)</span> of the training pairs, which determine the <a href="./prediction.html#def-prediction">prediction</a> <span class="math inline">\({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\)</span>:</p>
 <p><span id="eq-prediction-bias-integral"><span class="math display">\[
 {\operatorname{Bias}\mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
@@ -3337,7 +3347,7 @@ Figure&nbsp;1: The fitted lines of 100 of the 2000 training sets (grey), their p
 \mathopen{}\left(\int \mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}} - y\right)\mathclose{} \mathbb{p}(Y_{*}= y\mid X_{*}= x) \, dy\right)\mathclose{}
 \prod_{i= 1}^{n} \mathbb{p}(X_i= x_i,\, Y_i= y_i)
 \, dx_1 \, dy_1 \cdots dx_n\, dy_n.
-\tag{35}\]</span></span></p>
+\tag{37}\]</span></span></p>
 <p>For <a href="https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv">discrete variables</a>, the integrals are sums.</p>
 </div>
 </div>
@@ -3360,7 +3370,7 @@ Figure&nbsp;1: The fitted lines of 100 of the 2000 training sets (grey), their p
 <p><span id="eq-prediction-bias-average-fit"><span class="math display">\[
 {\operatorname{Bias}\mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
 = {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}}.
-\tag{36}\]</span></span></p>
+\tag{38}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3387,7 +3397,7 @@ Figure&nbsp;1: The fitted lines of 100 of the 2000 training sets (grey), their p
 &amp;= {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mathbb{E}\mathopen{}\left[Y_{*}\right]\mathclose{}} &amp;&amp; \text{(linearity of expectation)} \\
 &amp;= {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}} &amp;&amp; \text{(the noise has mean zero)} .
 \end{aligned}
-\tag{37}\]</span></span></p>
+\tag{39}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3451,10 +3461,11 @@ Figure&nbsp;1: The fitted lines of 100 of the 2000 training sets (grey), their p
 <div class="callout-body-container callout-body">
 <div id="def-irreducible-error" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 39 (Residual variance)</strong></span> Let <span class="math inline">\(\mathopen{}\left(X, Y\right)\mathclose{}\)</span> be the <a href="#def-covariate">covariate</a> and the outcome of one observation from a <a href="./exploratory-descriptive.html#def-population">population</a>, and let <span class="math inline">\(\varepsilon\)</span> be its <a href="#def-noise">noise</a>.</p>
-<p>The <strong>residual variance</strong> (or <strong>irreducible error</strong>) at the covariate value <span class="math inline">\(x\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance">conditional population variance</a> of the noise given <span class="math inline">\(X= x\)</span>:</p>
+<!-- wiktionary-link: allow: Wikipedia's "Residual variance" redirects to "Explained variation", a different sense; the two words are linked separately -->
+<p>The <strong><a href="https://en.wiktionary.org/wiki/residual">residual</a> <a href="https://en.wiktionary.org/wiki/variance">variance</a></strong> (or <strong>irreducible error</strong>) at the covariate value <span class="math inline">\(x\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance">conditional population variance</a> of the noise given <span class="math inline">\(X= x\)</span>:</p>
 <p><span id="eq-irreducible-error"><span class="math display">\[
 \sigma^2\stackrel{\text{def}}{=}{\operatorname{Var}\mathopen{}\left(\varepsilon\mid X= x\right)\mathclose{}}.
-\tag{38}\]</span></span></p>
+\tag{40}\]</span></span></p>
 <p>It is a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a>, a component of the <a href="#def-epe">expected squared prediction error</a>, and not an error. It is irreducible only given the <a href="#def-covariate">covariates</a> the <a href="./prediction.html#def-prediction">prediction</a> uses: a further covariate that <a href="./prediction.html#def-prediction">predicts</a> the outcome moves part of the spread out of the noise and into the <a href="#def-mean-function">mean function</a>, so the residual variance depends on which covariates are measured. Because <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\varepsilon\mid X= x\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y\mid X= x\right)\mathclose{}}\)</span>, the residual variance averaged over the covariate values of <a href="#def-new-observation">new observations</a> is <span class="math inline">\({\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}\)</span>. It is a population quantity, not the <a href="./estimation.html#def-estimate">estimate</a> computed from the <a href="./prediction.html#def-residual">residuals</a> of a <a href="#def-fitted-model">fitted model</a>.</p>
 <p>Source: <span class="citation" data-cites="wikipedia_bias_variance_tradeoff">Wikipedia contributors <a href="#ref-wikipedia_bias_variance_tradeoff" role="doc-biblioref">[12]</a></span>; <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[7, Sec. 2.2.2]</a></span>.</p>
 </div>
@@ -3557,8 +3568,8 @@ Figure&nbsp;1: The fitted lines of 100 of the 2000 training sets (grey), their p
 {\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}
 = {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X, Z\right)\mathclose{}} \mid X\right]\mathclose{}}
 + {\operatorname{Var}\mathopen{}\left({\mathbb{E}\mathopen{}\left[Y\mid X, Z\right]\mathclose{}} \mid X\right)\mathclose{}}.
-\tag{39}\]</span></span></p>
-<p>Take the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> of both sides of <a href="#eq-total-variance-given-covariate" class="quarto-xref">Equation&nbsp;39</a> over <span class="math inline">\(X\)</span>. Two random variables that agree with probability one have the same expectation:</p>
+\tag{41}\]</span></span></p>
+<p>Take the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">expectation</a> of both sides of <a href="#eq-total-variance-given-covariate" class="quarto-xref">Equation&nbsp;41</a> over <span class="math inline">\(X\)</span>. Two random variables that agree with probability one have the same expectation:</p>
 <p><span id="eqn-f9be6f68" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}
@@ -3591,7 +3602,7 @@ Figure&nbsp;1: The fitted lines of 100 of the 2000 training sets (grey), their p
 <p>The <a href="#def-irreducible-error">residual variance</a> of <span class="math inline">\(Y\)</span> given <span class="math inline">\(X\)</span> and <span class="math inline">\(Z\)</span>, averaged over the covariate values, is at most the residual variance given <span class="math inline">\(X\)</span> alone, averaged in the same way:</p>
 <p><span id="eq-residual-variance-more-covariates"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X, Z\right)\mathclose{}}\right]\mathclose{}} \le {\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}.
-\tag{40}\]</span></span></p>
+\tag{42}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -3867,7 +3878,8 @@ Figure&nbsp;2: Miles per gallon against cylinders for the 392 cars of the <code>
 <div id="callout-111" class="callout-111-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-epe-reducible-sources" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Which sources of error a better method can reduce)</strong></span> Make the assumptions of <a href="#exr-epe-three-sources" class="quarto-xref">Exercise&nbsp;5</a>. Which of the three quantities (the squared <a href="#def-prediction-bias">bias</a>, the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of <span class="math inline">\({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\)</span>, and the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">population variance</a> <span class="math inline">\(\sigma^2\)</span> of the <a href="#def-noise">noise</a>) can a better <a href="./prediction.html#def-prediction">prediction</a> method reduce, and which cannot?</p>
+<p><span class="theorem-title"><strong>Exercise 7 (Which sources of error a better method can reduce)</strong></span> Make the assumptions of <a href="#exr-epe-three-sources" class="quarto-xref">Exercise&nbsp;5</a>.</p>
+<p>Which of the three quantities (the squared <a href="#def-prediction-bias">bias</a>, the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of <span class="math inline">\({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\)</span>, and the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">population variance</a> <span class="math inline">\(\sigma^2\)</span> of the <a href="#def-noise">noise</a>) can a better <a href="./prediction.html#def-prediction">prediction</a> method reduce, and which cannot?</p>
 </div>
 </div>
 </div>
@@ -3940,7 +3952,7 @@ Figure&nbsp;2: Miles per gallon against cylinders for the 392 cars of the <code>
 <div id="callout-114" class="callout-114-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-epe-split-noise" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span>Express the <a href="./prediction.html#def-prediction-error">prediction error</a> as <a href="#def-noise">noise</a> plus the error of the <a href="./prediction.html#def-prediction">prediction</a>, used as an <a href="./estimation.html#def-estimator">estimator</a> of the <a href="#def-mean-function">mean function</a> value <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}}\)</span>:</p>
+<p><span class="proof-title"><em>Solution 8</em>. </span>Express the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error">prediction error</a> as <a href="#def-noise">noise</a> plus the error of the <a href="./prediction.html#def-prediction">prediction</a>, used as an <a href="./estimation.html#def-estimator">estimator</a> of the <a href="#def-mean-function">mean function</a> value <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}}\)</span>:</p>
 <p><span id="eqn-c3727db7" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}
@@ -3991,9 +4003,9 @@ Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}
 <p><span id="eq-epe-after-noise"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 = \sigma^2+ {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}.
-\tag{41}\]</span></span></p>
+\tag{43}\]</span></span></p>
 <p>The noise has <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">population mean</a> <span class="math inline">\(0\)</span> by <a href="#thm-noise-mean-zero" class="quarto-xref">Theorem&nbsp;1</a>, so the algebra used only one hypothesis about the <a href="#def-new-observation">new observation</a>: it is independent of the <a href="#def-training-set">training set</a>. Independence holds for a fresh observation, and it fails for an observation the procedure was trained on, whose noise helped determine the prediction. It also fails when the new observation depends on the training data (for example, a later time in the same series), or when the same <a href="#def-test-set">test set</a> was used to choose the procedure.</p>
-<p>The algebra did not use that the new pair has the same <a href="./exploratory-descriptive.html#def-population-distribution">population distribution</a> as the training data. Suppose the new pair came from a <a href="./exploratory-descriptive.html#def-population">population</a> whose mean function differed from the training population’s. Then <a href="#eq-epe-after-noise" class="quarto-xref">Equation&nbsp;41</a> would still hold, with the new population’s mean function and noise variance. Its <a href="./estimation.html#def-estimation-error">estimation-error</a> term would include the <a href="./estimation.html#def-bias">bias</a> from that difference. So it would no longer measure how well the procedure <a href="./estimation.html#def-estimate">estimates</a> the training population’s mean function.</p>
+<p>The algebra did not use that the new pair has the same <a href="./exploratory-descriptive.html#def-population-distribution">population distribution</a> as the training data. Suppose the new pair came from a <a href="./exploratory-descriptive.html#def-population">population</a> whose mean function differed from the training population’s. Then <a href="#eq-epe-after-noise" class="quarto-xref">Equation&nbsp;43</a> would still hold, with the new population’s mean function and noise variance. Its <a href="./estimation.html#def-estimation-error">estimation-error</a> term would include the <a href="./estimation.html#def-bias">bias</a> from that difference. So it would no longer measure how well the procedure <a href="./estimation.html#def-estimate">estimates</a> the training population’s mean function.</p>
 </div>
 </div>
 </div>
@@ -4022,14 +4034,15 @@ Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}
 </ul>
 <p>Assume:</p>
 <ul>
-<li>the new <a href="#def-covariate">covariate</a> value <span class="math inline">\(X_{*}\)</span> equals the covariate value <span class="math inline">\(x\)</span> of the <a href="./prediction.html#def-prediction">prediction</a> and</li>
+<li>the new <a href="#def-covariate">covariate</a> value <span class="math inline">\(X_{*}\)</span> equals the covariate value <span class="math inline">\(x\)</span> of the <a href="./prediction.html#def-prediction">prediction</a> <span class="math inline">\({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\)</span>, and <!-- check-term-links: allow: "equals" here is ordinary equality of two values, not the equality of complex numbers that mds defines -->
+</li>
 <li>the population variance <span class="math inline">\(\sigma^2\)</span> is finite.</li>
 </ul>
 <p>Then, given <span class="math inline">\(X_{*}= x\)</span>, the <a href="#def-epe">expected squared prediction error</a> (ESPE) of <span class="math inline">\({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\)</span> is the sum of two terms. The first is the <a href="#def-irreducible-error">residual variance</a> <span class="math inline">\(\sigma^2\)</span>. The second is the <a href="./estimation.html#def-mse">expected squared estimation error</a> (ESEE) of <span class="math inline">\({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\)</span> as an <a href="./estimation.html#def-estimator">estimator</a> of <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}}\)</span>:</p>
 <p><span id="eq-epe-split-noise"><span class="math display">\[
 {\operatorname{ESPE}\mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
 = \sigma^2+ {\operatorname{ESEE}\mathopen{}\left({{\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}}\right)\mathclose{}}.
-\tag{42}\]</span></span></p>
+\tag{44}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -4108,12 +4121,12 @@ Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}
 <div id="callout-118" class="callout-118-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exr-epe-split-bias" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9 (Separate the bias)</strong></span> <a href="#eq-epe-after-noise" class="quarto-xref">Equation&nbsp;41</a> leaves one term that still mixes two ideas:</p>
+<p><span class="theorem-title"><strong>Exercise 9 (Separate the bias)</strong></span> <a href="#eq-epe-after-noise" class="quarto-xref">Equation&nbsp;43</a> leaves one term that still mixes two ideas:</p>
 <p><span id="eqn-a9b94643" class="equation-anchor-auto"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - \hat{y}\right)\mathclose{}}^{2}\right]\mathclose{}}.
 \]</span></span></p>
 <p>A prediction can miss <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}}\)</span> because its <a href="#def-average-fit">expected prediction</a> is off, or because it gives a different result for every training set. These are different failures with different fixes, so the term should split into one piece for each.</p>
-<p>Split it with the same technique as before: add and subtract the expected prediction <span class="math inline">\({{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\)</span> (<a href="#eq-average-fit" class="quarto-xref">Equation&nbsp;32</a>), expand, and take the expectation term by term.</p>
+<p>Split it with the same technique as before: add and subtract the expected prediction <span class="math inline">\({{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\)</span> (<a href="#eq-average-fit" class="quarto-xref">Equation&nbsp;34</a>), expand, and take the expectation term by term.</p>
 <p>Which of the three terms is not random at all, and what makes the cross term zero this time?</p>
 </div>
 </div>
@@ -4195,7 +4208,7 @@ Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}
 <p><span id="eq-epe-after-bias"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - \hat{y}\right)\mathclose{}}^{2}\right]\mathclose{}}
 = {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{y}\right)\mathclose{}}.
-\tag{43}\]</span></span></p>
+\tag{45}\]</span></span></p>
 <p>Neither cross term needed the noise to be normal, and neither assumed anything about the fitting procedure: <span class="math inline">\(g\)</span> can be a line, a tree or a neural network. This split is specific to squared-error loss, the loss of this chapter’s examples.</p>
 </div>
 </div>
@@ -4235,7 +4248,7 @@ Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}
 <p><span id="eq-epe-decomposition"><span class="math display">\[
 {\operatorname{EPE}^{g}_{n}\mathopen{}\left(x\right)\mathclose{}} = {\mathopen{}\left({\mathbb{B}\mathopen{}\left[\hat{y}\right]\mathclose{}}\right)\mathclose{}}^{2}
 + {\mathbb{V}\mathopen{}\left[\hat{y}\right]\mathclose{}} + \sigma^2.
-\tag{44}\]</span></span></p>
+\tag{46}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -4280,7 +4293,7 @@ Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}
 &amp;&amp; \text{(definition of the variance)}
 \end{aligned}
 \]</span></span></p>
-<p>Substituting the split of the pMSE into <a href="#eq-epe-split-noise" class="quarto-xref">Equation&nbsp;42</a>:</p>
+<p>Substituting the split of the pMSE into <a href="#eq-epe-split-noise" class="quarto-xref">Equation&nbsp;44</a>:</p>
 <p><span id="eqn-19a62737" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{EPE}^{g}_{n}\mathopen{}\left(x\right)\mathclose{}}
@@ -4331,7 +4344,7 @@ Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}
 <p><span class="theorem-title"><strong>Definition 40 (Flexibility)</strong></span> Let <span class="math inline">\(g_{1}\)</span> and <span class="math inline">\(g_{2}\)</span> be <a href="#def-fitting-procedure">fitting procedures</a> that each choose, by least squares, a <a href="#def-fitted-model">fitted model</a> from a set of candidate <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">functions</a>, <!-- check-term-links: allow --> <span class="math inline">\(\mathcal{G}_{1}\)</span> and <span class="math inline">\(\mathcal{G}_{2}\)</span> respectively. The procedure <span class="math inline">\(g_{2}\)</span> is <strong>at least as flexible</strong> as <span class="math inline">\(g_{1}\)</span> if every candidate of <span class="math inline">\(g_{1}\)</span> is also a candidate of <span class="math inline">\(g_{2}\)</span>:</p>
 <p><span id="eq-flexibility"><span class="math display">\[
 \mathcal{G}_{1} \subseteq \mathcal{G}_{2}.
-\tag{45}\]</span></span></p>
+\tag{47}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -4385,7 +4398,7 @@ Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}
 <div id="callout-126" class="callout-126-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="def-bias-variance-tradeoff" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 41 (Bias–variance trade-off)</strong></span> Let <span class="math inline">\(g_{1}, \ldots, g_{L}\)</span> be <a href="#def-fitting-procedure">fitting procedures</a>, each <a href="#def-flexibility">at least as flexible</a> as the one before, and let <span class="math inline">\(\mathcal{T}\)</span> be a random <a href="#def-training-set">training set</a>. At a covariate value <span class="math inline">\(x\)</span>, with <span class="math inline">\(\mu\)</span> the <a href="#def-mean-function">mean function</a>, there is a <strong>bias–variance trade-off</strong> among them when, from each procedure to the next, the squared <a href="#def-prediction-bias">bias</a> of the <a href="./prediction.html#def-prediction">prediction</a> does not rise and its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> does not fall:</p>
+<p><span class="theorem-title"><strong>Definition 41 (Bias–variance trade-off)</strong></span> Let <span class="math inline">\(g_{1}, \ldots, g_{L}\)</span> be <a href="#def-fitting-procedure">fitting procedures</a>, each <a href="#def-flexibility">at least as flexible</a> as the one before, and let <span class="math inline">\(\mathcal{T}\)</span> be a random <a href="#def-training-set">training set</a>. At a covariate value <span class="math inline">\(x\)</span>, with <span class="math inline">\(\mu\)</span> the <a href="#def-mean-function">mean function</a>, there is a <strong><a href="https://en.wiktionary.org/wiki/bias">bias</a>–<a href="https://en.wiktionary.org/wiki/variance">variance</a> <a href="https://en.wiktionary.org/wiki/trade-off">trade-off</a></strong> among them when, from each procedure to the next, the squared <a href="#def-prediction-bias">bias</a> of the <a href="./prediction.html#def-prediction">prediction</a> does not rise and its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> does not fall:</p>
 <p><span id="eq-bias-variance-tradeoff"><span class="math display">\[
 \begin{aligned}
 {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left({{\hat{y}_{l+ 1}}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2} &amp;\le {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left({{\hat{y}_{l}}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2},
@@ -4393,7 +4406,7 @@ Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}
 {\operatorname{Var}\mathopen{}\left({{\hat{y}_{l+ 1}}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}} &amp;\ge {\operatorname{Var}\mathopen{}\left({{\hat{y}_{l}}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}},
 \qquad l= 1, \ldots, L- 1.
 \end{aligned}
-\tag{46}\]</span></span></p>
+\tag{48}\]</span></span></p>
 <p>Source: <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[7, Sec. 2.2.2]</a></span>; <span class="citation" data-cites="wikipedia_bias_variance_tradeoff">Wikipedia contributors <a href="#ref-wikipedia_bias_variance_tradeoff" role="doc-biblioref">[12]</a></span>.</p>
 </div>
 </div>
@@ -4470,7 +4483,7 @@ Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}
 <div id="callout-130" class="callout-130-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div id="sol-held-out-unbiased" class="proof solution">
-<p><span class="proof-title"><em>Solution 10</em>. </span>Given <span class="math inline">\(\mathcal{T}\)</span>, the <a href="#def-fitted-model">fitted model</a> <span class="math inline">\(\hat{y}\)</span> is fixed. Each held-out pair has the same distribution as <span class="math inline">\((X_{*}, Y_{*})\)</span> and is independent of <span class="math inline">\(\mathcal{T}\)</span>, so each loss has conditional expectation <span class="math inline">\({\mathbb{E}\mathopen{}\left[\ell_{*,j} \mid \mathcal{T}\right]\mathclose{}} = \operatorname{Err}_{\mathcal{T}}\)</span> by <a href="#eq-generalization-error" class="quarto-xref">Equation&nbsp;14</a>. Then</p>
+<p><span class="proof-title"><em>Solution 10</em>. </span>Given <span class="math inline">\(\mathcal{T}\)</span>, the <a href="#def-fitted-model">fitted model</a> <span class="math inline">\(\hat{y}\)</span> is fixed. Each held-out pair has the same distribution as <span class="math inline">\((X_{*}, Y_{*})\)</span> and is independent of <span class="math inline">\(\mathcal{T}\)</span>, so each loss has conditional expectation <span class="math inline">\({\mathbb{E}\mathopen{}\left[\ell_{*,j} \mid \mathcal{T}\right]\mathclose{}} = \operatorname{Err}_{\mathcal{T}}\)</span> by <a href="#eq-generalization-error" class="quarto-xref">Equation&nbsp;16</a>. Then</p>
 <p><span id="eqn-0901c69d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 &amp; {\mathbb{E}\mathopen{}\left[\frac{1}{m}\sum_{j=1}^{m} \ell_{*,j} \mid \mathcal{T}\right]\mathclose{}}
@@ -4757,7 +4770,7 @@ The ISLR section heading was verified in the PDF; rme paraphrases its text.
 \\
 &amp; \mathcal{T}= \mathopen{}\left((x_{i}, y_{i})\right)\mathclose{}_{i\in I_{\text{train}}}.
 \end{aligned}
-\tag{47}\]</span></span></p>
+\tag{49}\]</span></span></p>
 <p>Source: <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[7, pp. 198–201]</a></span>; <span class="citation" data-cites="wikipedia_training_validation_and_test_data_sets">Wikipedia contributors <a href="#ref-wikipedia_training_validation_and_test_data_sets" role="doc-biblioref">[4]</a></span>.</p>
 </div>
 </div>
@@ -4834,7 +4847,7 @@ The ISLR section heading was verified in the PDF; rme paraphrases its text.
 <p><span class="theorem-title"><strong>Definition 44 (Validation set)</strong></span> The <strong>validation set</strong> of a <a href="#def-data-splits">training/validation/test split</a> is the <a href="#def-held-out-set">held-out set</a> of observations indexed by <span class="math inline">\(I_{\text{val}}\)</span>, used for <a href="#def-model-selection">model selection</a> among candidate <a href="#def-fitted-model">fitted models</a> fitted to the training set:</p>
 <p><span id="eq-validation-set"><span class="math display">\[
 \mathopen{}\left((x_{i}, y_{i})\right)\mathclose{}_{i\in I_{\text{val}}}.
-\tag{48}\]</span></span></p>
+\tag{50}\]</span></span></p>
 <p>Source: <span class="citation" data-cites="wikipedia_training_validation_and_test_data_sets">Wikipedia contributors <a href="#ref-wikipedia_training_validation_and_test_data_sets" role="doc-biblioref">[4]</a></span>.</p>
 </div>
 </div>
@@ -4856,7 +4869,7 @@ The ISLR section heading was verified in the PDF; rme paraphrases its text.
 <p><span class="theorem-title"><strong>Definition 45 (Validation error)</strong></span> The <strong>validation error</strong> of a <a href="#def-fitted-model">fitted model</a> <span class="math inline">\(\hat{y}\)</span> fitted to a <a href="#def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span> is its sample mean <a href="#def-observation-loss">loss</a> <span class="math inline">\(\ell_{i}\)</span> on the <a href="#def-validation-set">validation set</a>, indexed by <span class="math inline">\(I_{\text{val}}\)</span>:</p>
 <p><span id="eq-validation-error"><span class="math display">\[
 \overline{\operatorname{err}}_{\text{val}}\stackrel{\text{def}}{=}\frac{1}{\mathopen{}\left|I_{\text{val}}\right|\mathclose{}}\sum_{i\in I_{\text{val}}} \ell_{i}.
-\tag{49}\]</span></span></p>
+\tag{51}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -4878,7 +4891,7 @@ The ISLR section heading was verified in the PDF; rme paraphrases its text.
 <p><span id="eq-validation-choice"><span class="math display">\[
 \hat{l} \stackrel{\text{def}}{=}\arg \min_{l} \frac{1}{\mathopen{}\left|I_{\text{val}}\right|\mathclose{}}\sum_{i\in I_{\text{val}}}
 {L\mathopen{}\left(y_{i}, {{\hat{y}_{l}}\mathopen{}\left(x_{i}\right)\mathclose{}}\right)\mathclose{}}.
-\tag{50}\]</span></span></p>
+\tag{52}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -4899,7 +4912,7 @@ The ISLR section heading was verified in the PDF; rme paraphrases its text.
 <p><span class="theorem-title"><strong>Definition 47 (Test set)</strong></span> The <strong>test set</strong> of a <a href="#def-data-splits">training/validation/test split</a> is the <a href="#def-held-out-set">held-out set</a> of observations indexed by <span class="math inline">\(I_{\text{test}}\)</span>, on which the <a href="#def-fitted-model">fitted model</a> <span class="math inline">\({\hat{y}_{\hat{l}}}\)</span> that the <a href="#def-validation-choice">validation choice</a> picks is scored:</p>
 <p><span id="eq-test-set"><span class="math display">\[
 \mathopen{}\left((x_{i}, y_{i})\right)\mathclose{}_{i\in I_{\text{test}}}.
-\tag{51}\]</span></span></p>
+\tag{53}\]</span></span></p>
 <p>Source: <span class="citation" data-cites="wikipedia_training_validation_and_test_data_sets">Wikipedia contributors <a href="#ref-wikipedia_training_validation_and_test_data_sets" role="doc-biblioref">[4]</a></span>.</p>
 </div>
 </div>
@@ -4921,7 +4934,7 @@ The ISLR section heading was verified in the PDF; rme paraphrases its text.
 <p><span class="theorem-title"><strong>Definition 48 (Test error)</strong></span> The <strong>test error</strong> of a <a href="#def-fitted-model">fitted model</a> <span class="math inline">\(\hat{y}\)</span> fitted to a <a href="#def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span> is its sample mean <a href="#def-observation-loss">loss</a> <span class="math inline">\(\ell_{i}\)</span> on the <a href="#def-test-set">test set</a>, indexed by <span class="math inline">\(I_{\text{test}}\)</span>:</p>
 <p><span id="eq-test-error"><span class="math display">\[
 \overline{\operatorname{err}}_{\text{test}}\stackrel{\text{def}}{=}\frac{1}{\mathopen{}\left|I_{\text{test}}\right|\mathclose{}}\sum_{i\in I_{\text{test}}} \ell_{i}.
-\tag{52}\]</span></span></p>
+\tag{54}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -5502,7 +5515,7 @@ Table&nbsp;3: Validation and test sRMSE for the chosen model
 <p><span class="theorem-title"><strong>Definition 52 (Folds)</strong></span> A division of a <a href="#def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span>, indexed by <span class="math inline">\(I\)</span>, into <span class="math inline">\(k\)</span> <strong>folds</strong> is a partition of <span class="math inline">\(I\)</span> into <span class="math inline">\(k\)</span> nonempty, disjoint subsets <span class="math inline">\(\mathcal{F}_{1}, \ldots, \mathcal{F}_{k}\)</span>:</p>
 <p><span id="eq-folds"><span class="math display">\[
 \mathcal{F}_{1} \cup \cdots \cup \mathcal{F}_{k} = I.
-\tag{53}\]</span></span></p>
+\tag{55}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -5543,7 +5556,7 @@ Table&nbsp;3: Validation and test sRMSE for the chosen model
 <p><span class="theorem-title"><strong>Definition 53 (Fold-out fitted model)</strong></span> For <a href="#def-folds">fold</a> <span class="math inline">\(\mathcal{F}_{j}\)</span>, the <strong>fold-out fitted model</strong> <span class="math inline">\({\hat{y}^{(-j)}\mathopen{}\left(\cdot\right)\mathclose{}}\)</span> is the <a href="#def-fitted-model">fitted model</a> that a <a href="#def-fitting-procedure">fitting procedure</a> <span class="math inline">\(g\)</span> produces from the observations outside that fold:</p>
 <p><span id="eq-fold-out-fitted-model"><span class="math display">\[
 {\hat{y}^{(-j)}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{{\hat{y}_{\mathopen{}\left((x_{i}, y_{i})\right)\mathclose{}_{i\in I\setminus \mathcal{F}_{j}}}}\mathopen{}\left(x\right)\mathclose{}}.
-\tag{54}\]</span></span></p>
+\tag{56}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -5622,8 +5635,8 @@ rme's remark that k = 5 or 10 is typical is in [choosing the number of folds](ht
 </div>
 </div>
 </div>
-<p>The summary <a href="./prediction.html#def-prediction-error">prediction-error</a> measure in the last step of <a href="#def-kfold" class="quarto-xref">Definition&nbsp;54</a> is usually the <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate"><span class="math inline">\(k\)</span>-fold cross-validation estimate</a>, which is the <a href="./exploratory-descriptive.html#def-sample-mean">sample mean</a>, over all observations, of <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#thm-cv-estimate-by-pair">the loss of each observation under the model fit without its fold</a>. <span id="def-cv-estimate"></span><span id="eq-cv-estimate"></span><span id="rem-source-cv-estimate"></span><span id="exr-cv-estimate-by-fold"></span><span id="sol-cv-estimate-by-fold"></span><span id="exr-cv-estimate-by-fold-simplify"></span><span id="sol-cv-estimate-by-fold-simplify"></span><span id="thm-cv-estimate-by-fold"></span><span id="eq-cv-estimate-by-fold"></span></p>
-<p>A fold’s <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-mse">fold mean squared error</a> is the <a href="./prediction.html#def-prediction-mse">mean squared error</a> on that fold of the model fit without it. <span id="def-fold-mse"></span><span id="eq-fold-mse"></span><span id="rem-source-fold-mse"></span></p>
+<p>The summary <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error">prediction-error</a> measure in the last step of <a href="#def-kfold" class="quarto-xref">Definition&nbsp;54</a> is usually the <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate"><span class="math inline">\(k\)</span>-fold cross-validation estimate</a>, which is the <a href="./exploratory-descriptive.html#def-sample-mean">sample mean</a>, over all observations, of <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#thm-cv-estimate-by-pair">the loss of each observation under the model fit without its fold</a>. <span id="def-cv-estimate"></span><span id="eq-cv-estimate"></span><span id="rem-source-cv-estimate"></span><span id="exr-cv-estimate-by-fold"></span><span id="sol-cv-estimate-by-fold"></span><span id="exr-cv-estimate-by-fold-simplify"></span><span id="sol-cv-estimate-by-fold-simplify"></span><span id="thm-cv-estimate-by-fold"></span><span id="eq-cv-estimate-by-fold"></span></p>
+<p>A fold’s <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-mse">fold mean squared error</a> is the <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse">mean squared error</a> on that fold of the model fit without it. <span id="def-fold-mse"></span><span id="eq-fold-mse"></span><span id="rem-source-fold-mse"></span></p>
 <p><a href="#def-kfold">Cross-validation</a> targets the <a href="#def-expected-generalization-error">expected generalization error</a> of a model fit to the <span class="math inline">\(n- n_{j}\)</span> observations outside fold <span class="math inline">\(\mathcal{F}_{j}\)</span>, <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#rem-cv-estimate">not the generalization error of the model fit to all <span class="math inline">\(n\)</span></a>, and <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#rem-choosing-k">the number of folds changes its bias, its variance and the number of fits it needs</a>. <span id="rem-cv-estimate"></span><span id="rem-choosing-k"></span></p>
 <!--
 This fragment's R chunks use objects made by earlier fragments
@@ -6061,7 +6074,7 @@ Figure&nbsp;9: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 <p><span class="theorem-title"><strong>Definition 55 (Leave-one-out cross-validation)</strong></span> <strong>Leave-one-out cross-validation (LOOCV)</strong> is <a href="#def-kfold"><span class="math inline">\(k\)</span>-fold cross-validation</a> with <span class="math inline">\(k= n\)</span>, so that each of the <span class="math inline">\(n\)</span> <a href="#def-folds">folds</a> holds one observation, and the <a href="#def-fold-out-fitted-model">fold-out fitted model</a> <span class="math inline">\({\hat{y}^{(-{\kappa\mathopen{}\left(i\right)\mathclose{}})}\mathopen{}\left(\cdot\right)\mathclose{}}\)</span> of observation <span class="math inline">\(i\)</span>’s <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment">fold</a> is fitted to all observations except observation <span class="math inline">\(i\)</span>. Its <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate">cross-validation estimate</a> is <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair">the per-pair form of the cross-validation estimate</a> with <span class="math inline">\(k= n\)</span>:</p>
 <p><span id="eq-loocv"><span class="math display">\[
 \widehat{\operatorname{Err}}_{\text{CV}(n)} = \frac{1}{n} \sum_{i\in I} {\mathopen{}\left({\hat{y}^{(-{\kappa\mathopen{}\left(i\right)\mathclose{}})}\mathopen{}\left(x_{i}\right)\mathclose{}} - y_{i}\right)\mathclose{}}^{2}.
-\tag{55}\]</span></span></p>
+\tag{57}\]</span></span></p>
 <p>Source: <span class="citation" data-cites="james2021islr2e">James et al. <a href="#ref-james2021islr2e" role="doc-biblioref">[7, Sec. 5.1.2]</a></span>; <span class="citation" data-cites="wikipedia_cross_validation_statistics">Wikipedia contributors <a href="#ref-wikipedia_cross_validation_statistics" role="doc-biblioref">[14]</a></span>.</p>
 </div>
 </div>
@@ -6098,12 +6111,12 @@ Figure&nbsp;9: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 <div id="callout-166" class="callout-166-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#exr-loocv" class="quarto-xref">Exercise&nbsp;12</a>, part 3, worked in <a href="#sol-loocv" class="quarto-xref">Solution&nbsp;12</a>. It uses <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair">the per-pair form of the cross-validation estimate</a> and <a href="#eq-fold-out-fitted-model" class="quarto-xref">Equation&nbsp;54</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#exr-loocv" class="quarto-xref">Exercise&nbsp;12</a>, part 3, worked in <a href="#sol-loocv" class="quarto-xref">Solution&nbsp;12</a>. It uses <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair">the per-pair form of the cross-validation estimate</a> and <a href="#eq-fold-out-fitted-model" class="quarto-xref">Equation&nbsp;56</a>.</p>
 <p>Each step below changes one thing.</p>
 <ol type="1">
-<li><p>With <span class="math inline">\(k = n\)</span>, the <span class="math inline">\(n\)</span> nonempty, disjoint <a href="#def-folds">folds</a> of <a href="#eq-folds" class="quarto-xref">Equation&nbsp;53</a> partition the <span class="math inline">\(n\)</span> indices of <span class="math inline">\(I\)</span>, so each fold holds exactly one index. (A partition of <span class="math inline">\(n\)</span> indices into <span class="math inline">\(n\)</span> nonempty, disjoint subsets has one index per subset.)</p></li>
+<li><p>With <span class="math inline">\(k = n\)</span>, the <span class="math inline">\(n\)</span> nonempty, disjoint <a href="#def-folds">folds</a> of <a href="#eq-folds" class="quarto-xref">Equation&nbsp;55</a> partition the <span class="math inline">\(n\)</span> indices of <span class="math inline">\(I\)</span>, so each fold holds exactly one index. (A partition of <span class="math inline">\(n\)</span> indices into <span class="math inline">\(n\)</span> nonempty, disjoint subsets has one index per subset.)</p></li>
 <li><p>For <a href="./exploratory-descriptive.html#def-observation">observation</a> <span class="math inline">\(i\)</span>, <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#eq-fold-assignment">the fold assignment</a> gives <span class="math inline">\(i \in \mathcal{F}_{{\kappa\mathopen{}\left(i\right)\mathclose{}}}\)</span>, so <span class="math inline">\(\mathcal{F}_{{\kappa\mathopen{}\left(i\right)\mathclose{}}} = {\mathopen{}\left\{i\right\}\mathclose{}}\)</span>. (Fold <span class="math inline">\({\kappa\mathopen{}\left(i\right)\mathclose{}}\)</span> holds one index, and that index is <span class="math inline">\(i\)</span>.)</p></li>
-<li><p>Let <span class="math inline">\(g\)</span> be the <a href="#def-fitting-procedure">fitting procedure</a>, which maps a <a href="#def-training-set">training set</a> to a <a href="#def-fitted-model">fitted model</a>. The <a href="#def-fold-out-fitted-model">fold-out fitted model</a> of observation <span class="math inline">\(i\)</span> is then <span class="math inline">\({\hat{y}^{(-{\kappa\mathopen{}\left(i\right)\mathclose{}})}\mathopen{}\left(x\right)\mathclose{}} = {{\hat{y}_{\mathopen{}\left((x_{i'}, y_{i'})\right)\mathclose{}_{i' \in I \setminus {\mathopen{}\left\{i\right\}\mathclose{}}}}}\mathopen{}\left(x\right)\mathclose{}}\)</span>. (<a href="#eq-fold-out-fitted-model" class="quarto-xref">Equation&nbsp;54</a> with <span class="math inline">\(\mathcal{F}_{{\kappa\mathopen{}\left(i\right)\mathclose{}}} = {\mathopen{}\left\{i\right\}\mathclose{}}\)</span>.)</p></li>
+<li><p>Let <span class="math inline">\(g\)</span> be the <a href="#def-fitting-procedure">fitting procedure</a>, which maps a <a href="#def-training-set">training set</a> to a <a href="#def-fitted-model">fitted model</a>. The <a href="#def-fold-out-fitted-model">fold-out fitted model</a> of observation <span class="math inline">\(i\)</span> is then <span class="math inline">\({\hat{y}^{(-{\kappa\mathopen{}\left(i\right)\mathclose{}})}\mathopen{}\left(x\right)\mathclose{}} = {{\hat{y}_{\mathopen{}\left((x_{i'}, y_{i'})\right)\mathclose{}_{i' \in I \setminus {\mathopen{}\left\{i\right\}\mathclose{}}}}}\mathopen{}\left(x\right)\mathclose{}}\)</span>. (<a href="#eq-fold-out-fitted-model" class="quarto-xref">Equation&nbsp;56</a> with <span class="math inline">\(\mathcal{F}_{{\kappa\mathopen{}\left(i\right)\mathclose{}}} = {\mathopen{}\left\{i\right\}\mathclose{}}\)</span>.)</p></li>
 <li><p>This model is fitted to every observation except observation <span class="math inline">\(i\)</span>, and it does not involve <span class="math inline">\({\kappa\mathopen{}\left(i\right)\mathclose{}}\)</span> itself. (Step 3 depends on <span class="math inline">\(i\)</span> and <span class="math inline">\(g\)</span> only.)</p></li>
 <li><p>Hence each term <span class="math inline">\({\mathopen{}\left({\hat{y}^{(-{\kappa\mathopen{}\left(i\right)\mathclose{}})}\mathopen{}\left(x_i\right)\mathclose{}} - y_i\right)\mathclose{}}^{2}\)</span> of <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#eq-cv-estimate-by-pair">the per-pair form of the cross-validation estimate</a> is the same for every fold assignment. (Each term depends only on the fitted model in step 4, <span class="math inline">\(x_i\)</span> and <span class="math inline">\(y_i\)</span>.)</p></li>
 <li>
@@ -6134,7 +6147,7 @@ Figure&nbsp;9: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 <p><span class="theorem-title"><strong>Definition 56 (Term vector)</strong></span> Consider a model whose mean is a linear combination of <span class="math inline">\(p^{*}\)</span> terms <span class="math inline">\(t_{1}(x), \ldots, t_{p^{*}}(x)\)</span> of the covariate value, such as <span class="math inline">\(1\)</span>, <span class="math inline">\(x\)</span> and <span class="math inline">\(x^2\)</span>. The <strong>term vector</strong> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}\)</span> of observation <span class="math inline">\(i\)</span> is the column of its terms:</p>
 <p><span id="eq-term-vector"><span class="math display">\[
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i} \stackrel{\text{def}}{=}{\mathopen{}\left(t_{1}(x_{i}), \ldots, t_{p^{*}}(x_{i})\right)\mathclose{}}^{\top}.
-\tag{56}\]</span></span></p>
+\tag{58}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -6173,7 +6186,7 @@ Figure&nbsp;9: <a href="https://morrison-lab.github.io/mds/algebra-basics.html#d
 <p><span class="theorem-title"><strong>Definition 57 (Cross-product matrix (sum-of-squares and cross-products matrix))</strong></span> The <strong>cross-product matrix</strong> <span class="math inline">\(A\)</span> of <a href="#def-term-vector">term vectors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}\)</span>, <span class="math inline">\(i\in I\)</span>, of a training set indexed by <span class="math inline">\(I\)</span>, is the sum of their outer products:</p>
 <p><span id="eq-cross-product-matrix"><span class="math display">\[
 A\stackrel{\text{def}}{=}\sum_{i\in I} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}}^{\top}.
-\tag{57}\]</span></span></p>
+\tag{59}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -6250,7 +6263,7 @@ A= {\mathbf{D}}^{\top} \mathbf{D}.
 <p><span class="theorem-title"><strong>Definition 58 (Leverage)</strong></span> Consider a linear model fitted by <a href="./correlation-regression.html#def-ols">ordinary least squares</a>, with <a href="#def-term-vector">term vectors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}\)</span>, <span class="math inline">\(i\in I\)</span>, and an invertible <a href="#def-cross-product-matrix">cross-product matrix</a> <span class="math inline">\(A\)</span>. The <strong>leverage</strong> of observation <span class="math inline">\(i\)</span> is <span class="citation" data-cites="wikipedia_leverage_statistics"><a href="#ref-wikipedia_leverage_statistics" role="doc-biblioref">[16]</a></span></p>
 <p><span id="eq-leverage"><span class="math display">\[
 h_{i} \stackrel{\text{def}}{=}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}}^{\top} A^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}.
-\tag{58}\]</span></span></p>
+\tag{60}\]</span></span></p>
 <p>Source: <span class="citation" data-cites="wikipedia_leverage_statistics">Wikipedia contributors <a href="#ref-wikipedia_leverage_statistics" role="doc-biblioref">[16]</a></span>.</p>
 </div>
 </div>
@@ -6287,10 +6300,10 @@ h_{i} \stackrel{\text{def}}{=}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\sc
 <div id="callout-175" class="callout-175-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="thm-loocv-shortcut" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 8 (Leave-one-out cross-validation for least squares)</strong></span> For a linear model fitted by <a href="./correlation-regression.html#def-ols">ordinary least squares</a> with every <a href="#def-leverage">leverage</a> <span class="math inline">\(h_{i} &lt; 1\)</span>, the <a href="#def-loocv">leave-one-out estimate</a> can be computed from the single fit to all <span class="math inline">\(n\)</span> observations, from its <a href="./prediction.html#def-fitted-value">fitted values</a> <span class="math inline">\(\hat{y}_{i}\)</span>, their <a href="./prediction.html#def-prediction-error">prediction errors</a> <span class="math inline">\({{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}} = \hat{y}_{i} - y_{i}\)</span>, and the leverages:</p>
+<p><span class="theorem-title"><strong>Theorem 8 (Leave-one-out cross-validation for least squares)</strong></span> For a linear model fitted by <a href="./correlation-regression.html#def-ols">ordinary least squares</a> with every <a href="#def-leverage">leverage</a> <span class="math inline">\(h_{i} &lt; 1\)</span>, the <a href="#def-loocv">leave-one-out estimate</a> can be computed from the single fit to all <span class="math inline">\(n\)</span> observations, from its <a href="./prediction.html#def-fitted-value">fitted values</a> <span class="math inline">\(\hat{y}_{i}\)</span>, their <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error">prediction errors</a> <span class="math inline">\({{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}} = \hat{y}_{i} - y_{i}\)</span>, and the leverages:</p>
 <p><span id="eq-loocv-shortcut"><span class="math display">\[
 \widehat{\operatorname{Err}}_{\text{CV}(n)} = \frac{1}{n} \sum_{i\in I} {\mathopen{}\left(\frac{{{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}}{1 - h_{i}}\right)\mathclose{}}^{2}.
-\tag{59}\]</span></span></p>
+\tag{61}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -6350,7 +6363,7 @@ and cv_mse(), from _exm-kfold-simulated.qmd.
 <div id="callout-178" class="callout-178-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="exm-loocv-shortcut" class="theorem example">
-<p><span class="theorem-title"><strong>Example 41 (Leave-one-out cross-validation of the <code>mtcars</code> polynomials)</strong></span> This example computes <span class="math inline">\(\widehat{\operatorname{Err}}_{\text{CV}(32)}\)</span> for the four <code>mtcars</code> polynomials of <a href="#exr-overfitting" class="quarto-xref">Exercise&nbsp;1</a> in two ways: by fitting each model 32 times, as in <a href="#eq-loocv" class="quarto-xref">Equation&nbsp;55</a>, and by the single-fit formula of <a href="#thm-loocv-shortcut" class="quarto-xref">Theorem&nbsp;8</a>, with the leverages from <code><a href="https://rdrr.io/r/stats/influence.measures.html">hatvalues()</a></code>.</p>
+<p><span class="theorem-title"><strong>Example 41 (Leave-one-out cross-validation of the <code>mtcars</code> polynomials)</strong></span> This example computes <span class="math inline">\(\widehat{\operatorname{Err}}_{\text{CV}(32)}\)</span> for the four <code>mtcars</code> polynomials of <a href="#exr-overfitting" class="quarto-xref">Exercise&nbsp;1</a> in two ways: by fitting each model 32 times, as in <a href="#eq-loocv" class="quarto-xref">Equation&nbsp;57</a>, and by the single-fit formula of <a href="#thm-loocv-shortcut" class="quarto-xref">Theorem&nbsp;8</a>, with the leverages from <code><a href="https://rdrr.io/r/stats/influence.measures.html">hatvalues()</a></code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">loocv_by_formula</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">formula</span>, <span class="va">data</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">formula</span>, data <span class="op">=</span> <span class="va">data</span><span class="op">)</span></span>
@@ -6386,10 +6399,10 @@ and cv_mse(), from _exm-kfold-simulated.qmd.
 <span>  <span class="va">mtcars_loocv</span><span class="op">$</span><span class="va">degree</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/which.min.html">which.min</a></span><span class="op">(</span><span class="va">mtcars_loocv</span><span class="op">$</span><span class="va">formula</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span>max_difference <span class="op">=</span> <span class="va">loocv_max_diff</span>, best_degree <span class="op">=</span> <span class="va">mtcars_best_loocv</span><span class="op">)</span></span>
 <span><span class="co">#&gt; max_difference    best_degree </span></span>
-<span><span class="co">#&gt;    8.88178e-15    2.00000e+00</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="co">#&gt;    1.06581e-14    2.00000e+00</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>The two columns differ by at most 8.9e-15, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random (<a href="#lem-loocv-not-random" class="quarto-xref">Lemma&nbsp;1</a>), rerunning it always gives the same choice.</p>
+<p>The two columns differ by at most 1.1e-14, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random (<a href="#lem-loocv-not-random" class="quarto-xref">Lemma&nbsp;1</a>), rerunning it always gives the same choice.</p>
 </div>
 </div>
 </div>
@@ -6431,7 +6444,7 @@ and cv_mse(), from _exm-kfold-simulated.qmd.
 <p><span id="eq-cv-estimate-indexed"><span class="math display">\[
 {\widehat{\operatorname{Err}}^{g}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{n} \sum_{i\in I}
 {\mathopen{}\left({\hat{y}^{(-{\kappa\mathopen{}\left(i\right)\mathclose{}})}\mathopen{}\left(x_{i}\right)\mathclose{}} - y_{i}\right)\mathclose{}}^{2}.
-\tag{60}\]</span></span></p>
+\tag{62}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -6453,7 +6466,7 @@ and cv_mse(), from _exm-kfold-simulated.qmd.
 <p><span id="eq-cv-choice"><span class="math display">\[
 {g^{\text{CV}}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \stackrel{\text{def}}{=}
 {\hat{y}_{\min \arg \min_{l} {\widehat{\operatorname{Err}}^{g_{l}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}}}.
-\tag{61}\]</span></span></p>
+\tag{63}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -6506,7 +6519,7 @@ and cv_mse(), from _exm-kfold-simulated.qmd.
 <p><span class="theorem-title"><strong>Definition 61 (Nested cross-validation)</strong></span> <strong>Nested cross-validation</strong> is <a href="#def-kfold"><span class="math inline">\(k\)</span>-fold cross-validation</a> of the <a href="#def-cv-choice">cross-validation choice procedure</a> <span class="math inline">\(g^{\text{CV}}\)</span>: its estimate on a training set <span class="math inline">\(\mathcal{T}\)</span> is</p>
 <p><span id="eq-nested-cv"><span class="math display">\[
 {\widehat{\operatorname{Err}}^{g^{\text{CV}}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}.
-\tag{62}\]</span></span></p>
+\tag{64}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -6597,7 +6610,7 @@ and cv_mse(), from _exm-kfold-simulated.qmd.
 <p><span class="theorem-title"><strong>Definition 62 (Fold-based standard error)</strong></span> The <strong>fold-based standard error</strong> <span class="math inline">\(\operatorname{SE}_{\text{CV}(k)}\)</span> of a <span class="math inline">\(k\)</span>-fold <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate">cross-validation estimate</a> is the <a href="./exploratory-descriptive.html#def-sample-sd">sample standard deviation</a> of the <span class="math inline">\(k\)</span> <a href="https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-mse">fold sMSEs</a>, divided by <span class="math inline">\(\sqrt{k}\)</span>:</p>
 <p><span id="eq-cv-se"><span class="math display">\[
 \operatorname{SE}_{\text{CV}(k)} \stackrel{\text{def}}{=}\frac{{\mathop{\widehat{\operatorname{SD}}}\nolimits\mathopen{}\left(\operatorname{MSE}_{1}, \ldots, \operatorname{MSE}_{k}\right)\mathclose{}}}{\sqrt{k}}.
-\tag{63}\]</span></span></p>
+\tag{65}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -6633,7 +6646,7 @@ and cv_mse(), from _exm-kfold-simulated.qmd.
 <div id="callout-190" class="callout-190-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <div id="rem-cv-se" class="proof remark">
-<p><span class="proof-title"><em>Remark 38</em> (The fold-based standard error is only a rough guide). </span><span class="citation" data-cites="hastie2009elements">Hastie et al. <a href="#ref-hastie2009elements" role="doc-biblioref">[5, Sec. 7.10.1]</a></span> draw standard-error bars computed from the per-fold errors as in <a href="#eq-cv-se" class="quarto-xref">Equation&nbsp;63</a>. That formula treats the <span class="math inline">\(k\)</span> fold errors as if they were independent, which they are not: every pair of folds shares <span class="math inline">\(k- 2\)</span> folds of training data. So <span class="math inline">\(\operatorname{SE}_{\text{CV}(k)}\)</span> is a rough indication of how much <span class="math inline">\(\widehat{\operatorname{Err}}_{\text{CV}(k)}\)</span> might change with a different sample, not a <a href="./estimation.html#def-SE">standard error</a> of <span class="math inline">\(\widehat{\operatorname{Err}}_{\text{CV}(k)}\)</span>.</p>
+<p><span class="proof-title"><em>Remark 38</em> (The fold-based standard error is only a rough guide). </span><span class="citation" data-cites="hastie2009elements">Hastie et al. <a href="#ref-hastie2009elements" role="doc-biblioref">[5, Sec. 7.10.1]</a></span> draw standard-error bars computed from the per-fold errors as in <a href="#eq-cv-se" class="quarto-xref">Equation&nbsp;65</a>. That formula treats the <span class="math inline">\(k\)</span> fold errors as if they were independent, which they are not: every pair of folds shares <span class="math inline">\(k- 2\)</span> folds of training data. So <span class="math inline">\(\operatorname{SE}_{\text{CV}(k)}\)</span> is a rough indication of how much <span class="math inline">\(\widehat{\operatorname{Err}}_{\text{CV}(k)}\)</span> might change with a different sample, not a <a href="./estimation.html#def-SE">standard error</a> of <span class="math inline">\(\widehat{\operatorname{Err}}_{\text{CV}(k)}\)</span>.</p>
 </div>
 </div>
 </div>
@@ -6655,7 +6668,7 @@ and cv_mse(), from _exm-kfold-simulated.qmd.
 <p><span id="eq-fold-mse-indexed"><span class="math display">\[
 {\operatorname{MSE}^{g}_{j}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{n_{j}} \sum_{i\in \mathcal{F}_{j}}
 {\mathopen{}\left({\hat{y}^{(-j)}\mathopen{}\left(x_{i}\right)\mathclose{}} - y_{i}\right)\mathclose{}}^{2}.
-\tag{64}\]</span></span></p>
+\tag{66}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -6676,7 +6689,7 @@ and cv_mse(), from _exm-kfold-simulated.qmd.
 <p><span class="theorem-title"><strong>Definition 64 (Fold-based standard error of a named procedure)</strong></span> The <strong>fold-based standard error of procedure</strong> <span class="math inline">\(g\)</span> on a training set <span class="math inline">\(\mathcal{T}\)</span>, <span class="math inline">\({\operatorname{SE}^{g}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}\)</span>, is the <a href="#def-cv-se">fold-based standard error</a> computed from the <a href="#def-fold-mse-indexed">fold sMSEs of <span class="math inline">\(g\)</span></a>:</p>
 <p><span id="eq-cv-se-indexed"><span class="math display">\[
 {\operatorname{SE}^{g}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{{\mathop{\widehat{\operatorname{SD}}}\nolimits\mathopen{}\left({\operatorname{MSE}^{g}_{1}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}, \ldots, {\operatorname{MSE}^{g}_{k}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}\right)\mathclose{}}}{\sqrt{k}}.
-\tag{65}\]</span></span></p>
+\tag{67}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -6697,7 +6710,7 @@ and cv_mse(), from _exm-kfold-simulated.qmd.
 <p><span class="theorem-title"><strong>Definition 65 (One-standard-error rule)</strong></span> Let <span class="math inline">\(g_{1}, \ldots, g_{L}\)</span> be candidate <a href="#def-fitting-procedure">fitting procedures</a>, each <a href="#def-flexibility">at least as flexible</a> as the one before, cross-validated on a training set <span class="math inline">\(\mathcal{T}\)</span> with the same folds, and let <span class="math inline">\(g_{l^*}\)</span> be the one with the smallest <a href="#def-cv-estimate-indexed">cross-validation estimate</a>. The <strong>one-standard-error rule</strong> chooses the smallest <span class="math inline">\(l\)</span> whose estimate is within one <a href="#def-cv-se-indexed">fold-based standard error</a> of the smallest:</p>
 <p><span id="eq-one-se-rule"><span class="math display">\[
 {\widehat{\operatorname{Err}}^{g_{l}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \le {\widehat{\operatorname{Err}}^{g_{l^*}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} + {\operatorname{SE}^{g_{l^*}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}.
-\tag{66}\]</span></span></p>
+\tag{68}\]</span></span></p>
 <p>Source: <span class="citation" data-cites="hastie2009elements james2021islr2e"><a href="#ref-hastie2009elements" role="doc-biblioref">[5, Sec. 7.10.1]</a>, <a href="#ref-james2021islr2e" role="doc-biblioref">[7, Sec. 6.1.3]</a></span>.</p>
 </div>
 </div>
@@ -6784,12 +6797,12 @@ from _exm-train-test-error-simulated.qmd.
 <span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-one-se-rule" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-one-se-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;10: 10-fold cross-validation estimates, with bars of one <a href="#def-cv-se">fold-based standard error</a> (<a href="#eq-cv-se" class="quarto-xref">Equation&nbsp;63</a>). The dashed line is one fold-based standard error above the smallest estimate.
+Figure&nbsp;10: 10-fold cross-validation estimates, with bars of one <a href="#def-cv-se">fold-based standard error</a> (<a href="#eq-cv-se" class="quarto-xref">Equation&nbsp;65</a>). The dashed line is one fold-based standard error above the smallest estimate.
 </figcaption><div aria-describedby="fig-one-se-rule-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="model-validation_files/figure-html/one-se-rule-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;10: 10-fold cross-validation estimates, with bars of one fold-based standard error (Equation&nbsp;63). The dashed line is one fold-based standard error above the smallest estimate."><img src="model-validation_files/figure-html/one-se-rule-plot-1.png" class="img-fluid figure-img" alt="Ten-fold cross-validation estimate against polynomial degree from 1 to 10, with error bars of one fold-based standard error. A dashed horizontal line sits one fold-based standard error above the smallest estimate." width="672"></a></p>
+<figure class="figure"><p><a href="model-validation_files/figure-html/one-se-rule-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;10: 10-fold cross-validation estimates, with bars of one fold-based standard error (Equation&nbsp;65). The dashed line is one fold-based standard error above the smallest estimate."><img src="model-validation_files/figure-html/one-se-rule-plot-1.png" class="img-fluid figure-img" alt="Ten-fold cross-validation estimate against polynomial degree from 1 to 10, with error bars of one fold-based standard error. A dashed horizontal line sits one fold-based standard error above the smallest estimate." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -7126,7 +7139,7 @@ so it renders after that one.
 </ol>
 <p>Answer the following:</p>
 <ol type="1">
-<li>What is the smallest possible generalization error (<a href="#eq-generalization-error" class="quarto-xref">Equation&nbsp;14</a>) of any <a href="#def-fitted-model">fitted model</a> for <span class="math inline">\(Y\)</span> here?</li>
+<li>What is the smallest possible generalization error (<a href="#eq-generalization-error" class="quarto-xref">Equation&nbsp;16</a>) of any <a href="#def-fitted-model">fitted model</a> for <span class="math inline">\(Y\)</span> here?</li>
 <li>Simulate the analyst’s procedure. What cross-validation estimate does it report?</li>
 <li>Repeat the simulation, but carry out step 1 inside each fold, using only that fold’s training observations. What estimate does this give?</li>
 </ol>
@@ -9302,14 +9315,14 @@ document.querySelectorAll("main table").forEach(function (t) {
 <span id="cb49-574"><a href="#cb49-574" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb49-575"><a href="#cb49-575" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/model-validation/_rem-kfold-vs-validation-set.qmd &gt;}}</span>
 <span id="cb49-576"><a href="#cb49-576" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb49-577"><a href="#cb49-577" aria-hidden="true" tabindex="-1"></a>The summary <span class="co">[</span><span class="ot">prediction-error</span><span class="co">](prediction.qmd#def-prediction-error)</span> measure in the last step of @def-kfold</span>
+<span id="cb49-577"><a href="#cb49-577" aria-hidden="true" tabindex="-1"></a>The summary <span class="co">[</span><span class="ot">prediction-error</span><span class="co">](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error)</span> measure in the last step of @def-kfold</span>
 <span id="cb49-578"><a href="#cb49-578" aria-hidden="true" tabindex="-1"></a>is usually the <span class="co">[</span><span class="ot">$\nfolds$-fold cross-validation estimate</span><span class="co">](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate)</span>,</span>
 <span id="cb49-579"><a href="#cb49-579" aria-hidden="true" tabindex="-1"></a>which is the <span class="co">[</span><span class="ot">sample mean</span><span class="co">](exploratory-descriptive.qmd#def-sample-mean)</span>, over all observations,</span>
 <span id="cb49-580"><a href="#cb49-580" aria-hidden="true" tabindex="-1"></a>of <span class="co">[</span><span class="ot">the loss of each observation under the model fit without its fold</span><span class="co">](https://morrison-lab.github.io/lds/chapters/resampling.html#thm-cv-estimate-by-pair)</span>.</span>
 <span id="cb49-581"><a href="#cb49-581" aria-hidden="true" tabindex="-1"></a>[]{#def-cv-estimate}[]{#eq-cv-estimate}[]{#rem-source-cv-estimate}[]{#exr-cv-estimate-by-fold}[]{#sol-cv-estimate-by-fold}[]{#exr-cv-estimate-by-fold-simplify}[]{#sol-cv-estimate-by-fold-simplify}[]{#thm-cv-estimate-by-fold}[]{#eq-cv-estimate-by-fold}</span>
 <span id="cb49-582"><a href="#cb49-582" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb49-583"><a href="#cb49-583" aria-hidden="true" tabindex="-1"></a>A fold's <span class="co">[</span><span class="ot">fold mean squared error</span><span class="co">](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-mse)</span></span>
-<span id="cb49-584"><a href="#cb49-584" aria-hidden="true" tabindex="-1"></a>is the <span class="co">[</span><span class="ot">mean squared error</span><span class="co">](prediction.qmd#def-prediction-mse)</span> on that fold</span>
+<span id="cb49-584"><a href="#cb49-584" aria-hidden="true" tabindex="-1"></a>is the <span class="co">[</span><span class="ot">mean squared error</span><span class="co">](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse)</span> on that fold</span>
 <span id="cb49-585"><a href="#cb49-585" aria-hidden="true" tabindex="-1"></a>of the model fit without it.</span>
 <span id="cb49-586"><a href="#cb49-586" aria-hidden="true" tabindex="-1"></a>[]{#def-fold-mse}[]{#eq-fold-mse}[]{#rem-source-fold-mse}</span>
 <span id="cb49-587"><a href="#cb49-587" aria-hidden="true" tabindex="-1"></a></span>

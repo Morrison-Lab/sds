@@ -312,6 +312,16 @@
    "url": "https://morrison-lab.github.io/mcs/sets.html#def-subset"
   },
   {
+   "id": "mds/algebra-basics#def-square-root",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-square-root",
+   "kind": "def",
+   "title": "square root",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root"
+  },
+  {
    "id": "mds/algebra-exponentials#def-exponential-function",
    "site": "mds",
    "page": "algebra-exponentials",
@@ -600,6 +610,26 @@
    "title": "input",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-input"
+  },
+  {
+   "id": "pds/loss-risk#def-outcome",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-outcome",
+   "kind": "def",
+   "title": "outcome",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-outcome"
+  },
+  {
+   "id": "pds/loss-risk#def-prediction-error",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-prediction-error",
+   "kind": "def",
+   "title": "prediction error",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error"
   },
   {
    "id": "pds/probability-basics#def-complement",
@@ -8274,6 +8304,10 @@
    "sds/intro-MLEs#def-mle"
   ],
   [
+   "sds/model-validation#def-covariate",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
    "sds/model-validation#def-cross-product-matrix",
    "sds/model-validation#def-term-vector"
   ],
@@ -8380,6 +8414,10 @@
   [
    "sds/model-validation#def-epe",
    "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/model-validation#def-epe",
+   "pds/loss-risk#def-prediction-error"
   ],
   [
    "sds/model-validation#def-epe",
@@ -8803,6 +8841,10 @@
   ],
   [
    "sds/model-validation#def-prediction-bias",
+   "pds/loss-risk#def-prediction-error"
+  ],
+  [
+   "sds/model-validation#def-prediction-bias",
    "sds/model-validation#def-fitting-procedure"
   ],
   [
@@ -8818,12 +8860,24 @@
    "sds/model-validation#def-covariate"
   ],
   [
+   "sds/model-validation#def-prediction-rmse",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
    "sds/model-validation#def-prediction-rule",
    "sds/model-validation#def-covariate"
   ],
   [
    "sds/model-validation#def-prediction-rule",
    "sds/model-validation#def-fitted-model"
+  ],
+  [
+   "sds/model-validation#def-predictive-model",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/model-validation#def-predictive-model",
+   "pds/loss-risk#def-prediction-error"
   ],
   [
    "sds/model-validation#def-predictive-model",
@@ -9140,6 +9194,10 @@
   [
    "sds/model-validation#thm-held-out-unbiased",
    "sds/model-validation#def-training-set"
+  ],
+  [
+   "sds/model-validation#thm-loocv-shortcut",
+   "pds/loss-risk#def-prediction-error"
   ],
   [
    "sds/model-validation#thm-loocv-shortcut",
