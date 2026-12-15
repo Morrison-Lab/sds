@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-15 12:15:58 (PST)
+Last modified: 2026-12-15 15:22:13 (PST)
 
 # 1 Introduction
 
@@ -218,7 +218,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 >
 > $$\mathop{\hat{\mathbb{p}}}\nolimits_1({+}) \approx 0.88 \tag{19}$$
 >
-> The [classification rule](#def-classification-rule) of [Example 1](#exm-classification) [predicts](prediction.llms.md#def-prediction) “has COVID-19” for this person, and the predicted probability says how sure that [prediction](prediction.llms.md#def-prediction) is: about 88%, not 100%.
+> The [classification rule](#def-classification-rule) of [Example 1](#exm-classification) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) “has COVID-19” for this person, and the predicted probability says how sure that [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) is: about 88%, not 100%.
 
 > **NOTE:**
 >

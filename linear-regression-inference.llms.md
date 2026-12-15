@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-15 12:15:58 (PST)
+Last modified: 2026-12-15 15:22:13 (PST)
 
 Show code
 
@@ -767,7 +767,7 @@ The next example, [Example 9](#exm-partial-f-test), uses the [partial](correlat
 
 > **NOTE:**
 >
-> **Exercise 7 (Two questions about a** $98$-horsepower car) The [one-feature fit](#sec-auto-fits) [predicts](prediction.llms.md#def-prediction) 24.5 miles per gallon for a car with $98$ horsepower.
+> **Exercise 7 (Two questions about a** $98$-horsepower car) The [one-feature fit](#sec-auto-fits) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) 24.5 miles per gallon for a car with $98$ horsepower.
 >
 > Which sources of error make that number uncertain as an [estimate](estimation.llms.md#def-estimate) of the *average* `mpg` of all $98$-horsepower cars?
 
@@ -789,7 +789,7 @@ The next example, [Example 9](#exm-partial-f-test), uses the [partial](correlat
 
 > **NOTE:**
 >
-> *Solution 9*. We should be less sure about the single car, because its [prediction error](prediction.llms.md#def-prediction-error) adds the [noise](model-validation.llms.md#def-noise) $\varepsilon_0$ to the error in $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 90.
+> *Solution 9*. We should be less sure about the single car, because its [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) adds the [noise](model-validation.llms.md#def-noise) $\varepsilon_0$ to the error in $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 90.
 
 > **NOTE:**
 >
@@ -840,7 +840,7 @@ The next example, [Example 9](#exm-partial-f-test), uses the [partial](correlat
 
 > **NOTE:**
 >
-> **Theorem 4 (The variance of a least squares prediction at a new input** $\phi_0$ is the noise variance times ${\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0$) Under the assumptions of [Theorem 1](#thm-coef-covariance), let $\phi_0 = \phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0)$ be the feature vector of a new input and $\hat{y}_0 = \phi_0 \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. Then the [prediction](prediction.llms.md#def-prediction)’s [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is
+> **Theorem 4 (The variance of a least squares prediction at a new input** $\phi_0$ is the noise variance times ${\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0$) Under the assumptions of [Theorem 1](#thm-coef-covariance), let $\phi_0 = \phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0)$ be the feature vector of a new input and $\hat{y}_0 = \phi_0 \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. Then the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value)’s [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is
 >
 > $${\operatorname{Var}\mathopen{}\left(\hat{y}_0\right)\mathclose{}} = \sigma^2 \, {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0.$$
 

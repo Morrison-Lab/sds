@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-15 12:15:58 (PST)
+Last modified: 2026-12-15 15:22:13 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -77,7 +77,7 @@ Last modified: 2026-12-15 12:15:58 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Covariate)** A **[covariate](https://en.wiktionary.org/wiki/covariate)** $x$ is a variable whose value is used to [predict](prediction.llms.md#def-prediction) the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y$.
+> **Definition 4 (Covariate)** A **[covariate](https://en.wiktionary.org/wiki/covariate)** $x$ is a variable whose value is used to [predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y$.
 
 > **NOTE:**
 >
@@ -193,13 +193,13 @@ Last modified: 2026-12-15 12:15:58 (PST)
 >
 > **Definition 14 (Prediction rule )**  
 >
-> A **prediction rule** is a [fitted model](#def-fitted-model) $\hat{h}$ that is used to [predict](prediction.llms.md#def-prediction) the outcome at a new [covariate](#def-covariate) value $x$. Its [prediction](prediction.llms.md#def-prediction) is $\hat{h}\mathopen{}\left(x\right)\mathclose{}$.
+> A **prediction rule** is a [fitted model](#def-fitted-model) $\hat{h}$ that is used to [predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) at a new [covariate](#def-covariate) value $x$. Its [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) is $\hat{h}\mathopen{}\left(x\right)\mathclose{}$.
 >
 > In words, the prediction rule takes a new covariate value and returns the fitted model’s value there.
 
 > **NOTE:**
 >
-> **Example 12 (A fitted line used to predict )** Take the line from [Example 11](#exm-fitted-model). Using it to [predict](prediction.llms.md#def-prediction) the fuel economy of a car that is not in the `mtcars` [data set](#def-data-set) makes it a [prediction rule](#def-prediction-rule). Using it only to describe the cars in the data set makes no [prediction](prediction.llms.md#def-prediction), so there it is a [fitted model](#def-fitted-model) and not a prediction rule.
+> **Example 12 (A fitted line used to predict )** Take the line from [Example 11](#exm-fitted-model). Using it to [predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) the fuel economy of a car that is not in the `mtcars` [data set](#def-data-set) makes it a [prediction rule](#def-prediction-rule). Using it only to describe the cars in the data set makes no [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value), so there it is a [fitted model](#def-fitted-model) and not a prediction rule.
 
 > **NOTE:**
 >
@@ -253,7 +253,7 @@ Last modified: 2026-12-15 12:15:58 (PST)
 
 > **NOTE:**
 >
-> **Definition 17 (Prediction function family (hypothesis class, hypothesis space))** A **prediction function family** $\mathcal{Y}$ (also called a **hypothesis class** or a **hypothesis space**) is a set of functions, each of which maps a [covariate](#def-covariate) value $x$ to a [prediction](prediction.llms.md#def-prediction) of the outcome.
+> **Definition 17 (Prediction function family (hypothesis class, hypothesis space))** A **prediction function family** $\mathcal{Y}$ (also called a **hypothesis class** or a **hypothesis space**) is a set of functions, each of which maps a [covariate](#def-covariate) value $x$ to a [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) of the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome).
 
 > **NOTE:**
 >
@@ -279,11 +279,11 @@ Last modified: 2026-12-15 12:15:58 (PST)
 
 > **NOTE:**
 >
-> **Definition 19 (Predictive model)** A **[predictive model](https://en.wikipedia.org/wiki/Predictive_modelling)** is a [model family](#def-model-family) or [fitted model](#def-fitted-model) whose purpose is to [predict](prediction.llms.md#def-prediction) the [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) of [new observations](#def-new-observation). Its quality is judged by its [prediction error](prediction.llms.md#def-prediction-error) on new observations, not by whether its form describes how the outcome arises.
+> **Definition 19 (Predictive model)** A **[predictive model](https://en.wikipedia.org/wiki/Predictive_modelling)** is a [model family](#def-model-family) or [fitted model](#def-fitted-model) whose purpose is to [predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) the [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) of [new observations](#def-new-observation). Its quality is judged by its [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) on new observations, not by whether its form describes how the outcome arises.
 
 > **NOTE:**
 >
-> **Example 16 (Polynomials as predictive models)** The polynomials of [Example 14](#exm-prediction-function-family) are a [predictive model](#def-predictive-model) when we choose among them by their [prediction error](prediction.llms.md#def-prediction-error) on [new observations](#def-new-observation). They are not a [scientific model](estimation.llms.md#def-scientific-model) of the outcome: a polynomial of high degree can [predict](prediction.llms.md#def-prediction) well without describing any physical condition or change.
+> **Example 16 (Polynomials as predictive models)** The [polynomials](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) of [Example 14](#exm-prediction-function-family) are a [predictive model](#def-predictive-model) when we choose among them by their [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) on [new observations](#def-new-observation). They are not a [scientific model](estimation.llms.md#def-scientific-model) of the outcome: a polynomial of high [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree) can [predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) well without describing any physical condition or change.
 
 > **NOTE:**
 >
@@ -378,7 +378,7 @@ Last modified: 2026-12-15 12:15:58 (PST)
 
 > **NOTE:**
 >
-> **Definition 24 (Root mean squared error of predictions)** The **sample root mean squared error (sRMSE)** of predictions, also called their **root mean squared error**, $\hat{y}_1, \ldots, \hat{y}_n$ of observed outcomes $y_1, \ldots, y_n$ is the square root of their [sMSE](prediction.llms.md#def-prediction-mse):
+> **Definition 24 (Root mean squared error of predictions)** The **sample root mean squared error (sRMSE)** of predictions, also called their **root mean squared error**, $\hat{y}_1, \ldots, \hat{y}_n$ of observed outcomes $y_1, \ldots, y_n$ is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of their [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse):
 >
 > $${\operatorname{sRMSE}\mathopen{}\left(\hat{y}\right)\mathclose{}} \stackrel{\text{def}}{=}\sqrt{{\operatorname{sMSE}\mathopen{}\left(\hat{y}\right)\mathclose{}}}.
 > \tag{18}$$
@@ -396,7 +396,7 @@ Last modified: 2026-12-15 12:15:58 (PST)
 >
 > **Example 19 (Empirical risk of a birth-weight model under squared error)**  
 >
-> The `birthwt` data record the birth weight in grams of babies born at Baystate Medical Center in Springfield, Massachusetts [\[8\]](#ref-hosmer1989applied), as distributed in R’s `MASS` package [\[9\]](#ref-venables2002modern). We fit a [linear regression](basic-statistical-methods.llms.md#def-linear-regression) of birth weight on the mother’s weight at her last menstrual period and her smoking status. We use every third row as the [held-out set](#def-held-out-set) and fit on the remaining rows, the [training set](#def-training-set). The [loss](#def-observation-loss) is the squared error, so the [empirical risk](#def-empirical-risk) is the mean of the squared [prediction errors](prediction.llms.md#def-prediction-error).
+> The `birthwt` data record the birth weight in grams of babies born at Baystate Medical Center in Springfield, Massachusetts [\[8\]](#ref-hosmer1989applied), as distributed in R’s `MASS` package [\[9\]](#ref-venables2002modern). We fit a [linear regression](basic-statistical-methods.llms.md#def-linear-regression) of birth weight on the mother’s weight at her last menstrual period and her smoking status. We use every third row as the [held-out set](#def-held-out-set) and fit on the remaining rows, the [training set](#def-training-set). The [loss](#def-observation-loss) is the [squared error](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss), so the [empirical risk](#def-empirical-risk) is the mean of the [squared prediction errors](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-squared-prediction-error).
 >
 > ## R
 >
@@ -540,7 +540,7 @@ Last modified: 2026-12-15 12:15:58 (PST)
 >
 > **Exercise 2 (Score a fitted model on a car it has not seen)** A [fitted model](#def-fitted-model) $\hat{y}$ has been fitted to a [training set](#def-training-set) $\mathcal{T}$ of $n$ observations, such as the 20 training cars of [Exercise 1](#exr-overfitting). A new car $(X_{*}, Y_{*})$ is then drawn from the same population, independently of $\mathcal{T}$.
 >
-> 1.  Holding $\mathcal{T}$ fixed, write the average [loss](#def-observation-loss) $\ell_{*}$ that $\hat{y}$ would incur over all such new cars, as an expectation. Then write it for squared-error loss, as the average squared [prediction error](prediction.llms.md#def-prediction-error).
+> 1.  Holding $\mathcal{T}$ fixed, write the average [loss](#def-observation-loss) $\ell_{*}$ that $\hat{y}$ would incur over all such new cars, as an expectation. Then write it for squared-error loss, as the average [squared prediction error](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-squared-prediction-error).
 > 2.  Which parts of your expression do you know, and which do you not know?
 > 3.  The training sRMSE of [Exercise 1](#exr-overfitting) is the square root of the [training error](#def-training-mse) $\overline{\operatorname{err}}$ under squared-error loss. What does $\overline{\operatorname{err}}$ use in place of your expectation?
 
@@ -672,7 +672,7 @@ Last modified: 2026-12-15 12:15:58 (PST)
 
 > **NOTE:**
 >
-> **Definition 36 (Expected prediction error at a covariate value)** The **expected prediction error at** $x$ (**EPE**; also the **expected squared prediction error**, **ESPE**) of a [fitted model](#def-fitted-model) $\hat{y}= {\hat{y}_{\mathcal{T}}}$ is the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of its squared [prediction error](prediction.llms.md#def-prediction-error) ${\mathbb{e}_{*}\mathopen{}\left(\hat{y}\right)\mathclose{}} = {\hat{y}\mathopen{}\left(X_{*}\right)\mathclose{}} - Y_{*}$ at a [new observation](#def-new-observation) with $X_{*}= x$. The fitted model comes from a [fitting procedure](#def-fitting-procedure) $g$ applied to a random [training set](#def-training-set) $\mathcal{T}$ of $n$ [observations](exploratory-descriptive.llms.md#def-observation), drawn independently of $(X_{*}, Y_{*})$, so the fitted model is random. The expected value is taken over $\mathcal{T}$ and over $Y_{*}$, so its value depends on $g$ and $n$:
+> **Definition 36 (Expected prediction error at a covariate value)** The **expected prediction error at** $x$ (**EPE**; also the **expected squared prediction error**, **ESPE**) of a [fitted model](#def-fitted-model) $\hat{y}= {\hat{y}_{\mathcal{T}}}$ is the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of its [squared prediction error](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-squared-prediction-error) ${\mathbb{e}_{*}\mathopen{}\left(\hat{y}\right)\mathclose{}} = {\hat{y}\mathopen{}\left(X_{*}\right)\mathclose{}} - Y_{*}$ at a [new observation](#def-new-observation) with $X_{*}= x$. The fitted model comes from a [fitting procedure](#def-fitting-procedure) $g$ applied to a random [training set](#def-training-set) $\mathcal{T}$ of $n$ [observations](exploratory-descriptive.llms.md#def-observation), drawn independently of $(X_{*}, Y_{*})$, so the fitted model is random. The expected value is taken over $\mathcal{T}$ and over $Y_{*}$, so its value depends on $g$ and $n$:
 >
 > $${\operatorname{EPE}^{g}_{n}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathbb{e}_{*}\mathopen{}\left({\hat{y}_{\mathcal{T}}}\right)\mathclose{}}^2 \mid X_{*}= x\right]\mathclose{}}.
 > \tag{32}$$
@@ -747,7 +747,7 @@ Last modified: 2026-12-15 12:15:58 (PST)
 
 > **NOTE:**
 >
-> **Example 29 (The expected prediction of a line on cylinders)** Treat the 392 cars of the `Auto` data [\[7\]](#ref-james2021islr2e) as the whole world of cars. A [training set](#def-training-set) is 30 cars drawn at random from it, and the learning algorithm fits the line of `mpg` on `cylinders`. Draw 2000 [training sets](#def-training-set), fit a line to each, and record each line’s [intercept term](correlation-regression.llms.md#def-slr-intercept), [slope](correlation-regression.llms.md#def-slr-slope), and [prediction](prediction.llms.md#def-prediction) at 4 cylinders. Both tabs draw with the `SyncRNG` package [\[11\]](#ref-vandenburg2024syncrng), a random number generator with the same algorithm in R and Python, from the same seed, so they pick the same cars:
+> **Example 29 (The expected prediction of a line on cylinders)** Treat the 392 cars of the `Auto` data [\[7\]](#ref-james2021islr2e) as the whole world of cars. A [training set](#def-training-set) is 30 cars drawn at random from it, and the learning algorithm fits the line of `mpg` on `cylinders`. Draw 2000 [training sets](#def-training-set), fit a line to each, and record each line’s [intercept term](correlation-regression.llms.md#def-slr-intercept), [slope](correlation-regression.llms.md#def-slr-slope), and [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) at 4 cylinders. Both tabs draw with the `SyncRNG` package [\[11\]](#ref-vandenburg2024syncrng), a random number generator with the same algorithm in R and Python, from the same seed, so they pick the same cars:
 >
 > ## Python
 >
@@ -814,7 +814,7 @@ Last modified: 2026-12-15 12:15:58 (PST)
 > #> 28.720 23.890 32.740  0.031
 > ```
 >
-> No single [training set](#def-training-set) produces the [expected prediction](#def-average-fit). The 2000 lines [predict](prediction.llms.md#def-prediction) anywhere from 23.9 to 32.7 miles per gallon for a four-cylinder car, and their mean, 28.7, is the expected prediction ${\mu_{\hat{y}}\mathopen{}\left(4\right)\mathclose{}}$ of [Equation 34](#eq-average-fit), with a 95% Monte Carlo [confidence interval](inference.llms.md#def-confidence-interval) of 28.66 to 28.78 (1.96 Monte Carlo [standard errors](estimation.llms.md#def-SE) either side). The two tabs print the same numbers up to rounding.
+> No single [training set](#def-training-set) produces the [expected prediction](#def-average-fit). The 2000 lines [predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) anywhere from 23.9 to 32.7 miles per gallon for a four-cylinder car, and their mean, 28.7, is the expected prediction ${\mu_{\hat{y}}\mathopen{}\left(4\right)\mathclose{}}$ of [Equation 34](#eq-average-fit), with a 95% Monte Carlo [confidence interval](inference.llms.md#def-confidence-interval) of 28.66 to 28.78 (1.96 Monte Carlo [standard errors](estimation.llms.md#def-SE) either side). The two tabs print the same numbers up to rounding.
 >
 > [Figure 1](#fig-average-fit-auto) plots 100 of the 2000 lines, their pointwise average, and the true [mean function](#def-mean-function):
 >
@@ -909,7 +909,9 @@ Last modified: 2026-12-15 12:15:58 (PST)
 
 > **NOTE:**
 >
-> **Definition 38 (Bias of a prediction)** Let $g$ be a [fitting procedure](#def-fitting-procedure), and let $\mathcal{T}$ be a random [training set](#def-training-set). At a covariate value $x$, the prediction ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ is a random variable, because it depends on the random training data. Let $\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}$ be a [new observation](#def-new-observation) with $X_{*}= x$. The **bias** of the prediction is the expected [prediction error](prediction.llms.md#def-prediction-error) of the prediction ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ of the new outcome $Y_{*}$. The expectation averages over [training sets](#def-training-set) and over the new outcome:
+> **Definition 38 (Bias of a prediction)**  
+>
+> Let $g$ be a [fitting procedure](#def-fitting-procedure), and let $\mathcal{T}$ be a random [training set](#def-training-set). At a covariate value $x$, the prediction ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ is a random variable, because it depends on the random training data. Let $\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}$ be a [new observation](#def-new-observation) with $X_{*}= x$. The **bias** of the prediction is the expected [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) of the prediction ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ of the new outcome $Y_{*}$. The expectation averages over [training sets](#def-training-set) and over the new outcome:
 >
 > $${\operatorname{Bias}\mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
 > = {\mathbb{E}\mathopen{}\left[{\mathbb{e}_{*}\mathopen{}\left({\hat{y}_{\mathcal{T}}}\right)\mathclose{}} \mid X_{*}= x\right]\mathclose{}}.
@@ -965,7 +967,7 @@ Last modified: 2026-12-15 12:15:58 (PST)
 
 > **NOTE:**
 >
-> **Example 30 (Computing the bias of a prediction)** Suppose ${\mu\mathopen{}\left(x\right)\mathclose{}} = 10$, and the [predictions](prediction.llms.md#def-prediction) ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$, over repeated [training sets](#def-training-set), average $11$. Then
+> **Example 30 (Computing the bias of a prediction)** Suppose ${\mu\mathopen{}\left(x\right)\mathclose{}} = 10$, and the [predictions](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$, over repeated [training sets](#def-training-set), average $11$. Then
 >
 > $$\begin{aligned}
 > {\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}
@@ -985,7 +987,7 @@ Last modified: 2026-12-15 12:15:58 (PST)
 > $$\sigma^2\stackrel{\text{def}}{=}{\operatorname{Var}\mathopen{}\left(\varepsilon\mid X= x\right)\mathclose{}}.
 > \tag{40}$$
 >
-> It is a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), a component of the [expected squared prediction error](#def-epe), and not an error. It is irreducible only given the [covariates](#def-covariate) the [prediction](prediction.llms.md#def-prediction) uses: a further covariate that [predicts](prediction.llms.md#def-prediction) the outcome moves part of the spread out of the noise and into the [mean function](#def-mean-function), so the residual variance depends on which covariates are measured. Because ${\operatorname{Var}\mathopen{}\left(\varepsilon\mid X= x\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y\mid X= x\right)\mathclose{}}$, the residual variance averaged over the covariate values of [new observations](#def-new-observation) is ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}$. It is a population quantity, not the [estimate](estimation.llms.md#def-estimate) computed from the [residuals](prediction.llms.md#def-residual) of a [fitted model](#def-fitted-model).
+> It is a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), a component of the [expected squared prediction error](#def-epe), and not an error. It is irreducible only given the [covariates](#def-covariate) the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) uses: a further covariate that [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) the outcome moves part of the spread out of the noise and into the [mean function](#def-mean-function), so the residual variance depends on which covariates are measured. Because ${\operatorname{Var}\mathopen{}\left(\varepsilon\mid X= x\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(Y\mid X= x\right)\mathclose{}}$, the residual variance averaged over the covariate values of [new observations](#def-new-observation) is ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}$. It is a population quantity, not the [estimate](estimation.llms.md#def-estimate) computed from the [residuals](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-residual) of a [fitted model](#def-fitted-model).
 >
 > Source: Wikipedia contributors [\[12\]](#ref-wikipedia_bias_variance_tradeoff); James et al. [\[7, Sec. 2.2.2\]](#ref-james2021islr2e).
 
@@ -995,11 +997,11 @@ Last modified: 2026-12-15 12:15:58 (PST)
 
 > **NOTE:**
 >
-> *Remark 16* (What the residual variance does and does not depend on). The [residual variance](#def-irreducible-error) $\sigma^2$ does not depend on the [fitting procedure](#def-fitting-procedure) $g$, so no choice of [prediction](prediction.llms.md#def-prediction) using the same [covariates](#def-covariate) can remove it. It is defined at the single [covariate](#def-covariate) value $x$, so it may differ from one covariate value to another: it does not assume constant [noise](#def-noise) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) across covariate values. For example, in [Example 31](#exm-irreducible-error), every prediction has [expected squared prediction error](#def-epe) at least $\sigma^2$.
+> *Remark 16* (What the residual variance does and does not depend on). The [residual variance](#def-irreducible-error) $\sigma^2$ does not depend on the [fitting procedure](#def-fitting-procedure) $g$, so no choice of [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) using the same [covariates](#def-covariate) can remove it. It is defined at the single [covariate](#def-covariate) value $x$, so it may differ from one covariate value to another: it does not assume constant [noise](#def-noise) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) across covariate values. For example, in [Example 31](#exm-irreducible-error), every prediction has [expected squared prediction error](#def-epe) at least $\sigma^2$.
 
 > **NOTE:**
 >
-> **Exercise 4 (Condition on one more covariate)** Let $X$ and $Z$ be [covariates](#def-covariate) of one [observation](exploratory-descriptive.llms.md#def-observation) from a [population](exploratory-descriptive.llms.md#def-population), and let $Y$ be its [outcome](https://morrison-lab.github.io/pds/expectation.html#def-outcome), with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$. The [residual variance](#def-irreducible-error) given $X$, averaged over the covariate values, is ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}$. Measuring the further covariate $Z$ replaces it by ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X, Z\right)\mathclose{}}\right]\mathclose{}}$. Comparing the two says whether measuring $Z$ can shrink the part of the outcome that no [prediction](prediction.llms.md#def-prediction) removes.
+> **Exercise 4 (Condition on one more covariate)** Let $X$ and $Z$ be [covariates](#def-covariate) of one [observation](exploratory-descriptive.llms.md#def-observation) from a [population](exploratory-descriptive.llms.md#def-population), and let $Y$ be its [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome), with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$. The [residual variance](#def-irreducible-error) given $X$, averaged over the covariate values, is ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}$. Measuring the further covariate $Z$ replaces it by ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X, Z\right)\mathclose{}}\right]\mathclose{}}$. Comparing the two says whether measuring $Z$ can shrink the part of the outcome that no [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) removes.
 >
 > > **TIP:**
 > >
@@ -1039,7 +1041,7 @@ Last modified: 2026-12-15 12:15:58 (PST)
 
 > **NOTE:**
 >
-> **Theorem 4 (A further covariate cannot raise the average residual variance)** Let $X$ and $Z$ be [covariates](#def-covariate) of one [observation](exploratory-descriptive.llms.md#def-observation) from a [population](exploratory-descriptive.llms.md#def-population), and let $Y$ be its [outcome](https://morrison-lab.github.io/pds/expectation.html#def-outcome), with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$.
+> **Theorem 4 (A further covariate cannot raise the average residual variance)** Let $X$ and $Z$ be [covariates](#def-covariate) of one [observation](exploratory-descriptive.llms.md#def-observation) from a [population](exploratory-descriptive.llms.md#def-population), and let $Y$ be its [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome), with ${\mathbb{E}\mathopen{}\left[Y^2\right]\mathclose{}} < \infty$.
 >
 > The [residual variance](#def-irreducible-error) of $Y$ given $X$ and $Z$, averaged over the covariate values, is at most the residual variance given $X$ alone, averaged in the same way:
 >
@@ -1062,7 +1064,7 @@ Last modified: 2026-12-15 12:15:58 (PST)
 
 > **NOTE:**
 >
-> **Example 32 (The residual variance of mpg given cylinders, with and without origin)** Treat the 392 cars of the `Auto` data [\[7\]](#ref-james2021islr2e) as the whole [population](exploratory-descriptive.llms.md#def-population) of cars, with [outcome](https://morrison-lab.github.io/pds/expectation.html#def-outcome) `mpg`. The [mean function](#def-mean-function) of `mpg` given `cylinders` is then the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) `mpg` of the cars with each number of cylinders, and the [residual variance](#def-irreducible-error) at each number of cylinders is the [population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of `mpg` among those cars. Averaging the residual variance over the cars gives ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}$, with $X$ the number of cylinders. Adding the [covariate](#def-covariate) $Z$, `origin` (American, European or Japanese), splits each group of cars by where they were built:
+> **Example 32 (The residual variance of mpg given cylinders, with and without origin)** Treat the 392 cars of the `Auto` data [\[7\]](#ref-james2021islr2e) as the whole [population](exploratory-descriptive.llms.md#def-population) of cars, with [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) `mpg`. The [mean function](#def-mean-function) of `mpg` given `cylinders` is then the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) `mpg` of the cars with each number of cylinders, and the [residual variance](#def-irreducible-error) at each number of cylinders is the [population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of `mpg` among those cars. Averaging the residual variance over the cars gives ${\mathbb{E}\mathopen{}\left[{\operatorname{Var}\mathopen{}\left(Y\mid X\right)\mathclose{}}\right]\mathclose{}}$, with $X$ the number of cylinders. Adding the [covariate](#def-covariate) $Z$, `origin` (American, European or Japanese), splits each group of cars by where they were built:
 >
 > ## R
 >
@@ -1165,7 +1167,7 @@ Last modified: 2026-12-15 12:15:58 (PST)
 > **Exercise 5 (Expected squared prediction error from three sources)** Let:
 >
 > - $\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}$ be a [new observation](#def-new-observation), [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the random [training set](#def-training-set) $\mathcal{T}$, and
-> - ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ be a [prediction](prediction.llms.md#def-prediction) at the [covariate](#def-covariate) value $x$.
+> - ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ be a [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) at the [covariate](#def-covariate) value $x$.
 >
 > Assume:
 >
@@ -1192,7 +1194,7 @@ Last modified: 2026-12-15 12:15:58 (PST)
 >
 > **Exercise 7 (Which sources of error a better method can reduce)** Make the assumptions of [Exercise 5](#exr-epe-three-sources).
 >
-> Which of the three quantities (the squared [bias](#def-prediction-bias), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$, and the [population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ of the [noise](#def-noise)) can a better [prediction](prediction.llms.md#def-prediction) method reduce, and which cannot?
+> Which of the three quantities (the squared [bias](#def-prediction-bias), the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$, and the [population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ of the [noise](#def-noise)) can a better [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) method reduce, and which cannot?
 
 > **NOTE:**
 >
@@ -1208,7 +1210,7 @@ Last modified: 2026-12-15 12:15:58 (PST)
 >
 > Assume:
 >
-> - the new [covariate](#def-covariate) value $X_{*}$ equals the covariate value $x$ of the [prediction](prediction.llms.md#def-prediction) and
+> - the new [covariate](#def-covariate) value $X_{*}$ equals the covariate value $x$ of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) and
 > - the population variance $\sigma^2$ is finite.
 >
 > Take every expectation below to be conditional on $X_{*}= x$. Add and subtract ${\mu\mathopen{}\left(x\right)\mathclose{}}$ inside the square of the [expected prediction error](#def-epe),
@@ -1500,7 +1502,7 @@ Last modified: 2026-12-15 12:15:58 (PST)
 
 > **NOTE:**
 >
-> **Definition 41 (Bias–variance trade-off)** Let $g_{1}, \ldots, g_{L}$ be [fitting procedures](#def-fitting-procedure), each [at least as flexible](#def-flexibility) as the one before, and let $\mathcal{T}$ be a random [training set](#def-training-set). At a covariate value $x$, with $\mu$ the [mean function](#def-mean-function), there is a **[bias](https://en.wiktionary.org/wiki/bias)–[variance](https://en.wiktionary.org/wiki/variance) [trade-off](https://en.wiktionary.org/wiki/trade-off)** among them when, from each procedure to the next, the squared [bias](#def-prediction-bias) of the [prediction](prediction.llms.md#def-prediction) does not rise and its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) does not fall:
+> **Definition 41 (Bias–variance trade-off)** Let $g_{1}, \ldots, g_{L}$ be [fitting procedures](#def-fitting-procedure), each [at least as flexible](#def-flexibility) as the one before, and let $\mathcal{T}$ be a random [training set](#def-training-set). At a covariate value $x$, with $\mu$ the [mean function](#def-mean-function), there is a **[bias](https://en.wiktionary.org/wiki/bias)–[variance](https://en.wiktionary.org/wiki/variance) [trade-off](https://en.wiktionary.org/wiki/trade-off)** among them when, from each procedure to the next, the squared [bias](#def-prediction-bias) of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) does not rise and its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) does not fall:
 >
 > $$\begin{aligned}
 > {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left({{\hat{y}_{l+ 1}}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2} &\le {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left({{\hat{y}_{l}}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2},
@@ -1753,7 +1755,7 @@ Last modified: 2026-12-15 12:15:58 (PST)
 
 > **NOTE:**
 >
-> **Definition 49 (Error rate (misclassification rate))** The **error rate** of a [fitted model](#def-fitted-model) $\hat{y}$ for a [categorical](data.llms.md#def-categorical-var) outcome on a set of observations is the [sample mean](exploratory-descriptive.llms.md#def-sample-mean) of the [loss](#def-observation-loss) under 0-1 loss, ${L\mathopen{}\left(y, \hat{y}\right)\mathclose{}} = \mathbb{1}_{y\neq \hat{y}}$, which is 1 for a wrong [prediction](prediction.llms.md#def-prediction) and 0 for a correct one. The error rate is the proportion of observations in the set whose predicted category differs from the observed category.
+> **Definition 49 (Error rate (misclassification rate))** The **error rate** of a [fitted model](#def-fitted-model) $\hat{y}$ for a [categorical](data.llms.md#def-categorical-var) outcome on a set of observations is the [sample mean](exploratory-descriptive.llms.md#def-sample-mean) of the [loss](#def-observation-loss) under 0-1 loss, ${L\mathopen{}\left(y, \hat{y}\right)\mathclose{}} = \mathbb{1}_{y\neq \hat{y}}$, which is 1 for a wrong [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) and 0 for a correct one. The error rate is the proportion of observations in the set whose predicted category differs from the observed category.
 
 > **NOTE:**
 >
@@ -1765,7 +1767,7 @@ Last modified: 2026-12-15 12:15:58 (PST)
 
 > **NOTE:**
 >
-> **Example 37 (Test error rate of a low-birth-weight classifier)** The `birthwt` data hold births at Baystate Medical Center in Springfield, Massachusetts [\[8\]](#ref-hosmer1989applied), as distributed in R’s `MASS` package [\[9\]](#ref-venables2002modern). The outcome `low` is 1 for a birth weight under 2.5 kg and 0 otherwise. We fit a [logistic regression](logistic-inference.llms.md#def-logistic-regression) of `low` on the mother’s age, weight at her last menstrual period, smoking status, history of hypertension, and presence of uterine irritability. The [fitted model](#def-fitted-model) [predicts](prediction.llms.md#def-prediction) `low = 1` when its fitted [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) exceeds 0.5. We use every third row as the [test set](#def-test-set) and fit on the remaining rows, the [training set](#def-training-set).
+> **Example 37 (Test error rate of a low-birth-weight classifier)** The `birthwt` data hold births at Baystate Medical Center in Springfield, Massachusetts [\[8\]](#ref-hosmer1989applied), as distributed in R’s `MASS` package [\[9\]](#ref-venables2002modern). The outcome `low` is 1 for a birth weight under 2.5 kg and 0 otherwise. We fit a [logistic regression](logistic-inference.llms.md#def-logistic-regression) of `low` on the mother’s age, weight at her last menstrual period, smoking status, history of hypertension, and presence of uterine irritability. The [fitted model](#def-fitted-model) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) `low = 1` when its fitted [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) exceeds 0.5. We use every third row as the [test set](#def-test-set) and fit on the remaining rows, the [training set](#def-training-set).
 >
 > ## R
 >
@@ -2556,10 +2558,10 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 >   mtcars_loocv$degree[which.min(mtcars_loocv$formula)]
 > c(max_difference = loocv_max_diff, best_degree = mtcars_best_loocv)
 > #> max_difference    best_degree 
-> #>    1.06581e-14    2.00000e+00
+> #>    8.88178e-15    2.00000e+00
 > ```
 >
-> The two columns differ by at most 1.1e-14, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
+> The two columns differ by at most 8.9e-15, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
 
 > **NOTE:**
 >
@@ -2770,7 +2772,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> **Definition 67 (Mallows’** $C_p$) Let a least squares regression model with $p$ predictors be fitted to $n$ observations, and let $\hat{\sigma^2}$ be an [estimate](estimation.llms.md#def-estimate) of the [noise](#def-noise) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$, usually the [residual](prediction.llms.md#def-residual) variance of the model with all the predictors under consideration. **Mallows’** $C_p$ of the [fitted model](#def-fitted-model) is
+> **Definition 67 (Mallows’** $C_p$) Let a least squares regression model with $p$ predictors be fitted to $n$ observations, and let $\hat{\sigma^2}$ be an [estimate](estimation.llms.md#def-estimate) of the [noise](#def-noise) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$, usually the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the model with all the predictors under consideration. **Mallows’** $C_p$ of the [fitted model](#def-fitted-model) is
 >
 > $$C_p \stackrel{\text{def}}{=}\frac{1}{n} \mathopen{}\left(\text{RSS}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}) + 2 p\hat{\sigma^2}\right)\mathclose{},$$
 >
@@ -2780,7 +2782,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> **Example 45 (Mallows’** $C_p$ of nested `mtcars` models) This example computes [Definition 67](#def-mallows-cp) for the four models of [Example 44](#exm-adjusted-r-squared). The [estimate](estimation.llms.md#def-estimate) $\hat{\sigma^2}$ of the [noise](#def-noise) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is the [residual](prediction.llms.md#def-residual) variance of the model with all four predictors, 6.45.
+> **Example 45 (Mallows’** $C_p$ of nested `mtcars` models) This example computes [Definition 67](#def-mallows-cp) for the four models of [Example 44](#exm-adjusted-r-squared). The [estimate](estimation.llms.md#def-estimate) $\hat{\sigma^2}$ of the [noise](#def-noise) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the model with all four [predictors](#def-covariate), 6.45.
 >
 > Show code
 >
@@ -2976,7 +2978,7 @@ Sanchez [\[15\]](#ref-sanchez2020matrix4sl) reviews the matrix algebra behind st
 
 For [cross-validation](#def-kfold), see James et al. [\[7, Ch. 5\]](#ref-james2021islr2e) and Hastie et al. [\[5, Sec. 7.10\]](#ref-hastie2009elements). A PDF of each book can be downloaded at no cost from the authors’ webpages: [*An Introduction to Statistical Learning*](https://www.statlearning.com/) and [*The Elements of Statistical Learning*](https://hastie.su.domains/ElemStatLearn/).
 
-Silver [\[20\]](#ref-silver2012signal), a book for a general audience, compares forecasts across many fields, and shows how a forecast that follows the [noise](#def-noise) in past [data](#def-data-set) [predicts](prediction.llms.md#def-prediction) new [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) badly.
+Silver [\[20\]](#ref-silver2012signal), a book for a general audience, compares forecasts across many fields, and shows how a forecast that follows the [noise](#def-noise) in past [data](#def-data-set) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) new [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) badly.
 
 # Definitions on this page
 

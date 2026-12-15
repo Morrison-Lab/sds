@@ -326,6 +326,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square"
   },
   {
+   "id": "mds/algebra-basics#def-square-root",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-square-root",
+   "kind": "def",
+   "title": "square root",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root"
+  },
+  {
    "id": "mds/algebra-exponentials#def-exponential-function",
    "site": "mds",
    "page": "algebra-exponentials",
@@ -516,16 +526,6 @@
    "url": "https://morrison-lab.github.io/pds/expectation.html#def-new-observation"
   },
   {
-   "id": "pds/expectation#def-outcome",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-outcome",
-   "kind": "def",
-   "title": "outcome",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-outcome"
-  },
-  {
    "id": "pds/expectation#def-prediction",
    "site": "pds",
    "page": "expectation",
@@ -624,6 +624,16 @@
    "title": "outcome",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-outcome"
+  },
+  {
+   "id": "pds/loss-risk#def-prediction-error",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-prediction-error",
+   "kind": "def",
+   "title": "prediction error",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error"
   },
   {
    "id": "pds/probability-basics#def-complement",
@@ -6802,10 +6812,6 @@
    "sds/correlation-regression#def-tss"
   ],
   [
-   "sds/correlation-regression#def-rss",
-   "sds/prediction#def-residual"
-  ],
-  [
    "sds/correlation-regression#def-slr",
    "sds/correlation-regression#def-linear-regression"
   ],
@@ -6944,10 +6950,6 @@
   [
    "sds/correlation-regression#thm-mse-rss",
    "sds/correlation-regression#def-rss"
-  ],
-  [
-   "sds/correlation-regression#thm-mse-rss",
-   "sds/prediction#def-prediction-mse"
   ],
   [
    "sds/correlation-regression#thm-ols-slr",
@@ -8018,10 +8020,6 @@
    "sds/linear-regression-inference#thm-coef-covariance"
   ],
   [
-   "sds/linear-regression-inference#thm-prediction-variance",
-   "sds/prediction#def-prediction"
-  ],
-  [
    "sds/logistic-inference#cor-deviance-drop-distribution",
    "sds/intro-MLEs#thm-wilks"
   ],
@@ -8378,10 +8376,6 @@
    "sds/model-validation#def-training-set"
   ],
   [
-   "sds/model-validation#def-bias-variance-tradeoff",
-   "sds/prediction#def-prediction"
-  ],
-  [
    "sds/model-validation#def-bic",
    "sds/estimation#def-estimate"
   ],
@@ -8396,10 +8390,6 @@
   [
    "sds/model-validation#def-covariate",
    "pds/loss-risk#def-outcome"
-  ],
-  [
-   "sds/model-validation#def-covariate",
-   "sds/prediction#def-prediction"
   ],
   [
    "sds/model-validation#def-cross-product-matrix",
@@ -8530,10 +8520,6 @@
    "sds/model-validation#def-training-set"
   ],
   [
-   "sds/model-validation#def-epe",
-   "sds/prediction#def-prediction-error"
-  ],
-  [
    "sds/model-validation#def-epl",
    "sds/exploratory-descriptive#def-observation"
   ],
@@ -8572,10 +8558,6 @@
   [
    "sds/model-validation#def-error-rate",
    "sds/model-validation#def-observation-loss"
-  ],
-  [
-   "sds/model-validation#def-error-rate",
-   "sds/prediction#def-prediction"
   ],
   [
    "sds/model-validation#def-expected-generalization-error",
@@ -8766,14 +8748,6 @@
    "sds/model-validation#def-noise"
   ],
   [
-   "sds/model-validation#def-irreducible-error",
-   "sds/prediction#def-prediction"
-  ],
-  [
-   "sds/model-validation#def-irreducible-error",
-   "sds/prediction#def-residual"
-  ],
-  [
    "sds/model-validation#def-kfold",
    "sds/model-validation#def-fold-out-fitted-model"
   ],
@@ -8824,10 +8798,6 @@
   [
    "sds/model-validation#def-mallows-cp",
    "sds/model-validation#def-noise"
-  ],
-  [
-   "sds/model-validation#def-mallows-cp",
-   "sds/prediction#def-residual"
   ],
   [
    "sds/model-validation#def-mean-function",
@@ -8951,6 +8921,10 @@
   ],
   [
    "sds/model-validation#def-prediction-bias",
+   "pds/loss-risk#def-prediction-error"
+  ],
+  [
+   "sds/model-validation#def-prediction-bias",
    "sds/model-validation#def-fitting-procedure"
   ],
   [
@@ -8962,20 +8936,20 @@
    "sds/model-validation#def-training-set"
   ],
   [
-   "sds/model-validation#def-prediction-bias",
-   "sds/prediction#def-prediction-error"
+   "sds/model-validation#def-prediction-function-family",
+   "pds/loss-risk#def-outcome"
   ],
   [
    "sds/model-validation#def-prediction-function-family",
    "sds/model-validation#def-covariate"
   ],
   [
-   "sds/model-validation#def-prediction-function-family",
-   "sds/prediction#def-prediction"
+   "sds/model-validation#def-prediction-rmse",
+   "mds/algebra-basics#def-square-root"
   ],
   [
-   "sds/model-validation#def-prediction-rmse",
-   "sds/prediction#def-prediction-mse"
+   "sds/model-validation#def-prediction-rule",
+   "pds/loss-risk#def-outcome"
   ],
   [
    "sds/model-validation#def-prediction-rule",
@@ -8986,12 +8960,12 @@
    "sds/model-validation#def-fitted-model"
   ],
   [
-   "sds/model-validation#def-prediction-rule",
-   "sds/prediction#def-prediction"
+   "sds/model-validation#def-predictive-model",
+   "pds/loss-risk#def-outcome"
   ],
   [
    "sds/model-validation#def-predictive-model",
-   "pds/loss-risk#def-outcome"
+   "pds/loss-risk#def-prediction-error"
   ],
   [
    "sds/model-validation#def-predictive-model",
@@ -9004,14 +8978,6 @@
   [
    "sds/model-validation#def-predictive-model",
    "sds/model-validation#def-new-observation"
-  ],
-  [
-   "sds/model-validation#def-predictive-model",
-   "sds/prediction#def-prediction"
-  ],
-  [
-   "sds/model-validation#def-predictive-model",
-   "sds/prediction#def-prediction-error"
   ],
   [
    "sds/model-validation#def-preprocessing",
@@ -9395,7 +9361,7 @@
   ],
   [
    "sds/model-validation#thm-residual-variance-more-covariates",
-   "pds/expectation#def-outcome"
+   "pds/loss-risk#def-outcome"
   ],
   [
    "sds/model-validation#thm-residual-variance-more-covariates",

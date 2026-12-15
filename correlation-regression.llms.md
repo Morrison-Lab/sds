@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-15 12:15:58 (PST)
+Last modified: 2026-12-15 15:22:13 (PST)
 
 This page reviews two ways to relate two continuous variables: correlation coefficients, with tests of whether they differ from zero, and simple linear regression. It uses the $t$ reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
@@ -383,7 +383,7 @@ hers |> head()
 >
 > $$\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) \stackrel{\text{def}}{=}\sum_{i=1}^n\hat{\varepsilon}_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})^2.$$
 >
-> At the estimate $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}$, $\hat{\varepsilon}_i(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}})$ is the [residual](prediction.llms.md#def-residual) $\hat{\varepsilon}_i$ of the fitted model.
+> At the estimate $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}$, $\hat{\varepsilon}_i(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}})$ is the [residual](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-residual) $\hat{\varepsilon}_i$ of the fitted model.
 >
 > Source: Wikipedia contributors [\[9\]](#ref-wikipedia_residual_sum_of_squares).
 
@@ -441,11 +441,11 @@ hers |> head()
 >
 > **Exercise 3 (Sample mean squared error and residual sum of squares)** For a regression model with conditional mean $\mu(x; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$, let $\hat{y}_i\stackrel{\text{def}}{=}\mu(x_i; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ be its predictions of $n \ge 1$ outcomes $y_1, \ldots, y_n$, and let $\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ ([Definition 11](#def-rss)) be taken over those same outcomes.
 >
-> Express the [sMSE](prediction.llms.md#def-prediction-mse) of these predictions in terms of $\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$, and $\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ in terms of that sMSE.
+> Express the [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) of these predictions in terms of $\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$, and $\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ in terms of that sMSE.
 
 > **NOTE:**
 >
-> *Solution 3*. First, each squared [prediction error](prediction.llms.md#def-prediction-error) equals the squared residual at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$:
+> *Solution 3*. First, each [squared prediction error](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-squared-prediction-error) equals the squared residual at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$:
 >
 > $$\begin{aligned}
 > {{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2
@@ -491,7 +491,7 @@ hers |> head()
 
 > **NOTE:**
 >
-> **Theorem 4 (Sample mean squared error is the residual sum of squares divided by** $n$) For a regression model with conditional mean $\mu(x; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$, the [sMSE](prediction.llms.md#def-prediction-mse) of its predictions $\hat{y}_i= \mu(x_i; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ of $n \ge 1$ outcomes $y_1, \ldots, y_n$ and the residual sum of squares $\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ ([Definition 11](#def-rss)) over those same $n$ outcomes satisfy
+> **Theorem 4 (Sample mean squared error is the residual sum of squares divided by** $n$) For a regression model with conditional mean $\mu(x; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$, the [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) of its predictions $\hat{y}_i= \mu(x_i; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ of $n \ge 1$ outcomes $y_1, \ldots, y_n$ and the residual sum of squares $\text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ ([Definition 11](#def-rss)) over those same $n$ outcomes satisfy
 >
 > $${\operatorname{sMSE}\mathopen{}\left(\hat{y}\right)\mathclose{}} = \frac{1}{n} \text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}),$$
 >
@@ -1787,7 +1787,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 >
 > *Remark 7* (Why it is called the hat matrix).
 >
-> The [hat matrix](#def-hat-matrix) turns the [outcome vector](model-validation.llms.md#def-outcome-vector) into the [fitted values](prediction.llms.md#def-fitted-value) of the [OLS](#def-ols) fit, by [Theorem 6](#thm-ols-slr-vector), [Equation 5](#eq-design-matrix-gram), [Equation 6](#eq-design-matrix-cross) and [Equation 7](#eq-hat-matrix):
+> The [hat matrix](#def-hat-matrix) turns the [outcome vector](model-validation.llms.md#def-outcome-vector) into the [fitted values](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value) of the [OLS](#def-ols) fit, by [Theorem 6](#thm-ols-slr-vector), [Equation 5](#eq-design-matrix-gram), [Equation 6](#eq-design-matrix-cross) and [Equation 7](#eq-hat-matrix):
 >
 > $$\begin{aligned}
 > \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
@@ -1936,7 +1936,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 
 > **NOTE:**
 >
-> *Solution 20*. The [fitted values](prediction.llms.md#def-fitted-value) of the OLS fit are $\hat{y}_i= \hat{\beta}_{0}+ \hat{\beta}_{x} x_i$, so each [residual](prediction.llms.md#def-residual) is
+> *Solution 20*. The [fitted values](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value) of the OLS fit are $\hat{y}_i= \hat{\beta}_{0}+ \hat{\beta}_{x} x_i$, so each [residual](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-residual) is
 >
 > $$\begin{aligned}
 > \hat{\varepsilon}_i
@@ -2131,7 +2131,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 
 > **NOTE:**
 >
-> *Proof*. Under $H_0$, $(\text{RSS}_0 - \text{RSS}_1) / \sigma^2$ has the $\chi^2_q$ distribution and $\text{RSS}_1 / \sigma^2$ has the $\chi^2_{n-p-1}$ distribution, where $\sigma^2$ is the error [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). The two are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), because $\text{RSS}_1$ is the squared length of the part of the [outcome vector](model-validation.llms.md#def-outcome-vector) orthogonal to the [larger model](#def-nested-regression-models)’s [fitted values](prediction.llms.md#def-fitted-value), while $\text{RSS}_0 - \text{RSS}_1$ is the squared length of the part in the larger model but orthogonal to the smaller one. Dividing each by its degrees of freedom, $\sigma^2$ cancels from the quotient, which is therefore $F_{q,\, n-p-1}$ by [the definition of the F-distribution](inference.llms.md#def-f-dist).
+> *Proof*. Under $H_0$, $(\text{RSS}_0 - \text{RSS}_1) / \sigma^2$ has the $\chi^2_q$ distribution and $\text{RSS}_1 / \sigma^2$ has the $\chi^2_{n-p-1}$ distribution, where $\sigma^2$ is the error [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). The two are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), because $\text{RSS}_1$ is the squared length of the part of the [outcome vector](model-validation.llms.md#def-outcome-vector) orthogonal to the [larger model](#def-nested-regression-models)’s [fitted values](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value), while $\text{RSS}_0 - \text{RSS}_1$ is the squared length of the part in the larger model but orthogonal to the smaller one. Dividing each by its degrees of freedom, $\sigma^2$ cancels from the quotient, which is therefore $F_{q,\, n-p-1}$ by [the definition of the F-distribution](inference.llms.md#def-f-dist).
 
 > **NOTE:**
 >

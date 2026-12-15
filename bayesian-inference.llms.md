@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-15 12:15:58 (PST)
+Last modified: 2026-12-15 15:22:13 (PST)
 
 This page introduces the Bayesian approach to statistical inference: it contrasts the frequentist and Bayesian paradigms, states Bayes’ theorem as a rule for updating beliefs about parameters, discusses how to choose a prior, and outlines hierarchical models [\[1, Ch. 12\]](#ref-dobson4e). For a video introduction, see Richard McElreath’s lecture [*Introduction to Bayesian Workflow*](https://www.youtube.com/watch?v=ztbYkBPDOgU) (Statistical Rethinking 2026, Lecture A01).
 
@@ -1572,7 +1572,7 @@ The following resources cover Bayesian inference in more depth.
 
 ### 6.0.2 Western Washington University courses
 
-- [MATH 457, Bayesian Statistics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165979) covers [prior and posterior distributions](bayesian-inference.llms.md#def-posterior), [conjugate priors](bayesian-inference.llms.md#def-conjugate-prior), summarizing the [posterior](bayesian-inference.llms.md#def-posterior) and making [predictions](prediction.llms.md#def-prediction), [hierarchical models](bayesian-inference.llms.md#def-hierarchical-model) and [linear regression models](correlation-regression.llms.md#def-linear-regression), and Monte Carlo methods, including [Gibbs sampling](mcmc.llms.md#def-gibbs-sampler).
+- [MATH 457, Bayesian Statistics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165979) covers [prior and posterior distributions](bayesian-inference.llms.md#def-posterior), [conjugate priors](bayesian-inference.llms.md#def-conjugate-prior), summarizing the [posterior](bayesian-inference.llms.md#def-posterior) and making [predictions](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value), [hierarchical models](bayesian-inference.llms.md#def-hierarchical-model) and [linear regression models](correlation-regression.llms.md#def-linear-regression), and Monte Carlo methods, including [Gibbs sampling](mcmc.llms.md#def-gibbs-sampler).
 
 ### 6.0.3 Books
 
