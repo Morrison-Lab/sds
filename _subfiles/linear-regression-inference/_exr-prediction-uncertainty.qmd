@@ -2,7 +2,7 @@
 
 #### Two questions about a $98$-horsepower car
 
-The [one-feature fit](#sec-auto-fits) [predicts](prediction.qmd#def-prediction) `r round(sum(py$beta_simple * c(1, 98)), 1)` miles per gallon
+The [one-feature fit](#sec-auto-fits) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) `r round(sum(py$beta_simple * c(1, 98)), 1)` miles per gallon
 for a car with $98$ horsepower.
 
 Which sources of error make that number uncertain

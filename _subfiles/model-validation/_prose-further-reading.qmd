@@ -12,4 +12,4 @@ A PDF of each book can be downloaded at no cost from the authors' webpages:
 compares forecasts across many fields,
 and shows how a forecast
 that follows the [noise](#def-noise) in past [data](#def-data-set)
-[predicts](prediction.qmd#def-prediction) new [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) badly.
+[predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) new [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) badly.

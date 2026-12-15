@@ -6,7 +6,7 @@ independent of the first $n$.
 The MLE of $\mean$ is the sample mean $\hmean = \bar X$.
 <!-- check-literal-math-letters: allow -->
 The difference $\bar X^* - \hmean$
-(the negative of the [prediction error](prediction.qmd#def-prediction-error))
+(the negative of the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error))
 is a difference of independent Gaussian variables, so:
 
 $$

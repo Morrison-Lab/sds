@@ -9,7 +9,7 @@ with $\mean$ the [mean function](#def-mean-function),
 there is a **[bias](https://en.wiktionary.org/wiki/bias)--[variance](https://en.wiktionary.org/wiki/variance) [trade-off](https://en.wiktionary.org/wiki/trade-off)** among them
 when, from each procedure to the next,
 the squared [bias](#def-prediction-bias)
-of the [prediction](prediction.qmd#def-prediction) does not rise
+of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) does not rise
 and its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance)
 does not fall:
 

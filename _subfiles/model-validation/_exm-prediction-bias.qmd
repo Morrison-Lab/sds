@@ -2,7 +2,7 @@
 #### Computing the bias of a prediction
 
 Suppose $\truemeanf{\predvar} = 10$,
-and the [predictions](prediction.qmd#def-prediction) $\predvalf{\predvar}$,
+and the [predictions](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) $\predvalf{\predvar}$,
 over repeated [training sets](#def-training-set),
 average $11$.
 Then

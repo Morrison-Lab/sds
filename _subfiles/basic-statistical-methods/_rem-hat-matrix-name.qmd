@@ -3,7 +3,7 @@
 
 <!-- no-figure: a chain of matrix products -->
 
-The [hat matrix](#def-hat-matrix) turns the [outcome vector](model-validation.qmd#def-outcome-vector) into the [fitted values](prediction.qmd#def-fitted-value) of the [OLS](#def-ols) fit,
+The [hat matrix](#def-hat-matrix) turns the [outcome vector](model-validation.qmd#def-outcome-vector) into the [fitted values](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value) of the [OLS](#def-ols) fit, <!-- check-forward-crossrefs: allow: this PR only repoints the fitted-value link, and def-outcome-vector leaves model-validation with a later sds#710 batch -->
 by @thm-ols-slr-vector, @eq-design-matrix-gram, @eq-design-matrix-cross and @eq-hat-matrix:
 
 $$
