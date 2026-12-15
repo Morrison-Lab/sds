@@ -1,0 +1,32 @@
+# Thin caller of Morrison-Lab/gha's reusable forward-reference check
+# (Morrison-Lab/gha#2453, wired by Morrison-Lab/gha#2455).
+# It reads the pages in sidebar order and flags a use of content the reader
+# has not reached yet: a div citing a label further down its page, a citation
+# of or link to a label first defined on a later page, and a plain mention of
+# a term whose definition div comes later.
+# Warn-only and diff-scoped: it reports only forward references a PR creates.
+# The annotation gate still fails a PR on its warnings, so a deliberate
+# preview takes `<!-- check-forward-crossrefs: allow: <reason> -->`.
+# No `push` trigger: with no PR base to diff against, the reusable workflow
+# skips, so a push run would report success having checked nothing.
+name: Check forward cross-references
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-forward-crossrefs.yml@v3
+    with:
+      # Sites earlier in the course sequence: a term one of them
+      # defines counts as already introduced.
+      prior-repos: 'Morrison-Lab/mcs Morrison-Lab/mds Morrison-Lab/pds'
+      # `**`, not `*`: gha's matcher stops a single `*` at a `/`.
+      paths-ignore: '_extensions/**,latex-macros/**'
+      submodule-paths: 'latex-macros'
+      # A manual run has no PR to diff against, and would otherwise skip
+      # having examined nothing; make it report the whole tree instead.
+      whole-tree: ${{ github.event_name == 'workflow_dispatch' }}
