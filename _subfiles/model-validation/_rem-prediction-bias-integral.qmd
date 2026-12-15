@@ -17,7 +17,7 @@ so its density is the product of the densities of its pairs.
 When the variables are [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), the two steps are integrals.
 The inner integral runs over the new outcome $\outvar$,
 and the outer integral runs over the values $\paren{\predvar_\iobs, \outvar_\iobs}$ of the training pairs,
-which determine the [prediction](prediction.qmd#def-prediction) $\predvalf{\predvar}$:
+which determine the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) $\predvalf{\predvar}$:
 
 $$
 \bias{\predvalf{\predvar}}
