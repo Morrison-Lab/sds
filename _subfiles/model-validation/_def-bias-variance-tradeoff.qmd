@@ -6,7 +6,7 @@ each [at least as flexible](#def-flexibility) as the one before,
 and let $\trainset$ be a random [training set](#def-training-set).
 At a covariate value $\predvar$,
 with $\mean$ the [mean function](#def-mean-function),
-there is a **bias--variance trade-off** among them
+there is a **[bias](https://en.wiktionary.org/wiki/bias)--[variance](https://en.wiktionary.org/wiki/variance) [trade-off](https://en.wiktionary.org/wiki/trade-off)** among them
 when, from each procedure to the next,
 the squared [bias](#def-prediction-bias)
 of the [prediction](prediction.qmd#def-prediction) does not rise
