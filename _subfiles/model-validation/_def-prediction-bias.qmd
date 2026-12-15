@@ -1,5 +1,6 @@
 :::{#def-prediction-bias}
 #### Bias of a prediction
+<!-- local-definition-ok: the bias of a prediction of a new random outcome, averaged over training sets, not the bias of an estimator of a fixed estimand -->
 
 <!-- local-definition-ok: the bias of a prediction of a random new outcome, where def-bias is the bias of an estimator of a fixed parameter -->
 

@@ -86,8 +86,6 @@ website:
             href: correlation-regression.qmd
           - text: "Inference for Linear Regression Coefficients"
             href: linear-regression-inference.qmd
-          - text: "Prediction"
-            href: prediction.qmd
           - text: "Validating Predictions"
             href: model-validation.qmd
           - text: "Classification"
@@ -159,8 +157,6 @@ website:
             href: correlation-regression.qmd
           - text: "Inference for Linear Regression Coefficients"
             href: linear-regression-inference.qmd
-          - text: "Prediction"
-            href: prediction.qmd
           - text: "Validating Predictions"
             href: model-validation.qmd
           - text: "Classification"
