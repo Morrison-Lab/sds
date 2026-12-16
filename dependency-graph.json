@@ -73,10 +73,6 @@
      "title": "Inference for Linear Regression Coefficients"
     },
     {
-     "page": "prediction",
-     "title": "Prediction"
-    },
-    {
      "page": "model-validation",
      "title": "Validating Predictions"
     },
@@ -314,16 +310,6 @@
    "title": "subset",
    "external": true,
    "url": "https://morrison-lab.github.io/mcs/sets.html#def-subset"
-  },
-  {
-   "id": "mds/algebra-basics#def-square",
-   "site": "mds",
-   "page": "algebra-basics",
-   "div": "def-square",
-   "kind": "def",
-   "title": "square",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square"
   },
   {
    "id": "mds/algebra-basics#def-square-root",
@@ -5556,86 +5542,6 @@
    "position": 2
   },
   {
-   "id": "sds/prediction#cor-residual-prediction-error",
-   "site": "sds",
-   "page": "prediction",
-   "div": "cor-residual-prediction-error",
-   "kind": "cor",
-   "title": "The residual is the negative of the prediction error",
-   "external": false,
-   "position": 5
-  },
-  {
-   "id": "sds/prediction#def-fitted-value",
-   "site": "sds",
-   "page": "prediction",
-   "div": "def-fitted-value",
-   "kind": "def",
-   "title": "Fitted value",
-   "external": false,
-   "position": 1
-  },
-  {
-   "id": "sds/prediction#def-prediction",
-   "site": "sds",
-   "page": "prediction",
-   "div": "def-prediction",
-   "kind": "def",
-   "title": "Prediction (predicted value)",
-   "external": false,
-   "position": 0
-  },
-  {
-   "id": "sds/prediction#def-prediction-error",
-   "site": "sds",
-   "page": "prediction",
-   "div": "def-prediction-error",
-   "kind": "def",
-   "title": "Prediction error",
-   "external": false,
-   "position": 3
-  },
-  {
-   "id": "sds/prediction#def-prediction-mse",
-   "site": "sds",
-   "page": "prediction",
-   "div": "def-prediction-mse",
-   "kind": "def",
-   "title": "Mean squared error of predictions",
-   "external": false,
-   "position": 7
-  },
-  {
-   "id": "sds/prediction#def-residual",
-   "site": "sds",
-   "page": "prediction",
-   "div": "def-residual",
-   "kind": "def",
-   "title": "Residual",
-   "external": false,
-   "position": 2
-  },
-  {
-   "id": "sds/prediction#def-squared-prediction-error",
-   "site": "sds",
-   "page": "prediction",
-   "div": "def-squared-prediction-error",
-   "kind": "def",
-   "title": "Squared prediction error",
-   "external": false,
-   "position": 6
-  },
-  {
-   "id": "sds/prediction#thm-prediction-error-residual",
-   "site": "sds",
-   "page": "prediction",
-   "div": "thm-prediction-error-residual",
-   "kind": "thm",
-   "title": "Prediction error is the negative of the residual",
-   "external": false,
-   "position": 4
-  },
-  {
    "id": "sds/simulation-studies#def-data-generating-process",
    "site": "sds",
    "page": "simulation-studies",
@@ -9634,66 +9540,6 @@
   [
    "sds/poisson-regression#thm-poisson-rate-ratio",
    "sds/poisson-regression#def-rate-ratio"
-  ],
-  [
-   "sds/prediction#cor-residual-prediction-error",
-   "sds/prediction#def-fitted-value"
-  ],
-  [
-   "sds/prediction#cor-residual-prediction-error",
-   "sds/prediction#def-prediction-error"
-  ],
-  [
-   "sds/prediction#cor-residual-prediction-error",
-   "sds/prediction#def-residual"
-  ],
-  [
-   "sds/prediction#cor-residual-prediction-error",
-   "sds/prediction#thm-prediction-error-residual"
-  ],
-  [
-   "sds/prediction#def-fitted-value",
-   "sds/prediction#def-prediction"
-  ],
-  [
-   "sds/prediction#def-prediction-error",
-   "pds/variance-covariance#def-deviation"
-  ],
-  [
-   "sds/prediction#def-prediction-error",
-   "sds/prediction#def-prediction"
-  ],
-  [
-   "sds/prediction#def-prediction-mse",
-   "sds/prediction#def-prediction-error"
-  ],
-  [
-   "sds/prediction#def-residual",
-   "sds/prediction#def-fitted-value"
-  ],
-  [
-   "sds/prediction#def-squared-prediction-error",
-   "mds/algebra-basics#def-square"
-  ],
-  [
-   "sds/prediction#def-squared-prediction-error",
-   "sds/prediction#def-prediction"
-  ],
-  [
-   "sds/prediction#def-squared-prediction-error",
-   "sds/prediction#def-prediction-error"
-  ],
-  [
-   "sds/prediction#thm-prediction-error-residual",
-   "sds/prediction#def-fitted-value"
-  ],
-  [
-   "sds/prediction#thm-prediction-error-residual",
-   "sds/prediction#def-prediction-error"
-  ],
-  [
-   "sds/prediction#thm-prediction-error-residual",
-   "sds/prediction#def-residual"
   ],
   [
    "sds/simulation-studies#def-data-generating-process",

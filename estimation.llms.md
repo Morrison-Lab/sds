@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-15 15:49:56 (PST)
+Last modified: 2026-12-15 16:46:02 (PST)
 
 # 1 Scientific models
 
@@ -168,7 +168,7 @@ The accuracy of an estimator has no single, agreed formal definition. The usual 
 
 ## 3.3 Predictions and residuals
 
-Predictions, fitted values, residuals, prediction errors and the sample mean squared error of predictions have their own page, [Prediction](prediction.llms.md). That page also contrasts them with the estimation quantities defined here: [estimation error](#def-estimation-error) and the [population mean squared error of an estimator](#mean-squared-error).
+Predictions, fitted values, residuals, prediction errors and the sample mean squared error of predictions have their own page in the lds course notes, [Course overview](https://morrison-lab.github.io/lds/chapters/course-overview.html#sec-predictions). That page also contrasts them with the estimation quantities defined here: [estimation error](#def-estimation-error) and the [population mean squared error of an estimator](#mean-squared-error). Its [remark on estimation and prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#rem-estimation-vs-prediction) states the contrast.
 
 ## 3.4 Bias
 
