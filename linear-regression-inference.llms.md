@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-15 15:22:13 (PST)
+Last modified: 2026-12-15 15:49:56 (PST)
 
 Show code
 
@@ -781,7 +781,7 @@ The next example, [Example 9](#exm-partial-f-test), uses the [partial](correlat
 
 > **NOTE:**
 >
-> *Solution 8*. One car’s `mpg` is $y_0 = \phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \varepsilon_0$. The guess has the same error from $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, plus the car’s own [noise](model-validation.llms.md#def-noise) $\varepsilon_0$, whose [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is the [residual variance](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-residual-variance).
+> *Solution 8*. One car’s `mpg` is $y_0 = \phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \varepsilon_0$. The guess has the same error from $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, plus the car’s own [noise](model-validation.llms.md#def-noise) $\varepsilon_0$, whose [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance).
 
 > **NOTE:**
 >
@@ -836,7 +836,7 @@ The next example, [Example 9](#exm-partial-f-test), uses the [partial](correlat
 > \end{aligned}
 > \tag{4}$$
 >
-> The second step uses the [variance of the prediction](#sol-prediction-variance). The extra $1$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-residual-variance) of [Solution 8](#sol-prediction-uncertainty-part2).
+> The second step uses the [variance of the prediction](#sol-prediction-variance). The extra $1$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of [Solution 8](#sol-prediction-uncertainty-part2).
 
 > **NOTE:**
 >

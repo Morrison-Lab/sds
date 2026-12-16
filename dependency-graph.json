@@ -9208,10 +9208,6 @@
    "sds/model-validation#thm-epe-split-noise"
   ],
   [
-   "sds/model-validation#thm-epe-decomposition",
-   "sds/prediction#def-prediction"
-  ],
-  [
    "sds/model-validation#thm-epe-split-noise",
    "pds/independence#def-indpt"
   ],
@@ -9252,10 +9248,6 @@
    "sds/model-validation#def-training-set"
   ],
   [
-   "sds/model-validation#thm-epe-split-noise",
-   "sds/prediction#def-prediction"
-  ],
-  [
    "sds/model-validation#thm-expected-error-epe",
    "sds/model-validation#def-epl"
   ],
@@ -9293,6 +9285,10 @@
   ],
   [
    "sds/model-validation#thm-loocv-shortcut",
+   "pds/loss-risk#def-prediction-error"
+  ],
+  [
+   "sds/model-validation#thm-loocv-shortcut",
    "sds/correlation-regression#def-ols"
   ],
   [
@@ -9306,14 +9302,6 @@
   [
    "sds/model-validation#thm-loocv-shortcut",
    "sds/model-validation#def-loocv"
-  ],
-  [
-   "sds/model-validation#thm-loocv-shortcut",
-   "sds/prediction#def-fitted-value"
-  ],
-  [
-   "sds/model-validation#thm-loocv-shortcut",
-   "sds/prediction#def-prediction-error"
   ],
   [
    "sds/model-validation#thm-noise-mean-zero",
@@ -9350,10 +9338,6 @@
   [
    "sds/model-validation#thm-prediction-bias-average-fit",
    "sds/model-validation#thm-noise-mean-zero"
-  ],
-  [
-   "sds/model-validation#thm-prediction-bias-average-fit",
-   "sds/prediction#def-prediction"
   ],
   [
    "sds/model-validation#thm-residual-variance-more-covariates",

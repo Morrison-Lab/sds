@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-15 15:22:13 (PST)
+Last modified: 2026-12-15 15:49:56 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -345,12 +345,12 @@ Last modified: 2026-12-15 15:22:13 (PST)
 > $${L\mathopen{}\left(y, \hat{y}\right)\mathclose{}} = {\mathopen{}\left(\hat{y} - y\right)\mathclose{}}^{2}
 > \tag{14}$$
 >
-> Then the loss on an [observation](exploratory-descriptive.llms.md#def-observation) is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of its [prediction error](prediction.llms.md#def-prediction-error):
+> Then the loss on an [observation](exploratory-descriptive.llms.md#def-observation) is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of its [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error):
 >
 > $$\ell_{i} = {{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}^2
 > \tag{15}$$
 >
-> So each average loss below is a [sample mean squared error](prediction.llms.md#def-prediction-mse).
+> So each average loss below is a [sample mean squared error](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse).
 
 > **NOTE:**
 >
@@ -919,7 +919,7 @@ Last modified: 2026-12-15 15:22:13 (PST)
 
 > **NOTE:**
 >
-> *Remark 14* (The bias is signed, not squared). The [bias](#def-prediction-bias) is an expected [prediction error](prediction.llms.md#def-prediction-error), so it is signed, not squared. It is not the [expected squared prediction error](#def-epe).
+> *Remark 14* (The bias is signed, not squared). The [bias](#def-prediction-bias) is an expected [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error), so it is signed, not squared. It is not the [expected squared prediction error](#def-epe).
 
 > **NOTE:**
 >
@@ -929,7 +929,7 @@ Last modified: 2026-12-15 15:22:13 (PST)
 > = {\mathbb{E}_{\mathcal{T}}\mathopen{}\left[{\mathbb{E}_{Y_{*}}\mathopen{}\left[{\mathbb{e}_{*}\mathopen{}\left({\hat{y}_{\mathcal{T}}}\right)\mathclose{}} \mid \mathcal{T}, X_{*}= x\right]\mathclose{}}\right]\mathclose{}}.
 > \tag{36}$$
 >
-> The training set consists of $n$ [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid) pairs $\mathopen{}\left(X_i, Y_i\right)\mathclose{}$, so its density is the product of the densities of its pairs. When the variables are [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), the two steps are integrals. The inner integral runs over the new outcome $y$, and the outer integral runs over the values $\mathopen{}\left(x_i, y_i\right)\mathclose{}$ of the training pairs, which determine the [prediction](prediction.llms.md#def-prediction) ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$:
+> The training set consists of $n$ [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid) pairs $\mathopen{}\left(X_i, Y_i\right)\mathclose{}$, so its density is the product of the densities of its pairs. When the variables are [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), the two steps are integrals. The inner integral runs over the new outcome $y$, and the outer integral runs over the values $\mathopen{}\left(x_i, y_i\right)\mathclose{}$ of the training pairs, which determine the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$:
 >
 > $${\operatorname{Bias}\mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
 > = \int \cdots \int
@@ -942,7 +942,7 @@ Last modified: 2026-12-15 15:22:13 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (The bias as the expected prediction minus the mean function)** The [bias](#def-prediction-bias) of the [prediction](prediction.llms.md#def-prediction) at $x$ is the [expected prediction](#def-average-fit) minus the [mean function](#def-mean-function) value:
+> **Theorem 3 (The bias as the expected prediction minus the mean function)** The [bias](#def-prediction-bias) of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) at $x$ is the [expected prediction](#def-average-fit) minus the [mean function](#def-mean-function) value:
 >
 > $${\operatorname{Bias}\mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
 > = {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}}.
@@ -1188,7 +1188,7 @@ Last modified: 2026-12-15 15:22:13 (PST)
 
 > **NOTE:**
 >
-> *Solution 6*. $0 + 0 + 3 = 3$. The [population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2= 3$ of the [noise](#def-noise) remains, so $3$ is the smallest [expected squared prediction error](#def-epe) any [prediction](prediction.llms.md#def-prediction) can have here.
+> *Solution 6*. $0 + 0 + 3 = 3$. The [population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2= 3$ of the [noise](#def-noise) remains, so $3$ is the smallest [expected squared prediction error](#def-epe) any [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) can have here.
 
 > **NOTE:**
 >
@@ -1223,7 +1223,7 @@ Last modified: 2026-12-15 15:22:13 (PST)
 
 > **NOTE:**
 >
-> *Solution 8*. Express the [prediction error](prediction.llms.md#def-prediction-error) as [noise](#def-noise) plus the error of the [prediction](prediction.llms.md#def-prediction), used as an [estimator](estimation.llms.md#def-estimator) of the [mean function](#def-mean-function) value ${\mu\mathopen{}\left(x\right)\mathclose{}}$:
+> *Solution 8*. Express the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) as [noise](#def-noise) plus the error of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value), used as an [estimator](estimation.llms.md#def-estimator) of the [mean function](#def-mean-function) value ${\mu\mathopen{}\left(x\right)\mathclose{}}$:
 >
 > $$\begin{aligned}
 > Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}
@@ -1291,7 +1291,7 @@ Last modified: 2026-12-15 15:22:13 (PST)
 >
 > Assume:
 >
-> - the new [covariate](#def-covariate) value $X_{*}$ equals the covariate value $x$ of the [prediction](prediction.llms.md#def-prediction) ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$, and
+> - the new [covariate](#def-covariate) value $X_{*}$ equals the covariate value $x$ of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$, and
 > - the population variance $\sigma^2$ is finite.
 >
 > Then, given $X_{*}= x$, the [expected squared prediction error](#def-epe) (ESPE) of ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ is the sum of two terms. The first is the [residual variance](#def-irreducible-error) $\sigma^2$. The second is the [expected squared estimation error](estimation.llms.md#def-mse) (ESEE) of ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ as an [estimator](estimation.llms.md#def-estimator) of ${\mu\mathopen{}\left(x\right)\mathclose{}}$:
@@ -1424,11 +1424,11 @@ Last modified: 2026-12-15 15:22:13 (PST)
 > - $\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}$ be a [new observation](#def-new-observation), [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the random [training set](#def-training-set) $\mathcal{T}$,
 > - $\varepsilon$ be the [noise](#def-noise) of $Y_{*}$, and
 > - $\sigma^2\stackrel{\text{def}}{=}{\operatorname{Var}\mathopen{}\left(\varepsilon\right)\mathclose{}}$ be its [population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), and
-> - ${\mathbb{B}\mathopen{}\left[\hat{y}\right]\mathclose{}}$ and ${\mathbb{V}\mathopen{}\left[\hat{y}\right]\mathclose{}}$ be short forms of the [bias](#def-prediction-bias) ${\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}$ and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(\hat{y}\right)\mathclose{}}$ of the [prediction](prediction.llms.md#def-prediction).
+> - ${\mathbb{B}\mathopen{}\left[\hat{y}\right]\mathclose{}}$ and ${\mathbb{V}\mathopen{}\left[\hat{y}\right]\mathclose{}}$ be short forms of the [bias](#def-prediction-bias) ${\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}$ and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(\hat{y}\right)\mathclose{}}$ of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value).
 >
 > Assume:
 >
-> - the new [covariate](#def-covariate) value $X_{*}$ equals the covariate value $x$ of the [prediction](prediction.llms.md#def-prediction),
+> - the new [covariate](#def-covariate) value $X_{*}$ equals the covariate value $x$ of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value),
 > - the population variance $\sigma^2$ is finite, and
 > - the expected squared prediction ${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(\hat{y}\right)\mathclose{}}^{2}\right]\mathclose{}}$ is finite.
 >
@@ -1440,7 +1440,7 @@ Last modified: 2026-12-15 15:22:13 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Every [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) below is taken given $X_{*}= x$. By [Theorem 5](#thm-epe-split-noise), the [expected squared prediction error](#def-epe) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [noise](#def-noise) plus the [pMSE](estimation.llms.md#def-mse) of the [prediction](prediction.llms.md#def-prediction), used as an [estimator](estimation.llms.md#def-estimator) of ${\mu\mathopen{}\left(x\right)\mathclose{}}$. That pMSE is the squared [bias](#def-prediction-bias) plus the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). To see this, add and subtract the [expected prediction](#def-average-fit) ${{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}$ inside the square and expand it:
+> *Proof*. Every [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) below is taken given $X_{*}= x$. By [Theorem 5](#thm-epe-split-noise), the [expected squared prediction error](#def-epe) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [noise](#def-noise) plus the [pMSE](estimation.llms.md#def-mse) of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value), used as an [estimator](estimation.llms.md#def-estimator) of ${\mu\mathopen{}\left(x\right)\mathclose{}}$. That pMSE is the squared [bias](#def-prediction-bias) plus the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). To see this, add and subtract the [expected prediction](#def-average-fit) ${{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}$ inside the square and expand it:
 >
 > $$\begin{aligned}
 > {\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - \hat{y}\right)\mathclose{}}^{2}
@@ -2134,9 +2134,9 @@ Last modified: 2026-12-15 15:22:13 (PST)
 >
 > *Remark 27* (Cross-validation instead of a single validation set). If data are limited, $k$-fold cross-validation can replace the single validation set of [Definition 42](#def-data-splits) for more stable tuning. For example, dividing the 32 cars of `mtcars` into $k= 4$ [folds](#def-folds) of 8 cars each gives 4 fits on 24 cars each, and every car is in the validation fold of exactly one of them.
 
-The summary [prediction-error](prediction.llms.md#def-prediction-error) measure in the last step of [Definition 54](#def-kfold) is usually the $k$-fold cross-validation estimate, which is the [sample mean](exploratory-descriptive.llms.md#def-sample-mean), over all observations, of [the loss of each observation under the model fit without its fold](https://morrison-lab.github.io/lds/chapters/resampling.html#thm-cv-estimate-by-pair).
+The summary [prediction-error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) measure in the last step of [Definition 54](#def-kfold) is usually the $k$-fold cross-validation estimate, which is the [sample mean](exploratory-descriptive.llms.md#def-sample-mean), over all observations, of [the loss of each observation under the model fit without its fold](https://morrison-lab.github.io/lds/chapters/resampling.html#thm-cv-estimate-by-pair).
 
-A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-mse) is the [mean squared error](prediction.llms.md#def-prediction-mse) on that fold of the model fit without it.
+A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-mse) is the [mean squared error](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) on that fold of the model fit without it.
 
 [Cross-validation](#def-kfold) targets the [expected generalization error](#def-expected-generalization-error) of a model fit to the $n- n_{j}$ observations outside fold $\mathcal{F}_{j}$, [not the generalization error of the model fit to all](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-cv-estimate) $n$, and [the number of folds changes its bias, its variance and the number of fits it needs](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-choosing-k).
 
@@ -2510,7 +2510,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> **Theorem 8 (Leave-one-out cross-validation for least squares)** For a linear model fitted by [ordinary least squares](correlation-regression.llms.md#def-ols) with every [leverage](#def-leverage) $h_{i} < 1$, the [leave-one-out estimate](#def-loocv) can be computed from the single fit to all $n$ observations, from its [fitted values](prediction.llms.md#def-fitted-value) $\hat{y}_{i}$, their [prediction errors](prediction.llms.md#def-prediction-error) ${{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}} = \hat{y}_{i} - y_{i}$, and the leverages:
+> **Theorem 8 (Leave-one-out cross-validation for least squares)** For a linear model fitted by [ordinary least squares](correlation-regression.llms.md#def-ols) with every [leverage](#def-leverage) $h_{i} < 1$, the [leave-one-out estimate](#def-loocv) can be computed from the single fit to all $n$ observations, from its [fitted values](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value) $\hat{y}_{i}$, their [prediction errors](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) ${{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}} = \hat{y}_{i} - y_{i}$, and the leverages:
 >
 > $$\widehat{\operatorname{Err}}_{\text{CV}(n)} = \frac{1}{n} \sum_{i\in I} {\mathopen{}\left(\frac{{{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}}{1 - h_{i}}\right)\mathclose{}}^{2}.
 > \tag{61}$$

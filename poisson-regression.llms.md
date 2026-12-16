@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-15 15:22:13 (PST)
+Last modified: 2026-12-15 15:49:56 (PST)
 
 # 1 The model
 
@@ -544,9 +544,9 @@ The exercises follow the [Poisson regression](poisson-regression.llms.md#def-poi
 >
 > > **TIP:**
 > >
-> > [`lm()`](https://rdrr.io/r/stats/lm.html) in R and `smf.ols()` in Python [fit](model-validation.llms.md#def-fitted-model) the [linear regression](correlation-regression.llms.md#def-linear-regression). [`fitted()`](https://rdrr.io/r/stats/fitted.values.html) in R returns the [fitted values](prediction.llms.md#def-fitted-value) of a model, and the `fittedvalues` attribute of a `statsmodels` fit holds them in Python.
+> > [`lm()`](https://rdrr.io/r/stats/lm.html) in R and `smf.ols()` in Python [fit](model-validation.llms.md#def-fitted-model) the [linear regression](correlation-regression.llms.md#def-linear-regression). [`fitted()`](https://rdrr.io/r/stats/fitted.values.html) in R returns the [fitted values](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value) of a model, and the `fittedvalues` attribute of a `statsmodels` fit holds them in Python.
 >
-> Count the hours with a negative [fitted value](prediction.llms.md#def-fitted-value) under each of the two [fitted models](model-validation.llms.md#def-fitted-model).
+> Count the hours with a negative [fitted value](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value) under each of the two [fitted models](model-validation.llms.md#def-fitted-model).
 
 > **NOTE:**
 >
@@ -590,7 +590,7 @@ The exercises follow the [Poisson regression](poisson-regression.llms.md#def-poi
 > #> {'linear': 20, 'poisson': 0}
 > ```
 >
-> The [linear regression](correlation-regression.llms.md#def-linear-regression) gives a negative [fitted value](prediction.llms.md#def-fitted-value) for 20 hours, which is impossible for the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a count.
+> The [linear regression](correlation-regression.llms.md#def-linear-regression) gives a negative [fitted value](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value) for 20 hours, which is impossible for the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of a count.
 >
 > The [Poisson regression model](poisson-regression.llms.md#def-poisson-regression) gives a negative fitted value for 0 hours, because its [event rate](https://morrison-lab.github.io/pds/distributions.html#def-event-rate) is the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of a [linear function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-linear-function), and the exponential function takes only positive values.
 
