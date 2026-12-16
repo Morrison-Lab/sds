@@ -1,8 +1,0 @@
-::: {#def-fitted-value}
-#### Fitted value
-
-The **fitted value** $\fitted_\iobs$ of observation $i$
-is the [prediction](#def-prediction) at its own covariate value $\predvar_\iobs$:
-
-$$\fitted_\iobs \eqdef \predvalf{\predvar_\iobs}.$$
-:::

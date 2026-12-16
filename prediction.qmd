@@ -1,114 +1,32 @@
 ---
 title: "Prediction"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: prediction-slides.html
-    shift-heading-level-by: 1
-  pdf:
-    output-file: prediction-handout.pdf
-  docx:
-    output-file: prediction-handout.docx
-resources:
-  - data/birthwt.csv
 ---
 
-{{< include sds/_subfiles/shared-config.qmd >}}
-
-```{r}
-#| label: python-packages
-#| include: false
-reticulate::py_require(c("numpy", "pandas"))
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/lds/chapters/course-overview.html#sec-predictions">
+<script>
+// This page moved to the Machine Learning notes (https://github.com/Morrison-Lab/sds/issues/710).
+// Send the reader, with any #id, to its new home; most ids kept their names.
+(function () {
+  var lds = "https://morrison-lab.github.io/lds/chapters/course-overview.html#";
+  var moved = {
+    "def-prediction": lds + "def-predicted-value",
+    "def-prediction-error": "https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error",
+    "cor-residual-prediction-error": lds + "thm-prediction-error-residual",
+    "eq-residual-negative-prediction-error": lds + "thm-prediction-error-residual",
+    "exm-prediction-cond-mean": lds + "rem-prediction-cond-mean",
+    "rem-why-cond-mean": lds + "rem-prediction-cond-mean",
+    "rem-fitted-value-cond-mean": lds + "rem-prediction-cond-mean",
+    "sec-estimation-vs-prediction": lds + "rem-estimation-vs-prediction"
+  };
+  var id = location.hash.slice(1);
+  location.replace(moved[id] || lds + (id || "sec-predictions"));
+})();
+</script>
 ```
 
-# Predictions, fitted values, residuals, and prediction errors {#sec-predictions}
-
-<!-- No slidebreak here: the heading shares its slide with the def-prediction div. -->
-
-{{< include sds/_subfiles/prediction/_def-prediction.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/prediction/_exm-prediction-cond-mean.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/prediction/_rem-why-cond-mean.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/prediction/_def-fitted-value.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/prediction/_rem-fitted-value-cond-mean.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/prediction/_def-residual.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/prediction/_def-prediction-error.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/prediction/_exr-prediction-error-residual.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/prediction/_thm-prediction-error-residual.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/prediction/_cor-residual-prediction-error.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/prediction/_exm-residual-prediction-error.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/prediction/_rem-prediction-error.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/prediction/_def-squared-prediction-error.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/prediction/_exm-squared-prediction-error.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/prediction/_rem-prediction-error-expected.qmd >}}
-
-{{< slidebreak >}}
-
-# Sample mean squared error of predictions {#sec-prediction-mse}
-
-<!-- No slidebreak here: the heading shares its slide with the def-prediction-mse div. -->
-
-{{< include sds/_subfiles/prediction/_def-prediction-mse.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/prediction/_rem-prediction-mse.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/prediction/_exm-fitted-residual-error.qmd >}}
-
-{{< slidebreak >}}
-
-# Estimation versus prediction {#sec-estimation-vs-prediction}
-
-<!-- No slidebreak here: the heading shares its slide with the remark. -->
-
-{{< include sds/_subfiles/prediction/_rem-estimation-vs-prediction.qmd >}}
-
-
-# References {.unnumbered}
-
-::: {#refs}
-:::
+This page moved to [Fitted values, residuals, and prediction errors](https://morrison-lab.github.io/lds/chapters/course-overview.html#sec-predictions) in the Machine Learning notes.
+The [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) is defined in the Probability notes. <!-- check-term-links: allow: names the pds site, not the probability term -->
