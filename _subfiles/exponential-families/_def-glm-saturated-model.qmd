@@ -10,10 +10,7 @@ also called the **full model** or **maximal model**,
 gives each distinct value its own free [conditional mean](@pds:def-cond-expectation):
 
 <!-- check-literal-math-letters: allow -->
-$$
-\condE{\Outvar}{\vPredvar = \iterpoint{\vpredvar}{k}} \eqdef \mean_k,
-\qquad k = 1, \dots, \npatterns,
-$$ {#eq-glm-saturated-model}
+$$\condE{\Outvar}{\vPredvar = \iterpoint{\vpredvar}{k}} \eqdef \mean_k, \qquad k = 1, \dots, \npatterns,$$ {#eq-glm-saturated-model}
 
 with the [outcomes](@pds:def-outcome) [independent](@pds:def-indpt) given the predictors,
 and with any other parameter of the family shared by all $\npatterns$ values.
