@@ -1,5 +1,5 @@
 :::{#exm-link-functions}
-#### The identity, log and logit links
+#### The identity, log, and logit links
 
 <!-- no-figure: the example evaluates three functions at one number -->
 
