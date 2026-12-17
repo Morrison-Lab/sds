@@ -6,4 +6,6 @@
 A **[binary variable](https://morrison-lab.github.io/mds/indicator-functions.html#def-binary-variable)** takes only two possible values,
 often coded 0 (absence) and 1 (presence).
 A binary variable is a special case of a nominal variable.
+
+Source: @wikipedia_binary_variable.
 :::
