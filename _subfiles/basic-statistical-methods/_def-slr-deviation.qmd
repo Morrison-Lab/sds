@@ -4,7 +4,7 @@
 <!-- local-definition-ok: an outcome's deviation from its conditional mean in a conditional Gaussian model, the model case of pds's deviation of a value from a reference value (Ezra kept such specializations, lds#3845) -->
 
 In a conditional Gaussian model (@def-cond-gaussian),
-the **[deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation)** $\cdev_\iobs$ of outcome $\Outvar_\iobs$
+the **[deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation)** $\cdev_\iobs$ of [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $\Outvar_\iobs$
 is its [deviation from its population mean](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean),
 taking the mean conditional on $\Predvar_\iobs = \predvar_\iobs$:
 

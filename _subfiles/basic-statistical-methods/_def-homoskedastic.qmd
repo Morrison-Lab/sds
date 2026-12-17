@@ -3,7 +3,7 @@
 
 <!-- local-definition-ok: a conditional Gaussian model whose outcomes share one variance, the model case of pds's homoskedasticity of a random variable given another (Ezra kept such specializations, lds#3845) -->
 
-A conditional Gaussian model (@def-cond-gaussian) is **[homoskedastic](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked)**
+A [conditional Gaussian model](#def-cond-gaussian) is **[homoskedastic](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked)**
 if all outcomes share one variance $\varpar$,
 which does not depend on $i$:
 
