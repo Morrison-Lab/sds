@@ -1,4 +1,5 @@
 :::{#def-critical-point-sds-copy}
+<!-- wiktionary-link: allow: an outtake kept for reuse, not rendered on any page -->
 #### Critical point
 
 A **critical point** of a differentiable function $f$

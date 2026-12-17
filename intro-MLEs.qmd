@@ -84,11 +84,9 @@ following the University of Washington's CSE 312 [@fiveminuteai_probstat].
 
 ## Finding the maximum of a function
 
-<!-- No slidebreak here: the heading shares its slide with the critical-point link. -->
+<!-- No slidebreak here: the heading shares its slide with the def-critical-point div. -->
 
-{{< include sds/_subfiles/intro-MLEs/_critical-point-link.qmd >}}
-
-<!-- {{</* include sds/_subfiles/outtakes/_intro-MLEs-def-critical-point-sds-copy.qmd */>}} -->
+{{< include sds/_subfiles/intro-MLEs/_def-critical-point.qmd >}}
 
 {{< include sds/_subfiles/intro-MLEs/_prose-maxima.qmd >}}
 
