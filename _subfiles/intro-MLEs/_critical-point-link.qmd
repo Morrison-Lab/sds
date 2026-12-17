@@ -1,0 +1,5 @@
+[A [critical point](https://morrison-lab.github.io/vcods/optimization-critical-points.html#def-critical-point)]{#def-critical-point} of a differentiable function $f$ of one input
+is an input value $x_0$ where $f'(x_0) = 0$.
+For a differentiable function of a vector,
+the matching point is a [stationary point](https://morrison-lab.github.io/vcods/optimization-optimality.html#def-stationary-point),
+where the gradient of $f$ is the zero vector.

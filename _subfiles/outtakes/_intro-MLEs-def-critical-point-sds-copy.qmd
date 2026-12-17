@@ -1,4 +1,4 @@
-:::{#def-critical-point}
+:::{#def-critical-point-sds-copy}
 #### Critical point
 
 A **critical point** of a differentiable function $f$
