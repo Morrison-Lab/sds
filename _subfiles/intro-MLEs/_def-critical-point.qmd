@@ -1,8 +1,8 @@
-[A [critical point](https://morrison-lab.github.io/vcods/optimization-critical-points.html#def-critical-point)]{#def-critical-point} of a [differentiable function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) of one [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers)
+[A [critical point](@vcods:def-critical-point)]{#def-critical-point} of a [differentiable function](@mds:def-differentiable) of one [real number](@mcs:def-real-numbers)
 is a value
-where its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is zero.
-For a differentiable function of a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector),
-the counterpart is a [stationary point](https://morrison-lab.github.io/vcods/optimization-optimality.html#def-stationary-point),
-where the function's [gradient](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-vector-derivative) is the [zero vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector).
+where its [derivative](@mds:def-derivative) is zero.
+For a differentiable function of a [vector](@lads:def-column-vector),
+the counterpart is a [stationary point](@vcods:def-stationary-point),
+where the function's [gradient](@vcods:def-vector-derivative) is the [zero vector](@lads:def-zero-vector).
 
 <!-- The sds copy of the definition: {{</* include sds/_subfiles/outtakes/_intro-MLEs-def-critical-point-sds-copy.qmd */>}} -->
