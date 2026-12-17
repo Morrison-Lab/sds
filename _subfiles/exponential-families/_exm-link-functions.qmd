@@ -30,7 +30,7 @@ found by applying its [inverse](@mcs:def-inverse-function) $\invlink$ to $1.2$.
   $$ {#eq-log-link-example}
 
 - **[Logit](@pds:def-log-odds) link.**
-  For a [Bernoulli](@pds:def-bernoulli) outcome, whose mean is a probability between $0$ and $1$,
+  For a [Bernoulli](@pds:def-bernoulli) outcome, whose mean is a [probability](@pds:def-probability) between $0$ and $1$,
   the logit link is $\linkf{\mean} = \logitf{\mean}$.
   Its inverse is the [logistic function](@mcs:def-logistic-function),
   so the conditional mean is:
