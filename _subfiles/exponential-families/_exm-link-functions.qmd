@@ -9,7 +9,7 @@ found by applying its [inverse](@mcs:def-inverse-function) $\invlink$ to $1.2$.
 
 - **Identity link.** <!-- check-term-links: allow: the identity link of a GLM, not the identity equation that mds defines -->
   For a [Gaussian](@pds:def-normal) [outcome](@pds:def-outcome), whose mean can be any [real number](@mcs:def-real-numbers),
-  the identity link is $\linkf{\mean} = \mean$.
+  the identity link is $\linkf{\mean} = \mean$. <!-- check-term-links: allow: the identity link of a GLM, not the identity equation that mds defines -->
   It is its own inverse,
   so the conditional mean is $1.2$.
 
