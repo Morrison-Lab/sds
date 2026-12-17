@@ -1,0 +1,13 @@
+:::{#def-interaction}
+#### Interaction
+
+A regression model has an **interaction** between two [predictors](@pds:def-input) $\predvar_1$ and $\predvar_2$
+when the difference in its mean function per unit difference in $\predvar_1$,
+with the other predictors held fixed,
+depends on the value of $\predvar_2$.
+For a [generalized linear model](exponential-families.qmd#def-glm),
+the difference is measured on the scale of the linear combination $\dprod{\vcoef}{\vpredvar}$,
+which can differ from the scale of the mean.
+
+Source: [@dobson4e, Chapter 6].
+:::

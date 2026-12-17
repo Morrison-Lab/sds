@@ -114,6 +114,22 @@ format:
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/basic-statistical-methods/_def-interaction-term.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_exm-interaction-term.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_def-interaction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_exm-interaction.qmd >}}
+
+{{< slidebreak >}}
+
 ## Ordinary least squares estimation {#sec-ols}
 
 <!-- No slidebreak here: the heading shares its slide with the def-rss div. -->
