@@ -1,17 +1,8 @@
-:::{#def-critical-point}
-#### Critical point
+[A [critical point](@vcods:def-critical-point)]{#def-critical-point} of a [differentiable function](@mds:def-differentiable) of one [real number](@mcs:def-real-numbers)
+is a value
+where its [derivative](@mds:def-derivative) is zero.
+For a differentiable function of a [vector](@lads:def-column-vector),
+the counterpart is a [stationary point](@vcods:def-stationary-point),
+where the function's [gradient](@vcods:def-vector-derivative) is the [zero vector](@lads:def-zero-vector).
 
-A **critical point** of a differentiable function $f$
-is an input value $x_0$ where the derivative of $f$ is zero,
-or, for a function of a vector,
-a point $\vx_0$ where the gradient $f'$ of $f$ is the zero vector:
-
-$$
-\begin{aligned}
-f'(x_0) &= 0 && \text{(scalar input)}\\
-f'(\vx_0) &= \vzero && \text{(vector input)}
-\end{aligned}
-$$
-
-Source: @wikipedia_critical_point_mathematics.
-:::
+<!-- The sds copy of the definition: {{</* include sds/_subfiles/outtakes/_intro-MLEs-def-critical-point-sds-copy.qmd */>}} -->

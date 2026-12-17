@@ -1,7 +1,11 @@
 ::: {#def-binary-var}
 #### Binary variable
 
-A **binary variable** takes only two possible values,
+<!-- local-definition-ok: a data variable with any two values, a kind of nominal variable; mds defines a variable that takes only the values 0 and 1 (Ezra kept such specializations, lds#3845) -->
+
+A **[binary variable](@mds:def-binary-variable)** takes only two possible values,
 often coded 0 (absence) and 1 (presence).
 A binary variable is a special case of a nominal variable.
+
+Source: @wikipedia_binary_variable.
 :::
