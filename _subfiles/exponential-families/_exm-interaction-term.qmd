@@ -3,8 +3,8 @@
 
 <!-- no-figure: the example evaluates one linear combination at one point -->
 
-Take the linear combination $\lincomp$ of @eq-interaction-term,
-with coefficients $\intcoef = 1$, $\coef{1} = 2$, $\coef{2} = 3$, and $\coef{12} = 0.5$,
+Take the [linear combination](@lads:def-linear-combination) $\lincomp$ of @eq-interaction-term,
+with [coefficients](@lads:def-linear-combination) $\intcoef = 1$, $\coef{1} = 2$, $\coef{2} = 3$, and $\coef{12} = 0.5$,
 at $\predvar_1 = 2$ and $\predvar_2 = 4$:
 
 $$

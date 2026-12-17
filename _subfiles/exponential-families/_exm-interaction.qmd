@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example compares four values of one linear combination -->
 
-Take the linear combination $\lincomp$ of @exm-interaction-term,
+Take the [linear combination](@lads:def-linear-combination) $\lincomp$ of @exm-interaction-term,
 and raise $\predvar_1$ from $2$ to $3$ at two values of $\predvar_2$.
 
 At $\predvar_2 = 0$, the $\predvar_2$ term and the [interaction term](#def-interaction-term) are both zero,

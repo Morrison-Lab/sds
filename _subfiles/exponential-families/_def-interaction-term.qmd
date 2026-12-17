@@ -2,12 +2,12 @@
 #### Interaction term, product term
 
 An **interaction term** (also called a **product term**) between two [predictors](@pds:def-input) $\predvar_1$ and $\predvar_2$
-is $\predvar_1 \predvar_2$, the result of multiplying them,
+is $\predvar_1 \predvar_2$, the result of multiplying them, <!-- check-term-links: allow: ordinary multiplication of two numbers -->
 added to the [linear combination](@lads:def-linear-combination) $\lincomp = \dprod{\vcoef}{\vpredvar}$ of a [generalized linear model](#def-glm) as one more predictor,
 with a [coefficient](@lads:def-linear-combination) $\coef{12}$ of its own.
 With two predictors and their interaction term,
-$\vpredvar = \tp{\paren{1, \predvar_1, \predvar_2, \predvar_1 \predvar_2}}$
-and the linear combination is:
+the predictor vector is $\vpredvar = \tp{\paren{1, \predvar_1, \predvar_2, \predvar_1 \predvar_2}}$.
+The linear combination is then:
 
 $$
 \lincomp = \intcoef + \coef{1} \predvar_1 + \coef{2} \predvar_2 + \coef{12} \predvar_1 \predvar_2.
