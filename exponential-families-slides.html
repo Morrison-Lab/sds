@@ -354,7 +354,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-17 02:26:52 (PST)</p>
+  <p class="date">Last modified: 2026-12-17 02:50:49 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -1133,16 +1133,96 @@ text-align: center;
 </div>
 <p>At every value of <span class="math inline">\({\lambda}\)</span>, the first <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">mass function</a> is 0.8333 times the second. That factor is <span class="math inline">\(\mathopen{}\left(5!\right)\mathclose{}^3 / \mathopen{}\left(6! \, 5! \, 4!\right)\mathclose{}\)</span>, which is free of <span class="math inline">\({\lambda}\)</span>.</p>
 </div>
-</section><section id="sec-canonical-link" class="slide level2" data-number="4"><h2>
-<span class="header-section-number">4</span> The canonical link function</h2>
+</section><section id="sec-glm" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> Generalized linear models</h2>
+</section><section class="slide level2"><div id="def-link-function" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Link function)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> be a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> of <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input" class="cross-site-xref">predictor</a> values, and let an <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> <span class="math inline">\(Y\)</span> have <a href="https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span> given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>. A <strong>link function</strong> is a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable" class="cross-site-xref">differentiable function</a> <span class="math inline">\(g\)</span>, with an <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse function</a> <span class="math inline">\({g^{-1}}\)</span>, that takes this conditional mean to a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> of the predictor values, with a coefficient vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>:</p>
+<p><span id="eq-link-function"><span class="math display">\[
+{g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\right)\mathclose{}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}.
+\tag{2}\]</span></span></p>
+<p>Source: <span class="citation" data-cites="dobson4e wikipedia_link_function"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-link-functions" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (The identity, log, and logit links)</strong></span> &nbsp;</p>
+<!-- no-figure: the example evaluates three functions at one number -->
+<p>Suppose that <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = 1.2\)</span> for some <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> of <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input" class="cross-site-xref">predictor</a> values. Each <a href="#/def-link-function">link function</a> below gives a different <a href="https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span>, found by applying its <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function" class="cross-site-xref">inverse</a> <span class="math inline">\({g^{-1}}\)</span> to <span class="math inline">\(1.2\)</span>.</p>
+<ul>
+<li><p><strong>Identity link.</strong> <!-- check-term-links: allow: the identity link of a GLM, not the identity equation that mds defines --> For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a> <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a>, whose mean can be any <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a>, the identity link is <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = \mu\)</span>. <!-- check-term-links: allow: the identity link of a GLM, not the identity equation that mds defines --> It is its own inverse, so the conditional mean is <span class="math inline">\(1.2\)</span>.</p></li>
+<li>
+<p><strong><a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">Log</a> link.</strong> For a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a> outcome, whose mean is positive, the log link is <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span>. Its inverse is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential function</a>, so the conditional mean is:</p>
+<p><span id="eq-log-link-example"><span class="math display">\[
+\begin{aligned}
+{{g^{-1}}\mathopen{}\left(1.2\right)\mathclose{}}
+&amp;= {\operatorname{exp}\mathopen{}\left\{1.2\right\}\mathclose{}}
+&amp;&amp; \text{(the exponential function inverts the logarithm)}\\
+&amp;\approx 3.320
+&amp;&amp; \text{(evaluate the exponential)}
+\end{aligned}
+\tag{3}\]</span></span></p>
+</li>
+<li>
+<p><strong><a href="https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds" class="cross-site-xref">Logit</a> link.</strong> For a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> outcome, whose mean is a <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> between <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, the logit link is <span class="math inline">\({g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{logit}\mathopen{}\left\{\mu\right\}\mathclose{}}\)</span>. Its inverse is the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function" class="cross-site-xref">logistic function</a>, so the conditional mean is:</p>
+<p><span id="eq-logit-link-example"><span class="math display">\[
+\begin{aligned}
+{{g^{-1}}\mathopen{}\left(1.2\right)\mathclose{}}
+&amp;= \frac{1}{1 + {\operatorname{exp}\mathopen{}\left\{-1.2\right\}\mathclose{}}}
+&amp;&amp; \text{(the logistic function inverts the logit)}\\
+&amp;\approx \frac{1}{1 + 0.3012}
+&amp;&amp; \text{(evaluate the exponential)}\\
+&amp;= \frac{1}{1.3012}
+&amp;&amp; \text{(add)}\\
+&amp;\approx 0.7685
+&amp;&amp; \text{(divide)}
+\end{aligned}
+\tag{4}\]</span></span></p>
+</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="def-glm" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Generalized linear model, GLM)</strong></span> A <strong>generalized linear model</strong> (<strong>GLM</strong>) for an <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> <span class="math inline">\(Y\)</span> given a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> of <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input" class="cross-site-xref">predictor</a> values makes three assumptions:</p>
+<ul>
+<li><p>given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, <span class="math inline">\(Y\)</span> has a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">distribution</a> in one <a href="#/def-exponential-family">exponential family</a>, the same family for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>;</p></li>
+<li>
+<p>a <a href="#/def-link-function">link function</a> <span class="math inline">\(g\)</span> takes the <a href="https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> of <span class="math inline">\(Y\)</span> to a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> of the predictor values:</p>
+<p><span id="eq-glm"><span class="math display">\[
+{g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\right)\mathclose{}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}};
+\tag{5}\]</span></span></p>
+</li>
+<li><p>the outcomes of different <a href="./exploratory-descriptive.html#def-observation">observations</a> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> given their predictor values.</p></li>
+</ul>
+<p>Source: <span class="citation" data-cites="dobson4e wiktionary_glm wikipedia_generalized_linear_model"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-glm-poisson" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (A Poisson GLM with the log link)</strong></span> &nbsp;</p>
+<!-- no-figure: the example evaluates one model at one predictor vector -->
+<p>Let <span class="math inline">\(Y\)</span> be a count, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(1, x\right)\mathclose{}}^{\top}\)</span>, where the leading <span class="math inline">\(1\)</span> gives the model an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>. Take the <a href="#/def-glm">GLM</a> whose <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> is <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson</a>, which is an <a href="#/def-exponential-family">exponential family</a> by <a href="#/exm-poisson-exponential-family" class="quarto-xref">Example&nbsp;1</a>, with the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">log</a> link of <a href="#/exm-link-functions" class="quarto-xref">Example&nbsp;9</a>. It says that, given <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, <span class="math inline">\(Y\)</span> has a <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a> with mean <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\}\mathclose{}}\)</span>.</p>
+<p>Take <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {\mathopen{}\left(0.5, 0.2\right)\mathclose{}}^{\top}\)</span> <!-- check-macro-expansions: allow --> and <span class="math inline">\(x= 3\)</span>. The mean count is:</p>
+<p><span id="eq-glm-poisson-example"><span class="math display">\[
+\begin{aligned}
+{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}
+&amp;= {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\}\mathclose{}}
+&amp;&amp; \text{(the inverse of the log link)}\\
+&amp;= {\operatorname{exp}\mathopen{}\left\{0.5 \cdot 1 + 0.2 \cdot 3\right\}\mathclose{}}
+&amp;&amp; \text{(the dot product)}\\
+&amp;= {\operatorname{exp}\mathopen{}\left\{0.5 + 0.6\right\}\mathclose{}}
+&amp;&amp; \text{(multiply)}\\
+&amp;= {\operatorname{exp}\mathopen{}\left\{1.1\right\}\mathclose{}}
+&amp;&amp; \text{(add)}\\
+&amp;\approx 3.004
+&amp;&amp; \text{(evaluate the exponential)}
+\end{aligned}
+\tag{6}\]</span></span></p>
+</div>
+</section><section id="sec-canonical-link" class="slide level2" data-number="5"><h2>
+<span class="header-section-number">5</span> The canonical link function</h2>
 </section><section class="slide level2"><div id="def-canonical-link" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Canonical link function)</strong></span> Let <span class="math inline">\(X\)</span> have a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">distribution</a> in an <a href="#/def-exponential-family">exponential family</a> with <a href="#/def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, <a href="./sufficiency.html#def-statistic">statistic</a> <span class="math inline">\({T\mathopen{}\left(x\right)\mathclose{}} = x\)</span>, and log-partition function <span class="math inline">\(A\)</span>. By <a href="#/thm-log-partition-mean" class="quarto-xref">Theorem&nbsp;1</a>, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> of <span class="math inline">\(X\)</span> is <span class="math inline">\(\mu= \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\)</span>. The <strong>canonical link function</strong> is the function that takes the mean to the natural parameter, the <a href="https://morrison-lab.github.io/mcs/functions.html#def-inverse-function">inverse function</a> of that <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a>:</p>
+<p><span class="theorem-title"><strong>Definition 5 (Canonical link function)</strong></span> Let <span class="math inline">\(X\)</span> have a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">distribution</a> in an <a href="#/def-exponential-family">exponential family</a> with <a href="#/def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, <a href="./sufficiency.html#def-statistic">statistic</a> <span class="math inline">\({T\mathopen{}\left(x\right)\mathclose{}} = x\)</span>, and log-partition function <span class="math inline">\(A\)</span>. By <a href="#/thm-log-partition-mean" class="quarto-xref">Theorem&nbsp;1</a>, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> of <span class="math inline">\(X\)</span> is <span class="math inline">\(\mu= \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\)</span>. The <strong>canonical link function</strong> is the function that takes the mean to the natural parameter, the <a href="https://morrison-lab.github.io/mcs/functions.html#def-inverse-function">inverse function</a> of that <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a>:</p>
 <p><span id="eqn-ae39dc0b" class="equation-anchor-auto"><span class="math display">\[
 \eta= {\mathopen{}\left(\frac{d A}{d \eta}\right)\mathclose{}}^{-1}\mathopen{}\left(\mu\right)\mathclose{}.
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-canonical-links" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (The canonical links of the Poisson and Bernoulli distributions)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 11 (The canonical links of the Poisson and Bernoulli distributions)</strong></span> &nbsp;</p>
 <!-- no-figure: the example derives two functions algebraically -->
 <p>In each case, <a href="#/thm-log-partition-mean" class="quarto-xref">Theorem&nbsp;1</a> says the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of the log-partition function, so we differentiate it and then solve for <span class="math inline">\(\eta\)</span>:</p>
 <ul>
@@ -1191,8 +1271,8 @@ text-align: center;
 </li>
 </ul>
 </div>
-</section><section id="sec-exponential-families-reading" class="slide level2" data-number="5"><h2>
-<span class="header-section-number">5</span> Further reading</h2>
+</section><section id="sec-exponential-families-reading" class="slide level2" data-number="6"><h2>
+<span class="header-section-number">6</span> Further reading</h2>
 </section><section class="slide level2"><ul>
 <li><p>The <a href="https://morrison-lab.github.io/rme/chapters/logistic-regression.html">logistic regression</a> chapter of the regression notes uses the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds">log odds</a> as its link. Linear models with a link function are called generalized linear models <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 3]</a></span>.</p></li>
 <li><p>The <a href="https://stat210a.berkeley.edu/fall-2024/">Fall 2024 course site for UC Berkeley’s Stat 210A, <em>Theoretical Statistics</em></a> (Will Fithian) has a course reader on exponential families, sufficiency, completeness and <a href="./estimation.html#def-unbiased">unbiased</a> estimation.</p></li>
@@ -1214,6 +1294,21 @@ text-align: center;
 <div id="ref-venables2002modern" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[4] </div>
 <div class="csl-right-inline">W. N. Venables and B. D. Ripley, <em>Modern applied statistics with <span>S</span></em>, 4th ed. New York: Springer, 2002. doi: <a href="https://doi.org/10.1007/978-0-387-21706-2">10.1007/978-0-387-21706-2</a>.</div>
+</div>
+<div id="ref-wikipedia_link_function" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Link function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Link_function">https://en.wikipedia.org/wiki/Link_function</a>
+</div>
+</div>
+<div id="ref-wiktionary_glm" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“GLM — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/GLM">https://en.wiktionary.org/wiki/GLM</a>
+</div>
+</div>
+<div id="ref-wikipedia_generalized_linear_model" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Generalized linear model — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Generalized_linear_model">https://en.wikipedia.org/wiki/Generalized_linear_model</a>
+</div>
 </div>
 </div>
 

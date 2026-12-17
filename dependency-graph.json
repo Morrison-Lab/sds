@@ -3059,7 +3059,7 @@
    "kind": "def",
    "title": "Canonical link function",
    "external": false,
-   "position": 5
+   "position": 7
   },
   {
    "id": "sds/exponential-families#def-exponential-family",
@@ -3070,6 +3070,26 @@
    "title": "Exponential family",
    "external": false,
    "position": 0
+  },
+  {
+   "id": "sds/exponential-families#def-glm",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "def-glm",
+   "kind": "def",
+   "title": "Generalized linear model, GLM",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "sds/exponential-families#def-link-function",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "def-link-function",
+   "kind": "def",
+   "title": "Link function",
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/exponential-families#def-natural-parameter",
@@ -7238,6 +7258,18 @@
   [
    "sds/exponential-families#def-exponential-family",
    "pds/random-variables#def-pmf"
+  ],
+  [
+   "sds/exponential-families#def-glm",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/exponential-families#def-glm",
+   "sds/exponential-families#def-exponential-family"
+  ],
+  [
+   "sds/exponential-families#def-glm",
+   "sds/exponential-families#def-link-function"
   ],
   [
    "sds/exponential-families#def-natural-parameter",

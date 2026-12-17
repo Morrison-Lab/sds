@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 02:26:52 (PST)
+Last modified: 2026-12-17 02:50:49 (PST)
 
 Many of the distributions in this course, such as the [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) and [Normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) distributions, share one algebraic form for their [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) or [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf). Distributions with that form are called an [exponential family](#def-exponential-family), and they share properties that make estimation easier. This page defines the form and its [natural parameter](#def-natural-parameter), and checks the form for the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) on data.
 
@@ -741,17 +741,100 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 >
 > At every value of ${\lambda}$, the first [mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) is 0.8333 times the second. That factor is $\mathopen{}\left(5!\right)\mathclose{}^3 / \mathopen{}\left(6! \, 5! \, 4!\right)\mathclose{}$, which is free of ${\lambda}$.
 
-# 4 The canonical link function
+# 4 Generalized linear models
 
 > **NOTE:**
 >
-> **Definition 3 (Canonical link function)** Let $X$ have a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) in an [exponential family](#def-exponential-family) with [natural parameter](#def-natural-parameter) $\eta$, [statistic](sufficiency.llms.md#def-statistic) ${T\mathopen{}\left(x\right)\mathclose{}} = x$, and log-partition function $A$. By [Theorem 1](#thm-log-partition-mean), the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $X$ is $\mu= \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}$. The **canonical link function** is the function that takes the mean to the natural parameter, the [inverse function](https://morrison-lab.github.io/mcs/functions.html#def-inverse-function) of that [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative):
+> **Definition 3 (Link function)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-input) values, and let an [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $Y$ have [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$ given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. A **link function** is a [differentiable function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $g$, with an [inverse function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) ${g^{-1}}$, that takes this conditional mean to a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the predictor values, with a coefficient vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$:
+>
+> $${g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\right)\mathclose{}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}.
+> \tag{2}$$
+>
+> Source: [\[2, Ch. 3\]](#ref-dobson4e), [\[5\]](#ref-wikipedia_link_function).
+
+> **NOTE:**
+>
+> **Example 9 (The identity, log, and logit links)**  
+>
+> Suppose that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = 1.2$ for some [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-input) values. Each [link function](#def-link-function) below gives a different [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$, found by applying its [inverse](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) ${g^{-1}}$ to $1.2$.
+>
+> - **Identity link.** For a [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome), whose mean can be any [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), the identity link is ${g\mathopen{}\left(\mu\right)\mathclose{}} = \mu$. It is its own inverse, so the conditional mean is $1.2$.
+>
+> - **[Log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) link.** For a [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) outcome, whose mean is positive, the log link is ${g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{\mu\right\}\mathclose{}}$. Its inverse is the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function), so the conditional mean is:
+>
+>   $$\begin{aligned}
+>   {{g^{-1}}\mathopen{}\left(1.2\right)\mathclose{}}
+>   &= {\operatorname{exp}\mathopen{}\left\{1.2\right\}\mathclose{}}
+>   && \text{(the exponential function inverts the logarithm)}\\
+>   &\approx 3.320
+>   && \text{(evaluate the exponential)}
+>   \end{aligned}
+>   \tag{3}$$
+>
+> - **[Logit](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) link.** For a [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) outcome, whose mean is a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) between $0$ and $1$, the logit link is ${g\mathopen{}\left(\mu\right)\mathclose{}} = {\operatorname{logit}\mathopen{}\left\{\mu\right\}\mathclose{}}$. Its inverse is the [logistic function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-logistic-function), so the conditional mean is:
+>
+>   $$\begin{aligned}
+>   {{g^{-1}}\mathopen{}\left(1.2\right)\mathclose{}}
+>   &= \frac{1}{1 + {\operatorname{exp}\mathopen{}\left\{-1.2\right\}\mathclose{}}}
+>   && \text{(the logistic function inverts the logit)}\\
+>   &\approx \frac{1}{1 + 0.3012}
+>   && \text{(evaluate the exponential)}\\
+>   &= \frac{1}{1.3012}
+>   && \text{(add)}\\
+>   &\approx 0.7685
+>   && \text{(divide)}
+>   \end{aligned}
+>   \tag{4}$$
+
+> **NOTE:**
+>
+> **Definition 4 (Generalized linear model, GLM)** A **generalized linear model** (**GLM**) for an [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $Y$ given a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-input) values makes three assumptions:
+>
+> - given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, $Y$ has a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) in one [exponential family](#def-exponential-family), the same family for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$;
+>
+> - a [link function](#def-link-function) $g$ takes the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) of $Y$ to a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the predictor values:
+>
+>   $${g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\right)\mathclose{}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}};
+>   \tag{5}$$
+>
+> - the outcomes of different [observations](exploratory-descriptive.llms.md#def-observation) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) given their predictor values.
+>
+> Source: [\[2, Ch. 3\]](#ref-dobson4e), [\[6\]](#ref-wiktionary_glm), [\[7\]](#ref-wikipedia_generalized_linear_model).
+
+> **NOTE:**
+>
+> **Example 10 (A Poisson GLM with the log link)**  
+>
+> Let $Y$ be a count, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(1, x\right)\mathclose{}}^{\top}$, where the leading $1$ gives the model an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term). Take the [GLM](#def-glm) whose [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson), which is an [exponential family](#def-exponential-family) by [Example 1](#exm-poisson-exponential-family), with the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) link of [Example 9](#exm-link-functions). It says that, given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, $Y$ has a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with mean ${\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\}\mathclose{}}$.
+>
+> Take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {\mathopen{}\left(0.5, 0.2\right)\mathclose{}}^{\top}$ and $x= 3$. The mean count is:
+>
+> $$\begin{aligned}
+> {{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}
+> &= {\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\}\mathclose{}}
+> && \text{(the inverse of the log link)}\\
+> &= {\operatorname{exp}\mathopen{}\left\{0.5 \cdot 1 + 0.2 \cdot 3\right\}\mathclose{}}
+> && \text{(the dot product)}\\
+> &= {\operatorname{exp}\mathopen{}\left\{0.5 + 0.6\right\}\mathclose{}}
+> && \text{(multiply)}\\
+> &= {\operatorname{exp}\mathopen{}\left\{1.1\right\}\mathclose{}}
+> && \text{(add)}\\
+> &\approx 3.004
+> && \text{(evaluate the exponential)}
+> \end{aligned}
+> \tag{6}$$
+
+# 5 The canonical link function
+
+> **NOTE:**
+>
+> **Definition 5 (Canonical link function)** Let $X$ have a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) in an [exponential family](#def-exponential-family) with [natural parameter](#def-natural-parameter) $\eta$, [statistic](sufficiency.llms.md#def-statistic) ${T\mathopen{}\left(x\right)\mathclose{}} = x$, and log-partition function $A$. By [Theorem 1](#thm-log-partition-mean), the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $X$ is $\mu= \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}$. The **canonical link function** is the function that takes the mean to the natural parameter, the [inverse function](https://morrison-lab.github.io/mcs/functions.html#def-inverse-function) of that [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative):
 >
 > $$\eta= {\mathopen{}\left(\frac{d A}{d \eta}\right)\mathclose{}}^{-1}\mathopen{}\left(\mu\right)\mathclose{}.$$
 
 > **NOTE:**
 >
-> **Example 9 (The canonical links of the Poisson and Bernoulli distributions)**  
+> **Example 11 (The canonical links of the Poisson and Bernoulli distributions)**  
 >
 > In each case, [Theorem 1](#thm-log-partition-mean) says the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the log-partition function, so we differentiate it and then solve for $\eta$:
 >
@@ -796,7 +879,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 >
 >   The canonical link function is the [logit](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds), the function that takes a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to its [log odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds). The [diagram linking probability, odds, and log-odds](https://morrison-lab.github.io/pds/probability-basics.html#fig-prob-odds-log-odds) shows the logit as its two upper arrows, and the [expit](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function), which converts back, as its two lower arrows.
 
-# 5 Further reading
+# 6 Further reading
 
 - The [logistic regression](https://morrison-lab.github.io/rme/chapters/logistic-regression.html) chapter of the regression notes uses the [log odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) as its link. Linear models with a link function are called generalized linear models [\[2, Ch. 3\]](#ref-dobson4e).
 
@@ -806,7 +889,9 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 
 - [Definition 1 (Exponential family)](#def-exponential-family)
 - [Definition 2 (Natural parameter)](#def-natural-parameter)
-- [Definition 3 (Canonical link function)](#def-canonical-link)
+- [Definition 3 (Link function)](#def-link-function)
+- [Definition 4 (Generalized linear model, GLM)](#def-glm)
+- [Definition 5 (Canonical link function)](#def-canonical-link)
 
 # References
 
@@ -825,5 +910,17 @@ D. W. Hosmer and S. Lemeshow, *Applied logistic regression*. New York: Wiley, 19
 \[4\]
 
 W. N. Venables and B. D. Ripley, *Modern applied statistics with S*, 4th ed. New York: Springer, 2002. doi: [10.1007/978-0-387-21706-2](https://doi.org/10.1007/978-0-387-21706-2).
+
+\[5\]
+
+Wikipedia contributors, “Link function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Link_function>
+
+\[6\]
+
+Wiktionary contributors, “GLM — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/GLM>
+
+\[7\]
+
+Wikipedia contributors, “Generalized linear model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Generalized_linear_model>
 
 Back to top

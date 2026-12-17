@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 02:26:52 (PST)
+Last modified: 2026-12-17 02:50:49 (PST)
 
 This page reviews two ways to relate two continuous variables: correlation coefficients, with tests of whether they differ from zero, and simple linear regression. It uses the $t$ reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
@@ -165,7 +165,9 @@ hers |> head()
 
 > **NOTE:**
 >
-> **Definition 5 (Deviation from the conditional mean)** In a conditional Gaussian model ([Definition 4](#def-cond-gaussian)), the **deviation** $\mathbb{d}_i$ of outcome $Y_i$ is its [deviation from its population mean](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean), taking the mean conditional on $X_i= x_i$:
+> **Definition 5 (Deviation from the conditional mean)**  
+>
+> In a conditional Gaussian model ([Definition 4](#def-cond-gaussian)), the **[deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation)** $\mathbb{d}_i$ of [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $Y_i$ is its [deviation from its population mean](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean), taking the mean conditional on $X_i= x_i$:
 >
 > $$\mathbb{d}_i\stackrel{\text{def}}{=}Y_i- \mu(x_i).$$
 
@@ -331,7 +333,9 @@ hers |> head()
 
 > **NOTE:**
 >
-> **Definition 6 (Homoskedastic model)** A conditional Gaussian model ([Definition 4](#def-cond-gaussian)) is **homoskedastic** if all outcomes share one variance $\sigma^2$, which does not depend on $i$:
+> **Definition 6 (Homoskedastic model)**  
+>
+> A [conditional Gaussian model](#def-cond-gaussian) is **[homoskedastic](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked)** if all outcomes share one variance $\sigma^2$, which does not depend on $i$:
 >
 > $$\sigma^2_i= \sigma^2\text{ for all } i.$$
 >
