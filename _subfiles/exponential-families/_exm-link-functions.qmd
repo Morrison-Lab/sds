@@ -3,7 +3,7 @@
 
 <!-- no-figure: the example evaluates three functions at one number -->
 
-Suppose that $\dprod{\vcoef}{\vpredvar} = 1.2$ for some vector $\vpredvar$ of predictor values.
+Suppose that $\dprod{\vcoef}{\vpredvar} = 1.2$ for some [vector](@lads:def-column-vector) $\vpredvar$ of [predictor](@pds:def-input) values.
 Each [link function](#def-link-function) below gives a different conditional mean $\condE{\Outvar}{\vPredvar = \vpredvar}$,
 found by applying its inverse $\invlink$ to $1.2$.
 

@@ -5,14 +5,15 @@
 
 Let $\Outvar$ be a count,
 and let $\vpredvar = \tp{\paren{1, \predvar}}$,
-where the leading $1$ gives the model an intercept term.
-The [GLM](#def-glm) with a [Poisson](@pds:def-poisson) outcome distribution,
+where the leading $1$ gives the model an [intercept term](@mds:def-intercept-term).
+Take the [GLM](#def-glm) whose [outcome](@pds:def-outcome) [distribution](@pds:def-distribution) is Poisson,
 which is an [exponential family](#def-exponential-family) by @exm-poisson-exponential-family,
-and the log link of @exm-link-functions says that,
+with the [log](@mds:def-logarithm) link of @exm-link-functions.
+It says that,
 given $\vPredvar = \vpredvar$,
-$\Outvar$ has a Poisson distribution with mean $\expf{\dprod{\vcoef}{\vpredvar}}$.
+$\Outvar$ has a [Poisson distribution](@pds:def-poisson) with mean $\expf{\dprod{\vcoef}{\vpredvar}}$.
 
-Take coefficients $0.5$ and $0.2$, so $\vcoef = \tp{\paren{0.5, 0.2}}$, <!-- check-macro-expansions: allow: a numeric vector, not a product -->
+Take $\vcoef = \tp{\paren{0.5, 0.2}}$ <!-- check-macro-expansions: allow -->
 and $\predvar = 3$.
 The mean count is:
 
