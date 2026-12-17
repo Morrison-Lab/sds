@@ -8,4 +8,6 @@ the **[normal equations](https://morrison-lab.github.io/lads/linear-algebra-leas
 of the [residual sum of squares](#def-rss) to zero:
 
 $$\deriv{\vparam} \text{RSS}(\vparam) = \vzero.$$
+
+Source: @wikipedia_normal_equations.
 :::
