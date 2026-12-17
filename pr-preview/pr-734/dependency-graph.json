@@ -822,16 +822,6 @@
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean"
   },
   {
-   "id": "pds/variance-covariance#def-homosked",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-homosked",
-   "kind": "def",
-   "title": "homosked",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked"
-  },
-  {
    "id": "pds/variance-covariance#def-precision",
    "site": "pds",
    "page": "variance-covariance",
@@ -6625,10 +6615,6 @@
   ],
   [
    "sds/correlation-regression#def-homoskedastic",
-   "pds/variance-covariance#def-homosked"
-  ],
-  [
-   "sds/correlation-regression#def-homoskedastic",
    "sds/correlation-regression#def-cond-gaussian"
   ],
   [
@@ -6718,14 +6704,6 @@
   [
    "sds/correlation-regression#def-slr-covariate-vector",
    "sds/correlation-regression#def-slr"
-  ],
-  [
-   "sds/correlation-regression#def-slr-deviation",
-   "pds/loss-risk#def-outcome"
-  ],
-  [
-   "sds/correlation-regression#def-slr-deviation",
-   "pds/variance-covariance#def-deviation"
   ],
   [
    "sds/correlation-regression#def-slr-deviation",
