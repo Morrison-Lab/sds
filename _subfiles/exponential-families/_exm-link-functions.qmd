@@ -1,0 +1,51 @@
+:::{#exm-link-functions}
+#### The identity, log, and logit links
+
+<!-- no-figure: the example evaluates three functions at one number -->
+
+Suppose that $\dprod{\vcoef}{\vpredvar} = 1.2$ for some [vector](@lads:def-column-vector) $\vpredvar$ of [predictor](@pds:def-input) values.
+Each [link function](#def-link-function) below gives a different [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\vPredvar = \vpredvar}$,
+found by applying its [inverse](@mcs:def-inverse-function) $\invlink$ to $1.2$.
+
+- **Identity link.** <!-- check-term-links: allow: the identity link of a GLM, not the identity equation that mds defines -->
+  For a [Gaussian](@pds:def-normal) [outcome](@pds:def-outcome), whose mean can be any [real number](@mcs:def-real-numbers),
+  the identity link is $\linkf{\mean} = \mean$. <!-- check-term-links: allow: the identity link of a GLM, not the identity equation that mds defines -->
+  It is its own inverse,
+  so the conditional mean is $1.2$.
+
+- **[Log](@mds:def-logarithm) link.**
+  For a [Poisson](@pds:def-poisson) outcome, whose mean is positive,
+  the log link is $\linkf{\mean} = \logf{\mean}$.
+  Its inverse is the [exponential function](@mds:def-exponential-function),
+  so the conditional mean is:
+
+  $$
+  \begin{aligned}
+  \invlinkf{1.2}
+  &= \expf{1.2}
+  && \text{(the exponential function inverts the logarithm)}\\
+  &\approx 3.320
+  && \text{(evaluate the exponential)}
+  \end{aligned}
+  $$ {#eq-log-link-example}
+
+- **[Logit](@pds:def-log-odds) link.**
+  For a [Bernoulli](@pds:def-bernoulli) outcome, whose mean is a [probability](@pds:def-probability) between $0$ and $1$,
+  the logit link is $\linkf{\mean} = \logitf{\mean}$.
+  Its inverse is the [logistic function](@mcs:def-logistic-function),
+  so the conditional mean is:
+
+  $$
+  \begin{aligned}
+  \invlinkf{1.2}
+  &= \frac{1}{1 + \expf{-1.2}}
+  && \text{(the logistic function inverts the logit)}\\
+  &\approx \frac{1}{1 + 0.3012}
+  && \text{(evaluate the exponential)}\\
+  &= \frac{1}{1.3012}
+  && \text{(add)}\\
+  &\approx 0.7685
+  && \text{(divide)}
+  \end{aligned}
+  $$ {#eq-logit-link-example}
+:::

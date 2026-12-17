@@ -1,0 +1,20 @@
+:::{#def-glm}
+#### Generalized linear model, GLM
+
+A **generalized linear model** (**GLM**) for an [outcome](@pds:def-outcome) $\Outvar$ given a [vector](@lads:def-column-vector) $\vPredvar = \vpredvar$ of [predictor](@pds:def-input) values
+makes three assumptions:
+
+- given $\vPredvar = \vpredvar$, $\Outvar$ has a [distribution](@pds:def-random-variable) in one [exponential family](#def-exponential-family),
+  the same family for every $\vpredvar$;
+- a [link function](#def-link-function) $\link$ takes the [conditional mean](@pds:def-cond-expectation) of $\Outvar$ to a [linear combination](@lads:def-linear-combination) of the predictor values:
+
+  $$
+  \linkf{\condE{\Outvar}{\vPredvar = \vpredvar}} = \dprod{\vcoef}{\vpredvar};
+  $$ {#eq-glm}
+
+- the outcomes of different [observations](exploratory-descriptive.qmd#def-observation) are [independent](@pds:def-indpt) given their predictor values.
+
+Source: [@dobson4e, Chapter 3;
+@wiktionary_glm;
+@wikipedia_generalized_linear_model].
+:::

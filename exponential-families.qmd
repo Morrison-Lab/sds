@@ -115,6 +115,22 @@ and checks the form for the [Poisson distribution](https://morrison-lab.github.i
 
 {{< include sds/_subfiles/exponential-families/_exm-poisson-sample-sufficient.qmd >}}
 
+# Generalized linear models {#sec-glm}
+
+{{< include sds/_subfiles/exponential-families/_def-link-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_exm-link-functions.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_def-glm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_exm-glm-poisson.qmd >}}
+
 # The canonical link function {#sec-canonical-link}
 
 {{< include sds/_subfiles/exponential-families/_def-canonical-link.qmd >}}
