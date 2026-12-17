@@ -1,6 +1,6 @@
 :::{#def-critical-point-sds-copy}
-<!-- wiktionary-link: allow: an outtake kept for reuse, not rendered on any page -->
 #### Critical point
+<!-- wiktionary-link: allow: an outtake kept for reuse, not rendered on any page -->
 
 A **critical point** of a differentiable function $f$
 is an input value $x_0$ where the derivative of $f$ is zero,

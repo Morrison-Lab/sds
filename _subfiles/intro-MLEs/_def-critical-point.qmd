@@ -1,5 +1,5 @@
-[A [critical point](https://morrison-lab.github.io/vcods/optimization-critical-points.html#def-critical-point)]{#def-critical-point} of a [differentiable function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) of one real number
-is an input value where its derivative is zero.
+[A [critical point](https://morrison-lab.github.io/vcods/optimization-critical-points.html#def-critical-point)]{#def-critical-point} of a [differentiable function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) of one [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers)
+is a value where its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is zero.
 For a differentiable function of a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector),
 the counterpart is a [stationary point](https://morrison-lab.github.io/vcods/optimization-optimality.html#def-stationary-point),
 where its gradient is the [zero vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector).
