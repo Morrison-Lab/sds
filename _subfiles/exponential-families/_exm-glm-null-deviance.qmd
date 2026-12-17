@@ -4,14 +4,16 @@
 <!-- no-figure: the example compares two numbers for one data set -->
 
 Take the two counts of @exm-glm-deviance.
-The count $\outvar_1 = 2$ has predictor value $\predvar_1 = 0$.
+The count $\outvar_1 = 2$ has [predictor](@pds:def-input) value $\predvar_1 = 0$.
 The count $\outvar_2 = 4$ has predictor value $\predvar_2 = 1$.
-Fit the Poisson [GLM](#def-glm) with the log link, an intercept term, and a slope on $\predvar$.
-Its [null deviance](#def-glm-null-deviance) is the deviance of the intercept-only GLM,
+Fit the [Poisson](@pds:def-poisson) [GLM](#def-glm) with the [log](@mds:def-logarithm) link, an [intercept term](@mds:def-intercept-term), and a [slope](@mds:def-slope) on $\predvar$.
+Its [null deviance](#def-glm-null-deviance) is the [deviance](#def-glm-deviance) of the intercept-only GLM,
 which @exm-glm-deviance computes as $\nulldeviance \approx 0.680$.
-Its own [deviance](#def-glm-deviance) is $0$:
-the coefficients $\paren{\lnf{2}, \lnf{2}}$ give the means $\expf{\lnf{2}} = 2$ and $\expf{\lnf{2} + \lnf{2}} = 4$,
-which are the saturated model's estimates,
-and the GLM cannot have a larger maximized log-likelihood than the saturated model it is a special case of.
-So adding the slope lowers the deviance from about $0.680$ to $0$.
+
+Its own deviance is $0$.
+The [coefficients](@lads:def-linear-combination) $\paren{\lnf{2}, \lnf{2}}$ give the [means](@pds:def-expectation) $\expf{\lnf{2}} = 2$ and $\expf{\lnf{2} + \lnf{2}} = 4$.
+Those means are the [saturated model](#def-glm-saturated-model)'s [estimates](estimation.qmd#def-estimate).
+The GLM is a special case of the saturated model,
+so its maximized [log-likelihood](intro-MLEs.qmd#def-loglik) cannot be larger than the saturated model's.
+So adding the slope takes the deviance from about $0.680$ down to $0$.
 :::

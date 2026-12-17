@@ -3,7 +3,7 @@
 
 <!-- local-definition-ok: the general GLM null deviance; the logistic-inference null deviance is its Bernoulli case and will link here (rme#1523) -->
 
-Let $\llik_0$ be the maximized [log-likelihood](intro-MLEs.qmd#def-loglik) of the [GLM](#def-glm) with the same family and [link function](#def-link-function) whose only predictor is an [intercept term](@mds:def-intercept-term).
+Let $\llik_0$ be the maximized [log-likelihood](intro-MLEs.qmd#def-loglik) of the [GLM](#def-glm) with the same family and [link function](#def-link-function) whose only [predictor](@pds:def-input) is an [intercept term](@mds:def-intercept-term).
 The **null deviance** of a GLM is the [deviance](#def-glm-deviance) of that intercept-only GLM:
 
 $$

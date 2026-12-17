@@ -4,8 +4,8 @@
 <!-- no-figure: the example computes one number from two observations -->
 
 Take two counts $\outvar_1 = 2$ and $\outvar_2 = 4$,
-with predictor values $\predvar_1 = 0$ and $\predvar_2 = 1$.
-Fit the Poisson [GLM](#def-glm) with the [log](@mds:def-logarithm) link and an [intercept term](@mds:def-intercept-term) only.
+with [predictor](@pds:def-input) values $\predvar_1 = 0$ and $\predvar_2 = 1$.
+Fit the [Poisson](@pds:def-poisson) [GLM](#def-glm) with the [log](@mds:def-logarithm) link and an [intercept term](@mds:def-intercept-term) only.
 Its two counts share one mean,
 whose [maximum likelihood estimate is the sample mean](intro-MLEs.qmd#exm-dist-mle-poisson),
 $\paren{2 + 4}/2 = 3$.
@@ -13,7 +13,7 @@ The predictor takes two distinct values,
 so the [saturated model](#def-glm-saturated-model) gives each count its own mean,
 whose maximum likelihood estimate is that count.
 
-A Poisson count $\outvar$ with mean $\mean$ contributes $\outvar \lnf{\mean} - \mean - \lnf{\outvar!}$ to the log-likelihood.
+A Poisson count $\outvar$ with mean $\mean$ contributes $\outvar \lnf{\mean} - \mean - \lnf{\outvar!}$ to the [log-likelihood](intro-MLEs.qmd#def-loglik).
 The $\lnf{\outvar!}$ terms are the same in both models, so they cancel in the [deviance](#def-glm-deviance):
 
 $$
