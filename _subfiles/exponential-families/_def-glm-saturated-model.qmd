@@ -5,7 +5,7 @@
 
 Let $\iterpoint{\vpredvar}{1}, \dots, \iterpoint{\vpredvar}{\npatterns}$ be the distinct values of the [predictor](@pds:def-input) [vector](@lads:def-column-vector) among the [observations](exploratory-descriptive.qmd#def-observation),
 and fix an [exponential family](#def-exponential-family).
-The **saturated model** for those [data](model-validation.qmd#def-data-set) and that family,
+The **saturated model** for those observations and that family,
 also called the **full model** or **maximal model**,
 gives each distinct value its own free [conditional mean](@pds:def-cond-expectation):
 
