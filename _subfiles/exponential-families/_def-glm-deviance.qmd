@@ -1,0 +1,17 @@
+:::{#def-glm-deviance}
+#### Deviance of a GLM (residual deviance)
+
+Let $\llikf{\hvcoef}$ be the maximized [log-likelihood](intro-MLEs.qmd#def-loglik) of a [GLM](#def-glm) fitted to some data,
+and let $\satllik$ be the maximized log-likelihood of the [saturated model](#def-glm-saturated-model) for the same data and the same family,
+both evaluated at the same value of any other parameter of the family.
+The **deviance** of the fitted GLM,
+also called its **residual deviance**,
+is
+
+$$
+\satdeviance \eqdef 2 \paren{\satllik - \llikf{\hvcoef}}.
+$$ {#eq-glm-deviance}
+
+Source: [@dobson4e, Chapter 5;
+@wikipedia_deviance_statistics].
+:::

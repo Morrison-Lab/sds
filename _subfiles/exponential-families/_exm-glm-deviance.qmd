@@ -1,0 +1,37 @@
+:::{#exm-glm-deviance}
+#### The deviance of an intercept-only Poisson GLM
+
+<!-- no-figure: the example computes one number from two observations -->
+
+Take two counts $\outvar_1 = 2$ and $\outvar_2 = 4$,
+with predictor values $\predvar_1 = 0$ and $\predvar_2 = 1$.
+Fit the Poisson [GLM](#def-glm) with the [log](@mds:def-logarithm) link and an [intercept term](@mds:def-intercept-term) only.
+Its two counts share one mean,
+whose [maximum likelihood estimate](intro-MLEs.qmd#def-mle) is the sample mean $\paren{2 + 4}/2 = 3$ ([the Poisson case](intro-MLEs.qmd#exm-dist-mle-poisson)).
+The predictor takes two distinct values,
+so the [saturated model](#def-glm-saturated-model) gives each count its own mean,
+whose maximum likelihood estimate is that count.
+
+A Poisson count $\outvar$ with mean $\mean$ contributes $\outvar \lnf{\mean} - \mean - \lnf{\outvar!}$ to the log-likelihood.
+The $\lnf{\outvar!}$ terms are the same in both models, so they cancel in the [deviance](#def-glm-deviance):
+
+$$
+\begin{aligned}
+\satdeviance
+&= 2 \paren{\satllik - \llikf{\hvcoef}}
+&& \text{(definition of the deviance)}\\
+&= 2 \paren{\cb{2 \lnf{2} - 2 + 4 \lnf{4} - 4} - \cb{2 \lnf{3} - 3 + 4 \lnf{3} - 3}}
+&& \text{(the two log-likelihoods, without the } \lnf{\outvar!} \text{ terms)}\\
+&= 2 \paren{2 \lnf{2} - 2 \lnf{3} + 4 \lnf{4} - 4 \lnf{3} - 6 + 6}
+&& \text{(remove the braces)}\\
+&= 2 \paren{2 \lnf{2} - 2 \lnf{3} + 4 \lnf{4} - 4 \lnf{3}}
+&& \text{(} {-6} + 6 = 0 \text{)}\\
+&= 2 \paren{2 \lnf{2/3} + 4 \lnf{4/3}}
+&& \text{(difference of logarithms)}\\
+&\approx 2 \paren{-0.8109 + 1.1507}
+&& \text{(evaluate the logarithms)}\\
+&\approx 0.680.
+&& \text{(add and double)}
+\end{aligned}
+$$ {#eq-glm-deviance-example}
+:::
