@@ -530,14 +530,6 @@ reticulate::py_require(
 
 {{< slidebreak >}}
 
-{{< include sds/_subfiles/model-validation/_def-training-error-rate.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/model-validation/_def-test-error-rate.qmd >}}
-
-{{< slidebreak >}}
-
 {{< include sds/_subfiles/model-validation/_exm-error-rate.qmd >}}
 
 {{< slidebreak >}}
