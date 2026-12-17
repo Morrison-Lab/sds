@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 02:50:49 (PST)
+Last modified: 2026-12-17 10:26:10 (PST)
 
 Many of the distributions in this course, such as the [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) and [Normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) distributions, share one algebraic form for their [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) or [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf). Distributions with that form are called an [exponential family](#def-exponential-family), and they share properties that make estimation easier. This page defines the form and its [natural parameter](#def-natural-parameter), and checks the form for the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) on data.
 
@@ -824,17 +824,74 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 > \end{aligned}
 > \tag{6}$$
 
+> **NOTE:**
+>
+> **Definition 5 (Interaction term, product term)** An **interaction term** (also called a **product term**) between two [predictors](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $x_1$ and $x_2$ is $x_1 x_2$, the result of multiplying them, added to the [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of a [generalized linear model](#def-glm) as one more predictor, with a [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\beta_{12}$ of its own. With two predictors and their interaction term, the predictor [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(1, x_1, x_2, x_1 x_2\right)\mathclose{}}^{\top}$. The linear combination is then:
+>
+> $$\eta= \beta_{0}+ \beta_{1} x_1 + \beta_{2} x_2 + \beta_{12} x_1 x_2.
+> \tag{7}$$
+>
+> Source: [\[2, Ch. 6\]](#ref-dobson4e), [\[8\]](#ref-wikipedia_interaction_term), [\[9\]](#ref-wikipedia_product_term).
+
+> **NOTE:**
+>
+> **Example 11 (Evaluating a linear combination with an interaction term)**  
+>
+> Take the [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\eta$ of [Equation 7](#eq-interaction-term), with [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\beta_{0}= 1$, $\beta_{1} = 2$, $\beta_{2} = 3$, and $\beta_{12} = 0.5$, at $x_1 = 2$ and $x_2 = 4$:
+>
+> $$\begin{aligned}
+> \eta
+> &= 1 + 2 \cdot 2 + 3 \cdot 4 + 0.5 \cdot 2 \cdot 4
+> && \text{(substitute into @eq-interaction-term)}\\
+> &= 1 + 4 + 12 + 4
+> && \text{(multiply)}\\
+> &= 21
+> && \text{(add)}
+> \end{aligned}
+> \tag{8}$$
+>
+> The [interaction term](#def-interaction-term) contributes $4$ of the $21$.
+
+> **NOTE:**
+>
+> **Definition 6 (Interaction)** A [generalized linear model](#def-glm) has an **interaction** between two [predictors](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $x_1$ and $x_2$ when the difference in its [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ per unit difference in $x_1$, with the other predictors held fixed, depends on the value of $x_2$. The difference is measured on the scale of $\eta$, which can differ from the scale of the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$.
+>
+> Source: [\[2, Ch. 6\]](#ref-dobson4e), [\[10\]](#ref-wiktionary_interaction).
+
+> **NOTE:**
+>
+> **Example 12 (An interaction term makes one predictor’s effect depend on another)**  
+>
+> Take the [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\eta$ of [Example 11](#exm-interaction-term), and raise $x_1$ from $2$ to $3$ at two values of $x_2$.
+>
+> At $x_2 = 0$, the $x_2$ term and the [interaction term](#def-interaction-term) are both zero, so $\eta$ is $1 + 2 \cdot 2 = 5$ at $x_1 = 2$ and $1 + 2 \cdot 3 = 7$ at $x_1 = 3$. The difference is $7 - 5 = 2$.
+>
+> At $x_2 = 4$, [Example 11](#exm-interaction-term) gives $\eta= 21$ at $x_1 = 2$. At $x_1 = 3$:
+>
+> $$\begin{aligned}
+> \eta
+> &= 1 + 2 \cdot 3 + 3 \cdot 4 + 0.5 \cdot 3 \cdot 4
+> && \text{(substitute into @eq-interaction-term)}\\
+> &= 1 + 6 + 12 + 6
+> && \text{(multiply)}\\
+> &= 25
+> && \text{(add)}
+> \end{aligned}
+> \tag{9}$$
+>
+> The difference is $25 - 21 = 4$. The same one-unit difference in $x_1$ raises $\eta$ by $2$ at $x_2 = 0$ and by $4$ at $x_2 = 4$, so the model has an [interaction](#def-interaction) between $x_1$ and $x_2$.
+
 # 5 The canonical link function
 
 > **NOTE:**
 >
-> **Definition 5 (Canonical link function)** Let $X$ have a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) in an [exponential family](#def-exponential-family) with [natural parameter](#def-natural-parameter) $\eta$, [statistic](sufficiency.llms.md#def-statistic) ${T\mathopen{}\left(x\right)\mathclose{}} = x$, and log-partition function $A$. By [Theorem 1](#thm-log-partition-mean), the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $X$ is $\mu= \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}$. The **canonical link function** is the function that takes the mean to the natural parameter, the [inverse function](https://morrison-lab.github.io/mcs/functions.html#def-inverse-function) of that [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative):
+> **Definition 7 (Canonical link function)** Let $X$ have a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) in an [exponential family](#def-exponential-family) with [natural parameter](#def-natural-parameter) $\eta$, [statistic](sufficiency.llms.md#def-statistic) ${T\mathopen{}\left(x\right)\mathclose{}} = x$, and log-partition function $A$. By [Theorem 1](#thm-log-partition-mean), the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $X$ is $\mu= \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}$. The **canonical link function** is the function that takes the mean to the natural parameter, the [inverse function](https://morrison-lab.github.io/mcs/functions.html#def-inverse-function) of that [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative):
 >
 > $$\eta= {\mathopen{}\left(\frac{d A}{d \eta}\right)\mathclose{}}^{-1}\mathopen{}\left(\mu\right)\mathclose{}.$$
 
 > **NOTE:**
 >
-> **Example 11 (The canonical links of the Poisson and Bernoulli distributions)**  
+> **Example 13 (The canonical links of the Poisson and Bernoulli distributions)**  
 >
 > In each case, [Theorem 1](#thm-log-partition-mean) says the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the log-partition function, so we differentiate it and then solve for $\eta$:
 >
@@ -891,7 +948,9 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 - [Definition 2 (Natural parameter)](#def-natural-parameter)
 - [Definition 3 (Link function)](#def-link-function)
 - [Definition 4 (Generalized linear model, GLM)](#def-glm)
-- [Definition 5 (Canonical link function)](#def-canonical-link)
+- [Definition 5 (Interaction term, product term)](#def-interaction-term)
+- [Definition 6 (Interaction)](#def-interaction)
+- [Definition 7 (Canonical link function)](#def-canonical-link)
 
 # References
 
@@ -922,5 +981,17 @@ Wiktionary contributors, “GLM — Wiktionary, the free dictionary.” 2026. Av
 \[7\]
 
 Wikipedia contributors, “Generalized linear model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Generalized_linear_model>
+
+\[8\]
+
+Wikipedia contributors, “Interaction term — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Interaction_term>
+
+\[9\]
+
+Wikipedia contributors, “Product term — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Product_term>
+
+\[10\]
+
+Wiktionary contributors, “Interaction — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/interaction>
 
 Back to top

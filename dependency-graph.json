@@ -3059,7 +3059,7 @@
    "kind": "def",
    "title": "Canonical link function",
    "external": false,
-   "position": 7
+   "position": 9
   },
   {
    "id": "sds/exponential-families#def-exponential-family",
@@ -3080,6 +3080,26 @@
    "title": "Generalized linear model, GLM",
    "external": false,
    "position": 6
+  },
+  {
+   "id": "sds/exponential-families#def-interaction",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "def-interaction",
+   "kind": "def",
+   "title": "Interaction",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "sds/exponential-families#def-interaction-term",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "def-interaction-term",
+   "kind": "def",
+   "title": "Interaction term, product term",
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/exponential-families#def-link-function",
@@ -7270,6 +7290,14 @@
   [
    "sds/exponential-families#def-glm",
    "sds/exponential-families#def-link-function"
+  ],
+  [
+   "sds/exponential-families#def-interaction",
+   "sds/exponential-families#def-glm"
+  ],
+  [
+   "sds/exponential-families#def-interaction-term",
+   "sds/exponential-families#def-glm"
   ],
   [
    "sds/exponential-families#def-natural-parameter",

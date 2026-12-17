@@ -354,7 +354,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-17 02:50:49 (PST)</p>
+  <p class="date">Last modified: 2026-12-17 10:26:10 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -1213,16 +1213,63 @@ text-align: center;
 \end{aligned}
 \tag{6}\]</span></span></p>
 </div>
+</section><section class="slide level2"><div id="def-interaction-term" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Interaction term, product term)</strong></span> An <strong>interaction term</strong> (also called a <strong>product term</strong>) between two <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input" class="cross-site-xref">predictors</a> <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> is <span class="math inline">\(x_1 x_2\)</span>, the result of multiplying them, <!-- check-term-links: allow: ordinary multiplication of two numbers --> added to the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> <span class="math inline">\(\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> of a <a href="#/def-glm">generalized linear model</a> as one more predictor, with a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficient</a> <span class="math inline">\(\beta_{12}\)</span> of its own. With two predictors and their interaction term, the predictor <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(1, x_1, x_2, x_1 x_2\right)\mathclose{}}^{\top}\)</span>. The linear combination is then:</p>
+<p><span id="eq-interaction-term"><span class="math display">\[
+\eta= \beta_{0}+ \beta_{1} x_1 + \beta_{2} x_2 + \beta_{12} x_1 x_2.
+\tag{7}\]</span></span></p>
+<p>Source: <span class="citation" data-cites="dobson4e wikipedia_interaction_term wikipedia_product_term"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8]</a>, <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-interaction-term" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (Evaluating a linear combination with an interaction term)</strong></span> &nbsp;</p>
+<!-- no-figure: the example evaluates one linear combination at one point -->
+<p>Take the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> <span class="math inline">\(\eta\)</span> of <a href="#/eq-interaction-term" class="quarto-xref">Equation&nbsp;7</a>, with <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">coefficients</a> <span class="math inline">\(\beta_{0}= 1\)</span>, <span class="math inline">\(\beta_{1} = 2\)</span>, <span class="math inline">\(\beta_{2} = 3\)</span>, and <span class="math inline">\(\beta_{12} = 0.5\)</span>, at <span class="math inline">\(x_1 = 2\)</span> and <span class="math inline">\(x_2 = 4\)</span>:</p>
+<p><span id="eq-interaction-term-example"><span class="math display">\[
+\begin{aligned}
+\eta
+&amp;= 1 + 2 \cdot 2 + 3 \cdot 4 + 0.5 \cdot 2 \cdot 4
+&amp;&amp; \text{(substitute into @eq-interaction-term)}\\
+&amp;= 1 + 4 + 12 + 4
+&amp;&amp; \text{(multiply)}\\
+&amp;= 21
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{8}\]</span></span></p>
+<p>The <a href="#/def-interaction-term">interaction term</a> contributes <span class="math inline">\(4\)</span> of the <span class="math inline">\(21\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="def-interaction" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (Interaction)</strong></span> A <a href="#/def-glm">generalized linear model</a> has an <strong>interaction</strong> between two <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input" class="cross-site-xref">predictors</a> <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> when the difference in its <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> <span class="math inline">\(\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> per unit difference in <span class="math inline">\(x_1\)</span>, with the other predictors held fixed, depends on the value of <span class="math inline">\(x_2\)</span>. The difference is measured on the scale of <span class="math inline">\(\eta\)</span>, which can differ from the scale of the <a href="https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span>.</p>
+<p>Source: <span class="citation" data-cites="dobson4e wiktionary_interaction"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-interaction" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (An interaction term makes one predictor’s effect depend on another)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares four values of one linear combination -->
+<p>Take the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> <span class="math inline">\(\eta\)</span> of <a href="#/exm-interaction-term" class="quarto-xref">Example&nbsp;11</a>, and raise <span class="math inline">\(x_1\)</span> from <span class="math inline">\(2\)</span> to <span class="math inline">\(3\)</span> at two values of <span class="math inline">\(x_2\)</span>.</p>
+<p>At <span class="math inline">\(x_2 = 0\)</span>, the <span class="math inline">\(x_2\)</span> term and the <a href="#/def-interaction-term">interaction term</a> are both zero, so <span class="math inline">\(\eta\)</span> is <span class="math inline">\(1 + 2 \cdot 2 = 5\)</span> at <span class="math inline">\(x_1 = 2\)</span> and <span class="math inline">\(1 + 2 \cdot 3 = 7\)</span> at <span class="math inline">\(x_1 = 3\)</span>. The difference is <span class="math inline">\(7 - 5 = 2\)</span>.</p>
+<p>At <span class="math inline">\(x_2 = 4\)</span>, <a href="#/exm-interaction-term" class="quarto-xref">Example&nbsp;11</a> gives <span class="math inline">\(\eta= 21\)</span> at <span class="math inline">\(x_1 = 2\)</span>. At <span class="math inline">\(x_1 = 3\)</span>:</p>
+<p><span id="eq-interaction-example"><span class="math display">\[
+\begin{aligned}
+\eta
+&amp;= 1 + 2 \cdot 3 + 3 \cdot 4 + 0.5 \cdot 3 \cdot 4
+&amp;&amp; \text{(substitute into @eq-interaction-term)}\\
+&amp;= 1 + 6 + 12 + 6
+&amp;&amp; \text{(multiply)}\\
+&amp;= 25
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{9}\]</span></span></p>
+<p>The difference is <span class="math inline">\(25 - 21 = 4\)</span>. The same one-unit difference in <span class="math inline">\(x_1\)</span> raises <span class="math inline">\(\eta\)</span> by <span class="math inline">\(2\)</span> at <span class="math inline">\(x_2 = 0\)</span> and by <span class="math inline">\(4\)</span> at <span class="math inline">\(x_2 = 4\)</span>, so the model has an <a href="#/def-interaction">interaction</a> between <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span>.</p>
+</div>
 </section><section id="sec-canonical-link" class="slide level2" data-number="5"><h2>
 <span class="header-section-number">5</span> The canonical link function</h2>
 </section><section class="slide level2"><div id="def-canonical-link" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Canonical link function)</strong></span> Let <span class="math inline">\(X\)</span> have a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">distribution</a> in an <a href="#/def-exponential-family">exponential family</a> with <a href="#/def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, <a href="./sufficiency.html#def-statistic">statistic</a> <span class="math inline">\({T\mathopen{}\left(x\right)\mathclose{}} = x\)</span>, and log-partition function <span class="math inline">\(A\)</span>. By <a href="#/thm-log-partition-mean" class="quarto-xref">Theorem&nbsp;1</a>, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> of <span class="math inline">\(X\)</span> is <span class="math inline">\(\mu= \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\)</span>. The <strong>canonical link function</strong> is the function that takes the mean to the natural parameter, the <a href="https://morrison-lab.github.io/mcs/functions.html#def-inverse-function">inverse function</a> of that <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a>:</p>
+<p><span class="theorem-title"><strong>Definition 7 (Canonical link function)</strong></span> Let <span class="math inline">\(X\)</span> have a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">distribution</a> in an <a href="#/def-exponential-family">exponential family</a> with <a href="#/def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, <a href="./sufficiency.html#def-statistic">statistic</a> <span class="math inline">\({T\mathopen{}\left(x\right)\mathclose{}} = x\)</span>, and log-partition function <span class="math inline">\(A\)</span>. By <a href="#/thm-log-partition-mean" class="quarto-xref">Theorem&nbsp;1</a>, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> of <span class="math inline">\(X\)</span> is <span class="math inline">\(\mu= \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\)</span>. The <strong>canonical link function</strong> is the function that takes the mean to the natural parameter, the <a href="https://morrison-lab.github.io/mcs/functions.html#def-inverse-function">inverse function</a> of that <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a>:</p>
 <p><span id="eqn-ae39dc0b" class="equation-anchor-auto"><span class="math display">\[
 \eta= {\mathopen{}\left(\frac{d A}{d \eta}\right)\mathclose{}}^{-1}\mathopen{}\left(\mu\right)\mathclose{}.
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-canonical-links" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (The canonical links of the Poisson and Bernoulli distributions)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 13 (The canonical links of the Poisson and Bernoulli distributions)</strong></span> &nbsp;</p>
 <!-- no-figure: the example derives two functions algebraically -->
 <p>In each case, <a href="#/thm-log-partition-mean" class="quarto-xref">Theorem&nbsp;1</a> says the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">mean</a> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> of the log-partition function, so we differentiate it and then solve for <span class="math inline">\(\eta\)</span>:</p>
 <ul>
@@ -1308,6 +1355,21 @@ text-align: center;
 <div id="ref-wikipedia_generalized_linear_model" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Generalized linear model — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Generalized_linear_model">https://en.wikipedia.org/wiki/Generalized_linear_model</a>
+</div>
+</div>
+<div id="ref-wikipedia_interaction_term" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Interaction term — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Interaction_term">https://en.wikipedia.org/wiki/Interaction_term</a>
+</div>
+</div>
+<div id="ref-wikipedia_product_term" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Product term — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Product_term">https://en.wikipedia.org/wiki/Product_term</a>
+</div>
+</div>
+<div id="ref-wiktionary_interaction" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Interaction — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/interaction">https://en.wiktionary.org/wiki/interaction</a>
 </div>
 </div>
 </div>
