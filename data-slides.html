@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-17 02:01:08 (PST)</p>
+  <p class="date">Last modified: 2026-12-17 02:26:52 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -427,7 +427,10 @@ text-align: center;
 <p><span class="theorem-title"><strong>Example 8 (Ordinal variables in the WCGS)</strong></span> Weight category and age group are ordinal variables: their categories have a natural ordering, though the distances between categories are not measured on a numeric scale.</p>
 </div>
 </section><section class="slide level2"><div id="def-binary-var" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (Binary variable)</strong></span> A <strong>binary variable</strong> takes only two possible values, often coded 0 (absence) and 1 (presence). A binary variable is a special case of a nominal variable.</p>
+<p><span class="theorem-title"><strong>Definition 9 (Binary variable)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: a data variable with any two values, a kind of nominal variable; mds defines a variable that takes only the values 0 and 1 (Ezra kept such specializations, lds#3845) -->
+<p>A <strong><a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-binary-variable" class="cross-site-xref">binary variable</a></strong> takes only two possible values, often coded 0 (absence) and 1 (presence). A binary variable is a special case of a nominal variable.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_binary_variable">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-binary-var" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Binary variables in the WCGS)</strong></span> Coronary heart disease event status (<code>chd69</code>, yes/no) and current smoking status (<code>smoke</code>, yes/no) are binary variables.</p>
@@ -454,19 +457,19 @@ Dobson and Barnett: text checked in the PDF; page number not recorded.
 The -1/1 example in the notes is an illustration written for this page.
 --><div id="def-dummy-variable" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 10 (Dummy variables)</strong></span> <strong>Dummy variables</strong> are numeric variables that, together, are a numeric representation of a categorical variable.</p>
-<p>Source: <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 2.4]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 2.4]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-dummy-sex" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (Dummy variables for chromosomal sex)</strong></span> Let <span class="math inline">\(S\)</span> be the chromosomal sex of a newborn, a categorical variable with the categories “female” and “male”. Let <span class="math inline">\(M = 1\)</span> if <span class="math inline">\(S\)</span> is “male” and <span class="math inline">\(M = 0\)</span> if <span class="math inline">\(S\)</span> is “female”, and let <span class="math inline">\(F = 1\)</span> if <span class="math inline">\(S\)</span> is “female” and <span class="math inline">\(F = 0\)</span> if <span class="math inline">\(S\)</span> is “male”. Together, <span class="math inline">\(M\)</span> and <span class="math inline">\(F\)</span> are dummy variables for <span class="math inline">\(S\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-dummy-other-codings" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Other ways to code dummy variables). </span>There are other ways to construct dummy variables. One is to use the values <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span>: for example, <span class="math inline">\(-1\)</span> for “female” and <span class="math inline">\(1\)</span> for “male”. See <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, section 2.4, for details.</p>
+<p><span class="proof-title"><em>Remark 4</em> (Other ways to code dummy variables). </span>There are other ways to construct dummy variables. One is to use the values <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span>: for example, <span class="math inline">\(-1\)</span> for “female” and <span class="math inline">\(1\)</span> for “male”. See <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, section 2.4, for details.</p>
 </div>
 </section><section class="slide level2"><!--
 Dobson and Barnett: text checked in the PDF; page number not recorded.
 --><div id="def-indicator-variable" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 11 (Indicator variable)</strong></span> An <strong>indicator variable</strong> is a <a href="#/def-dummy-variable">dummy variable</a> whose only values are 0 and 1.</p>
-<p>Source: <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 2.4]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 2.4]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-indicator-sex" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (Indicator variables for chromosomal sex)</strong></span> In <a href="#/exm-dummy-sex" class="quarto-xref">Example&nbsp;10</a>, <span class="math inline">\(M\)</span> and <span class="math inline">\(F\)</span> are indicator variables: each takes only the values 0 and 1. A dummy variable that uses the values <span class="math inline">\(-1\)</span> and <span class="math inline">\(1\)</span> (<a href="#/rem-dummy-other-codings" class="quarto-xref">Remark&nbsp;4</a>) is not an indicator variable.</p>
@@ -478,7 +481,7 @@ The one-sentence definition is written for this page.
 <p><span class="theorem-title"><strong>Definition 12 (Reference level)</strong></span> The <strong>reference level</strong> of a categorical variable is the category that does not have its own <a href="#/def-indicator-variable">indicator variable</a>. An observation in the reference level has the value 0 for every indicator variable of that categorical variable.</p>
 </div>
 <div id="rem-source-reference-level" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (Source: Reference level). </span><span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 2.4]</a></span>, who call this the corner point parameterization.</p>
+<p><span class="proof-title"><em>Remark 5</em> (Source: Reference level). </span><span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 2.4]</a></span>, who call this the corner point parameterization.</p>
 </div>
 </section><section class="slide level2"><div id="exm-reference-level-sex" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (The reference level for chromosomal sex)</strong></span> Take chromosomal sex <span class="math inline">\(S\)</span> with the indicator variable <span class="math inline">\(M\)</span> for “male” (<a href="#/exm-dummy-sex" class="quarto-xref">Example&nbsp;10</a>). The category “female” has no indicator variable, so “female” is the reference level, and a female newborn has <span class="math inline">\(M = 0\)</span>. In <a href="#/exr-dummy-coding" class="quarto-xref">Exercise&nbsp;1</a>, category A1 of <code>behpat</code> is the reference level.</p>
@@ -722,7 +725,9 @@ Table&nbsp;1: Selected WCGS variables and their types
 <span class="header-section-number">4.1</span> Binary variables</h3>
 <!-- No slidebreak here: the heading shares its slide with the def-binary div. -->
 <div id="def-binary" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 13 (Binary random variable)</strong></span> A <strong>binary variable</strong> is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span> that has only two possible values in its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-range">range</a>. The two values are usually coded as <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, so that <span class="math inline">\(\mathcal{R}(X) = \{0, 1\}\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 13 (Binary random variable)</strong></span> &nbsp;</p>
+<!-- local-definition-ok: a random variable whose range has two values; mds defines a variable that takes only the values 0 and 1 (Ezra kept such specializations, lds#3845) -->
+<p>A <strong><a href="https://morrison-lab.github.io/mds/indicator-functions.html#def-binary-variable" class="cross-site-xref">binary variable</a></strong> is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(X\)</span> that has only two possible values in its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-range">range</a>. The two values are usually coded as <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, so that <span class="math inline">\(\mathcal{R}(X) = \{0, 1\}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-binary-examples" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Examples of binary variables)</strong></span> What are some examples of <a href="#/def-binary-var">binary variables</a> in the health sciences?</p>
@@ -766,8 +771,13 @@ Table&nbsp;1: Selected WCGS variables and their types
 <li><a href="https://morrison-lab.github.io/pds/distributions.html#sec-nb-dist">Negative binomial distribution</a></li>
 </ul></section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
-<div id="ref-dobson4e" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_binary_variable" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Binary variable — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Binary_variable">https://en.wikipedia.org/wiki/Binary_variable</a>
+</div>
+</div>
+<div id="ref-dobson4e" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div>
 <div class="csl-right-inline">A. J. Dobson and A. G. Barnett, <em>An introduction to generalized linear models</em>, 4th ed. CRC press, 2018. doi: <a href="https://doi.org/10.1201/9781315182780">10.1201/9781315182780</a>.</div>
 </div>
 </div>

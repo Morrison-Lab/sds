@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 02:01:08 (PST)
+Last modified: 2026-12-17 02:26:52 (PST)
 
 This page fits models by Bayesian inference, using the JAGS sampler driven from R: a single proportion, a logistic regression, a survival model, and a random-effects model, and then averages over linear regression models [\[1, Ch. 14\]](#ref-dobson4e). After the first example, the page compares JAGS with Stan on the same model. It uses the priors of the [Bayesian Inference](bayesian-inference.llms.md) page and the sampling and convergence checks of the [Markov Chain Monte Carlo](mcmc.llms.md) page.
 
@@ -111,7 +111,7 @@ The next example fits the model of [the first example](#exm-bayes-proportion) in
 > stan_summary <- rstan::summary(stan_fit, pars = "p")$summary
 > round(stan_summary[, c("mean", "2.5%", "97.5%", "Rhat")], 3)
 > #>  mean  2.5% 97.5%  Rhat 
-> #> 0.603 0.504 0.699 1.002
+> #> 0.602 0.499 0.700 1.001
 > ```
 
 [Table 2](#tbl-stan-jags-proportion) puts the two programs beside the [posterior](bayesian-inference.llms.md#def-posterior) of [the Beta-Bernoulli example](bayesian-inference.llms.md#exm-beta-bernoulli), whose Beta parameters come from the number of successes and failures:
@@ -121,12 +121,12 @@ The next example fits the model of [the first example](#exm-bayes-proportion) in
 > |      |  Mean |  2.5% | 97.5% |
 > |:-----|------:|------:|------:|
 > | JAGS | 0.601 | 0.499 | 0.698 |
-> | Stan | 0.603 | 0.504 | 0.699 |
+> | Stan | 0.602 | 0.499 | 0.700 |
 > | Beta | 0.602 | 0.501 | 0.699 |
 >
 > Table 2: Posterior of the proportion from JAGS, Stan and the Beta posterior
 
-Stan’s split [potential scale reduction factor](mcmc.llms.md#def-psrf) is 1.002, and the sampler reports 0 divergent transitions. As [Table 2](#tbl-stan-jags-proportion) shows, the mean and the interval endpoints from each program differ from those of the Beta [posterior](bayesian-inference.llms.md#def-posterior) by at most 0.002. The programs differ in the model code: the Stan program carries the types and ranges of its variables, and it is compiled before it draws.
+Stan’s split [potential scale reduction factor](mcmc.llms.md#def-psrf) is 1.001, and the sampler reports 0 divergent transitions. As [Table 2](#tbl-stan-jags-proportion) shows, the mean and the interval endpoints from each program differ from those of the Beta [posterior](bayesian-inference.llms.md#def-posterior) by at most 0.003. The programs differ in the model code: the Stan program carries the types and ranges of its variables, and it is compiled before it draws.
 
 # 3 Binary outcomes: logistic regression
 

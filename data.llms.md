@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 02:01:08 (PST)
+Last modified: 2026-12-17 02:26:52 (PST)
 
 Before summarizing data, it helps to identify the **type** of each variable, since the appropriate descriptive methods depend on the type. Variables are broadly classified as either **numerical** or **categorical**, and within each class there are important subtypes.
 
@@ -89,7 +89,11 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 
 > **NOTE:**
 >
-> **Definition 9 (Binary variable)** A **binary variable** takes only two possible values, often coded 0 (absence) and 1 (presence). A binary variable is a special case of a nominal variable.
+> **Definition 9 (Binary variable)**  
+>
+> A **[binary variable](https://morrison-lab.github.io/mds/indicator-functions.html#def-binary-variable)** takes only two possible values, often coded 0 (absence) and 1 (presence). A binary variable is a special case of a nominal variable.
+>
+> Source: Wikipedia contributors [\[1\]](#ref-wikipedia_binary_variable).
 
 > **NOTE:**
 >
@@ -118,7 +122,7 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 >
 > **Definition 10 (Dummy variables)** **Dummy variables** are numeric variables that, together, are a numeric representation of a categorical variable.
 >
-> Source: Dobson and Barnett [\[1, Sec. 2.4\]](#ref-dobson4e).
+> Source: Dobson and Barnett [\[2, Sec. 2.4\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -126,13 +130,13 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 
 > **NOTE:**
 >
-> *Remark 4* (Other ways to code dummy variables). There are other ways to construct dummy variables. One is to use the values $-1$ and $1$: for example, $-1$ for “female” and $1$ for “male”. See Dobson and Barnett [\[1\]](#ref-dobson4e), section 2.4, for details.
+> *Remark 4* (Other ways to code dummy variables). There are other ways to construct dummy variables. One is to use the values $-1$ and $1$: for example, $-1$ for “female” and $1$ for “male”. See Dobson and Barnett [\[2\]](#ref-dobson4e), section 2.4, for details.
 
 > **NOTE:**
 >
 > **Definition 11 (Indicator variable)** An **indicator variable** is a [dummy variable](#def-dummy-variable) whose only values are 0 and 1.
 >
-> Source: Dobson and Barnett [\[1, Sec. 2.4\]](#ref-dobson4e).
+> Source: Dobson and Barnett [\[2, Sec. 2.4\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -144,7 +148,7 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 
 > **NOTE:**
 >
-> *Remark 5* (Source: Reference level). Dobson and Barnett [\[1, Sec. 2.4\]](#ref-dobson4e), who call this the corner point parameterization.
+> *Remark 5* (Source: Reference level). Dobson and Barnett [\[2, Sec. 2.4\]](#ref-dobson4e), who call this the corner point parameterization.
 
 > **NOTE:**
 >
@@ -300,7 +304,9 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 
 > **NOTE:**
 >
-> **Definition 13 (Binary random variable)** A **binary variable** is a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ that has only two possible values in its [range](https://morrison-lab.github.io/pds/random-variables.html#def-range). The two values are usually coded as $0$ and $1$, so that $\mathcal{R}(X) = \{0, 1\}$.
+> **Definition 13 (Binary random variable)**  
+>
+> A **[binary variable](https://morrison-lab.github.io/mds/indicator-functions.html#def-binary-variable)** is a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ that has only two possible values in its [range](https://morrison-lab.github.io/pds/random-variables.html#def-range). The two values are usually coded as $0$ and $1$, so that $\mathcal{R}(X) = \{0, 1\}$.
 
 > **NOTE:**
 >
@@ -367,6 +373,10 @@ Standard probability distributions for count outcomes include:
 # References
 
 \[1\]
+
+Wikipedia contributors, “Binary variable — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Binary_variable>
+
+\[2\]
 
 A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
 

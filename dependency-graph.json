@@ -6921,10 +6921,6 @@
   ],
   [
    "sds/data#def-binary",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "sds/data#def-binary",
    "pds/random-variables#def-range"
   ],
   [

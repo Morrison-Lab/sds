@@ -354,7 +354,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-17 02:01:08 (PST)</p>
+  <p class="date">Last modified: 2026-12-17 02:26:52 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -506,7 +506,7 @@ Table&nbsp;1: JAGS and Stan compared
 <span id="cb2-24"><a aria-label="24"></a>stan_summary <span class="ot">&lt;-</span> rstan<span class="sc">::</span><span class="fu">summary</span>(stan_fit, <span class="at">pars =</span> <span class="st">"p"</span>)<span class="sc">$</span>summary</span>
 <span id="cb2-25"><a aria-label="25"></a><span class="fu">round</span>(stan_summary[, <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"2.5%"</span>, <span class="st">"97.5%"</span>, <span class="st">"Rhat"</span>)], <span class="dv">3</span>)</span>
 <span id="cb2-26"><a aria-label="26"></a><span class="co">#&gt;  mean  2.5% 97.5%  Rhat </span></span>
-<span id="cb2-27"><a aria-label="27"></a><span class="co">#&gt; 0.603 0.504 0.699 1.002</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-27"><a aria-label="27"></a><span class="co">#&gt; 0.602 0.499 0.700 1.001</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <p><a href="#/tbl-stan-jags-proportion" class="quarto-xref">Table&nbsp;2</a> puts the two programs beside the <a href="./bayesian-inference.html#def-posterior">posterior</a> of <a href="./bayesian-inference.html#exm-beta-bernoulli">the Beta-Bernoulli example</a>, whose Beta parameters come from the number of successes and failures:</p>
@@ -532,9 +532,9 @@ Table&nbsp;2: Posterior of the proportion from JAGS, Stan and the Beta posterior
 </tr>
 <tr class="even">
 <td style="text-align: left;">Stan</td>
-<td style="text-align: right;">0.603</td>
-<td style="text-align: right;">0.504</td>
-<td style="text-align: right;">0.699</td>
+<td style="text-align: right;">0.602</td>
+<td style="text-align: right;">0.499</td>
+<td style="text-align: right;">0.700</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Beta</td>
@@ -549,7 +549,7 @@ Table&nbsp;2: Posterior of the proportion from JAGS, Stan and the Beta posterior
 </figure>
 </div>
 </div>
-<p>Stan’s split <a href="./mcmc.html#def-psrf">potential scale reduction factor</a> is 1.002, and the sampler reports 0 divergent transitions. As <a href="#/tbl-stan-jags-proportion" class="quarto-xref">Table&nbsp;2</a> shows, the mean and the interval endpoints from each program differ from those of the Beta <a href="./bayesian-inference.html#def-posterior">posterior</a> by at most 0.002. The programs differ in the model code: the Stan program carries the types and ranges of its variables, and it is compiled before it draws.</p>
+<p>Stan’s split <a href="./mcmc.html#def-psrf">potential scale reduction factor</a> is 1.001, and the sampler reports 0 divergent transitions. As <a href="#/tbl-stan-jags-proportion" class="quarto-xref">Table&nbsp;2</a> shows, the mean and the interval endpoints from each program differ from those of the Beta <a href="./bayesian-inference.html#def-posterior">posterior</a> by at most 0.003. The programs differ in the model code: the Stan program carries the types and ranges of its variables, and it is compiled before it draws.</p>
 </section><section id="sec-bayes-examples-logistic" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Binary outcomes: logistic regression</h2>
 </section><section class="slide level2"><p>For a binary outcome <span class="math inline">\(Y_i\sim \operatorname{Bernoulli}(\pi_i)\)</span> with <span class="math inline">\(\operatorname{logit}(\pi_i) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, the <a href="https://morrison-lab.github.io/rme/chapters/logistic-regression.html">logistic regression</a> model, a Bayesian analysis places a prior on the coefficient vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> and samples the posterior <span class="math inline">\(\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\)</span> by MCMC <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, Ch. 14]</a>, p.&nbsp;318</span>. Each <span class="math inline">\(\beta_{x_j}\)</span> is summarized by the mean and quantiles of its draws. No large-sample Gaussian approximation is needed: a credible interval is read directly from the posterior quantiles, and the posterior of an odds ratio <span class="math inline">\(e^{\beta_{x_j}}\)</span>, or of any other function of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span>, is obtained by transforming the draws. For a video introduction, see Richard McElreath’s lecture <a href="https://www.youtube.com/watch?v=RuBUVQELw-c"><em>Modeling Events</em></a> (Statistical Rethinking 2026, Lecture A09).</p>
