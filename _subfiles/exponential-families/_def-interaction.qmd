@@ -1,0 +1,12 @@
+:::{#def-interaction}
+#### Interaction
+
+A [generalized linear model](#def-glm) has an **interaction** between two [predictors](@pds:def-input) $\predvar_1$ and $\predvar_2$
+when the difference in its [linear combination](@lads:def-linear-combination) $\lincomp = \dprod{\vcoef}{\vpredvar}$ per unit difference in $\predvar_1$,
+with the other predictors held fixed,
+depends on the value of $\predvar_2$.
+The difference is measured on the scale of $\lincomp$,
+which can differ from the scale of the [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\vPredvar = \vpredvar}$.
+
+Source: [@dobson4e, Chapter 6].
+:::
