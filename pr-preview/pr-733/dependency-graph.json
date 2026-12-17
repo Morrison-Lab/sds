@@ -402,16 +402,6 @@
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative"
   },
   {
-   "id": "mds/indicator-functions#def-binary-variable",
-   "site": "mds",
-   "page": "indicator-functions",
-   "div": "def-binary-variable",
-   "kind": "def",
-   "title": "binary variable",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/indicator-functions.html#def-binary-variable"
-  },
-  {
    "id": "mds/linear-algebra-subspaces#def-full-column-rank",
    "site": "mds",
    "page": "linear-algebra-subspaces",
@@ -6941,19 +6931,7 @@
   ],
   [
    "sds/data#def-binary",
-   "mds/indicator-functions#def-binary-variable"
-  ],
-  [
-   "sds/data#def-binary",
-   "pds/random-variables#def-random-variable"
-  ],
-  [
-   "sds/data#def-binary",
    "pds/random-variables#def-range"
-  ],
-  [
-   "sds/data#def-binary-var",
-   "mds/indicator-functions#def-binary-variable"
   ],
   [
    "sds/data#def-indicator-variable",
