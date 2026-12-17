@@ -1,4 +1,4 @@
-[A [critical point](https://morrison-lab.github.io/vcods/optimization-critical-points.html#def-critical-point)]{#def-critical-point} of a [differentiable function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $f: \R \to \R$
+[A [critical point](https://morrison-lab.github.io/vcods/optimization-critical-points.html#def-critical-point)]{#def-critical-point} of a [differentiable function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $f: \reals \to \reals$
 is a value $x_0$ where $f'(x_0) = 0$.
 For a differentiable function $f$ of a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vx$,
 the counterpart is a [stationary point](https://morrison-lab.github.io/vcods/optimization-optimality.html#def-stationary-point),
