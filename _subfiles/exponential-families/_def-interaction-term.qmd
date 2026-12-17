@@ -13,5 +13,7 @@ $$
 \lincomp = \intcoef + \coef{1} \predvar_1 + \coef{2} \predvar_2 + \coef{12} \predvar_1 \predvar_2.
 $$ {#eq-interaction-term}
 
-Source: [@dobson4e, Chapter 6; @wikipedia_interaction_term; @wikipedia_product_term].
+Source: [@dobson4e, Chapter 6;
+@wikipedia_interaction_term;
+@wikipedia_product_term].
 :::

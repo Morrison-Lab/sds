@@ -8,5 +8,6 @@ depends on the value of $\predvar_2$.
 The difference is measured on the scale of $\lincomp$,
 which can differ from the scale of the [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\vPredvar = \vpredvar}$.
 
-Source: [@dobson4e, Chapter 6; @wiktionary_interaction].
+Source: [@dobson4e, Chapter 6;
+@wiktionary_interaction].
 :::
