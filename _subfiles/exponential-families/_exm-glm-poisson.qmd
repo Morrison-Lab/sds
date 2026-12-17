@@ -6,7 +6,7 @@
 Let $\Outvar$ be a count,
 and let $\vpredvar = \tp{\paren{1, \predvar}}$,
 where the leading $1$ gives the model an [intercept term](@mds:def-intercept-term).
-Take the [GLM](#def-glm) whose [outcome](@pds:def-outcome) [distribution](@pds:def-distribution) is Poisson,
+Take the [GLM](#def-glm) whose [outcome](@pds:def-outcome) [distribution](@pds:def-distribution) is [Poisson](@pds:def-poisson),
 which is an [exponential family](#def-exponential-family) by @exm-poisson-exponential-family,
 with the [log](@mds:def-logarithm) link of @exm-link-functions.
 It says that,
