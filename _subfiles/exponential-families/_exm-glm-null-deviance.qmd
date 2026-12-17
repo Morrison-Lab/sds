@@ -12,7 +12,7 @@ which @exm-glm-deviance computes as $\nulldeviance \approx 0.680$.
 
 Its own deviance is $0$.
 The [coefficients](@lads:def-linear-combination) $\paren{\lnf{2}, \lnf{2}}$ give the [means](@pds:def-expectation) $\expf{\lnf{2}} = 2$ and $\expf{\lnf{2} + \lnf{2}} = 4$.
-Those means are the [saturated model](#def-glm-saturated-model)'s [estimates](estimation.qmd#def-estimate).
+The means $2$ and $4$ are the [saturated model](#def-glm-saturated-model)'s [estimates](estimation.qmd#def-estimate).
 The GLM is a special case of the saturated model,
 so its maximized [log-likelihood](intro-MLEs.qmd#def-loglik) cannot be larger than the saturated model's.
 So adding the slope takes the deviance from about $0.680$ down to $0$.

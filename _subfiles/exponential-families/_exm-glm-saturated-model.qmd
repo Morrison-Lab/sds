@@ -4,10 +4,10 @@
 <!-- no-figure: the example states one model for three observations -->
 
 Take three counts $\outvar_1 = 1$, $\outvar_2 = 3$, and $\outvar_3 = 4$,
-with one predictor whose values are $\predvar_1 = 0$, $\predvar_2 = 0$, and $\predvar_3 = 1$.
+with one [predictor](@pds:def-input) whose values are $\predvar_1 = 0$, $\predvar_2 = 0$, and $\predvar_3 = 1$.
 The predictor takes $\npatterns = 2$ distinct values: $0$ and $1$.
 The [saturated model](#def-glm-saturated-model) for the [Poisson](@pds:def-poisson) family
-says that $\Outvar_1$ and $\Outvar_2$ have a Poisson distribution with mean $\mean_1$,
+says that $\Outvar_1$ and $\Outvar_2$ have a [Poisson distribution](@pds:def-poisson) with mean $\mean_1$,
 that $\Outvar_3$ has a Poisson distribution with mean $\mean_2$,
 and that the three counts are [independent](@pds:def-indpt).
 It has one free parameter for each distinct predictor value:
