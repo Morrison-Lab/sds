@@ -1,8 +1,10 @@
 ::: {#def-normal-equations}
 #### Normal equations
 
+<!-- local-definition-ok: the first-order condition of any least squares fit, as the gradient of the residual sum of squares; lads defines the matrix form for a linear system (Ezra kept such specializations, lds#3845) -->
+
 For a model fitted by least squares with parameter vector $\vparam$,
-the **normal equations** set the gradient
+the **[normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations)** set the gradient
 of the [residual sum of squares](#def-rss) to zero:
 
 $$\deriv{\vparam} \text{RSS}(\vparam) = \vzero.$$
