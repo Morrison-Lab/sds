@@ -131,6 +131,22 @@ and checks the form for the [Poisson distribution](https://morrison-lab.github.i
 
 {{< include sds/_subfiles/exponential-families/_exm-glm-poisson.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_def-interaction-term.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_exm-interaction-term.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_def-interaction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_exm-interaction.qmd >}}
+
 # The canonical link function {#sec-canonical-link}
 
 {{< include sds/_subfiles/exponential-families/_def-canonical-link.qmd >}}

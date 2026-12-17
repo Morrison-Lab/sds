@@ -1,0 +1,23 @@
+:::{#exm-interaction-term}
+#### Evaluating a linear combination with an interaction term
+
+<!-- no-figure: the example evaluates one linear combination at one point -->
+
+Take the [linear combination](@lads:def-linear-combination) $\lincomp$ of @eq-interaction-term,
+with [coefficients](@lads:def-linear-combination) $\intcoef = 1$, $\coef{1} = 2$, $\coef{2} = 3$, and $\coef{12} = 0.5$,
+at $\predvar_1 = 2$ and $\predvar_2 = 4$:
+
+$$
+\begin{aligned}
+\lincomp
+&= 1 + 2 \cdot 2 + 3 \cdot 4 + 0.5 \cdot 2 \cdot 4
+&& \text{(substitute into @eq-interaction-term)}\\
+&= 1 + 4 + 12 + 4
+&& \text{(multiply)}\\
+&= 21
+&& \text{(add)}
+\end{aligned}
+$$ {#eq-interaction-term-example}
+
+The [interaction term](#def-interaction-term) contributes $4$ of the $21$.
+:::

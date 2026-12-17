@@ -1,0 +1,31 @@
+:::{#exm-interaction}
+#### An interaction term makes one predictor's effect depend on another
+
+<!-- no-figure: the example compares four values of one linear combination -->
+
+Take the [linear combination](@lads:def-linear-combination) $\lincomp$ of @exm-interaction-term,
+and raise $\predvar_1$ from $2$ to $3$ at two values of $\predvar_2$.
+
+At $\predvar_2 = 0$, the $\predvar_2$ term and the [interaction term](#def-interaction-term) are both zero,
+so $\lincomp$ is $1 + 2 \cdot 2 = 5$ at $\predvar_1 = 2$ and $1 + 2 \cdot 3 = 7$ at $\predvar_1 = 3$.
+The difference is $7 - 5 = 2$.
+
+At $\predvar_2 = 4$, @exm-interaction-term gives $\lincomp = 21$ at $\predvar_1 = 2$.
+At $\predvar_1 = 3$:
+
+$$
+\begin{aligned}
+\lincomp
+&= 1 + 2 \cdot 3 + 3 \cdot 4 + 0.5 \cdot 3 \cdot 4
+&& \text{(substitute into @eq-interaction-term)}\\
+&= 1 + 6 + 12 + 6
+&& \text{(multiply)}\\
+&= 25
+&& \text{(add)}
+\end{aligned}
+$$ {#eq-interaction-example}
+
+The difference is $25 - 21 = 4$.
+The same one-unit difference in $\predvar_1$ raises $\lincomp$ by $2$ at $\predvar_2 = 0$ and by $4$ at $\predvar_2 = 4$,
+so the model has an [interaction](#def-interaction) between $\predvar_1$ and $\predvar_2$.
+:::
