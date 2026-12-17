@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-16 23:37:35 (PST)
+Last modified: 2026-12-17 01:42:38 (PST)
 
 # 1 Overview of maximum likelihood estimation
 
@@ -135,16 +135,7 @@ These notes are derived primarily from [\[1, Ch. 1–5\]](#ref-dobson4e), with s
 
 ## 1.3 Finding the maximum of a function
 
-> **NOTE:**
->
-> **Definition 5 (Critical point)** A **critical point** of a differentiable function $f$ is an input value $x_0$ where the derivative of $f$ is zero, or, for a function of a vector, a point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ where the gradient $f'$ of $f$ is the zero vector:
->
-> $$\begin{aligned}
-> f'(x_0) &= 0 && \text{(scalar input)}\\
-> f'(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0) &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}&& \text{(vector input)}
-> \end{aligned}$$
->
-> Source: Wikipedia contributors [\[9\]](#ref-wikipedia_critical_point_mathematics).
+A [critical point](https://morrison-lab.github.io/vcods/optimization-critical-points.html#def-critical-point) of a [differentiable function](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) of one [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) is a value where its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is zero. For a differentiable function of a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector), the counterpart is a [stationary point](https://morrison-lab.github.io/vcods/optimization-optimality.html#def-stationary-point), where the function’s [gradient](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-vector-derivative) is the [zero vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector).
 
 From calculus: if $f(x)$ is differentiable, its maximum over an interval of input values can occur only at an endpoint of the interval or at a [critical point](#def-critical-point). At a critical point $x_0$, $f''(x_0) < 0$ is sufficient for $x_0$ to be a local maximum, but not necessary: $f(x) = -x^4$ has a maximum at $x_0 = 0$, where $f''(0) = 0$. For a function of a vector, a negative definite Hessian matrix at a critical point is sufficient for a local maximum.
 
@@ -167,7 +158,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Definition 6 (Log-likelihood)** The **log-likelihood** of parameter value $\theta$, for model $\mathbb{p}_{\Theta}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})$ and data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, is the natural logarithm of the likelihood:
+> **Definition 5 (Log-likelihood)** The **log-likelihood** of parameter value $\theta$, for model $\mathbb{p}_{\Theta}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}})$ and data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, is the natural logarithm of the likelihood:
 >
 > $$\ell\stackrel{\text{def}}{=}{\operatorname{log}\mathopen{}\left\{\mathcal{L}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}|\theta)\right\}\mathclose{}} \tag{4}$$
 
@@ -259,11 +250,11 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Definition 7 (Score function)** The **score function** of a statistical model $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is the gradient (vector of first derivatives) of the model’s log-likelihood with respect to the parameters:
+> **Definition 6 (Score function)** The **score function** of a statistical model $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is the gradient (vector of first derivatives) of the model’s log-likelihood with respect to the parameters:
 >
 > $$\ell'\stackrel{\text{def}}{=}\frac{\partial}{\partial \theta} \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}|\theta) \tag{7}$$
 >
-> Source: Wikipedia contributors [\[10\]](#ref-wikipedia_informant_function).
+> Source: Wikipedia contributors [\[9\]](#ref-wikipedia_informant_function).
 
 > **NOTE:**
 >
@@ -271,7 +262,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> *Remark 2* (Why the score function is called “score”). Statisticians call the [score function](#def-score) by that name because of its origin in genetics. Fisher [\[11\]](#ref-fisher1935linkage) gave each family in a study of linkage a “score”, which summarized what the family showed about the linkage parameter. He compared that scoring rule with an “ideal score”, the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the data as the linkage parameter varies, which is the score function of these notes [\[10\]](#ref-wikipedia_informant_function). For [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](exploratory-descriptive.llms.md#def-observation), the [log-likelihood](#def-loglik) is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) with one contribution from each of them, so its derivative is also a sum. Rao [\[12\]](#ref-rao1948large), who had worked on estimating linkage parameters in Fisher’s genetics laboratory, based a test on the score function, with one score for each parameter, and called it a score test [\[13\]](#ref-bera2024score). The name then spread to the derivative itself.
+> *Remark 2* (Why the score function is called “score”). Statisticians call the [score function](#def-score) by that name because of its origin in genetics. Fisher [\[10\]](#ref-fisher1935linkage) gave each family in a study of linkage a “score”, which summarized what the family showed about the linkage parameter. He compared that scoring rule with an “ideal score”, the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the data as the linkage parameter varies, which is the score function of these notes [\[9\]](#ref-wikipedia_informant_function). For [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](exploratory-descriptive.llms.md#def-observation), the [log-likelihood](#def-loglik) is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) with one contribution from each of them, so its derivative is also a sum. Rao [\[11\]](#ref-rao1948large), who had worked on estimating linkage parameters in Fisher’s genetics laboratory, based a test on the score function, with one score for each parameter, and called it a score test [\[12\]](#ref-bera2024score). The name then spread to the derivative itself.
 >
 > In other settings, “score” refers to a different quantity. These notes call a classifier’s raw output the [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds), never a “score”, so that “score” always refers to the derivative of the log-likelihood.
 
@@ -445,7 +436,7 @@ $$\begin{aligned}
 
 > **NOTE:**
 >
-> **Definition 8 (Score equation)** The **score equation** is the equation that sets the [score function](#def-score) to zero:
+> **Definition 7 (Score equation)** The **score equation** is the equation that sets the [score function](#def-score) to zero:
 >
 > $$\ell'(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$$
 
@@ -455,12 +446,12 @@ The score equation is one example of an **estimating equation**, an equation who
 
 > **NOTE:**
 >
-> **Definition 9 (Hessian)** The **Hessian matrix** of the log-likelihood function (the [Hessian](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian) of the log-likelihood as a function of the parameters) is the matrix of its second derivatives with respect to the parameters:
+> **Definition 8 (Hessian)** The **Hessian matrix** of the log-likelihood function (the [Hessian](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian) of the log-likelihood as a function of the parameters) is the matrix of its second derivatives with respect to the parameters:
 >
 > $$\ell''\stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{\top}} \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})
 > \tag{8}$$
 >
-> Source: Wikipedia contributors [\[14\]](#ref-wikipedia_hessian_matrix).
+> Source: Wikipedia contributors [\[13\]](#ref-wikipedia_hessian_matrix).
 
 The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.org/wiki/Otto_Hesse).
 
@@ -490,7 +481,7 @@ The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.o
 
 > **NOTE:**
 >
-> *Solution 10*. By [Definition 7](#def-score), $\ell'= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\ell$, so ${\mathopen{}\left(\ell'\right)\mathclose{}}^{\top} = \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{\top}}\ell$. Then:
+> *Solution 10*. By [Definition 6](#def-score), $\ell'= \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\ell$, so ${\mathopen{}\left(\ell'\right)\mathclose{}}^{\top} = \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{\top}}\ell$. Then:
 >
 > $$\begin{aligned}
 > \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}{\mathopen{}\left(\ell'\right)\mathclose{}}^{\top}
@@ -510,15 +501,15 @@ The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.o
 
 > **NOTE:**
 >
-> **Definition 10 (Expected information matrix (Fisher information matrix, information matrix))** The **expected information matrix**, also called the **Fisher information matrix** or just the **information matrix**, is written $\mathcal{I}$, and is the expected value of the negative [Hessian](#def-hessian) of the log-likelihood, with the data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ treated as random:
+> **Definition 9 (Expected information matrix (Fisher information matrix, information matrix))** The **expected information matrix**, also called the **Fisher information matrix** or just the **information matrix**, is written $\mathcal{I}$, and is the expected value of the negative [Hessian](#def-hessian) of the log-likelihood, with the data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ treated as random:
 >
 > $$\mathcal{I}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[-\ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\right]\mathclose{}} \tag{10}$$
 >
-> Source: Wikipedia contributors [\[15\]](#ref-wikipedia_fisher_information).
+> Source: Wikipedia contributors [\[14\]](#ref-wikipedia_fisher_information).
 
 > **NOTE:**
 >
-> **Definition 11 (Observed information matrix)** The **observed information matrix**, written $I$, is the negative of the [Hessian](#def-hessian) of the log-likelihood, evaluated at the observed data:
+> **Definition 10 (Observed information matrix)** The **observed information matrix**, written $I$, is the negative of the [Hessian](#def-hessian) of the log-likelihood, evaluated at the observed data:
 >
 > $$I\stackrel{\text{def}}{=}-\ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) \tag{11}$$
 
@@ -773,7 +764,7 @@ The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.o
 
 > **NOTE:**
 >
-> **Definition 12 (Kullback–Leibler divergence between two parameter values)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ be a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) random vector with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid \theta)$ for a scalar parameter $\theta$, and let $\theta_0$ be the true parameter value. The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence) of the model with parameter $\theta$ from the model with parameter $\theta_0$ is the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation), under $\theta_0$, of the logarithm of the ratio of the two densities. As a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of $\theta$, it is written
+> **Definition 11 (Kullback–Leibler divergence between two parameter values)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ be a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) random vector with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid \theta)$ for a scalar parameter $\theta$, and let $\theta_0$ be the true parameter value. The [Kullback–Leibler divergence](https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence) of the model with parameter $\theta$ from the model with parameter $\theta_0$ is the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation), under $\theta_0$, of the logarithm of the ratio of the two densities. As a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of $\theta$, it is written
 >
 > $${{D_{\mathrm{KL}}}\mathopen{}\left(\theta_0 \,\Vert\, \theta\right)\mathclose{}}
 > \stackrel{\text{def}}{=}\mathbb{E}_{\theta_0}\mathopen{}\left[\log \frac{\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\mid \theta_0)}{\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\mid \theta)}\right]\mathclose{}.$$
@@ -790,7 +781,7 @@ The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.o
 
 > **NOTE:**
 >
-> **Exercise 14 (Derivative of the divergence)** Under the assumptions of [Theorem 11](#thm-score-mean-zero), show that the derivative of the divergence of [Definition 12](#def-model-kl-divergence) is
+> **Exercise 14 (Derivative of the divergence)** Under the assumptions of [Theorem 11](#thm-score-mean-zero), show that the derivative of the divergence of [Definition 11](#def-model-kl-divergence) is
 >
 > $$\frac{\partial}{\partial \theta} {{D_{\mathrm{KL}}}\mathopen{}\left(\theta_0 \,\Vert\, \theta\right)\mathclose{}} = -\mathbb{E}_{\theta_0}\mathopen{}\left[\ell'(\theta)\right]\mathclose{},$$
 >
@@ -817,7 +808,7 @@ The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.o
 
 > **NOTE:**
 >
-> **Exercise 15 (Second derivative of the divergence)** Under the assumptions of [Exercise 14](#exr-kl-slope), show that the second derivative of the divergence of [Definition 12](#def-model-kl-divergence) is
+> **Exercise 15 (Second derivative of the divergence)** Under the assumptions of [Exercise 14](#exr-kl-slope), show that the second derivative of the divergence of [Definition 11](#def-model-kl-divergence) is
 >
 > $$\frac{\partial^2}{\partial \theta^2} {{D_{\mathrm{KL}}}\mathopen{}\left(\theta_0 \,\Vert\, \theta\right)\mathclose{}}
 > = \mathbb{E}_{\theta_0}\mathopen{}\left[-\ell''(\theta)\right]\mathclose{},$$
@@ -840,13 +831,13 @@ The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.o
 
 > **NOTE:**
 >
-> **Theorem 14 (The expected information is the curvature of the Kullback–Leibler divergence)** Under the assumptions of [Theorem 11](#thm-score-mean-zero), the second derivative at $\theta= \theta_0$ of the divergence ${{D_{\mathrm{KL}}}\mathopen{}\left(\theta_0 \,\Vert\, \theta\right)\mathclose{}}$ of [Definition 12](#def-model-kl-divergence) is the [expected information](#def-einf):
+> **Theorem 14 (The expected information is the curvature of the Kullback–Leibler divergence)** Under the assumptions of [Theorem 11](#thm-score-mean-zero), the second derivative at $\theta= \theta_0$ of the divergence ${{D_{\mathrm{KL}}}\mathopen{}\left(\theta_0 \,\Vert\, \theta\right)\mathclose{}}$ of [Definition 11](#def-model-kl-divergence) is the [expected information](#def-einf):
 >
 > $$\left.{\frac{\partial^2}{\partial \theta^2} {{D_{\mathrm{KL}}}\mathopen{}\left(\theta_0 \,\Vert\, \theta\right)\mathclose{}}}\right|_{\theta= \theta_0} = \mathcal{I}(\theta_0)$$
 
 > **NOTE:**
 >
-> *Proof*. By [Solution 15](#sol-kl-curvature), the second derivative is $\mathbb{E}_{\theta_0}\mathopen{}\left[-\ell''(\theta)\right]\mathclose{}$ at every $\theta$. Setting $\theta= \theta_0$ gives the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation), under the true parameter $\theta_0$, of minus the [Hessian](#def-hessian) of the [log-likelihood](#def-loglik), which is $\mathcal{I}(\theta_0)$ by [Definition 10](#def-einf).
+> *Proof*. By [Solution 15](#sol-kl-curvature), the second derivative is $\mathbb{E}_{\theta_0}\mathopen{}\left[-\ell''(\theta)\right]\mathclose{}$ at every $\theta$. Setting $\theta= \theta_0$ gives the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation), under the true parameter $\theta_0$, of minus the [Hessian](#def-hessian) of the [log-likelihood](#def-loglik), which is $\mathcal{I}(\theta_0)$ by [Definition 9](#def-einf).
 
 > **NOTE:**
 >
@@ -886,7 +877,7 @@ These notes write the [observed information](intro-MLEs.llms.md#def-oinf) as $I$
 
 > **NOTE:**
 >
-> *Proof*. The proof is beyond the scope of these notes; see [\[16\]](#ref-lehmannELST), Theorem 7.5.2, p. 501 and [\[17\]](#ref-newey1994large).
+> *Proof*. The proof is beyond the scope of these notes; see [\[15\]](#ref-lehmannELST), Theorem 7.5.2, p. 501 and [\[16\]](#ref-newey1994large).
 
 > **NOTE:**
 >
@@ -908,7 +899,7 @@ where $\hat{\mathcal{I}}$ is whichever estimate of $\mathcal{I}(\mathord{\smash[
 
 > **NOTE:**
 >
-> *Remark 7* (Observed versus expected information). Using the observed information is often more convenient, and there are settings where it is provably better by some criteria [\[18\]](#ref-efron1978assessing).
+> *Remark 7* (Observed versus expected information). Using the observed information is often more convenient, and there are settings where it is provably better by some criteria [\[17\]](#ref-efron1978assessing).
 
 > **NOTE:**
 >
@@ -921,7 +912,7 @@ where $\hat{\mathcal{I}}$ is whichever estimate of $\mathcal{I}(\mathord{\smash[
 
 > **NOTE:**
 >
-> **Definition 13 (Wald confidence interval)** The approximate $100(1-\alpha)\%$ **Wald confidence interval** for the $k$th entry $\theta_k$ of a parameter vector is
+> **Definition 12 (Wald confidence interval)** The approximate $100(1-\alpha)\%$ **Wald confidence interval** for the $k$th entry $\theta_k$ of a parameter vector is
 >
 > $$\hat{\theta}_k \pm z_{1 - \alpha/2} \times {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\theta}_k\right)\mathclose{}}$$
 >
@@ -938,15 +929,15 @@ By [Theorem 15](#thm-dist-mle), $(\hat{\theta}_k - \theta_k)/{\mathop{\widehat{
 
 > **NOTE:**
 >
-> **Definition 14 (Wald test)** The **Wald test** of $H_0: \theta_k = \theta_{k,0}$ uses the [test statistic](inference.llms.md#def-test-statistic)
+> **Definition 13 (Wald test)** The **Wald test** of $H_0: \theta_k = \theta_{k,0}$ uses the [test statistic](inference.llms.md#def-test-statistic)
 >
 > $$Z \stackrel{\text{def}}{=}\frac{\hat{\theta}_k - \theta_{k,0}}{{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\theta}_k\right)\mathclose{}}}.$$
 >
-> Source: Wikipedia contributors [\[19\]](#ref-wikipedia_wald_test).
+> Source: Wikipedia contributors [\[18\]](#ref-wikipedia_wald_test).
 
 > **NOTE:**
 >
-> **Definition 15 (Wald statistic for several constraints)** For $q$ constraints $H_0: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}_{(q)} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}_{(q),0}$ on a $q \times 1$ subvector, the **Wald statistic** is ${\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}_{(q)} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}_{(q),0}\right)\mathclose{}}^{\top}\,{\mathopen{}\left(\hat{V}_{(q)}\right)\mathclose{}}^{-1}\,\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}_{(q)} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}_{(q),0}\right)\mathclose{}$, where $\hat V_{(q)}$ is the corresponding $q \times q$ block of ${\mathopen{}\left(\hat{\mathcal{I}}\right)\mathclose{}}^{-1}$.
+> **Definition 14 (Wald statistic for several constraints)** For $q$ constraints $H_0: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}_{(q)} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}_{(q),0}$ on a $q \times 1$ subvector, the **Wald statistic** is ${\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}_{(q)} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}_{(q),0}\right)\mathclose{}}^{\top}\,{\mathopen{}\left(\hat{V}_{(q)}\right)\mathclose{}}^{-1}\,\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}_{(q)} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}_{(q),0}\right)\mathclose{}$, where $\hat V_{(q)}$ is the corresponding $q \times q$ block of ${\mathopen{}\left(\hat{\mathcal{I}}\right)\mathclose{}}^{-1}$.
 
 > **NOTE:**
 >
@@ -969,17 +960,17 @@ By [Theorem 15](#thm-dist-mle), $(\hat{\theta}_k - \theta_k)/{\mathop{\widehat{
 
 > **NOTE:**
 >
-> *Remark 8* (Null distributions of the Wald statistics). By [Theorem 15](#thm-dist-mle), the statistic $Z$ of the [Wald test](#def-wald-test) has approximately a standard Gaussian distribution under $H_0$ in large samples. The Wald statistic for $q$ constraints ([Definition 15](#def-wald-statistic-q)) has approximately a $\chi^2_q$ distribution under $H_0$.
+> *Remark 8* (Null distributions of the Wald statistics). By [Theorem 15](#thm-dist-mle), the statistic $Z$ of the [Wald test](#def-wald-test) has approximately a standard Gaussian distribution under $H_0$ in large samples. The Wald statistic for $q$ constraints ([Definition 14](#def-wald-statistic-q)) has approximately a $\chi^2_q$ distribution under $H_0$.
 
 ### 1.9.3 Likelihood ratio tests for MLEs
 
 > **NOTE:**
 >
-> **Definition 16 (Likelihood ratio statistic)** Suppose a null hypothesis $H_0$ imposes $q$ constraints on the parameter vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$. Let $\hat\theta_{\text{ML}}$ be the unrestricted MLE and $\hat{\theta}_0$ the MLE under $H_0$. The **likelihood ratio statistic** is
+> **Definition 15 (Likelihood ratio statistic)** Suppose a null hypothesis $H_0$ imposes $q$ constraints on the parameter vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$. Let $\hat\theta_{\text{ML}}$ be the unrestricted MLE and $\hat{\theta}_0$ the MLE under $H_0$. The **likelihood ratio statistic** is
 >
 > $$\Lambda\stackrel{\text{def}}{=}2\mathopen{}\left(\ell(\hat\theta_{\text{ML}}) - \ell(\hat{\theta}_0)\right)\mathclose{}$$
 >
-> Source: Wikipedia contributors [\[20\]](#ref-wikipedia_likelihood_ratio_test).
+> Source: Wikipedia contributors [\[19\]](#ref-wikipedia_likelihood_ratio_test).
 
 > **NOTE:**
 >
@@ -1107,11 +1098,11 @@ By [Theorem 15](#thm-dist-mle), $(\hat{\theta}_k - \theta_k)/{\mathop{\widehat{
 > \overset{d}{\to}
 > \chi^2_q$$
 >
-> Source: Wikipedia contributors [\[21\]](#ref-wikipedia_wilks_theorem).
+> Source: Wikipedia contributors [\[20\]](#ref-wikipedia_wilks_theorem).
 
 > **NOTE:**
 >
-> *Proof*. We sketch the argument for a scalar parameter and the point null hypothesis $H_0: \theta= \theta_0$, which imposes $q = 1$ constraint. For the full proof, see [\[22\]](#ref-wilks1938) or [\[1, Sec. 5.7\]](#ref-dobson4e).
+> *Proof*. We sketch the argument for a scalar parameter and the point null hypothesis $H_0: \theta= \theta_0$, which imposes $q = 1$ constraint. For the full proof, see [\[21\]](#ref-wilks1938) or [\[1, Sec. 5.7\]](#ref-dobson4e).
 >
 > By [Lemma 3](#lem-wilks-lrt-quadratic), $\Lambda\approx I(\hat\theta_{\text{ML}})(\hat\theta_{\text{ML}}- \theta_0)^2$. Under the regularity conditions, $I(\hat\theta_{\text{ML}})/\mathcal{I}(\theta_0) \to 1$ in probability, by the law of large numbers and the consistency of $\hat\theta_{\text{ML}}$; this sketch assumes that step rather than proving it. So, with $Z$ as in [Lemma 4](#lem-wilks-std-gaussian):
 >
@@ -1209,11 +1200,11 @@ See also [\[1, Sec. 5.7\]](#ref-dobson4e) and <https://online.stat.psu.edu/stat5
 
 > **NOTE:**
 >
-> **Definition 17 (Prediction interval)** A $100(1-\alpha)\%$ **prediction interval** for a future random quantity $Y^*$ is a pair of statistics $L$ and $U$, computed from the observed data, such that the interval from $L$ to $U$ contains $Y^*$ with probability $1 - \alpha$, where the probability accounts for the randomness of both the observed data and $Y^*$:
+> **Definition 16 (Prediction interval)** A $100(1-\alpha)\%$ **prediction interval** for a future random quantity $Y^*$ is a pair of statistics $L$ and $U$, computed from the observed data, such that the interval from $L$ to $U$ contains $Y^*$ with probability $1 - \alpha$, where the probability accounts for the randomness of both the observed data and $Y^*$:
 >
 > $${\Pr\mathopen{}\left(L \le Y^* \le U\right)\mathclose{}} = 1 - \alpha$$
 >
-> Source: Wikipedia contributors [\[23\]](#ref-wikipedia_prediction_interval).
+> Source: Wikipedia contributors [\[22\]](#ref-wikipedia_prediction_interval).
 
 Suppose $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ with $\sigma^2$ known, and we want to predict the sample mean $\bar X^*$ of $m$ new observations from the same distribution, independent of the first $n$. The MLE of $\mu$ is the sample mean $\hat{\mu}= \bar X$. The difference $\bar X^* - \hat{\mu}$ (the negative of the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error)) is a difference of independent Gaussian variables, so:
 
@@ -1233,7 +1224,7 @@ Usually $m = 1$. The term $1/n$ accounts for the uncertainty in $\hat{\mu}$, and
 
 > **NOTE:**
 >
-> *Remark 11* (Prediction intervals versus confidence intervals). A [confidence interval](inference.llms.md#def-confidence-interval) covers a fixed parameter, such as the population mean $\mu$. A prediction interval ([Definition 17](#def-prediction-interval)) covers a random quantity, such as a new outcome, or, in the example above, the sample mean $\bar X^*$ of $m$ new observations. Its probability accounts for the randomness of the new observations, not only of the observed data.
+> *Remark 11* (Prediction intervals versus confidence intervals). A [confidence interval](inference.llms.md#def-confidence-interval) covers a fixed parameter, such as the population mean $\mu$. A prediction interval ([Definition 16](#def-prediction-interval)) covers a random quantity, such as a new outcome, or, in the example above, the sample mean $\bar X^*$ of $m$ new observations. Its probability accounts for the randomness of the new observations, not only of the observed data.
 >
 > In the Gaussian example above, the standard error of $\hat{\mu}= \bar X$ is $\sigma/ \sqrt{n}$, so the two intervals, the [Wald confidence interval](#def-wald-ci) for $\mu$ and the prediction interval for $\bar X^*$, are
 >
@@ -1756,7 +1747,7 @@ When we cannot solve the score equation $\ell'(\theta) = 0$ algebraically, we ca
 
 > **NOTE:**
 >
-> **Definition 18 (Newton-Raphson algorithm)** The **Newton-Raphson algorithm** for solving the score equation $\ell'(\theta) = 0$ starts from an initial guess ${\widehat{\theta}}^*$ and repeats the update
+> **Definition 17 (Newton-Raphson algorithm)** The **Newton-Raphson algorithm** for solving the score equation $\ell'(\theta) = 0$ starts from an initial guess ${\widehat{\theta}}^*$ and repeats the update
 >
 > $$\begin{aligned}
 > {\widehat{\theta}}^*
@@ -1793,7 +1784,7 @@ and the solution becomes the next guess.
 
 > **NOTE:**
 >
-> **Definition 19 (Fisher scoring (method of scoring))** **Fisher scoring** (also called the **method of scoring**) is the [Newton-Raphson algorithm](#def-newton-raphson) with the observed information $I(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}; {\widehat{\theta}}^*)$ in the update replaced by the [expected information](#def-einf) $\mathcal{I}({\widehat{\theta}}^*)$:
+> **Definition 18 (Fisher scoring (method of scoring))** **Fisher scoring** (also called the **method of scoring**) is the [Newton-Raphson algorithm](#def-newton-raphson) with the observed information $I(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}; {\widehat{\theta}}^*)$ in the update replaced by the [expected information](#def-einf) $\mathcal{I}({\widehat{\theta}}^*)$:
 >
 > $${\widehat{\theta}}^* \leftarrow {\widehat{\theta}}^* + {\mathopen{}\left({\mathcal{I}\mathopen{}\left({\widehat{\theta}}^*\right)\mathclose{}}\right)\mathclose{}}^{-1} {\ell'\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}; {\widehat{\theta}}^*\right)\mathclose{}}$$
 
@@ -1817,7 +1808,7 @@ The expected information is sometimes simpler to compute than the observed infor
 
 > **NOTE:**
 >
-> **Definition 20 (Empirical information matrix)** For mutually independent observations, the **empirical information matrix** is [\[2\]](#ref-mclachlan2007em):
+> **Definition 19 (Empirical information matrix)** For mutually independent observations, the **empirical information matrix** is [\[2\]](#ref-mclachlan2007em):
 >
 > $$I_e(\theta; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}
 > \sum_{i=1}^n\ell'_i{\ell'_i}^{\top}
@@ -1829,7 +1820,7 @@ For $\operatorname{iid}$ data, $\frac{1}{n}I_e(\theta; \mathord{\smash[b]{\under
 
 > **NOTE:**
 >
-> *Remark 12* (The empirical information as an outer product of gradients). Each term $\ell'_i{\ell'_i}^{\top}$ of the [empirical information matrix](#def-empirical-information) is the [self outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-self-outer-product) of the $i$th [observation](exploratory-descriptive.llms.md#def-observation)’s [score](#def-score). At a [maximum likelihood estimate](#def-mle) that solves the [score equation](#def-score-equation), the score $\ell'$ of the whole [sample](exploratory-descriptive.llms.md#def-sample) is the [zero vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector), so the second term of the empirical information is the [zero matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-zero-matrix), and the empirical information is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of these self outer products. Econometrics sources call this sum the [outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product) of [gradients](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-vector-derivative), and the Berndt-Hall-Hall-Hausman (BHHH) algorithm uses it in place of the [observed information](#def-oinf) in each Newton-Raphson step [\[24\]](#ref-wikipedia_bhhh).
+> *Remark 12* (The empirical information as an outer product of gradients). Each term $\ell'_i{\ell'_i}^{\top}$ of the [empirical information matrix](#def-empirical-information) is the [self outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-self-outer-product) of the $i$th [observation](exploratory-descriptive.llms.md#def-observation)’s [score](#def-score). At a [maximum likelihood estimate](#def-mle) that solves the [score equation](#def-score-equation), the score $\ell'$ of the whole [sample](exploratory-descriptive.llms.md#def-sample) is the [zero vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector), so the second term of the empirical information is the [zero matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-zero-matrix), and the empirical information is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of these self outer products. Econometrics sources call this sum the [outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product) of [gradients](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-vector-derivative), and the Berndt-Hall-Hall-Hausman (BHHH) algorithm uses it in place of the [observed information](#def-oinf) in each Newton-Raphson step [\[23\]](#ref-wikipedia_bhhh).
 
 #### 2.0.6.2 Applying Newton-Raphson to the cyclone data
 
@@ -3062,7 +3053,7 @@ so for every fixed $\sigma^2$, $\ell$ is maximized over $\mu$ at $\bar x$, and $
 
 > **NOTE:**
 >
-> **Definition 21 (Profile log-likelihood)** Split a parameter vector into $(\psi, \lambda)$, and for each fixed value of $\psi$ let $\hat{\lambda}(\psi)$ maximize $\ell(\psi, \lambda)$ over $\lambda$. The **profile log-likelihood** of $\psi$ is
+> **Definition 20 (Profile log-likelihood)** Split a parameter vector into $(\psi, \lambda)$, and for each fixed value of $\psi$ let $\hat{\lambda}(\psi)$ maximize $\ell(\psi, \lambda)$ over $\lambda$. The **profile log-likelihood** of $\psi$ is
 >
 > $$\ell_p(\psi) \stackrel{\text{def}}{=}{\ell\mathopen{}\left(\psi, \hat{\lambda}(\psi)\right)\mathclose{}}.$$
 
@@ -3212,15 +3203,15 @@ This example fits a Gaussian model to real data by maximum likelihood, and then 
 
 ### 5.0.1 Data
 
-The “heart and estrogen/progestin study” (HERS) was a clinical trial of hormone therapy for prevention of recurrent heart attacks and death among 2,763 post-menopausal women with existing coronary heart disease (CHD) [\[25\]](#ref-HulleyStephen1998RToE).
+The “heart and estrogen/progestin study” (HERS) was a clinical trial of hormone therapy for prevention of recurrent heart attacks and death among 2,763 post-menopausal women with existing coronary heart disease (CHD) [\[24\]](#ref-HulleyStephen1998RToE).
 
-The trial was conducted at 20 US clinical centers. Participants were randomized to receive either conjugated equine estrogens (0.625 mg/day) plus medroxyprogesterone acetate (2.5 mg/day) or a matching placebo [\[25\]](#ref-HulleyStephen1998RToE). Women were followed for an average of 4.1 years [\[25\]](#ref-HulleyStephen1998RToE).
+The trial was conducted at 20 US clinical centers. Participants were randomized to receive either conjugated equine estrogens (0.625 mg/day) plus medroxyprogesterone acetate (2.5 mg/day) or a matching placebo [\[24\]](#ref-HulleyStephen1998RToE). Women were followed for an average of 4.1 years [\[24\]](#ref-HulleyStephen1998RToE).
 
-The primary outcome was nonfatal myocardial infarction or CHD death [\[25\]](#ref-HulleyStephen1998RToE).
+The primary outcome was nonfatal myocardial infarction or CHD death [\[24\]](#ref-HulleyStephen1998RToE).
 
 We model the distribution of fasting glucose among HERS participants who do not have diabetes and do not exercise.
 
-The HERS data are distributed with Vittinghoff et al. [\[26\]](#ref-vittinghoff2e) on the book’s companion website:
+The HERS data are distributed with Vittinghoff et al. [\[25\]](#ref-vittinghoff2e) on the book’s companion website:
 
 ``` downlit
 # one unbroken string, so that link checkers test the whole URL:
@@ -3509,7 +3500,7 @@ bounds
 
 > **NOTE:**
 >
-> **Definition 22 (Power)** The **power** of a test of a null hypothesis $H_0$ about a parameter $\theta$, against an alternative value $\theta_1$, is the probability that the test rejects $H_0$ when $\theta$ equals $\theta_1$:
+> **Definition 21 (Power)** The **power** of a test of a null hypothesis $H_0$ about a parameter $\theta$, against an alternative value $\theta_1$, is the probability that the test rejects $H_0$ when $\theta$ equals $\theta_1$:
 >
 > $$\text{power}(\theta_1) \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(\text{reject } H_0 \mid \theta= \theta_1\right)\mathclose{}}.$$
 
@@ -3558,7 +3549,7 @@ power(n = n_obs, null = mu0, alt = mu1, sigma = sigma_hat)
 
 > **NOTE:**
 >
-> *Remark 16* (Choosing the alternative, and observed power). The alternative $\mu_1$ should be chosen before seeing the data, as a difference worth detecting. Power computed at $\mu_1 = \hat{\mu}$ (“observed power”) is a function of the p-value, so it adds no information about the data already analyzed [\[27\]](#ref-hoenig2001abuse).
+> *Remark 16* (Choosing the alternative, and observed power). The alternative $\mu_1$ should be chosen before seeing the data, as a difference worth detecting. Power computed at $\mu_1 = \hat{\mu}$ (“observed power”) is a function of the p-value, so it adds no information about the data already analyzed [\[26\]](#ref-hoenig2001abuse).
 
 ### 5.0.7 Simulation
 
@@ -3838,7 +3829,7 @@ Changing the sample size, the true $\mu$, or $\sigma^2$ in `do_n_sims()` shows h
 
 > **NOTE:**
 >
-> **Exercise 55 (Gaussian log-likelihood (adapted from Kleinbaum et al. [\[28\]](#ref-kleinbaum2014applied), Chapter 5))** Let $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{N}(\mu, \sigma^2)$.
+> **Exercise 55 (Gaussian log-likelihood (adapted from Kleinbaum et al. [\[27\]](#ref-kleinbaum2014applied), Chapter 5))** Let $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{N}(\mu, \sigma^2)$.
 >
 > **(a)** Write the likelihood $\mathcal{L}(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ for the observed data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_n)$.
 >
@@ -4490,7 +4481,7 @@ Changing the sample size, the true $\mu$, or $\sigma^2$ in `do_n_sims()` shows h
 
 # 7 Further reading
 
-- Josh Starmer’s StatQuest video [*Maximum Likelihood, clearly explained!!!*](https://www.youtube.com/watch?v=XepXtl9YKwc) introduces the idea of [maximum likelihood estimation](#def-mle) [\[29\]](#ref-starmer2017mle).
+- Josh Starmer’s StatQuest video [*Maximum Likelihood, clearly explained!!!*](https://www.youtube.com/watch?v=XepXtl9YKwc) introduces the idea of [maximum likelihood estimation](#def-mle) [\[28\]](#ref-starmer2017mle).
 
 # Definitions on this page
 
@@ -4498,24 +4489,23 @@ Changing the sample size, the true $\mu$, or $\sigma^2$ in `do_n_sims()` shows h
 - [Definition 2 (Likelihood of a dataset)](#def-lik)
 - [Definition 3 (Likelihood component (likelihood factor))](#def-lik-factor)
 - [Definition 4 (Maximum likelihood estimate)](#def-mle)
-- [Definition 5 (Critical point)](#def-critical-point)
-- [Definition 6 (Log-likelihood)](#def-loglik)
-- [Definition 7 (Score function)](#def-score)
-- [Definition 8 (Score equation)](#def-score-equation)
-- [Definition 9 (Hessian)](#def-hessian)
-- [Definition 10 (Expected information matrix (Fisher information matrix, information matrix))](#def-einf)
-- [Definition 11 (Observed information matrix)](#def-oinf)
-- [Definition 12 (Kullback–Leibler divergence between two parameter values)](#def-model-kl-divergence)
-- [Definition 13 (Wald confidence interval)](#def-wald-ci)
-- [Definition 14 (Wald test)](#def-wald-test)
-- [Definition 15 (Wald statistic for several constraints)](#def-wald-statistic-q)
-- [Definition 16 (Likelihood ratio statistic)](#def-lrt-stat)
-- [Definition 17 (Prediction interval)](#def-prediction-interval)
-- [Definition 18 (Newton-Raphson algorithm)](#def-newton-raphson)
-- [Definition 19 (Fisher scoring (method of scoring))](#def-fisher-scoring)
-- [Definition 20 (Empirical information matrix)](#def-empirical-information)
-- [Definition 21 (Profile log-likelihood)](#def-profile-loglik)
-- [Definition 22 (Power)](#def-power)
+- [Definition 5 (Log-likelihood)](#def-loglik)
+- [Definition 6 (Score function)](#def-score)
+- [Definition 7 (Score equation)](#def-score-equation)
+- [Definition 8 (Hessian)](#def-hessian)
+- [Definition 9 (Expected information matrix (Fisher information matrix, information matrix))](#def-einf)
+- [Definition 10 (Observed information matrix)](#def-oinf)
+- [Definition 11 (Kullback–Leibler divergence between two parameter values)](#def-model-kl-divergence)
+- [Definition 12 (Wald confidence interval)](#def-wald-ci)
+- [Definition 13 (Wald test)](#def-wald-test)
+- [Definition 14 (Wald statistic for several constraints)](#def-wald-statistic-q)
+- [Definition 15 (Likelihood ratio statistic)](#def-lrt-stat)
+- [Definition 16 (Prediction interval)](#def-prediction-interval)
+- [Definition 17 (Newton-Raphson algorithm)](#def-newton-raphson)
+- [Definition 18 (Fisher scoring (method of scoring))](#def-fisher-scoring)
+- [Definition 19 (Empirical information matrix)](#def-empirical-information)
+- [Definition 20 (Profile log-likelihood)](#def-profile-loglik)
+- [Definition 21 (Power)](#def-power)
 
 # References
 
@@ -4553,85 +4543,81 @@ J. A. Rice, *Mathematical statistics and data analysis*, 3rd ed. Belmont, CA: Ce
 
 \[9\]
 
-Wikipedia contributors, “Critical point (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Critical_point_%28mathematics%29>
+Wikipedia contributors, “Informant function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Informant_function>
 
 \[10\]
 
-Wikipedia contributors, “Informant function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Informant_function>
+R. A. Fisher, “The detection of linkage with ‘dominant’ abnormalities,” *Annals of Eugenics*, vol. 6, no. 2, pp. 187–201, 1935, doi: [10.1111/j.1469-1809.1935.tb02227.x](https://doi.org/10.1111/j.1469-1809.1935.tb02227.x).
 
 \[11\]
 
-R. A. Fisher, “The detection of linkage with ‘dominant’ abnormalities,” *Annals of Eugenics*, vol. 6, no. 2, pp. 187–201, 1935, doi: [10.1111/j.1469-1809.1935.tb02227.x](https://doi.org/10.1111/j.1469-1809.1935.tb02227.x).
+C. R. Rao, “Large sample tests of statistical hypotheses concerning several parameters with applications to problems of estimation,” *Mathematical Proceedings of the Cambridge Philosophical Society*, vol. 44, no. 1, pp. 50–57, 1948, doi: [10.1017/S0305004100023987](https://doi.org/10.1017/S0305004100023987).
 
 \[12\]
 
-C. R. Rao, “Large sample tests of statistical hypotheses concerning several parameters with applications to problems of estimation,” *Mathematical Proceedings of the Cambridge Philosophical Society*, vol. 44, no. 1, pp. 50–57, 1948, doi: [10.1017/S0305004100023987](https://doi.org/10.1017/S0305004100023987).
+A. K. Bera and Y. Bilias, “Three score and 15 years (1948–2023) of Rao’s score test: A brief history.” arXiv:2406.19956, 2024. doi: [10.48550/arXiv.2406.19956](https://doi.org/10.48550/arXiv.2406.19956).
 
 \[13\]
 
-A. K. Bera and Y. Bilias, “Three score and 15 years (1948–2023) of Rao’s score test: A brief history.” arXiv:2406.19956, 2024. doi: [10.48550/arXiv.2406.19956](https://doi.org/10.48550/arXiv.2406.19956).
+Wikipedia contributors, “Hessian matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Hessian_matrix>
 
 \[14\]
 
-Wikipedia contributors, “Hessian matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Hessian_matrix>
+Wikipedia contributors, “Fisher information — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Fisher_information>
 
 \[15\]
 
-Wikipedia contributors, “Fisher information — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Fisher_information>
+E. L. Lehmann, *Elements of large-sample theory*. in Springer texts in statistics. New York: Springer, 1999. doi: [10.1007/b98855](https://doi.org/10.1007/b98855).
 
 \[16\]
 
-E. L. Lehmann, *Elements of large-sample theory*. in Springer texts in statistics. New York: Springer, 1999. doi: [10.1007/b98855](https://doi.org/10.1007/b98855).
+W. K. Newey and D. McFadden, “Large sample estimation and hypothesis testing,” in *Handbook of econometrics*, vol. 4, R. Engle and D. McFadden, Eds., Elsevier, 1994, pp. 2111–2245. doi: [10.1016/S1573-4412(05)80005-4](https://doi.org/10.1016/S1573-4412(05)80005-4).
 
 \[17\]
 
-W. K. Newey and D. McFadden, “Large sample estimation and hypothesis testing,” in *Handbook of econometrics*, vol. 4, R. Engle and D. McFadden, Eds., Elsevier, 1994, pp. 2111–2245. doi: [10.1016/S1573-4412(05)80005-4](https://doi.org/10.1016/S1573-4412(05)80005-4).
+B. Efron and D. V. Hinkley, “Assessing the accuracy of the maximum likelihood estimator: Observed versus expected Fisher information,” *Biometrika*, vol. 65, no. 3, pp. 457–483, 1978, doi: [10.1093/biomet/65.3.457](https://doi.org/10.1093/biomet/65.3.457).
 
 \[18\]
 
-B. Efron and D. V. Hinkley, “Assessing the accuracy of the maximum likelihood estimator: Observed versus expected Fisher information,” *Biometrika*, vol. 65, no. 3, pp. 457–483, 1978, doi: [10.1093/biomet/65.3.457](https://doi.org/10.1093/biomet/65.3.457).
+Wikipedia contributors, “Wald test — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Wald_test>
 
 \[19\]
 
-Wikipedia contributors, “Wald test — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Wald_test>
+Wikipedia contributors, “Likelihood-ratio test — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Likelihood-ratio_test>
 
 \[20\]
 
-Wikipedia contributors, “Likelihood-ratio test — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Likelihood-ratio_test>
+Wikipedia contributors, “Wilks’ theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Wilks%27_theorem>
 
 \[21\]
 
-Wikipedia contributors, “Wilks’ theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Wilks%27_theorem>
+S. S. Wilks, “The large-sample distribution of the likelihood ratio for testing composite hypotheses,” *The Annals of Mathematical Statistics*, vol. 9, no. 1, pp. 60–62, 1938, doi: [10.1214/aoms/1177732360](https://doi.org/10.1214/aoms/1177732360).
 
 \[22\]
 
-S. S. Wilks, “The large-sample distribution of the likelihood ratio for testing composite hypotheses,” *The Annals of Mathematical Statistics*, vol. 9, no. 1, pp. 60–62, 1938, doi: [10.1214/aoms/1177732360](https://doi.org/10.1214/aoms/1177732360).
+Wikipedia contributors, “Prediction interval — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prediction_interval>
 
 \[23\]
 
-Wikipedia contributors, “Prediction interval — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prediction_interval>
+Wikipedia contributors, “Berndt–hall–hall–hausman algorithm — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Berndt%E2%80%93Hall%E2%80%93Hall%E2%80%93Hausman_algorithm>
 
 \[24\]
 
-Wikipedia contributors, “Berndt–hall–hall–hausman algorithm — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Berndt%E2%80%93Hall%E2%80%93Hall%E2%80%93Hausman_algorithm>
+S. Hulley *et al.*, “Randomized trial of estrogen plus progestin for secondary prevention of coronary heart disease in postmenopausal women,” *JAMA : the journal of the American Medical Association*, vol. 280, no. 7, pp. 605–613, 1998, doi: [10.1001/jama.280.7.605](https://doi.org/10.1001/jama.280.7.605).
 
 \[25\]
 
-S. Hulley *et al.*, “Randomized trial of estrogen plus progestin for secondary prevention of coronary heart disease in postmenopausal women,” *JAMA : the journal of the American Medical Association*, vol. 280, no. 7, pp. 605–613, 1998, doi: [10.1001/jama.280.7.605](https://doi.org/10.1001/jama.280.7.605).
+E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. doi: [10.1007/978-1-4614-1353-0](https://doi.org/10.1007/978-1-4614-1353-0).
 
 \[26\]
 
-E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. doi: [10.1007/978-1-4614-1353-0](https://doi.org/10.1007/978-1-4614-1353-0).
+J. M. Hoenig and D. M. Heisey, “The abuse of power: The pervasive fallacy of power calculations for data analysis,” *The American Statistician*, vol. 55, no. 1, pp. 19–24, 2001, doi: [10.1198/000313001300339897](https://doi.org/10.1198/000313001300339897).
 
 \[27\]
 
-J. M. Hoenig and D. M. Heisey, “The abuse of power: The pervasive fallacy of power calculations for data analysis,” *The American Statistician*, vol. 55, no. 1, pp. 19–24, 2001, doi: [10.1198/000313001300339897](https://doi.org/10.1198/000313001300339897).
-
-\[28\]
-
 D. G. Kleinbaum, L. L. Kupper, A. Nizam, K. Muller, and E. Rosenberg, *Applied regression analysis and other multivariable methods*, 5th ed. Cengage Learning, 2014. Available: <https://www.cengage.com/c/applied-regression-analysis-and-other-multivariable-methods-5e-kleinbaum/9781285051086/>
 
-\[29\]
+\[28\]
 
 J. Starmer, “Maximum likelihood, clearly explained.” StatQuest, video on YouTube, 2017. Available: <https://www.youtube.com/watch?v=XepXtl9YKwc>
 

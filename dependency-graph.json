@@ -3309,7 +3309,7 @@
    "kind": "cor",
    "title": "Hessian contribution of one binary outcome as a squared deviation",
    "external": false,
-   "position": 51
+   "position": 50
   },
   {
    "id": "sds/intro-MLEs#cor-bernoulli-hessian-contribution-precision",
@@ -3319,7 +3319,7 @@
    "kind": "cor",
    "title": "Hessian contribution of one binary outcome in terms of the precision and deviation",
    "external": false,
-   "position": 50
+   "position": 49
   },
   {
    "id": "sds/intro-MLEs#cor-bernoulli-loglik-contribution-logodds",
@@ -3329,17 +3329,7 @@
    "kind": "cor",
    "title": "Log-likelihood contribution of one binary outcome in terms of the log-odds",
    "external": false,
-   "position": 42
-  },
-  {
-   "id": "sds/intro-MLEs#def-critical-point",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "def-critical-point",
-   "kind": "def",
-   "title": "Critical point",
-   "external": false,
-   "position": 6
+   "position": 41
   },
   {
    "id": "sds/intro-MLEs#def-einf",
@@ -3349,7 +3339,7 @@
    "kind": "def",
    "title": "Expected information matrix (Fisher information matrix, information matrix)",
    "external": false,
-   "position": 19
+   "position": 18
   },
   {
    "id": "sds/intro-MLEs#def-empirical-information",
@@ -3359,7 +3349,7 @@
    "kind": "def",
    "title": "Empirical information matrix",
    "external": false,
-   "position": 39
+   "position": 38
   },
   {
    "id": "sds/intro-MLEs#def-fisher-scoring",
@@ -3369,7 +3359,7 @@
    "kind": "def",
    "title": "Fisher scoring (method of scoring)",
    "external": false,
-   "position": 38
+   "position": 37
   },
   {
    "id": "sds/intro-MLEs#def-hessian",
@@ -3379,7 +3369,7 @@
    "kind": "def",
    "title": "Hessian",
    "external": false,
-   "position": 16
+   "position": 15
   },
   {
    "id": "sds/intro-MLEs#def-lik",
@@ -3419,7 +3409,7 @@
    "kind": "def",
    "title": "Log-likelihood",
    "external": false,
-   "position": 7
+   "position": 6
   },
   {
    "id": "sds/intro-MLEs#def-lrt-stat",
@@ -3429,7 +3419,7 @@
    "kind": "def",
    "title": "Likelihood ratio statistic",
    "external": false,
-   "position": 31
+   "position": 30
   },
   {
    "id": "sds/intro-MLEs#def-mle",
@@ -3449,7 +3439,7 @@
    "kind": "def",
    "title": "Kullback--Leibler divergence between two parameter values",
    "external": false,
-   "position": 25
+   "position": 24
   },
   {
    "id": "sds/intro-MLEs#def-newton-raphson",
@@ -3459,7 +3449,7 @@
    "kind": "def",
    "title": "Newton-Raphson algorithm",
    "external": false,
-   "position": 37
+   "position": 36
   },
   {
    "id": "sds/intro-MLEs#def-oinf",
@@ -3469,7 +3459,7 @@
    "kind": "def",
    "title": "Observed information matrix",
    "external": false,
-   "position": 20
+   "position": 19
   },
   {
    "id": "sds/intro-MLEs#def-power",
@@ -3479,7 +3469,7 @@
    "kind": "def",
    "title": "Power",
    "external": false,
-   "position": 56
+   "position": 55
   },
   {
    "id": "sds/intro-MLEs#def-prediction-interval",
@@ -3489,7 +3479,7 @@
    "kind": "def",
    "title": "Prediction interval",
    "external": false,
-   "position": 36
+   "position": 35
   },
   {
    "id": "sds/intro-MLEs#def-profile-loglik",
@@ -3499,7 +3489,7 @@
    "kind": "def",
    "title": "Profile log-likelihood",
    "external": false,
-   "position": 55
+   "position": 54
   },
   {
    "id": "sds/intro-MLEs#def-score",
@@ -3509,7 +3499,7 @@
    "kind": "def",
    "title": "Score function",
    "external": false,
-   "position": 11
+   "position": 10
   },
   {
    "id": "sds/intro-MLEs#def-score-equation",
@@ -3519,7 +3509,7 @@
    "kind": "def",
    "title": "Score equation",
    "external": false,
-   "position": 15
+   "position": 14
   },
   {
    "id": "sds/intro-MLEs#def-wald-ci",
@@ -3529,7 +3519,7 @@
    "kind": "def",
    "title": "Wald confidence interval",
    "external": false,
-   "position": 28
+   "position": 27
   },
   {
    "id": "sds/intro-MLEs#def-wald-statistic-q",
@@ -3539,7 +3529,7 @@
    "kind": "def",
    "title": "Wald statistic for several constraints",
    "external": false,
-   "position": 30
+   "position": 29
   },
   {
    "id": "sds/intro-MLEs#def-wald-test",
@@ -3549,7 +3539,7 @@
    "kind": "def",
    "title": "Wald test",
    "external": false,
-   "position": 29
+   "position": 28
   },
   {
    "id": "sds/intro-MLEs#lem-bernoulli-precision-deriv",
@@ -3559,7 +3549,7 @@
    "kind": "lem",
    "title": "Derivative of the Bernoulli precision",
    "external": false,
-   "position": 49
+   "position": 48
   },
   {
    "id": "sds/intro-MLEs#lem-deriv-log-density",
@@ -3569,7 +3559,7 @@
    "kind": "lem",
    "title": "Derivative of a density through its logarithm",
    "external": false,
-   "position": 21
+   "position": 20
   },
   {
    "id": "sds/intro-MLEs#lem-wilks-lrt-quadratic",
@@ -3579,7 +3569,7 @@
    "kind": "lem",
    "title": "Likelihood ratio statistic for a point null hypothesis",
    "external": false,
-   "position": 33
+   "position": 32
   },
   {
    "id": "sds/intro-MLEs#lem-wilks-std-gaussian",
@@ -3589,7 +3579,7 @@
    "kind": "lem",
    "title": "Standardizing an approximately Gaussian estimate",
    "external": false,
-   "position": 34
+   "position": 33
   },
   {
    "id": "sds/intro-MLEs#lem-wilks-taylor",
@@ -3599,7 +3589,7 @@
    "kind": "lem",
    "title": "Quadratic approximation to the log-likelihood",
    "external": false,
-   "position": 32
+   "position": 31
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-hessian-contribution",
@@ -3609,7 +3599,7 @@
    "kind": "thm",
    "title": "Hessian contribution of one binary outcome",
    "external": false,
-   "position": 48
+   "position": 47
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-hessian-nd",
@@ -3619,7 +3609,7 @@
    "kind": "thm",
    "title": "Negative definiteness of the Hessian of a binary sample",
    "external": false,
-   "position": 53
+   "position": 52
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-hessian-sum",
@@ -3629,7 +3619,7 @@
    "kind": "thm",
    "title": "Hessian of a binary sample",
    "external": false,
-   "position": 52
+   "position": 51
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-likelihood-one-group",
@@ -3639,7 +3629,7 @@
    "kind": "thm",
    "title": "Likelihood of binary outcomes with one event probability",
    "external": false,
-   "position": 40
+   "position": 39
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-loglik-contribution",
@@ -3649,7 +3639,7 @@
    "kind": "thm",
    "title": "Log-likelihood contribution of one binary outcome",
    "external": false,
-   "position": 41
+   "position": 40
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-loglik-one-group",
@@ -3659,7 +3649,7 @@
    "kind": "thm",
    "title": "Log-likelihood of binary outcomes with one event probability",
    "external": false,
-   "position": 43
+   "position": 42
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-mle",
@@ -3669,7 +3659,7 @@
    "kind": "thm",
    "title": "Maximum likelihood estimate of a binary sample",
    "external": false,
-   "position": 54
+   "position": 53
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-score",
@@ -3679,7 +3669,7 @@
    "kind": "thm",
    "title": "Score function of a Bernoulli variable",
    "external": false,
-   "position": 44
+   "position": 43
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-score-contribution",
@@ -3689,7 +3679,7 @@
    "kind": "thm",
    "title": "Score contribution of one binary outcome",
    "external": false,
-   "position": 45
+   "position": 44
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-score-equation",
@@ -3699,7 +3689,7 @@
    "kind": "thm",
    "title": "Solution of the score equation of a binary sample",
    "external": false,
-   "position": 47
+   "position": 46
   },
   {
    "id": "sds/intro-MLEs#thm-bernoulli-score-sum",
@@ -3709,7 +3699,7 @@
    "kind": "thm",
    "title": "Score function of a binary sample",
    "external": false,
-   "position": 46
+   "position": 45
   },
   {
    "id": "sds/intro-MLEs#thm-deriv-llik-iid",
@@ -3719,7 +3709,7 @@
    "kind": "thm",
    "title": "Derivative of the log-likelihood function for $\\iid$ data",
    "external": false,
-   "position": 10
+   "position": 9
   },
   {
    "id": "sds/intro-MLEs#thm-dist-mle",
@@ -3729,7 +3719,7 @@
    "kind": "thm",
    "title": "Central limit theorem for MLEs",
    "external": false,
-   "position": 27
+   "position": 26
   },
   {
    "id": "sds/intro-MLEs#thm-ds-lik-obs-lik",
@@ -3749,7 +3739,7 @@
    "kind": "thm",
    "title": "Score function of an exponential variable",
    "external": false,
-   "position": 14
+   "position": 13
   },
   {
    "id": "sds/intro-MLEs#thm-fisher-kl-curvature",
@@ -3759,7 +3749,7 @@
    "kind": "thm",
    "title": "The expected information is the curvature of the Kullback--Leibler divergence",
    "external": false,
-   "position": 26
+   "position": 25
   },
   {
    "id": "sds/intro-MLEs#thm-gauss-score",
@@ -3769,7 +3759,7 @@
    "kind": "thm",
    "title": "Score function of a Gaussian variable",
    "external": false,
-   "position": 13
+   "position": 12
   },
   {
    "id": "sds/intro-MLEs#thm-hessian-elements",
@@ -3779,7 +3769,7 @@
    "kind": "thm",
    "title": "Elements of the Hessian matrix",
    "external": false,
-   "position": 17
+   "position": 16
   },
   {
    "id": "sds/intro-MLEs#thm-hessian-score",
@@ -3789,7 +3779,7 @@
    "kind": "thm",
    "title": "Hessian is the derivative of the transposed score",
    "external": false,
-   "position": 18
+   "position": 17
   },
   {
    "id": "sds/intro-MLEs#thm-information-equality",
@@ -3799,7 +3789,7 @@
    "kind": "thm",
    "title": "Mean and variance of the score",
    "external": false,
-   "position": 24
+   "position": 23
   },
   {
    "id": "sds/intro-MLEs#thm-lik-iid",
@@ -3819,7 +3809,7 @@
    "kind": "thm",
    "title": "Log-likelihood of an independent sample",
    "external": false,
-   "position": 9
+   "position": 8
   },
   {
    "id": "sds/intro-MLEs#thm-mle-use-log",
@@ -3829,7 +3819,7 @@
    "kind": "thm",
    "title": "Maximize the log-likelihood instead of the likelihood",
    "external": false,
-   "position": 8
+   "position": 7
   },
   {
    "id": "sds/intro-MLEs#thm-pois-score",
@@ -3839,7 +3829,7 @@
    "kind": "thm",
    "title": "Score function of a Poisson variable",
    "external": false,
-   "position": 12
+   "position": 11
   },
   {
    "id": "sds/intro-MLEs#thm-score-mean-zero",
@@ -3849,7 +3839,7 @@
    "kind": "thm",
    "title": "Mean of the score",
    "external": false,
-   "position": 22
+   "position": 21
   },
   {
    "id": "sds/intro-MLEs#thm-score-second-moment",
@@ -3859,7 +3849,7 @@
    "kind": "thm",
    "title": "Second moment of the score",
    "external": false,
-   "position": 23
+   "position": 22
   },
   {
    "id": "sds/intro-MLEs#thm-wilks",
@@ -3869,7 +3859,7 @@
    "kind": "thm",
    "title": "Wilks' theorem",
    "external": false,
-   "position": 35
+   "position": 34
   },
   {
    "id": "sds/linear-regression-inference#def-coef-ci",
