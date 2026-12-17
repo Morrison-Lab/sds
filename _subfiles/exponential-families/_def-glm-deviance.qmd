@@ -6,7 +6,7 @@
 Let $\llikf{\hvcoef}$ be the maximized [log-likelihood](intro-MLEs.qmd#def-loglik) of a [GLM](#def-glm) for a set of [observations](exploratory-descriptive.qmd#def-observation),
 and let $\satllik$ be the maximized log-likelihood of the [saturated model](#def-glm-saturated-model) for the same observations and the same family,
 both evaluated at the same value of any other parameter of the family.
-The **deviance** of the GLM at its maximum likelihood estimate $\hvcoef$, also called the **residual deviance**, is
+The **deviance** of the GLM at its [maximum likelihood estimate](intro-MLEs.qmd#def-mle) $\hvcoef$, also called the **residual deviance**, is
 
 $$
 \satdeviance \eqdef 2 \devof{\satllik}{\llikf{\hvcoef}}.
