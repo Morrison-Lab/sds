@@ -16,5 +16,8 @@ with the [outcomes](@pds:def-outcome) [independent](@pds:def-indpt) given the pr
 and with any other parameter of the family shared by all $\npatterns$ values.
 
 Source: [@dobson4e, Chapter 5;
-@wikipedia_saturated_model].
+@wikipedia_saturated_model;
+@wiktionary_full;
+@wiktionary_maximal;
+@wiktionary_model].
 :::

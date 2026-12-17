@@ -3,6 +3,7 @@
 
 <!-- no-figure: the example states one model for three observations -->
 
+<!-- check-equation-runs: allow: the three data values, listed once -->
 Take three counts $\outvar_1 = 1$, $\outvar_2 = 3$, and $\outvar_3 = 4$,
 with one [predictor](@pds:def-input) whose values are $\predvar_1 = 0$, $\predvar_2 = 0$, and $\predvar_3 = 1$.
 The predictor takes $\npatterns = 2$ distinct values: $0$ and $1$.

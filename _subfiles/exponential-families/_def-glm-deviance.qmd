@@ -13,5 +13,7 @@ $$
 $$ {#eq-glm-deviance}
 
 Source: [@dobson4e, Chapter 5;
-@wikipedia_deviance_statistics].
+@wikipedia_deviance_statistics;
+@wiktionary_residual;
+@wiktionary_deviance].
 :::
