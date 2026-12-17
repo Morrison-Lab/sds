@@ -1,0 +1,16 @@
+:::{#def-link-function}
+#### Link function
+
+Let $\vpredvar$ be a vector of predictor values,
+and let an [outcome](@pds:def-outcome) $\Outvar$ have [conditional mean](@pds:def-cond-expectation) $\condE{\Outvar}{\vPredvar = \vpredvar}$ given $\vPredvar = \vpredvar$.
+A **link function** is a [differentiable](@mds:def-differentiable) function $\link$,
+with an [inverse function](@mcs:def-inverse-function) $\invlink$,
+that takes this conditional mean to a [linear combination](@lads:def-linear-combination) of the predictor values,
+with a coefficient vector $\vcoef$:
+
+$$
+\linkf{\condE{\Outvar}{\vPredvar = \vpredvar}} = \dprod{\vcoef}{\vpredvar}.
+$$ {#eq-link-function}
+
+Source: [@dobson4e, Chapter 3].
+:::

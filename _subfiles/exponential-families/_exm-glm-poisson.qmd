@@ -1,0 +1,33 @@
+:::{#exm-glm-poisson}
+#### A Poisson GLM with the log link
+
+<!-- no-figure: the example evaluates one model at one predictor vector -->
+
+Let $\Outvar$ be a count,
+and let $\vpredvar = \tp{\paren{1, \predvar}}$,
+where the leading $1$ gives the model an intercept.
+The [GLM](#def-glm) with a [Poisson](@pds:def-poisson) outcome distribution,
+which is an [exponential family](#def-exponential-family) by @exm-poisson-exponential-family,
+and the log link of @exm-link-functions says that,
+given $\vPredvar = \vpredvar$,
+$\Outvar$ has a Poisson distribution with mean $\expf{\dprod{\vcoef}{\vpredvar}}$.
+
+Take $\vcoef = \tp{\paren{0.5, 0.2}}$ and $\predvar = 3$.
+The mean count is:
+
+$$
+\begin{aligned}
+\condE{\Outvar}{\vPredvar = \vpredvar}
+&= \expf{\dprod{\vcoef}{\vpredvar}}
+&& \text{(the inverse of the log link)}\\
+&= \expf{0.5 \cdot 1 + 0.2 \cdot 3}
+&& \text{(the dot product)}\\
+&= \expf{0.5 + 0.6}
+&& \text{(multiply)}\\
+&= \expf{1.1}
+&& \text{(add)}\\
+&\approx 3.004
+&& \text{(evaluate the exponential)}
+\end{aligned}
+$$ {#eq-glm-poisson-example}
+:::

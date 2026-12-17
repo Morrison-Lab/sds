@@ -1,0 +1,51 @@
+:::{#exm-link-functions}
+#### The identity, log and logit links
+
+<!-- no-figure: the example evaluates three functions at one number -->
+
+Suppose that $\dprod{\vcoef}{\vpredvar} = 1.2$ for some vector $\vpredvar$ of predictor values.
+Each [link function](#def-link-function) below gives a different conditional mean $\condE{\Outvar}{\vPredvar = \vpredvar}$,
+found by applying its inverse $\invlink$ to $1.2$.
+
+- **Identity link.**
+  For a Gaussian outcome, whose mean can be any real number,
+  the identity link is $\linkf{\mean} = \mean$.
+  It is its own inverse,
+  so the conditional mean is $1.2$.
+
+- **Log link.**
+  For a [Poisson](@pds:def-poisson) outcome, whose mean is positive,
+  the log link is $\linkf{\mean} = \logf{\mean}$.
+  Its inverse is the [exponential function](@mds:def-exponential-function),
+  so the conditional mean is:
+
+  $$
+  \begin{aligned}
+  \invlinkf{1.2}
+  &= \expf{1.2}
+  && \text{(the exponential function inverts the logarithm)}\\
+  &\approx 3.320
+  && \text{(evaluate the exponential)}
+  \end{aligned}
+  $$ {#eq-log-link-example}
+
+- **Logit link.**
+  For a [Bernoulli](@pds:def-bernoulli) outcome, whose mean is a probability between $0$ and $1$,
+  the logit link is $\linkf{\mean} = \logitf{\mean}$.
+  Its inverse is the expit function,
+  so the conditional mean is:
+
+  $$
+  \begin{aligned}
+  \invlinkf{1.2}
+  &= \frac{1}{1 + \expf{-1.2}}
+  && \text{(the expit function inverts the logit)}\\
+  &\approx \frac{1}{1 + 0.3012}
+  && \text{(evaluate the exponential)}\\
+  &= \frac{1}{1.3012}
+  && \text{(add)}\\
+  &\approx 0.7685
+  && \text{(divide)}
+  \end{aligned}
+  $$ {#eq-logit-link-example}
+:::
