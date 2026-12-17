@@ -14,5 +14,5 @@ makes three assumptions:
 
 - the outcomes of different [observations](exploratory-descriptive.qmd#def-observation) are [independent](@pds:def-indpt) given their predictor values.
 
-Source: [@dobson4e, Chapter 3].
+Source: [@dobson4e, Chapter 3; @wiktionary_glm; @wikipedia_generalized_linear_model].
 :::

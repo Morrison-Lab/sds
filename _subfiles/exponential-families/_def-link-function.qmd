@@ -12,5 +12,5 @@ $$
 \linkf{\condE{\Outvar}{\vPredvar = \vpredvar}} = \dprod{\vcoef}{\vpredvar}.
 $$ {#eq-link-function}
 
-Source: [@dobson4e, Chapter 3].
+Source: [@dobson4e, Chapter 3; @wikipedia_link_function].
 :::
