@@ -1,7 +1,9 @@
 ::: {#def-binary}
 #### Binary random variable
 
-A **binary variable** is a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$
+<!-- local-definition-ok: a random variable whose range has two values; mds defines a variable that takes only the values 0 and 1 (Ezra kept such specializations, lds#3845) -->
+
+A **[binary variable](@mds:def-binary-variable)** is a [random variable](@pds:def-random-variable) $X$
 that has only two possible values in its [range](https://morrison-lab.github.io/pds/random-variables.html#def-range).
 The two values are usually coded as $0$ and $1$,
 so that $\rangef{X} = \{0, 1\}$.
