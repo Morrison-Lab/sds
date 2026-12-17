@@ -1,5 +1,7 @@
 :::{#def-glm-deviance}
-#### Deviance of a GLM (residual deviance)
+#### Deviance of a GLM, residual deviance
+
+<!-- local-definition-ok: the general GLM deviance relative to the saturated model; the logistic-inference deviance relative to the saturated model is its Bernoulli case and will link here (rme#1523); the Bayesian deviance in bayesian-inference is a different quantity -->
 
 Let $\llikf{\hvcoef}$ be the maximized [log-likelihood](intro-MLEs.qmd#def-loglik) of a [GLM](#def-glm) fitted to some data,
 and let $\satllik$ be the maximized log-likelihood of the [saturated model](#def-glm-saturated-model) for the same data and the same family,
@@ -9,7 +11,7 @@ also called its **residual deviance**,
 is
 
 $$
-\satdeviance \eqdef 2 \paren{\satllik - \llikf{\hvcoef}}.
+\satdeviance \eqdef 2 \devof{\satllik}{\llikf{\hvcoef}}.
 $$ {#eq-glm-deviance}
 
 Source: [@dobson4e, Chapter 5;

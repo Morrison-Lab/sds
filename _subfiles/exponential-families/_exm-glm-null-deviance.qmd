@@ -3,8 +3,10 @@
 
 <!-- no-figure: the example compares two numbers for one data set -->
 
-Take the two counts of @exm-glm-deviance, $\outvar_1 = 2$ at $\predvar_1 = 0$ and $\outvar_2 = 4$ at $\predvar_2 = 1$,
-and fit the Poisson [GLM](#def-glm) with the log link, an intercept and a slope on $\predvar$.
+Take the two counts of @exm-glm-deviance.
+The count $\outvar_1 = 2$ has predictor value $\predvar_1 = 0$.
+The count $\outvar_2 = 4$ has predictor value $\predvar_2 = 1$.
+Fit the Poisson [GLM](#def-glm) with the log link, an intercept term, and a slope on $\predvar$.
 Its [null deviance](#def-glm-null-deviance) is the deviance of the intercept-only GLM,
 which @exm-glm-deviance computes as $\nulldeviance \approx 0.680$.
 Its own [deviance](#def-glm-deviance) is $0$:
