@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 01:42:38 (PST)
+Last modified: 2026-12-17 02:01:08 (PST)
 
 This page reviews two ways to relate two continuous variables: correlation coefficients, with tests of whether they differ from zero, and simple linear regression. It uses the $t$ reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
@@ -631,9 +631,13 @@ hers |> head()
 
 > **NOTE:**
 >
-> **Definition 13 (Normal equations)** For a model fitted by least squares with parameter vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, the **normal equations** set the gradient of the [residual sum of squares](#def-rss) to zero:
+> **Definition 13 (Normal equations)**  
+>
+> For a model fitted by least squares with parameter vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, the **[normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations)** set the gradient of the [residual sum of squares](#def-rss) to zero:
 >
 > $$\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}} \text{RSS}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}.$$
+>
+> Source: Wikipedia contributors [\[11\]](#ref-wikipedia_normal_equations).
 
 > **NOTE:**
 >
@@ -1680,12 +1684,12 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 
 > **TIP:**
 >
-> Hutchinson’s [Linear Regression (pt1)](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#linear_regression) (17 min) covers fitting a linear regression by least squares, framed as machine learning [\[11\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
+> Hutchinson’s [Linear Regression (pt1)](https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/#linear_regression) (17 min) covers fitting a linear regression by least squares, framed as machine learning [\[12\]](#ref-hutchinson_wwu_ml_videos). The login for the video site is posted [on Canvas](https://wwu.instructure.com/courses/1906010/modules#module_3922392).
 
 > **NOTE:**
 >
 > - Hogg et al. [\[3, Sec. 6.5\]](#ref-hoggtanis2015), pp. 277–284 covers a simple regression problem.
-> - Casella and Berger [\[12, Sec. 11.3\]](#ref-CaseBerg01), pp. 539–562 covers simple linear regression.
+> - Casella and Berger [\[13, Sec. 11.3\]](#ref-CaseBerg01), pp. 539–562 covers simple linear regression.
 > - Rice [\[4, Sec. 14.2.1\]](#ref-rice2007mathematical), pp. 547–549 covers slope and intercept properties.
 
 ## 3.3 The design matrix and the hat matrix
@@ -1707,7 +1711,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 >
 > The entries can be [covariates](model-validation.llms.md#def-covariate), a $1$ for the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), $0/1$ [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) for categories, or [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of covariates, such as $x^2$.
 >
-> Source: Wikipedia contributors [\[13\]](#ref-wikipedia_design_matrix); Dobson and Barnett [\[14, Sec. 2.4\]](#ref-dobson4e).
+> Source: Wikipedia contributors [\[14\]](#ref-wikipedia_design_matrix); Dobson and Barnett [\[15, Sec. 2.4\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -1763,7 +1767,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 >
 > When the design matrix is clear from context, $\mathbf{H}$ denotes ${\mathbf{H}}_{\mathbf{X}}$.
 >
-> Source: Wikipedia contributors [\[15\]](#ref-wikipedia_projection_matrix).
+> Source: Wikipedia contributors [\[16\]](#ref-wikipedia_projection_matrix).
 
 > **NOTE:**
 >
@@ -1902,7 +1906,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 >
 > $$\text{TSS} \stackrel{\text{def}}{=}\sum_{i=1}^n(y_i- {\bar{y}})^2.$$
 >
-> Source: Wikipedia contributors [\[16\]](#ref-wikipedia_total_sum_of_squares).
+> Source: Wikipedia contributors [\[17\]](#ref-wikipedia_total_sum_of_squares).
 
 > **NOTE:**
 >
@@ -1924,7 +1928,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 >
 > $$R^2 \stackrel{\text{def}}{=}1 - \frac{\text{RSS}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}})}{\text{TSS}}.$$
 >
-> Source: Wikipedia contributors [\[17\]](#ref-wikipedia_coefficient_of_determination).
+> Source: Wikipedia contributors [\[18\]](#ref-wikipedia_coefficient_of_determination).
 
 > **NOTE:**
 >
@@ -2121,7 +2125,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 >
 > Its [p-value](inference.llms.md#def-p-value) is $\Pr(F^* \ge F)$, where $F^*$ has the $F_{q,\, n-p-1}$ distribution ([F-distribution](inference.llms.md#def-f-dist)).
 >
-> Source: Vittinghoff et al. [\[1, Sec. 4.3\]](#ref-vittinghoff2e) and Dobson and Barnett [\[14, Sec. 6.3\]](#ref-dobson4e).
+> Source: Vittinghoff et al. [\[1, Sec. 4.3\]](#ref-vittinghoff2e) and Dobson and Barnett [\[15, Sec. 6.3\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -2260,29 +2264,33 @@ Wikipedia contributors, “Ordinary least squares — Wikipedia, the free encycl
 
 \[11\]
 
-B. Hutchinson, “DATA 471/571 (machine learning) and CSCI 481/581 (deep learning) video lectures.” Western Washington University. Accessed: Sep. 28, 2026. \[Online\]. Available: <https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/>
+Wikipedia contributors, “Normal equations — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Normal_equations>
 
 \[12\]
 
-G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
+B. Hutchinson, “DATA 471/571 (machine learning) and CSCI 481/581 (deep learning) video lectures.” Western Washington University. Accessed: Sep. 28, 2026. \[Online\]. Available: <https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/data371/>
 
 \[13\]
 
-Wikipedia contributors, “Design matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Design_matrix>
+G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
 
 \[14\]
 
-A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
+Wikipedia contributors, “Design matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Design_matrix>
 
 \[15\]
 
-Wikipedia contributors, “Projection matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Projection_matrix>
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
 
 \[16\]
 
-Wikipedia contributors, “Total sum of squares — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Total_sum_of_squares>
+Wikipedia contributors, “Projection matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Projection_matrix>
 
 \[17\]
+
+Wikipedia contributors, “Total sum of squares — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Total_sum_of_squares>
+
+\[18\]
 
 Wikipedia contributors, “Coefficient of determination — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Coefficient_of_determination>
 
