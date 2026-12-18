@@ -2,7 +2,8 @@
 
 #### Saturated model (full model, maximal model)
 
-The **saturated model** (also called the **full model** or **maximal model** [@dobson4e, Section 5.5]) for binary outcomes gives each pattern its own free event [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
+<!-- local-definition-ok: the binary-outcome case, with event probabilities as the free means, of the general GLM saturated model (rme#1523) -->
+The **[saturated model](exponential-families.qmd#def-glm-saturated-model)** (also called the **full model** or **maximal model** [@dobson4e, Section 5.5]) for binary [outcomes](@pds:def-outcome) gives each pattern its own free event [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability): <!-- check-term-links: allow: "event probability" is the probability that the outcome is 1, not a set of outcomes -->
 
 $$
 \Prf{\Outvar_\iobs = 1 \mid \vpredvar_\iobs = \vpredvar^{(k)}} = \prob_k,
