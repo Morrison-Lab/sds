@@ -2,6 +2,7 @@
 
 #### Null deviance
 
+<!-- local-definition-ok: minus twice the null log-likelihood, not measured from the saturated model as the general GLM null deviance is (rme#1523) -->
 The **null deviance** is the [deviance](#def-deviance) of the model with an intercept and no other predictors:
 
 $$
@@ -9,5 +10,7 @@ $$
 $$ {#eq-null-deviance}
 
 where $\bar\outvar$ is the fraction of labels equal to $1$.
+A different quantity, the [null deviance of a GLM](exponential-families.qmd#def-glm-null-deviance),
+measures the same null model from the [saturated model](exponential-families.qmd#def-glm-saturated-model).
 
 :::

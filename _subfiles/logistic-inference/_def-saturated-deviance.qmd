@@ -2,7 +2,8 @@
 
 #### Deviance relative to the saturated model
 
-The **deviance relative to the saturated model** of a fitted model is twice the amount by which its maximized log-likelihood $\llikf{\hvcoef}$ falls short of the maximized log-likelihood $\satllik$ of the [saturated model](#def-saturated-model):
+<!-- local-definition-ok: the logistic-regression case of the general GLM deviance, kept with its name for this page (rme#1523) -->
+The **deviance relative to the saturated model** of a fitted logistic regression, which is its [GLM deviance](exponential-families.qmd#def-glm-deviance), is twice the amount by which its maximized log-likelihood $\llikf{\hvcoef}$ falls short of the maximized log-likelihood $\satllik$ of the [saturated model](#def-saturated-model):
 
 $$
 \satdeviance = 2 \paren{\satllik - \llikf{\hvcoef}}.
