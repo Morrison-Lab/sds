@@ -1,0 +1,23 @@
+:::{#def-glm-saturated-model}
+#### Saturated model of a GLM, full model, maximal model
+
+<!-- local-definition-ok: the general GLM saturated model; the logistic-inference saturated model is its Bernoulli case and will link here (rme#1523) -->
+
+Let $\iterpoint{\vpredvar}{1}, \dots, \iterpoint{\vpredvar}{\npatterns}$ be the distinct values of the [predictor](@pds:def-input) [vector](@lads:def-column-vector) among the [observations](exploratory-descriptive.qmd#def-observation),
+and fix an [exponential family](#def-exponential-family).
+The **saturated model** for those observations and that family,
+also called the **full model** or **maximal model**,
+gives each distinct value its own free [conditional mean](@pds:def-cond-expectation):
+
+<!-- check-literal-math-letters: allow -->
+$$\condE{\Outvar}{\vPredvar = \iterpoint{\vpredvar}{k}} \eqdef \mean_k, \qquad k = 1, \dots, \npatterns,$$ {#eq-glm-saturated-model}
+
+with the [outcomes](@pds:def-outcome) [independent](@pds:def-indpt) given the predictors,
+and with any other parameter of the family shared by all $\npatterns$ values.
+
+Source: [@dobson4e, Chapter 5;
+@wikipedia_saturated_model;
+@wiktionary_full;
+@wiktionary_maximal;
+@wiktionary_model].
+:::
