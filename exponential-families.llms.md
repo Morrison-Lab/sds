@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 10:26:10 (PST)
+Last modified: 2026-12-17 16:40:43 (PST)
 
 Many of the distributions in this course, such as the [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) and [Normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) distributions, share one algebraic form for their [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) or [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf). Distributions with that form are called an [exponential family](#def-exponential-family), and they share properties that make estimation easier. This page defines the form and its [natural parameter](#def-natural-parameter), and checks the form for the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) on data.
 
@@ -881,17 +881,92 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 >
 > The difference is $25 - 21 = 4$. The same one-unit difference in $x_1$ raises $\eta$ by $2$ at $x_2 = 0$ and by $4$ at $x_2 = 4$, so the model has an [interaction](#def-interaction) between $x_1$ and $x_2$.
 
+> **NOTE:**
+>
+> **Definition 7 (Saturated model of a GLM, full model, maximal model)**  
+>
+> Let ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(1)}}, \dots, {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(K)}}$ be the distinct values of the [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) among the [observations](exploratory-descriptive.llms.md#def-observation), and fix an [exponential family](#def-exponential-family). The **saturated model** for those observations and that family, also called the **full model** or **maximal model**, gives each distinct value its own free [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation):
+>
+> $${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(k)}}\right]\mathclose{}}} \stackrel{\text{def}}{=}\mu_k, \qquad k = 1, \dots, K, \tag{10}$$
+>
+> with the [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) given the predictors, and with any other parameter of the family shared by all $K$ values.
+>
+> Source: [\[2, Ch. 5\]](#ref-dobson4e), [\[11\]](#ref-wikipedia_saturated_model), [\[12\]](#ref-wiktionary_full), [\[13\]](#ref-wiktionary_maximal), [\[14\]](#ref-wiktionary_model).
+
+> **NOTE:**
+>
+> **Example 13 (A saturated Poisson model with two patterns)**  
+>
+> Take three counts $y_1 = 1$, $y_2 = 3$, and $y_3 = 4$, with one [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-input) whose values are $x_1 = 0$, $x_2 = 0$, and $x_3 = 1$. The predictor takes $K= 2$ distinct values: $0$ and $1$. The [saturated model](#def-glm-saturated-model) for the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) family says that $Y_1$ and $Y_2$ have a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with mean $\mu_1$, that $Y_3$ has a Poisson distribution with mean $\mu_2$, and that the three counts are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). It has one free parameter for each distinct predictor value: $\mu_1$ and $\mu_2$.
+
+> **NOTE:**
+>
+> **Definition 8 (Deviance of a GLM, residual deviance)**  
+>
+> Let ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ be the maximized [log-likelihood](intro-MLEs.llms.md#def-loglik) of a [GLM](#def-glm) for a set of [observations](exploratory-descriptive.llms.md#def-observation), and let $\ell_{\mathrm{sat}}$ be the maximized log-likelihood of the [saturated model](#def-glm-saturated-model) for the same observations and the same family, both evaluated at the same value of any other parameter of the family. The **deviance** of the GLM at its [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, also called the **residual deviance**, is
+>
+> $$\operatorname{dev}_{\mathrm{sat}}\stackrel{\text{def}}{=}2 {\mathopen{}\left(\ell_{\mathrm{sat}} - {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}.
+> \tag{11}$$
+>
+> Source: [\[2, Ch. 5\]](#ref-dobson4e), [\[15\]](#ref-wikipedia_deviance_statistics), [\[16\]](#ref-wiktionary_residual), [\[17\]](#ref-wiktionary_deviance).
+
+> **NOTE:**
+>
+> **Example 14 (The deviance of an intercept-only Poisson GLM)**  
+>
+> Take two counts $y_1 = 2$ and $y_2 = 4$, with [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-input) values $x_1 = 0$ and $x_2 = 1$. Fit the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [GLM](#def-glm) with the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) link and an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) only. Its two counts share one mean, whose [maximum likelihood estimate is the sample mean](intro-MLEs.llms.md#exm-dist-mle-poisson), $\mathopen{}\left(2 + 4\right)\mathclose{}/2 = 3$. The predictor takes two distinct values, so the [saturated model](#def-glm-saturated-model) gives each count its own mean, whose maximum likelihood estimate is that count.
+>
+> A Poisson count $y$ with mean $\mu$ contributes $y{\ln\mathopen{}\left(\mu\right)\mathclose{}} - \mu- {\ln\mathopen{}\left(y!\right)\mathclose{}}$ to the [log-likelihood](intro-MLEs.llms.md#def-loglik). The ${\ln\mathopen{}\left(y!\right)\mathclose{}}$ terms are the same in both models, so they cancel in the [deviance](#def-glm-deviance):
+>
+> $$\begin{aligned}
+> \operatorname{dev}_{\mathrm{sat}}
+> &= 2 {\mathopen{}\left(\ell_{\mathrm{sat}} - {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}
+> && \text{(definition of the deviance)}\\
+> &= 2 \mathopen{}\left(\mathopen{}\left\{2 {\ln\mathopen{}\left(2\right)\mathclose{}} - 2 + 4 {\ln\mathopen{}\left(4\right)\mathclose{}} - 4\right\}\mathclose{} - \mathopen{}\left\{2 {\ln\mathopen{}\left(3\right)\mathclose{}} - 3 + 4 {\ln\mathopen{}\left(3\right)\mathclose{}} - 3\right\}\mathclose{}\right)\mathclose{}
+> && \text{(the two log-likelihoods, without the } {\ln\mathopen{}\left(y!\right)\mathclose{}} \text{ terms)}\\
+> &= 2 \mathopen{}\left(2 {\ln\mathopen{}\left(2\right)\mathclose{}} - 2 {\ln\mathopen{}\left(3\right)\mathclose{}} + 4 {\ln\mathopen{}\left(4\right)\mathclose{}} - 4 {\ln\mathopen{}\left(3\right)\mathclose{}} - 6 + 6\right)\mathclose{}
+> && \text{(remove the braces)}\\
+> &= 2 \mathopen{}\left(2 {\ln\mathopen{}\left(2\right)\mathclose{}} - 2 {\ln\mathopen{}\left(3\right)\mathclose{}} + 4 {\ln\mathopen{}\left(4\right)\mathclose{}} - 4 {\ln\mathopen{}\left(3\right)\mathclose{}}\right)\mathclose{}
+> && \text{(} {-6} + 6 = 0 \text{)}\\
+> &= 2 \mathopen{}\left(2 {\ln\mathopen{}\left(2/3\right)\mathclose{}} + 4 {\ln\mathopen{}\left(4/3\right)\mathclose{}}\right)\mathclose{}
+> && \text{(difference of logarithms)}\\
+> &\approx 2 \mathopen{}\left(-0.8109 + 1.1507\right)\mathclose{}
+> && \text{(evaluate the logarithms)}\\
+> &\approx 0.680.
+> && \text{(add and double)}
+> \end{aligned}
+> \tag{12}$$
+
+> **NOTE:**
+>
+> **Definition 9 (Null deviance of a GLM)**  
+>
+> Let $\ell_0$ be the maximized [log-likelihood](intro-MLEs.llms.md#def-loglik) of the [GLM](#def-glm) with the same family and [link function](#def-link-function) whose only [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-input) is an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term). The **null deviance** of a GLM is the [deviance](#def-glm-deviance) of that intercept-only GLM:
+>
+> $$\operatorname{dev}_0\stackrel{\text{def}}{=}2 {\mathopen{}\left(\ell_{\mathrm{sat}} - \ell_0\right)\mathclose{}}.
+> \tag{13}$$
+>
+> Source: [\[2, Ch. 5\]](#ref-dobson4e), [\[15\]](#ref-wikipedia_deviance_statistics).
+
+> **NOTE:**
+>
+> **Example 15 (The null deviance of a Poisson GLM with one slope)**  
+>
+> Take the two counts of [Example 14](#exm-glm-deviance). The count $y_1 = 2$ has [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-input) value $x_1 = 0$. The count $y_2 = 4$ has predictor value $x_2 = 1$. Fit the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [GLM](#def-glm) with the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) link, an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and a [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) on $x$. Its [null deviance](#def-glm-null-deviance) is the [deviance](#def-glm-deviance) of the intercept-only GLM, which [Example 14](#exm-glm-deviance) computes as $\operatorname{dev}_0\approx 0.680$.
+>
+> Its own deviance is $0$. The [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\mathopen{}\left({\ln\mathopen{}\left(2\right)\mathclose{}}, {\ln\mathopen{}\left(2\right)\mathclose{}}\right)\mathclose{}$ give the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\operatorname{exp}\mathopen{}\left\{{\ln\mathopen{}\left(2\right)\mathclose{}}\right\}\mathclose{}} = 2$ and ${\operatorname{exp}\mathopen{}\left\{{\ln\mathopen{}\left(2\right)\mathclose{}} + {\ln\mathopen{}\left(2\right)\mathclose{}}\right\}\mathclose{}} = 4$. The means $2$ and $4$ are the [saturated model](#def-glm-saturated-model)’s [estimates](estimation.llms.md#def-estimate). The GLM is a special case of the saturated model, so its maximized [log-likelihood](intro-MLEs.llms.md#def-loglik) cannot be larger than the saturated model’s. So adding the slope takes the deviance from about $0.680$ down to $0$.
+
 # 5 The canonical link function
 
 > **NOTE:**
 >
-> **Definition 7 (Canonical link function)** Let $X$ have a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) in an [exponential family](#def-exponential-family) with [natural parameter](#def-natural-parameter) $\eta$, [statistic](sufficiency.llms.md#def-statistic) ${T\mathopen{}\left(x\right)\mathclose{}} = x$, and log-partition function $A$. By [Theorem 1](#thm-log-partition-mean), the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $X$ is $\mu= \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}$. The **canonical link function** is the function that takes the mean to the natural parameter, the [inverse function](https://morrison-lab.github.io/mcs/functions.html#def-inverse-function) of that [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative):
+> **Definition 10 (Canonical link function)** Let $X$ have a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) in an [exponential family](#def-exponential-family) with [natural parameter](#def-natural-parameter) $\eta$, [statistic](sufficiency.llms.md#def-statistic) ${T\mathopen{}\left(x\right)\mathclose{}} = x$, and log-partition function $A$. By [Theorem 1](#thm-log-partition-mean), the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $X$ is $\mu= \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}$. The **canonical link function** is the function that takes the mean to the natural parameter, the [inverse function](https://morrison-lab.github.io/mcs/functions.html#def-inverse-function) of that [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative):
 >
 > $$\eta= {\mathopen{}\left(\frac{d A}{d \eta}\right)\mathclose{}}^{-1}\mathopen{}\left(\mu\right)\mathclose{}.$$
 
 > **NOTE:**
 >
-> **Example 13 (The canonical links of the Poisson and Bernoulli distributions)**  
+> **Example 16 (The canonical links of the Poisson and Bernoulli distributions)**  
 >
 > In each case, [Theorem 1](#thm-log-partition-mean) says the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the log-partition function, so we differentiate it and then solve for $\eta$:
 >
@@ -950,7 +1025,10 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 - [Definition 4 (Generalized linear model, GLM)](#def-glm)
 - [Definition 5 (Interaction term, product term)](#def-interaction-term)
 - [Definition 6 (Interaction)](#def-interaction)
-- [Definition 7 (Canonical link function)](#def-canonical-link)
+- [Definition 7 (Saturated model of a GLM, full model, maximal model)](#def-glm-saturated-model)
+- [Definition 8 (Deviance of a GLM, residual deviance)](#def-glm-deviance)
+- [Definition 9 (Null deviance of a GLM)](#def-glm-null-deviance)
+- [Definition 10 (Canonical link function)](#def-canonical-link)
 
 # References
 
@@ -993,5 +1071,33 @@ Wikipedia contributors, “Product term — Wikipedia, the free encyclopedia.”
 \[10\]
 
 Wiktionary contributors, “Interaction — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/interaction>
+
+\[11\]
+
+Wikipedia contributors, “Saturated model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Saturated_model>
+
+\[12\]
+
+Wiktionary contributors, “Full — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/full>
+
+\[13\]
+
+Wiktionary contributors, “Maximal — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/maximal>
+
+\[14\]
+
+Wiktionary contributors, “Model — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/model>
+
+\[15\]
+
+Wikipedia contributors, “Deviance (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Deviance_%28statistics%29>
+
+\[16\]
+
+Wiktionary contributors, “Residual — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/residual>
+
+\[17\]
+
+Wiktionary contributors, “Deviance — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/deviance>
 
 Back to top

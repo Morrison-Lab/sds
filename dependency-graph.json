@@ -3059,7 +3059,7 @@
    "kind": "def",
    "title": "Canonical link function",
    "external": false,
-   "position": 9
+   "position": 12
   },
   {
    "id": "sds/exponential-families#def-exponential-family",
@@ -3080,6 +3080,36 @@
    "title": "Generalized linear model, GLM",
    "external": false,
    "position": 6
+  },
+  {
+   "id": "sds/exponential-families#def-glm-deviance",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "def-glm-deviance",
+   "kind": "def",
+   "title": "Deviance of a GLM, residual deviance",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "sds/exponential-families#def-glm-null-deviance",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "def-glm-null-deviance",
+   "kind": "def",
+   "title": "Null deviance of a GLM",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "sds/exponential-families#def-glm-saturated-model",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "def-glm-saturated-model",
+   "kind": "def",
+   "title": "Saturated model of a GLM, full model, maximal model",
+   "external": false,
+   "position": 9
   },
   {
    "id": "sds/exponential-families#def-interaction",
@@ -7290,6 +7320,50 @@
   [
    "sds/exponential-families#def-glm",
    "sds/exponential-families#def-link-function"
+  ],
+  [
+   "sds/exponential-families#def-glm-deviance",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/exponential-families#def-glm-deviance",
+   "sds/exponential-families#def-glm"
+  ],
+  [
+   "sds/exponential-families#def-glm-deviance",
+   "sds/exponential-families#def-glm-saturated-model"
+  ],
+  [
+   "sds/exponential-families#def-glm-deviance",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "sds/exponential-families#def-glm-deviance",
+   "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "sds/exponential-families#def-glm-null-deviance",
+   "sds/exponential-families#def-glm"
+  ],
+  [
+   "sds/exponential-families#def-glm-null-deviance",
+   "sds/exponential-families#def-glm-deviance"
+  ],
+  [
+   "sds/exponential-families#def-glm-null-deviance",
+   "sds/exponential-families#def-link-function"
+  ],
+  [
+   "sds/exponential-families#def-glm-null-deviance",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "sds/exponential-families#def-glm-saturated-model",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/exponential-families#def-glm-saturated-model",
+   "sds/exponential-families#def-exponential-family"
   ],
   [
    "sds/exponential-families#def-interaction",
