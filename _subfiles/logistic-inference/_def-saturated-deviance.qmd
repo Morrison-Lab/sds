@@ -12,4 +12,6 @@ $$
 \satdeviance = 2 \paren{\satllik - \llikf{\hvcoef}}.
 $$ {#eq-saturated-deviance}
 
+Source: @wikipedia_deviance_statistics.
+
 :::

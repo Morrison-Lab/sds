@@ -13,4 +13,6 @@ where $\bar\outvar$ is the fraction of labels equal to $1$.
 A different quantity, the [null deviance of a GLM](exponential-families.qmd#def-glm-null-deviance),
 measures the same null model from the [saturated model](exponential-families.qmd#def-glm-saturated-model).
 
+Source: @wikipedia_deviance_statistics.
+
 :::
