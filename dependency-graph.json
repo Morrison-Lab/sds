@@ -8087,6 +8087,14 @@
   ],
   [
    "sds/logistic-inference#def-null-deviance",
+   "sds/exponential-families#def-glm-null-deviance"
+  ],
+  [
+   "sds/logistic-inference#def-null-deviance",
+   "sds/exponential-families#def-glm-saturated-model"
+  ],
+  [
+   "sds/logistic-inference#def-null-deviance",
    "sds/logistic-inference#def-deviance"
   ],
   [
@@ -8119,11 +8127,31 @@
   ],
   [
    "sds/logistic-inference#def-saturated-deviance",
+   "sds/exponential-families#def-glm-deviance"
+  ],
+  [
+   "sds/logistic-inference#def-saturated-deviance",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "sds/logistic-inference#def-saturated-deviance",
+   "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "sds/logistic-inference#def-saturated-deviance",
+   "sds/logistic-inference#def-logistic-regression"
+  ],
+  [
+   "sds/logistic-inference#def-saturated-deviance",
    "sds/logistic-inference#def-saturated-model"
   ],
   [
    "sds/logistic-inference#def-saturated-model",
    "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/logistic-inference#def-saturated-model",
+   "sds/exponential-families#def-glm-saturated-model"
   ],
   [
    "sds/logistic-inference#lem-logistic-log-odds",

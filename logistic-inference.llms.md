@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 16:40:43 (PST)
+Last modified: 2026-12-17 18:34:49 (PST)
 
 # 1 Introduction
 
@@ -433,12 +433,16 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> **Definition 5 (Null deviance)** The **null deviance** is the [deviance](#def-deviance) of the model with an intercept and no other predictors:
+> **Definition 5 (Null deviance)**  
+>
+> The **null deviance** is the [deviance](#def-deviance) of the model with an intercept and no other predictors:
 >
 > $$\operatorname{dev}_0= -2 n \mathopen{}\left\{\bar y\ln \bar y+ \mathopen{}\left(1 - \bar y\right)\mathclose{} {\ln\mathopen{}\left(1 - \bar y\right)\mathclose{}}\right\}\mathclose{},
 > \tag{4}$$
 >
-> where $\bar y$ is the fraction of labels equal to $1$.
+> where $\bar y$ is the fraction of labels equal to $1$. A different quantity, the [null deviance of a GLM](exponential-families.llms.md#def-glm-null-deviance), measures the same null model from the [saturated model](exponential-families.llms.md#def-glm-saturated-model).
+>
+> Source: [\[7\]](#ref-wiktionary_null), [\[8\]](#ref-wiktionary_deviance).
 
 > **NOTE:**
 >
@@ -516,7 +520,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> Dobson and Barnett [\[7, Sec. 5.5\]](#ref-dobson4e) introduces both terms: observations that share a combination of factor levels and the same values of any continuous predictors have the same covariate pattern, and are called replicates.
+> Dobson and Barnett [\[9, Sec. 5.5\]](#ref-dobson4e) introduces both terms: observations that share a combination of factor levels and the same values of any continuous predictors have the same covariate pattern, and are called replicates.
 
 > **NOTE:**
 >
@@ -528,7 +532,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> **Example 12 (Covariate patterns in the low-birth-weight data)** The `birthwt` data record whether each of 189 babies had low birth weight (`low = 1`, under 2.5 kg), along with the mother’s smoking status and race, among other predictors [\[8\]](#ref-hosmer1989applied). Take `smoke` (0 or 1) and `race` (1, 2 or 3) as the predictors. Counting the distinct pairs, and the babies and low-weight births at each, gives one row per [covariate pattern](#def-covariate-pattern).
+> **Example 12 (Covariate patterns in the low-birth-weight data)** The `birthwt` data record whether each of 189 babies had low birth weight (`low = 1`, under 2.5 kg), along with the mother’s smoking status and race, among other predictors [\[10\]](#ref-hosmer1989applied). Take `smoke` (0 or 1) and `race` (1, 2 or 3) as the predictors. Counting the distinct pairs, and the babies and low-weight births at each, gives one row per [covariate pattern](#def-covariate-pattern).
 >
 > ``` downlit
 > bw <- read.csv("data/birthwt.csv")
@@ -548,7 +552,9 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> **Definition 9 (Saturated model (full model, maximal model))** The **saturated model** (also called the **full model** or **maximal model** [\[7, Sec. 5.5\]](#ref-dobson4e)) for binary outcomes gives each pattern its own free event [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
+> **Definition 9 (Saturated model (full model, maximal model))**  
+>
+> The **[saturated model](exponential-families.llms.md#def-glm-saturated-model)** (also called the **full model** or **maximal model** [\[9, Sec. 5.5\]](#ref-dobson4e)) for binary [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) gives each pattern its own free event [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
 >
 > $${\Pr\mathopen{}\left(Y_i= 1 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(k)}\right)\mathclose{}} = \pi_k,
 > \qquad k = 1, \dots, K,
@@ -556,11 +562,11 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 >
 > with the outcomes independent given the predictors.
 >
-> Source: Wikipedia contributors [\[9\]](#ref-wikipedia_saturated_model).
+> Source: Wikipedia contributors [\[11\]](#ref-wikipedia_saturated_model).
 
 > **NOTE:**
 >
-> Dobson and Barnett [\[7, Sec. 5.5\]](#ref-dobson4e) defines the saturated model as the model with the maximum number of parameters that can be estimated, one per distinct covariate pattern, and says it is also called a maximal or full model. In model selection, “full model” often means something else: the model with every candidate predictor [\[7, Sec. 6.3\]](#ref-dobson4e). That model is generally smaller than the saturated model.
+> Dobson and Barnett [\[9, Sec. 5.5\]](#ref-dobson4e) defines the saturated model as the model with the maximum number of parameters that can be estimated, one per distinct covariate pattern, and says it is also called a maximal or full model. In model selection, “full model” often means something else: the model with every candidate predictor [\[9, Sec. 6.3\]](#ref-dobson4e). That model is generally smaller than the saturated model.
 
 > **NOTE:**
 >
@@ -574,10 +580,14 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> **Definition 10 (Deviance relative to the saturated model)** The **deviance relative to the saturated model** of a fitted model is twice the amount by which its maximized log-likelihood ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ falls short of the maximized log-likelihood $\ell_{\mathrm{sat}}$ of the [saturated model](#def-saturated-model):
+> **Definition 10 (Deviance relative to the saturated model)**  
+>
+> The **deviance relative to the saturated model** of a [logistic regression](#def-logistic-regression) at its [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is its [GLM deviance](exponential-families.llms.md#def-glm-deviance): twice the amount by which its maximized [log-likelihood](intro-MLEs.llms.md#def-loglik) ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ falls short of the maximized log-likelihood $\ell_{\mathrm{sat}}$ of the [saturated model](#def-saturated-model):
 >
 > $$\operatorname{dev}_{\mathrm{sat}}= 2 \mathopen{}\left(\ell_{\mathrm{sat}}- {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}.
 > \tag{6}$$
+>
+> Source: [\[4\]](#ref-wikipedia_deviance_statistics), [\[8\]](#ref-wiktionary_deviance), [\[11\]](#ref-wikipedia_saturated_model), [\[12\]](#ref-wiktionary_relative).
 
 > **NOTE:**
 >
@@ -596,7 +606,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> Dobson and Barnett [\[7, Sec. 5.6.1\]](#ref-dobson4e) derives the deviance of a binomial model relative to the saturated model, and Section 7.5 writes it in the form of [Equation 7](#eq-saturated-deviance-grouped). Section 7.5 also notes that when every observation has its own covariate pattern, so each count is $0$ or $1$, this deviance is not a useful measure of fit.
+> Dobson and Barnett [\[9, Sec. 5.6.1\]](#ref-dobson4e) derives the deviance of a binomial model relative to the saturated model, and Section 7.5 writes it in the form of [Equation 7](#eq-saturated-deviance-grouped). Section 7.5 also notes that when every observation has its own covariate pattern, so each count is $0$ or $1$, this deviance is not a useful measure of fit.
 
 > **NOTE:**
 >
@@ -683,7 +693,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> *Proof*. The log-likelihood has score ${X}^{\top} \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}$, and its [Hessian](intro-MLEs.llms.md#def-hessian) is $-{X}^{\top} W X$, which does not involve the outcomes. The [observed information](intro-MLEs.llms.md#def-oinf) and [expected information](intro-MLEs.llms.md#def-einf) are therefore both ${X}^{\top} W X$. The claim is the Gaussian approximation of the [central limit theorem for MLEs](intro-MLEs.llms.md#thm-dist-mle), with this information in place of the inverse covariance. The result is stated for logistic regression by Hastie et al. [\[6, Sec. 4.4.3\]](#ref-hastie2009elements). For independent but non-identically distributed outcomes it holds under conditions on the predictors that Fahrmeir and Kaufmann [\[10\]](#ref-fahrmeir1985consistency) give.
+> *Proof*. The log-likelihood has score ${X}^{\top} \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}$, and its [Hessian](intro-MLEs.llms.md#def-hessian) is $-{X}^{\top} W X$, which does not involve the outcomes. The [observed information](intro-MLEs.llms.md#def-oinf) and [expected information](intro-MLEs.llms.md#def-einf) are therefore both ${X}^{\top} W X$. The claim is the Gaussian approximation of the [central limit theorem for MLEs](intro-MLEs.llms.md#thm-dist-mle), with this information in place of the inverse covariance. The result is stated for logistic regression by Hastie et al. [\[6, Sec. 4.4.3\]](#ref-hastie2009elements). For independent but non-identically distributed outcomes it holds under conditions on the predictors that Fahrmeir and Kaufmann [\[13\]](#ref-fahrmeir1985consistency) give.
 
 > **NOTE:**
 >
@@ -737,8 +747,8 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 # 7 Further reading
 
 - [Hua Zhou](https://hua-zhou.github.io/)’s [course page for “UCLA Biostat 257 - Statistical Computing” (2025 Spring)](https://ucla-biostat-257.github.io/2025spring/) has lectures on fitting generalized linear models and on quasi-Newton optimization. Its source is [on GitHub](https://github.com/ucla-biostat-257/2025spring) under the MIT License.
-- David Rocke’s EPI 204 lecture [*Logistic Regression and Likelihood*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-01.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2%20Logistic%20Regression%20and%20Likelihood.pdf)) fits [logistic regression](#def-logistic-regression) by [maximum likelihood](intro-MLEs.llms.md#def-mle) and compares models by [deviance](#def-deviance) and [AIC](model-validation.llms.md#def-aic) [\[11\]](#ref-rocke2021epi204).
-- Josh Starmer’s StatQuest video [*Logistic Regression Details Pt 2: Maximum Likelihood*](https://www.youtube.com/watch?v=BfKanl1aSG0) shows how [maximum likelihood estimation](intro-MLEs.llms.md#def-mle) fits a logistic regression curve [\[12\]](#ref-starmer2018logistic).
+- David Rocke’s EPI 204 lecture [*Logistic Regression and Likelihood*](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2021-04-01.mp4) ([slides](https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-2%20Logistic%20Regression%20and%20Likelihood.pdf)) fits [logistic regression](#def-logistic-regression) by [maximum likelihood](intro-MLEs.llms.md#def-mle) and compares models by [deviance](#def-deviance) and [AIC](model-validation.llms.md#def-aic) [\[14\]](#ref-rocke2021epi204).
+- Josh Starmer’s StatQuest video [*Logistic Regression Details Pt 2: Maximum Likelihood*](https://www.youtube.com/watch?v=BfKanl1aSG0) shows how [maximum likelihood estimation](intro-MLEs.llms.md#def-mle) fits a logistic regression curve [\[15\]](#ref-starmer2018logistic).
 
 # Definitions on this page
 
@@ -781,25 +791,37 @@ T. Hastie, R. Tibshirani, and J. Friedman, *The elements of statistical learning
 
 \[7\]
 
-A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
+Wiktionary contributors, “Null — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/null>
 
 \[8\]
 
-D. W. Hosmer and S. Lemeshow, *Applied logistic regression*. New York: Wiley, 1989.
+Wiktionary contributors, “Deviance — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/deviance>
 
 \[9\]
 
-Wikipedia contributors, “Saturated model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Saturated_model>
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
 
 \[10\]
 
-L. Fahrmeir and H. Kaufmann, “Consistency and asymptotic normality of the maximum likelihood estimator in generalized linear models,” *The Annals of Statistics*, vol. 13, no. 1, pp. 342–368, 1985, doi: [10.1214/aos/1176346597](https://doi.org/10.1214/aos/1176346597).
+D. W. Hosmer and S. Lemeshow, *Applied logistic regression*. New York: Wiley, 1989.
 
 \[11\]
 
-D. M. Rocke, “EPI 204 lecture notes, Spring 2021.” University of California, Davis, 2021. Available: <https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html>
+Wikipedia contributors, “Saturated model — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Saturated_model>
 
 \[12\]
+
+Wiktionary contributors, “Relative — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/relative>
+
+\[13\]
+
+L. Fahrmeir and H. Kaufmann, “Consistency and asymptotic normality of the maximum likelihood estimator in generalized linear models,” *The Annals of Statistics*, vol. 13, no. 1, pp. 342–368, 1985, doi: [10.1214/aos/1176346597](https://doi.org/10.1214/aos/1176346597).
+
+\[14\]
+
+D. M. Rocke, “EPI 204 lecture notes, Spring 2021.” University of California, Davis, 2021. Available: <https://dmrocke.ucdavis.edu/Class/EPI204-Spring-2021/EPI204-Spring-2021.html>
+
+\[15\]
 
 J. Starmer, “Logistic regression details, part 2: Maximum likelihood.” StatQuest, video on YouTube, 2018. Available: <https://www.youtube.com/watch?v=BfKanl1aSG0>
 
