@@ -1,7 +1,7 @@
 ::: {#thm-chi-square-sum-squares}
 #### A sum of squared standard Gaussians has a chi-square distribution
 
-Let $Z_1, \ldots, Z_k$ be independent random variables,
+Let $Z_1, \ldots, Z_k$ be mutually independent random variables,
 each with the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal).
 Then the sum of their squares has the [chi-square distribution](#def-chi-square-dist) with $k$ degrees of freedom: <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
 

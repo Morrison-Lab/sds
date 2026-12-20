@@ -3,7 +3,7 @@
 
 By @thm-chi-square-sum-squares, $Z^2$ is a $\chi^2_1$ [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable)
 for a standard Gaussian $Z$.
-The [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that $Z^2$ is at most $c$ is the event that $Z$ lies between $-\sqrt{c}$ and $\sqrt{c}$:
+For every $c \ge 0$, the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that $Z^2$ is at most $c$ is the event that $Z$ lies between $-\sqrt{c}$ and $\sqrt{c}$:
 
 $$
 \Prf{Z^2 \le c} = \Prf{Z \in \sb{-\sqrt{c}, \sqrt{c}}}
@@ -25,7 +25,7 @@ c(chisq = qchisq(0.95, df = 1), gaussian_squared = qnorm(0.975)^2)
 #|   Line graph of the chi-square density with 1 degree of freedom
 #|   against x from 0 to 8.
 #|   The density decreases from its largest values near 0.
-#|   A dashed vertical line marks the 0.95 quantile, about 3.84.
+#|   A dashed vertical line marks the 0.95 quantile.
 chisq_quantile <- qchisq(0.95, df = 1)
 x_grid <- seq(0.02, 8, length.out = 300)
 y_window <- c(0, 1)

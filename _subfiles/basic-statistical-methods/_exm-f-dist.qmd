@@ -25,7 +25,7 @@ c(f = qf(0.95, df1 = 1, df2 = 9), t_squared = qt(0.975, df = 9)^2)
 #|   Line graph of the F density with 1 and 9 degrees of freedom
 #|   against x from 0 to 8.
 #|   The density decreases from its largest values near 0.
-#|   A dashed vertical line marks the 0.95 quantile, about 5.1.
+#|   A dashed vertical line marks the 0.95 quantile.
 f_quantile <- qf(0.95, df1 = 1, df2 = 9)
 x_grid <- seq(0.02, 8, length.out = 300)
 y_window <- c(0, 1)
