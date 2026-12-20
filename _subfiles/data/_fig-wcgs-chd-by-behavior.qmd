@@ -1,4 +1,4 @@
-@fig-wcgs-chd-by-behavior shows the comparison the study was designed for:
+@fig-wcgs-chd-by-behavior shows the comparison the study was designed for: <!-- check-term-links: allow: a CHD event is a clinical outcome here, not an event in the probability sense -->
 the share of men with a CHD event by 1969,
 for each behavior pattern.
 
@@ -6,35 +6,33 @@ for each behavior pattern.
 
 ```{r}
 #| fig-alt: >
-#|   Bar chart with one bar for each behavior pattern, type A and type B.
+#|   Bar chart with one bar for each behavior pattern, type B and type A.
 #|   Each bar is split into the men who had a CHD event by 1969
 #|   and the men who did not,
 #|   as a percentage of that pattern's men.
-#|   The CHD segment is larger for type A than for type B.
+#|   The CHD segment is about twice as large for type A as for type B.
 chd_by_pattern <- wcgs |>
   dplyr::count(dibpat, chd69) |>
-  dplyr::rename(
-    `behavior pattern` = dibpat,
-    `CHD event by 1969` = chd69,
-    men = n
+  dplyr::mutate(
+    `share of men` = n / sum(n),
+    .by = dibpat
   )
+
+percent_labels <- scales::label_percent()
 
 chd_by_pattern |>
   ggplot2::ggplot() +
   ggplot2::aes(
-    x = `behavior pattern`,
-    y = men,
-    fill = `CHD event by 1969`
+    x = dibpat,
+    y = `share of men`,
+    fill = chd69
   ) +
-  ggplot2::geom_col(position = "fill") +
-  ggplot2::scale_y_continuous(
-    name = "share of men",
-    labels = scales::label_percent()
-  ) +
+  ggplot2::geom_col() +
+  ggplot2::scale_y_continuous(labels = percent_labels) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Share of WCGS participants with a coronary heart disease (CHD) event by 1969,
+Share of WCGS participants with a coronary heart disease (CHD) event by 1969, <!-- check-term-links: allow: a CHD event is a clinical outcome here, not an event in the probability sense -->
 by behavior pattern
 
 :::

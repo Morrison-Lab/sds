@@ -21,8 +21,8 @@ format:
 
 ## Loading the data {#sec-load-wcgs}
 
-This page illustrates exploratory data analysis
-using the [WCGS data](data.qmd#sec-wcgs-data).
+Exploratory data analysis of the [WCGS data](data.qmd#sec-wcgs-data)
+starts by loading them into R.
 
 {{< include sds/_subfiles/exploratory-descriptive/_load-wcgs.qmd >}}
 
