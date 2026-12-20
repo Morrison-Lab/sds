@@ -1,7 +1,7 @@
 ::: {#exm-f-densities}
 #### F densities for several pairs of degrees of freedom
 
-@fig-f-densities graphs the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in @eq-f-density <!-- check-term-links: allow: graphs is the verb here, not the graph of a function -->
+@fig-f-densities plots the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in @eq-f-density
 for three [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) $(k_1, k_2)$.
 With $k_1 = 1$, the density decreases on $(0, \infty)$, so its values are largest near $0$.
 As $k_1$ and $k_2$ grow, the peak moves toward $1$

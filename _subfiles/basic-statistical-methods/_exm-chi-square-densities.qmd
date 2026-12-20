@@ -1,7 +1,7 @@
 ::: {#exm-chi-square-densities}
 #### Chi-square densities for several degrees of freedom
 
-@fig-chi-square-densities graphs the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in @eq-chi-square-density <!-- check-term-links: allow: graphs is the verb here, not the graph of a function -->
+@fig-chi-square-densities plots the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in @eq-chi-square-density
 for $k = 1, 2, 4, 8$.
 For $k \le 2$, the density decreases on $(0, \infty)$, so its values are largest near $0$.
 For $k \ge 3$, it is largest at $x = k - 2$,
