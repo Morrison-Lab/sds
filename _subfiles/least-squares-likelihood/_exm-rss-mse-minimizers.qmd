@@ -30,8 +30,8 @@ rss_mse_curves |>
   ggplot2::facet_wrap(~criterion, ncol = 1, scales = "free_y")
 ```
 
-The residual sum of squares (top) and the sMSE (bottom) of glucose lines with the OLS intercept term,
-by slope; the dashed line marks the OLS slope
+The residual sum of squares (top) and the [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) (bottom) of glucose lines with the OLS intercept term,
+by [slope](correlation-regression.qmd#def-slr-slope); the dashed line marks the OLS slope
 
 :::
 :::
