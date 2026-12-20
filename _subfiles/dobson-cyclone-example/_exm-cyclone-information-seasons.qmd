@@ -31,7 +31,7 @@ info_all <- cyclone_info$information[2]
 @fig-cyclone-information-seasons graphs the <!-- check-term-links: allow: graphs is the verb for drawing a figure -->
 [log-likelihood](intro-MLEs.qmd#def-loglik) of the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) model,
 minus its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) value,
-for the first 4 [observations](exploratory-descriptive.qmd#def-observation) of the cyclone data set alone
+for the first 4 [observations](exploratory-descriptive.qmd#def-observation) of the cyclone data set alone <!-- check-term-links: allow: data set is first defined on a later page (model-validation), so a link would be a forward reference -->
 and for all `r nrow(cyclones)` seasons. <!-- check-term-links: allow: all counts seasons, not a quantifier -->
 By @exm-information-poisson,
 the [observed information](intro-MLEs.qmd#def-oinf) at the MLE $\hat\rate = \bar x$
@@ -65,9 +65,9 @@ cyclone_rel_llik |>
   ggplot2::coord_cartesian(ylim = llik_floor)
 ```
 
-[Log-likelihood](intro-MLEs.qmd#def-loglik) of the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) model for the first 4 [observations](exploratory-descriptive.qmd#def-observation) of the cyclone data set
+[Log-likelihood](intro-MLEs.qmd#def-loglik) of the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) model for the cyclone data set, <!-- check-term-links: allow: data set is first defined on a later page (model-validation), so a link would be a forward reference -->
 minus its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum),
-for the first 4 seasons and for all `r nrow(cyclones)` seasons <!-- check-term-links: allow: all counts seasons, not a quantifier -->
+using the first 4 [observations](exploratory-descriptive.qmd#def-observation) and using all `r nrow(cyclones)` <!-- check-term-links: allow: all counts seasons, not a quantifier -->
 
 :::
 
