@@ -1,15 +1,54 @@
 ::: {#exm-chi-square-dist}
-#### The 0.95 quantile of $\chi^2_1$
+#### The 0.95 quantile of $\dchisq_{1}$
 
-By @def-chi-square-dist, a $\chi^2_1$ random variable is $Z^2$
-for a standard Gaussian $Z$.
-So $\Pr(Z^2 \le c) = \Pr(-\sqrt{c} \le Z \le \sqrt{c})$,
-and the 0.95 quantile of $\chi^2_1$
-is the square of the 0.975 quantile of the standard Gaussian distribution:
+By @thm-chi-square-sum-squares, $\Stdgauss^2$ is a $\dchisq_{1}$ [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable)
+for a [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) $\Stdgauss$.
+For every $\rvar \ge 0$, the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that $\Stdgauss^2$ is at most $\rvar$ is the event that $\Stdgauss$ lies between $-\sqrt{\rvar}$ and $\sqrt{\rvar}$:
+
+$$
+\Prf{\Stdgauss^2 \le \rvar} = \Prf{\Stdgauss \in \sb{-\sqrt{\rvar}, \sqrt{\rvar}}}
+$$ {#eq-chi-square-one-event}
+
+So the 0.95 quantile of $\dchisq_{1}$
+is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal),
+as @fig-chi-square-quantile shows:
 
 ```{r}
 #| code-fold: false
 c(chisq = qchisq(0.95, df = 1), gaussian_squared = qnorm(0.975)^2)
 ```
+
+::: {#fig-chi-square-quantile}
+
+```{r}
+#| fig-alt: >
+#|   Line graph of the chi-square density with 1 degree of freedom
+#|   against x from 0 to 8.
+#|   The density decreases from its largest values near 0.
+#|   A dashed vertical line marks the 0.95 quantile.
+chisq_quantile <- qchisq(0.95, df = 1)
+x_grid <- seq(0.02, 8, length.out = 300)
+y_window <- c(0, 1)
+chisq_density <- dchisq(x_grid, df = 1)
+
+chisq_curve <- tibble::tibble(
+  x = x_grid,
+  density = chisq_density
+)
+
+chisq_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = density) +
+  ggplot2::geom_line() +
+  ggplot2::geom_vline(xintercept = chisq_quantile, linetype = "dashed") +
+  ggplot2::coord_cartesian(ylim = y_window)
+```
+
+The $\dchisq_{1}$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), with its 0.95 quantile,
+$`r round(chisq_quantile, 2)`$,
+which is also the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal)
+(dashed line)
+
+:::
 
 :::

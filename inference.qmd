@@ -107,6 +107,14 @@ following the University of Washington's CSE 312 [@fiveminuteai_probstat].
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/basic-statistical-methods/_exm-chi-square-densities.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_thm-chi-square-sum-squares.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/basic-statistical-methods/_exm-chi-square-dist.qmd >}}
 
 {{< slidebreak >}}
@@ -115,11 +123,27 @@ following the University of Washington's CSE 312 [@fiveminuteai_probstat].
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/basic-statistical-methods/_exm-t-densities.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_thm-t-ratio.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/basic-statistical-methods/_exm-t-dist.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include sds/_subfiles/basic-statistical-methods/_def-f-dist.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_exm-f-densities.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_thm-f-ratio.qmd >}}
 
 {{< slidebreak >}}
 

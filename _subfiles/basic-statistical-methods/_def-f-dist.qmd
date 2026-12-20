@@ -1,13 +1,23 @@
 ::: {#def-f-dist}
 #### F-distribution
 
-Let $U$ have the $\chi^2_{k_1}$ distribution,
-let $V$ have the $\chi^2_{k_2}$ distribution,
-and let $U$ and $V$ be independent.
-The distribution of
+Let $\df_1, \df_2 \in \posints$.
+A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $\Rvar$ has the **F-distribution with $\df_1$ and $\df_2$ degrees of freedom**, <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+written $\Rvar \sim \dF_{\df_1, \df_2}$,
+if $\Rvar$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv)
+with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
 
-$$\frac{U / k_1}{V / k_2}$$
+$$
+\pf{\rvar} \eqdef \begin{cases}
+\frac{\gammafn\paren{(\df_1 + \df_2)/2}}{\gammafn(\df_1/2) \, \gammafn(\df_2/2)}
+\powf{\frac{\df_1}{\df_2}}{\df_1/2}
+\rvar^{\df_1/2 - 1}
+\powf{1 + \frac{\df_1 \rvar}{\df_2}}{-(\df_1 + \df_2)/2}, & \rvar > 0 \\
+0, & \rvar \le 0
+\end{cases}
+$$ {#eq-f-density}
 
-is the **F-distribution with $k_1$ and $k_2$ degrees of freedom**,
-written $F_{k_1, k_2}$.
+where $\gammafn$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function).
+
+Source: @wikipedia_f_distribution.
 :::

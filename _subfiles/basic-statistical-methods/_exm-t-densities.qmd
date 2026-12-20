@@ -1,0 +1,65 @@
+::: {#exm-t-densities}
+#### t densities have heavier tails than the standard Gaussian density
+
+@fig-t-densities plots the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in @eq-t-density
+for $\df = 1, 4, 30$,
+with the [standard Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) for comparison.
+Each t density is symmetric about $0$, like the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal), <!-- check-term-links: allow: symmetric means the density takes equal values at each number and its negative here, and no definition of a symmetric density exists yet -->
+but puts more [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) far from $0$.
+As $\df$ grows, the t density approaches the Gaussian density.
+
+::: {#fig-t-densities}
+
+```{r}
+#| fig-alt: >
+#|   Line graph of four bell-shaped densities against x from -5 to 5, all
+#|   centered at 0.
+#|   The t density with 1 degree of freedom has the lowest peak and the
+#|   highest tails.
+#|   The t density with 4 degrees of freedom lies between it and the standard
+#|   Gaussian density,
+#|   and the t density with 30 degrees of freedom almost coincides with the
+#|   Gaussian density.
+df_values <- c(1, 4, 30)
+x_grid <- seq(-5, 5, length.out = 401)
+
+df_table <- tibble::tibble(k = df_values)
+x_table <- tibble::tibble(x = x_grid)
+
+t_curves <- df_table |>
+  dplyr::cross_join(x_table) |>
+  dplyr::mutate(
+    density = dt(x, df = k),
+    distribution = paste0("t, ", k, " df")
+  )
+
+gaussian_curve <- x_table |>
+  dplyr::mutate(
+    density = dnorm(x),
+    distribution = "standard Gaussian"
+  )
+
+t_labels <- paste0("t, ", df_values, " df")
+curve_levels <- c(t_labels, "standard Gaussian")
+
+t_curves |>
+  dplyr::bind_rows(gaussian_curve) |>
+  dplyr::mutate(
+    distribution = factor(distribution, levels = curve_levels)
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = x,
+    y = density,
+    col = distribution
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the [t-distribution](#def-t-dist) with 1, 4, and 30 degrees of freedom, <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+and the [standard Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal)
+
+:::
+
+:::

@@ -1,0 +1,14 @@
+::: {#thm-f-ratio}
+#### A ratio of independent scaled chi-squares has an F-distribution
+
+Let $\Chisqvar_1$ and $\Chisqvar_2$ have [chi-square distributions](#def-chi-square-dist)
+with $\df_1$ and $\df_2$ degrees of freedom, <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+and let $\Chisqvar_1$ and $\Chisqvar_2$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+Then the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of $\Chisqvar_1 / \df_1$ to $\Chisqvar_2 / \df_2$ has the [F-distribution](#def-f-dist) with $\df_1$ and $\df_2$ degrees of freedom: <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+
+$$
+\frac{\Chisqvar_1 / \df_1}{\Chisqvar_2 / \df_2} \sim \dF_{\df_1, \df_2}
+$$ {#eq-f-ratio}
+
+Source: @wikipedia_f_distribution.
+:::

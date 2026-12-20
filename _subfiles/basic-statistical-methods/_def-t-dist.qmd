@@ -1,13 +1,20 @@
 ::: {#def-t-dist}
 #### t-distribution (Student's t-distribution)
 
-Let $Z$ have the standard Gaussian distribution,
-let $V$ have the $\chi^2_k$ distribution (@def-chi-square-dist),
-and let $Z$ and $V$ be independent.
-The distribution of
+Let $\df \in \posints$.
+A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $\Rvar$ has the **t-distribution with $\df$ degrees of freedom** <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+(or **Student's t-distribution**),
+written $\Rvar \sim \dt_{\df}$,
+if $\Rvar$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv)
+with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
 
-$$\frac{Z}{\sqrt{V/k}}$$
+$$
+\pf{\rvar} \eqdef \frac{\gammafn\paren{(\df + 1)/2}}{\sqrt{\df \circconst} \, \gammafn(\df/2)}
+\powf{1 + \frac{\rvar^2}{\df}}{-(\df + 1)/2}
+$$ {#eq-t-density}
 
-is the **t-distribution with $k$ degrees of freedom**
-(or **Student's t-distribution**), written $t_k$ [@wikipedia_students_t_distribution].
+for every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\rvar$,
+where $\gammafn$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function).
+
+Source: @wikipedia_students_t_distribution.
 :::
