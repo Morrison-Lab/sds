@@ -1,7 +1,7 @@
 The examples on this page fit a [simple linear regression](correlation-regression.qmd#def-slr)
 of fasting glucose on BMI,
 using the participants with a BMI measurement,
-and evaluate the residual sum of squares, the sMSE and the Gaussian log-likelihood
+and evaluate the [residual sum of squares](correlation-regression.qmd#def-rss), the [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) and the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [log-likelihood](intro-MLEs.qmd#def-loglik)
 along a range of [slopes](correlation-regression.qmd#def-slr-slope), with the intercept term held at its OLS estimate: <!-- check-term-links: allow: "range of" here means an interval of values, not the range of a function -->
 
 

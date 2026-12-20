@@ -3,7 +3,7 @@
 
 For outcomes from a [homoskedastic](correlation-regression.qmd#def-homoskedastic)
 [conditional Gaussian model](correlation-regression.qmd#def-cond-gaussian)
-with mean function $\mean(x; \vparam)$,
+with [mean function](model-validation.qmd#def-mean-function) $\mean(x; \vparam)$, <!-- check-forward-crossrefs: allow: the conditional Gaussian model definition linked above already names its mean function, and sds#710 is moving the page that defines the term to lds -->
 and for every [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar > 0$,
 the mean parameter vectors that maximize the [log-likelihood](intro-MLEs.qmd#def-loglik)
 are the ones that minimize the [residual sum of squares](correlation-regression.qmd#def-rss):
