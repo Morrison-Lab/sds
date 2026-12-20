@@ -8,7 +8,6 @@ at its [OLS estimate](correlation-regression.qmd#def-ols)
 and varies the [slope](correlation-regression.qmd#def-slr-slope).
 The [residual sum of squares](correlation-regression.qmd#def-rss) and the [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) trace the same curve on scales $\nobs$ times apart,
 so both reach their lowest point at the OLS slope, <!-- check-term-links: allow: "lowest point" is the bottom of a curve, not a geometric point -->
-
 `r signif(ols_slope, 3)` mg/dL per kg/m^2^,
 as @cor-rss-mse-minimizers says.
 

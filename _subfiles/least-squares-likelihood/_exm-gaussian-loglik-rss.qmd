@@ -11,7 +11,6 @@ $-1 / (2\varpar) = `r signif(loglik_rss_slope, 3)`$,
 as @thm-gaussian-loglik-rss says.
 At the OLS line,
 [the theorem](#thm-gaussian-loglik-rss) gives a log-likelihood of `r ols_loglik_formula_text`,
-
 and R's `logLik()` of the fitted model gives `r ols_loglik_lm_text`. <!-- check-forward-crossrefs: allow: names the R object that lm() returns, not the defined term --> <!-- check-term-links: allow: "fitted model" names the R object that lm() returns -->
 
 ::: {#fig-loglik-rss}
