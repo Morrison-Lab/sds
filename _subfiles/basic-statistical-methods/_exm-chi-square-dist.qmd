@@ -10,7 +10,7 @@ $$
 $$ {#eq-chi-square-one-event}
 
 So the 0.95 quantile of $\chi^2_1$
-is the square of the 0.975 quantile of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal),
+is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal),
 as @fig-chi-square-quantile shows:
 
 ```{r}
@@ -46,7 +46,7 @@ chisq_curve |>
 
 The $\chi^2_1$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), with its 0.95 quantile,
 $`r round(chisq_quantile, 2)`$,
-which is also the square of the 0.975 quantile of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal)
+which is also the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal)
 (dashed line)
 
 :::

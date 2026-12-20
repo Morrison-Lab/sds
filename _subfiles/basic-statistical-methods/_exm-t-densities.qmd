@@ -1,7 +1,7 @@
 ::: {#exm-t-densities}
 #### t densities have heavier tails than the standard Gaussian density
 
-@fig-t-densities graphs the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in @eq-t-density
+@fig-t-densities graphs the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in @eq-t-density <!-- check-term-links: allow: graphs is the verb here, not the graph of a function -->
 for $k = 1, 4, 30$,
 with the [standard Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) for comparison.
 Each t density is symmetric about $0$, like the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal), <!-- check-term-links: allow: symmetric means f(-x) = f(x) here, and no definition of a symmetric density exists yet -->

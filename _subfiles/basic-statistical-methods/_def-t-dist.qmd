@@ -13,7 +13,7 @@ f(x) \eqdef \frac{\gammafn\paren{(k + 1)/2}}{\sqrt{k \pi} \, \gammafn(k/2)}
 \paren{1 + \frac{x^2}{k}}^{-(k + 1)/2}
 $$ {#eq-t-density}
 
-for every real number $x$,
+for every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x$,
 where $\gammafn$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function)
 [@wikipedia_students_t_distribution].
 :::

@@ -10,7 +10,7 @@ where, as @thm-chi-square-sum-squares shows, $Z^2$ has the $\chi^2_1$ [distribut
 and $Z^2$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $V$.
 So, as @thm-f-ratio shows, $T^2$ has the $F_{1, k}$ distribution,
 and the 0.95 quantile of $F_{1, k}$
-is the square of the 0.975 quantile of $t_k$.
+is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of $t_k$.
 For $k = 9$, @fig-f-quantile marks this quantile on the $F_{1, 9}$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
 
 ```{r}
@@ -45,7 +45,7 @@ f_curve |>
 ```
 
 The $F_{1, 9}$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), with its 0.95 quantile,
-$`r round(f_quantile, 2)`$, which is also the square of the 0.975 quantile of $t_9$
+$`r round(f_quantile, 2)`$, which is also the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of $t_9$
 (dashed line)
 
 :::
