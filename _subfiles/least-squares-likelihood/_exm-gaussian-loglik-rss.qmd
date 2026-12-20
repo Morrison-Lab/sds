@@ -16,12 +16,11 @@ and R's `logLik()` of the fitted model gives `r ols_loglik_r_text`.
 ::: {#fig-loglik-rss}
 
 ```{r}
-ggplot2::ggplot(slope_curve, ggplot2::aes(x = rss, y = loglik)) +
-  ggplot2::geom_point(size = 0.8) +
-  ggplot2::labs(
-    x = "Residual sum of squares",
-    y = "Log-likelihood"
-  )
+slope_curve |>
+  dplyr::select(`Residual sum of squares` = rss, `Log-likelihood` = loglik) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `Residual sum of squares`, y = `Log-likelihood`) +
+  ggplot2::geom_point(size = 0.8)
 ```
 
 Log-likelihood against residual sum of squares for the glucose lines of @fig-rss-mse-slopes,

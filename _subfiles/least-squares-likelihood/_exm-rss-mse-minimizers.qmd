@@ -15,21 +15,19 @@ as @cor-rss-mse-minimizers says.
 
 ```{r}
 rss_mse_curves <- slope_curve |>
-  dplyr::select(slope, RSS = rss, sMSE = smse) |>
+  dplyr::select(`Slope (mg/dL per kg/m^2)` = slope, RSS = rss, sMSE = smse) |>
   tidyr::pivot_longer(
-    c(RSS, sMSE),
+    RSS:sMSE,
     names_to = "criterion",
-    values_to = "value"
+    values_to = "Value at that slope"
   )
 
-ggplot2::ggplot(rss_mse_curves, ggplot2::aes(x = slope, y = value)) +
+rss_mse_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `Slope (mg/dL per kg/m^2)`, y = `Value at that slope`) +
   ggplot2::geom_line() +
   ggplot2::geom_vline(xintercept = ols_slope, linetype = "dashed") +
-  ggplot2::facet_wrap(~criterion, ncol = 1, scales = "free_y") +
-  ggplot2::labs(
-    x = "Slope (mg/dL per kg/m^2)",
-    y = "Value at that slope"
-  )
+  ggplot2::facet_wrap(~criterion, ncol = 1, scales = "free_y")
 ```
 
 The residual sum of squares (top) and the sMSE (bottom) of glucose lines with the OLS intercept,

@@ -7,16 +7,21 @@ along a range of slopes, with the intercept held at its OLS value:
 ```{r}
 #| label: setup-slope-curve
 #| code-fold: false
-hers_bmi <- hers |> dplyr::filter(!is.na(BMI))
+hers_bmi <- hers |> tidyr::drop_na(BMI)
 n_bmi <- nrow(hers_bmi)
 ols_fit <- lm(glucose ~ BMI, data = hers_bmi)
-ols_intercept <- coef(ols_fit)[["(Intercept)"]]
-ols_slope <- coef(ols_fit)[["BMI"]]
-ols_rss <- sum(residuals(ols_fit)^2)
+ols_coefs <- coef(ols_fit)
+ols_intercept <- ols_coefs[["(Intercept)"]]
+ols_slope <- ols_coefs[["BMI"]]
+ols_resid <- residuals(ols_fit)
+ols_rss <- sum(ols_resid^2)
 sigma2_hat <- ols_rss / n_bmi
-ols_loglik_formula <- -n_bmi / 2 * log(2 * pi * sigma2_hat) -
+log_two_pi_sigma2 <- log(2 * pi * sigma2_hat)
+ols_loglik_formula <- -n_bmi / 2 * log_two_pi_sigma2 -
   ols_rss / (2 * sigma2_hat)
-ols_loglik_r <- logLik(ols_fit) |> as.numeric()
+ols_loglik_r <- ols_fit |>
+  logLik() |>
+  as.numeric()
 ols_loglik_formula_text <- ols_loglik_formula |>
   round(1) |>
   format(big.mark = ",", nsmall = 1)
@@ -25,18 +30,15 @@ ols_loglik_r_text <- ols_loglik_r |>
   format(big.mark = ",", nsmall = 1)
 loglik_rss_slope <- -1 / (2 * sigma2_hat)
 
-rss_at_slope <- function(slope) {
-  fitted_glucose <- ols_intercept + slope * hers_bmi$BMI
-  sum((hers_bmi$glucose - fitted_glucose)^2)
-}
-
-slope_curve <- tibble::tibble(
-  slope = seq(ols_slope - 1, ols_slope + 1, length.out = 201)
-) |>
+slopes <- seq(ols_slope - 1, ols_slope + 1, length.out = 201)
+slope_grid <- tibble::tibble(slope = slopes)
+bmi_glucose <- hers_bmi |> dplyr::select(BMI, glucose)
+slope_curve <- tidyr::expand_grid(slope_grid, bmi_glucose) |>
+  dplyr::mutate(squared_resid = (glucose - ols_intercept - slope * BMI)^2) |>
+  dplyr::summarise(rss = sum(squared_resid), .by = slope) |>
   dplyr::mutate(
-    rss = purrr::map_dbl(slope, rss_at_slope),
     smse = rss / n_bmi,
-    loglik = -n_bmi / 2 * log(2 * pi * sigma2_hat) - rss / (2 * sigma2_hat)
+    loglik = -n_bmi / 2 * log_two_pi_sigma2 - rss / (2 * sigma2_hat)
   )
 
 slope_curve
