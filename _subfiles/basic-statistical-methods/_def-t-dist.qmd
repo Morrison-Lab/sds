@@ -1,13 +1,19 @@
 ::: {#def-t-dist}
 #### t-distribution (Student's t-distribution)
 
-Let $Z$ have the standard Gaussian distribution,
-let $V$ have the $\chi^2_k$ distribution (@def-chi-square-dist),
-and let $Z$ and $V$ be independent.
-The distribution of
+Let $k \in \posints$.
+A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ has the **t-distribution with $k$ degrees of freedom**
+(or **Student's t-distribution**),
+written $X \sim t_k$,
+if $X$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv)
+with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
 
-$$\frac{Z}{\sqrt{V/k}}$$
+$$
+f(x) \eqdef \frac{\gammafn\paren{(k + 1)/2}}{\sqrt{k \pi} \, \gammafn(k/2)}
+\paren{1 + \frac{x^2}{k}}^{-(k + 1)/2}
+$$ {#eq-t-density}
 
-is the **t-distribution with $k$ degrees of freedom**
-(or **Student's t-distribution**), written $t_k$ [@wikipedia_students_t_distribution].
+for every real number $x$,
+where $\gammafn$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function)
+[@wikipedia_students_t_distribution].
 :::

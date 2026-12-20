@@ -1,0 +1,48 @@
+::: {#exm-f-densities}
+#### F densities for several pairs of degrees of freedom
+
+@fig-f-densities graphs the density in @eq-f-density
+for three pairs $(k_1, k_2)$.
+With $k_1 = 1$, the density is largest near $0$.
+As $k_1$ and $k_2$ grow, the peak moves toward $1$
+and the density concentrates around it.
+
+```{r}
+#| label: fig-f-densities
+#| fig-cap: "Densities of the F-distribution for three pairs of degrees of freedom"
+#| fig-alt: >
+#|   Line graph of three F densities against x from 0 to 4.
+#|   The density with 1 and 10 degrees of freedom decreases from its largest values near 0.
+#|   The densities with 5 and 10, and with 20 and 30, degrees of freedom rise to a peak below 1 and then fall,
+#|   and the one with 20 and 30 degrees of freedom has the highest, narrowest peak.
+x_grid <- seq(0.02, 4, length.out = 300)
+y_window <- c(0, 1.5)
+
+df_pairs <- dplyr::tribble(
+  ~k1, ~k2,
+  1, 10,
+  5, 10,
+  20, 30
+)
+x_table <- tibble::tibble(x = x_grid)
+
+f_curves <- df_pairs |>
+  dplyr::cross_join(x_table) |>
+  dplyr::mutate(
+    density = df(x, df1 = k1, df2 = k2),
+    `degrees of freedom` = paste0(k1, " and ", k2)
+  )
+
+f_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = x,
+    y = density,
+    col = `degrees of freedom`
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::coord_cartesian(ylim = y_window) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

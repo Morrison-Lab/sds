@@ -1,0 +1,45 @@
+::: {#exm-chi-square-densities}
+#### Chi-square densities for several degrees of freedom
+
+@fig-chi-square-densities graphs the density in @eq-chi-square-density
+for $k = 1, 2, 4, 8$.
+For $k \le 2$, the density is largest at the left end of its support, near $0$.
+For $k \ge 3$, it is largest at $x = k - 2$,
+so its peak moves right as $k$ grows.
+
+```{r}
+#| label: fig-chi-square-densities
+#| fig-cap: "Densities of the chi-square distribution with 1, 2, 4 and 8 degrees of freedom"
+#| fig-alt: >
+#|   Line graph of four chi-square densities against x from 0 to 15.
+#|   The densities for 1 and 2 degrees of freedom decrease from their largest values near 0.
+#|   The densities for 4 and 8 degrees of freedom rise to a peak,
+#|   at x = 2 and x = 6, and then fall,
+#|   and the density for 8 degrees of freedom is the most spread out.
+df_values <- c(1, 2, 4, 8)
+x_grid <- seq(0.05, 15, length.out = 300)
+y_window <- c(0, 0.6)
+
+df_table <- tibble::tibble(`degrees of freedom` = df_values)
+x_table <- tibble::tibble(x = x_grid)
+
+chi_square_curves <- df_table |>
+  dplyr::cross_join(x_table) |>
+  dplyr::mutate(
+    density = dchisq(x, df = `degrees of freedom`),
+    `degrees of freedom` = factor(`degrees of freedom`)
+  )
+
+chi_square_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = x,
+    y = density,
+    col = `degrees of freedom`
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::coord_cartesian(ylim = y_window) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

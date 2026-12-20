@@ -1,11 +1,20 @@
 ::: {#def-chi-square-dist}
 #### Chi-square distribution
 
-Let $Z_1, \ldots, Z_k$ be independent random variables,
-each with the standard Gaussian distribution.
-The distribution of $\sumto{j}{k} Z_j^2$
-is the **chi-square distribution with $k$ degrees of freedom**,
-written $\chi^2_k$.
+Let $k \in \posints$.
+A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ has the **chi-square distribution with $k$ degrees of freedom**,
+written $X \sim \chi^2_k$,
+if $X$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv)
+with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
+
+$$
+f(x) \eqdef \begin{cases}
+\frac{1}{2^{k/2} \gammafn(k/2)} \, x^{k/2 - 1} \ef{-x/2}, & x > 0 \\
+0, & x \le 0
+\end{cases}
+$$ {#eq-chi-square-density}
+
+where $\gammafn$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function).
 
 Source: @wikipedia_chi_squared_distribution.
 :::

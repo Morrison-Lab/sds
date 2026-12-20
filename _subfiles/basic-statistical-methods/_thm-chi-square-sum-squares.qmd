@@ -1,0 +1,13 @@
+::: {#thm-chi-square-sum-squares}
+#### A sum of squared standard Gaussians has a chi-square distribution
+
+Let $Z_1, \ldots, Z_k$ be independent random variables,
+each with the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal).
+Then:
+
+$$
+\sumto{j}{k} Z_j^2 \sim \chi^2_k
+$$ {#eq-chi-square-sum-squares}
+
+Source: @wikipedia_chi_squared_distribution.
+:::
