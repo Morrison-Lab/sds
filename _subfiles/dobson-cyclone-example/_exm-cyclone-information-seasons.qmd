@@ -33,13 +33,13 @@ info_all <- cyclone_info$information[2]
 minus its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) value,
 for the first 4 [observations](exploratory-descriptive.qmd#def-observation) of the cyclone [data set](model-validation.qmd#def-data-set) alone <!-- check-forward-crossrefs: allow: data set is defined only on the later model-validation page, which sds#710 is moving to lds -->
 and for all `r nrow(cyclones)` seasons. <!-- check-term-links: allow: all counts seasons, not a quantifier -->
-By @exm-information-poisson,
+By the [Information for Poisson data](intro-MLEs.qmd#exm-information-poisson) example,
 the [observed information](intro-MLEs.qmd#def-oinf) at the MLE $\hat\rate = \smean{\rvar}$
 is $\sumin \rvar_\iobs / \hat\rate^2 = \nobs / \hat\rate$.
 It is `r round(info_few, 2)` for the first 4 seasons
 and `r round(info_all, 2)` for all `r nrow(cyclones)`, <!-- check-term-links: allow: all counts seasons, not a quantifier -->
 so the `r nrow(cyclones)`-season curve falls away from its peak more steeply,
-and the observations rule out more values of $\rate$ near the peak (@rem-why-information).
+and the observations rule out more values of $\rate$ near the peak, as the [why information measures sharpness](intro-MLEs.qmd#rem-why-information) remark explains.
 
 ::: {#fig-cyclone-information-seasons}
 
