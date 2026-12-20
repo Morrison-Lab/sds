@@ -77,6 +77,10 @@
      "title": "Correlation and Simple Linear Regression"
     },
     {
+     "page": "least-squares-likelihood",
+     "title": "Least Squares and Maximum Likelihood"
+    },
+    {
      "page": "linear-regression-inference",
      "title": "Inference for Linear Regression Coefficients"
     },
@@ -250,6 +254,16 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank"
   },
   {
+   "id": "lads/linear-algebra-vectors#def-column-vector",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-column-vector",
+   "kind": "def",
+   "title": "column vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector"
+  },
+  {
    "id": "lads/linear-algebra-vectors#def-dot-product",
    "site": "lads",
    "page": "linear-algebra-vectors",
@@ -298,6 +312,16 @@
    "title": "inverse function",
    "external": true,
    "url": "https://morrison-lab.github.io/mcs/functions.html#def-inverse-function"
+  },
+  {
+   "id": "mcs/proof-writing#def-iff",
+   "site": "mcs",
+   "page": "proof-writing",
+   "div": "def-iff",
+   "kind": "def",
+   "title": "iff",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-iff"
   },
   {
    "id": "mcs/sets#def-closed-interval",
@@ -3788,6 +3812,36 @@
    "title": "Wilks' theorem",
    "external": false,
    "position": 34
+  },
+  {
+   "id": "sds/least-squares-likelihood#cor-mle-ols",
+   "site": "sds",
+   "page": "least-squares-likelihood",
+   "div": "cor-mle-ols",
+   "kind": "cor",
+   "title": "The Gaussian log-likelihood and the residual sum of squares have the same optimizers",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "sds/least-squares-likelihood#cor-rss-mse-minimizers",
+   "site": "sds",
+   "page": "least-squares-likelihood",
+   "div": "cor-rss-mse-minimizers",
+   "kind": "cor",
+   "title": "Minimizing the residual sum of squares minimizes the sample mean squared error",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "sds/least-squares-likelihood#thm-gaussian-loglik-rss",
+   "site": "sds",
+   "page": "least-squares-likelihood",
+   "div": "thm-gaussian-loglik-rss",
+   "kind": "thm",
+   "title": "The Gaussian log-likelihood is a decreasing linear function of the residual sum of squares",
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/linear-regression-inference#def-coef-ci",
@@ -7854,6 +7908,94 @@
   [
    "sds/intro-MLEs#thm-wilks",
    "sds/intro-MLEs#thm-dist-mle"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-mle-ols",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-mle-ols",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-mle-ols",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-mle-ols",
+   "sds/correlation-regression#def-cond-gaussian"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-mle-ols",
+   "sds/correlation-regression#def-homoskedastic"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-mle-ols",
+   "sds/correlation-regression#def-rss"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-mle-ols",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-mle-ols",
+   "sds/least-squares-likelihood#thm-gaussian-loglik-rss"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-mle-ols",
+   "sds/model-validation#def-mean-function"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-rss-mse-minimizers",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-rss-mse-minimizers",
+   "mcs/proof-writing#def-iff"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-rss-mse-minimizers",
+   "pds/expectation#def-cond-expectation"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-rss-mse-minimizers",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-rss-mse-minimizers",
+   "sds/correlation-regression#def-rss"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-rss-mse-minimizers",
+   "sds/correlation-regression#thm-mse-rss"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-rss-mse-minimizers",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gaussian-loglik-rss",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gaussian-loglik-rss",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gaussian-loglik-rss",
+   "sds/correlation-regression#def-cond-gaussian"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gaussian-loglik-rss",
+   "sds/correlation-regression#def-homoskedastic"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gaussian-loglik-rss",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gaussian-loglik-rss",
+   "sds/model-validation#def-mean-function"
   ],
   [
    "sds/linear-regression-inference#def-coef-ci",
