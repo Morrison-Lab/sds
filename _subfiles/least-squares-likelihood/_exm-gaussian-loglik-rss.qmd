@@ -1,18 +1,17 @@
 ::: {#exm-gaussian-loglik-rss}
 #### Log-likelihood of glucose lines
 
-Fix the variance of the glucose model of @exm-rss-mse-minimizers at
+Fix the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the glucose model of @exm-rss-mse-minimizers at
 $\varpar = `r signif(sigma2_hat, 4)`$ (mg/dL)^2^,
-the residual sum of squares of the OLS line divided by $n$.
-@fig-loglik-rss plots the log-likelihood of each line in @fig-rss-mse-slopes
+the [residual sum of squares](correlation-regression.qmd#def-rss) of the [OLS](correlation-regression.qmd#def-ols) line divided by $n$.
+@fig-loglik-rss plots the [log-likelihood](intro-MLEs.qmd#def-loglik) of each line in @fig-rss-mse-slopes
 against its residual sum of squares.
-The points fall on a straight line with slope
+The points fall on a straight line with [slope](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-slope) <!-- check-term-links: allow: "points" are the plotted markers, not geometric points -->
 $-1 / (2\varpar) = `r signif(loglik_rss_slope, 3)`$,
 as @thm-gaussian-loglik-rss says.
 At the OLS line,
 the theorem gives a log-likelihood of `r ols_loglik_formula_text`,
-and R's `logLik()` of the fitted model gives `r ols_loglik_r_text`. <!-- check-forward-crossrefs: allow: names the R object that lm() returns, not the defined term -->
-
+and R's `logLik()` of the fitted model gives `r ols_loglik_r_text`. <!-- check-forward-crossrefs: allow: names the R object that lm() returns, not the defined term --> <!-- check-term-links: allow: "fitted model" names the R object that lm() returns -->
 
 ::: {#fig-loglik-rss}
 
@@ -24,8 +23,8 @@ slope_curve |>
   ggplot2::geom_point(size = 0.8)
 ```
 
-Log-likelihood against residual sum of squares for the glucose lines of @fig-rss-mse-slopes,
-with the variance held fixed
+[Log-likelihood](intro-MLEs.qmd#def-loglik) against [residual sum of squares](correlation-regression.qmd#def-rss) for the glucose lines of @fig-rss-mse-slopes,
+with the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) held fixed
 
 :::
 :::

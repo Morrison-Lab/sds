@@ -1,8 +1,8 @@
 ::: {#exm-mle-ols}
 #### Maximum likelihood line for glucose
 
-@fig-loglik-slopes shows the Gaussian log-likelihood of the glucose lines of @fig-rss-mse-slopes,
-with the variance held at $`r signif(sigma2_hat, 4)`$ (mg/dL)^2^ as in @exm-gaussian-loglik-rss.
+@fig-loglik-slopes shows the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [log-likelihood](intro-MLEs.qmd#def-loglik) of the glucose lines of @fig-rss-mse-slopes,
+with the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) held at $`r signif(sigma2_hat, 4)`$ (mg/dL)^2^ as in @exm-gaussian-loglik-rss.
 
 ```{r}
 #| label: mle-ols-slope
@@ -12,9 +12,9 @@ mle_slope <- slope_curve |>
 mle_slope
 ```
 
-Of these lines, the one with the highest log-likelihood has slope `r signif(mle_slope, 6)` mg/dL per kg/m^2^,
-the OLS slope `r signif(ols_slope, 6)` from `lm()`,
-which is where @fig-rss-mse-slopes shows the residual sum of squares at its lowest,
+Of these lines, the one with the highest log-likelihood has [slope](correlation-regression.qmd#def-slr-slope) `r signif(mle_slope, 6)` mg/dL per kg/m^2^,
+the [OLS](correlation-regression.qmd#def-ols) slope `r signif(ols_slope, 6)` from `lm()`,
+which is where @fig-rss-mse-slopes shows the [residual sum of squares](correlation-regression.qmd#def-rss) at its lowest,
 as @cor-mle-ols says.
 
 ::: {#fig-loglik-slopes}
@@ -31,8 +31,8 @@ slope_curve |>
   ggplot2::geom_vline(xintercept = ols_slope, linetype = "dashed")
 ```
 
-Gaussian log-likelihood of glucose lines with the OLS intercept term,
-by slope, with the variance held fixed;
+[Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [log-likelihood](intro-MLEs.qmd#def-loglik) of glucose lines with the [OLS](correlation-regression.qmd#def-ols) [intercept term](correlation-regression.qmd#def-slr-intercept),
+by [slope](correlation-regression.qmd#def-slr-slope), with the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) held fixed;
 the dashed line marks the OLS slope
 
 :::
