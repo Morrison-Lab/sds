@@ -114,6 +114,10 @@ algebraically.
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/dobson-cyclone-example/_exm-cyclone-information-seasons.qmd >}}
+
+{{< slidebreak >}}
+
 ### Finding the MLE using the Newton-Raphson algorithm
 
 #### Iterative maximization {#sec-newton-raphson}

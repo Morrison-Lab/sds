@@ -1,0 +1,73 @@
+::: {#exm-cyclone-information-seasons}
+#### More seasons give more information
+
+```{r}
+#| include: false
+cyclone_totals <- cumsum(cyclones$number)
+n_seasons <- nrow(cyclones)
+season_counts <- c(4, n_seasons)
+rate_grid <- seq(3, 9, by = 0.01)
+llik_floor <- c(-6, 0)
+cyclone_info <- tibble::tibble(seasons = season_counts) |>
+  dplyr::mutate(
+    total = cyclone_totals[seasons],
+    mle = total / seasons,
+    information = seasons / mle
+  )
+cyclone_rates <- tibble::tibble(rate = rate_grid)
+cyclone_rel_llik <- cyclone_info |>
+  dplyr::cross_join(cyclone_rates) |>
+  dplyr::mutate(
+    `log-likelihood minus its maximum` =
+      total * log(rate / mle) - seasons * (rate - mle),
+    `mean cyclones per season` = rate,
+    label_prefix = dplyr::if_else(seasons == n_seasons, "all", "first"),
+    data = paste(label_prefix, seasons, "seasons")
+  )
+info_few <- cyclone_info$information[1]
+info_all <- cyclone_info$information[2]
+```
+
+@fig-cyclone-information-seasons graphs the
+[log-likelihood](intro-MLEs.qmd#def-loglik) of the Poisson model,
+minus its maximum value,
+for the first 4 seasons of the cyclone data alone
+and for all `r nrow(cyclones)` seasons.
+By @exm-information-poisson,
+the [observed information](intro-MLEs.qmd#def-oinf) at the MLE $\hat\rate = \bar x$
+is $\sumin \rvar_\iobs / \hat\rate^2 = n / \hat\rate$.
+It is `r round(info_few, 2)` for the first 4 seasons
+and `r round(info_all, 2)` for all `r nrow(cyclones)`,
+so the `r nrow(cyclones)`-season curve falls away from its peak more steeply,
+and the data rule out more values of $\rate$ near the peak (@rem-why-information).
+
+::: {#fig-cyclone-information-seasons}
+
+```{r}
+#| fig-alt: !expr paste0(
+#|   "Two downward-opening curves of the log-likelihood minus its maximum ",
+#|   "against the mean number of cyclones per season, from 3 to 9. ",
+#|   "Each curve peaks at 0 at its maximum likelihood estimate, ",
+#|   round(cyclone_info$mle[1], 2), " for the first 4 seasons and ",
+#|   round(cyclone_info$mle[2], 2), " for all ", nrow(cyclones), ". ",
+#|   "The curve for all ", nrow(cyclones), " seasons is narrower ",
+#|   "and falls below -4 well inside the range, ",
+#|   "while the curve for 4 seasons stays above it over a wider range."
+#|   )
+cyclone_rel_llik |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `mean cyclones per season`,
+    y = `log-likelihood minus its maximum`,
+    linetype = data
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::coord_cartesian(ylim = llik_floor)
+```
+
+Log-likelihood of the Poisson model for the cyclone data, minus its maximum,
+for the first 4 seasons and for all `r nrow(cyclones)` seasons
+
+:::
+
+:::

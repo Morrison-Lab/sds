@@ -1,0 +1,29 @@
+::: {#rem-why-information}
+#### Why the negative Hessian is called information
+
+The [observed information](#def-oinf) is minus the curvature of the [log-likelihood](#def-loglik).
+When it is large,
+the log-likelihood falls steeply on either side of its peak,
+so the data make parameter values even slightly away from the peak much less likely than the peak itself.
+When it is small,
+the log-likelihood is nearly flat,
+and the data barely tell nearby parameter values apart.
+So a larger information means that the data say more about the parameter,
+which is what the name describes.
+
+@thm-dist-mle makes this precise:
+the approximate covariance matrix of the MLE is the inverse of the [expected information](#def-einf),
+so more information means a smaller variance.
+In @exm-dist-mle-poisson,
+the expected information $n/\rate$ grows in proportion to the number of observations $n$,
+and the variance $\rate/n$ shrinks in the same proportion.
+
+The name also fits [information theory](https://en.wikipedia.org/wiki/Information_theory),
+whose measure of how far one distribution is from another is the
+[Kullback--Leibler divergence](#def-model-kl-divergence).
+By @thm-fisher-kl-curvature,
+the expected information is the curvature of that divergence at the true parameter value,
+so a larger information means that the distributions at nearby parameter values are easier to tell apart.
+
+Source: @wikipedia_fisher_information.
+:::
