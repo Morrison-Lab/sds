@@ -1,5 +1,5 @@
 ::: {#rem-why-information}
-#### Why the negative Hessian is called information
+#### Information measures how sharply the log-likelihood pins down the parameter
 
 The [observed information](#def-oinf) is minus the curvature of the [log-likelihood](#def-loglik).
 When it is large,
@@ -16,9 +16,9 @@ the approximate [covariance matrix](https://morrison-lab.github.io/pds/variance-
 is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of the [expected information](#def-einf),
 so more information means a smaller [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). <!-- check-term-links: allow: means is the verb, not an average -->
 In @exm-dist-mle-poisson,
-the expected information $n/\rate$ is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional)
-to the number of observations $n$,
-and the variance $\rate/n$ shrinks by the same factor as $n$ grows.
+the expected information $\nobs/\rate$ is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional)
+to the number of observations $\nobs$,
+and the variance $\rate/\nobs$ shrinks by the same factor as $\nobs$ grows.
 
 The name also fits [information theory](https://en.wikipedia.org/wiki/Information_theory),
 whose measure of how far one [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is from another
