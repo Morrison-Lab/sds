@@ -36,6 +36,14 @@
      "title": "Introduction to Maximum Likelihood Inference"
     },
     {
+     "page": "mle-models",
+     "title": "Maximum Likelihood for Bernoulli and Gaussian Models"
+    },
+    {
+     "page": "mle-data-examples",
+     "title": "Maximum Likelihood Examples with Data"
+    },
+    {
      "page": "estimator-properties",
      "title": "Properties of Estimators"
     },
@@ -3372,36 +3380,6 @@
    "position": 3
   },
   {
-   "id": "sds/intro-MLEs#cor-bernoulli-hessian-contribution-fraction",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "cor-bernoulli-hessian-contribution-fraction",
-   "kind": "cor",
-   "title": "Hessian contribution of one binary outcome as a squared deviation",
-   "external": false,
-   "position": 50
-  },
-  {
-   "id": "sds/intro-MLEs#cor-bernoulli-hessian-contribution-precision",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "cor-bernoulli-hessian-contribution-precision",
-   "kind": "cor",
-   "title": "Hessian contribution of one binary outcome in terms of the precision and deviation",
-   "external": false,
-   "position": 49
-  },
-  {
-   "id": "sds/intro-MLEs#cor-bernoulli-loglik-contribution-logodds",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "cor-bernoulli-loglik-contribution-logodds",
-   "kind": "cor",
-   "title": "Log-likelihood contribution of one binary outcome in terms of the log-odds",
-   "external": false,
-   "position": 41
-  },
-  {
    "id": "sds/intro-MLEs#def-einf",
    "site": "sds",
    "page": "intro-MLEs",
@@ -3410,26 +3388,6 @@
    "title": "Expected information matrix (Fisher information matrix, information matrix)",
    "external": false,
    "position": 18
-  },
-  {
-   "id": "sds/intro-MLEs#def-empirical-information",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "def-empirical-information",
-   "kind": "def",
-   "title": "Empirical information matrix",
-   "external": false,
-   "position": 38
-  },
-  {
-   "id": "sds/intro-MLEs#def-fisher-scoring",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "def-fisher-scoring",
-   "kind": "def",
-   "title": "Fisher scoring (method of scoring)",
-   "external": false,
-   "position": 37
   },
   {
    "id": "sds/intro-MLEs#def-hessian",
@@ -3512,16 +3470,6 @@
    "position": 24
   },
   {
-   "id": "sds/intro-MLEs#def-newton-raphson",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "def-newton-raphson",
-   "kind": "def",
-   "title": "Newton-Raphson algorithm",
-   "external": false,
-   "position": 36
-  },
-  {
    "id": "sds/intro-MLEs#def-oinf",
    "site": "sds",
    "page": "intro-MLEs",
@@ -3532,16 +3480,6 @@
    "position": 19
   },
   {
-   "id": "sds/intro-MLEs#def-power",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "def-power",
-   "kind": "def",
-   "title": "Power",
-   "external": false,
-   "position": 55
-  },
-  {
    "id": "sds/intro-MLEs#def-prediction-interval",
    "site": "sds",
    "page": "intro-MLEs",
@@ -3550,16 +3488,6 @@
    "title": "Prediction interval",
    "external": false,
    "position": 35
-  },
-  {
-   "id": "sds/intro-MLEs#def-profile-loglik",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "def-profile-loglik",
-   "kind": "def",
-   "title": "Profile log-likelihood",
-   "external": false,
-   "position": 54
   },
   {
    "id": "sds/intro-MLEs#def-score",
@@ -3612,16 +3540,6 @@
    "position": 28
   },
   {
-   "id": "sds/intro-MLEs#lem-bernoulli-precision-deriv",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "lem-bernoulli-precision-deriv",
-   "kind": "lem",
-   "title": "Derivative of the Bernoulli precision",
-   "external": false,
-   "position": 48
-  },
-  {
    "id": "sds/intro-MLEs#lem-deriv-log-density",
    "site": "sds",
    "page": "intro-MLEs",
@@ -3660,116 +3578,6 @@
    "title": "Quadratic approximation to the log-likelihood",
    "external": false,
    "position": 31
-  },
-  {
-   "id": "sds/intro-MLEs#thm-bernoulli-hessian-contribution",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "thm-bernoulli-hessian-contribution",
-   "kind": "thm",
-   "title": "Hessian contribution of one binary outcome",
-   "external": false,
-   "position": 47
-  },
-  {
-   "id": "sds/intro-MLEs#thm-bernoulli-hessian-nd",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "thm-bernoulli-hessian-nd",
-   "kind": "thm",
-   "title": "Negative definiteness of the Hessian of a binary sample",
-   "external": false,
-   "position": 52
-  },
-  {
-   "id": "sds/intro-MLEs#thm-bernoulli-hessian-sum",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "thm-bernoulli-hessian-sum",
-   "kind": "thm",
-   "title": "Hessian of a binary sample",
-   "external": false,
-   "position": 51
-  },
-  {
-   "id": "sds/intro-MLEs#thm-bernoulli-likelihood-one-group",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "thm-bernoulli-likelihood-one-group",
-   "kind": "thm",
-   "title": "Likelihood of binary outcomes with one event probability",
-   "external": false,
-   "position": 39
-  },
-  {
-   "id": "sds/intro-MLEs#thm-bernoulli-loglik-contribution",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "thm-bernoulli-loglik-contribution",
-   "kind": "thm",
-   "title": "Log-likelihood contribution of one binary outcome",
-   "external": false,
-   "position": 40
-  },
-  {
-   "id": "sds/intro-MLEs#thm-bernoulli-loglik-one-group",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "thm-bernoulli-loglik-one-group",
-   "kind": "thm",
-   "title": "Log-likelihood of binary outcomes with one event probability",
-   "external": false,
-   "position": 42
-  },
-  {
-   "id": "sds/intro-MLEs#thm-bernoulli-mle",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "thm-bernoulli-mle",
-   "kind": "thm",
-   "title": "Maximum likelihood estimate of a binary sample",
-   "external": false,
-   "position": 53
-  },
-  {
-   "id": "sds/intro-MLEs#thm-bernoulli-score",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "thm-bernoulli-score",
-   "kind": "thm",
-   "title": "Score function of a Bernoulli variable",
-   "external": false,
-   "position": 43
-  },
-  {
-   "id": "sds/intro-MLEs#thm-bernoulli-score-contribution",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "thm-bernoulli-score-contribution",
-   "kind": "thm",
-   "title": "Score contribution of one binary outcome",
-   "external": false,
-   "position": 44
-  },
-  {
-   "id": "sds/intro-MLEs#thm-bernoulli-score-equation",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "thm-bernoulli-score-equation",
-   "kind": "thm",
-   "title": "Solution of the score equation of a binary sample",
-   "external": false,
-   "position": 46
-  },
-  {
-   "id": "sds/intro-MLEs#thm-bernoulli-score-sum",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "thm-bernoulli-score-sum",
-   "kind": "thm",
-   "title": "Score function of a binary sample",
-   "external": false,
-   "position": 45
   },
   {
    "id": "sds/intro-MLEs#thm-deriv-llik-iid",
@@ -4460,6 +4268,206 @@
    "title": "Stationary distribution of the autoregressive chain",
    "external": false,
    "position": 4
+  },
+  {
+   "id": "sds/mle-data-examples#def-empirical-information",
+   "site": "sds",
+   "page": "mle-data-examples",
+   "div": "def-empirical-information",
+   "kind": "def",
+   "title": "Empirical information matrix",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "sds/mle-data-examples#def-fisher-scoring",
+   "site": "sds",
+   "page": "mle-data-examples",
+   "div": "def-fisher-scoring",
+   "kind": "def",
+   "title": "Fisher scoring (method of scoring)",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "sds/mle-data-examples#def-newton-raphson",
+   "site": "sds",
+   "page": "mle-data-examples",
+   "div": "def-newton-raphson",
+   "kind": "def",
+   "title": "Newton-Raphson algorithm",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "sds/mle-data-examples#def-power",
+   "site": "sds",
+   "page": "mle-data-examples",
+   "div": "def-power",
+   "kind": "def",
+   "title": "Power",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "sds/mle-models#cor-bernoulli-hessian-contribution-fraction",
+   "site": "sds",
+   "page": "mle-models",
+   "div": "cor-bernoulli-hessian-contribution-fraction",
+   "kind": "cor",
+   "title": "Hessian contribution of one binary outcome as a squared deviation",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "sds/mle-models#cor-bernoulli-hessian-contribution-precision",
+   "site": "sds",
+   "page": "mle-models",
+   "div": "cor-bernoulli-hessian-contribution-precision",
+   "kind": "cor",
+   "title": "Hessian contribution of one binary outcome in terms of the precision and deviation",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "sds/mle-models#cor-bernoulli-loglik-contribution-logodds",
+   "site": "sds",
+   "page": "mle-models",
+   "div": "cor-bernoulli-loglik-contribution-logodds",
+   "kind": "cor",
+   "title": "Log-likelihood contribution of one binary outcome in terms of the log-odds",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "sds/mle-models#def-profile-loglik",
+   "site": "sds",
+   "page": "mle-models",
+   "div": "def-profile-loglik",
+   "kind": "def",
+   "title": "Profile log-likelihood",
+   "external": false,
+   "position": 15
+  },
+  {
+   "id": "sds/mle-models#lem-bernoulli-precision-deriv",
+   "site": "sds",
+   "page": "mle-models",
+   "div": "lem-bernoulli-precision-deriv",
+   "kind": "lem",
+   "title": "Derivative of the Bernoulli precision",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "sds/mle-models#thm-bernoulli-hessian-contribution",
+   "site": "sds",
+   "page": "mle-models",
+   "div": "thm-bernoulli-hessian-contribution",
+   "kind": "thm",
+   "title": "Hessian contribution of one binary outcome",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "sds/mle-models#thm-bernoulli-hessian-nd",
+   "site": "sds",
+   "page": "mle-models",
+   "div": "thm-bernoulli-hessian-nd",
+   "kind": "thm",
+   "title": "Negative definiteness of the Hessian of a binary sample",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "sds/mle-models#thm-bernoulli-hessian-sum",
+   "site": "sds",
+   "page": "mle-models",
+   "div": "thm-bernoulli-hessian-sum",
+   "kind": "thm",
+   "title": "Hessian of a binary sample",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "sds/mle-models#thm-bernoulli-likelihood-one-group",
+   "site": "sds",
+   "page": "mle-models",
+   "div": "thm-bernoulli-likelihood-one-group",
+   "kind": "thm",
+   "title": "Likelihood of binary outcomes with one event probability",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "sds/mle-models#thm-bernoulli-loglik-contribution",
+   "site": "sds",
+   "page": "mle-models",
+   "div": "thm-bernoulli-loglik-contribution",
+   "kind": "thm",
+   "title": "Log-likelihood contribution of one binary outcome",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "sds/mle-models#thm-bernoulli-loglik-one-group",
+   "site": "sds",
+   "page": "mle-models",
+   "div": "thm-bernoulli-loglik-one-group",
+   "kind": "thm",
+   "title": "Log-likelihood of binary outcomes with one event probability",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "sds/mle-models#thm-bernoulli-mle",
+   "site": "sds",
+   "page": "mle-models",
+   "div": "thm-bernoulli-mle",
+   "kind": "thm",
+   "title": "Maximum likelihood estimate of a binary sample",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "sds/mle-models#thm-bernoulli-score",
+   "site": "sds",
+   "page": "mle-models",
+   "div": "thm-bernoulli-score",
+   "kind": "thm",
+   "title": "Score function of a Bernoulli variable",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "sds/mle-models#thm-bernoulli-score-contribution",
+   "site": "sds",
+   "page": "mle-models",
+   "div": "thm-bernoulli-score-contribution",
+   "kind": "thm",
+   "title": "Score contribution of one binary outcome",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "sds/mle-models#thm-bernoulli-score-equation",
+   "site": "sds",
+   "page": "mle-models",
+   "div": "thm-bernoulli-score-equation",
+   "kind": "thm",
+   "title": "Solution of the score equation of a binary sample",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "sds/mle-models#thm-bernoulli-score-sum",
+   "site": "sds",
+   "page": "mle-models",
+   "div": "thm-bernoulli-score-sum",
+   "kind": "thm",
+   "title": "Score function of a binary sample",
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/model-validation#def-adjusted-r-squared",
@@ -7542,60 +7550,8 @@
    "sds/inference#def-null-hypothesis"
   ],
   [
-   "sds/intro-MLEs#cor-bernoulli-hessian-contribution-fraction",
-   "pds/variance-covariance#def-deviation-pop-mean"
-  ],
-  [
-   "sds/intro-MLEs#cor-bernoulli-hessian-contribution-fraction",
-   "pds/variance-covariance#def-precision"
-  ],
-  [
-   "sds/intro-MLEs#cor-bernoulli-hessian-contribution-fraction",
-   "sds/intro-MLEs#cor-bernoulli-hessian-contribution-precision"
-  ],
-  [
-   "sds/intro-MLEs#cor-bernoulli-hessian-contribution-fraction",
-   "sds/intro-MLEs#def-hessian"
-  ],
-  [
-   "sds/intro-MLEs#cor-bernoulli-hessian-contribution-precision",
-   "pds/variance-covariance#def-deviation-pop-mean"
-  ],
-  [
-   "sds/intro-MLEs#cor-bernoulli-hessian-contribution-precision",
-   "pds/variance-covariance#def-precision"
-  ],
-  [
-   "sds/intro-MLEs#cor-bernoulli-hessian-contribution-precision",
-   "sds/intro-MLEs#def-hessian"
-  ],
-  [
-   "sds/intro-MLEs#cor-bernoulli-hessian-contribution-precision",
-   "sds/intro-MLEs#thm-bernoulli-hessian-contribution"
-  ],
-  [
-   "sds/intro-MLEs#cor-bernoulli-loglik-contribution-logodds",
-   "pds/probability-basics#def-odds"
-  ],
-  [
-   "sds/intro-MLEs#cor-bernoulli-loglik-contribution-logodds",
-   "sds/intro-MLEs#def-loglik"
-  ],
-  [
-   "sds/intro-MLEs#cor-bernoulli-loglik-contribution-logodds",
-   "sds/intro-MLEs#thm-bernoulli-loglik-contribution"
-  ],
-  [
    "sds/intro-MLEs#def-einf",
    "sds/intro-MLEs#def-hessian"
-  ],
-  [
-   "sds/intro-MLEs#def-fisher-scoring",
-   "sds/intro-MLEs#def-einf"
-  ],
-  [
-   "sds/intro-MLEs#def-fisher-scoring",
-   "sds/intro-MLEs#def-newton-raphson"
   ],
   [
    "sds/intro-MLEs#def-hessian",
@@ -7638,14 +7594,6 @@
    "sds/inference#def-test-statistic"
   ],
   [
-   "sds/intro-MLEs#lem-bernoulli-precision-deriv",
-   "pds/random-variables#def-bernoulli"
-  ],
-  [
-   "sds/intro-MLEs#lem-bernoulli-precision-deriv",
-   "pds/variance-covariance#def-precision"
-  ],
-  [
    "sds/intro-MLEs#lem-wilks-lrt-quadratic",
    "sds/intro-MLEs#def-lrt-stat"
   ],
@@ -7664,122 +7612,6 @@
   [
    "sds/intro-MLEs#lem-wilks-taylor",
    "sds/intro-MLEs#def-hessian"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-hessian-contribution",
-   "sds/intro-MLEs#def-hessian"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-hessian-nd",
-   "sds/intro-MLEs#def-hessian"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-hessian-nd",
-   "sds/intro-MLEs#def-loglik"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-hessian-nd",
-   "sds/intro-MLEs#thm-bernoulli-hessian-sum"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-hessian-sum",
-   "sds/exploratory-descriptive#def-sample-mean"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-hessian-sum",
-   "sds/intro-MLEs#def-hessian"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-hessian-sum",
-   "sds/intro-MLEs#def-loglik"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-loglik-contribution",
-   "sds/intro-MLEs#def-loglik"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-loglik-one-group",
-   "pds/probability-basics#def-odds"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-loglik-one-group",
-   "sds/intro-MLEs#thm-bernoulli-likelihood-one-group"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-mle",
-   "sds/exploratory-descriptive#def-sample-mean"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-mle",
-   "sds/intro-MLEs#def-mle"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-mle",
-   "sds/intro-MLEs#thm-bernoulli-hessian-nd"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-mle",
-   "sds/intro-MLEs#thm-bernoulli-score-equation"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-score",
-   "pds/variance-covariance#def-deviation-pop-mean"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-score",
-   "pds/variance-covariance#def-precision"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-score",
-   "sds/intro-MLEs#cor-bernoulli-loglik-contribution-logodds"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-score",
-   "sds/intro-MLEs#def-score"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-score-contribution",
-   "pds/probability-basics#def-event"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-score-contribution",
-   "pds/probability-basics#def-probability"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-score-contribution",
-   "pds/variance-covariance#def-deviation-pop-mean"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-score-contribution",
-   "pds/variance-covariance#def-precision"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-score-contribution",
-   "sds/intro-MLEs#def-score"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-score-equation",
-   "sds/exploratory-descriptive#def-sample-mean"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-score-equation",
-   "sds/intro-MLEs#def-score-equation"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-score-sum",
-   "pds/variance-covariance#def-deviation-pop-mean"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-score-sum",
-   "pds/variance-covariance#def-precision"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-score-sum",
-   "sds/exploratory-descriptive#def-sample-mean"
-  ],
-  [
-   "sds/intro-MLEs#thm-bernoulli-score-sum",
-   "sds/intro-MLEs#def-score"
   ],
   [
    "sds/intro-MLEs#thm-dist-mle",
@@ -8187,19 +8019,11 @@
   ],
   [
    "sds/logistic-inference#thm-irls-newton",
-   "sds/intro-MLEs#def-fisher-scoring"
-  ],
-  [
-   "sds/logistic-inference#thm-irls-newton",
    "sds/intro-MLEs#def-hessian"
   ],
   [
    "sds/logistic-inference#thm-irls-newton",
    "sds/intro-MLEs#def-loglik"
-  ],
-  [
-   "sds/logistic-inference#thm-irls-newton",
-   "sds/intro-MLEs#def-newton-raphson"
   ],
   [
    "sds/logistic-inference#thm-irls-newton",
@@ -8220,6 +8044,14 @@
   [
    "sds/logistic-inference#thm-irls-newton",
    "sds/logistic-inference#thm-logistic-mle-distribution"
+  ],
+  [
+   "sds/logistic-inference#thm-irls-newton",
+   "sds/mle-data-examples#def-fisher-scoring"
+  ],
+  [
+   "sds/logistic-inference#thm-irls-newton",
+   "sds/mle-data-examples#def-newton-raphson"
   ],
   [
    "sds/logistic-inference#thm-logistic-mle-distribution",
@@ -8340,6 +8172,182 @@
   [
    "sds/mcmc#thm-ar1-stationary",
    "sds/mcmc#def-stationary-distribution"
+  ],
+  [
+   "sds/mle-data-examples#def-fisher-scoring",
+   "sds/intro-MLEs#def-einf"
+  ],
+  [
+   "sds/mle-data-examples#def-fisher-scoring",
+   "sds/mle-data-examples#def-newton-raphson"
+  ],
+  [
+   "sds/mle-models#cor-bernoulli-hessian-contribution-fraction",
+   "pds/variance-covariance#def-deviation-pop-mean"
+  ],
+  [
+   "sds/mle-models#cor-bernoulli-hessian-contribution-fraction",
+   "pds/variance-covariance#def-precision"
+  ],
+  [
+   "sds/mle-models#cor-bernoulli-hessian-contribution-fraction",
+   "sds/intro-MLEs#def-hessian"
+  ],
+  [
+   "sds/mle-models#cor-bernoulli-hessian-contribution-fraction",
+   "sds/mle-models#cor-bernoulli-hessian-contribution-precision"
+  ],
+  [
+   "sds/mle-models#cor-bernoulli-hessian-contribution-precision",
+   "pds/variance-covariance#def-deviation-pop-mean"
+  ],
+  [
+   "sds/mle-models#cor-bernoulli-hessian-contribution-precision",
+   "pds/variance-covariance#def-precision"
+  ],
+  [
+   "sds/mle-models#cor-bernoulli-hessian-contribution-precision",
+   "sds/intro-MLEs#def-hessian"
+  ],
+  [
+   "sds/mle-models#cor-bernoulli-hessian-contribution-precision",
+   "sds/mle-models#thm-bernoulli-hessian-contribution"
+  ],
+  [
+   "sds/mle-models#cor-bernoulli-loglik-contribution-logodds",
+   "pds/probability-basics#def-odds"
+  ],
+  [
+   "sds/mle-models#cor-bernoulli-loglik-contribution-logodds",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "sds/mle-models#cor-bernoulli-loglik-contribution-logodds",
+   "sds/mle-models#thm-bernoulli-loglik-contribution"
+  ],
+  [
+   "sds/mle-models#lem-bernoulli-precision-deriv",
+   "pds/random-variables#def-bernoulli"
+  ],
+  [
+   "sds/mle-models#lem-bernoulli-precision-deriv",
+   "pds/variance-covariance#def-precision"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-hessian-contribution",
+   "sds/intro-MLEs#def-hessian"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-hessian-nd",
+   "sds/intro-MLEs#def-hessian"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-hessian-nd",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-hessian-nd",
+   "sds/mle-models#thm-bernoulli-hessian-sum"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-hessian-sum",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-hessian-sum",
+   "sds/intro-MLEs#def-hessian"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-hessian-sum",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-loglik-contribution",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-loglik-one-group",
+   "pds/probability-basics#def-odds"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-loglik-one-group",
+   "sds/mle-models#thm-bernoulli-likelihood-one-group"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-mle",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-mle",
+   "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-mle",
+   "sds/mle-models#thm-bernoulli-hessian-nd"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-mle",
+   "sds/mle-models#thm-bernoulli-score-equation"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-score",
+   "pds/variance-covariance#def-deviation-pop-mean"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-score",
+   "pds/variance-covariance#def-precision"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-score",
+   "sds/intro-MLEs#def-score"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-score",
+   "sds/mle-models#cor-bernoulli-loglik-contribution-logodds"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-score-contribution",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-score-contribution",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-score-contribution",
+   "pds/variance-covariance#def-deviation-pop-mean"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-score-contribution",
+   "pds/variance-covariance#def-precision"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-score-contribution",
+   "sds/intro-MLEs#def-score"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-score-equation",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-score-equation",
+   "sds/intro-MLEs#def-score-equation"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-score-sum",
+   "pds/variance-covariance#def-deviation-pop-mean"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-score-sum",
+   "pds/variance-covariance#def-precision"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-score-sum",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/mle-models#thm-bernoulli-score-sum",
+   "sds/intro-MLEs#def-score"
   ],
   [
    "sds/model-validation#def-adjusted-r-squared",

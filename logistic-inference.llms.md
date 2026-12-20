@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-19 18:03:55 (PST)
+Last modified: 2026-12-19 18:38:05 (PST)
 
 # 1 Introduction
 
@@ -287,7 +287,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 > SOFTWARE.
 > ```
 >
-> The source writes the logistic [score](intro-MLEs.llms.md#def-score) and information, notes that Newton’s method and [Fisher scoring](intro-MLEs.llms.md#def-fisher-scoring) coincide, and rewrites the step as a weighted least squares fit. Here the step is stated as a theorem and proved, with the step length fixed at $1$. The example, using the six-patient trial, is new. The source’s treatment of general generalized linear models, Gauss-Newton and Levenberg-Marquardt is not part of this section. The general optimization methods behind [IRLS](#def-irls) are on the [Optimization](https://morrison-lab.github.io/vcods/optimization.html) page of the math notes.
+> The source writes the logistic [score](intro-MLEs.llms.md#def-score) and information, notes that Newton’s method and [Fisher scoring](mle-data-examples.llms.md#def-fisher-scoring) coincide, and rewrites the step as a weighted least squares fit. Here the step is stated as a theorem and proved, with the step length fixed at $1$. The example, using the six-patient trial, is new. The source’s treatment of general generalized linear models, Gauss-Newton and Levenberg-Marquardt is not part of this section. The general optimization methods behind [IRLS](#def-irls) are on the [Optimization](https://morrison-lab.github.io/vcods/optimization.html) page of the math notes.
 
 > **NOTE:**
 >
@@ -339,15 +339,15 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 >
 > **Theorem 2 (An IRLS step is a Newton-Raphson step and a Fisher scoring step)** Suppose the outcomes follow the [logistic regression model](#def-logistic-regression). One step of [iteratively reweighted least squares](#def-irls) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*$ equals
 >
-> - one step of the [Newton-Raphson algorithm](intro-MLEs.llms.md#def-newton-raphson) on the [log-likelihood](intro-MLEs.llms.md#def-loglik) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*$, and
-> - one step of [Fisher scoring](intro-MLEs.llms.md#def-fisher-scoring) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*$:
+> - one step of the [Newton-Raphson algorithm](mle-data-examples.llms.md#def-newton-raphson) on the [log-likelihood](intro-MLEs.llms.md#def-loglik) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*$, and
+> - one step of [Fisher scoring](mle-data-examples.llms.md#def-fisher-scoring) from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^*$:
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^* + {\mathopen{}\left(\mathopen{}\left({X}^{\top} W X\right)\mathclose{}\right)\mathclose{}}^{-1} {X}^{\top} \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}^*\right)\mathclose{}.
 > \tag{2}$$
 
 > **NOTE:**
 >
-> *Proof*. The [log-likelihood](intro-MLEs.llms.md#def-loglik) has [score](intro-MLEs.llms.md#def-score) ${X}^{\top} \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}$ and [Hessian](intro-MLEs.llms.md#def-hessian) $-{X}^{\top} W X$ at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ (with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}$ and $W$ computed from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$), and the Hessian does not involve the outcomes (proof of [Theorem 6](#thm-logistic-mle-distribution)). So the [observed information](intro-MLEs.llms.md#def-oinf) ${X}^{\top} W X$ equals the [expected information](intro-MLEs.llms.md#def-einf), and the Newton-Raphson and [Fisher scoring](intro-MLEs.llms.md#def-fisher-scoring) steps both equal [Equation 2](#eq-irls-newton).
+> *Proof*. The [log-likelihood](intro-MLEs.llms.md#def-loglik) has [score](intro-MLEs.llms.md#def-score) ${X}^{\top} \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}\right)\mathclose{}$ and [Hessian](intro-MLEs.llms.md#def-hessian) $-{X}^{\top} W X$ at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ (with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}$ and $W$ computed from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$), and the Hessian does not involve the outcomes (proof of [Theorem 6](#thm-logistic-mle-distribution)). So the [observed information](intro-MLEs.llms.md#def-oinf) ${X}^{\top} W X$ equals the [expected information](intro-MLEs.llms.md#def-einf), and the Newton-Raphson and [Fisher scoring](mle-data-examples.llms.md#def-fisher-scoring) steps both equal [Equation 2](#eq-irls-newton).
 >
 > For [IRLS](#def-irls), the working responses satisfy $W \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} = W X \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}^* + \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\pi}}\vphantom{\pi}}^*\right)\mathclose{}$, so
 >
