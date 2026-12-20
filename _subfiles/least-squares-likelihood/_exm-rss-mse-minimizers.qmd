@@ -6,7 +6,7 @@ For the `r nrow(hers_bmi)` HERS participants with a BMI measurement,
 [simple linear regression](correlation-regression.qmd#def-slr) of glucose on BMI
 at its [OLS estimate](correlation-regression.qmd#def-ols)
 and varies the [slope](correlation-regression.qmd#def-slr-slope).
-The [residual sum of squares](correlation-regression.qmd#def-rss) and the [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) trace the same curve on scales $n$ times apart,
+The [residual sum of squares](correlation-regression.qmd#def-rss) and the [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) trace the same curve on scales $\nobs$ times apart,
 so both reach their lowest point at the OLS slope, <!-- check-term-links: allow: "lowest point" is the bottom of a curve, not a geometric point -->
 
 `r signif(ols_slope, 3)` mg/dL per kg/m^2^,
@@ -32,7 +32,8 @@ rss_mse_curves |>
 ```
 
 The [residual sum of squares](correlation-regression.qmd#def-rss) (top) and the [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) (bottom) of glucose lines with the [OLS](correlation-regression.qmd#def-ols) [intercept term](correlation-regression.qmd#def-slr-intercept),
-by [slope](correlation-regression.qmd#def-slr-slope); the dashed line marks the OLS slope
+by [slope](correlation-regression.qmd#def-slr-slope).
+The dashed line marks the OLS slope.
 
 :::
 :::

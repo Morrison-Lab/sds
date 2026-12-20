@@ -3,7 +3,7 @@
 
 Fix the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the glucose model of @exm-rss-mse-minimizers at
 $\varpar = `r signif(sigma2_hat, 4)`$ (mg/dL)^2^,
-the [residual sum of squares](correlation-regression.qmd#def-rss) of the [OLS](correlation-regression.qmd#def-ols) line divided by $n$.
+the [residual sum of squares](correlation-regression.qmd#def-rss) of the [OLS](correlation-regression.qmd#def-ols) line divided by $\nobs$.
 @fig-loglik-rss plots the [log-likelihood](intro-MLEs.qmd#def-loglik) of each line in @fig-rss-mse-slopes
 against its residual sum of squares.
 The points fall on a straight line with [slope](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-slope) <!-- check-term-links: allow: "points" are the plotted markers, not geometric points -->
@@ -12,7 +12,7 @@ as @thm-gaussian-loglik-rss says.
 At the OLS line,
 [the theorem](#thm-gaussian-loglik-rss) gives a log-likelihood of `r ols_loglik_formula_text`,
 
-and R's `logLik()` of the fitted model gives `r ols_loglik_r_text`. <!-- check-forward-crossrefs: allow: names the R object that lm() returns, not the defined term --> <!-- check-term-links: allow: "fitted model" names the R object that lm() returns -->
+and R's `logLik()` of the fitted model gives `r ols_loglik_lm_text`. <!-- check-forward-crossrefs: allow: names the R object that lm() returns, not the defined term --> <!-- check-term-links: allow: "fitted model" names the R object that lm() returns -->
 
 ::: {#fig-loglik-rss}
 

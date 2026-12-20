@@ -3,7 +3,7 @@
 
 For [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) from a [homoskedastic](correlation-regression.qmd#def-homoskedastic)
 [conditional Gaussian model](correlation-regression.qmd#def-cond-gaussian)
-with [mean function](model-validation.qmd#def-mean-function) $\mean(x; \vparam)$, <!-- check-forward-crossrefs: allow: the conditional Gaussian model definition linked above already names its mean function, and sds#710 is moving the page that defines the term to lds -->
+with [mean function](model-validation.qmd#def-mean-function) $\mean(\predvar; \vparam)$, <!-- check-forward-crossrefs: allow: the conditional Gaussian model definition linked above already names its mean function, and sds#710 is moving the page that defines the term to lds -->
 and for every [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar > 0$,
 the mean parameter [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) that maximize the [log-likelihood](intro-MLEs.qmd#def-loglik)
 are the ones that minimize the [residual sum of squares](correlation-regression.qmd#def-rss):
@@ -18,11 +18,11 @@ By @thm-gaussian-loglik-rss,
 $$
 \begin{aligned}
 \llik(\est{\vparam}, \varpar) \ge \llik(\vparam, \varpar)
-&\iff -\frac{n}{2}\logf{2\circconst\varpar} - \frac{1}{2\varpar}\RSS(\est{\vparam})
-\ge -\frac{n}{2}\logf{2\circconst\varpar} - \frac{1}{2\varpar}\RSS(\vparam)
+&\iff -\frac{\nobs}{2}\logf{2\circconst\varpar} - \frac{1}{2\varpar}\RSS(\est{\vparam})
+\ge -\frac{\nobs}{2}\logf{2\circconst\varpar} - \frac{1}{2\varpar}\RSS(\vparam)
 && \text{(log-likelihood in terms of RSS)}\\
 &\iff -\frac{1}{2\varpar}\RSS(\est{\vparam}) \ge -\frac{1}{2\varpar}\RSS(\vparam)
-&& \text{(add $\tfrac{n}{2}\logf{2\circconst\varpar}$ to both sides)}\\
+&& \text{(add $\tfrac{\nobs}{2}\logf{2\circconst\varpar}$ to both sides)}\\
 &\iff \RSS(\est{\vparam}) \le \RSS(\vparam)
 && \text{(multiply both sides by $-2\varpar < 0$)}
 \end{aligned}

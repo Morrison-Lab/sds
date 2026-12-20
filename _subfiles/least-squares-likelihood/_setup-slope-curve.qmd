@@ -7,7 +7,7 @@ along a range of [slopes](correlation-regression.qmd#def-slr-slope), with the in
 
 ```{r}
 #| label: setup-slope-curve
-#| code-fold: false
+#| code-fold: show
 hers_bmi <- hers |> tidyr::drop_na(BMI)
 n_bmi <- nrow(hers_bmi)
 ols_fit <- lm(glucose ~ BMI, data = hers_bmi)
@@ -20,13 +20,13 @@ sigma2_hat <- ols_rss / n_bmi
 log_two_pi_sigma2 <- log(2 * pi * sigma2_hat)
 ols_loglik_formula <- -n_bmi / 2 * log_two_pi_sigma2 -
   ols_rss / (2 * sigma2_hat)
-ols_loglik_r <- ols_fit |>
+ols_loglik_lm <- ols_fit |>
   logLik() |>
   as.numeric()
 ols_loglik_formula_text <- ols_loglik_formula |>
   round(1) |>
   format(big.mark = ",", nsmall = 1)
-ols_loglik_r_text <- ols_loglik_r |>
+ols_loglik_lm_text <- ols_loglik_lm |>
   round(1) |>
   format(big.mark = ",", nsmall = 1)
 loglik_rss_slope <- -1 / (2 * sigma2_hat)

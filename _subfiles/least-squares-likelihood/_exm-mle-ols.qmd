@@ -32,8 +32,8 @@ slope_curve |>
 ```
 
 [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [log-likelihood](intro-MLEs.qmd#def-loglik) of glucose lines with the [OLS](correlation-regression.qmd#def-ols) [intercept term](correlation-regression.qmd#def-slr-intercept),
-by [slope](correlation-regression.qmd#def-slr-slope), with the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) held fixed;
-the dashed line marks the OLS slope
+by [slope](correlation-regression.qmd#def-slr-slope), with the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) held fixed.
+The dashed line marks the OLS slope.
 
 :::
 :::
