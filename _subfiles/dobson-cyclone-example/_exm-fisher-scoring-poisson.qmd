@@ -1,8 +1,6 @@
 :::{#exm-fisher-scoring-poisson}
 #### Fisher scoring for Poisson data
 
-<!-- no-figure: only a link changed here in the intro-MLEs split (#743); the figure is #745 -->
-
 For $\dsn{X} \siid \Pois(\rate)$,
 the score is $\score(\rate) = n\bar x/\rate - n$
 and the expected information is $\einf(\rate) = n/\rate$
@@ -22,4 +20,85 @@ $$
 
 So Fisher scoring reaches the MLE $\bar x$ in one step,
 while Newton-Raphson needs several (@tbl-mle-converge).
+
+@fig-fisher-scoring-poisson shows why, for the cyclone data.
+Each method replaces the score function by a line through $\paren{\esttmpl, \score(\esttmpl)}$
+and takes the line's zero as its next estimate.
+Newton-Raphson's line has slope $\hessian(\esttmpl)$, the tangent to the score function.
+Fisher scoring's line has slope $-\einf(\esttmpl)$,
+and for Poisson data that line crosses zero exactly at $\bar x$.
+
+:::{#fig-fisher-scoring-poisson}
+
+```{r}
+#| fig-alt: >
+#|   The score function of the cyclone data, a decreasing curve
+#|   that crosses zero at the MLE, marked by a dashed vertical line.
+#|   From the starting value 3, two straight lines are drawn:
+#|   the Newton-Raphson tangent line, which crosses zero
+#|   well short of the MLE,
+#|   and the shallower Fisher scoring line,
+#|   which crosses zero exactly at the MLE.
+# score(), hessian(), n and xbar are defined earlier on the page
+# nolint start: object_usage_linter.
+fs_start <- 3
+nr_line <- function(lambda) {
+  score(fs_start) + hessian(fs_start) * (lambda - fs_start)
+}
+fs_line <- function(lambda) {
+  score(fs_start) - n / fs_start * (lambda - fs_start)
+}
+nr_next <- fs_start - score(fs_start) / hessian(fs_start)
+fs_next <- fs_start + score(fs_start) * fs_start / n
+# nolint end
+
+next_estimates <- tibble::tibble(
+  method = c("Newton-Raphson", "Fisher scoring"),
+  lambda = c(nr_next, fs_next),
+  value = 0
+)
+
+ggplot2::ggplot() +
+  ggplot2::geom_hline(yintercept = 0) +
+  ggplot2::geom_vline(xintercept = xbar, linetype = "dashed") +
+  ggplot2::geom_function(
+    fun = score,
+    ggplot2::aes(col = "score function"),
+    n = 1001
+  ) +
+  ggplot2::geom_function(
+    fun = nr_line,
+    ggplot2::aes(col = "Newton-Raphson"),
+    linewidth = 1
+  ) +
+  ggplot2::geom_function(
+    fun = fs_line,
+    ggplot2::aes(col = "Fisher scoring"),
+    linewidth = 1
+  ) +
+  ggplot2::geom_point(
+    data = next_estimates,
+    ggplot2::aes(x = lambda, y = value, col = method),
+    size = 4
+  ) +
+  ggplot2::annotate(
+    "point",
+    x = fs_start, y = score(fs_start), size = 4
+  ) +
+  ggplot2::xlim(2.5, 7) +
+  ggplot2::coord_cartesian(ylim = c(-5, 16)) +
+  ggplot2::labs(
+    x = "lambda",
+    y = "l'(lambda)",
+    col = NULL
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+One step of each method from $\esttmpl = `r fs_start`$ (black point) on the score function of the cyclone data:
+Newton-Raphson moves to $`r round(nr_next, 3)`$,
+while Fisher scoring moves to the MLE $\bar x = `r round(xbar, 3)`$ (dashed line)
+
+:::
+
 :::
