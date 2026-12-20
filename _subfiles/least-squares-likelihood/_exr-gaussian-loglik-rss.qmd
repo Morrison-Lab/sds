@@ -15,9 +15,9 @@ in terms of the [residual sum of squares](correlation-regression.qmd#def-rss) $\
 :::{#sol-gaussian-loglik-rss}
 
 Given the covariates, the outcomes are independent,
-and outcome $\Outvar_\iobs$ has the Gaussian density with mean $\mean(\predvar_\iobs; \vparam)$ and variance $\varpar$.
+and outcome $\Outvar_\iobs$ has the Gaussian density with mean $\mean(\predvar_\iobs; \vparam)$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$.
 By [the log-likelihood of independent data](intro-MLEs.qmd#thm-loglik-iid),
-the log-likelihood is a sum of $n$ log-densities:
+the log-likelihood is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of $n$ log-densities:
 
 $$
 \begin{aligned}

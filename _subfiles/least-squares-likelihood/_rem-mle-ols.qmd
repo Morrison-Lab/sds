@@ -1,9 +1,9 @@
 ::: {#rem-mle-ols}
 #### Four criteria with one answer
 
-The same parameter vector $\est{\vparam}$ maximizes $\llik(\vparam, \varpar)$ for every $\varpar$ in @cor-mle-ols,
+The same parameter [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\est{\vparam}$ maximizes $\llik(\vparam, \varpar)$ for every $\varpar$ in @cor-mle-ols,
 so the mean parameters in the [maximum likelihood estimate](intro-MLEs.qmd#def-mle) of $(\vparam, \varpar)$
 are the [OLS estimate](correlation-regression.qmd#def-ols).
-As @cor-rss-mse-minimizers shows, that estimate also minimizes the [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) of the predictions,
+As @cor-rss-mse-minimizers shows, that [estimate](estimation.qmd#def-estimate) also minimizes the [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) of the [predictions](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value),
 and [the likelihood has the same maximizers as the log-likelihood](intro-MLEs.qmd#thm-mle-use-log).
 :::
