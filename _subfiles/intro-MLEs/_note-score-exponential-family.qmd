@@ -1,6 +1,8 @@
 In all four examples
-([Bernoulli score](#thm-bernoulli-score), @thm-pois-score,
-@thm-gauss-score, and @thm-exp-score),
+([Bernoulli score](#thm-bernoulli-score),
+[Poisson score](intro-MLEs.qmd#thm-pois-score),
+[Gaussian score](intro-MLEs.qmd#thm-gauss-score),
+and [exponential score](intro-MLEs.qmd#thm-exp-score)),
 the score function with respect to the mean turned out to be:
 
 $$\score = \frac{x - \E{X}}{\Var{X}}$$

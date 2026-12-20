@@ -1,7 +1,7 @@
 :::{#exr-score-equation}
 #### Score equation
 
-State the [score equation](#def-score-equation).
+State the [score equation](intro-MLEs.qmd#def-score-equation).
 :::
 
 {{< slidebreak >}}

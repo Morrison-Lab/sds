@@ -6,7 +6,7 @@ we can search for its solution numerically [@dobson4e, Chapter 4].
 {{< include sds/_subfiles/dobson-cyclone-example/_def-newton-raphson.qmd >}}
 
 The second line of the update uses $\oinf = -\hess$
-([observed information](#def-oinf)).
+([observed information](intro-MLEs.qmd#def-oinf)).
 
 {{< slidebreak >}}
 

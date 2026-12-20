@@ -1,5 +1,7 @@
 :::{#sol-prac-exp-mle-score}
 
+<!-- restated-ok: practice exercise moved unchanged from intro-MLEs in the page split (#743) -->
+
 $$
 \ba
 \score(\pmean; \vx)

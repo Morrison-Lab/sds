@@ -1,5 +1,7 @@
 :::{#sol-prac-exp-mle-oinf}
 
+<!-- restated-ok: practice exercise moved unchanged from intro-MLEs in the page split (#743) -->
+
 The observed information is:
 
 $$

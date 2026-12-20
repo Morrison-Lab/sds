@@ -2,8 +2,8 @@
 #### Score function of a binary sample
 
 In the setting of @exr-bernoulli-sample-mean-deviation,
-assemble the [score function](#def-score) $\score(\prob)$ of the whole [sample](exploratory-descriptive.qmd#def-sample)
-from the [score](#def-score) contributions,
+assemble the [score function](intro-MLEs.qmd#def-score) $\score(\prob)$ of the whole [sample](exploratory-descriptive.qmd#def-sample)
+from the [score](intro-MLEs.qmd#def-score) contributions,
 and write it using $\smeandev$ and $\precision$.
 
 :::
