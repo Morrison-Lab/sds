@@ -6,12 +6,12 @@ Then
 
 $$T^2 = \frac{Z^2 / 1}{V / k},$$
 
-where, as @thm-chi-square-sum-squares shows, $Z^2$ has the $\chi^2_1$ distribution,
-and $Z^2$ is independent of $V$.
+where, as @thm-chi-square-sum-squares shows, $Z^2$ has the $\chi^2_1$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution),
+and $Z^2$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $V$.
 So, as @thm-f-ratio shows, $T^2$ has the $F_{1, k}$ distribution,
 and the 0.95 quantile of $F_{1, k}$
 is the square of the 0.975 quantile of $t_k$.
-For $k = 9$, @fig-f-quantile marks this quantile on the $F_{1, 9}$ density:
+For $k = 9$, @fig-f-quantile marks this quantile on the $F_{1, 9}$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
 
 ```{r}
 #| code-fold: false
