@@ -2,7 +2,7 @@
 #### Chi-square distribution
 
 Let $k \in \posints$.
-A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ has the **chi-square distribution with $k$ degrees of freedom**,
+A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ has the **chi-square distribution with $k$ degrees of freedom**, <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
 written $X \sim \chi^2_k$,
 if $X$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv)
 with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
