@@ -48,7 +48,7 @@ f_curves |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Densities of the F-distribution for three pairs of degrees of freedom
+[Densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the [F-distribution](#def-f-dist) for three pairs of degrees of freedom <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
 
 :::
 

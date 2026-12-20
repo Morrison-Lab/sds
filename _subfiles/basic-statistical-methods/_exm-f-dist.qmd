@@ -44,7 +44,7 @@ f_curve |>
   ggplot2::coord_cartesian(ylim = y_window)
 ```
 
-The $F_{1, 9}$ density, with its 0.95 quantile,
+The $F_{1, 9}$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), with its 0.95 quantile,
 $`r round(f_quantile, 2)`$, which is also the square of the 0.975 quantile of $t_9$
 (dashed line)
 

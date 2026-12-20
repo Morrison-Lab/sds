@@ -4,8 +4,8 @@
 @fig-t-densities graphs the density in @eq-t-density
 for $k = 1, 4, 30$,
 with the [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) density for comparison.
-Each t density is symmetric about $0$, like the Gaussian density,
-but puts more probability far from $0$.
+Each t density is symmetric about $0$, like the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal), <!-- check-term-links: allow: symmetric means f(-x) = f(x) here, and no definition of a symmetric density exists yet -->
+but puts more [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) far from $0$.
 As $k$ grows, the t density approaches the Gaussian density.
 
 ::: {#fig-t-densities}
@@ -51,7 +51,7 @@ t_curves |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Densities of the [t-distribution](#def-t-dist) with 1, 4, and 30 degrees of freedom,
+[Densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the [t-distribution](#def-t-dist) with 1, 4, and 30 degrees of freedom, <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
 and the [standard Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal)
 
 :::
