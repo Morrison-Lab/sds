@@ -2,6 +2,6 @@
 #### Observed information for the exponential mean
 
 In the setting of @exr-prac-exp-mle,
-use the second derivative from @exr-prac-exp-mle-second-derivative to derive the [observed information](#def-oinf) $\oinf(\pmean; \vx) = -\hess(\pmean; \vx)$.
+use the second derivative from @exr-prac-exp-mle-second-derivative to derive the [observed information](intro-MLEs.qmd#def-oinf) $\oinf(\pmean; \vx) = -\hess(\pmean; \vx)$.
 
 :::

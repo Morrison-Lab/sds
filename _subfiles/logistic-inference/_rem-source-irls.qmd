@@ -29,7 +29,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-The source writes the logistic [score](intro-MLEs.qmd#def-score) and information, notes that Newton's method and [Fisher scoring](intro-MLEs.qmd#def-fisher-scoring) coincide, and rewrites the step as a weighted least squares fit.
+The source writes the logistic [score](intro-MLEs.qmd#def-score) and information, notes that Newton's method and [Fisher scoring](mle-data-examples.qmd#def-fisher-scoring) coincide, and rewrites the step as a weighted least squares fit.
 Here the step is stated as a theorem and proved, with the step length fixed at $1$.
 The example, using the six-patient trial, is new.
 The source's treatment of general generalized linear models, Gauss-Newton and Levenberg-Marquardt is not part of this section.
