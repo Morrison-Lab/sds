@@ -28,16 +28,16 @@ info_few <- cyclone_info$information[1]
 info_all <- cyclone_info$information[2]
 ```
 
-@fig-cyclone-information-seasons graphs the
-[log-likelihood](intro-MLEs.qmd#def-loglik) of the Poisson model,
-minus its maximum value,
-for the first 4 seasons of the cyclone data alone
-and for all `r nrow(cyclones)` seasons.
+@fig-cyclone-information-seasons graphs the <!-- check-term-links: allow: graphs is the verb for drawing a figure -->
+[log-likelihood](intro-MLEs.qmd#def-loglik) of the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) model,
+minus its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) value,
+for the first 4 seasons of the cyclone [data](model-validation.qmd#def-data-set) alone
+and for all `r nrow(cyclones)` seasons. <!-- check-term-links: allow: all counts seasons, not a quantifier -->
 By @exm-information-poisson,
 the [observed information](intro-MLEs.qmd#def-oinf) at the MLE $\hat\rate = \bar x$
 is $\sumin \rvar_\iobs / \hat\rate^2 = n / \hat\rate$.
 It is `r round(info_few, 2)` for the first 4 seasons
-and `r round(info_all, 2)` for all `r nrow(cyclones)`,
+and `r round(info_all, 2)` for all `r nrow(cyclones)`, <!-- check-term-links: allow: all counts seasons, not a quantifier -->
 so the `r nrow(cyclones)`-season curve falls away from its peak more steeply,
 and the data rule out more values of $\rate$ near the peak (@rem-why-information).
 
@@ -52,7 +52,7 @@ and the data rule out more values of $\rate$ near the peak (@rem-why-information
 #|   round(cyclone_info$mle[2], 2), " for all ", nrow(cyclones), ". ",
 #|   "The curve for all ", nrow(cyclones), " seasons is narrower ",
 #|   "and falls below -4 well inside the range, ",
-#|   "while the curve for 4 seasons stays above it over a wider range."
+#|   "while the curve for 4 seasons stays above -4 across the whole range."
 #|   )
 cyclone_rel_llik |>
   ggplot2::ggplot() +
@@ -65,8 +65,9 @@ cyclone_rel_llik |>
   ggplot2::coord_cartesian(ylim = llik_floor)
 ```
 
-Log-likelihood of the Poisson model for the cyclone data, minus its maximum,
-for the first 4 seasons and for all `r nrow(cyclones)` seasons
+[Log-likelihood](intro-MLEs.qmd#def-loglik) of the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) model for the cyclone [data](model-validation.qmd#def-data-set),
+minus its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum),
+for the first 4 seasons and for all `r nrow(cyclones)` seasons <!-- check-term-links: allow: all counts seasons, not a quantifier -->
 
 :::
 
