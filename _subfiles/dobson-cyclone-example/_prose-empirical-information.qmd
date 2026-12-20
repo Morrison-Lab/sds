@@ -3,7 +3,7 @@ is the sample covariance matrix (with divisor $n$)
 of the observations' scores,
 so it estimates the covariance matrix of one observation's score,
 $\einf(\param)/n$
-([Mean and variance of the score](intro-MLEs.qmd#thm-information-equality)).
+([Mean and variance of the score](intro-MLEs.qmd#thm-information-equality)). <!-- check-serial-comma: allow: the "and" joins the two nouns of a theorem title, not a list -->
 The empirical information needs only first derivatives,
 so it can be easier to compute than the observed information,
 and it can replace the observed information in the Newton-Raphson update.
