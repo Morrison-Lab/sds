@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-19 18:38:05 (PST)
+Last modified: 2026-12-19 20:29:00 (PST)
 
 # 1 Overview of maximum likelihood estimation
 
@@ -881,6 +881,16 @@ These notes write the [observed information](intro-MLEs.llms.md#def-oinf) as $I$
 >
 > In this example the mean and variance are exact: ${\mathbb{E}\mathopen{}\left[\bar X\right]\mathclose{}} = {\lambda}$ and ${\operatorname{Var}\mathopen{}\left(\bar X\right)\mathclose{}} = {\lambda}/n$. The approximation is in the Gaussian shape.
 
+> **NOTE:**
+>
+> *Remark 7* (Information measures how sharply the log-likelihood pins down the parameter). The [observed information](#def-oinf) is minus the curvature of the [log-likelihood](#def-loglik). When it is large, the log-likelihood falls steeply on either side of its peak. Then the [observations](exploratory-descriptive.llms.md#def-observation) make parameter values even slightly away from the peak much less likely than the peak itself. When it is small, the log-likelihood is nearly flat, and the observations barely tell nearby parameter values apart. So a larger information means that the observations say more about the parameter, which is what the name describes.
+>
+> [Theorem 15](#thm-dist-mle) states this relationship exactly. By that [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem), the approximate [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of the MLE is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of the [expected information](#def-einf). So more information means a smaller [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). In [Example 9](#exm-dist-mle-poisson), the expected information $n/{\lambda}$ is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the number of observations $n$, and the variance ${\lambda}/n$ shrinks by the same factor as $n$ grows.
+>
+> The name also fits [information theory](https://en.wikipedia.org/wiki/Information_theory), whose measure of how far one [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is from another is the [Kullback–Leibler divergence](#def-model-kl-divergence). By [Theorem 14](#thm-fisher-kl-curvature), the expected information is the curvature of [that divergence](#def-model-kl-divergence) at the true parameter value. So a larger information means that the distributions at nearby parameter values are easier to tell apart.
+>
+> Source: Wikipedia contributors [\[14\]](#ref-wikipedia_fisher_information).
+
 [Theorem 15](#thm-dist-mle) involves the unknown $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, so to use it we estimate $\mathcal{I}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$, by either the expected information at the MLE, $\mathcal{I}(\hat\theta_{\text{ML}})$, or the observed information at the MLE, $I(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}; \hat\theta_{\text{ML}})$. Either way, the estimated standard error of the $k$th entry of $\hat\theta_{\text{ML}}$ is:
 
 $${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\theta}_k\right)\mathclose{}} = \sqrt{\mathopen{}\left[{\mathopen{}\left(\hat{\mathcal{I}}\right)\mathclose{}}^{-1}\right]\mathclose{}_{kk}}$$
@@ -889,7 +899,7 @@ where $\hat{\mathcal{I}}$ is whichever estimate of $\mathcal{I}(\mathord{\smash[
 
 > **NOTE:**
 >
-> *Remark 7* (Observed versus expected information). Using the observed information is often more convenient, and there are settings where it is provably better by some criteria [\[17\]](#ref-efron1978assessing).
+> *Remark 8* (Observed versus expected information). Using the observed information is often more convenient, and there are settings where it is provably better by some criteria [\[17\]](#ref-efron1978assessing).
 
 > **NOTE:**
 >
@@ -950,7 +960,7 @@ By [Theorem 15](#thm-dist-mle), $(\hat{\theta}_k - \theta_k)/{\mathop{\widehat{
 
 > **NOTE:**
 >
-> *Remark 8* (Null distributions of the Wald statistics). By [Theorem 15](#thm-dist-mle), the statistic $Z$ of the [Wald test](#def-wald-test) has approximately a standard Gaussian distribution under $H_0$ in large samples. The Wald statistic for $q$ constraints ([Definition 14](#def-wald-statistic-q)) has approximately a $\chi^2_q$ distribution under $H_0$.
+> *Remark 9* (Null distributions of the Wald statistics). By [Theorem 15](#thm-dist-mle), the statistic $Z$ of the [Wald test](#def-wald-test) has approximately a standard Gaussian distribution under $H_0$ in large samples. The Wald statistic for $q$ constraints ([Definition 14](#def-wald-statistic-q)) has approximately a $\chi^2_q$ distribution under $H_0$.
 
 ### 1.9.3 Likelihood ratio tests for MLEs
 
@@ -1114,7 +1124,7 @@ By [Theorem 15](#thm-dist-mle), $(\hat{\theta}_k - \theta_k)/{\mathop{\widehat{
 
 > **NOTE:**
 >
-> *Remark 9* (Wilks’ theorem for nested models). Equivalently, in terms of nested models: if a full model $M_1$ has $p$ free parameters, and a nested model $M_0 \subset M_1$, obtained by imposing $q$ constraints on $M_1$, has $p_0 = p - q$ free parameters, then when $M_0$ is true, $\Lambda= 2\mathopen{}\left(\ell_{M_1}(\hat\theta_{\text{ML}}) - \ell_{M_0}(\hat{\theta}_0)\right)\mathclose{}$ converges in distribution to $\chi^2_q$.
+> *Remark 10* (Wilks’ theorem for nested models). Equivalently, in terms of nested models: if a full model $M_1$ has $p$ free parameters, and a nested model $M_0 \subset M_1$, obtained by imposing $q$ constraints on $M_1$, has $p_0 = p - q$ free parameters, then when $M_0$ is true, $\Lambda= 2\mathopen{}\left(\ell_{M_1}(\hat\theta_{\text{ML}}) - \ell_{M_0}(\hat{\theta}_0)\right)\mathclose{}$ converges in distribution to $\chi^2_q$.
 
 > **NOTE:**
 >
@@ -1184,7 +1194,7 @@ See also [\[1, Sec. 5.7\]](#ref-dobson4e) and <https://online.stat.psu.edu/stat5
 
 > **NOTE:**
 >
-> *Remark 10* (Exact and approximate tests). The $t$ and $F$ distributions are defined in [Statistical Inference](inference.llms.md#sec-reference-distributions). The exact tests assume $Y_i\ \sim_{\perp\!\!\!\perp}\ N(\mu_i, \sigma^2)$, with a common variance. The approximate tests hold asymptotically, for any model that is correctly specified and satisfies the regularity conditions of [Theorem 15](#thm-dist-mle), Gaussian or not.
+> *Remark 11* (Exact and approximate tests). The $t$ and $F$ distributions are defined in [Statistical Inference](inference.llms.md#sec-reference-distributions). The exact tests assume $Y_i\ \sim_{\perp\!\!\!\perp}\ N(\mu_i, \sigma^2)$, with a common variance. The approximate tests hold asymptotically, for any model that is correctly specified and satisfies the regularity conditions of [Theorem 15](#thm-dist-mle), Gaussian or not.
 
 ### 1.9.5 Prediction intervals
 
@@ -1214,7 +1224,7 @@ Usually $m = 1$. The term $1/n$ accounts for the uncertainty in $\hat{\mu}$, and
 
 > **NOTE:**
 >
-> *Remark 11* (Prediction intervals versus confidence intervals). A [confidence interval](inference.llms.md#def-confidence-interval) covers a fixed parameter, such as the population mean $\mu$. A prediction interval ([Definition 16](#def-prediction-interval)) covers a random quantity, such as a new outcome, or, in the example above, the sample mean $\bar X^*$ of $m$ new observations. Its probability accounts for the randomness of the new observations, not only of the observed data.
+> *Remark 12* (Prediction intervals versus confidence intervals). A [confidence interval](inference.llms.md#def-confidence-interval) covers a fixed parameter, such as the population mean $\mu$. A prediction interval ([Definition 16](#def-prediction-interval)) covers a random quantity, such as a new outcome, or, in the example above, the sample mean $\bar X^*$ of $m$ new observations. Its probability accounts for the randomness of the new observations, not only of the observed data.
 >
 > In the Gaussian example above, the standard error of $\hat{\mu}= \bar X$ is $\sigma/ \sqrt{n}$, so the two intervals, the [Wald confidence interval](#def-wald-ci) for $\mu$ and the prediction interval for $\bar X^*$, are
 >

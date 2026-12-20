@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-19 18:38:05 (PST)
+Last modified: 2026-12-19 20:29:00 (PST)
 
 # 1 Example: maximum likelihood for tropical cyclones in Australia
 
@@ -518,6 +518,30 @@ $$\tilde {\lambda}\stackrel{\text{def}}{=}\bar x$$
 >
 > Figure 8: Observed information of the cyclone data
 
+> **NOTE:**
+>
+> **Example 1 (More seasons give more information)** [Figure 9](#fig-cyclone-information-seasons) graphs the [log-likelihood](intro-MLEs.llms.md#def-loglik) of the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) model, minus its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) value, for the first 4 [observations](exploratory-descriptive.llms.md#def-observation) of the cyclone [data set](model-validation.llms.md#def-data-set) alone and for all 13 seasons. By the [Information for Poisson data](intro-MLEs.llms.md#exm-information-poisson) example, the [observed information](intro-MLEs.llms.md#def-oinf) at the MLE $\hat{{\lambda}}= {\bar{x}}$ is $\sum_{i=1}^nx_i/ \hat{{\lambda}}^2 = n/ \hat{{\lambda}}$. It is 0.76 for the first 4 seasons and 2.35 for all 13. So the 13-season curve falls away from its peak more steeply. It drops below $-4$ for values of ${\lambda}$ well inside the plotted range, while the 4-season curve stays above $-4$ across the whole range. The remark on [why the negative Hessian is called information](intro-MLEs.llms.md#rem-why-information), on the overview page, explains what that steeper fall means.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > cyclone_rel_llik |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `mean cyclones per season`,
+> >     y = `log-likelihood minus its maximum`,
+> >     linetype = data
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::coord_cartesian(ylim = llik_floor)
+> > ```
+> >
+> > [![Two downward-opening curves of the log-likelihood minus its maximum against the mean number of cyclones per season, from 3 to 9. Each curve peaks at 0 at its maximum likelihood estimate, 5.25 for the first 4 seasons and 5.54 for all 13. The curve for all 13 seasons is narrower and falls below -4 well inside the range, while the curve for 4 seasons stays above -4 across the whole range.](mle-data-examples_files/figure-html/unnamed-chunk-12-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-12-1.png "Figure 9: Log-likelihood of the Poisson model for the cyclone data set,  minus its maximum, using the first 4 observations and using all 13")
+> >
+> > Figure 9: [Log-likelihood](intro-MLEs.llms.md#def-loglik) of the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) model for the cyclone [data set](model-validation.llms.md#def-data-set), minus its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum), using the first 4 [observations](exploratory-descriptive.llms.md#def-observation) and using all 13
+
 ### 1.0.6 Finding the MLE using the Newton-Raphson algorithm
 
 #### 1.0.6.1 Iterative maximization
@@ -571,7 +595,7 @@ The expected information is sometimes simpler to compute than the observed infor
 
 > **NOTE:**
 >
-> **Example 1 (Fisher scoring for Poisson data)**  
+> **Example 2 (Fisher scoring for Poisson data)**  
 >
 > For $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})$, the score is $\ell'({\lambda}) = n\bar x/{\lambda}- n$ and the expected information is $\mathcal{I}({\lambda}) = n/{\lambda}$ ([Information for Poisson data](intro-MLEs.llms.md#exm-information-poisson)), so one [Fisher scoring](#def-fisher-scoring) step from any ${\widehat{\lambda}}^*> 0$ gives:
 >
@@ -607,7 +631,7 @@ For $\operatorname{iid}$ data, $\frac{1}{n}I_e(\theta; \mathord{\smash[b]{\under
 
 > **NOTE:**
 >
-> **Example 2 (Finding the MLE using the Newton-Raphson algorithm)** We found the MLE $\hat{{\lambda}}= {\bar{x}}$ by solving the score equation $\ell'({\lambda}) = 0$ algebraically ([Exercise 15](#exr-solve-score-equation)). If we could not have solved it, we could instead start from an initial guess such as ${\widehat{\lambda}}^*= 3$ and apply the [Newton-Raphson algorithm](#sec-newton-raphson).
+> **Example 3 (Finding the MLE using the Newton-Raphson algorithm)** We found the MLE $\hat{{\lambda}}= {\bar{x}}$ by solving the score equation $\ell'({\lambda}) = 0$ algebraically ([Exercise 15](#exr-solve-score-equation)). If we could not have solved it, we could instead start from an initial guess such as ${\widehat{\lambda}}^*= 3$ and apply the [Newton-Raphson algorithm](#sec-newton-raphson).
 >
 > ``` downlit
 > cur_lambda_est <- 3
@@ -632,7 +656,7 @@ $$\begin{aligned}
 + \mathopen{}\left(-\frac{72}{{\mathopen{}\left({\widehat{\lambda}}^*\right)\mathclose{}}^{2}}\right)\mathclose{} ({\lambda}- {\widehat{\lambda}}^*)
 \end{aligned}$$
 
-[Figure 9](#fig-cyclone-newton-step1) compares the score function and the approximate score function at ${\widehat{\lambda}}^*= 3$.
+[Figure 10](#fig-cyclone-newton-step1) compares the score function and the approximate score function at ${\widehat{\lambda}}^*= 3$.
 
 > **NOTE:**
 >
@@ -680,11 +704,11 @@ $$\begin{aligned}
 > print(plot1)
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-11-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-11-1.png "Figure 9: Score function of the cyclone data and its first-order approximation at the initial guess")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-13-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-13-1.png "Figure 10: Score function of the cyclone data and its first-order approximation at the initial guess")
 >
-> Figure 9: Score function of the cyclone data and its first-order approximation at the initial guess
+> Figure 10: Score function of the cyclone data and its first-order approximation at the initial guess
 
-Approximating the score function by a linear function is equivalent to approximating the log-likelihood by a second-order Taylor polynomial ([Figure 10](#fig-cyclone-newton-step1-loglik)):
+Approximating the score function by a linear function is equivalent to approximating the log-likelihood by a second-order Taylor polynomial ([Figure 11](#fig-cyclone-newton-step1-loglik)):
 
 $$\ell^*({\lambda}) \stackrel{\text{def}}{=}
 \ell({\widehat{\lambda}}^*) +
@@ -734,9 +758,9 @@ $$\ell^*({\lambda}) \stackrel{\text{def}}{=}
 > print(plot_loglik)
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-12-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-12-1.png "Figure 10: Log-likelihood of the cyclone data and its second-order approximation at the initial guess")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-14-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-14-1.png "Figure 11: Log-likelihood of the cyclone data and its second-order approximation at the initial guess")
 >
-> Figure 10: Log-likelihood of the cyclone data and its second-order approximation at the initial guess
+> Figure 11: Log-likelihood of the cyclone data and its second-order approximation at the initial guess
 
 Solving the approximate score equation $\ell'^*({\lambda}) = 0$ gives the next estimate:
 
@@ -778,11 +802,11 @@ new_lambda_est
 > print(plot2)
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-13-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-13-1.png "Figure 11: The first Newton-Raphson update: the new estimate is where the approximate score function crosses zero")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-15-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-15-1.png "Figure 12: The first Newton-Raphson update: the new estimate is where the approximate score function crosses zero")
 >
-> Figure 11: The first Newton-Raphson update: the new estimate is where the approximate score function crosses zero
+> Figure 12: The first Newton-Raphson update: the new estimate is where the approximate score function crosses zero
 
-We update ${\widehat{\lambda}}^*\leftarrow 4.375$ and repeat the process ([Figure 12](#fig-cyclone-newton-step2)).
+We update ${\widehat{\lambda}}^*\leftarrow 4.375$ and repeat the process ([Figure 13](#fig-cyclone-newton-step2)).
 
 > **NOTE:**
 >
@@ -805,9 +829,9 @@ We update ${\widehat{\lambda}}^*\leftarrow 4.375$ and repeat the process ([Figur
 >   )
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-14-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-14-1.png "Figure 12: The approximate score function at the updated estimate")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-16-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-16-1.png "Figure 13: The approximate score function at the updated estimate")
 >
-> Figure 12: The approximate score function at the updated estimate
+> Figure 13: The approximate score function at the updated estimate
 
 We repeat this process until the log-likelihood stops changing ([Table 3](#tbl-mle-converge)).
 
@@ -887,9 +911,9 @@ The final estimate matches the closed-form MLE, $\bar x = 5.53846$ ([Exercise 1
 >   ggplot2::labs(col = "iteration")
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-16-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-16-1.png "Figure 13: Newton-Raphson steps toward the MLE of the Poisson model (Equation 1) for the cyclone data")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-18-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-18-1.png "Figure 14: Newton-Raphson steps toward the MLE of the Poisson model (Equation 1) for the cyclone data")
 >
-> Figure 13: Newton-Raphson steps toward the MLE of the Poisson model ([Equation 1](#eq-iid-model)) for the cyclone data
+> Figure 14: Newton-Raphson steps toward the MLE of the Poisson model ([Equation 1](#eq-iid-model)) for the cyclone data
 
 # 2 Example: hormone therapy study
 
@@ -924,7 +948,7 @@ The `rmb` R package includes the same file, which these notes use so that render
 >
 > Table 4: The first rows of the HERS dataset
 
-To keep the likelihood graphs readable, we use only the first 100 eligible participants ([Figure 14](#fig-hers-glucose-hist)); with the whole subset, the likelihood would be too concentrated to graph clearly.
+To keep the likelihood graphs readable, we use only the first 100 eligible participants ([Figure 15](#fig-hers-glucose-hist)); with the whole subset, the likelihood would be too concentrated to graph clearly.
 
 Show code
 
@@ -964,9 +988,9 @@ summary(glucose_data)
 > print(plot1)
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-20-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-20-1.png "Figure 14: Fasting glucose among 100 HERS participants without diabetes who do not exercise")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-22-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-22-1.png "Figure 15: Fasting glucose among 100 HERS participants without diabetes who do not exercise")
 >
-> Figure 14: Fasting glucose among 100 HERS participants without diabetes who do not exercise
+> Figure 15: Fasting glucose among 100 HERS participants without diabetes who do not exercise
 
 The histogram is irregular, as histograms of 100 observations often are, with a somewhat longer right tail than left tail. A Gaussian model is a rough but usable starting point.
 
@@ -983,7 +1007,7 @@ c(mu_hat = mu_hat, sigma_sq_hat = sigma_sq_hat)
 #>       98.660      104.744
 ```
 
-[Figure 15](#fig-hers-fitted) superimposes the fitted Gaussian density on the histogram.
+[Figure 16](#fig-hers-fitted) superimposes the fitted Gaussian density on the histogram.
 
 > **NOTE:**
 >
@@ -997,9 +1021,9 @@ c(mu_hat = mu_hat, sigma_sq_hat = sigma_sq_hat)
 >   )
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-22-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-22-1.png "Figure 15: Fasting glucose, with the fitted Gaussian density in red")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-24-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-24-1.png "Figure 16: Fasting glucose, with the fitted Gaussian density in red")
 >
-> Figure 15: Fasting glucose, with the fitted Gaussian density in red
+> Figure 16: Fasting glucose, with the fitted Gaussian density in red
 
 The fitted curve follows the overall shape of the histogram, but it underestimates the frequency of values between 110 and 122 mg/dL, consistent with the histogram’s longer right tail.
 
@@ -1023,7 +1047,7 @@ loglik(mu = mu_hat, sigma = sigma_hat, x = glucose_data)
 #> [1] -374.47
 ```
 
-[Figure 16](#fig-hers-lik-mu) graphs the likelihood and log-likelihood as functions of $\mu$, with $\sigma$ fixed at $\hat{\sigma}_{\text{ML}}$.
+[Figure 17](#fig-hers-lik-mu) graphs the likelihood and log-likelihood as functions of $\mu$, with $\sigma$ fixed at $\hat{\sigma}_{\text{ML}}$.
 
 > **NOTE:**
 >
@@ -1041,7 +1065,7 @@ loglik(mu = mu_hat, sigma = sigma_hat, x = glucose_data)
 >   ggplot2::geom_vline(xintercept = mu_hat, col = "red")
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-24-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-24-1.png "Figure 16 (a): Likelihood")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-26-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-26-1.png "Figure 17 (a): Likelihood")
 >
 > \(a\) Likelihood
 >
@@ -1059,13 +1083,13 @@ loglik(mu = mu_hat, sigma = sigma_hat, x = glucose_data)
 >   ggplot2::geom_vline(xintercept = mu_hat, col = "red")
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-25-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-25-1.png "Figure 16 (b): Log-likelihood")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-27-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-27-1.png "Figure 17 (b): Log-likelihood")
 >
 > \(b\) Log-likelihood
 >
-> Figure 16: Likelihood and log-likelihood of the HERS glucose data as functions of $\mu$, with $\sigma= \hat{\sigma}_{\text{ML}}$; the red line marks $\hat{\mu}_{\text{ML}}$
+> Figure 17: Likelihood and log-likelihood of the HERS glucose data as functions of $\mu$, with $\sigma= \hat{\sigma}_{\text{ML}}$; the red line marks $\hat{\mu}_{\text{ML}}$
 
-[Figure 17](#fig-hers-lik-sigma) graphs them as functions of $\sigma$, with $\mu$ fixed at $\hat{\mu}_{\text{ML}}$.
+[Figure 18](#fig-hers-lik-sigma) graphs them as functions of $\sigma$, with $\mu$ fixed at $\hat{\mu}_{\text{ML}}$.
 
 > **NOTE:**
 >
@@ -1083,7 +1107,7 @@ loglik(mu = mu_hat, sigma = sigma_hat, x = glucose_data)
 >   ggplot2::ylab("likelihood")
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-26-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-26-1.png "Figure 17 (a): Likelihood")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-28-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-28-1.png "Figure 18 (a): Likelihood")
 >
 > \(a\) Likelihood
 >
@@ -1101,15 +1125,15 @@ loglik(mu = mu_hat, sigma = sigma_hat, x = glucose_data)
 >   ggplot2::ylab("log-likelihood")
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-27-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-27-1.png "Figure 17 (b): Log-likelihood")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-29-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-29-1.png "Figure 18 (b): Log-likelihood")
 >
 > \(b\) Log-likelihood
 >
-> Figure 17: Likelihood and log-likelihood of the HERS glucose data as functions of $\sigma$, with $\mu= \hat{\mu}_{\text{ML}}$; the red line marks $\hat{\sigma}_{\text{ML}}$
+> Figure 18: Likelihood and log-likelihood of the HERS glucose data as functions of $\sigma$, with $\mu= \hat{\mu}_{\text{ML}}$; the red line marks $\hat{\sigma}_{\text{ML}}$
 
 ### 2.0.4 Log-likelihood surface
 
-[Figure 18](#fig-3d-llik) graphs the log-likelihood over both parameters at once.
+[Figure 19](#fig-3d-llik) graphs the log-likelihood over both parameters at once.
 
 > **NOTE:**
 >
@@ -1139,7 +1163,7 @@ loglik(mu = mu_hat, sigma = sigma_hat, x = glucose_data)
 >   )
 > ```
 >
-> Figure 18: Log-likelihood of the HERS glucose data as a function of $\mu$ and $\sigma$ (interactive: drag to rotate)
+> Figure 19: Log-likelihood of the HERS glucose data as a function of $\mu$ and $\sigma$ (interactive: drag to rotate)
 
 ### 2.0.5 Standard errors by sample size
 
@@ -1155,7 +1179,7 @@ $$\begin{aligned}
 && \text{(square root of a quotient)}
 \end{aligned}$$
 
-which shrinks in proportion to $1/\sqrt{n}$ ([Figure 19](#fig-hers-se-by-n)).
+which shrinks in proportion to $1/\sqrt{n}$ ([Figure 20](#fig-hers-se-by-n)).
 
 > **NOTE:**
 >
@@ -1172,9 +1196,9 @@ which shrinks in proportion to $1/\sqrt{n}$ ([Figure 19](#fig-hers-se-by-n)).
 >   ggplot2::ylab("Standard error of mu-hat (mg/dL)")
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-30-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-30-1.png "Figure 19: Standard error of \hat{\mu}_{\text{ML}} as a function of sample size, with \sigma= \hat{\sigma}_{\text{ML}}")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-32-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-32-1.png "Figure 20: Standard error of \hat{\mu}_{\text{ML}} as a function of sample size, with \sigma= \hat{\sigma}_{\text{ML}}")
 >
-> Figure 19: Standard error of $\hat{\mu}_{\text{ML}}$ as a function of sample size, with $\sigma= \hat{\sigma}_{\text{ML}}$
+> Figure 20: Standard error of $\hat{\mu}_{\text{ML}}$ as a function of sample size, with $\sigma= \hat{\sigma}_{\text{ML}}$
 
 ### 2.0.6 Power
 
@@ -1218,7 +1242,7 @@ power(n = n_obs, null = mu0, alt = mu1, sigma = sigma_hat)
 #> [1] 0.99828
 ```
 
-[Figure 20](#fig-hers-power) graphs the power as a function of the sample size.
+[Figure 21](#fig-hers-power) graphs the power as a function of the sample size.
 
 > **NOTE:**
 >
@@ -1237,9 +1261,9 @@ power(n = n_obs, null = mu0, alt = mu1, sigma = sigma_hat)
 >   ggplot2::xlab("Sample size, n")
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-33-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-33-1.png "Figure 20: Power of the test of H_0: \mu= 95 against \mu_1 = 100 mg/dL, by sample size")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-35-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-35-1.png "Figure 21: Power of the test of H_0: \mu= 95 against \mu_1 = 100 mg/dL, by sample size")
 >
-> Figure 20: Power of the test of $H_0: \mu= 95$ against $\mu_1 = 100$ mg/dL, by sample size
+> Figure 21: Power of the test of $H_0: \mu= 95$ against $\mu_1 = 100$ mg/dL, by sample size
 
 > **NOTE:**
 >
