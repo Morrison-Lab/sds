@@ -19,27 +19,10 @@ format:
 
 {{< slidebreak >}}
 
-## The WCGS data {#sec-wcgs-data}
-
-{{< include sds/_subfiles/exploratory-descriptive/_wcgs-intro.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/exploratory-descriptive/_exr-def-type-A.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/exploratory-descriptive/_sol-def-type-A.qmd >}}
-
-{{< slidebreak >}}
-
-## Study design
-
-{{< include sds/_subfiles/exploratory-descriptive/_wcgs-design.qmd >}}
-
-{{< slidebreak >}}
-
 ## Loading the data {#sec-load-wcgs}
+
+Exploratory data analysis of the [WCGS data](data.qmd#sec-wcgs-data) <!-- check-term-links: allow: the data set definition is on a later page, model-validation.qmd -->
+starts by loading them into R.
 
 {{< include sds/_subfiles/exploratory-descriptive/_load-wcgs.qmd >}}
 

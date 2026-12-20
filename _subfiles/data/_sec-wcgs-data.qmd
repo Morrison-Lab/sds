@@ -1,0 +1,15 @@
+## Study aims
+
+{{< include sds/_subfiles/data/_sub-wcgs-aims.qmd >}}
+
+{{< slidebreak >}}
+
+## Study design
+
+{{< include sds/_subfiles/data/_wcgs-design.qmd >}}
+
+{{< slidebreak >}}
+
+## Outcomes by behavior pattern
+
+{{< include sds/_subfiles/data/_fig-wcgs-chd-by-behavior.qmd >}}

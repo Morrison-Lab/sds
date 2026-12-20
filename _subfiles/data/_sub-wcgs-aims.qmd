@@ -1,0 +1,9 @@
+{{< include sds/_subfiles/data/_wcgs-intro.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/data/_exr-def-type-A.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/data/_sol-def-type-A.qmd >}}
