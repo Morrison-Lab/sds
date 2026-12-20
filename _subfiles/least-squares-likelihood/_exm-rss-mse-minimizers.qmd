@@ -2,12 +2,13 @@
 #### Residual sum of squares and sMSE of glucose lines
 
 For the `r nrow(hers_bmi)` HERS participants with a BMI measurement,
-@fig-rss-mse-slopes holds the intercept term of a
+@fig-rss-mse-slopes holds the [intercept term](correlation-regression.qmd#def-slr-intercept) of a
 [simple linear regression](correlation-regression.qmd#def-slr) of glucose on BMI
-at its OLS estimate
-and varies the slope.
-The residual sum of squares and the sMSE trace the same curve on scales $n$ times apart,
-so both reach their lowest point at the OLS slope,
+at its [OLS estimate](correlation-regression.qmd#def-ols)
+and varies the [slope](correlation-regression.qmd#def-slr-slope).
+The [residual sum of squares](correlation-regression.qmd#def-rss) and the [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) trace the same curve on scales $n$ times apart,
+so both reach their lowest point at the OLS slope, <!-- check-term-links: allow: "lowest point" is the bottom of a curve, not a geometric point -->
+
 `r signif(ols_slope, 3)` mg/dL per kg/m^2^,
 as @cor-rss-mse-minimizers says.
 
@@ -30,7 +31,7 @@ rss_mse_curves |>
   ggplot2::facet_wrap(~criterion, ncol = 1, scales = "free_y")
 ```
 
-The residual sum of squares (top) and the [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) (bottom) of glucose lines with the OLS intercept term,
+The [residual sum of squares](correlation-regression.qmd#def-rss) (top) and the [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) (bottom) of glucose lines with the [OLS](correlation-regression.qmd#def-ols) [intercept term](correlation-regression.qmd#def-slr-intercept),
 by [slope](correlation-regression.qmd#def-slr-slope); the dashed line marks the OLS slope
 
 :::
