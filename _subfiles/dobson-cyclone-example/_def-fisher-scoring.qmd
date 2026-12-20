@@ -4,7 +4,7 @@
 **Fisher scoring** (also called the **method of scoring**)
 is the [Newton-Raphson algorithm](#def-newton-raphson)
 with the observed information $\oinf(\vx; \esttmp{\param})$ in the update
-replaced by the [expected information](#def-einf) $\einf(\esttmp{\param})$:
+replaced by the [expected information](intro-MLEs.qmd#def-einf) $\einf(\esttmp{\param})$:
 
 $$
 \esttmp{\param} \leftarrow \esttmp{\param} + \inv{\einff{\esttmp{\param}}} \scoref{\vx; \esttmp{\param}}

@@ -1,7 +1,7 @@
 :::{#exr-bernoulli-loglik-one-group}
 #### Log-likelihood of binary outcomes with one event probability
 
-Derive the [log-likelihood](#def-loglik) of $\vy$
+Derive the [log-likelihood](intro-MLEs.qmd#def-loglik) of $\vy$
 from @exr-bernoulli-likelihood-one-group.
 
 :::
@@ -10,7 +10,7 @@ from @exr-bernoulli-likelihood-one-group.
 
 :::{#sol-bernoulli-loglik-one-group}
 
-Starting from the [likelihood](#def-lik) in @thm-bernoulli-likelihood-one-group,
+Starting from the [likelihood](intro-MLEs.qmd#def-lik) in @thm-bernoulli-likelihood-one-group,
 where $\sumof{\vy} \eqdef \sumin \outvar_\iobs$:
 
 $$

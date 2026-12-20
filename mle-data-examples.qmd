@@ -1,0 +1,27 @@
+---
+title: "Maximum Likelihood Examples with Data"
+format:
+  html: default
+  revealjs:
+    output-file: mle-data-examples-slides.html
+    shift-heading-level-by: 1
+  pdf:
+    output-file: mle-data-examples-handout.pdf
+  docx:
+    output-file: mle-data-examples-handout.docx
+---
+
+# Example: maximum likelihood for tropical cyclones in Australia
+
+{{< include sds/_subfiles/shared-config.qmd >}}
+
+{{< include sds/_subfiles/dobson-cyclone-example.qmd >}}
+
+# Example: hormone therapy study {#sec-hers-mle-example}
+
+{{< include sds/_subfiles/HERS-example.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

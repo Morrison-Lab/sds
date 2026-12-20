@@ -2,6 +2,6 @@
 #### Score contribution of one binary outcome
 
 In the setting of @exr-bernoulli-loglik-contribution,
-derive the [score](#def-score) contribution $\score_\iobs(\prob) \eqdef \deriv{\prob} \llik_\iobs(\prob)$ of [observation](exploratory-descriptive.qmd#def-observation) $\iobs$.
+derive the [score](intro-MLEs.qmd#def-score) contribution $\score_\iobs(\prob) \eqdef \deriv{\prob} \llik_\iobs(\prob)$ of [observation](exploratory-descriptive.qmd#def-observation) $\iobs$.
 
 :::

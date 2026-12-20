@@ -68,6 +68,10 @@ website:
             href: inference.qmd
           - text: "Maximum Likelihood"
             href: intro-MLEs.qmd
+          - text: "Maximum Likelihood for Bernoulli and Gaussian Models"
+            href: mle-models.qmd
+          - text: "Maximum Likelihood Examples with Data"
+            href: mle-data-examples.qmd
           - text: "Properties of Estimators"
             href: estimator-properties.qmd
           - text: "Simulation Studies"
@@ -139,6 +143,10 @@ website:
             href: inference.qmd
           - text: "Maximum Likelihood"
             href: intro-MLEs.qmd
+          - text: "Maximum Likelihood for Bernoulli and Gaussian Models"
+            href: mle-models.qmd
+          - text: "Maximum Likelihood Examples with Data"
+            href: mle-data-examples.qmd
           - text: "Properties of Estimators"
             href: estimator-properties.qmd
           - text: "Simulation Studies"

@@ -1,10 +1,12 @@
 :::{#exm-fisher-scoring-poisson}
 #### Fisher scoring for Poisson data
 
+<!-- no-figure: only a link changed here in the intro-MLEs split (#743); the figure is #745 -->
+
 For $\dsn{X} \siid \Pois(\rate)$,
 the score is $\score(\rate) = n\bar x/\rate - n$
 and the expected information is $\einf(\rate) = n/\rate$
-(@exm-information-poisson), so one Fisher scoring step from any $\esttmpl > 0$ gives:
+([Information for Poisson data](intro-MLEs.qmd#exm-information-poisson)), so one [Fisher scoring](#def-fisher-scoring) step from any $\esttmpl > 0$ gives:
 
 $$
 \begin{aligned}

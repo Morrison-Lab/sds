@@ -2,7 +2,7 @@
 #### Score function of a Bernoulli variable
 
 Let $X \sim \Ber(\prob)$, with event probability $\prob$ and observed value $x \in \cb{0, 1}$.
-The [score](#def-score) $\score$ of the single observation $x$
+The [score](intro-MLEs.qmd#def-score) $\score$ of the single observation $x$
 is the derivative of its log-likelihood $\loglik$ with respect to $\prob$.
 It equals the [precision](https://morrison-lab.github.io/pds/variance-covariance.html#def-precision) $\precision = 1 / \Var{X}$ of $X$
 times the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $\devn \eqdef x - \E{X}$ of $x$ from the mean $\E{X}$:
@@ -13,7 +13,7 @@ $$\score = \precision \devn = \frac{\devn}{\Var{X}} = \frac{x - \prob}{\prob(1 -
 
 ::: proof
 
-The [score](#def-score) as $(x - \prob) / \paren{\prob(1 - \prob)}$ is the solution to @exr-derive-bernoulli-score, worked in @sol-derive-bernoulli-score.
+The [score](intro-MLEs.qmd#def-score) as $(x - \prob) / \paren{\prob(1 - \prob)}$ is the solution to @exr-derive-bernoulli-score, worked in @sol-derive-bernoulli-score.
 Writing the score as $\devn / \Var{X}$ and then as $\precision \devn$ is the solution to @exr-derive-bernoulli-score-deviation,
 worked in @sol-derive-bernoulli-score-deviation.
 The proof builds on @cor-bernoulli-loglik-contribution-logodds.

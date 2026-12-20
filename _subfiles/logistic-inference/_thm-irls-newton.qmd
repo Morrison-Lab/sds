@@ -5,8 +5,8 @@
 Suppose the outcomes follow the [logistic regression model](#def-logistic-regression).
 One step of [iteratively reweighted least squares](#def-irls) from $\vcoef^*$ equals
 
-- one step of the [Newton-Raphson algorithm](intro-MLEs.qmd#def-newton-raphson) on the [log-likelihood](intro-MLEs.qmd#def-loglik) from $\vcoef^*$, and
-- one step of [Fisher scoring](intro-MLEs.qmd#def-fisher-scoring) from $\vcoef^*$:
+- one step of the [Newton-Raphson algorithm](mle-data-examples.qmd#def-newton-raphson) on the [log-likelihood](intro-MLEs.qmd#def-loglik) from $\vcoef^*$, and
+- one step of [Fisher scoring](mle-data-examples.qmd#def-fisher-scoring) from $\vcoef^*$:
 
 $$
 \vcoef^* + \inv{\paren{\qform{W}{X}}} \tp{X} \paren{\voutvar - \vprob^*}.
@@ -20,7 +20,7 @@ The [log-likelihood](intro-MLEs.qmd#def-loglik) has [score](intro-MLEs.qmd#def-s
 and the Hessian does not involve the outcomes
 (proof of @thm-logistic-mle-distribution).
 So the [observed information](intro-MLEs.qmd#def-oinf) $\qform{W}{X}$ equals the [expected information](intro-MLEs.qmd#def-einf),
-and the Newton-Raphson and [Fisher scoring](intro-MLEs.qmd#def-fisher-scoring) steps both equal @eq-irls-newton.
+and the Newton-Raphson and [Fisher scoring](mle-data-examples.qmd#def-fisher-scoring) steps both equal @eq-irls-newton.
 
 For [IRLS](#def-irls), the working responses satisfy $W \vecf{z} = W X \vcoef^* + \paren{\voutvar - \vprob^*}$, so
 
