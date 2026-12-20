@@ -16,7 +16,7 @@ format:
 Fitting a regression by [least squares](correlation-regression.qmd#def-ols),
 by the smallest [mean squared error](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse),
 and by [maximum likelihood](intro-MLEs.qmd#def-mle) under [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) errors
-all give the same [estimate](estimation.qmd#def-estimate) of the parameters of the conditional mean.
+all give the same [estimate](estimation.qmd#def-estimate) of the parameters of the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation).
 
 # The HERS data
 

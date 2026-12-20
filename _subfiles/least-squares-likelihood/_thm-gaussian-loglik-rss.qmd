@@ -1,9 +1,10 @@
 ::: {#thm-gaussian-loglik-rss}
 #### The Gaussian log-likelihood is a decreasing linear function of the residual sum of squares
 
-For outcomes $\dsn{y}$ from a [homoskedastic](correlation-regression.qmd#def-homoskedastic)
+For [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $\dsn{y}$ from a [homoskedastic](correlation-regression.qmd#def-homoskedastic)
 [conditional Gaussian model](correlation-regression.qmd#def-cond-gaussian)
-with mean function $\mean(x; \vparam)$ and shared [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$,
+with [mean function](model-validation.qmd#def-mean-function) $\mean(x; \vparam)$ and shared [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$, <!-- check-forward-crossrefs: allow: the conditional Gaussian model definition linked above already names its mean function, and sds#710 is moving the page that defines the term to lds -->
+
 the [log-likelihood](intro-MLEs.qmd#def-loglik) is
 
 $$\llik(\vparam, \varpar) = -\frac{n}{2}\logf{2\circconst\varpar} - \frac{1}{2\varpar}\RSS(\vparam).$$ {#eq-gaussian-loglik-rss}
