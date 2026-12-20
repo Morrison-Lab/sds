@@ -26,7 +26,7 @@ Each method replaces the [score function](intro-MLEs.qmd#def-score) by a line th
 and takes the line's zero as its next [estimate](estimation.qmd#def-estimate).
 Newton-Raphson's line has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\hessian(\esttmpl)$, the tangent to the score function.
 Fisher scoring's line has slope $-\einf(\esttmpl)$,
-and for Poisson data that line crosses zero exactly at $\bar x$.
+and for Poisson data that line crosses zero exactly at $\xbar$.
 
 :::{#fig-fisher-scoring-poisson}
 
@@ -87,7 +87,7 @@ score_curve |>
 
 One step of each method from $\esttmpl = `r fs_start`$ (black [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space)) on the [score function](intro-MLEs.qmd#def-score) of the cyclone data: <!-- check-term-links: allow: data names the cyclone records here, and its definition is on a later page -->
 Newton-Raphson moves to $`r round(nr_next, 3)`$,
-while [Fisher scoring](#def-fisher-scoring) moves to the MLE $\bar x = `r round(xbar, 3)`$ (dashed line)
+while [Fisher scoring](#def-fisher-scoring) moves to the MLE $\xbar = `r round(xbar, 3)`$ (dashed line)
 
 :::
 
