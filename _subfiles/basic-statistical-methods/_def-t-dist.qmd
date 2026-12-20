@@ -2,7 +2,7 @@
 #### t-distribution (Student's t-distribution)
 
 Let $k \in \posints$.
-A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ has the **t-distribution with $k$ degrees of freedom**
+A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ has the **t-distribution with $k$ degrees of freedom** <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
 (or **Student's t-distribution**),
 written $X \sim t_k$,
 if $X$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv)
