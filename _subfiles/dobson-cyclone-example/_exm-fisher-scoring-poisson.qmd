@@ -21,7 +21,7 @@ $$
 So Fisher scoring reaches the MLE $\bar x$ in one step,
 while Newton-Raphson needs several (@tbl-mle-converge).
 
-@fig-fisher-scoring-poisson shows why, for the cyclone data.
+@fig-fisher-scoring-poisson illustrates this result for the cyclone data.
 Each method replaces the [score function](intro-MLEs.qmd#def-score) by a line through $\paren{\esttmpl, \score(\esttmpl)}$
 and takes the line's zero as its next [estimate](estimation.qmd#def-estimate).
 Newton-Raphson's line has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\hessian(\esttmpl)$, the tangent to the score function.
@@ -32,16 +32,22 @@ and for Poisson data that line crosses zero exactly at $\xbar$.
 
 ```{r}
 #| fig-alt: >
-#|   The score function of the cyclone data, a decreasing curve
-#|   that crosses zero at the MLE, marked by a dashed vertical line.
-#|   From the starting value 3, two straight lines are drawn:
-#|   the Newton-Raphson tangent line, which crosses zero
+#|   Plot of the score (vertical axis, about -5 to 16)
+#|   against lambda (horizontal axis, about 2.5 to 7)
+#|   for the cyclone data.
+#|   The score function is a decreasing curve
+#|   that crosses zero at the MLE, about 5.5,
+#|   marked by a dashed vertical line.
+#|   A black point marks the starting value, lambda = 3, score = 11.
+#|   Two straight lines pass through it:
+#|   the steeper Newton-Raphson tangent line crosses zero at about 4.4,
 #|   well short of the MLE,
-#|   and the shallower Fisher scoring line,
-#|   which crosses zero exactly at the MLE.
+#|   and the shallower Fisher scoring line crosses zero
+#|   exactly at the MLE.
+#|   A colored point marks each line's zero.
 # score(), hessian(), n and xbar are defined earlier on the page
 # nolint start: object_usage_linter.
-fs_start <- 3
+fs_start <- 3 # the fig-alt text names this starting value
 start_score <- score(fs_start)
 nr_slope <- hessian(fs_start)
 lambda_grid <- seq(2.5, 7, length.out = 1001)
