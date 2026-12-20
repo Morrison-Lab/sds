@@ -9,7 +9,7 @@ with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf)
 
 $$
 \pf{\rvar} \eqdef \begin{cases}
-\frac{1}{2^{\df/2} \gammafn(\df/2)} \, \rvar^{\df/2 - 1} \ef{-\rvar/2}, & \rvar > 0 \\
+\frac{1}{2^{\df/2} \gammafn(\df/2)} \, \rvar^{\df/2 - 1} \e{-\rvar/2}, & \rvar > 0 \\
 0, & \rvar \le 0
 \end{cases}
 $$ {#eq-chi-square-density}

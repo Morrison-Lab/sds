@@ -10,9 +10,9 @@ with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf)
 $$
 \pf{\rvar} \eqdef \begin{cases}
 \frac{\gammafn\paren{(\df_1 + \df_2)/2}}{\gammafn(\df_1/2) \, \gammafn(\df_2/2)}
-\paren{\frac{\df_1}{\df_2}}^{\df_1/2}
+\powf{\frac{\df_1}{\df_2}}{\df_1/2}
 \rvar^{\df_1/2 - 1}
-\paren{1 + \frac{\df_1 \rvar}{\df_2}}^{-(\df_1 + \df_2)/2}, & \rvar > 0 \\
+\powf{1 + \frac{\df_1 \rvar}{\df_2}}{-(\df_1 + \df_2)/2}, & \rvar > 0 \\
 0, & \rvar \le 0
 \end{cases}
 $$ {#eq-f-density}

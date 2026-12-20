@@ -10,7 +10,7 @@ with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf)
 
 $$
 \pf{\rvar} \eqdef \frac{\gammafn\paren{(\df + 1)/2}}{\sqrt{\df \circconst} \, \gammafn(\df/2)}
-\paren{1 + \frac{\rvar^2}{\df}}^{-(\df + 1)/2}
+\powf{1 + \frac{\rvar^2}{\df}}{-(\df + 1)/2}
 $$ {#eq-t-density}
 
 for every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\rvar$,
