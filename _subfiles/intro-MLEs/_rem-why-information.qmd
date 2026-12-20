@@ -4,14 +4,14 @@
 The [observed information](#def-oinf) is minus the curvature of the [log-likelihood](#def-loglik).
 When it is large,
 the log-likelihood falls steeply on either side of its peak,
-so the [data](model-validation.qmd#def-data-set) make parameter values even slightly away from the peak much less likely than the peak itself.
+so the data make parameter values even slightly away from the peak much less likely than the peak itself. <!-- check-term-links: allow: data set is first defined on a later page, so a link would be a forward reference -->
 When it is small,
 the log-likelihood is nearly flat, <!-- check-term-links: allow: flat describes the curve's shape, not a flat prior -->
 and the data barely tell nearby parameter values apart.
 So a larger information means that the data say more about the parameter, <!-- check-term-links: allow: means is the verb, not an average -->
 which is what the name describes.
 
-@thm-dist-mle makes this precise:
+@thm-dist-mle states this relationship exactly:
 the approximate [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of the MLE
 is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of the [expected information](#def-einf),
 so more information means a smaller [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). <!-- check-term-links: allow: means is the verb, not an average -->
