@@ -43,7 +43,7 @@ chi_square_curves |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Densities of the chi-square distribution with 1, 2, 4 and 8 degrees of freedom
+Densities of the chi-square distribution with 1, 2, 4, and 8 degrees of freedom
 
 :::
 
