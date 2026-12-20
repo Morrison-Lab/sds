@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-19 22:16:44 (PST)
+Last modified: 2026-12-20 00:35:12 (PST)
 
 # 1 Inference
 
@@ -16,7 +16,7 @@ This definition is adapted from Wikipedia’s [\[1\]](#ref-wp:statinference).
 
 > **NOTE:**
 >
-> **Example 1 (Inference about cholesterol in the WCGS population)** The [WCGS](exploratory-descriptive.llms.md#sec-wcgs-data) measured total cholesterol in 3,142 of its 3,154 participants. Using those measurements to learn about the distribution of cholesterol among men like the participants, for example its population mean, and quantifying how uncertain that knowledge is, is statistical inference.
+> **Example 1 (Inference about cholesterol in the WCGS population)** The [WCGS](data.llms.md#sec-wcgs-data) measured total cholesterol in 3,142 of its 3,154 participants. Using those measurements to learn about the distribution of cholesterol among men like the participants, for example its population mean, and quantifying how uncertain that knowledge is, is statistical inference.
 
 Statistical inference typically consists of two steps:
 

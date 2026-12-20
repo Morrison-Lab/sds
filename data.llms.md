@@ -4,7 +4,79 @@ Code
 
 Published
 
-Last modified: 2026-12-19 22:16:44 (PST)
+Last modified: 2026-12-20 00:35:12 (PST)
+
+# 1 The WCGS data
+
+## 1.1 Study aims
+
+Many examples in these notes analyze data from the Western Collaborative Group Study (WCGS) [\[1\]](#ref-rosenman1975coronary), a cohort study whose data are distributed with Vittinghoff et al. [\[2\]](#ref-vittinghoff2e). Vittinghoff et al. [\[2, p. 9\]](#ref-vittinghoff2e) describe the study this way:
+
+> The Western Collaborative Group Study (WCGS) was a large epidemiological study designed to investigate the association between the “type A” behavior pattern and coronary heart disease (CHD).
+
+> **NOTE:**
+>
+> **Exercise 1 (Type A behavior)** What is “type A” behavior?
+
+> **NOTE:**
+>
+> *Solution 1*. From Wikipedia’s article [“Type A and Type B personality theory”](https://en.wikipedia.org/wiki/Type_A_and_Type_B_personality_theory):
+>
+> > The hypothesis describes Type A individuals as outgoing, ambitious, rigidly organized, highly status-conscious, impatient, anxious, proactive, and concerned with time management….
+> >
+> > The hypothesis describes Type B individuals as a contrast to those of Type A. Type B personalities, by definition, are noted to live at lower stress levels. They typically work steadily and may enjoy achievement, although they have a greater tendency to disregard physical or mental stress when they do not achieve.
+
+## 1.2 Study design
+
+The WCGS began in 1960 with 3,524 male volunteers employed by 11 California companies. Participants were 39 to 59 years old and free of heart disease, as determined by electrocardiogram. After the initial screening, various exclusions reduced the study population to 3,154 men and the number of companies to 10. The cohort comprised both blue- and white-collar employees. Average follow-up was 8.5 years, with repeat examinations.
+
+This description paraphrases the help page for the `wcgs` dataset in the `faraway` R package.
+
+At baseline, the study collected:
+
+- socio-demographic characteristics: age, education, marital status, income, and occupation;
+- physical and physiological measurements: height, weight, blood pressure, electrocardiogram, and corneal arcus;
+- biochemical measurements: cholesterol and lipoprotein fractions;
+- medical and family history, and use of medications;
+- behavioral data: the Type A interview, smoking, exercise, and alcohol use.
+
+Later surveys added anthropometry, triglycerides, the Jenkins Activity Survey, and caffeine use.
+
+## 1.3 Outcomes by behavior pattern
+
+[Figure 1](#fig-wcgs-chd-by-behavior) shows the comparison the study was designed for: the share of men who developed CHD by 1969, for each behavior pattern.
+
+> **NOTE:**
+>
+> Show code
+>
+> ``` downlit
+> chd_by_pattern <- wcgs |>
+>   dplyr::count(dibpat, chd69) |>
+>   dplyr::mutate(
+>     `Share of men` = n / sum(n),
+>     .by = dibpat
+>   )
+>
+> percent_labels <- scales::label_percent()
+>
+> chd_by_pattern |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(
+>     x = dibpat,
+>     y = `Share of men`,
+>     fill = chd69
+>   ) +
+>   ggplot2::geom_col() +
+>   ggplot2::scale_y_continuous(labels = percent_labels) +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> [![Bar chart with one bar for each behavior pattern, type B and type A. Each bar is split into the men who developed CHD by 1969 and the men who did not, as a percentage of that pattern's men. The CHD segment is more than twice as large for type A as for type B.](data_files/figure-html/unnamed-chunk-1-1.png)](data_files/figure-html/unnamed-chunk-1-1.png "Figure 1: Share of WCGS participants who developed coronary heart disease (CHD) by 1969, by behavior pattern")
+>
+> Figure 1: Share of WCGS participants who developed coronary heart disease (CHD) by 1969, by behavior pattern
+
+# 2 Numerical and categorical variables
 
 Before summarizing data, it helps to identify the **type** of each variable, since the appropriate descriptive methods depend on the type. Variables are broadly classified as either **numerical** or **categorical**, and within each class there are important subtypes.
 
@@ -93,24 +165,24 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 >
 > A **[binary variable](https://morrison-lab.github.io/mds/indicator-functions.html#def-binary-variable)** takes only two possible values, often coded 0 (absence) and 1 (presence). A binary variable is a special case of a nominal variable.
 >
-> Source: Wikipedia contributors [\[1\]](#ref-wikipedia_binary_variable).
+> Source: Wikipedia contributors [\[3\]](#ref-wikipedia_binary_variable).
 
 > **NOTE:**
 >
 > **Example 9 (Binary variables in the WCGS)** Coronary heart disease event status (`chd69`, yes/no) and current smoking status (`smoke`, yes/no) are binary variables.
 
-# 1 Coding a categorical variable with numbers
+# 3 Coding a categorical variable with numbers
 
 > **NOTE:**
 >
-> **Exercise 1 (Dummy coding)** The Western Collaborative Group Study (WCGS) variable `behpat` (behavioral pattern) has four categories: A1, A2, B3, and B4.
+> **Exercise 2 (Dummy coding)** The Western Collaborative Group Study (WCGS) variable `behpat` (behavioral pattern) has four categories: A1, A2, B3, and B4.
 >
 > 1.  How many indicator variables are needed to represent `behpat` if A1 is the reference level?
 > 2.  Give the values of those indicator variables, in the order A2, B3, B4, for a person in category B3, and for a person in category A1.
 
 > **NOTE:**
 >
-> *Solution 1*.
+> *Solution 2*.
 >
 > 1.  3 indicator variables, one for each non-reference category: A2, B3, and B4.
 >
@@ -122,7 +194,7 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 >
 > **Definition 10 (Dummy variables)** **Dummy variables** are numeric variables that, together, are a numeric representation of a categorical variable.
 >
-> Source: Dobson and Barnett [\[2, Sec. 2.4\]](#ref-dobson4e).
+> Source: Dobson and Barnett [\[4, Sec. 2.4\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -130,13 +202,13 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 
 > **NOTE:**
 >
-> *Remark 4* (Other ways to code dummy variables). There are other ways to construct dummy variables. One is to use the values $-1$ and $1$: for example, $-1$ for “female” and $1$ for “male”. See Dobson and Barnett [\[2\]](#ref-dobson4e), section 2.4, for details.
+> *Remark 4* (Other ways to code dummy variables). There are other ways to construct dummy variables. One is to use the values $-1$ and $1$: for example, $-1$ for “female” and $1$ for “male”. See Dobson and Barnett [\[4\]](#ref-dobson4e), section 2.4, for details.
 
 > **NOTE:**
 >
 > **Definition 11 (Indicator variable)** An **indicator variable** is a [dummy variable](#def-dummy-variable) whose only values are 0 and 1.
 >
-> Source: Dobson and Barnett [\[2, Sec. 2.4\]](#ref-dobson4e).
+> Source: Dobson and Barnett [\[4, Sec. 2.4\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -148,19 +220,19 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 
 > **NOTE:**
 >
-> *Remark 5* (Source: Reference level). Dobson and Barnett [\[2, Sec. 2.4\]](#ref-dobson4e), who call this the corner point parameterization.
+> *Remark 5* (Source: Reference level). Dobson and Barnett [\[4, Sec. 2.4\]](#ref-dobson4e), who call this the corner point parameterization.
 
 > **NOTE:**
 >
-> **Example 12 (The reference level for chromosomal sex)** Take chromosomal sex $S$ with the indicator variable $M$ for “male” ([Example 10](#exm-dummy-sex)). The category “female” has no indicator variable, so “female” is the reference level, and a female newborn has $M = 0$. In [Exercise 1](#exr-dummy-coding), category A1 of `behpat` is the reference level.
+> **Example 12 (The reference level for chromosomal sex)** Take chromosomal sex $S$ with the indicator variable $M$ for “male” ([Example 10](#exm-dummy-sex)). The category “female” has no indicator variable, so “female” is the reference level, and a female newborn has $M = 0$. In [Exercise 2](#exr-dummy-coding), category A1 of `behpat` is the reference level.
 
 > **NOTE:**
 >
 > *Remark 6* (Any category can be the reference level). The choice of reference level changes how we code the categories. It does not change what the data say. For example, in [Example 12](#exm-reference-level-sex), we could instead use “male” as the reference level and the indicator variable $F$ for “female”. Both choices describe the same two groups.
 
-# 2 Taxonomy of variable types
+# 4 Taxonomy of variable types
 
-[Figure 1](#fig-var-taxonomy) illustrates the relationships among these variable types.
+[Figure 2](#fig-var-taxonomy) illustrates the relationships among these variable types.
 
 > **NOTE:**
 >
@@ -242,15 +314,15 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 >   ggplot2::theme_void()
 > ```
 >
-> [![Taxonomy of variable types. Variables divide into Numerical (quantitative) and Categorical (qualitative). Numerical variables subdivide into Interval (no true zero) and Ratio (true zero); Ratio variables further divide into Continuous and Count. Categorical variables subdivide into Nominal (unordered) and Ordinal (ordered); Nominal includes Binary as a special case.](data_files/figure-html/unnamed-chunk-1-1.png)](data_files/figure-html/unnamed-chunk-1-1.png "Figure 1: Taxonomy of variable types. Count variables are discrete and numerical; binary, nominal, and ordinal variables are discrete and categorical.")
+> [![Taxonomy of variable types. Variables divide into Numerical (quantitative) and Categorical (qualitative). Numerical variables subdivide into Interval (no true zero) and Ratio (true zero); Ratio variables further divide into Continuous and Count. Categorical variables subdivide into Nominal (unordered) and Ordinal (ordered); Nominal includes Binary as a special case.](data_files/figure-html/unnamed-chunk-2-1.png)](data_files/figure-html/unnamed-chunk-2-1.png "Figure 2: Taxonomy of variable types. Count variables are discrete and numerical; binary, nominal, and ordinal variables are discrete and categorical.")
 >
-> Figure 1: Taxonomy of variable types. Count variables are discrete and numerical; binary, nominal, and ordinal variables are discrete and categorical.
+> Figure 2: Taxonomy of variable types. Count variables are discrete and numerical; binary, nominal, and ordinal variables are discrete and categorical.
 
 > **NOTE:**
 >
 > The continuous/discrete distinction cuts across the numerical/categorical distinction. Continuous variables are always numerical. Discrete variables include both numerical types (such as count variables) and categorical types (such as binary, nominal, and ordinal variables).
 
-# 3 Variables in the WCGS dataset
+# 5 Variables in the WCGS dataset
 
 [Table 1](#tbl-wcgs-vartypes) shows selected variables from the Western Collaborative Group Study (WCGS) dataset and their types.
 
@@ -298,9 +370,9 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 >
 > Table 1: Selected WCGS variables and their types
 
-# 4 Random variables
+# 6 Random variables
 
-## 4.1 Binary variables
+## 6.1 Binary variables
 
 > **NOTE:**
 >
@@ -310,11 +382,11 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 
 > **NOTE:**
 >
-> **Exercise 2 (Examples of binary variables)** What are some examples of [binary variables](#def-binary-var) in the health sciences?
+> **Exercise 3 (Examples of binary variables)** What are some examples of [binary variables](#def-binary-var) in the health sciences?
 
 > **NOTE:**
 >
-> *Solution 2*. Examples of binary outcomes include:
+> *Solution 3*. Examples of binary outcomes include:
 >
 > - exposure (exposed vs unexposed)
 > - disease status (diseased vs healthy)
@@ -323,7 +395,7 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 > - return to hospital (returned vs not returned)
 > - vital status (dead vs alive)
 
-## 4.2 Count variables
+## 6.2 Count variables
 
 > **NOTE:**
 >
@@ -333,11 +405,11 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 
 > **NOTE:**
 >
-> **Exercise 3 (Examples of count variables)** What are some examples of count variables?
+> **Exercise 4 (Examples of count variables)** What are some examples of count variables?
 
 > **NOTE:**
 >
-> *Solution 3*. Examples of count variables include:
+> *Solution 4*. Examples of count variables include:
 >
 > - number of fish in a pond
 > - number of cyclones per season
@@ -346,7 +418,7 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 > - visits to an emergency room per person-month
 > - car accidents per 1,000 miles driven
 
-#### 4.2.0.1 Probability distributions for count outcomes
+#### 6.2.0.1 Probability distributions for count outcomes
 
 Standard probability distributions for count outcomes include:
 
@@ -374,9 +446,17 @@ Standard probability distributions for count outcomes include:
 
 \[1\]
 
-Wikipedia contributors, “Binary variable — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Binary_variable>
+R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
 
 \[2\]
+
+E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. doi: [10.1007/978-1-4614-1353-0](https://doi.org/10.1007/978-1-4614-1353-0).
+
+\[3\]
+
+Wikipedia contributors, “Binary variable — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Binary_variable>
+
+\[4\]
 
 A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
 

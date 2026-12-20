@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-19 22:16:44 (PST)
+Last modified: 2026-12-20 00:35:12 (PST)
 
 # 1 Introduction
 
@@ -28,41 +28,9 @@ Before fitting a model, it is good practice to explore and summarize the data. E
 
 This page is adapted from [\[1, Ch. 2\]](#ref-vittinghoff2e).
 
-## 1.1 The WCGS data
+## 1.1 Loading the data
 
-This page illustrates exploratory data analysis using data from the Western Collaborative Group Study (WCGS) [\[2\]](#ref-rosenman1975coronary). Vittinghoff et al. [\[1, p. 9\]](#ref-vittinghoff2e) describe the study this way:
-
-> The Western Collaborative Group Study (WCGS) was a large epidemiological study designed to investigate the association between the “type A” behavior pattern and coronary heart disease (CHD).
-
-> **NOTE:**
->
-> **Exercise 1 (Type A behavior)** What is “type A” behavior?
-
-> **NOTE:**
->
-> *Solution 1*. From Wikipedia’s article [“Type A and Type B personality theory”](https://en.wikipedia.org/wiki/Type_A_and_Type_B_personality_theory):
->
-> > The hypothesis describes Type A individuals as outgoing, ambitious, rigidly organized, highly status-conscious, impatient, anxious, proactive, and concerned with time management….
-> >
-> > The hypothesis describes Type B individuals as a contrast to those of Type A. Type B personalities, by definition, are noted to live at lower stress levels. They typically work steadily and may enjoy achievement, although they have a greater tendency to disregard physical or mental stress when they do not achieve.
-
-## 1.2 Study design
-
-The WCGS began in 1960 with 3,524 male volunteers employed by 11 California companies. Participants were 39 to 59 years old and free of heart disease, as determined by electrocardiogram. After the initial screening, various exclusions reduced the study population to 3,154 men and the number of companies to 10. The cohort comprised both blue- and white-collar employees. Average follow-up was 8.5 years, with repeat examinations.
-
-This description paraphrases the help page for the `wcgs` dataset in the `faraway` R package.
-
-At baseline, the study collected:
-
-- socio-demographic characteristics: age, education, marital status, income, and occupation;
-- physical and physiological measurements: height, weight, blood pressure, electrocardiogram, and corneal arcus;
-- biochemical measurements: cholesterol and lipoprotein fractions;
-- medical and family history, and use of medications;
-- behavioral data: the Type A interview, smoking, exercise, and alcohol use.
-
-Later surveys added anthropometry, triglycerides, the Jenkins Activity Survey, and caffeine use.
-
-## 1.3 Loading the data
+Exploratory data analysis of the [WCGS data](data.llms.md#sec-wcgs-data) starts by loading them into R.
 
 The WCGS data are distributed with Vittinghoff et al. [\[1\]](#ref-vittinghoff2e) on the book’s companion website, as a Stata file that R can read directly:
 
@@ -151,13 +119,13 @@ dplyr::glimpse(wcgs)
 #> $ agec     <fct> 46-50, 51-55, 56-60, 51-55, 41-45, 46-50, 35-40, 41-45, 46-50…
 ```
 
-## 1.4 Populations and samples
+## 1.2 Populations and samples
 
 > **NOTE:**
 >
 > **Definition 1 (Population)** A **population** is the entire collection of units (people, animals, objects, or events) that a study aims to learn about.
 >
-> Source: Wikipedia contributors [\[3\]](#ref-wikipedia_statistical_population).
+> Source: Wikipedia contributors [\[2\]](#ref-wikipedia_statistical_population).
 
 > **NOTE:**
 >
@@ -179,7 +147,7 @@ dplyr::glimpse(wcgs)
 >
 > **Definition 3 (Observation)** An **[observation](https://en.wiktionary.org/wiki/observation)** is the [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), or tuple of random variables, that gives the values of a study’s variables on one unit [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from a [population](#def-population).
 >
-> Source: Casella and Berger [\[4, Sec. 5.1\]](#ref-CaseBerg01).
+> Source: Casella and Berger [\[3, Sec. 5.1\]](#ref-CaseBerg01).
 
 > **NOTE:**
 >
@@ -203,7 +171,7 @@ dplyr::glimpse(wcgs)
 >
 > where $\mathbb{P}$ is the population distribution.
 >
-> Source: Wikipedia contributors [\[5\]](#ref-wikipedia_simple_random_sample).
+> Source: Wikipedia contributors [\[4\]](#ref-wikipedia_simple_random_sample).
 
 > **NOTE:**
 >
@@ -278,7 +246,7 @@ dplyr::glimpse(wcgs)
 > - if $n$ is odd, the median is $x_{((n+1)/2)}$;
 > - if $n$ is even, the median is $\frac{1}{2}\mathopen{}\left(x_{(n/2)} + x_{(n/2 + 1)}\right)\mathclose{}$.
 >
-> Source: Wikipedia contributors [\[6\]](#ref-wikipedia_median).
+> Source: Wikipedia contributors [\[5\]](#ref-wikipedia_median).
 
 > **NOTE:**
 >
@@ -299,7 +267,7 @@ dplyr::glimpse(wcgs)
 >
 > $$s^2 \stackrel{\text{def}}{=}\frac{1}{n-1} \sum_{i=1}^n(x_i- {\bar{x}})^2$$
 >
-> Source: Wikipedia contributors [\[7\]](#ref-wikipedia_variance).
+> Source: Wikipedia contributors [\[6\]](#ref-wikipedia_variance).
 
 > **NOTE:**
 >
@@ -307,7 +275,7 @@ dplyr::glimpse(wcgs)
 >
 > $$s \stackrel{\text{def}}{=}\sqrt{s^2}$$
 >
-> Source: Wikipedia contributors [\[8\]](#ref-wikipedia_standard_deviation).
+> Source: Wikipedia contributors [\[7\]](#ref-wikipedia_standard_deviation).
 
 > **NOTE:**
 >
@@ -330,7 +298,7 @@ dplyr::glimpse(wcgs)
 >
 > **Definition 12 (Quartiles (first quartile, third quartile, 25th percentile, 75th percentile))** The **quartiles** are the **first quartile** $Q_1$ and the **third quartile** $Q_3$, the sample 0.25 and 0.75 quantiles ([sample quantile](nonparametric-models.llms.md#def-sample-quantile)). The first quartile is also called the **25th percentile**, and the third quartile is also called the **75th percentile**.
 >
-> Source: Wikipedia contributors [\[9\]](#ref-wikipedia_quartile).
+> Source: Wikipedia contributors [\[8\]](#ref-wikipedia_quartile).
 
 > **NOTE:**
 >
@@ -342,7 +310,7 @@ dplyr::glimpse(wcgs)
 >
 > $$\text{IQR} \stackrel{\text{def}}{=}Q_3 - Q_1$$
 >
-> Source: Wikipedia contributors [\[10\]](#ref-wikipedia_interquartile_range).
+> Source: Wikipedia contributors [\[9\]](#ref-wikipedia_interquartile_range).
 
 > **NOTE:**
 >
@@ -440,8 +408,8 @@ For categorical variables with more than two levels, the natural descriptive sta
 
 > **NOTE:**
 >
-> - Hogg et al. [\[11, Sec. 6.1\]](#ref-hoggtanis2015), pp. 233–244 covers descriptive statistics.
-> - Rice [\[12, Secs. 10.4–10.5\]](#ref-rice2007mathematical), pp. 392–401 covers measures of location and dispersion.
+> - Hogg et al. [\[10, Sec. 6.1\]](#ref-hoggtanis2015), pp. 233–244 covers descriptive statistics.
+> - Rice [\[11, Secs. 10.4–10.5\]](#ref-rice2007mathematical), pp. 392–401 covers measures of location and dispersion.
 
 # 3 Graphical methods
 
@@ -453,7 +421,7 @@ Graphs can reveal features of a distribution that summary statistics miss, such 
 >
 > **Definition 15 (Histogram)** A **histogram** displays the distribution of a continuous variable by dividing the variable’s range into intervals and drawing a bar over each interval whose height is the number (or proportion) of observations in that interval.
 >
-> Source: Wikipedia contributors [\[13\]](#ref-wikipedia_histogram).
+> Source: Wikipedia contributors [\[12\]](#ref-wikipedia_histogram).
 
 > **NOTE:**
 >
@@ -483,7 +451,7 @@ Graphs can reveal features of a distribution that summary statistics miss, such 
 >
 > **Definition 17 (Density plot)** A **density plot** draws a smooth curve that estimates the probability density of a continuous variable, scaled so that the area under the curve is 1.
 >
-> Source: Wikipedia contributors [\[14\]](#ref-wikipedia_kernel_density_estimation).
+> Source: Wikipedia contributors [\[13\]](#ref-wikipedia_kernel_density_estimation).
 
 > **NOTE:**
 >
@@ -512,7 +480,7 @@ Graphs can reveal features of a distribution that summary statistics miss, such 
 > - the whiskers extend from the box to the most extreme observations within $1.5 \times \text{IQR}$ of the box;
 > - observations beyond the whiskers are plotted individually, as potential outliers.
 >
-> Source: Wikipedia contributors [\[15\]](#ref-wikipedia_box_plot).
+> Source: Wikipedia contributors [\[14\]](#ref-wikipedia_box_plot).
 
 > **NOTE:**
 >
@@ -541,7 +509,7 @@ Graphs can reveal features of a distribution that summary statistics miss, such 
 >
 > **Definition 19 (Bar chart)** A **bar chart** displays the number or proportion of observations in each category of a categorical variable, as one bar per category.
 >
-> Source: Wikipedia contributors [\[16\]](#ref-wikipedia_bar_chart).
+> Source: Wikipedia contributors [\[15\]](#ref-wikipedia_bar_chart).
 
 > **NOTE:**
 >
@@ -565,7 +533,7 @@ Graphs can reveal features of a distribution that summary statistics miss, such 
 >
 > **Definition 20 (Normal quantile-quantile plot)** A **normal quantile-quantile (Q-Q) plot** plots the sorted observations ([order statistics](nonparametric-models.llms.md#def-order-statistics)) against the corresponding quantiles of a standard Gaussian distribution. If the variable is approximately Gaussian, the points fall close to a straight line.
 >
-> Source: Wikipedia contributors [\[17\]](#ref-wikipedia_q_q_plot).
+> Source: Wikipedia contributors [\[16\]](#ref-wikipedia_q_q_plot).
 
 > **NOTE:**
 >
@@ -588,10 +556,10 @@ In [Figure 6](#fig-qq-chol), the points curve above the reference line at the r
 
 > **NOTE:**
 >
-> - Hogg et al. [\[11, Sec. 6.2\]](#ref-hoggtanis2015), pp. 245–255 covers exploratory data analysis.
-> - Rice [\[12, Sec. 10.2.3\]](#ref-rice2007mathematical), pp. 385–388 covers quantile-quantile plots.
-> - Rice [\[12, Sec. 10.3\]](#ref-rice2007mathematical), pp. 389–391 covers histograms, density curves and stem-and-leaf plots.
-> - Rice [\[12, Sec. 10.6\]](#ref-rice2007mathematical), pp. 402–403 covers boxplots.
+> - Hogg et al. [\[10, Sec. 6.2\]](#ref-hoggtanis2015), pp. 245–255 covers exploratory data analysis.
+> - Rice [\[11, Sec. 10.2.3\]](#ref-rice2007mathematical), pp. 385–388 covers quantile-quantile plots.
+> - Rice [\[11, Sec. 10.3\]](#ref-rice2007mathematical), pp. 389–391 covers histograms, density curves and stem-and-leaf plots.
+> - Rice [\[11, Sec. 10.6\]](#ref-rice2007mathematical), pp. 402–403 covers boxplots.
 
 # 4 Bivariate relationships
 
@@ -601,7 +569,7 @@ In [Figure 6](#fig-qq-chol), the points curve above the reference line at the r
 >
 > **Definition 21 (Scatter plot)** A **scatter plot** displays the joint distribution of two continuous variables by plotting each observation as a point, with one variable on each axis.
 >
-> Source: Wikipedia contributors [\[18\]](#ref-wikipedia_scatter_plot).
+> Source: Wikipedia contributors [\[17\]](#ref-wikipedia_scatter_plot).
 
 > **NOTE:**
 >
@@ -634,7 +602,7 @@ In [Figure 6](#fig-qq-chol), the points curve above the reference line at the r
 >
 > It is defined when neither variable is constant, so that both sums of squares are positive.
 >
-> Source: Wikipedia contributors [\[19\]](#ref-wikipedia_pearson_correlation_coefficient).
+> Source: Wikipedia contributors [\[18\]](#ref-wikipedia_pearson_correlation_coefficient).
 
 > **NOTE:**
 >
@@ -667,7 +635,7 @@ In [Figure 6](#fig-qq-chol), the points curve above the reference line at the r
 
 > **NOTE:**
 >
-> Rice [\[12, Sec. 10.7\]](#ref-rice2007mathematical), pp. 404–406 covers scatterplots.
+> Rice [\[11, Sec. 10.7\]](#ref-rice2007mathematical), pp. 404–406 covers scatterplots.
 
 ## 4.2 A continuous variable by a categorical variable
 
@@ -743,7 +711,7 @@ Side-by-side [box plots](#def-boxplot) compare the distribution of a continuous 
 > | Exposure = 0 |     $c$     |     $d$     | $c + d$ |
 > | Total        |   $a + c$   |   $b + d$   |   $n$   |
 >
-> Source: Wikipedia contributors [\[20\]](#ref-wikipedia_contingency_table).
+> Source: Wikipedia contributors [\[19\]](#ref-wikipedia_contingency_table).
 
 > **NOTE:**
 >
@@ -850,7 +818,7 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 
 > **NOTE:**
 >
-> **Exercise 2 (A standardized cholesterol value)** In the WCGS data, cholesterol (`chol`) is measured in mg/dL.
+> **Exercise 1 (A standardized cholesterol value)** In the WCGS data, cholesterol (`chol`) is measured in mg/dL.
 >
 > 1.  Compute the sample mean and sample standard deviation of `chol`.
 > 2.  A man has `chol` equal to 250 mg/dL. By how many standard deviations does his value differ from the sample mean, and in which direction?
@@ -858,7 +826,7 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 
 > **NOTE:**
 >
-> *Solution 2*.
+> *Solution 1*.
 >
 > ``` downlit
 > chol_mean <- mean(wcgs$chol, na.rm = TRUE)
@@ -883,15 +851,15 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 >
 > Standardization is also called **z-scoring** or **standard scaling**.
 >
-> Source: Wikipedia contributors [\[21\]](#ref-wikipedia_standard_score).
+> Source: Wikipedia contributors [\[20\]](#ref-wikipedia_standard_score).
 
 > **NOTE:**
 >
-> *Remark 7* (Source: Standardization). James et al. [\[22, Sec. 4.7.6\]](#ref-james2021islr2e), p. 183. Géron [\[23, Ch. 2\]](#ref-geron2017hands) describes the same operation but says it divides by the variance; the standard deviation is used here, as in James et al. [\[22\]](#ref-james2021islr2e).
+> *Remark 7* (Source: Standardization). James et al. [\[21, Sec. 4.7.6\]](#ref-james2021islr2e), p. 183. Géron [\[22, Ch. 2\]](#ref-geron2017hands) describes the same operation but says it divides by the variance; the standard deviation is used here, as in James et al. [\[21\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
-> *Remark 8* (Standardized values have no units). In [Exercise 2](#exr-standardize), the standardized value of a cholesterol of 250 mg/dL is the number of sample standard deviations between 250 and the sample mean. Standardizing puts variables measured in different units on a comparable scale. For example, a salary in dollars and an age in years both become unitless numbers of standard deviations.
+> *Remark 8* (Standardized values have no units). In [Exercise 1](#exr-standardize), the standardized value of a cholesterol of 250 mg/dL is the number of sample standard deviations between 250 and the sample mean. Standardizing puts variables measured in different units on a comparable scale. For example, a salary in dollars and an age in years both become unitless numbers of standard deviations.
 
 > **NOTE:**
 >
@@ -913,7 +881,7 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 
 > **NOTE:**
 >
-> *Remark 9* (Source: Standardized values have sample mean 0 and sample standard deviation 1). Stated for the standardized Caravan variables in James et al. [\[22, Sec. 4.7.6\]](#ref-james2021islr2e), p. 183; the proof is the elementary calculation.
+> *Remark 9* (Source: Standardized values have sample mean 0 and sample standard deviation 1). Stated for the standardized Caravan variables in James et al. [\[21, Sec. 4.7.6\]](#ref-james2021islr2e), p. 183; the proof is the elementary calculation.
 
 > **NOTE:**
 >
@@ -935,13 +903,13 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 >
 > $$\frac{x_i- x_{\min}}{x_{\max} - x_{\min}}$$
 >
-> Source: Géron [\[23, Ch. 2\]](#ref-geron2017hands); Wikipedia contributors [\[24\]](#ref-wikipedia_feature_scaling).
+> Source: Géron [\[22, Ch. 2\]](#ref-geron2017hands); Wikipedia contributors [\[23\]](#ref-wikipedia_feature_scaling).
 
 > **NOTE:**
 >
 > *Remark 10* (Min-max scaling and outliers). Every min-max scaled value lies in $[0, 1]$: the minimum maps to $0$ and the maximum maps to $1$. For example, if median incomes range from 0 to 15, an income of 0 maps to $0$, and an income of 15 maps to $1$.
 >
-> Min-max scaling is sensitive to outliers. For example, suppose one income of 100 is recorded by mistake. The maximum is then 100, so min-max scaling maps all the other incomes into $[0, 0.15]$. [Standardization](#def-standardization) changes them much less [\[23, Ch. 2\]](#ref-geron2017hands), “Feature Scaling”.
+> Min-max scaling is sensitive to outliers. For example, suppose one income of 100 is recorded by mistake. The maximum is then 100, so min-max scaling maps all the other incomes into $[0, 0.15]$. [Standardization](#def-standardization) changes them much less [\[22, Ch. 2\]](#ref-geron2017hands), “Feature Scaling”.
 
 > **NOTE:**
 >
@@ -1031,93 +999,89 @@ E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression 
 
 \[2\]
 
-R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, “Coronary heart disease in the Western Collaborative Group Study: Final follow-up experience of 8 1/2 years,” *JAMA*, vol. 233, no. 8, pp. 872–877, 1975, doi: [10.1001/jama.1975.03260080034016](https://doi.org/10.1001/jama.1975.03260080034016).
+Wikipedia contributors, “Statistical population — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Statistical_population>
 
 \[3\]
 
-Wikipedia contributors, “Statistical population — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Statistical_population>
+G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
 
 \[4\]
 
-G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
+Wikipedia contributors, “Simple random sample — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Simple_random_sample>
 
 \[5\]
 
-Wikipedia contributors, “Simple random sample — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Simple_random_sample>
+Wikipedia contributors, “Median — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Median>
 
 \[6\]
 
-Wikipedia contributors, “Median — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Median>
+Wikipedia contributors, “Variance — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Variance>
 
 \[7\]
 
-Wikipedia contributors, “Variance — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Variance>
+Wikipedia contributors, “Standard deviation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Standard_deviation>
 
 \[8\]
 
-Wikipedia contributors, “Standard deviation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Standard_deviation>
+Wikipedia contributors, “Quartile — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quartile>
 
 \[9\]
 
-Wikipedia contributors, “Quartile — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quartile>
+Wikipedia contributors, “Interquartile range — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Interquartile_range>
 
 \[10\]
 
-Wikipedia contributors, “Interquartile range — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Interquartile_range>
+R. V. Hogg, E. A. Tanis, and D. L. Zimmerman, *Probability and statistical inference*, Tenth edition. Boston: Pearson, 2019.
 
 \[11\]
 
-R. V. Hogg, E. A. Tanis, and D. L. Zimmerman, *Probability and statistical inference*, Tenth edition. Boston: Pearson, 2019.
+J. A. Rice, *Mathematical statistics and data analysis*, 3rd ed. Belmont, CA: Cengage Learning, 2007.
 
 \[12\]
 
-J. A. Rice, *Mathematical statistics and data analysis*, 3rd ed. Belmont, CA: Cengage Learning, 2007.
+Wikipedia contributors, “Histogram — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Histogram>
 
 \[13\]
 
-Wikipedia contributors, “Histogram — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Histogram>
+Wikipedia contributors, “Kernel density estimation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Kernel_density_estimation>
 
 \[14\]
 
-Wikipedia contributors, “Kernel density estimation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Kernel_density_estimation>
+Wikipedia contributors, “Box plot — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Box_plot>
 
 \[15\]
 
-Wikipedia contributors, “Box plot — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Box_plot>
+Wikipedia contributors, “Bar chart — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bar_chart>
 
 \[16\]
 
-Wikipedia contributors, “Bar chart — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bar_chart>
+Wikipedia contributors, “Q–q plot — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Q%E2%80%93Q_plot>
 
 \[17\]
 
-Wikipedia contributors, “Q–q plot — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Q%E2%80%93Q_plot>
+Wikipedia contributors, “Scatter plot — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Scatter_plot>
 
 \[18\]
 
-Wikipedia contributors, “Scatter plot — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Scatter_plot>
+Wikipedia contributors, “Pearson correlation coefficient — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Pearson_correlation_coefficient>
 
 \[19\]
 
-Wikipedia contributors, “Pearson correlation coefficient — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Pearson_correlation_coefficient>
+Wikipedia contributors, “Contingency table — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Contingency_table>
 
 \[20\]
 
-Wikipedia contributors, “Contingency table — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Contingency_table>
+Wikipedia contributors, “Standard score — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Standard_score>
 
 \[21\]
 
-Wikipedia contributors, “Standard score — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Standard_score>
+G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
 
 \[22\]
 
-G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
-
-\[23\]
-
 A. Géron, *Hands-on machine learning with Scikit-Learn and TensorFlow*, 1st ed. O’Reilly Media, 2017.
 
-\[24\]
+\[23\]
 
 Wikipedia contributors, “Feature scaling — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Feature_scaling>
 

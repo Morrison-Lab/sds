@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-19 22:16:44 (PST)</p>
+  <p class="date">Last modified: 2026-12-20 00:35:12 (PST)</p>
 </section><section id="introduction" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Introduction</h2>
 </section><section class="slide level2"><style>
@@ -384,47 +384,9 @@ text-align: center;
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section class="slide level2"><h3 data-number="1.1" id="sec-wcgs-data">
-<span class="header-section-number">1.1</span> The WCGS data</h3>
-<p>This page illustrates exploratory data analysis using data from the Western Collaborative Group Study (WCGS) <span class="citation" data-cites="rosenman1975coronary"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>. <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[1, p. 9]</a></span> describe the study this way:</p>
-<blockquote>
-<p>The Western Collaborative Group Study (WCGS) was a large epidemiological study designed to investigate the association between the “type A” behavior pattern and coronary heart disease (CHD).</p>
-</blockquote>
-</section><section class="slide level2"><div id="exr-def-type-A" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Type A behavior)</strong></span> What is “type A” behavior?</p>
-</div>
-</section><section class="slide level2"><div id="sol-def-type-A" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span>From Wikipedia’s article <a href="https://en.wikipedia.org/wiki/Type_A_and_Type_B_personality_theory">“Type A and Type B personality theory”</a>:</p>
-<blockquote>
-<p>The hypothesis describes Type A individuals as outgoing, ambitious, rigidly organized, highly status-conscious, impatient, anxious, proactive, and concerned with time management….</p>
-<p>The hypothesis describes Type B individuals as a contrast to those of Type A. Type B personalities, by definition, are noted to live at lower stress levels. They typically work steadily and may enjoy achievement, although they have a greater tendency to disregard physical or mental stress when they do not achieve.</p>
-</blockquote>
-</div>
-</section><section class="slide level2"><h3 data-number="1.2" id="study-design">
-<span class="header-section-number">1.2</span> Study design</h3>
-<p>The WCGS began in 1960 with 3,524 male volunteers employed by 11 California companies. Participants were 39 to 59 years old and free of heart disease, as determined by electrocardiogram. After the initial screening, various exclusions reduced the study population to 3,154 men and the number of companies to 10. The cohort comprised both blue- and white-collar employees. Average follow-up was 8.5 years, with repeat examinations.</p>
-<aside class="notes"><p>This description paraphrases the help page for the <code>wcgs</code> dataset in the <code>faraway</code> R package.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside><p>At baseline, the study collected:</p>
-<ul>
-<li>socio-demographic characteristics: age, education, marital status, income, and occupation;</li>
-<li>physical and physiological measurements: height, weight, blood pressure, electrocardiogram, and corneal arcus;</li>
-<li>biochemical measurements: cholesterol and lipoprotein fractions;</li>
-<li>medical and family history, and use of medications;</li>
-<li>behavioral data: the Type A interview, smoking, exercise, and alcohol use.</li>
-</ul>
-<p>Later surveys added anthropometry, triglycerides, the Jenkins Activity Survey, and caffeine use.</p>
-</section><section class="slide level2"><h3 data-number="1.3" id="sec-load-wcgs">
-<span class="header-section-number">1.3</span> Loading the data</h3>
+      }</style></aside></section><section class="slide level2"><h3 data-number="1.1" id="sec-load-wcgs">
+<span class="header-section-number">1.1</span> Loading the data</h3>
+<p>Exploratory data analysis of the <a href="./data.html#sec-wcgs-data">WCGS data</a> <!-- check-term-links: allow: the data set definition is on a later page, model-validation.qmd --> starts by loading them into R.</p>
 <p>The WCGS data are distributed with <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> on the book’s companion website, as a Stata file that R can read directly:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># one unbroken string, so that link checkers test the whole URL:</span></span>
@@ -511,12 +473,12 @@ text-align: center;
 <span id="cb4-24"><a aria-label="24"></a><span class="co">#&gt; $ wghtcat  &lt;fct&gt; 170-200, 170-200, 170-200, 140-170, 140-170, 140-170, 140-170…</span></span>
 <span id="cb4-25"><a aria-label="25"></a><span class="co">#&gt; $ agec     &lt;fct&gt; 46-50, 51-55, 56-60, 51-55, 41-45, 46-50, 35-40, 41-45, 46-50…</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<h3 data-number="1.4" id="sec-populations-samples">
-<span class="header-section-number">1.4</span> Populations and samples</h3>
+<h3 data-number="1.2" id="sec-populations-samples">
+<span class="header-section-number">1.2</span> Populations and samples</h3>
 <!-- No slidebreak here: the heading shares its slide with the def-population div. -->
 <div id="def-population" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Population)</strong></span> A <strong>population</strong> is the entire collection of units (people, animals, objects, or events) that a study aims to learn about. <!-- check-term-links: allow --></p>
-<p>Source: <span class="citation" data-cites="wikipedia_statistical_population">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_statistical_population">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-population-distribution" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Population distribution)</strong></span> The <strong>population distribution</strong> of a variable <span class="math inline">\(X\)</span> is the distribution of <span class="math inline">\(X\)</span> for a unit <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice">chosen at random</a> from a population (<a href="#/def-population" class="quarto-xref">Definition&nbsp;1</a>): the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> that <span class="math inline">\(X\)</span> falls in a set <span class="math inline">\(A\)</span> is</p>
@@ -538,7 +500,7 @@ text-align: center;
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="def-observation" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Observation)</strong></span> An <strong><a href="https://en.wiktionary.org/wiki/observation">observation</a></strong> is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a>, or tuple of random variables, that gives the values of a study’s variables on one unit <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice">chosen at random</a> from a <a href="#/def-population">population</a>.</p>
-<p>Source: <span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[4, Sec. 5.1]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[3, Sec. 5.1]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-observation-observed-value" class="proof remark">
 <p><span class="proof-title"><em>Remark 1</em> (Observation and observed value). </span>An <a href="#/def-observation">observation</a> is random: its value depends on which unit the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice">random choice</a> picks. The values recorded on the unit that the study actually picked are the observation’s <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">observed value</a>, also called its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization">realization</a>. An upper-case letter, such as <span class="math inline">\(X_i\)</span>, denotes an observation, and the matching lower-case letter, such as <span class="math inline">\(x_i\)</span>, denotes its observed value.</p>
@@ -555,7 +517,7 @@ text-align: center;
 <p><span class="theorem-title"><strong>Definition 5 (Random sample)</strong></span> A sample (<a href="#/def-sample" class="quarto-xref">Definition&nbsp;4</a>) is a <strong>random sample</strong> when the units are chosen by a chance mechanism such that the observations are <a href="https://morrison-lab.github.io/pds/independence.html#def-iid">independent and identically distributed</a> draws from the population distribution (<a href="#/def-population-distribution" class="quarto-xref">Definition&nbsp;2</a>):</p>
 <p><span id="eqn-50671105" class="equation-anchor-auto"><span class="math display">\[X_1, \ldots, X_n \operatorname{iid}\ \mathbb{P},\]</span></span></p>
 <p>where <span class="math inline">\(\mathbb{P}\)</span> is the population distribution.</p>
-<p>Source: <span class="citation" data-cites="wikipedia_simple_random_sample">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_simple_random_sample">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
 </div>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em>. </span>Drawing without replacement from a finite population gives observations that are only approximately independent, and nearly so when the population is much larger than the sample. Few real studies draw a perfectly random sample, so conclusions about the population rest on how well the sampling mechanism approximates one.</p>
 <style type="text/css">
@@ -638,7 +600,7 @@ Figure&nbsp;1: Number of men in the WCGS <a href="#/def-sample">sample</a> by sm
 <li>if <span class="math inline">\(n\)</span> is odd, the median is <span class="math inline">\(x_{((n+1)/2)}\)</span>;</li>
 <li>if <span class="math inline">\(n\)</span> is even, the median is <span class="math inline">\(\frac{1}{2}\mathopen{}\left(x_{(n/2)} + x_{(n/2 + 1)}\right)\mathclose{}\)</span>.</li>
 </ul>
-<p>Source: <span class="citation" data-cites="wikipedia_median">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_median">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-sample-median" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Median cholesterol in the WCGS)</strong></span> &nbsp;</p>
@@ -654,12 +616,12 @@ Figure&nbsp;1: Number of men in the WCGS <a href="#/def-sample">sample</a> by sm
 <div id="def-sample-variance" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 10 (Sample variance)</strong></span> The <strong>sample variance</strong> of <span class="math inline">\(n \ge 2\)</span> observations is:</p>
 <p><span id="eqn-fc7a06ec" class="equation-anchor-auto"><span class="math display">\[s^2 \stackrel{\text{def}}{=}\frac{1}{n-1} \sum_{i=1}^n(x_i- {\bar{x}})^2\]</span></span></p>
-<p>Source: <span class="citation" data-cites="wikipedia_variance">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_variance">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-sample-sd" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 11 (Sample standard deviation)</strong></span> The <strong>sample standard deviation</strong> is the square root of the <a href="#/def-sample-variance">sample variance</a>:</p>
 <p><span id="eqn-d50a5e68" class="equation-anchor-auto"><span class="math display">\[s \stackrel{\text{def}}{=}\sqrt{s^2}\]</span></span></p>
-<p>Source: <span class="citation" data-cites="wikipedia_standard_deviation">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_standard_deviation">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-sd-units" class="proof remark">
 <p><span class="proof-title"><em>Remark 3</em> (Units of the standard deviation). </span>The standard deviation has the same units as the observations, which makes it easier to interpret than the variance, whose units are squared.</p>
@@ -676,7 +638,7 @@ Figure&nbsp;1: Number of men in the WCGS <a href="#/def-sample">sample</a> by sm
 </div>
 </section><section class="slide level2"><div id="def-quartiles" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 12 (Quartiles (first quartile, third quartile, 25th percentile, 75th percentile))</strong></span> The <strong>quartiles</strong> are the <strong>first quartile</strong> <span class="math inline">\(Q_1\)</span> and the <strong>third quartile</strong> <span class="math inline">\(Q_3\)</span>, the sample 0.25 and 0.75 quantiles (<a href="./nonparametric-models.html#def-sample-quantile">sample quantile</a>). The first quartile is also called the <strong>25th percentile</strong>, and the third quartile is also called the <strong>75th percentile</strong>.</p>
-<p>Source: <span class="citation" data-cites="wikipedia_quartile">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_quartile">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-quartile-software" class="proof remark">
 <p><span class="proof-title"><em>Remark 4</em> (Quartiles in software). </span>With an odd number of observations, the sample 0.5 quantile equals the <a href="#/def-sample-median">sample median</a>; with an even number they can differ, because the median averages the two middle order statistics. Software packages compute quartiles with different quantile definitions, so they can disagree slightly for the same data (<a href="./nonparametric-models.html#rem-quantile-conventions">quantile conventions</a>); R’s <code>quantile(type = 1)</code> matches this definition, and R’s default, <code>type = 7</code>, interpolates.</p>
@@ -684,7 +646,7 @@ Figure&nbsp;1: Number of men in the WCGS <a href="#/def-sample">sample</a> by sm
 </section><section class="slide level2"><div id="def-IQR" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 13 (Interquartile range)</strong></span> The <strong>interquartile range</strong> (IQR) is the difference between the third and first <a href="#/def-quartiles">quartiles</a>:</p>
 <p><span id="eqn-b7d96481" class="equation-anchor-auto"><span class="math display">\[\text{IQR} \stackrel{\text{def}}{=}Q_3 - Q_1\]</span></span></p>
-<p>Source: <span class="citation" data-cites="wikipedia_interquartile_range">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_interquartile_range">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-IQR" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Quartiles and IQR of cholesterol in the WCGS)</strong></span> &nbsp;</p>
@@ -721,23 +683,23 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
 <span id="cb11-8"><a aria-label="8"></a>    <span class="at">digits =</span> gtsummary<span class="sc">::</span><span class="fu">all_continuous</span>() <span class="sc">~</span> <span class="dv">1</span></span>
 <span id="cb11-9"><a aria-label="9"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="tmjlgwwkob" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#tmjlgwwkob table {
+<div id="lqdtxvzteo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#lqdtxvzteo table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#tmjlgwwkob thead, #tmjlgwwkob tbody, #tmjlgwwkob tfoot, #tmjlgwwkob tr, #tmjlgwwkob td, #tmjlgwwkob th {
+#lqdtxvzteo thead, #lqdtxvzteo tbody, #lqdtxvzteo tfoot, #lqdtxvzteo tr, #lqdtxvzteo td, #lqdtxvzteo th {
   border-style: none;
 }
 
-#tmjlgwwkob p {
+#lqdtxvzteo p {
   margin: 0;
   padding: 0;
 }
 
-#tmjlgwwkob .gt_table {
+#lqdtxvzteo .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -763,12 +725,12 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   border-left-color: #D3D3D3;
 }
 
-#tmjlgwwkob .gt_caption {
+#lqdtxvzteo .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#tmjlgwwkob .gt_title {
+#lqdtxvzteo .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -780,7 +742,7 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   border-bottom-width: 0;
 }
 
-#tmjlgwwkob .gt_subtitle {
+#lqdtxvzteo .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -792,7 +754,7 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   border-top-width: 0;
 }
 
-#tmjlgwwkob .gt_heading {
+#lqdtxvzteo .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -804,13 +766,13 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   border-right-color: #D3D3D3;
 }
 
-#tmjlgwwkob .gt_bottom_border {
+#lqdtxvzteo .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#tmjlgwwkob .gt_col_headings {
+#lqdtxvzteo .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -825,7 +787,7 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   border-right-color: #D3D3D3;
 }
 
-#tmjlgwwkob .gt_col_heading {
+#lqdtxvzteo .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -845,7 +807,7 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   overflow-x: hidden;
 }
 
-#tmjlgwwkob .gt_column_spanner_outer {
+#lqdtxvzteo .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -857,15 +819,15 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   padding-right: 4px;
 }
 
-#tmjlgwwkob .gt_column_spanner_outer:first-child {
+#lqdtxvzteo .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#tmjlgwwkob .gt_column_spanner_outer:last-child {
+#lqdtxvzteo .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#tmjlgwwkob .gt_column_spanner {
+#lqdtxvzteo .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -877,11 +839,11 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   width: 100%;
 }
 
-#tmjlgwwkob .gt_spanner_row {
+#lqdtxvzteo .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#tmjlgwwkob .gt_group_heading {
+#lqdtxvzteo .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -907,7 +869,7 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   text-align: left;
 }
 
-#tmjlgwwkob .gt_empty_group_heading {
+#lqdtxvzteo .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -922,15 +884,15 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   vertical-align: middle;
 }
 
-#tmjlgwwkob .gt_from_md > :first-child {
+#lqdtxvzteo .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#tmjlgwwkob .gt_from_md > :last-child {
+#lqdtxvzteo .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#tmjlgwwkob .gt_row {
+#lqdtxvzteo .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -949,7 +911,7 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   overflow-x: hidden;
 }
 
-#tmjlgwwkob .gt_stub {
+#lqdtxvzteo .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -962,7 +924,7 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   padding-right: 5px;
 }
 
-#tmjlgwwkob .gt_stub_row_group {
+#lqdtxvzteo .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -976,15 +938,15 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   vertical-align: top;
 }
 
-#tmjlgwwkob .gt_row_group_first td {
+#lqdtxvzteo .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#tmjlgwwkob .gt_row_group_first th {
+#lqdtxvzteo .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#tmjlgwwkob .gt_summary_row {
+#lqdtxvzteo .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -994,16 +956,16 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   padding-right: 5px;
 }
 
-#tmjlgwwkob .gt_first_summary_row {
+#lqdtxvzteo .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#tmjlgwwkob .gt_first_summary_row.thick {
+#lqdtxvzteo .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#tmjlgwwkob .gt_last_summary_row {
+#lqdtxvzteo .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1013,7 +975,7 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   border-bottom-color: #D3D3D3;
 }
 
-#tmjlgwwkob .gt_grand_summary_row {
+#lqdtxvzteo .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1023,7 +985,7 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   padding-right: 5px;
 }
 
-#tmjlgwwkob .gt_first_grand_summary_row {
+#lqdtxvzteo .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1033,7 +995,7 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   border-top-color: #D3D3D3;
 }
 
-#tmjlgwwkob .gt_last_grand_summary_row_top {
+#lqdtxvzteo .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1043,11 +1005,11 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   border-bottom-color: #D3D3D3;
 }
 
-#tmjlgwwkob .gt_striped {
+#lqdtxvzteo .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#tmjlgwwkob .gt_table_body {
+#lqdtxvzteo .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1056,7 +1018,7 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   border-bottom-color: #D3D3D3;
 }
 
-#tmjlgwwkob .gt_footnotes {
+#lqdtxvzteo .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1070,7 +1032,7 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   border-right-color: #D3D3D3;
 }
 
-#tmjlgwwkob .gt_footnote {
+#lqdtxvzteo .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1079,7 +1041,7 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   padding-right: 5px;
 }
 
-#tmjlgwwkob .gt_sourcenotes {
+#lqdtxvzteo .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1093,7 +1055,7 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   border-right-color: #D3D3D3;
 }
 
-#tmjlgwwkob .gt_sourcenote {
+#lqdtxvzteo .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1101,72 +1063,72 @@ Table&nbsp;1: WCGS: descriptive statistics for continuous variables
   padding-right: 5px;
 }
 
-#tmjlgwwkob .gt_left {
+#lqdtxvzteo .gt_left {
   text-align: left;
 }
 
-#tmjlgwwkob .gt_center {
+#lqdtxvzteo .gt_center {
   text-align: center;
 }
 
-#tmjlgwwkob .gt_right {
+#lqdtxvzteo .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#tmjlgwwkob .gt_font_normal {
+#lqdtxvzteo .gt_font_normal {
   font-weight: normal;
 }
 
-#tmjlgwwkob .gt_font_bold {
+#lqdtxvzteo .gt_font_bold {
   font-weight: bold;
 }
 
-#tmjlgwwkob .gt_font_italic {
+#lqdtxvzteo .gt_font_italic {
   font-style: italic;
 }
 
-#tmjlgwwkob .gt_super {
+#lqdtxvzteo .gt_super {
   font-size: 65%;
 }
 
-#tmjlgwwkob .gt_footnote_marks {
+#lqdtxvzteo .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#tmjlgwwkob .gt_asterisk {
+#lqdtxvzteo .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#tmjlgwwkob .gt_indent_1 {
+#lqdtxvzteo .gt_indent_1 {
   text-indent: 5px;
 }
 
-#tmjlgwwkob .gt_indent_2 {
+#lqdtxvzteo .gt_indent_2 {
   text-indent: 10px;
 }
 
-#tmjlgwwkob .gt_indent_3 {
+#lqdtxvzteo .gt_indent_3 {
   text-indent: 15px;
 }
 
-#tmjlgwwkob .gt_indent_4 {
+#lqdtxvzteo .gt_indent_4 {
   text-indent: 20px;
 }
 
-#tmjlgwwkob .gt_indent_5 {
+#lqdtxvzteo .gt_indent_5 {
   text-indent: 25px;
 }
 
-#tmjlgwwkob .katex-display {
+#lqdtxvzteo .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#tmjlgwwkob div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#lqdtxvzteo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1248,23 +1210,23 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
 </figcaption><div aria-describedby="tbl-wcgs-summary-cat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="axudlifqhh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#axudlifqhh table {
+<div id="jifuwjatjk" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#jifuwjatjk table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#axudlifqhh thead, #axudlifqhh tbody, #axudlifqhh tfoot, #axudlifqhh tr, #axudlifqhh td, #axudlifqhh th {
+#jifuwjatjk thead, #jifuwjatjk tbody, #jifuwjatjk tfoot, #jifuwjatjk tr, #jifuwjatjk td, #jifuwjatjk th {
   border-style: none;
 }
 
-#axudlifqhh p {
+#jifuwjatjk p {
   margin: 0;
   padding: 0;
 }
 
-#axudlifqhh .gt_table {
+#jifuwjatjk .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1290,12 +1252,12 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   border-left-color: #D3D3D3;
 }
 
-#axudlifqhh .gt_caption {
+#jifuwjatjk .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#axudlifqhh .gt_title {
+#jifuwjatjk .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1307,7 +1269,7 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   border-bottom-width: 0;
 }
 
-#axudlifqhh .gt_subtitle {
+#jifuwjatjk .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1319,7 +1281,7 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   border-top-width: 0;
 }
 
-#axudlifqhh .gt_heading {
+#jifuwjatjk .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1331,13 +1293,13 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   border-right-color: #D3D3D3;
 }
 
-#axudlifqhh .gt_bottom_border {
+#jifuwjatjk .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#axudlifqhh .gt_col_headings {
+#jifuwjatjk .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1352,7 +1314,7 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   border-right-color: #D3D3D3;
 }
 
-#axudlifqhh .gt_col_heading {
+#jifuwjatjk .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1372,7 +1334,7 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   overflow-x: hidden;
 }
 
-#axudlifqhh .gt_column_spanner_outer {
+#jifuwjatjk .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1384,15 +1346,15 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   padding-right: 4px;
 }
 
-#axudlifqhh .gt_column_spanner_outer:first-child {
+#jifuwjatjk .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#axudlifqhh .gt_column_spanner_outer:last-child {
+#jifuwjatjk .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#axudlifqhh .gt_column_spanner {
+#jifuwjatjk .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1404,11 +1366,11 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   width: 100%;
 }
 
-#axudlifqhh .gt_spanner_row {
+#jifuwjatjk .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#axudlifqhh .gt_group_heading {
+#jifuwjatjk .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1434,7 +1396,7 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   text-align: left;
 }
 
-#axudlifqhh .gt_empty_group_heading {
+#jifuwjatjk .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1449,15 +1411,15 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   vertical-align: middle;
 }
 
-#axudlifqhh .gt_from_md > :first-child {
+#jifuwjatjk .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#axudlifqhh .gt_from_md > :last-child {
+#jifuwjatjk .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#axudlifqhh .gt_row {
+#jifuwjatjk .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1476,7 +1438,7 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   overflow-x: hidden;
 }
 
-#axudlifqhh .gt_stub {
+#jifuwjatjk .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1489,7 +1451,7 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   padding-right: 5px;
 }
 
-#axudlifqhh .gt_stub_row_group {
+#jifuwjatjk .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1503,15 +1465,15 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   vertical-align: top;
 }
 
-#axudlifqhh .gt_row_group_first td {
+#jifuwjatjk .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#axudlifqhh .gt_row_group_first th {
+#jifuwjatjk .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#axudlifqhh .gt_summary_row {
+#jifuwjatjk .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1521,16 +1483,16 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   padding-right: 5px;
 }
 
-#axudlifqhh .gt_first_summary_row {
+#jifuwjatjk .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#axudlifqhh .gt_first_summary_row.thick {
+#jifuwjatjk .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#axudlifqhh .gt_last_summary_row {
+#jifuwjatjk .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1540,7 +1502,7 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   border-bottom-color: #D3D3D3;
 }
 
-#axudlifqhh .gt_grand_summary_row {
+#jifuwjatjk .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1550,7 +1512,7 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   padding-right: 5px;
 }
 
-#axudlifqhh .gt_first_grand_summary_row {
+#jifuwjatjk .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1560,7 +1522,7 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   border-top-color: #D3D3D3;
 }
 
-#axudlifqhh .gt_last_grand_summary_row_top {
+#jifuwjatjk .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1570,11 +1532,11 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   border-bottom-color: #D3D3D3;
 }
 
-#axudlifqhh .gt_striped {
+#jifuwjatjk .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#axudlifqhh .gt_table_body {
+#jifuwjatjk .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1583,7 +1545,7 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   border-bottom-color: #D3D3D3;
 }
 
-#axudlifqhh .gt_footnotes {
+#jifuwjatjk .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1597,7 +1559,7 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   border-right-color: #D3D3D3;
 }
 
-#axudlifqhh .gt_footnote {
+#jifuwjatjk .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1606,7 +1568,7 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   padding-right: 5px;
 }
 
-#axudlifqhh .gt_sourcenotes {
+#jifuwjatjk .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1620,7 +1582,7 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   border-right-color: #D3D3D3;
 }
 
-#axudlifqhh .gt_sourcenote {
+#jifuwjatjk .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1628,72 +1590,72 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
   padding-right: 5px;
 }
 
-#axudlifqhh .gt_left {
+#jifuwjatjk .gt_left {
   text-align: left;
 }
 
-#axudlifqhh .gt_center {
+#jifuwjatjk .gt_center {
   text-align: center;
 }
 
-#axudlifqhh .gt_right {
+#jifuwjatjk .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#axudlifqhh .gt_font_normal {
+#jifuwjatjk .gt_font_normal {
   font-weight: normal;
 }
 
-#axudlifqhh .gt_font_bold {
+#jifuwjatjk .gt_font_bold {
   font-weight: bold;
 }
 
-#axudlifqhh .gt_font_italic {
+#jifuwjatjk .gt_font_italic {
   font-style: italic;
 }
 
-#axudlifqhh .gt_super {
+#jifuwjatjk .gt_super {
   font-size: 65%;
 }
 
-#axudlifqhh .gt_footnote_marks {
+#jifuwjatjk .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#axudlifqhh .gt_asterisk {
+#jifuwjatjk .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#axudlifqhh .gt_indent_1 {
+#jifuwjatjk .gt_indent_1 {
   text-indent: 5px;
 }
 
-#axudlifqhh .gt_indent_2 {
+#jifuwjatjk .gt_indent_2 {
   text-indent: 10px;
 }
 
-#axudlifqhh .gt_indent_3 {
+#jifuwjatjk .gt_indent_3 {
   text-indent: 15px;
 }
 
-#axudlifqhh .gt_indent_4 {
+#jifuwjatjk .gt_indent_4 {
   text-indent: 20px;
 }
 
-#axudlifqhh .gt_indent_5 {
+#jifuwjatjk .gt_indent_5 {
   text-indent: 25px;
 }
 
-#axudlifqhh .katex-display {
+#jifuwjatjk .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#axudlifqhh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#jifuwjatjk div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1784,9 +1746,9 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
 <div class="reading">
 <ul>
 <li>
-<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[11, Sec. 6.1]</a>, pp.&nbsp;233–244</span> covers descriptive statistics.</li>
+<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[10, Sec. 6.1]</a>, pp.&nbsp;233–244</span> covers descriptive statistics.</li>
 <li>
-<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[12, Secs. 10.4–10.5]</a>, pp.&nbsp;392–401</span> covers measures of location and dispersion.</li>
+<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[11, Secs. 10.4–10.5]</a>, pp.&nbsp;392–401</span> covers measures of location and dispersion.</li>
 </ul>
 </div>
 </section><section id="graphical-methods" class="slide level2" data-number="3"><h2>
@@ -1797,7 +1759,7 @@ Table&nbsp;2: Frequency table for categorical variables in the WCGS dataset
 <!-- No slidebreak here: the heading shares its slide with the def-histogram div. -->
 <div id="def-histogram" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 15 (Histogram)</strong></span> A <strong>histogram</strong> displays the distribution of a continuous variable by dividing the variable’s range into intervals and drawing a bar over each interval whose height is the number (or proportion) of observations in that interval.</p>
-<p>Source: <span class="citation" data-cites="wikipedia_histogram">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_histogram">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-bin" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 16 (Bin)</strong></span> A <strong>bin</strong> of a histogram is one of its intervals.</p>
@@ -1828,7 +1790,7 @@ Figure&nbsp;2: Histogram of total cholesterol in the WCGS dataset
 <!-- No slidebreak here: the heading shares its slide with the def-density-plot div. -->
 <div id="def-density-plot" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 17 (Density plot)</strong></span> A <strong>density plot</strong> draws a smooth curve that estimates the probability density of a continuous variable, scaled so that the area under the curve is 1.</p>
-<p>Source: <span class="citation" data-cites="wikipedia_kernel_density_estimation">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_kernel_density_estimation">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
 </div>
 </section><section class="slide level2"><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>wcgs <span class="sc">|&gt;</span></span>
 <span id="cb15-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
@@ -1861,7 +1823,7 @@ Figure&nbsp;3: Density plot of total cholesterol in the WCGS dataset
 <li>the whiskers extend from the box to the most extreme observations within <span class="math inline">\(1.5 \times \text{IQR}\)</span> of the box;</li>
 <li>observations beyond the whiskers are plotted individually, as potential outliers.</li>
 </ul>
-<p>Source: <span class="citation" data-cites="wikipedia_box_plot">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_box_plot">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-whisker-rule" class="proof remark">
 <p><span class="proof-title"><em>Remark 5</em> (Whisker rules). </span>The <span class="math inline">\(1.5 \times \text{IQR}\)</span> whisker rule is the default in R’s <code><a href="https://rdrr.io/r/graphics/boxplot.html">boxplot()</a></code> and <code><a href="https://ggplot2.tidyverse.org/reference/geom_boxplot.html">ggplot2::geom_boxplot()</a></code>; other software and authors use other rules, such as whiskers that run to the minimum and maximum.</p>
@@ -1892,7 +1854,7 @@ Figure&nbsp;4: Box plot of total cholesterol in the WCGS dataset
 <!-- No slidebreak here: the heading shares its slide with the def-bar-chart div. -->
 <div id="def-bar-chart" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 19 (Bar chart)</strong></span> A <strong>bar chart</strong> displays the number or proportion of observations in each category of a categorical variable, as one bar per category.</p>
-<p>Source: <span class="citation" data-cites="wikipedia_bar_chart">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_bar_chart">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>.</p>
 </div>
 </section><section class="slide level2"><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>wcgs <span class="sc">|&gt;</span></span>
 <span id="cb17-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
@@ -1919,7 +1881,7 @@ Figure&nbsp;5: Bar chart of behavioral pattern in the WCGS dataset
 <!-- No slidebreak here: the heading shares its slide with the def-qq-plot div. -->
 <div id="def-qq-plot" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 20 (Normal quantile-quantile plot)</strong></span> A <strong>normal quantile-quantile (Q-Q) plot</strong> plots the sorted observations (<a href="./nonparametric-models.html#def-order-statistics">order statistics</a>) against the corresponding quantiles of a standard Gaussian distribution. If the variable is approximately Gaussian, the points fall close to a straight line.</p>
-<p>Source: <span class="citation" data-cites="wikipedia_q_q_plot">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_q_q_plot">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>.</p>
 </div>
 </section><section class="slide level2"><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>wcgs <span class="sc">|&gt;</span></span>
 <span id="cb18-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
@@ -1946,13 +1908,13 @@ Figure&nbsp;6: Normal Q-Q plot for total cholesterol in the WCGS dataset
 <div class="reading">
 <ul>
 <li>
-<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[11, Sec. 6.2]</a>, pp.&nbsp;245–255</span> covers exploratory data analysis.</li>
+<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[10, Sec. 6.2]</a>, pp.&nbsp;245–255</span> covers exploratory data analysis.</li>
 <li>
-<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[12, Sec. 10.2.3]</a>, pp.&nbsp;385–388</span> covers quantile-quantile plots.</li>
+<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[11, Sec. 10.2.3]</a>, pp.&nbsp;385–388</span> covers quantile-quantile plots.</li>
 <li>
-<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[12, Sec. 10.3]</a>, pp.&nbsp;389–391</span> covers histograms, density curves and stem-and-leaf plots.</li>
+<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[11, Sec. 10.3]</a>, pp.&nbsp;389–391</span> covers histograms, density curves and stem-and-leaf plots.</li>
 <li>
-<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[12, Sec. 10.6]</a>, pp.&nbsp;402–403</span> covers boxplots.</li>
+<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[11, Sec. 10.6]</a>, pp.&nbsp;402–403</span> covers boxplots.</li>
 </ul>
 </div>
 </section><section id="bivariate-relationships" class="slide level2" data-number="4"><h2>
@@ -1962,7 +1924,7 @@ Figure&nbsp;6: Normal Q-Q plot for total cholesterol in the WCGS dataset
 <!-- No slidebreak here: the heading shares its slide with the def-scatterplot div. -->
 <div id="def-scatterplot" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 21 (Scatter plot)</strong></span> A <strong>scatter plot</strong> displays the joint distribution of two continuous variables by plotting each observation as a point, with one variable on each axis.</p>
-<p>Source: <span class="citation" data-cites="wikipedia_scatter_plot">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[18]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_scatter_plot">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>.</p>
 </div>
 </section><section class="slide level2"><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>wcgs <span class="sc">|&gt;</span></span>
 <span id="cb19-2"><a aria-label="2"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
@@ -1995,7 +1957,7 @@ Figure&nbsp;7: Cholesterol versus systolic blood pressure in the WCGS dataset, w
 <p><span id="eqn-66c65d67" class="equation-anchor-auto"><span class="math display">\[r \stackrel{\text{def}}{=}\frac{\sum_{i=1}^n(x_i- {\bar{x}})(y_i- {\bar{y}})}
 {\sqrt{\sum_{i=1}^n(x_i- {\bar{x}})^2} \sqrt{\sum_{i=1}^n(y_i- {\bar{y}})^2}}\]</span></span></p>
 <p>It is defined when neither variable is constant, so that both sums of squares are positive.</p>
-<p>Source: <span class="citation" data-cites="wikipedia_pearson_correlation_coefficient">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_pearson_correlation_coefficient">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[18]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-pearson-r-estimates-population" class="proof remark">
 <p><span class="proof-title"><em>Remark 6</em> (The Pearson correlation coefficient estimates the population correlation). </span>The Pearson correlation coefficient is a sample estimate of the <a href="./correlation-regression.html#def-population-correlation">population correlation</a>.</p>
@@ -2029,7 +1991,7 @@ Figure&nbsp;7: Cholesterol versus systolic blood pressure in the WCGS dataset, w
 </div>
 </div>
 <div class="reading">
-<p><span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[12, Sec. 10.7]</a>, pp.&nbsp;404–406</span> covers scatterplots.</p>
+<p><span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[11, Sec. 10.7]</a>, pp.&nbsp;404–406</span> covers scatterplots.</p>
 </div>
 </section><section class="slide level2"><h3 data-number="4.2" id="a-continuous-variable-by-a-categorical-variable">
 <span class="header-section-number">4.2</span> A continuous variable by a categorical variable</h3>
@@ -2094,23 +2056,23 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
 </figcaption><div aria-describedby="tbl-chol-by-chd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="iggdtprrir" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#iggdtprrir table {
+<div id="mixjxpjjgi" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#mixjxpjjgi table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#iggdtprrir thead, #iggdtprrir tbody, #iggdtprrir tfoot, #iggdtprrir tr, #iggdtprrir td, #iggdtprrir th {
+#mixjxpjjgi thead, #mixjxpjjgi tbody, #mixjxpjjgi tfoot, #mixjxpjjgi tr, #mixjxpjjgi td, #mixjxpjjgi th {
   border-style: none;
 }
 
-#iggdtprrir p {
+#mixjxpjjgi p {
   margin: 0;
   padding: 0;
 }
 
-#iggdtprrir .gt_table {
+#mixjxpjjgi .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2136,12 +2098,12 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   border-left-color: #D3D3D3;
 }
 
-#iggdtprrir .gt_caption {
+#mixjxpjjgi .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#iggdtprrir .gt_title {
+#mixjxpjjgi .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2153,7 +2115,7 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   border-bottom-width: 0;
 }
 
-#iggdtprrir .gt_subtitle {
+#mixjxpjjgi .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2165,7 +2127,7 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   border-top-width: 0;
 }
 
-#iggdtprrir .gt_heading {
+#mixjxpjjgi .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2177,13 +2139,13 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   border-right-color: #D3D3D3;
 }
 
-#iggdtprrir .gt_bottom_border {
+#mixjxpjjgi .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#iggdtprrir .gt_col_headings {
+#mixjxpjjgi .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2198,7 +2160,7 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   border-right-color: #D3D3D3;
 }
 
-#iggdtprrir .gt_col_heading {
+#mixjxpjjgi .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2218,7 +2180,7 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   overflow-x: hidden;
 }
 
-#iggdtprrir .gt_column_spanner_outer {
+#mixjxpjjgi .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2230,15 +2192,15 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   padding-right: 4px;
 }
 
-#iggdtprrir .gt_column_spanner_outer:first-child {
+#mixjxpjjgi .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#iggdtprrir .gt_column_spanner_outer:last-child {
+#mixjxpjjgi .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#iggdtprrir .gt_column_spanner {
+#mixjxpjjgi .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2250,11 +2212,11 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   width: 100%;
 }
 
-#iggdtprrir .gt_spanner_row {
+#mixjxpjjgi .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#iggdtprrir .gt_group_heading {
+#mixjxpjjgi .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2280,7 +2242,7 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   text-align: left;
 }
 
-#iggdtprrir .gt_empty_group_heading {
+#mixjxpjjgi .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2295,15 +2257,15 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   vertical-align: middle;
 }
 
-#iggdtprrir .gt_from_md > :first-child {
+#mixjxpjjgi .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#iggdtprrir .gt_from_md > :last-child {
+#mixjxpjjgi .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#iggdtprrir .gt_row {
+#mixjxpjjgi .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2322,7 +2284,7 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   overflow-x: hidden;
 }
 
-#iggdtprrir .gt_stub {
+#mixjxpjjgi .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2335,7 +2297,7 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   padding-right: 5px;
 }
 
-#iggdtprrir .gt_stub_row_group {
+#mixjxpjjgi .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2349,15 +2311,15 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   vertical-align: top;
 }
 
-#iggdtprrir .gt_row_group_first td {
+#mixjxpjjgi .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#iggdtprrir .gt_row_group_first th {
+#mixjxpjjgi .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#iggdtprrir .gt_summary_row {
+#mixjxpjjgi .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2367,16 +2329,16 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   padding-right: 5px;
 }
 
-#iggdtprrir .gt_first_summary_row {
+#mixjxpjjgi .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#iggdtprrir .gt_first_summary_row.thick {
+#mixjxpjjgi .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#iggdtprrir .gt_last_summary_row {
+#mixjxpjjgi .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2386,7 +2348,7 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   border-bottom-color: #D3D3D3;
 }
 
-#iggdtprrir .gt_grand_summary_row {
+#mixjxpjjgi .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2396,7 +2358,7 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   padding-right: 5px;
 }
 
-#iggdtprrir .gt_first_grand_summary_row {
+#mixjxpjjgi .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2406,7 +2368,7 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   border-top-color: #D3D3D3;
 }
 
-#iggdtprrir .gt_last_grand_summary_row_top {
+#mixjxpjjgi .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2416,11 +2378,11 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   border-bottom-color: #D3D3D3;
 }
 
-#iggdtprrir .gt_striped {
+#mixjxpjjgi .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#iggdtprrir .gt_table_body {
+#mixjxpjjgi .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2429,7 +2391,7 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   border-bottom-color: #D3D3D3;
 }
 
-#iggdtprrir .gt_footnotes {
+#mixjxpjjgi .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2443,7 +2405,7 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   border-right-color: #D3D3D3;
 }
 
-#iggdtprrir .gt_footnote {
+#mixjxpjjgi .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2452,7 +2414,7 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   padding-right: 5px;
 }
 
-#iggdtprrir .gt_sourcenotes {
+#mixjxpjjgi .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2466,7 +2428,7 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   border-right-color: #D3D3D3;
 }
 
-#iggdtprrir .gt_sourcenote {
+#mixjxpjjgi .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2474,72 +2436,72 @@ Table&nbsp;3: Cholesterol, systolic blood pressure, and BMI by CHD status in the
   padding-right: 5px;
 }
 
-#iggdtprrir .gt_left {
+#mixjxpjjgi .gt_left {
   text-align: left;
 }
 
-#iggdtprrir .gt_center {
+#mixjxpjjgi .gt_center {
   text-align: center;
 }
 
-#iggdtprrir .gt_right {
+#mixjxpjjgi .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#iggdtprrir .gt_font_normal {
+#mixjxpjjgi .gt_font_normal {
   font-weight: normal;
 }
 
-#iggdtprrir .gt_font_bold {
+#mixjxpjjgi .gt_font_bold {
   font-weight: bold;
 }
 
-#iggdtprrir .gt_font_italic {
+#mixjxpjjgi .gt_font_italic {
   font-style: italic;
 }
 
-#iggdtprrir .gt_super {
+#mixjxpjjgi .gt_super {
   font-size: 65%;
 }
 
-#iggdtprrir .gt_footnote_marks {
+#mixjxpjjgi .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#iggdtprrir .gt_asterisk {
+#mixjxpjjgi .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#iggdtprrir .gt_indent_1 {
+#mixjxpjjgi .gt_indent_1 {
   text-indent: 5px;
 }
 
-#iggdtprrir .gt_indent_2 {
+#mixjxpjjgi .gt_indent_2 {
   text-indent: 10px;
 }
 
-#iggdtprrir .gt_indent_3 {
+#mixjxpjjgi .gt_indent_3 {
   text-indent: 15px;
 }
 
-#iggdtprrir .gt_indent_4 {
+#mixjxpjjgi .gt_indent_4 {
   text-indent: 20px;
 }
 
-#iggdtprrir .gt_indent_5 {
+#mixjxpjjgi .gt_indent_5 {
   text-indent: 25px;
 }
 
-#iggdtprrir .katex-display {
+#mixjxpjjgi .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#iggdtprrir div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#mixjxpjjgi div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2635,7 +2597,7 @@ N = 257<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
 </tr>
 </tbody>
 </table>
-<p>Source: <span class="citation" data-cites="wikipedia_contingency_table">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[20]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_contingency_table">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-contingency-table" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (Smoking and CHD in the WCGS)</strong></span> &nbsp;</p>
@@ -2666,23 +2628,23 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
 </figcaption><div aria-describedby="tbl-gtsummary-smoke-chd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="svvwdbqpxs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#svvwdbqpxs table {
+<div id="dxnongksgw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#dxnongksgw table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#svvwdbqpxs thead, #svvwdbqpxs tbody, #svvwdbqpxs tfoot, #svvwdbqpxs tr, #svvwdbqpxs td, #svvwdbqpxs th {
+#dxnongksgw thead, #dxnongksgw tbody, #dxnongksgw tfoot, #dxnongksgw tr, #dxnongksgw td, #dxnongksgw th {
   border-style: none;
 }
 
-#svvwdbqpxs p {
+#dxnongksgw p {
   margin: 0;
   padding: 0;
 }
 
-#svvwdbqpxs .gt_table {
+#dxnongksgw .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2708,12 +2670,12 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   border-left-color: #D3D3D3;
 }
 
-#svvwdbqpxs .gt_caption {
+#dxnongksgw .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#svvwdbqpxs .gt_title {
+#dxnongksgw .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2725,7 +2687,7 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   border-bottom-width: 0;
 }
 
-#svvwdbqpxs .gt_subtitle {
+#dxnongksgw .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2737,7 +2699,7 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   border-top-width: 0;
 }
 
-#svvwdbqpxs .gt_heading {
+#dxnongksgw .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2749,13 +2711,13 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   border-right-color: #D3D3D3;
 }
 
-#svvwdbqpxs .gt_bottom_border {
+#dxnongksgw .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#svvwdbqpxs .gt_col_headings {
+#dxnongksgw .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2770,7 +2732,7 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   border-right-color: #D3D3D3;
 }
 
-#svvwdbqpxs .gt_col_heading {
+#dxnongksgw .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2790,7 +2752,7 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   overflow-x: hidden;
 }
 
-#svvwdbqpxs .gt_column_spanner_outer {
+#dxnongksgw .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2802,15 +2764,15 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   padding-right: 4px;
 }
 
-#svvwdbqpxs .gt_column_spanner_outer:first-child {
+#dxnongksgw .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#svvwdbqpxs .gt_column_spanner_outer:last-child {
+#dxnongksgw .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#svvwdbqpxs .gt_column_spanner {
+#dxnongksgw .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2822,11 +2784,11 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   width: 100%;
 }
 
-#svvwdbqpxs .gt_spanner_row {
+#dxnongksgw .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#svvwdbqpxs .gt_group_heading {
+#dxnongksgw .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2852,7 +2814,7 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   text-align: left;
 }
 
-#svvwdbqpxs .gt_empty_group_heading {
+#dxnongksgw .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2867,15 +2829,15 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   vertical-align: middle;
 }
 
-#svvwdbqpxs .gt_from_md > :first-child {
+#dxnongksgw .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#svvwdbqpxs .gt_from_md > :last-child {
+#dxnongksgw .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#svvwdbqpxs .gt_row {
+#dxnongksgw .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2894,7 +2856,7 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   overflow-x: hidden;
 }
 
-#svvwdbqpxs .gt_stub {
+#dxnongksgw .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2907,7 +2869,7 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   padding-right: 5px;
 }
 
-#svvwdbqpxs .gt_stub_row_group {
+#dxnongksgw .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2921,15 +2883,15 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   vertical-align: top;
 }
 
-#svvwdbqpxs .gt_row_group_first td {
+#dxnongksgw .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#svvwdbqpxs .gt_row_group_first th {
+#dxnongksgw .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#svvwdbqpxs .gt_summary_row {
+#dxnongksgw .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2939,16 +2901,16 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   padding-right: 5px;
 }
 
-#svvwdbqpxs .gt_first_summary_row {
+#dxnongksgw .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#svvwdbqpxs .gt_first_summary_row.thick {
+#dxnongksgw .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#svvwdbqpxs .gt_last_summary_row {
+#dxnongksgw .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2958,7 +2920,7 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   border-bottom-color: #D3D3D3;
 }
 
-#svvwdbqpxs .gt_grand_summary_row {
+#dxnongksgw .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2968,7 +2930,7 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   padding-right: 5px;
 }
 
-#svvwdbqpxs .gt_first_grand_summary_row {
+#dxnongksgw .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2978,7 +2940,7 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   border-top-color: #D3D3D3;
 }
 
-#svvwdbqpxs .gt_last_grand_summary_row_top {
+#dxnongksgw .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2988,11 +2950,11 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   border-bottom-color: #D3D3D3;
 }
 
-#svvwdbqpxs .gt_striped {
+#dxnongksgw .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#svvwdbqpxs .gt_table_body {
+#dxnongksgw .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3001,7 +2963,7 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   border-bottom-color: #D3D3D3;
 }
 
-#svvwdbqpxs .gt_footnotes {
+#dxnongksgw .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3015,7 +2977,7 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   border-right-color: #D3D3D3;
 }
 
-#svvwdbqpxs .gt_footnote {
+#dxnongksgw .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3024,7 +2986,7 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   padding-right: 5px;
 }
 
-#svvwdbqpxs .gt_sourcenotes {
+#dxnongksgw .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3038,7 +3000,7 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   border-right-color: #D3D3D3;
 }
 
-#svvwdbqpxs .gt_sourcenote {
+#dxnongksgw .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3046,72 +3008,72 @@ Table&nbsp;4: Smoking status and CHD event in the WCGS
   padding-right: 5px;
 }
 
-#svvwdbqpxs .gt_left {
+#dxnongksgw .gt_left {
   text-align: left;
 }
 
-#svvwdbqpxs .gt_center {
+#dxnongksgw .gt_center {
   text-align: center;
 }
 
-#svvwdbqpxs .gt_right {
+#dxnongksgw .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#svvwdbqpxs .gt_font_normal {
+#dxnongksgw .gt_font_normal {
   font-weight: normal;
 }
 
-#svvwdbqpxs .gt_font_bold {
+#dxnongksgw .gt_font_bold {
   font-weight: bold;
 }
 
-#svvwdbqpxs .gt_font_italic {
+#dxnongksgw .gt_font_italic {
   font-style: italic;
 }
 
-#svvwdbqpxs .gt_super {
+#dxnongksgw .gt_super {
   font-size: 65%;
 }
 
-#svvwdbqpxs .gt_footnote_marks {
+#dxnongksgw .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#svvwdbqpxs .gt_asterisk {
+#dxnongksgw .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#svvwdbqpxs .gt_indent_1 {
+#dxnongksgw .gt_indent_1 {
   text-indent: 5px;
 }
 
-#svvwdbqpxs .gt_indent_2 {
+#dxnongksgw .gt_indent_2 {
   text-indent: 10px;
 }
 
-#svvwdbqpxs .gt_indent_3 {
+#dxnongksgw .gt_indent_3 {
   text-indent: 15px;
 }
 
-#svvwdbqpxs .gt_indent_4 {
+#dxnongksgw .gt_indent_4 {
   text-indent: 20px;
 }
 
-#svvwdbqpxs .gt_indent_5 {
+#dxnongksgw .gt_indent_5 {
   text-indent: 25px;
 }
 
-#svvwdbqpxs .katex-display {
+#dxnongksgw .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#svvwdbqpxs div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#dxnongksgw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3238,7 +3200,7 @@ Figure&nbsp;10: Distribution of systolic blood pressure in the WCGS, on two scal
 <h3 data-number="5.1" id="sec-rescaling">
 <span class="header-section-number">5.1</span> Rescaling a variable</h3>
 <div id="exr-standardize" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (A standardized cholesterol value)</strong></span> In the WCGS data, cholesterol (<code>chol</code>) is measured in mg/dL.</p>
+<p><span class="theorem-title"><strong>Exercise 1 (A standardized cholesterol value)</strong></span> In the WCGS data, cholesterol (<code>chol</code>) is measured in mg/dL.</p>
 <ol type="1">
 <li>Compute the sample mean and sample standard deviation of <code>chol</code>.</li>
 <li>A man has <code>chol</code> equal to 250 mg/dL. By how many standard deviations does his value differ from the sample mean, and in which direction?</li>
@@ -3246,7 +3208,7 @@ Figure&nbsp;10: Distribution of systolic blood pressure in the WCGS, on two scal
 </ol>
 </div>
 </section><section class="slide level2 scrollable"><div id="sol-standardize" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<p><span class="proof-title"><em>Solution 1</em>. </span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a>chol_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(wcgs<span class="sc">$</span>chol, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb30-2"><a aria-label="2"></a>chol_sd <span class="ot">&lt;-</span> <span class="fu">sd</span>(wcgs<span class="sc">$</span>chol, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
@@ -3265,13 +3227,13 @@ Figure&nbsp;10: Distribution of systolic blood pressure in the WCGS, on two scal
 <p><span class="theorem-title"><strong>Definition 24 (Standardization (z-scoring, standard scaling))</strong></span> Let <span class="math inline">\(x_1, \ldots, x_n\)</span> be <span class="math inline">\(n \ge 2\)</span> observations of a variable with <a href="#/def-sample-mean">sample mean</a> <span class="math inline">\(\bar x\)</span> and <a href="#/def-sample-sd">sample standard deviation</a> <span class="math inline">\(s &gt; 0\)</span>. The <strong>standardized value</strong> of <span class="math inline">\(x_i\)</span> is</p>
 <p><span id="eqn-0f537c2d" class="equation-anchor-auto"><span class="math display">\[z_i \stackrel{\text{def}}{=}\frac{x_i- \bar x}{s}\]</span></span></p>
 <p>Standardization is also called <strong>z-scoring</strong> or <strong>standard scaling</strong>.</p>
-<p>Source: <span class="citation" data-cites="wikipedia_standard_score">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[21]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_standard_score">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[20]</a></span>.</p>
 </div>
 <div id="rem-source-standardization" class="proof remark">
-<p><span class="proof-title"><em>Remark 7</em> (Source: Standardization). </span><span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[22, Sec. 4.7.6]</a>, p.&nbsp;183</span>. <span class="citation" data-cites="geron2017hands">Géron <a href="#/references" role="doc-biblioref" onclick="">[23, Ch. 2]</a></span> describes the same operation but says it divides by the variance; the standard deviation is used here, as in <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>.</p>
+<p><span class="proof-title"><em>Remark 7</em> (Source: Standardization). </span><span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[21, Sec. 4.7.6]</a>, p.&nbsp;183</span>. <span class="citation" data-cites="geron2017hands">Géron <a href="#/references" role="doc-biblioref" onclick="">[22, Ch. 2]</a></span> describes the same operation but says it divides by the variance; the standard deviation is used here, as in <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[21]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-standardization-units" class="proof remark">
-<p><span class="proof-title"><em>Remark 8</em> (Standardized values have no units). </span>In <a href="#/exr-standardize" class="quarto-xref">Exercise&nbsp;2</a>, the standardized value of a cholesterol of 250 mg/dL is the number of sample standard deviations between 250 and the sample mean. Standardizing puts variables measured in different units on a comparable scale. For example, a salary in dollars and an age in years both become unitless numbers of standard deviations.</p>
+<p><span class="proof-title"><em>Remark 8</em> (Standardized values have no units). </span>In <a href="#/exr-standardize" class="quarto-xref">Exercise&nbsp;1</a>, the standardized value of a cholesterol of 250 mg/dL is the number of sample standard deviations between 250 and the sample mean. Standardizing puts variables measured in different units on a comparable scale. For example, a salary in dollars and an age in years both become unitless numbers of standard deviations.</p>
 </div>
 </section><section class="slide level2"><div id="thm-standardized-mean-sd" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Standardized values have sample mean 0 and sample standard deviation 1)</strong></span> For <span class="math inline">\(n \ge 2\)</span> observations with <span class="math inline">\(s &gt; 0\)</span>, the <a href="#/def-standardization">standardized values</a> <span class="math inline">\(z_1, \ldots, z_n\)</span> have sample mean <span class="math inline">\(0\)</span> and sample standard deviation <span class="math inline">\(1\)</span>.</p>
@@ -3294,7 +3256,7 @@ Figure&nbsp;10: Distribution of systolic blood pressure in the WCGS, on two scal
 \]</span></span> so their sample standard deviation is <span class="math inline">\(\sqrt{1} = 1\)</span>.</p>
 </div>
 <div id="rem-source-standardized-mean-sd" class="proof remark">
-<p><span class="proof-title"><em>Remark 9</em> (Source: Standardized values have sample mean 0 and sample standard deviation 1). </span>Stated for the standardized Caravan variables in <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[22, Sec. 4.7.6]</a>, p.&nbsp;183</span>; the proof is the elementary calculation.</p>
+<p><span class="proof-title"><em>Remark 9</em> (Source: Standardized values have sample mean 0 and sample standard deviation 1). </span>Stated for the standardized Caravan variables in <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[21, Sec. 4.7.6]</a>, p.&nbsp;183</span>; the proof is the elementary calculation.</p>
 </div>
 </section><section class="slide level2"><div id="exm-scale-wcgs" class="theorem example">
 <p><span class="theorem-title"><strong>Example 13 (Standardizing cholesterol in R)</strong></span> In R, <code><a href="https://rdrr.io/r/base/scale.html">scale()</a></code> returns the standardized values of a column, as a one-column matrix. For the WCGS cholesterol values:</p>
@@ -3312,11 +3274,11 @@ Geron: page number not verified.
 --><div id="def-min-max-scaling" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 25 (Min-max scaling)</strong></span> Let <span class="math inline">\(x_1, \ldots, x_n\)</span> be observations of a variable with minimum <span class="math inline">\(x_{\min}\)</span> and maximum <span class="math inline">\(x_{\max} &gt; x_{\min}\)</span>. The <strong>min-max scaled value</strong> of <span class="math inline">\(x_i\)</span> is</p>
 <p><span id="eqn-3de71e15" class="equation-anchor-auto"><span class="math display">\[\frac{x_i- x_{\min}}{x_{\max} - x_{\min}}\]</span></span></p>
-<p>Source: <span class="citation" data-cites="geron2017hands">Géron <a href="#/references" role="doc-biblioref" onclick="">[23, Ch. 2]</a></span>; <span class="citation" data-cites="wikipedia_feature_scaling">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[24]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="geron2017hands">Géron <a href="#/references" role="doc-biblioref" onclick="">[22, Ch. 2]</a></span>; <span class="citation" data-cites="wikipedia_feature_scaling">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[23]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-min-max-outliers" class="proof remark">
 <p><span class="proof-title"><em>Remark 10</em> (Min-max scaling and outliers). </span>Every min-max scaled value lies in <span class="math inline">\([0, 1]\)</span>: the minimum maps to <span class="math inline">\(0\)</span> and the maximum maps to <span class="math inline">\(1\)</span>. For example, if median incomes range from 0 to 15, an income of 0 maps to <span class="math inline">\(0\)</span>, and an income of 15 maps to <span class="math inline">\(1\)</span>.</p>
-<p>Min-max scaling is sensitive to outliers. For example, suppose one income of 100 is recorded by mistake. The maximum is then 100, so min-max scaling maps all the other incomes into <span class="math inline">\([0, 0.15]\)</span>. <a href="#/def-standardization">Standardization</a> changes them much less <span class="citation" data-cites="geron2017hands"><a href="#/references" role="doc-biblioref" onclick="">[23, Ch. 2]</a>, “Feature Scaling”</span>.</p>
+<p>Min-max scaling is sensitive to outliers. For example, suppose one income of 100 is recorded by mistake. The maximum is then 100, so min-max scaling maps all the other incomes into <span class="math inline">\([0, 0.15]\)</span>. <a href="#/def-standardization">Standardization</a> changes them much less <span class="citation" data-cites="geron2017hands"><a href="#/references" role="doc-biblioref" onclick="">[22, Ch. 2]</a>, “Feature Scaling”</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-min-max-wcgs" class="theorem example">
 <p><span class="theorem-title"><strong>Example 14 (Min-max scaling of cholesterol in the WCGS)</strong></span> &nbsp;</p>
@@ -3368,23 +3330,23 @@ Table&nbsp;5: Summary of selected WCGS variables
 </figcaption><div aria-describedby="tbl-wcgs-all-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="yevxsmxylg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#yevxsmxylg table {
+<div id="mcqvxrjhzv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#mcqvxrjhzv table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#yevxsmxylg thead, #yevxsmxylg tbody, #yevxsmxylg tfoot, #yevxsmxylg tr, #yevxsmxylg td, #yevxsmxylg th {
+#mcqvxrjhzv thead, #mcqvxrjhzv tbody, #mcqvxrjhzv tfoot, #mcqvxrjhzv tr, #mcqvxrjhzv td, #mcqvxrjhzv th {
   border-style: none;
 }
 
-#yevxsmxylg p {
+#mcqvxrjhzv p {
   margin: 0;
   padding: 0;
 }
 
-#yevxsmxylg .gt_table {
+#mcqvxrjhzv .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3410,12 +3372,12 @@ Table&nbsp;5: Summary of selected WCGS variables
   border-left-color: #D3D3D3;
 }
 
-#yevxsmxylg .gt_caption {
+#mcqvxrjhzv .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#yevxsmxylg .gt_title {
+#mcqvxrjhzv .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3427,7 +3389,7 @@ Table&nbsp;5: Summary of selected WCGS variables
   border-bottom-width: 0;
 }
 
-#yevxsmxylg .gt_subtitle {
+#mcqvxrjhzv .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3439,7 +3401,7 @@ Table&nbsp;5: Summary of selected WCGS variables
   border-top-width: 0;
 }
 
-#yevxsmxylg .gt_heading {
+#mcqvxrjhzv .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3451,13 +3413,13 @@ Table&nbsp;5: Summary of selected WCGS variables
   border-right-color: #D3D3D3;
 }
 
-#yevxsmxylg .gt_bottom_border {
+#mcqvxrjhzv .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#yevxsmxylg .gt_col_headings {
+#mcqvxrjhzv .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3472,7 +3434,7 @@ Table&nbsp;5: Summary of selected WCGS variables
   border-right-color: #D3D3D3;
 }
 
-#yevxsmxylg .gt_col_heading {
+#mcqvxrjhzv .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3492,7 +3454,7 @@ Table&nbsp;5: Summary of selected WCGS variables
   overflow-x: hidden;
 }
 
-#yevxsmxylg .gt_column_spanner_outer {
+#mcqvxrjhzv .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3504,15 +3466,15 @@ Table&nbsp;5: Summary of selected WCGS variables
   padding-right: 4px;
 }
 
-#yevxsmxylg .gt_column_spanner_outer:first-child {
+#mcqvxrjhzv .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#yevxsmxylg .gt_column_spanner_outer:last-child {
+#mcqvxrjhzv .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#yevxsmxylg .gt_column_spanner {
+#mcqvxrjhzv .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3524,11 +3486,11 @@ Table&nbsp;5: Summary of selected WCGS variables
   width: 100%;
 }
 
-#yevxsmxylg .gt_spanner_row {
+#mcqvxrjhzv .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#yevxsmxylg .gt_group_heading {
+#mcqvxrjhzv .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3554,7 +3516,7 @@ Table&nbsp;5: Summary of selected WCGS variables
   text-align: left;
 }
 
-#yevxsmxylg .gt_empty_group_heading {
+#mcqvxrjhzv .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3569,15 +3531,15 @@ Table&nbsp;5: Summary of selected WCGS variables
   vertical-align: middle;
 }
 
-#yevxsmxylg .gt_from_md > :first-child {
+#mcqvxrjhzv .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#yevxsmxylg .gt_from_md > :last-child {
+#mcqvxrjhzv .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#yevxsmxylg .gt_row {
+#mcqvxrjhzv .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3596,7 +3558,7 @@ Table&nbsp;5: Summary of selected WCGS variables
   overflow-x: hidden;
 }
 
-#yevxsmxylg .gt_stub {
+#mcqvxrjhzv .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3609,7 +3571,7 @@ Table&nbsp;5: Summary of selected WCGS variables
   padding-right: 5px;
 }
 
-#yevxsmxylg .gt_stub_row_group {
+#mcqvxrjhzv .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3623,15 +3585,15 @@ Table&nbsp;5: Summary of selected WCGS variables
   vertical-align: top;
 }
 
-#yevxsmxylg .gt_row_group_first td {
+#mcqvxrjhzv .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#yevxsmxylg .gt_row_group_first th {
+#mcqvxrjhzv .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#yevxsmxylg .gt_summary_row {
+#mcqvxrjhzv .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3641,16 +3603,16 @@ Table&nbsp;5: Summary of selected WCGS variables
   padding-right: 5px;
 }
 
-#yevxsmxylg .gt_first_summary_row {
+#mcqvxrjhzv .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#yevxsmxylg .gt_first_summary_row.thick {
+#mcqvxrjhzv .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#yevxsmxylg .gt_last_summary_row {
+#mcqvxrjhzv .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3660,7 +3622,7 @@ Table&nbsp;5: Summary of selected WCGS variables
   border-bottom-color: #D3D3D3;
 }
 
-#yevxsmxylg .gt_grand_summary_row {
+#mcqvxrjhzv .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3670,7 +3632,7 @@ Table&nbsp;5: Summary of selected WCGS variables
   padding-right: 5px;
 }
 
-#yevxsmxylg .gt_first_grand_summary_row {
+#mcqvxrjhzv .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3680,7 +3642,7 @@ Table&nbsp;5: Summary of selected WCGS variables
   border-top-color: #D3D3D3;
 }
 
-#yevxsmxylg .gt_last_grand_summary_row_top {
+#mcqvxrjhzv .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3690,11 +3652,11 @@ Table&nbsp;5: Summary of selected WCGS variables
   border-bottom-color: #D3D3D3;
 }
 
-#yevxsmxylg .gt_striped {
+#mcqvxrjhzv .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#yevxsmxylg .gt_table_body {
+#mcqvxrjhzv .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3703,7 +3665,7 @@ Table&nbsp;5: Summary of selected WCGS variables
   border-bottom-color: #D3D3D3;
 }
 
-#yevxsmxylg .gt_footnotes {
+#mcqvxrjhzv .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3717,7 +3679,7 @@ Table&nbsp;5: Summary of selected WCGS variables
   border-right-color: #D3D3D3;
 }
 
-#yevxsmxylg .gt_footnote {
+#mcqvxrjhzv .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3726,7 +3688,7 @@ Table&nbsp;5: Summary of selected WCGS variables
   padding-right: 5px;
 }
 
-#yevxsmxylg .gt_sourcenotes {
+#mcqvxrjhzv .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3740,7 +3702,7 @@ Table&nbsp;5: Summary of selected WCGS variables
   border-right-color: #D3D3D3;
 }
 
-#yevxsmxylg .gt_sourcenote {
+#mcqvxrjhzv .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3748,72 +3710,72 @@ Table&nbsp;5: Summary of selected WCGS variables
   padding-right: 5px;
 }
 
-#yevxsmxylg .gt_left {
+#mcqvxrjhzv .gt_left {
   text-align: left;
 }
 
-#yevxsmxylg .gt_center {
+#mcqvxrjhzv .gt_center {
   text-align: center;
 }
 
-#yevxsmxylg .gt_right {
+#mcqvxrjhzv .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#yevxsmxylg .gt_font_normal {
+#mcqvxrjhzv .gt_font_normal {
   font-weight: normal;
 }
 
-#yevxsmxylg .gt_font_bold {
+#mcqvxrjhzv .gt_font_bold {
   font-weight: bold;
 }
 
-#yevxsmxylg .gt_font_italic {
+#mcqvxrjhzv .gt_font_italic {
   font-style: italic;
 }
 
-#yevxsmxylg .gt_super {
+#mcqvxrjhzv .gt_super {
   font-size: 65%;
 }
 
-#yevxsmxylg .gt_footnote_marks {
+#mcqvxrjhzv .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#yevxsmxylg .gt_asterisk {
+#mcqvxrjhzv .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#yevxsmxylg .gt_indent_1 {
+#mcqvxrjhzv .gt_indent_1 {
   text-indent: 5px;
 }
 
-#yevxsmxylg .gt_indent_2 {
+#mcqvxrjhzv .gt_indent_2 {
   text-indent: 10px;
 }
 
-#yevxsmxylg .gt_indent_3 {
+#mcqvxrjhzv .gt_indent_3 {
   text-indent: 15px;
 }
 
-#yevxsmxylg .gt_indent_4 {
+#mcqvxrjhzv .gt_indent_4 {
   text-indent: 20px;
 }
 
-#yevxsmxylg .gt_indent_5 {
+#mcqvxrjhzv .gt_indent_5 {
   text-indent: 25px;
 }
 
-#yevxsmxylg .katex-display {
+#mcqvxrjhzv .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#yevxsmxylg div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#mcqvxrjhzv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3922,113 +3884,109 @@ Table&nbsp;5: Summary of selected WCGS variables
 <div class="csl-left-margin">[1] </div>
 <div class="csl-right-inline">E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, <em>Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models</em>, 2nd ed. Springer, 2012. doi: <a href="https://doi.org/10.1007/978-1-4614-1353-0">10.1007/978-1-4614-1353-0</a>.</div>
 </div>
-<div id="ref-rosenman1975coronary" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div>
-<div class="csl-right-inline">R. H. Rosenman, R. J. Brand, C. D. Jenkins, M. Friedman, R. Straus, and M. Wurm, <span>“Coronary heart disease in the <span>Western Collaborative Group Study</span>: Final follow-up experience of 8 1/2 years,”</span> <em>JAMA</em>, vol. 233, no. 8, pp. 872–877, 1975, doi: <a href="https://doi.org/10.1001/jama.1975.03260080034016">10.1001/jama.1975.03260080034016</a>.</div>
-</div>
 <div id="ref-wikipedia_statistical_population" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div>
+<div class="csl-left-margin">[2] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Statistical population — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Statistical_population">https://en.wikipedia.org/wiki/Statistical_population</a>
 </div>
 </div>
 <div id="ref-CaseBerg01" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div>
+<div class="csl-left-margin">[3] </div>
 <div class="csl-right-inline">G. Casella and R. Berger, <em>Statistical inference</em>, 2nd ed. Cengage Learning, 2002. Available: <a href="https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/">https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/</a>
 </div>
 </div>
 <div id="ref-wikipedia_simple_random_sample" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[4] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Simple random sample — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Simple_random_sample">https://en.wikipedia.org/wiki/Simple_random_sample</a>
 </div>
 </div>
 <div id="ref-wikipedia_median" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Median — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Median">https://en.wikipedia.org/wiki/Median</a>
 </div>
 </div>
 <div id="ref-wikipedia_variance" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Variance — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Variance">https://en.wikipedia.org/wiki/Variance</a>
 </div>
 </div>
 <div id="ref-wikipedia_standard_deviation" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Standard deviation — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Standard_deviation">https://en.wikipedia.org/wiki/Standard_deviation</a>
 </div>
 </div>
 <div id="ref-wikipedia_quartile" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Quartile — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Quartile">https://en.wikipedia.org/wiki/Quartile</a>
 </div>
 </div>
 <div id="ref-wikipedia_interquartile_range" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[10] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Interquartile range — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Interquartile_range">https://en.wikipedia.org/wiki/Interquartile_range</a>
 </div>
 </div>
 <div id="ref-hoggtanis2015" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[11] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">R. V. Hogg, E. A. Tanis, and D. L. Zimmerman, <em>Probability and statistical inference</em>, Tenth edition. Boston: Pearson, 2019.</div>
 </div>
 <div id="ref-rice2007mathematical" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[12] </div>
+<div class="csl-left-margin">[11] </div>
 <div class="csl-right-inline">J. A. Rice, <em>Mathematical statistics and data analysis</em>, 3rd ed. Belmont, CA: Cengage Learning, 2007.</div>
 </div>
 <div id="ref-wikipedia_histogram" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[13] </div>
+<div class="csl-left-margin">[12] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Histogram — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Histogram">https://en.wikipedia.org/wiki/Histogram</a>
 </div>
 </div>
 <div id="ref-wikipedia_kernel_density_estimation" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[14] </div>
+<div class="csl-left-margin">[13] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Kernel density estimation — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Kernel_density_estimation">https://en.wikipedia.org/wiki/Kernel_density_estimation</a>
 </div>
 </div>
 <div id="ref-wikipedia_box_plot" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[15] </div>
+<div class="csl-left-margin">[14] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Box plot — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Box_plot">https://en.wikipedia.org/wiki/Box_plot</a>
 </div>
 </div>
 <div id="ref-wikipedia_bar_chart" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[16] </div>
+<div class="csl-left-margin">[15] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Bar chart — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Bar_chart">https://en.wikipedia.org/wiki/Bar_chart</a>
 </div>
 </div>
 <div id="ref-wikipedia_q_q_plot" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[17] </div>
+<div class="csl-left-margin">[16] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Q–q plot — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Q%E2%80%93Q_plot">https://en.wikipedia.org/wiki/Q%E2%80%93Q_plot</a>
 </div>
 </div>
 <div id="ref-wikipedia_scatter_plot" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[18] </div>
+<div class="csl-left-margin">[17] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Scatter plot — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Scatter_plot">https://en.wikipedia.org/wiki/Scatter_plot</a>
 </div>
 </div>
 <div id="ref-wikipedia_pearson_correlation_coefficient" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[19] </div>
+<div class="csl-left-margin">[18] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Pearson correlation coefficient — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Pearson_correlation_coefficient">https://en.wikipedia.org/wiki/Pearson_correlation_coefficient</a>
 </div>
 </div>
 <div id="ref-wikipedia_contingency_table" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[20] </div>
+<div class="csl-left-margin">[19] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Contingency table — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Contingency_table">https://en.wikipedia.org/wiki/Contingency_table</a>
 </div>
 </div>
 <div id="ref-wikipedia_standard_score" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[21] </div>
+<div class="csl-left-margin">[20] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Standard score — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Standard_score">https://en.wikipedia.org/wiki/Standard_score</a>
 </div>
 </div>
 <div id="ref-james2021islr2e" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[22] </div>
+<div class="csl-left-margin">[21] </div>
 <div class="csl-right-inline">G. James, D. Witten, T. Hastie, and R. Tibshirani, <em>An introduction to statistical learning: With applications in <span>R</span></em>, 2nd ed. Springer, 2021. doi: <a href="https://doi.org/10.1007/978-1-0716-1418-1">10.1007/978-1-0716-1418-1</a>.</div>
 </div>
 <div id="ref-geron2017hands" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[23] </div>
+<div class="csl-left-margin">[22] </div>
 <div class="csl-right-inline">A. Géron, <em>Hands-on machine learning with <span>Scikit-Learn</span> and <span>TensorFlow</span></em>, 1st ed. O’Reilly Media, 2017.</div>
 </div>
 <div id="ref-wikipedia_feature_scaling" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[24] </div>
+<div class="csl-left-margin">[23] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Feature scaling — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Feature_scaling">https://en.wikipedia.org/wiki/Feature_scaling</a>
 </div>
 </div>
