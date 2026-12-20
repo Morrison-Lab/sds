@@ -1,8 +1,6 @@
 :::{#exm-fisher-scoring-poisson}
 #### Fisher scoring for Poisson data
 
-<!-- no-figure: only a link changed here in the intro-MLEs split (#743); the figure is #745 -->
-
 For $\dsn{X} \siid \Pois(\rate)$,
 the score is $\score(\rate) = n\bar x/\rate - n$
 and the expected information is $\einf(\rate) = n/\rate$
@@ -22,4 +20,81 @@ $$
 
 So Fisher scoring reaches the MLE $\bar x$ in one step,
 while Newton-Raphson needs several (@tbl-mle-converge).
+
+@fig-fisher-scoring-poisson illustrates this result for the cyclone data.
+Each method replaces the [score function](intro-MLEs.qmd#def-score) by a line through $\paren{\esttmpl, \score(\esttmpl)}$
+and takes the line's zero as its next [estimate](estimation.qmd#def-estimate).
+Newton-Raphson's line has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\hessian(\esttmpl)$, the tangent to the score function.
+Fisher scoring's line has slope $-\einf(\esttmpl)$,
+and for Poisson data that line crosses zero exactly at $\xbar$.
+
+:::{#fig-fisher-scoring-poisson}
+
+```{r}
+#| fig-alt: >
+#|   Plot of the score (vertical axis, about -5 to 16)
+#|   against lambda (horizontal axis, about 2.5 to 7)
+#|   for the cyclone data.
+#|   The score function is a decreasing curve
+#|   that crosses zero at the MLE, about 5.5,
+#|   marked by a dashed vertical line.
+#|   A black point marks the starting value, lambda = 3, score = 11.
+#|   Two straight lines pass through it:
+#|   the steeper Newton-Raphson tangent line crosses zero at about 4.4,
+#|   well short of the MLE,
+#|   and the shallower Fisher scoring line crosses zero
+#|   exactly at the MLE.
+#|   A colored point marks each line's zero.
+# score(), hessian(), n and xbar are defined earlier on the page
+# nolint start: object_usage_linter.
+fs_start <- 3 # the fig-alt text names this starting value
+start_score <- score(fs_start)
+nr_slope <- hessian(fs_start)
+lambda_grid <- seq(2.5, 7, length.out = 1001)
+grid_scores <- score(lambda_grid)
+# nolint end
+fs_slope <- -n / fs_start
+nr_next <- fs_start - start_score / nr_slope
+fs_next <- fs_start - start_score / fs_slope
+
+score_curve <- tibble::tibble(
+  lambda = lambda_grid,
+  score = grid_scores,
+  method = "score function"
+)
+step_lines <- tibble::tribble(
+  ~method, ~slope, ~intercept,
+  "Newton-Raphson", nr_slope, start_score - nr_slope * fs_start,
+  "Fisher scoring", fs_slope, start_score - fs_slope * fs_start
+)
+next_estimates <- tibble::tribble(
+  ~method, ~lambda, ~score,
+  "Newton-Raphson", nr_next, 0,
+  "Fisher scoring", fs_next, 0
+)
+y_window <- c(-5, 16)
+
+score_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = lambda, y = score, col = method) +
+  ggplot2::geom_hline(yintercept = 0) +
+  ggplot2::geom_vline(xintercept = xbar, linetype = "dashed") +
+  ggplot2::geom_line() +
+  ggplot2::geom_abline(
+    data = step_lines,
+    ggplot2::aes(slope = slope, intercept = intercept, col = method),
+    linewidth = 1
+  ) +
+  ggplot2::geom_point(data = next_estimates, size = 4) +
+  ggplot2::annotate("point", x = fs_start, y = start_score, size = 4) +
+  ggplot2::coord_cartesian(ylim = y_window) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+One step of each method from $\esttmpl = `r fs_start`$ (black [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space)) on the [score function](intro-MLEs.qmd#def-score) of the cyclone data: <!-- check-term-links: allow: data names the cyclone records here, and its definition is on a later page -->
+Newton-Raphson moves to $`r round(nr_next, 3)`$,
+while [Fisher scoring](#def-fisher-scoring) moves to the MLE $\xbar = `r round(xbar, 3)`$ (dashed line)
+
+:::
+
 :::
