@@ -1,7 +1,6 @@
 Many examples in these notes analyze data from the Western Collaborative Group Study (WCGS) <!-- check-term-links: allow: the data set definition is on a later page, model-validation.qmd -->
-
 [@rosenman1975coronary],
-a cohort study whose data are distributed with @vittinghoff2e.
+a cohort study whose data are distributed with @vittinghoff2e. <!-- check-term-links: allow: the data set definition is on a later page, model-validation.qmd -->
 @vittinghoff2e [p. 9] describe the study this way:
 
 > The Western Collaborative Group Study (WCGS) was a large

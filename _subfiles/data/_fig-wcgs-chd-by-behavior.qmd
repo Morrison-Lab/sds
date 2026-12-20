@@ -1,5 +1,5 @@
-@fig-wcgs-chd-by-behavior shows the comparison the study was designed for: <!-- check-term-links: allow: a CHD event is a clinical outcome here, not an event in the probability sense -->
-the share of men with a CHD event by 1969,
+@fig-wcgs-chd-by-behavior shows the comparison the study was designed for:
+the share of men with a CHD event by 1969, <!-- check-term-links: allow: a CHD event is a clinical outcome here, not an event in the probability sense -->
 for each behavior pattern.
 
 ::: {#fig-wcgs-chd-by-behavior}
