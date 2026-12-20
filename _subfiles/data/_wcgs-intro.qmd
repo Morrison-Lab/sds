@@ -1,6 +1,6 @@
-This page illustrates exploratory data analysis
-using data from the Western Collaborative Group Study (WCGS)
-[@rosenman1975coronary].
+Many examples in these notes analyze data from the Western Collaborative Group Study (WCGS)
+[@rosenman1975coronary],
+a cohort study whose data are distributed with @vittinghoff2e.
 @vittinghoff2e [p. 9] describe the study this way:
 
 > The Western Collaborative Group Study (WCGS) was a large
