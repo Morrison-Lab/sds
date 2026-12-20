@@ -88,6 +88,8 @@ website:
             href: categorical-tests.qmd
           - text: "Correlation & Regression"
             href: correlation-regression.qmd
+          - text: "Least Squares and Maximum Likelihood"
+            href: least-squares-likelihood.qmd
           - text: "Inference for Linear Regression Coefficients"
             href: linear-regression-inference.qmd
           - text: "Validating Predictions"
@@ -163,6 +165,8 @@ website:
             href: categorical-tests.qmd
           - text: "Correlation & Regression"
             href: correlation-regression.qmd
+          - text: "Least Squares and Maximum Likelihood"
+            href: least-squares-likelihood.qmd
           - text: "Inference for Linear Regression Coefficients"
             href: linear-regression-inference.qmd
           - text: "Validating Predictions"

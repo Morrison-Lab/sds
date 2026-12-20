@@ -1,0 +1,32 @@
+::: {#cor-rss-mse-minimizers}
+#### Minimizing the residual sum of squares minimizes the sample mean squared error
+
+For a regression model with conditional mean $\mean(x; \vparam)$,
+let $\fitted_\iobs \eqdef \mean(\predvar_\iobs; \vparam)$
+be its predictions of $n \ge 1$ outcomes $\dsn{y}$.
+A parameter vector minimizes the [residual sum of squares](correlation-regression.qmd#def-rss) $\RSS(\vparam)$
+if and only if it minimizes the [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) of those predictions:
+
+$$\argmin_{\vparam} \sMSE{\fitted} = \argmin_{\vparam} \RSS(\vparam).$$ {#eq-rss-mse-minimizers}
+:::
+
+::: proof
+Let $\est{\vparam}$ and $\vparam$ be any two parameter vectors,
+and write $\est{\fitted}$ and $\fitted$ for their predictions.
+By [the sMSE identity](correlation-regression.qmd#thm-mse-rss),
+each sMSE is the matching residual sum of squares divided by $n$,
+and $n > 0$, so
+
+$$
+\begin{aligned}
+\sMSE{\est{\fitted}} \le \sMSE{\fitted}
+&\iff \frac{1}{n} \RSS(\est{\vparam}) \le \frac{1}{n} \RSS(\vparam)
+&& \text{(sMSE is RSS over $n$)}\\
+&\iff \RSS(\est{\vparam}) \le \RSS(\vparam)
+&& \text{(multiply both sides by $n > 0$)}
+\end{aligned}
+$$ {#eq-rss-mse-order}
+
+So $\est{\vparam}$ has an sMSE no larger than that of every $\vparam$
+exactly when it has a residual sum of squares no larger than that of every $\vparam$.
+:::

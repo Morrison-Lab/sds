@@ -1,0 +1,43 @@
+The examples below fit a [simple linear regression](correlation-regression.qmd#def-slr)
+of fasting glucose on BMI,
+using the participants with a BMI measurement,
+and evaluate the residual sum of squares, the sMSE and the Gaussian log-likelihood
+along a range of slopes, with the intercept held at its OLS value:
+
+```{r}
+#| label: setup-slope-curve
+#| code-fold: false
+hers_bmi <- hers |> dplyr::filter(!is.na(BMI))
+n_bmi <- nrow(hers_bmi)
+ols_fit <- lm(glucose ~ BMI, data = hers_bmi)
+ols_intercept <- coef(ols_fit)[["(Intercept)"]]
+ols_slope <- coef(ols_fit)[["BMI"]]
+ols_rss <- sum(residuals(ols_fit)^2)
+sigma2_hat <- ols_rss / n_bmi
+ols_loglik_formula <- -n_bmi / 2 * log(2 * pi * sigma2_hat) -
+  ols_rss / (2 * sigma2_hat)
+ols_loglik_r <- logLik(ols_fit) |> as.numeric()
+ols_loglik_formula_text <- ols_loglik_formula |>
+  round(1) |>
+  format(big.mark = ",", nsmall = 1)
+ols_loglik_r_text <- ols_loglik_r |>
+  round(1) |>
+  format(big.mark = ",", nsmall = 1)
+loglik_rss_slope <- -1 / (2 * sigma2_hat)
+
+rss_at_slope <- function(slope) {
+  fitted_glucose <- ols_intercept + slope * hers_bmi$BMI
+  sum((hers_bmi$glucose - fitted_glucose)^2)
+}
+
+slope_curve <- tibble::tibble(
+  slope = seq(ols_slope - 1, ols_slope + 1, length.out = 201)
+) |>
+  dplyr::mutate(
+    rss = purrr::map_dbl(slope, rss_at_slope),
+    smse = rss / n_bmi,
+    loglik = -n_bmi / 2 * log(2 * pi * sigma2_hat) - rss / (2 * sigma2_hat)
+  )
+
+slope_curve
+```

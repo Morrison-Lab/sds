@@ -1,0 +1,62 @@
+---
+title: "Least Squares and Maximum Likelihood"
+format:
+  html: default
+  revealjs:
+    output-file: least-squares-likelihood-slides.html
+    shift-heading-level-by: 1
+  pdf:
+    output-file: least-squares-likelihood-handout.pdf
+  docx:
+    output-file: least-squares-likelihood-handout.docx
+---
+
+{{< include sds/_subfiles/shared-config.qmd >}}
+
+Fitting a regression by least squares,
+by the smallest mean squared error,
+and by maximum likelihood under Gaussian errors
+all give the same estimate of the mean parameters.
+
+# The HERS data
+
+{{< include sds/_subfiles/basic-statistical-methods/_load-hers-short.qmd >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_setup-slope-curve.qmd >}}
+
+# Residual sum of squares and mean squared error {#sec-rss-mse}
+
+<!-- No slidebreak here: the heading shares its slide with the cor-rss-mse-minimizers div. -->
+
+{{< include sds/_subfiles/least-squares-likelihood/_cor-rss-mse-minimizers.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_exm-rss-mse-minimizers.qmd >}}
+
+# Residual sum of squares and likelihood {#sec-rss-likelihood}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-gaussian-loglik-rss div. -->
+
+{{< include sds/_subfiles/least-squares-likelihood/_exr-gaussian-loglik-rss.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_thm-gaussian-loglik-rss.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_exm-gaussian-loglik-rss.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_cor-mle-ols.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_exm-mle-ols.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

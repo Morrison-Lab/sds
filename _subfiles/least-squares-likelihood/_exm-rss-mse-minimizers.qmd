@@ -1,0 +1,39 @@
+::: {#exm-rss-mse-minimizers}
+#### Residual sum of squares and sMSE of glucose lines
+
+For the `r nrow(hers_bmi)` HERS participants with a BMI measurement,
+@fig-rss-mse-slopes holds the intercept of a
+[simple linear regression](correlation-regression.qmd#def-slr) of glucose on BMI
+at its OLS value
+and varies the slope.
+The residual sum of squares and the sMSE trace the same curve on scales $n$ times apart,
+so both reach their lowest point at the OLS slope,
+`r signif(ols_slope, 3)` mg/dL per kg/m^2^,
+as @cor-rss-mse-minimizers says.
+
+::: {#fig-rss-mse-slopes}
+
+```{r}
+rss_mse_curves <- slope_curve |>
+  dplyr::select(slope, RSS = rss, sMSE = smse) |>
+  tidyr::pivot_longer(
+    c(RSS, sMSE),
+    names_to = "criterion",
+    values_to = "value"
+  )
+
+ggplot2::ggplot(rss_mse_curves, ggplot2::aes(x = slope, y = value)) +
+  ggplot2::geom_line() +
+  ggplot2::geom_vline(xintercept = ols_slope, linetype = "dashed") +
+  ggplot2::facet_wrap(~criterion, ncol = 1, scales = "free_y") +
+  ggplot2::labs(
+    x = "Slope (mg/dL per kg/m^2)",
+    y = "Value at that slope"
+  )
+```
+
+The residual sum of squares (top) and the sMSE (bottom) of glucose lines with the OLS intercept,
+by slope; the dashed line marks the OLS slope
+
+:::
+:::

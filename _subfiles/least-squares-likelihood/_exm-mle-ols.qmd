@@ -1,0 +1,55 @@
+::: {#exm-mle-ols}
+#### Maximum likelihood line for glucose
+
+The chunk below maximizes the Gaussian log-likelihood of the glucose model of @exm-rss-mse-minimizers numerically,
+over the intercept, the slope and the log of the variance,
+and sets the result beside the OLS estimates from `lm()`:
+
+```{r}
+#| label: mle-ols-optim
+neg_loglik <- function(par) {
+  fitted_glucose <- par[[1]] + par[[2]] * hers_bmi$BMI
+  sigma2 <- exp(par[[3]])
+  rss <- sum((hers_bmi$glucose - fitted_glucose)^2)
+  n_bmi / 2 * log(2 * pi * sigma2) + rss / (2 * sigma2)
+}
+start <- c(mean(hers_bmi$glucose), 0, log(var(hers_bmi$glucose)))
+mle_fit <- optim(
+  start,
+  neg_loglik,
+  method = "BFGS",
+  control = list(reltol = 1e-12, maxit = 1000)
+)
+mle_slope <- mle_fit$par[[2]]
+tibble::tibble(
+  estimate = c("intercept", "slope"),
+  mle = mle_fit$par[1:2],
+  ols = coef(ols_fit)
+)
+```
+
+The maximum likelihood slope, `r signif(mle_slope, 4)` mg/dL per kg/m^2^,
+matches the OLS slope, `r signif(ols_slope, 4)`, to the digits shown,
+as @cor-mle-ols says.
+@fig-loglik-slopes shows the log-likelihood along the slopes of @fig-rss-mse-slopes:
+it peaks at the OLS slope,
+where @fig-rss-mse-slopes shows the residual sum of squares at its lowest.
+
+::: {#fig-loglik-slopes}
+
+```{r}
+ggplot2::ggplot(slope_curve, ggplot2::aes(x = slope, y = loglik)) +
+  ggplot2::geom_line() +
+  ggplot2::geom_vline(xintercept = ols_slope, linetype = "dashed") +
+  ggplot2::labs(
+    x = "Slope (mg/dL per kg/m^2)",
+    y = "Log-likelihood"
+  )
+```
+
+Gaussian log-likelihood of glucose lines with the OLS intercept,
+by slope, with the variance held fixed;
+the dashed line marks the OLS slope
+
+:::
+:::

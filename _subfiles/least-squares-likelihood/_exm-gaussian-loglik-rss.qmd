@@ -1,0 +1,31 @@
+::: {#exm-gaussian-loglik-rss}
+#### Log-likelihood of glucose lines
+
+Fix the variance of the glucose model of @exm-rss-mse-minimizers at
+$\varpar = `r signif(sigma2_hat, 4)`$ (mg/dL)^2^,
+the residual sum of squares of the OLS line divided by $n$.
+@fig-loglik-rss plots the log-likelihood of each line in @fig-rss-mse-slopes
+against its residual sum of squares.
+The points fall on a straight line with slope
+$-1 / (2\varpar) = `r signif(loglik_rss_slope, 3)`$,
+as @thm-gaussian-loglik-rss says.
+At the OLS line,
+the theorem gives a log-likelihood of `r ols_loglik_formula_text`,
+and R's `logLik()` of the fitted model gives `r ols_loglik_r_text`.
+
+::: {#fig-loglik-rss}
+
+```{r}
+ggplot2::ggplot(slope_curve, ggplot2::aes(x = rss, y = loglik)) +
+  ggplot2::geom_point(size = 0.8) +
+  ggplot2::labs(
+    x = "Residual sum of squares",
+    y = "Log-likelihood"
+  )
+```
+
+Log-likelihood against residual sum of squares for the glucose lines of @fig-rss-mse-slopes,
+with the variance held fixed
+
+:::
+:::
