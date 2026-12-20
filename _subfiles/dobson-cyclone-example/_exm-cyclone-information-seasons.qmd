@@ -31,7 +31,7 @@ info_all <- cyclone_info$information[2]
 @fig-cyclone-information-seasons graphs the <!-- check-term-links: allow: graphs is the verb for drawing a figure -->
 [log-likelihood](intro-MLEs.qmd#def-loglik) of the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) model,
 minus its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) value,
-for the first 4 seasons of the cyclone data alone <!-- check-term-links: allow: data set is first defined on a later page, so a link would be a forward reference -->
+for the first 4 [observations](exploratory-descriptive.qmd#def-observation) of the cyclone data set alone
 and for all `r nrow(cyclones)` seasons. <!-- check-term-links: allow: all counts seasons, not a quantifier -->
 By @exm-information-poisson,
 the [observed information](intro-MLEs.qmd#def-oinf) at the MLE $\hat\rate = \bar x$
@@ -39,7 +39,7 @@ is $\sumin \rvar_\iobs / \hat\rate^2 = n / \hat\rate$.
 It is `r round(info_few, 2)` for the first 4 seasons
 and `r round(info_all, 2)` for all `r nrow(cyclones)`, <!-- check-term-links: allow: all counts seasons, not a quantifier -->
 so the `r nrow(cyclones)`-season curve falls away from its peak more steeply,
-and the data rule out more values of $\rate$ near the peak (@rem-why-information).
+and the observations rule out more values of $\rate$ near the peak (@rem-why-information).
 
 ::: {#fig-cyclone-information-seasons}
 
@@ -65,7 +65,7 @@ cyclone_rel_llik |>
   ggplot2::coord_cartesian(ylim = llik_floor)
 ```
 
-[Log-likelihood](intro-MLEs.qmd#def-loglik) of the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) model for the cyclone data, <!-- check-term-links: allow: data set is first defined on a later page, so a link would be a forward reference -->
+[Log-likelihood](intro-MLEs.qmd#def-loglik) of the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) model for the first 4 [observations](exploratory-descriptive.qmd#def-observation) of the cyclone data set
 minus its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum),
 for the first 4 seasons and for all `r nrow(cyclones)` seasons <!-- check-term-links: allow: all counts seasons, not a quantifier -->
 

@@ -4,11 +4,11 @@
 The [observed information](#def-oinf) is minus the curvature of the [log-likelihood](#def-loglik).
 When it is large,
 the log-likelihood falls steeply on either side of its peak,
-so the data make parameter values even slightly away from the peak much less likely than the peak itself. <!-- check-term-links: allow: data set is first defined on a later page, so a link would be a forward reference -->
+so the [observations](exploratory-descriptive.qmd#def-observation) make parameter values even slightly away from the peak much less likely than the peak itself.
 When it is small,
 the log-likelihood is nearly flat, <!-- check-term-links: allow: flat describes the curve's shape, not a flat prior -->
-and the data barely tell nearby parameter values apart.
-So a larger information means that the data say more about the parameter, <!-- check-term-links: allow: means is the verb, not an average -->
+and the observations barely tell nearby parameter values apart.
+So a larger information means that the observations say more about the parameter, <!-- check-term-links: allow: means is the verb, not an average -->
 which is what the name describes.
 
 @thm-dist-mle states this relationship exactly:
@@ -17,7 +17,7 @@ is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matr
 so more information means a smaller [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). <!-- check-term-links: allow: means is the verb, not an average -->
 In @exm-dist-mle-poisson,
 the expected information $n/\rate$ is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional)
-to the number of [observations](exploratory-descriptive.qmd#def-observation) $n$,
+to the number of observations $n$,
 and the variance $\rate/n$ shrinks by the same factor as $n$ grows.
 
 The name also fits [information theory](https://en.wikipedia.org/wiki/Information_theory),
