@@ -15,30 +15,7 @@ format:
 
 # The WCGS data {#sec-wcgs-data}
 
-{{< include sds/_subfiles/data/_wcgs-intro.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/data/_exr-def-type-A.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/data/_sol-def-type-A.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/data/_wcgs-design.qmd >}}
-
-{{< slidebreak >}}
-
-```{r}
-#| label: load-wcgs-data-page
-#| include: false
-# exploratory-descriptive.qmd shows how to load these data
-wcgs <- rmb::wcgs |> haven::as_factor()
-```
-
-{{< include sds/_subfiles/data/_fig-wcgs-chd-by-behavior.qmd >}}
+{{< include sds/_subfiles/data/_sec-wcgs-data.qmd >}}
 
 # Numerical and categorical variables
 

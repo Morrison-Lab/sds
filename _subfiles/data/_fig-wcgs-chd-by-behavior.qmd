@@ -1,5 +1,12 @@
+```{r}
+#| label: load-wcgs-data-page
+#| include: false
+# exploratory-descriptive.qmd shows how to load these data
+wcgs <- rmb::wcgs |> haven::as_factor()
+```
+
 @fig-wcgs-chd-by-behavior shows the comparison the study was designed for:
-the share of men with a CHD event by 1969, <!-- check-term-links: allow: a CHD event is a clinical outcome here, not an event in the probability sense -->
+the share of men who developed CHD by 1969,
 for each behavior pattern.
 
 ::: {#fig-wcgs-chd-by-behavior}
@@ -7,14 +14,14 @@ for each behavior pattern.
 ```{r}
 #| fig-alt: >
 #|   Bar chart with one bar for each behavior pattern, type B and type A.
-#|   Each bar is split into the men who had a CHD event by 1969
+#|   Each bar is split into the men who developed CHD by 1969
 #|   and the men who did not,
 #|   as a percentage of that pattern's men.
-#|   The CHD segment is about twice as large for type A as for type B.
+#|   The CHD segment is more than twice as large for type A as for type B.
 chd_by_pattern <- wcgs |>
   dplyr::count(dibpat, chd69) |>
   dplyr::mutate(
-    `share of men` = n / sum(n),
+    `Share of men` = n / sum(n),
     .by = dibpat
   )
 
@@ -24,7 +31,7 @@ chd_by_pattern |>
   ggplot2::ggplot() +
   ggplot2::aes(
     x = dibpat,
-    y = `share of men`,
+    y = `Share of men`,
     fill = chd69
   ) +
   ggplot2::geom_col() +
@@ -32,7 +39,7 @@ chd_by_pattern |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Share of WCGS participants with a coronary heart disease (CHD) event by 1969, <!-- check-term-links: allow: a CHD event is a clinical outcome here, not an event in the probability sense -->
+Share of WCGS participants who developed coronary heart disease (CHD) by 1969,
 by behavior pattern
 
 :::
