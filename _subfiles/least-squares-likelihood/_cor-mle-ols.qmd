@@ -8,7 +8,7 @@ and for every [variance](https://morrison-lab.github.io/pds/variance-covariance.
 the mean parameter [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) that maximize the [log-likelihood](intro-MLEs.qmd#def-loglik)
 are the ones that minimize the [residual sum of squares](correlation-regression.qmd#def-rss):
 
-$$\argmax_{\vparam} \llik(\vparam, \varpar) = \argmin_{\vparam} \RSS(\vparam).$$ {#eq-mle-ols}
+$$\argmax_{\vparam} \llikf{\vparam, \varpar} = \argmin_{\vparam} \RSS(\vparam).$$ {#eq-mle-ols}
 :::
 
 ::: proof
@@ -17,7 +17,7 @@ By @thm-gaussian-loglik-rss,
 
 $$
 \begin{aligned}
-\llik(\est{\vparam}, \varpar) \ge \llik(\vparam, \varpar)
+\llikf{\est{\vparam}, \varpar} \ge \llikf{\vparam, \varpar}
 &\iff -\frac{\nobs}{2}\logf{2\circconst\varpar} - \frac{1}{2\varpar}\RSS(\est{\vparam})
 \ge -\frac{\nobs}{2}\logf{2\circconst\varpar} - \frac{1}{2\varpar}\RSS(\vparam)
 && \text{(log-likelihood in terms of RSS)}\\

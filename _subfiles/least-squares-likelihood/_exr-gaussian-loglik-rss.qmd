@@ -7,7 +7,7 @@ follow a [homoskedastic](correlation-regression.qmd#def-homoskedastic)
 whose [mean function](model-validation.qmd#def-mean-function) $\mean(\predvar; \vparam)$ depends on a parameter [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vparam$, <!-- check-forward-crossrefs: allow: the conditional Gaussian model definition linked on this line already names its mean function, and sds#710 is moving the page that defines the term to lds -->
 with shared [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$.
 
-Express the [log-likelihood](intro-MLEs.qmd#def-loglik) $\llik(\vparam, \varpar)$
+Express the [log-likelihood](intro-MLEs.qmd#def-loglik) $\llikf{\vparam, \varpar}$
 in terms of the [residual sum of squares](correlation-regression.qmd#def-rss) $\RSS(\vparam)$.
 :::
 
@@ -22,30 +22,30 @@ the log-likelihood is a [sum](https://morrison-lab.github.io/mds/algebra-sums.ht
 
 $$
 \begin{aligned}
-\llik(\vparam, \varpar)
-&= \sumin \logf{(2\circconst\varpar)^{-1/2}
-\expf{-\frac{\paren{\outvar_\iobs - \mean(\predvar_\iobs; \vparam)}^2}{2\varpar}}}
+\llikf{\vparam, \varpar}
+&= \sumin \logf{\powf{2\circconst\varpar}{-1/2}
+\expf{-\frac{\sqf{\outvar_\iobs - \mean(\predvar_\iobs; \vparam)}}{2\varpar}}}
 && \text{(log of each Gaussian density)}\\
-&= \sumin \logf{(2\circconst\varpar)^{-1/2}
-\expf{-\frac{\resid_\iobs(\vparam)^2}{2\varpar}}}
+&= \sumin \logf{\powf{2\circconst\varpar}{-1/2}
+\expf{-\frac{\sqf{\resid_\iobs(\vparam)}}{2\varpar}}}
 && \text{(definition of $\resid_\iobs(\vparam)$)}\\
-&= \sumin \paren{\logf{(2\circconst\varpar)^{-1/2}}
- + \logf{\expf{-\frac{\resid_\iobs(\vparam)^2}{2\varpar}}}}
+&= \sumin \paren{\logf{\powf{2\circconst\varpar}{-1/2}}
+ + \logf{\expf{-\frac{\sqf{\resid_\iobs(\vparam)}}{2\varpar}}}}
 && \text{(log of a product)}\\
 &= \sumin \paren{-\frac{1}{2}\logf{2\circconst\varpar}
- + \logf{\expf{-\frac{\resid_\iobs(\vparam)^2}{2\varpar}}}}
+ + \logf{\expf{-\frac{\sqf{\resid_\iobs(\vparam)}}{2\varpar}}}}
 && \text{(log of a power)}\\
 &= \sumin \paren{-\frac{1}{2}\logf{2\circconst\varpar}
- - \frac{\resid_\iobs(\vparam)^2}{2\varpar}}
+ - \frac{\sqf{\resid_\iobs(\vparam)}}{2\varpar}}
 && \text{($\logt$ undoes $\expt$)}\\
 &= \sumin \paren{-\frac{1}{2}\logf{2\circconst\varpar}}
- - \sumin \frac{\resid_\iobs(\vparam)^2}{2\varpar}
+ - \sumin \frac{\sqf{\resid_\iobs(\vparam)}}{2\varpar}
 && \text{(split the sum over the two terms)}\\
 &= -\frac{\nobs}{2}\logf{2\circconst\varpar}
- - \sumin \frac{\resid_\iobs(\vparam)^2}{2\varpar}
+ - \sumin \frac{\sqf{\resid_\iobs(\vparam)}}{2\varpar}
 && \text{(sum of $\nobs$ identical terms)}\\
 &= -\frac{\nobs}{2}\logf{2\circconst\varpar}
- - \frac{1}{2\varpar}\sumin \resid_\iobs(\vparam)^2
+ - \frac{1}{2\varpar}\sumin \sqf{\resid_\iobs(\vparam)}
 && \text{(factor $\tfrac{1}{2\varpar}$ out of the sum)}\\
 &= -\frac{\nobs}{2}\logf{2\circconst\varpar}
  - \frac{1}{2\varpar}\RSS(\vparam)
