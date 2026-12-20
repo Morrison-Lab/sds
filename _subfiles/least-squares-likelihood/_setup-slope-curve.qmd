@@ -1,8 +1,8 @@
-The examples below fit a [simple linear regression](correlation-regression.qmd#def-slr)
+The examples on this page fit a [simple linear regression](correlation-regression.qmd#def-slr)
 of fasting glucose on BMI,
 using the participants with a BMI measurement,
 and evaluate the residual sum of squares, the sMSE and the Gaussian log-likelihood
-along a range of slopes, with the intercept held at its OLS value:
+along a range of slopes, with the intercept term held at its OLS estimate:
 
 ```{r}
 #| label: setup-slope-curve

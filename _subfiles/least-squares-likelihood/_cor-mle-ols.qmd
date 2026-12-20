@@ -1,19 +1,14 @@
 ::: {#cor-mle-ols}
-#### Under Gaussian errors, maximum likelihood estimates the mean parameters by least squares
+#### The Gaussian log-likelihood and the residual sum of squares have the same optimizers
 
 For outcomes from a [homoskedastic](correlation-regression.qmd#def-homoskedastic)
 [conditional Gaussian model](correlation-regression.qmd#def-cond-gaussian)
 with mean function $\mean(x; \vparam)$,
-and for every variance $\varpar > 0$,
+and for every [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar > 0$,
 the mean parameter vectors that maximize the [log-likelihood](intro-MLEs.qmd#def-loglik)
 are the ones that minimize the [residual sum of squares](correlation-regression.qmd#def-rss):
 
 $$\argmax_{\vparam} \llik(\vparam, \varpar) = \argmin_{\vparam} \RSS(\vparam).$$ {#eq-mle-ols}
-
-So the mean parameters of the [maximum likelihood estimate](intro-MLEs.qmd#def-mle)
-are the [OLS estimate](correlation-regression.qmd#def-ols),
-and they also minimize the sMSE of the predictions (@cor-rss-mse-minimizers)
-and maximize the likelihood [itself](intro-MLEs.qmd#thm-mle-use-log).
 :::
 
 ::: proof

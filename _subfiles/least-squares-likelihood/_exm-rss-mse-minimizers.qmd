@@ -2,9 +2,9 @@
 #### Residual sum of squares and sMSE of glucose lines
 
 For the `r nrow(hers_bmi)` HERS participants with a BMI measurement,
-@fig-rss-mse-slopes holds the intercept of a
+@fig-rss-mse-slopes holds the intercept term of a
 [simple linear regression](correlation-regression.qmd#def-slr) of glucose on BMI
-at its OLS value
+at its OLS estimate
 and varies the slope.
 The residual sum of squares and the sMSE trace the same curve on scales $n$ times apart,
 so both reach their lowest point at the OLS slope,
@@ -30,7 +30,7 @@ rss_mse_curves |>
   ggplot2::facet_wrap(~criterion, ncol = 1, scales = "free_y")
 ```
 
-The residual sum of squares (top) and the sMSE (bottom) of glucose lines with the OLS intercept,
+The residual sum of squares (top) and the sMSE (bottom) of glucose lines with the OLS intercept term,
 by slope; the dashed line marks the OLS slope
 
 :::

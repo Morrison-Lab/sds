@@ -31,7 +31,7 @@ slope_curve |>
   ggplot2::geom_vline(xintercept = ols_slope, linetype = "dashed")
 ```
 
-Gaussian log-likelihood of glucose lines with the OLS intercept,
+Gaussian log-likelihood of glucose lines with the OLS intercept term,
 by slope, with the variance held fixed;
 the dashed line marks the OLS slope
 
