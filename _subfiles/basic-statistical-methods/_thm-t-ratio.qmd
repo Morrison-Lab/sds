@@ -4,7 +4,7 @@
 Let $Z$ have the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal),
 let $V$ have the [chi-square distribution](#def-chi-square-dist) with $k$ degrees of freedom, <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
 and let $Z$ and $V$ be independent.
-Then $Z$ divided by $\sqrt{V/k}$ has the [t-distribution](#def-t-dist) with $k$ degrees of freedom:
+Then $Z$ divided by $\sqrt{V/k}$ has the [t-distribution](#def-t-dist) with $k$ degrees of freedom: <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
 
 $$
 \frac{Z}{\sqrt{V/k}} \sim t_k

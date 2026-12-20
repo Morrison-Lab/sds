@@ -51,7 +51,8 @@ t_curves |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Densities of the t-distribution with 1, 4, and 30 degrees of freedom, and the standard Gaussian density
+Densities of the [t-distribution](#def-t-dist) with 1, 4, and 30 degrees of freedom,
+and the [standard Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal)
 
 :::
 
