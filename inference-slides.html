@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-20 00:35:12 (PST)</p>
+  <p class="date">Last modified: 2026-12-20 00:51:11 (PST)</p>
 </section><section id="inference" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Inference</h2>
 </section><section class="slide level2"><style>
@@ -479,29 +479,184 @@ text-align: center;
 </div>
 </section><section id="sec-reference-distributions" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Reference distributions</h2>
-</section><section class="slide level2"><p>The tests on this page compare a test statistic with one of three families of distributions, each built from independent standard Gaussian random variables. Here, “independent” means mutually <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>.</p>
+</section><section class="slide level2"><p>The tests on this page compare a test statistic with one of three families of <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distributions</a>. Each family is defined by its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a>. A <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem">theorem</a> after each definition builds the family from <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">mutually independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variables</a> with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal">standard Gaussian distribution</a>.</p>
 </section><section class="slide level2"><div id="def-chi-square-dist" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (Chi-square distribution)</strong></span> Let <span class="math inline">\(Z_1, \ldots, Z_k\)</span> be independent random variables, each with the standard Gaussian distribution. The distribution of <span class="math inline">\(\sum_{j=1}^{k} Z_j^2\)</span> is the <strong>chi-square distribution with <span class="math inline">\(k\)</span> degrees of freedom</strong>, written <span class="math inline">\(\chi^2_k\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 9 (Chi-square distribution)</strong></span> Let <span class="math inline">\(\operatorname{df}\in {\mathbb{Z}_{&gt; 0}}\)</span>. A <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span> has the <strong>chi-square distribution with <span class="math inline">\(\operatorname{df}\)</span> degrees of freedom</strong>, <!-- check-term-links: allow: degrees of freedom here, not angle degrees --> written <span class="math inline">\(X\sim \chi^{2}_{\operatorname{df}}\)</span>, if <span class="math inline">\(X\)</span> is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv">continuous</a> with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a>:</p>
+<p><span id="eq-chi-square-density"><span class="math display">\[
+{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}\begin{cases}
+\frac{1}{2^{\operatorname{df}/2} \Gamma(\operatorname{df}/2)} \, x^{\operatorname{df}/2 - 1} \text{e}^{-x/2}, &amp; x&gt; 0 \\
+0, &amp; x\le 0
+\end{cases}
+\tag{1}\]</span></span></p>
+<p>where <span class="math inline">\(\Gamma\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function">gamma function</a>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_chi_squared_distribution">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-chi-square-densities" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Chi-square densities for several degrees of freedom)</strong></span> <a href="#/fig-chi-square-densities" class="quarto-xref">Figure&nbsp;1</a> plots the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a> in <a href="#/eq-chi-square-density" class="quarto-xref">Equation&nbsp;1</a> for <span class="math inline">\(\operatorname{df}= 1, 2, 4, 8\)</span>. For <span class="math inline">\(\operatorname{df}\le 2\)</span>, the density decreases on <span class="math inline">\((0, \infty)\)</span>, so its values are largest near <span class="math inline">\(0\)</span>. For <span class="math inline">\(\operatorname{df}\ge 3\)</span>, it is largest at <span class="math inline">\(x= \operatorname{df}- 2\)</span>, so its peak moves right as <span class="math inline">\(\operatorname{df}\)</span> grows.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>df_values <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>)</span>
+<span id="cb2-2"><a aria-label="2"></a>x_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.05</span>, <span class="dv">15</span>, <span class="at">length.out =</span> <span class="dv">300</span>)</span>
+<span id="cb2-3"><a aria-label="3"></a>y_window <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.6</span>)</span>
+<span id="cb2-4"><a aria-label="4"></a></span>
+<span id="cb2-5"><a aria-label="5"></a>df_table <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="st">`</span><span class="at">degrees of freedom</span><span class="st">`</span> <span class="ot">=</span> df_values)</span>
+<span id="cb2-6"><a aria-label="6"></a>x_table <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> x_grid)</span>
+<span id="cb2-7"><a aria-label="7"></a></span>
+<span id="cb2-8"><a aria-label="8"></a>chi_square_curves <span class="ot">&lt;-</span> df_table <span class="sc">|&gt;</span></span>
+<span id="cb2-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">cross_join</span>(x_table) <span class="sc">|&gt;</span></span>
+<span id="cb2-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb2-11"><a aria-label="11"></a>    <span class="at">density =</span> <span class="fu">dchisq</span>(x, <span class="at">df =</span> <span class="st">`</span><span class="at">degrees of freedom</span><span class="st">`</span>),</span>
+<span id="cb2-12"><a aria-label="12"></a>    <span class="st">`</span><span class="at">degrees of freedom</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">factor</span>(<span class="st">`</span><span class="at">degrees of freedom</span><span class="st">`</span>)</span>
+<span id="cb2-13"><a aria-label="13"></a>  )</span>
+<span id="cb2-14"><a aria-label="14"></a></span>
+<span id="cb2-15"><a aria-label="15"></a>chi_square_curves <span class="sc">|&gt;</span></span>
+<span id="cb2-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb2-18"><a aria-label="18"></a>    <span class="at">x =</span> x,</span>
+<span id="cb2-19"><a aria-label="19"></a>    <span class="at">y =</span> density,</span>
+<span id="cb2-20"><a aria-label="20"></a>    <span class="at">col =</span> <span class="st">`</span><span class="at">degrees of freedom</span><span class="st">`</span></span>
+<span id="cb2-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb2-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> y_window) <span class="sc">+</span></span>
+<span id="cb2-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-chi-square-densities" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-chi-square-densities-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">Densities</a> of the <a href="#/def-chi-square-dist">chi-square distribution</a> with 1, 2, 4, and 8 degrees of freedom <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+</figcaption><div aria-describedby="fig-chi-square-densities-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="inference_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Densities of the chi-square distribution with 1, 2, 4, and 8 degrees of freedom "><img data-src="inference_files/figure-html/unnamed-chunk-2-1.png" alt="Line graph of four chi-square densities against x from 0 to 15. The densities for 1 and 2 degrees of freedom decrease from their largest values near 0. The densities for 4 and 8 degrees of freedom rise to a peak, at x = 2 and x = 6, and then fall, and the density for 8 degrees of freedom is the most spread out." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="thm-chi-square-sum-squares" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (A sum of squared standard Gaussians has a chi-square distribution)</strong></span> Let <span class="math inline">\(Z_1, \ldots, Z_{\operatorname{df}}\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">mutually independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variables</a>, each with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal">standard Gaussian distribution</a>. Then the sum of their squares has the <a href="#/def-chi-square-dist">chi-square distribution</a> with <span class="math inline">\(\operatorname{df}\)</span> degrees of freedom: <!-- check-term-links: allow: degrees of freedom here, not angle degrees --></p>
+<p><span id="eq-chi-square-sum-squares"><span class="math display">\[
+Z_1^2 + \cdots + Z_{\operatorname{df}}^2 \sim \chi^{2}_{\operatorname{df}}
+\tag{2}\]</span></span></p>
 <p>Source: <span class="citation" data-cites="wikipedia_chi_squared_distribution">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-chi-square-dist" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (The 0.95 quantile of <span class="math inline">\(\chi^2_1\)</span>)</strong></span> By <a href="#/def-chi-square-dist" class="quarto-xref">Definition&nbsp;9</a>, a <span class="math inline">\(\chi^2_1\)</span> random variable is <span class="math inline">\(Z^2\)</span> for a standard Gaussian <span class="math inline">\(Z\)</span>. So <span class="math inline">\(\Pr(Z^2 \le c) = \Pr(-\sqrt{c} \le Z \le \sqrt{c})\)</span>, and the 0.95 quantile of <span class="math inline">\(\chi^2_1\)</span> is the square of the 0.975 quantile of the standard Gaussian distribution:</p>
+<p><span class="theorem-title"><strong>Example 5 (The 0.95 quantile of <span class="math inline">\(\chi^{2}_{1}\)</span>)</strong></span> By <a href="#/thm-chi-square-sum-squares" class="quarto-xref">Theorem&nbsp;1</a>, <span class="math inline">\(Z^2\)</span> is a <span class="math inline">\(\chi^{2}_{1}\)</span> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> for a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal">standard Gaussian</a> <span class="math inline">\(Z\)</span>. For every <span class="math inline">\(x\ge 0\)</span>, the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">event</a> that <span class="math inline">\(Z^2\)</span> is at most <span class="math inline">\(x\)</span> is the event that <span class="math inline">\(Z\)</span> lies between <span class="math inline">\(-\sqrt{x}\)</span> and <span class="math inline">\(\sqrt{x}\)</span>:</p>
+<p><span id="eq-chi-square-one-event"><span class="math display">\[
+{\Pr\mathopen{}\left(Z^2 \le x\right)\mathclose{}} = {\Pr\mathopen{}\left(Z\in \mathopen{}\left[-\sqrt{x}, \sqrt{x}\right]\mathclose{}\right)\mathclose{}}
+\tag{3}\]</span></span></p>
+<p>So the 0.95 quantile of <span class="math inline">\(\chi^{2}_{1}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a> of the 0.975 quantile of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal">standard Gaussian distribution</a>, as <a href="#/fig-chi-square-quantile" class="quarto-xref">Figure&nbsp;2</a> shows:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">c</span>(<span class="at">chisq =</span> <span class="fu">qchisq</span>(<span class="fl">0.95</span>, <span class="at">df =</span> <span class="dv">1</span>), <span class="at">gaussian_squared =</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb2-2"><a aria-label="2"></a><span class="co">#&gt;            chisq gaussian_squared </span></span>
-<span id="cb2-3"><a aria-label="3"></a><span class="co">#&gt;          3.84146          3.84146</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">c</span>(<span class="at">chisq =</span> <span class="fu">qchisq</span>(<span class="fl">0.95</span>, <span class="at">df =</span> <span class="dv">1</span>), <span class="at">gaussian_squared =</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a><span class="co">#&gt;            chisq gaussian_squared </span></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="co">#&gt;          3.84146          3.84146</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>chisq_quantile <span class="ot">&lt;-</span> <span class="fu">qchisq</span>(<span class="fl">0.95</span>, <span class="at">df =</span> <span class="dv">1</span>)</span>
+<span id="cb4-2"><a aria-label="2"></a>x_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.02</span>, <span class="dv">8</span>, <span class="at">length.out =</span> <span class="dv">300</span>)</span>
+<span id="cb4-3"><a aria-label="3"></a>y_window <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb4-4"><a aria-label="4"></a>chisq_density <span class="ot">&lt;-</span> <span class="fu">dchisq</span>(x_grid, <span class="at">df =</span> <span class="dv">1</span>)</span>
+<span id="cb4-5"><a aria-label="5"></a></span>
+<span id="cb4-6"><a aria-label="6"></a>chisq_curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb4-7"><a aria-label="7"></a>  <span class="at">x =</span> x_grid,</span>
+<span id="cb4-8"><a aria-label="8"></a>  <span class="at">density =</span> chisq_density</span>
+<span id="cb4-9"><a aria-label="9"></a>)</span>
+<span id="cb4-10"><a aria-label="10"></a></span>
+<span id="cb4-11"><a aria-label="11"></a>chisq_curve <span class="sc">|&gt;</span></span>
+<span id="cb4-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb4-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> density) <span class="sc">+</span></span>
+<span id="cb4-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb4-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> chisq_quantile, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb4-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> y_window)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-chi-square-quantile" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-chi-square-quantile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The <span class="math inline">\(\chi^{2}_{1}\)</span> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a>, with its 0.95 quantile, <span class="math inline">\(3.84\)</span>, which is also the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a> of the 0.975 quantile of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal">standard Gaussian distribution</a> (dashed line)
+</figcaption><div aria-describedby="fig-chi-square-quantile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="inference_files/figure-html/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The \chi^{2}_{1} density, with its 0.95 quantile, 3.84, which is also the square of the 0.975 quantile of the standard Gaussian distribution (dashed line)"><img data-src="inference_files/figure-html/unnamed-chunk-4-1.png" alt="Line graph of the chi-square density with 1 degree of freedom against x from 0 to 8. The density decreases from its largest values near 0. A dashed vertical line marks the 0.95 quantile." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
 </div>
 </div>
 </section><section class="slide level2"><div id="def-t-dist" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 10 (t-distribution (Student’s t-distribution))</strong></span> Let <span class="math inline">\(Z\)</span> have the standard Gaussian distribution, let <span class="math inline">\(V\)</span> have the <span class="math inline">\(\chi^2_k\)</span> distribution (<a href="#/def-chi-square-dist" class="quarto-xref">Definition&nbsp;9</a>), and let <span class="math inline">\(Z\)</span> and <span class="math inline">\(V\)</span> be independent. The distribution of</p>
-<p><span id="eqn-2c1be64c" class="equation-anchor-auto"><span class="math display">\[\frac{Z}{\sqrt{V/k}}\]</span></span></p>
-<p>is the <strong>t-distribution with <span class="math inline">\(k\)</span> degrees of freedom</strong> (or <strong>Student’s t-distribution</strong>), written <span class="math inline">\(t_k\)</span> <span class="citation" data-cites="wikipedia_students_t_distribution"><a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 10 (t-distribution (Student’s t-distribution))</strong></span> Let <span class="math inline">\(\operatorname{df}\in {\mathbb{Z}_{&gt; 0}}\)</span>. A <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span> has the <strong>t-distribution with <span class="math inline">\(\operatorname{df}\)</span> degrees of freedom</strong> <!-- check-term-links: allow: degrees of freedom here, not angle degrees --> (or <strong>Student’s t-distribution</strong>), written <span class="math inline">\(X\sim \operatorname{t}_{\operatorname{df}}\)</span>, if <span class="math inline">\(X\)</span> is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv">continuous</a> with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a>:</p>
+<p><span id="eq-t-density"><span class="math display">\[
+{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{\Gamma\mathopen{}\left((\operatorname{df}+ 1)/2\right)\mathclose{}}{\sqrt{\operatorname{df}\pi} \, \Gamma(\operatorname{df}/2)}
+{\mathopen{}\left(1 + \frac{x^2}{\operatorname{df}}\right)\mathclose{}}^{-(\operatorname{df}+ 1)/2}
+\tag{4}\]</span></span></p>
+<p>for every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers">real number</a> <span class="math inline">\(x\)</span>, where <span class="math inline">\(\Gamma\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function">gamma function</a>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_students_t_distribution">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-t-densities" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (t densities have heavier tails than the standard Gaussian density)</strong></span> <a href="#/fig-t-densities" class="quarto-xref">Figure&nbsp;3</a> plots the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a> in <a href="#/eq-t-density" class="quarto-xref">Equation&nbsp;4</a> for <span class="math inline">\(\operatorname{df}= 1, 4, 30\)</span>, with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal">standard Gaussian density</a> for comparison. Each t density is symmetric about <span class="math inline">\(0\)</span>, like the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian density</a>, <!-- check-term-links: allow: symmetric means the density takes equal values at each number and its negative here, and no definition of a symmetric density exists yet --> but puts more <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> far from <span class="math inline">\(0\)</span>. As <span class="math inline">\(\operatorname{df}\)</span> grows, the t density approaches the Gaussian density.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>df_values <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">30</span>)</span>
+<span id="cb5-2"><a aria-label="2"></a>x_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="dv">5</span>, <span class="at">length.out =</span> <span class="dv">401</span>)</span>
+<span id="cb5-3"><a aria-label="3"></a></span>
+<span id="cb5-4"><a aria-label="4"></a>df_table <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">k =</span> df_values)</span>
+<span id="cb5-5"><a aria-label="5"></a>x_table <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> x_grid)</span>
+<span id="cb5-6"><a aria-label="6"></a></span>
+<span id="cb5-7"><a aria-label="7"></a>t_curves <span class="ot">&lt;-</span> df_table <span class="sc">|&gt;</span></span>
+<span id="cb5-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">cross_join</span>(x_table) <span class="sc">|&gt;</span></span>
+<span id="cb5-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb5-10"><a aria-label="10"></a>    <span class="at">density =</span> <span class="fu">dt</span>(x, <span class="at">df =</span> k),</span>
+<span id="cb5-11"><a aria-label="11"></a>    <span class="at">distribution =</span> <span class="fu">paste0</span>(<span class="st">"t, "</span>, k, <span class="st">" df"</span>)</span>
+<span id="cb5-12"><a aria-label="12"></a>  )</span>
+<span id="cb5-13"><a aria-label="13"></a></span>
+<span id="cb5-14"><a aria-label="14"></a>gaussian_curve <span class="ot">&lt;-</span> x_table <span class="sc">|&gt;</span></span>
+<span id="cb5-15"><a aria-label="15"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb5-16"><a aria-label="16"></a>    <span class="at">density =</span> <span class="fu">dnorm</span>(x),</span>
+<span id="cb5-17"><a aria-label="17"></a>    <span class="at">distribution =</span> <span class="st">"standard Gaussian"</span></span>
+<span id="cb5-18"><a aria-label="18"></a>  )</span>
+<span id="cb5-19"><a aria-label="19"></a></span>
+<span id="cb5-20"><a aria-label="20"></a>t_labels <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"t, "</span>, df_values, <span class="st">" df"</span>)</span>
+<span id="cb5-21"><a aria-label="21"></a>curve_levels <span class="ot">&lt;-</span> <span class="fu">c</span>(t_labels, <span class="st">"standard Gaussian"</span>)</span>
+<span id="cb5-22"><a aria-label="22"></a></span>
+<span id="cb5-23"><a aria-label="23"></a>t_curves <span class="sc">|&gt;</span></span>
+<span id="cb5-24"><a aria-label="24"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(gaussian_curve) <span class="sc">|&gt;</span></span>
+<span id="cb5-25"><a aria-label="25"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb5-26"><a aria-label="26"></a>    <span class="at">distribution =</span> <span class="fu">factor</span>(distribution, <span class="at">levels =</span> curve_levels)</span>
+<span id="cb5-27"><a aria-label="27"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb5-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb5-30"><a aria-label="30"></a>    <span class="at">x =</span> x,</span>
+<span id="cb5-31"><a aria-label="31"></a>    <span class="at">y =</span> density,</span>
+<span id="cb5-32"><a aria-label="32"></a>    <span class="at">col =</span> distribution</span>
+<span id="cb5-33"><a aria-label="33"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb5-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-t-densities" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-t-densities-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">Densities</a> of the <a href="#/def-t-dist">t-distribution</a> with 1, 4, and 30 degrees of freedom, <!-- check-term-links: allow: degrees of freedom here, not angle degrees --> and the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal">standard Gaussian density</a>
+</figcaption><div aria-describedby="fig-t-densities-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="inference_files/figure-html/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Densities of the t-distribution with 1, 4, and 30 degrees of freedom,  and the standard Gaussian density"><img data-src="inference_files/figure-html/unnamed-chunk-5-1.png" alt="Line graph of four bell-shaped densities against x from -5 to 5, all centered at 0. The t density with 1 degree of freedom has the lowest peak and the highest tails. The t density with 4 degrees of freedom lies between it and the standard Gaussian density, and the t density with 30 degrees of freedom almost coincides with the Gaussian density." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="thm-t-ratio" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (A standard Gaussian over the root of an independent scaled chi-square has a t-distribution)</strong></span> Let <span class="math inline">\(Z\)</span> have the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-std-normal">standard Gaussian distribution</a>, let <span class="math inline">\(V\)</span> have the <a href="#/def-chi-square-dist">chi-square distribution</a> with <span class="math inline">\(\operatorname{df}\)</span> degrees of freedom, <!-- check-term-links: allow: degrees of freedom here, not angle degrees --> and let <span class="math inline">\(Z\)</span> and <span class="math inline">\(V\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>. Then <span class="math inline">\(Z\)</span> divided by <span class="math inline">\(\sqrt{V/\operatorname{df}}\)</span> has the <a href="#/def-t-dist">t-distribution</a> with <span class="math inline">\(\operatorname{df}\)</span> degrees of freedom: <!-- check-term-links: allow: degrees of freedom here, not angle degrees --></p>
+<p><span id="eq-t-ratio"><span class="math display">\[
+\frac{Z}{\sqrt{V/\operatorname{df}}} \sim \operatorname{t}_{\operatorname{df}}
+\tag{5}\]</span></span></p>
+<p>Source: <span class="citation" data-cites="wikipedia_students_t_distribution">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-t-dist" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (t quantiles approach Gaussian quantiles)</strong></span> The 0.975 quantile of <span class="math inline">\(t_k\)</span> is larger than the standard Gaussian’s 0.975 quantile, 1.96, and approaches it as <span class="math inline">\(k\)</span> grows:</p>
+<p><span class="theorem-title"><strong>Example 7 (t quantiles approach Gaussian quantiles)</strong></span> The 0.975 quantile of <span class="math inline">\(t_k\)</span> is larger than the standard Gaussian’s 0.975 quantile, 1.96, and approaches it as <span class="math inline">\(k\)</span> grows:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>k <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">9</span>, <span class="dv">29</span>, <span class="dv">99</span>, <span class="dv">2760</span>)</span>
-<span id="cb3-2"><a aria-label="2"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">k =</span> k, <span class="at">t_quantile =</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> k))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>k <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">9</span>, <span class="dv">29</span>, <span class="dv">99</span>, <span class="dv">2760</span>)</span>
+<span id="cb6-2"><a aria-label="2"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">k =</span> k, <span class="at">t_quantile =</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> k))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -513,18 +668,115 @@ text-align: center;
 <p>So t-based intervals and tests differ noticeably from Gaussian-based ones only in small samples.</p>
 </div>
 </section><section class="slide level2"><div id="def-f-dist" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 11 (F-distribution)</strong></span> Let <span class="math inline">\(U\)</span> have the <span class="math inline">\(\chi^2_{k_1}\)</span> distribution, let <span class="math inline">\(V\)</span> have the <span class="math inline">\(\chi^2_{k_2}\)</span> distribution, and let <span class="math inline">\(U\)</span> and <span class="math inline">\(V\)</span> be independent. The distribution of</p>
-<p><span id="eqn-ea17f2bf" class="equation-anchor-auto"><span class="math display">\[\frac{U / k_1}{V / k_2}\]</span></span></p>
-<p>is the <strong>F-distribution with <span class="math inline">\(k_1\)</span> and <span class="math inline">\(k_2\)</span> degrees of freedom</strong>, written <span class="math inline">\(F_{k_1, k_2}\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 11 (F-distribution)</strong></span> Let <span class="math inline">\(\operatorname{df}_1, \operatorname{df}_2 \in {\mathbb{Z}_{&gt; 0}}\)</span>. A <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable">random variable</a> <span class="math inline">\(X\)</span> has the <strong>F-distribution with <span class="math inline">\(\operatorname{df}_1\)</span> and <span class="math inline">\(\operatorname{df}_2\)</span> degrees of freedom</strong>, <!-- check-term-links: allow: degrees of freedom here, not angle degrees --> written <span class="math inline">\(X\sim \operatorname{F}_{\operatorname{df}_1, \operatorname{df}_2}\)</span>, if <span class="math inline">\(X\)</span> is <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv">continuous</a> with <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a>:</p>
+<p><span id="eq-f-density"><span class="math display">\[
+{\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}\begin{cases}
+\frac{\Gamma\mathopen{}\left((\operatorname{df}_1 + \operatorname{df}_2)/2\right)\mathclose{}}{\Gamma(\operatorname{df}_1/2) \, \Gamma(\operatorname{df}_2/2)}
+{\mathopen{}\left(\frac{\operatorname{df}_1}{\operatorname{df}_2}\right)\mathclose{}}^{\operatorname{df}_1/2}
+x^{\operatorname{df}_1/2 - 1}
+{\mathopen{}\left(1 + \frac{\operatorname{df}_1 x}{\operatorname{df}_2}\right)\mathclose{}}^{-(\operatorname{df}_1 + \operatorname{df}_2)/2}, &amp; x&gt; 0 \\
+0, &amp; x\le 0
+\end{cases}
+\tag{6}\]</span></span></p>
+<p>where <span class="math inline">\(\Gamma\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function">gamma function</a>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_f_distribution">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-f-densities" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (F densities for several pairs of degrees of freedom)</strong></span> <a href="#/fig-f-densities" class="quarto-xref">Figure&nbsp;4</a> plots the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a> in <a href="#/eq-f-density" class="quarto-xref">Equation&nbsp;6</a> for three <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair">pairs</a> <span class="math inline">\((\operatorname{df}_1, \operatorname{df}_2)\)</span>. With <span class="math inline">\(\operatorname{df}_1 = 1\)</span>, the density decreases on <span class="math inline">\((0, \infty)\)</span>, so its values are largest near <span class="math inline">\(0\)</span>. As <span class="math inline">\(\operatorname{df}_1\)</span> and <span class="math inline">\(\operatorname{df}_2\)</span> grow, the peak moves toward <span class="math inline">\(1\)</span> and the density concentrates around it.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>x_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.02</span>, <span class="dv">4</span>, <span class="at">length.out =</span> <span class="dv">300</span>)</span>
+<span id="cb7-2"><a aria-label="2"></a>y_window <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">1.5</span>)</span>
+<span id="cb7-3"><a aria-label="3"></a></span>
+<span id="cb7-4"><a aria-label="4"></a>df_pairs <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb7-5"><a aria-label="5"></a>  <span class="sc">~</span>k1, <span class="sc">~</span>k2,</span>
+<span id="cb7-6"><a aria-label="6"></a>  <span class="dv">1</span>, <span class="dv">10</span>,</span>
+<span id="cb7-7"><a aria-label="7"></a>  <span class="dv">5</span>, <span class="dv">10</span>,</span>
+<span id="cb7-8"><a aria-label="8"></a>  <span class="dv">20</span>, <span class="dv">30</span></span>
+<span id="cb7-9"><a aria-label="9"></a>)</span>
+<span id="cb7-10"><a aria-label="10"></a>x_table <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> x_grid)</span>
+<span id="cb7-11"><a aria-label="11"></a>pair_labels <span class="ot">&lt;-</span> <span class="fu">paste0</span>(df_pairs<span class="sc">$</span>k1, <span class="st">" and "</span>, df_pairs<span class="sc">$</span>k2)</span>
+<span id="cb7-12"><a aria-label="12"></a></span>
+<span id="cb7-13"><a aria-label="13"></a>f_curves <span class="ot">&lt;-</span> df_pairs <span class="sc">|&gt;</span></span>
+<span id="cb7-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">cross_join</span>(x_table) <span class="sc">|&gt;</span></span>
+<span id="cb7-15"><a aria-label="15"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb7-16"><a aria-label="16"></a>    <span class="at">density =</span> <span class="fu">df</span>(x, <span class="at">df1 =</span> k1, <span class="at">df2 =</span> k2),</span>
+<span id="cb7-17"><a aria-label="17"></a>    <span class="st">`</span><span class="at">degrees of freedom</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">paste0</span>(k1, <span class="st">" and "</span>, k2),</span>
+<span id="cb7-18"><a aria-label="18"></a>    <span class="st">`</span><span class="at">degrees of freedom</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">factor</span>(<span class="st">`</span><span class="at">degrees of freedom</span><span class="st">`</span>, <span class="at">levels =</span> pair_labels)</span>
+<span id="cb7-19"><a aria-label="19"></a>  )</span>
+<span id="cb7-20"><a aria-label="20"></a></span>
+<span id="cb7-21"><a aria-label="21"></a>f_curves <span class="sc">|&gt;</span></span>
+<span id="cb7-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb7-24"><a aria-label="24"></a>    <span class="at">x =</span> x,</span>
+<span id="cb7-25"><a aria-label="25"></a>    <span class="at">y =</span> density,</span>
+<span id="cb7-26"><a aria-label="26"></a>    <span class="at">col =</span> <span class="st">`</span><span class="at">degrees of freedom</span><span class="st">`</span></span>
+<span id="cb7-27"><a aria-label="27"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb7-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> y_window) <span class="sc">+</span></span>
+<span id="cb7-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-f-densities" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-f-densities-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">Densities</a> of the <a href="#/def-f-dist">F-distribution</a> for three pairs of degrees of freedom <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+</figcaption><div aria-describedby="fig-f-densities-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="inference_files/figure-html/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Densities of the F-distribution for three pairs of degrees of freedom "><img data-src="inference_files/figure-html/unnamed-chunk-7-1.png" alt="Line graph of three F densities against x from 0 to 4. The density with 1 and 10 degrees of freedom decreases from its largest values near 0. The densities with 5 and 10, and with 20 and 30, degrees of freedom rise to a peak below 1 and then fall, and the one with 20 and 30 degrees of freedom has the highest, narrowest peak." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="thm-f-ratio" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3 (A ratio of independent scaled chi-squares has an F-distribution)</strong></span> Let <span class="math inline">\(V_1\)</span> and <span class="math inline">\(V_2\)</span> have <a href="#/def-chi-square-dist">chi-square distributions</a> with <span class="math inline">\(\operatorname{df}_1\)</span> and <span class="math inline">\(\operatorname{df}_2\)</span> degrees of freedom, <!-- check-term-links: allow: degrees of freedom here, not angle degrees --> and let <span class="math inline">\(V_1\)</span> and <span class="math inline">\(V_2\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>. Then the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratio</a> of <span class="math inline">\(V_1 / \operatorname{df}_1\)</span> to <span class="math inline">\(V_2 / \operatorname{df}_2\)</span> has the <a href="#/def-f-dist">F-distribution</a> with <span class="math inline">\(\operatorname{df}_1\)</span> and <span class="math inline">\(\operatorname{df}_2\)</span> degrees of freedom: <!-- check-term-links: allow: degrees of freedom here, not angle degrees --></p>
+<p><span id="eq-f-ratio"><span class="math display">\[
+\frac{V_1 / \operatorname{df}_1}{V_2 / \operatorname{df}_2} \sim \operatorname{F}_{\operatorname{df}_1, \operatorname{df}_2}
+\tag{7}\]</span></span></p>
+<p>Source: <span class="citation" data-cites="wikipedia_f_distribution">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-f-dist" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (A squared t random variable has an F-distribution)</strong></span> Let <span class="math inline">\(T = Z / \sqrt{V/k}\)</span> as in <a href="#/def-t-dist" class="quarto-xref">Definition&nbsp;10</a>. Then</p>
-<p><span id="eqn-82124965" class="equation-anchor-auto"><span class="math display">\[T^2 = \frac{Z^2 / 1}{V / k},\]</span></span></p>
-<p>where <span class="math inline">\(Z^2\)</span> has the <span class="math inline">\(\chi^2_1\)</span> distribution (<a href="#/def-chi-square-dist" class="quarto-xref">Definition&nbsp;9</a>) and is independent of <span class="math inline">\(V\)</span>. So <span class="math inline">\(T^2\)</span> has the <span class="math inline">\(F_{1, k}\)</span> distribution (<a href="#/def-f-dist" class="quarto-xref">Definition&nbsp;11</a>), and the 0.95 quantile of <span class="math inline">\(F_{1, k}\)</span> is the square of the 0.975 quantile of <span class="math inline">\(t_k\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 9 (A squared t random variable has an F-distribution)</strong></span> Let <span class="math inline">\(X= Z/ \sqrt{V/\operatorname{df}}\)</span> as in <a href="#/thm-t-ratio" class="quarto-xref">Theorem&nbsp;2</a>. Then</p>
+<p><span id="eq-t-squared-ratio"><span class="math display">\[
+X^2 = \frac{Z^2 / 1}{V/ \operatorname{df}},
+\tag{8}\]</span></span></p>
+<p>where, as <a href="#/thm-chi-square-sum-squares" class="quarto-xref">Theorem&nbsp;1</a> shows, <span class="math inline">\(Z^2\)</span> has the <span class="math inline">\(\chi^{2}_{1}\)</span> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution">distribution</a>, and <span class="math inline">\(Z^2\)</span> is <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> of <span class="math inline">\(V\)</span>. So, as <a href="#/thm-f-ratio" class="quarto-xref">Theorem&nbsp;3</a> shows, <span class="math inline">\(X^2\)</span> has the <span class="math inline">\(\operatorname{F}_{1, \operatorname{df}}\)</span> distribution, and the 0.95 quantile of <span class="math inline">\(\operatorname{F}_{1, \operatorname{df}}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a> of the 0.975 quantile of <span class="math inline">\(\operatorname{t}_{\operatorname{df}}\)</span>. For <span class="math inline">\(\operatorname{df}= 9\)</span>, <a href="#/fig-f-quantile" class="quarto-xref">Figure&nbsp;5</a> marks this quantile on the <span class="math inline">\(\operatorname{F}_{1, 9}\)</span> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">c</span>(<span class="at">f =</span> <span class="fu">qf</span>(<span class="fl">0.95</span>, <span class="at">df1 =</span> <span class="dv">1</span>, <span class="at">df2 =</span> <span class="dv">9</span>), <span class="at">t_squared =</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="dv">9</span>)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb4-2"><a aria-label="2"></a><span class="co">#&gt;         f t_squared </span></span>
-<span id="cb4-3"><a aria-label="3"></a><span class="co">#&gt;   5.11736   5.11736</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">c</span>(<span class="at">f =</span> <span class="fu">qf</span>(<span class="fl">0.95</span>, <span class="at">df1 =</span> <span class="dv">1</span>, <span class="at">df2 =</span> <span class="dv">9</span>), <span class="at">t_squared =</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="dv">9</span>)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb8-2"><a aria-label="2"></a><span class="co">#&gt;         f t_squared </span></span>
+<span id="cb8-3"><a aria-label="3"></a><span class="co">#&gt;   5.11736   5.11736</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>f_quantile <span class="ot">&lt;-</span> <span class="fu">qf</span>(<span class="fl">0.95</span>, <span class="at">df1 =</span> <span class="dv">1</span>, <span class="at">df2 =</span> <span class="dv">9</span>)</span>
+<span id="cb9-2"><a aria-label="2"></a>x_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.02</span>, <span class="dv">8</span>, <span class="at">length.out =</span> <span class="dv">300</span>)</span>
+<span id="cb9-3"><a aria-label="3"></a>y_window <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb9-4"><a aria-label="4"></a>f_density <span class="ot">&lt;-</span> <span class="fu">df</span>(x_grid, <span class="at">df1 =</span> <span class="dv">1</span>, <span class="at">df2 =</span> <span class="dv">9</span>)</span>
+<span id="cb9-5"><a aria-label="5"></a></span>
+<span id="cb9-6"><a aria-label="6"></a>f_curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb9-7"><a aria-label="7"></a>  <span class="at">x =</span> x_grid,</span>
+<span id="cb9-8"><a aria-label="8"></a>  <span class="at">density =</span> f_density</span>
+<span id="cb9-9"><a aria-label="9"></a>)</span>
+<span id="cb9-10"><a aria-label="10"></a></span>
+<span id="cb9-11"><a aria-label="11"></a>f_curve <span class="sc">|&gt;</span></span>
+<span id="cb9-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb9-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> density) <span class="sc">+</span></span>
+<span id="cb9-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb9-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> f_quantile, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb9-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> y_window)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-f-quantile" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-f-quantile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: The <span class="math inline">\(\operatorname{F}_{1, 9}\)</span> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf">density</a>, with its 0.95 quantile, <span class="math inline">\(5.12\)</span>, which is also the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a> of the 0.975 quantile of <span class="math inline">\(\operatorname{t}_{9}\)</span> (dashed line)
+</figcaption><div aria-describedby="fig-f-quantile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="inference_files/figure-html/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: The \operatorname{F}_{1, 9} density, with its 0.95 quantile, 5.12, which is also the square of the 0.975 quantile of \operatorname{t}_{9} (dashed line)"><img data-src="inference_files/figure-html/unnamed-chunk-9-1.png" alt="Line graph of the F density with 1 and 9 degrees of freedom against x from 0 to 8. The density decreases from its largest values near 0. A dashed vertical line marks the 0.95 quantile." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
 </div>
 </div>
 </section><section id="sec-CI" class="slide level2" data-number="4"><h2>
@@ -556,43 +808,43 @@ text-align: center;
 <p>Source: <span class="citation" data-cites="CaseBerg01"><a href="#/references" role="doc-biblioref" onclick="">[11, Sec. 9.1]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-conservative-interval" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (A conservative interval for a binomial proportion)</strong></span> Let <span class="math inline">\(X \sim \text{Bin}(n, p)\)</span> with <span class="math inline">\(n = 20\)</span>, and let <span class="math inline">\({\mathopen{}\left[{L\mathopen{}\left(X\right)\mathclose{}}, {U\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}\)</span> be the Clopper-Pearson 95% interval returned by <code><a href="https://rdrr.io/r/stats/binom.test.html">binom.test()</a></code>. Its <a href="#/def-coverage-probability">coverage probability</a> at each <span class="math inline">\(p\)</span> is the sum of the binomial <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> of the values <span class="math inline">\(x\)</span> of <span class="math inline">\(X\)</span> for which <span class="math inline">\({\mathopen{}\left[{L\mathopen{}\left(x\right)\mathclose{}}, {U\mathopen{}\left(x\right)\mathclose{}}\right]\mathclose{}}\)</span> contains <span class="math inline">\(p\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 10 (A conservative interval for a binomial proportion)</strong></span> Let <span class="math inline">\(X \sim \text{Bin}(n, p)\)</span> with <span class="math inline">\(n = 20\)</span>, and let <span class="math inline">\({\mathopen{}\left[{L\mathopen{}\left(X\right)\mathclose{}}, {U\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}\)</span> be the Clopper-Pearson 95% interval returned by <code><a href="https://rdrr.io/r/stats/binom.test.html">binom.test()</a></code>. Its <a href="#/def-coverage-probability">coverage probability</a> at each <span class="math inline">\(p\)</span> is the sum of the binomial <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> of the values <span class="math inline">\(x\)</span> of <span class="math inline">\(X\)</span> for which <span class="math inline">\({\mathopen{}\left[{L\mathopen{}\left(x\right)\mathclose{}}, {U\mathopen{}\left(x\right)\mathclose{}}\right]\mathclose{}}\)</span> contains <span class="math inline">\(p\)</span>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>n <span class="ot">&lt;-</span> <span class="dv">20</span></span>
-<span id="cb5-2"><a aria-label="2"></a>cp <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">0</span><span class="sc">:</span>n, <span class="cf">function</span>(x) <span class="fu">binom.test</span>(x, n)<span class="sc">$</span>conf.int))</span>
-<span id="cb5-3"><a aria-label="3"></a>coverage <span class="ot">&lt;-</span> <span class="cf">function</span>(p) {</span>
-<span id="cb5-4"><a aria-label="4"></a>  <span class="fu">sum</span>(<span class="fu">dbinom</span>(<span class="dv">0</span><span class="sc">:</span>n, n, p)[cp[, <span class="dv">1</span>] <span class="sc">&lt;=</span> p <span class="sc">&amp;</span> p <span class="sc">&lt;=</span> cp[, <span class="dv">2</span>]])</span>
-<span id="cb5-5"><a aria-label="5"></a>}</span>
-<span id="cb5-6"><a aria-label="6"></a>p_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="fl">0.99</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
-<span id="cb5-7"><a aria-label="7"></a>cover <span class="ot">&lt;-</span> <span class="fu">sapply</span>(p_grid, coverage)</span>
-<span id="cb5-8"><a aria-label="8"></a><span class="fu">range</span>(cover)</span>
-<span id="cb5-9"><a aria-label="9"></a><span class="co">#&gt; [1] 0.958611 0.994366</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>n <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb10-2"><a aria-label="2"></a>cp <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(<span class="dv">0</span><span class="sc">:</span>n, <span class="cf">function</span>(x) <span class="fu">binom.test</span>(x, n)<span class="sc">$</span>conf.int))</span>
+<span id="cb10-3"><a aria-label="3"></a>coverage <span class="ot">&lt;-</span> <span class="cf">function</span>(p) {</span>
+<span id="cb10-4"><a aria-label="4"></a>  <span class="fu">sum</span>(<span class="fu">dbinom</span>(<span class="dv">0</span><span class="sc">:</span>n, n, p)[cp[, <span class="dv">1</span>] <span class="sc">&lt;=</span> p <span class="sc">&amp;</span> p <span class="sc">&lt;=</span> cp[, <span class="dv">2</span>]])</span>
+<span id="cb10-5"><a aria-label="5"></a>}</span>
+<span id="cb10-6"><a aria-label="6"></a>p_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.01</span>, <span class="fl">0.99</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
+<span id="cb10-7"><a aria-label="7"></a>cover <span class="ot">&lt;-</span> <span class="fu">sapply</span>(p_grid, coverage)</span>
+<span id="cb10-8"><a aria-label="8"></a><span class="fu">range</span>(cover)</span>
+<span id="cb10-9"><a aria-label="9"></a><span class="co">#&gt; [1] 0.958611 0.994366</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The smallest coverage probability on this grid is 0.959, and the largest is 0.994. The grid is coarse and the coverage probability jumps at the interval endpoints, so the smallest grid value is only an <a href="https://morrison-lab.github.io/mcs/sets.html#def-bound">upper bound</a> for the <a href="#/def-confidence-coefficient">confidence coefficient</a>. The Clopper-Pearson interval is built to have coverage probability at least 0.95 at every <span class="math inline">\(p\)</span>, and here it is above 0.95 at all 99 grid values of <span class="math inline">\(p\)</span>, so it is <a href="#/def-conservative-confidence-interval">conservative</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-confidence-interval-exact" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (Why most intervals are conservative). </span><a href="#/def-confidence-interval" class="quarto-xref">Definition&nbsp;12</a> requires the <a href="#/def-coverage-probability">coverage probability</a> to be at least <span class="math inline">\(1 - \alpha\)</span> at every <span class="math inline">\(\theta\)</span>, which is the same as requiring the <a href="#/def-confidence-coefficient">confidence coefficient</a> to be at least <span class="math inline">\(1 - \alpha\)</span>. The coverage probability can depend on <span class="math inline">\(\theta\)</span>, and the confidence coefficient is its greatest <a href="https://morrison-lab.github.io/mcs/sets.html#def-bound">lower bound</a>, <!-- check-term-links: allow --> which the coverage probability need not attain at any <span class="math inline">\(\theta\)</span>. An <a href="#/def-exact-confidence-interval">exact</a> interval has the same coverage probability at every <span class="math inline">\(\theta\)</span>. <a href="./data.html#def-discrete-var">Discrete</a> data take only countably many values, so they usually allow only a <a href="#/def-conservative-confidence-interval">conservative</a> interval, as <a href="#/exm-conservative-interval" class="quarto-xref">Example&nbsp;7</a> shows. A <a href="#/def-confidence-set">confidence set</a> drops the requirement that the region be an interval.</p>
+<p><span class="proof-title"><em>Remark 5</em> (Why most intervals are conservative). </span><a href="#/def-confidence-interval" class="quarto-xref">Definition&nbsp;12</a> requires the <a href="#/def-coverage-probability">coverage probability</a> to be at least <span class="math inline">\(1 - \alpha\)</span> at every <span class="math inline">\(\theta\)</span>, which is the same as requiring the <a href="#/def-confidence-coefficient">confidence coefficient</a> to be at least <span class="math inline">\(1 - \alpha\)</span>. The coverage probability can depend on <span class="math inline">\(\theta\)</span>, and the confidence coefficient is its greatest <a href="https://morrison-lab.github.io/mcs/sets.html#def-bound">lower bound</a>, <!-- check-term-links: allow --> which the coverage probability need not attain at any <span class="math inline">\(\theta\)</span>. An <a href="#/def-exact-confidence-interval">exact</a> interval has the same coverage probability at every <span class="math inline">\(\theta\)</span>. <a href="./data.html#def-discrete-var">Discrete</a> data take only countably many values, so they usually allow only a <a href="#/def-conservative-confidence-interval">conservative</a> interval, as <a href="#/exm-conservative-interval" class="quarto-xref">Example&nbsp;10</a> shows. A <a href="#/def-confidence-set">confidence set</a> drops the requirement that the region be an interval.</p>
 </div>
 </section><section class="slide level2"><div id="def-approximate-ci" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 18 (Approximate confidence interval)</strong></span> An <strong>approximate</strong> <span class="math inline">\(100(1-\alpha)\%\)</span> confidence interval is an interval whose <a href="#/def-coverage-probability">coverage probability</a> is approximately <span class="math inline">\(1 - \alpha\)</span>, for example only in large samples.</p>
 </div>
 </section><section class="slide level2"><div id="exm-confidence-interval-wcgs" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Confidence interval for population mean cholesterol in the WCGS)</strong></span> By the <a href="https://morrison-lab.github.io/pds/limit-theorems.html#sec-clt">central limit theorem</a>, the sample mean <span class="math inline">\(\bar X\)</span> of a large sample has approximately a Gaussian distribution with mean <span class="math inline">\(\mu\)</span> and <a href="./estimation.html#def-SE">standard error</a> <span class="math inline">\(\sigma/\sqrt{n}\)</span>, which we estimate by <span class="math inline">\(s/\sqrt{n}\)</span>. So <span class="math inline">\(\bar x \pm z_{0.975} \, s/\sqrt{n}\)</span>, where <span class="math inline">\(z_{0.975} \approx 1.96\)</span> is the 0.975 quantile of the standard Gaussian distribution, is an <a href="#/def-approximate-ci">approximate</a> 95% confidence interval for <span class="math inline">\(\mu\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 11 (Confidence interval for population mean cholesterol in the WCGS)</strong></span> By the <a href="https://morrison-lab.github.io/pds/limit-theorems.html#sec-clt">central limit theorem</a>, the sample mean <span class="math inline">\(\bar X\)</span> of a large sample has approximately a Gaussian distribution with mean <span class="math inline">\(\mu\)</span> and <a href="./estimation.html#def-SE">standard error</a> <span class="math inline">\(\sigma/\sqrt{n}\)</span>, which we estimate by <span class="math inline">\(s/\sqrt{n}\)</span>. So <span class="math inline">\(\bar x \pm z_{0.975} \, s/\sqrt{n}\)</span>, where <span class="math inline">\(z_{0.975} \approx 1.96\)</span> is the 0.975 quantile of the standard Gaussian distribution, is an <a href="#/def-approximate-ci">approximate</a> 95% confidence interval for <span class="math inline">\(\mu\)</span>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>chol <span class="ot">&lt;-</span> wcgs<span class="sc">$</span>chol[<span class="sc">!</span><span class="fu">is.na</span>(wcgs<span class="sc">$</span>chol)]</span>
-<span id="cb6-2"><a aria-label="2"></a>se_chol <span class="ot">&lt;-</span> <span class="fu">sd</span>(chol) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(chol))</span>
-<span id="cb6-3"><a aria-label="3"></a><span class="fu">mean</span>(chol) <span class="sc">+</span> <span class="fu">c</span>(<span class="at">lower =</span> <span class="sc">-</span><span class="dv">1</span>, <span class="at">upper =</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se_chol</span>
-<span id="cb6-4"><a aria-label="4"></a><span class="co">#&gt;   lower   upper </span></span>
-<span id="cb6-5"><a aria-label="5"></a><span class="co">#&gt; 224.854 227.891</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>chol <span class="ot">&lt;-</span> wcgs<span class="sc">$</span>chol[<span class="sc">!</span><span class="fu">is.na</span>(wcgs<span class="sc">$</span>chol)]</span>
+<span id="cb11-2"><a aria-label="2"></a>se_chol <span class="ot">&lt;-</span> <span class="fu">sd</span>(chol) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(chol))</span>
+<span id="cb11-3"><a aria-label="3"></a><span class="fu">mean</span>(chol) <span class="sc">+</span> <span class="fu">c</span>(<span class="at">lower =</span> <span class="sc">-</span><span class="dv">1</span>, <span class="at">upper =</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> se_chol</span>
+<span id="cb11-4"><a aria-label="4"></a><span class="co">#&gt;   lower   upper </span></span>
+<span id="cb11-5"><a aria-label="5"></a><span class="co">#&gt; 224.854 227.891</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section><section class="slide level2"><div id="def-margin-error" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 19 (Margin of error, radius, half-width)</strong></span> The <strong>margin of error</strong> (or <strong>radius</strong>, or <strong>half-width</strong>) of a <a href="#/def-confidence-interval">confidence interval</a> <span class="math inline">\({\mathopen{}\left[{L\mathopen{}\left(X\right)\mathclose{}}, {U\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}\)</span> is half its width:</p>
 <p><span id="eqn-eaebb742" class="equation-anchor-auto"><span class="math display">\[\text{margin of error} = \frac{{U\mathopen{}\left(X\right)\mathclose{}} - {L\mathopen{}\left(X\right)\mathclose{}}}{2}.\]</span></span></p>
-<p>Source: <span class="citation" data-cites="wikipedia_margin_of_error">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_margin_of_error">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-margin-error" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Margin of error for population mean cholesterol)</strong></span> In <a href="#/exm-confidence-interval-wcgs" class="quarto-xref">Example&nbsp;8</a>, the margin of error is <span class="math inline">\(z_{0.975} \times s/\sqrt{n} \approx\)</span> 1.52 mg/dL.</p>
+<p><span class="theorem-title"><strong>Example 12 (Margin of error for population mean cholesterol)</strong></span> In <a href="#/exm-confidence-interval-wcgs" class="quarto-xref">Example&nbsp;11</a>, the margin of error is <span class="math inline">\(z_{0.975} \times s/\sqrt{n} \approx\)</span> 1.52 mg/dL.</p>
 </div>
 <div class="videos">
 <p>5MinuteAI explains <a href="https://www.youtube.com/watch?v=XdaAhYUqWsg">confidence intervals</a> in five minutes, following the University of Washington’s CSE 312 <span class="citation" data-cites="fiveminuteai_probstat"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</p>
@@ -625,35 +877,35 @@ text-align: center;
 <li>a confidence interval that includes the null value but also includes substantially non-null values represents absence of evidence.</li>
 </ul>
 <p>Conversely, even statistically significant evidence of a non-null value does not mean the value is large enough to matter; that depends on what the estimand is. For example, we might have statistically significant evidence that an exercise program prolongs human lifespans by 20 seconds, but an effect that small would be negligible in practical terms.</p>
-<p><a href="#/fig-CI-interp" class="quarto-xref">Figure&nbsp;1</a> sketches these scenarios.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>ci_scenarios <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb7-2"><a aria-label="2"></a>  <span class="sc">~</span>scenario, <span class="sc">~</span>lower, <span class="sc">~</span>upper,</span>
-<span id="cb7-3"><a aria-label="3"></a>  <span class="st">"not enough data: we know almost nothing"</span>, <span class="fl">0.2</span>, <span class="dv">5</span>,</span>
-<span id="cb7-4"><a aria-label="4"></a>  <span class="st">"absence of evidence"</span>, <span class="fl">0.5</span>, <span class="dv">2</span>,</span>
-<span id="cb7-5"><a aria-label="5"></a>  <span class="st">"</span><span class="sc">\"</span><span class="st">trending toward significance</span><span class="sc">\"</span><span class="st"> (still absence of evidence)"</span>, <span class="fl">0.95</span>, <span class="fl">2.5</span>,</span>
-<span id="cb7-6"><a aria-label="6"></a>  <span class="st">"evidence of absence"</span>, <span class="fl">0.97</span>, <span class="fl">1.03</span>,</span>
-<span id="cb7-7"><a aria-label="7"></a>  <span class="st">"evidence of a negligible effect"</span>, <span class="fl">1.02</span>, <span class="fl">1.1</span>,</span>
-<span id="cb7-8"><a aria-label="8"></a>  <span class="st">"uncertain whether negligible or substantial"</span>, <span class="fl">1.05</span>, <span class="fl">1.8</span>,</span>
-<span id="cb7-9"><a aria-label="9"></a>  <span class="st">"evidence of a substantial effect"</span>, <span class="fl">1.7</span>, <span class="fl">1.8</span>,</span>
-<span id="cb7-10"><a aria-label="10"></a>  <span class="st">"substantial, but imprecise"</span>, <span class="fl">1.5</span>, <span class="dv">4</span></span>
-<span id="cb7-11"><a aria-label="11"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb7-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">scenario =</span> <span class="fu">factor</span>(scenario, <span class="at">levels =</span> <span class="fu">rev</span>(scenario)))</span>
-<span id="cb7-13"><a aria-label="13"></a></span>
-<span id="cb7-14"><a aria-label="14"></a>ci_scenarios <span class="sc">|&gt;</span></span>
-<span id="cb7-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb7-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> scenario, <span class="at">xmin =</span> lower, <span class="at">xmax =</span> upper) <span class="sc">+</span></span>
-<span id="cb7-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_errorbarh</span>(<span class="at">height =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
-<span id="cb7-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
-<span id="cb7-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
-<span id="cb7-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Ratio estimand (log scale); null value = 1"</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="#/fig-CI-interp" class="quarto-xref">Figure&nbsp;6</a> sketches these scenarios.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>ci_scenarios <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb12-2"><a aria-label="2"></a>  <span class="sc">~</span>scenario, <span class="sc">~</span>lower, <span class="sc">~</span>upper,</span>
+<span id="cb12-3"><a aria-label="3"></a>  <span class="st">"not enough data: we know almost nothing"</span>, <span class="fl">0.2</span>, <span class="dv">5</span>,</span>
+<span id="cb12-4"><a aria-label="4"></a>  <span class="st">"absence of evidence"</span>, <span class="fl">0.5</span>, <span class="dv">2</span>,</span>
+<span id="cb12-5"><a aria-label="5"></a>  <span class="st">"</span><span class="sc">\"</span><span class="st">trending toward significance</span><span class="sc">\"</span><span class="st"> (still absence of evidence)"</span>, <span class="fl">0.95</span>, <span class="fl">2.5</span>,</span>
+<span id="cb12-6"><a aria-label="6"></a>  <span class="st">"evidence of absence"</span>, <span class="fl">0.97</span>, <span class="fl">1.03</span>,</span>
+<span id="cb12-7"><a aria-label="7"></a>  <span class="st">"evidence of a negligible effect"</span>, <span class="fl">1.02</span>, <span class="fl">1.1</span>,</span>
+<span id="cb12-8"><a aria-label="8"></a>  <span class="st">"uncertain whether negligible or substantial"</span>, <span class="fl">1.05</span>, <span class="fl">1.8</span>,</span>
+<span id="cb12-9"><a aria-label="9"></a>  <span class="st">"evidence of a substantial effect"</span>, <span class="fl">1.7</span>, <span class="fl">1.8</span>,</span>
+<span id="cb12-10"><a aria-label="10"></a>  <span class="st">"substantial, but imprecise"</span>, <span class="fl">1.5</span>, <span class="dv">4</span></span>
+<span id="cb12-11"><a aria-label="11"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb12-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">scenario =</span> <span class="fu">factor</span>(scenario, <span class="at">levels =</span> <span class="fu">rev</span>(scenario)))</span>
+<span id="cb12-13"><a aria-label="13"></a></span>
+<span id="cb12-14"><a aria-label="14"></a>ci_scenarios <span class="sc">|&gt;</span></span>
+<span id="cb12-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb12-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> scenario, <span class="at">xmin =</span> lower, <span class="at">xmax =</span> upper) <span class="sc">+</span></span>
+<span id="cb12-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_errorbarh</span>(<span class="at">height =</span> <span class="fl">0.3</span>) <span class="sc">+</span></span>
+<span id="cb12-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb12-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_log10</span>() <span class="sc">+</span></span>
+<span id="cb12-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Ratio estimand (log scale); null value = 1"</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-CI-interp" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-CI-interp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Interpretations of hypothetical 95% confidence intervals for a ratio (such as an odds ratio), relative to the null value 1 (dashed line). Adapted from a whiteboard sketch made in office hours.
+Figure&nbsp;6: Interpretations of hypothetical 95% confidence intervals for a ratio (such as an odds ratio), relative to the null value 1 (dashed line). Adapted from a whiteboard sketch made in office hours.
 </figcaption><div aria-describedby="fig-CI-interp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="inference_files/figure-html/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Interpretations of hypothetical 95% confidence intervals for a ratio (such as an odds ratio), relative to the null value 1 (dashed line). Adapted from a whiteboard sketch made in office hours."><img data-src="inference_files/figure-html/unnamed-chunk-7-1.png" width="768"></a></p>
+<figure><p><a href="inference_files/figure-html/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Interpretations of hypothetical 95% confidence intervals for a ratio (such as an odds ratio), relative to the null value 1 (dashed line). Adapted from a whiteboard sketch made in office hours."><img data-src="inference_files/figure-html/unnamed-chunk-12-1.png" width="768"></a></p>
 </figure>
 </div>
 </div>
@@ -661,7 +913,7 @@ Figure&nbsp;1: Interpretations of hypothetical 95% confidence intervals for a ra
 </div>
 </figure>
 </div>
-<aside class="notes"><p>See also <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[16, Sec. 3.7]</a></span>.</p>
+<aside class="notes"><p>See also <span class="citation" data-cites="vittinghoff2e"><a href="#/references" role="doc-biblioref" onclick="">[17, Sec. 3.7]</a></span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -740,13 +992,18 @@ Figure&nbsp;1: Interpretations of hypothetical 95% confidence intervals for a ra
 <div class="csl-right-inline">Wikipedia contributors, <span>“Student’s t-distribution — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Student%27s_t-distribution">https://en.wikipedia.org/wiki/Student%27s_t-distribution</a>
 </div>
 </div>
-<div id="ref-wikipedia_margin_of_error" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_f_distribution" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[15] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“F-distribution — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/F-distribution">https://en.wikipedia.org/wiki/F-distribution</a>
+</div>
+</div>
+<div id="ref-wikipedia_margin_of_error" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[16] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Margin of error — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Margin_of_error">https://en.wikipedia.org/wiki/Margin_of_error</a>
 </div>
 </div>
 <div id="ref-vittinghoff2e" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[16] </div>
+<div class="csl-left-margin">[17] </div>
 <div class="csl-right-inline">E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, <em>Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models</em>, 2nd ed. Springer, 2012. doi: <a href="https://doi.org/10.1007/978-1-4614-1353-0">10.1007/978-1-4614-1353-0</a>.</div>
 </div>
 </div>

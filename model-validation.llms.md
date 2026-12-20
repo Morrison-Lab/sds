@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-20 00:35:12 (PST)
+Last modified: 2026-12-20 00:51:11 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -100,14 +100,14 @@ Last modified: 2026-12-20 00:35:12 (PST)
 
 > **NOTE:**
 >
-> **Definition 7 (Objective function)** An **objective function** $\mathcal{J}$ is a rule that gives each member $h$ of a [model family](#def-model-family) $\mathcal{H}$ a number computed from a [data set](#def-data-set) $\mathcal{D}$, where a smaller number means a better fit to the data:
+> **Definition 7 (Objective function)** An **objective function** $\mathcal{J}$ is a rule that gives each member $m$ of a [model family](#def-model-family) $\mathcal{H}$ a number computed from a [data set](#def-data-set) $\mathcal{D}$, where a smaller number means a better fit to the data:
 >
-> $$h\mapsto {\mathcal{J}\mathopen{}\left(h; \mathcal{D}\right)\mathclose{}}, \quad h\in \mathcal{H}.
+> $$m\mapsto {\mathcal{J}\mathopen{}\left(m; \mathcal{D}\right)\mathclose{}}, \quad m\in \mathcal{H}.
 > \tag{5}$$
 
 > **NOTE:**
 >
-> **Example 4 (Residual sum of squares)** For the polynomials $h$ in [Example 3](#exm-model-family), the [residual sum of squares](correlation-regression.llms.md#def-rss) is an [objective function](#def-objective-function) $\mathcal{J}$: it gives each polynomial the sum over the observations of its squared difference from the observed outcome.
+> **Example 4 (Residual sum of squares)** For the polynomials $m$ in [Example 3](#exm-model-family), the [residual sum of squares](correlation-regression.llms.md#def-rss) is an [objective function](#def-objective-function) $\mathcal{J}$: it gives each polynomial the sum over the observations of its squared difference from the observed outcome.
 
 > **NOTE:**
 >
@@ -183,17 +183,17 @@ Last modified: 2026-12-20 00:35:12 (PST)
 
 > **NOTE:**
 >
-> **Definition 13 (Fitted model)** A **fitted model** $\hat{h}$ is a member of a [model family](#def-model-family) $\mathcal{H}$ that has been chosen to describe a [data set](#def-data-set) $\mathcal{D}$.
+> **Definition 13 (Fitted model)** A **fitted model** $\hat{m}$ is a member of a [model family](#def-model-family) $\mathcal{H}$ that has been chosen to describe a [data set](#def-data-set) $\mathcal{D}$.
 
 > **NOTE:**
 >
-> **Example 11 (A fitted line)** A line chosen to describe the weights and fuel economies of the cars in the `mtcars` [data set](#def-data-set) $\mathcal{D}$ is a [fitted model](#def-fitted-model) $\hat{h}$.
+> **Example 11 (A fitted line)** A line chosen to describe the weights and fuel economies of the cars in the `mtcars` [data set](#def-data-set) $\mathcal{D}$ is a [fitted model](#def-fitted-model) $\hat{m}$.
 
 > **NOTE:**
 >
 > **Definition 14 (Prediction rule )**  
 >
-> A **prediction rule** is a [fitted model](#def-fitted-model) $\hat{h}$ that is used to [predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) at a new [covariate](#def-covariate) value $x$. Its [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) is $\hat{h}\mathopen{}\left(x\right)\mathclose{}$.
+> A **prediction rule** is a [fitted model](#def-fitted-model) $\hat{m}$ that is used to [predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) at a new [covariate](#def-covariate) value $x$. Its [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) is $\hat{m}\mathopen{}\left(x\right)\mathclose{}$.
 >
 > In words, the prediction rule takes a new covariate value and returns the fitted model’s value there.
 
@@ -203,11 +203,11 @@ Last modified: 2026-12-20 00:35:12 (PST)
 
 > **NOTE:**
 >
-> **Definition 15 (Fitting procedure)** A **fitting procedure** $g$ is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) that, given any [data set](#def-data-set) $\mathcal{D}$, produces the [fitted model](#def-fitted-model) $\hat{h}= {g\mathopen{}\left(\mathcal{D}\right)\mathclose{}}$:
+> **Definition 15 (Fitting procedure)** A **fitting procedure** $g$ is a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) that, given any [data set](#def-data-set) $\mathcal{D}$, produces the [fitted model](#def-fitted-model) $\hat{m}= {g\mathopen{}\left(\mathcal{D}\right)\mathclose{}}$:
 >
 > $$\mathcal{D}
 > \mapsto
-> \hat{h}
+> \hat{m}
 > = {g\mathopen{}\left(\mathcal{D}\right)\mathclose{}}.
 > \tag{8}$$
 >
@@ -583,19 +583,19 @@ Last modified: 2026-12-20 00:35:12 (PST)
 
 > **NOTE:**
 >
-> **Example 22 (A normal distribution model with a mean function)** Let $h$ be a [mean-function model](#def-model-family) (a line, for instance) and $\sigma^2> 0$ a variance. The distribution model $P$ that gives each covariate value $x$ the [normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with mean ${h\mathopen{}\left(x\right)\mathclose{}}$ and variance $\sigma^2$ is
+> **Example 22 (A normal distribution model with a mean function)** Let $m$ be a [mean-function model](#def-model-family) (a line, for instance) and $\sigma^2> 0$ a variance. The distribution model $P$ that gives each covariate value $x$ the [normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with mean ${m\mathopen{}\left(x\right)\mathclose{}}$ and variance $\sigma^2$ is
 >
 > $$Y\mid X= x
-> \sim {\operatorname{N}\mathopen{}\left({h\mathopen{}\left(x\right)\mathclose{}}, \sigma^2\right)\mathclose{}}.
+> \sim {\operatorname{N}\mathopen{}\left({m\mathopen{}\left(x\right)\mathclose{}}, \sigma^2\right)\mathclose{}}.
 > \tag{24}$$
 >
 > The mean parameter of a normal distribution is its mean, so [Equation 27](#eq-distribution-model-mean-function) gives
 >
 > $${\mu_{P}\mathopen{}\left(x\right)\mathclose{}}
-> = {h\mathopen{}\left(x\right)\mathclose{}}.
+> = {m\mathopen{}\left(x\right)\mathclose{}}.
 > \tag{25}$$
 >
-> The mean function $h$ is the component of $P$ that says where the outcome is centered, and $\sigma^2$ is the component that says how far it spreads.
+> The mean function $m$ is the component of $P$ that says where the outcome is centered, and $\sigma^2$ is the component that says how far it spreads.
 
 > **NOTE:**
 >
@@ -606,7 +606,7 @@ Last modified: 2026-12-20 00:35:12 (PST)
 
 > **NOTE:**
 >
-> **Example 23 (Normal distribution models with polynomial mean functions)** The normal distribution models of [Example 25](#exm-distribution-model) whose mean function $h$ is a polynomial of degree at most $d$, with any variance $\sigma^2> 0$, form a [distribution model family](#def-distribution-model-family) $\mathcal{P}$. By [Equation 29](#eq-normal-distribution-model-mean-function), the set of mean functions in [Equation 30](#eq-distribution-model-family-mean-functions) is the set of polynomials of degree at most $d$ of [Example 3](#exm-model-family).
+> **Example 23 (Normal distribution models with polynomial mean functions)** The normal distribution models of [Example 25](#exm-distribution-model) whose mean function $m$ is a polynomial of degree at most $d$, with any variance $\sigma^2> 0$, form a [distribution model family](#def-distribution-model-family) $\mathcal{P}$. By [Equation 29](#eq-normal-distribution-model-mean-function), the set of mean functions in [Equation 30](#eq-distribution-model-family-mean-functions) is the set of polynomials of degree at most $d$ of [Example 3](#exm-model-family).
 
 > **NOTE:**
 >
@@ -626,19 +626,19 @@ Last modified: 2026-12-20 00:35:12 (PST)
 
 > **NOTE:**
 >
-> **Example 25 (A normal distribution model with a mean function)** Let $h$ be a [mean-function model](#def-model-family) (a line, for instance) and $\sigma^2> 0$ a variance. The distribution model $P$ that gives each covariate value $x$ the [normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with mean ${h\mathopen{}\left(x\right)\mathclose{}}$ and variance $\sigma^2$ is
+> **Example 25 (A normal distribution model with a mean function)** Let $m$ be a [mean-function model](#def-model-family) (a line, for instance) and $\sigma^2> 0$ a variance. The distribution model $P$ that gives each covariate value $x$ the [normal distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with mean ${m\mathopen{}\left(x\right)\mathclose{}}$ and variance $\sigma^2$ is
 >
 > $$Y\mid X= x
-> \sim {\operatorname{N}\mathopen{}\left({h\mathopen{}\left(x\right)\mathclose{}}, \sigma^2\right)\mathclose{}}.
+> \sim {\operatorname{N}\mathopen{}\left({m\mathopen{}\left(x\right)\mathclose{}}, \sigma^2\right)\mathclose{}}.
 > \tag{28}$$
 >
 > The mean parameter of a normal distribution is its mean, so [Equation 27](#eq-distribution-model-mean-function) gives
 >
 > $${\mu_{P}\mathopen{}\left(x\right)\mathclose{}}
-> = {h\mathopen{}\left(x\right)\mathclose{}}.
+> = {m\mathopen{}\left(x\right)\mathclose{}}.
 > \tag{29}$$
 >
-> The mean function $h$ is the component of $P$ that says where the outcome is centered, and $\sigma^2$ is the component that says how far it spreads.
+> The mean function $m$ is the component of $P$ that says where the outcome is centered, and $\sigma^2$ is the component that says how far it spreads.
 
 > **NOTE:**
 >
@@ -649,7 +649,7 @@ Last modified: 2026-12-20 00:35:12 (PST)
 
 > **NOTE:**
 >
-> **Example 26 (Normal distribution models with polynomial mean functions)** The normal distribution models of [Example 25](#exm-distribution-model) whose mean function $h$ is a polynomial of degree at most $d$, with any variance $\sigma^2> 0$, form a [distribution model family](#def-distribution-model-family) $\mathcal{P}$. By [Equation 29](#eq-normal-distribution-model-mean-function), the set of mean functions in [Equation 30](#eq-distribution-model-family-mean-functions) is the set of polynomials of degree at most $d$ of [Example 3](#exm-model-family).
+> **Example 26 (Normal distribution models with polynomial mean functions)** The normal distribution models of [Example 25](#exm-distribution-model) whose mean function $m$ is a polynomial of degree at most $d$, with any variance $\sigma^2> 0$, form a [distribution model family](#def-distribution-model-family) $\mathcal{P}$. By [Equation 29](#eq-normal-distribution-model-mean-function), the set of mean functions in [Equation 30](#eq-distribution-model-family-mean-functions) is the set of polynomials of degree at most $d$ of [Example 3](#exm-model-family).
 
 > **NOTE:**
 >
@@ -1505,10 +1505,10 @@ Last modified: 2026-12-20 00:35:12 (PST)
 > **Definition 41 (Bias–variance trade-off)** Let $g_{1}, \ldots, g_{L}$ be [fitting procedures](#def-fitting-procedure), each [at least as flexible](#def-flexibility) as the one before, and let $\mathcal{T}$ be a random [training set](#def-training-set). At a covariate value $x$, with $\mu$ the [mean function](#def-mean-function), there is a **[bias](https://en.wiktionary.org/wiki/bias)–[variance](https://en.wiktionary.org/wiki/variance) [trade-off](https://en.wiktionary.org/wiki/trade-off)** among them when, from each procedure to the next, the squared [bias](#def-prediction-bias) of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) does not rise and its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) does not fall:
 >
 > $$\begin{aligned}
-> {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left({{\hat{y}_{l+ 1}}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2} &\le {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left({{\hat{y}_{l}}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2},
+> {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left({{\hat{y}_{\mathcal{M}+ 1}}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2} &\le {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left({{\hat{y}_{\mathcal{M}}}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}}^{2},
 > \\
-> {\operatorname{Var}\mathopen{}\left({{\hat{y}_{l+ 1}}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}} &\ge {\operatorname{Var}\mathopen{}\left({{\hat{y}_{l}}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}},
-> \qquad l= 1, \ldots, L- 1.
+> {\operatorname{Var}\mathopen{}\left({{\hat{y}_{\mathcal{M}+ 1}}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}} &\ge {\operatorname{Var}\mathopen{}\left({{\hat{y}_{\mathcal{M}}}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}},
+> \qquad \mathcal{M}= 1, \ldots, L- 1.
 > \end{aligned}
 > \tag{48}$$
 >
@@ -1516,7 +1516,7 @@ Last modified: 2026-12-20 00:35:12 (PST)
 
 > **NOTE:**
 >
-> *Remark 20* (Overfitting and the trade-off). By [Theorem 6](#thm-epe-decomposition), ${\operatorname{EPE}^{g_{l}}_{n}\mathopen{}\left(x\right)\mathclose{}}$ is the squared bias plus the variance plus $\sigma^2$. Under a [bias–variance trade-off](#def-bias-variance-tradeoff) among ${\hat{y}_{1}}, \ldots, {\hat{y}_{L}}$, moving from ${\hat{y}_{l}}$ to ${\hat{y}_{l+ 1}}$ lowers the expected squared prediction error at $x$ when the squared bias falls by more than the variance rises, and raises it otherwise. The smallest of ${\operatorname{EPE}^{g_{1}}_{n}\mathopen{}\left(x\right)\mathclose{}}, \ldots, {\operatorname{EPE}^{g_{L}}_{n}\mathopen{}\left(x\right)\mathclose{}}$ is often at some $g_{l}$ with $1 < l< L$ [\[7, Sec. 2.2.2\]](#ref-james2021islr2e), but not always: if the mean function $\mu$ is among the functions that candidate $1$ can fit, the squared bias of ${\hat{y}_{1}}$ can be zero, and then no more flexible ${\hat{y}_{l}}$ has a smaller squared bias and, under the trade-off, none has a smaller variance, so none has a smaller expected squared prediction error. Past the candidate with the smallest expected squared prediction error, the more flexible candidates have lowered their squared bias by less than they have raised their variance, and their fitted models tend to [overfit](#def-overfitting): they fit their training sets more closely than the fitted model of the candidate with the smallest expected squared prediction error but predict new observations worse.
+> *Remark 20* (Overfitting and the trade-off). By [Theorem 6](#thm-epe-decomposition), ${\operatorname{EPE}^{g_{\mathcal{M}}}_{n}\mathopen{}\left(x\right)\mathclose{}}$ is the squared bias plus the variance plus $\sigma^2$. Under a [bias–variance trade-off](#def-bias-variance-tradeoff) among ${\hat{y}_{1}}, \ldots, {\hat{y}_{L}}$, moving from ${\hat{y}_{\mathcal{M}}}$ to ${\hat{y}_{\mathcal{M}+ 1}}$ lowers the expected squared prediction error at $x$ when the squared bias falls by more than the variance rises, and raises it otherwise. The smallest of ${\operatorname{EPE}^{g_{1}}_{n}\mathopen{}\left(x\right)\mathclose{}}, \ldots, {\operatorname{EPE}^{g_{L}}_{n}\mathopen{}\left(x\right)\mathclose{}}$ is often at some $g_{\mathcal{M}}$ with $1 < \mathcal{M}< L$ [\[7, Sec. 2.2.2\]](#ref-james2021islr2e), but not always: if the mean function $\mu$ is among the functions that candidate $1$ can fit, the squared bias of ${\hat{y}_{1}}$ can be zero, and then no more flexible ${\hat{y}_{\mathcal{M}}}$ has a smaller squared bias and, under the trade-off, none has a smaller variance, so none has a smaller expected squared prediction error. Past the candidate with the smallest expected squared prediction error, the more flexible candidates have lowered their squared bias by less than they have raised their variance, and their fitted models tend to [overfit](#def-overfitting): they fit their training sets more closely than the fitted model of the candidate with the smallest expected squared prediction error but predict new observations worse.
 
 > **NOTE:**
 >
@@ -1731,15 +1731,15 @@ Last modified: 2026-12-20 00:35:12 (PST)
 
 > **NOTE:**
 >
-> **Definition 46 (Validation choice)** Given candidate [fitting procedures](#def-fitting-procedure) $g_{1}, \ldots, g_{L}$, the **validation choice** $\hat{l}$ is the index of the candidate whose [fitted model](#def-fitted-model), fitted to the training set $\mathcal{T}$, has the smallest [validation error](#def-validation-error):
+> **Definition 46 (Validation choice)** Given candidate [fitting procedures](#def-fitting-procedure) $g_{1}, \ldots, g_{L}$, the **validation choice** $\hat{\mathcal{M}}$ is the index of the candidate whose [fitted model](#def-fitted-model), fitted to the training set $\mathcal{T}$, has the smallest [validation error](#def-validation-error):
 >
-> $$\hat{l} \stackrel{\text{def}}{=}\arg \min_{l} \frac{1}{\mathopen{}\left|I_{\text{val}}\right|\mathclose{}}\sum_{i\in I_{\text{val}}}
-> {L\mathopen{}\left(y_{i}, {{\hat{y}_{l}}\mathopen{}\left(x_{i}\right)\mathclose{}}\right)\mathclose{}}.
+> $$\hat{\mathcal{M}} \stackrel{\text{def}}{=}\arg \min_{\mathcal{M}} \frac{1}{\mathopen{}\left|I_{\text{val}}\right|\mathclose{}}\sum_{i\in I_{\text{val}}}
+> {L\mathopen{}\left(y_{i}, {{\hat{y}_{\mathcal{M}}}\mathopen{}\left(x_{i}\right)\mathclose{}}\right)\mathclose{}}.
 > \tag{52}$$
 
 > **NOTE:**
 >
-> **Definition 47 (Test set)** The **test set** of a [training/validation/test split](#def-data-splits) is the [held-out set](#def-held-out-set) of observations indexed by $I_{\text{test}}$, on which the [fitted model](#def-fitted-model) ${\hat{y}_{\hat{l}}}$ that the [validation choice](#def-validation-choice) picks is scored:
+> **Definition 47 (Test set)** The **test set** of a [training/validation/test split](#def-data-splits) is the [held-out set](#def-held-out-set) of observations indexed by $I_{\text{test}}$, on which the [fitted model](#def-fitted-model) ${\hat{y}_{\hat{\mathcal{M}}}}$ that the [validation choice](#def-validation-choice) picks is scored:
 >
 > $$\mathopen{}\left((x_{i}, y_{i})\right)\mathclose{}_{i\in I_{\text{test}}}.
 > \tag{53}$$
@@ -2550,10 +2550,10 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 >   mtcars_loocv$degree[which.min(mtcars_loocv$formula)]
 > c(max_difference = loocv_max_diff, best_degree = mtcars_best_loocv)
 > #> max_difference    best_degree 
-> #>    1.06581e-14    2.00000e+00
+> #>    8.88178e-15    2.00000e+00
 > ```
 >
-> The two columns differ by at most 1.1e-14, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
+> The two columns differ by at most 8.9e-15, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
 
 > **NOTE:**
 >
@@ -2571,10 +2571,10 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> **Definition 58 (Cross-validation choice procedure)** Given candidate [fitting procedures](#def-fitting-procedure) $g_{1}, \ldots, g_{L}$, the **cross-validation choice procedure** $g^{\text{CV}}$ is the fitting procedure that, applied to a [training set](#def-training-set) $\mathcal{T}$, divides $\mathcal{T}$ into $k$ [folds](#def-folds), computes each candidate’s [cross-validation estimate](#def-cv-estimate-indexed) on $\mathcal{T}$ with those folds, and applies to $\mathcal{T}$ the candidate with the smallest estimate, taking the smallest $l$ if several tie:
+> **Definition 58 (Cross-validation choice procedure)** Given candidate [fitting procedures](#def-fitting-procedure) $g_{1}, \ldots, g_{L}$, the **cross-validation choice procedure** $g^{\text{CV}}$ is the fitting procedure that, applied to a [training set](#def-training-set) $\mathcal{T}$, divides $\mathcal{T}$ into $k$ [folds](#def-folds), computes each candidate’s [cross-validation estimate](#def-cv-estimate-indexed) on $\mathcal{T}$ with those folds, and applies to $\mathcal{T}$ the candidate with the smallest estimate, taking the smallest $\mathcal{M}$ if several tie:
 >
 > $${g^{\text{CV}}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \stackrel{\text{def}}{=}
-> {\hat{y}_{\min \arg \min_{l} {\widehat{\operatorname{Err}}^{g_{l}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}}}.
+> {\hat{y}_{\min \arg \min_{\mathcal{M}} {\widehat{\operatorname{Err}}^{g_{\mathcal{M}}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}}}.
 > \tag{63}$$
 
 > **NOTE:**
@@ -2643,9 +2643,9 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> **Definition 63 (One-standard-error rule)** Let $g_{1}, \ldots, g_{L}$ be candidate [fitting procedures](#def-fitting-procedure), each [at least as flexible](#def-flexibility) as the one before, cross-validated on a training set $\mathcal{T}$ with the same folds, and let $g_{l^*}$ be the one with the smallest [cross-validation estimate](#def-cv-estimate-indexed). The **one-standard-error rule** chooses the smallest $l$ whose estimate is within one [fold-based standard error](#def-cv-se-indexed) of the smallest:
+> **Definition 63 (One-standard-error rule)** Let $g_{1}, \ldots, g_{L}$ be candidate [fitting procedures](#def-fitting-procedure), each [at least as flexible](#def-flexibility) as the one before, cross-validated on a training set $\mathcal{T}$ with the same folds, and let $g_{\mathcal{M}^*}$ be the one with the smallest [cross-validation estimate](#def-cv-estimate-indexed). The **one-standard-error rule** chooses the smallest $\mathcal{M}$ whose estimate is within one [fold-based standard error](#def-cv-se-indexed) of the smallest:
 >
-> $${\widehat{\operatorname{Err}}^{g_{l}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \le {\widehat{\operatorname{Err}}^{g_{l^*}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} + {\operatorname{SE}^{g_{l^*}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}.
+> $${\widehat{\operatorname{Err}}^{g_{\mathcal{M}}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \le {\widehat{\operatorname{Err}}^{g_{\mathcal{M}^*}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} + {\operatorname{SE}^{g_{\mathcal{M}^*}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}.
 > \tag{68}$$
 >
 > Source: [\[5, Sec. 7.10.1\]](#ref-hastie2009elements), [\[7, Sec. 6.1.3\]](#ref-james2021islr2e).

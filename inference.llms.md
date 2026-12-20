@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-20 00:35:12 (PST)
+Last modified: 2026-12-20 00:51:11 (PST)
 
 # 1 Inference
 
@@ -135,35 +135,186 @@ There are two predominant paradigms for statistical inference:
 
 # 3 Reference distributions
 
-The tests on this page compare a test statistic with one of three families of distributions, each built from independent standard Gaussian random variables. Here, “independent” means mutually [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+The tests on this page compare a test statistic with one of three families of [distributions](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). Each family is defined by its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf). A [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) after each definition builds the family from [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal).
 
 > **NOTE:**
 >
-> **Definition 9 (Chi-square distribution)** Let $Z_1, \ldots, Z_k$ be independent random variables, each with the standard Gaussian distribution. The distribution of $\sum_{j=1}^{k} Z_j^2$ is the **chi-square distribution with** $k$ degrees of freedom, written $\chi^2_k$.
+> **Definition 9 (Chi-square distribution)** Let $\operatorname{df}\in {\mathbb{Z}_{> 0}}$. A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ has the **chi-square distribution with** $\operatorname{df}$ degrees of freedom, written $X\sim \chi^{2}_{\operatorname{df}}$, if $X$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
+>
+> $${\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}\begin{cases}
+> \frac{1}{2^{\operatorname{df}/2} \Gamma(\operatorname{df}/2)} \, x^{\operatorname{df}/2 - 1} \text{e}^{-x/2}, & x> 0 \\
+> 0, & x\le 0
+> \end{cases}
+> \tag{1}$$
+>
+> where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function).
 >
 > Source: Wikipedia contributors [\[13\]](#ref-wikipedia_chi_squared_distribution).
 
 > **NOTE:**
 >
-> **Example 4 (The 0.95 quantile of** $\chi^2_1$) By [Definition 9](#def-chi-square-dist), a $\chi^2_1$ random variable is $Z^2$ for a standard Gaussian $Z$. So $\Pr(Z^2 \le c) = \Pr(-\sqrt{c} \le Z \le \sqrt{c})$, and the 0.95 quantile of $\chi^2_1$ is the square of the 0.975 quantile of the standard Gaussian distribution:
+> **Example 4 (Chi-square densities for several degrees of freedom)** [Figure 1](#fig-chi-square-densities) plots the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in [Equation 1](#eq-chi-square-density) for $\operatorname{df}= 1, 2, 4, 8$. For $\operatorname{df}\le 2$, the density decreases on $(0, \infty)$, so its values are largest near $0$. For $\operatorname{df}\ge 3$, it is largest at $x= \operatorname{df}- 2$, so its peak moves right as $\operatorname{df}$ grows.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > df_values <- c(1, 2, 4, 8)
+> > x_grid <- seq(0.05, 15, length.out = 300)
+> > y_window <- c(0, 0.6)
+> >
+> > df_table <- tibble::tibble(`degrees of freedom` = df_values)
+> > x_table <- tibble::tibble(x = x_grid)
+> >
+> > chi_square_curves <- df_table |>
+> >   dplyr::cross_join(x_table) |>
+> >   dplyr::mutate(
+> >     density = dchisq(x, df = `degrees of freedom`),
+> >     `degrees of freedom` = factor(`degrees of freedom`)
+> >   )
+> >
+> > chi_square_curves |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = x,
+> >     y = density,
+> >     col = `degrees of freedom`
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::coord_cartesian(ylim = y_window) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Line graph of four chi-square densities against x from 0 to 15. The densities for 1 and 2 degrees of freedom decrease from their largest values near 0. The densities for 4 and 8 degrees of freedom rise to a peak, at x = 2 and x = 6, and then fall, and the density for 8 degrees of freedom is the most spread out.](inference_files/figure-html/unnamed-chunk-2-1.png)](inference_files/figure-html/unnamed-chunk-2-1.png "Figure 1: Densities of the chi-square distribution with 1, 2, 4, and 8 degrees of freedom ")
+> >
+> > Figure 1: [Densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the [chi-square distribution](#def-chi-square-dist) with 1, 2, 4, and 8 degrees of freedom
+
+> **NOTE:**
+>
+> **Theorem 1 (A sum of squared standard Gaussians has a chi-square distribution)** Let $Z_1, \ldots, Z_{\operatorname{df}}$ be [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), each with the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal). Then the sum of their squares has the [chi-square distribution](#def-chi-square-dist) with $\operatorname{df}$ degrees of freedom:
+>
+> $$Z_1^2 + \cdots + Z_{\operatorname{df}}^2 \sim \chi^{2}_{\operatorname{df}}
+> \tag{2}$$
+>
+> Source: Wikipedia contributors [\[13\]](#ref-wikipedia_chi_squared_distribution).
+
+> **NOTE:**
+>
+> **Example 5 (The 0.95 quantile of** $\chi^{2}_{1}$) By [Theorem 1](#thm-chi-square-sum-squares), $Z^2$ is a $\chi^{2}_{1}$ [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) for a [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) $Z$. For every $x\ge 0$, the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that $Z^2$ is at most $x$ is the event that $Z$ lies between $-\sqrt{x}$ and $\sqrt{x}$:
+>
+> $${\Pr\mathopen{}\left(Z^2 \le x\right)\mathclose{}} = {\Pr\mathopen{}\left(Z\in \mathopen{}\left[-\sqrt{x}, \sqrt{x}\right]\mathclose{}\right)\mathclose{}}
+> \tag{3}$$
+>
+> So the 0.95 quantile of $\chi^{2}_{1}$ is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal), as [Figure 2](#fig-chi-square-quantile) shows:
 >
 > ``` downlit
 > c(chisq = qchisq(0.95, df = 1), gaussian_squared = qnorm(0.975)^2)
 > #>            chisq gaussian_squared 
 > #>          3.84146          3.84146
 > ```
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > chisq_quantile <- qchisq(0.95, df = 1)
+> > x_grid <- seq(0.02, 8, length.out = 300)
+> > y_window <- c(0, 1)
+> > chisq_density <- dchisq(x_grid, df = 1)
+> >
+> > chisq_curve <- tibble::tibble(
+> >   x = x_grid,
+> >   density = chisq_density
+> > )
+> >
+> > chisq_curve |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = x, y = density) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_vline(xintercept = chisq_quantile, linetype = "dashed") +
+> >   ggplot2::coord_cartesian(ylim = y_window)
+> > ```
+> >
+> > [![Line graph of the chi-square density with 1 degree of freedom against x from 0 to 8. The density decreases from its largest values near 0. A dashed vertical line marks the 0.95 quantile.](inference_files/figure-html/unnamed-chunk-4-1.png)](inference_files/figure-html/unnamed-chunk-4-1.png "Figure 2: The \chi^{2}_{1} density, with its 0.95 quantile, 3.84, which is also the square of the 0.975 quantile of the standard Gaussian distribution (dashed line)")
+> >
+> > Figure 2: The $\chi^{2}_{1}$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), with its 0.95 quantile, $3.84$, which is also the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) (dashed line)
 
 > **NOTE:**
 >
-> **Definition 10 (t-distribution (Student’s t-distribution))** Let $Z$ have the standard Gaussian distribution, let $V$ have the $\chi^2_k$ distribution ([Definition 9](#def-chi-square-dist)), and let $Z$ and $V$ be independent. The distribution of
+> **Definition 10 (t-distribution (Student’s t-distribution))** Let $\operatorname{df}\in {\mathbb{Z}_{> 0}}$. A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ has the **t-distribution with** $\operatorname{df}$ degrees of freedom (or **Student’s t-distribution**), written $X\sim \operatorname{t}_{\operatorname{df}}$, if $X$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
 >
-> $$\frac{Z}{\sqrt{V/k}}$$
+> $${\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{\Gamma\mathopen{}\left((\operatorname{df}+ 1)/2\right)\mathclose{}}{\sqrt{\operatorname{df}\pi} \, \Gamma(\operatorname{df}/2)}
+> {\mathopen{}\left(1 + \frac{x^2}{\operatorname{df}}\right)\mathclose{}}^{-(\operatorname{df}+ 1)/2}
+> \tag{4}$$
 >
-> is the **t-distribution with** $k$ degrees of freedom (or **Student’s t-distribution**), written $t_k$ [\[14\]](#ref-wikipedia_students_t_distribution).
+> for every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x$, where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function).
+>
+> Source: Wikipedia contributors [\[14\]](#ref-wikipedia_students_t_distribution).
 
 > **NOTE:**
 >
-> **Example 5 (t quantiles approach Gaussian quantiles)** The 0.975 quantile of $t_k$ is larger than the standard Gaussian’s 0.975 quantile, 1.96, and approaches it as $k$ grows:
+> **Example 6 (t densities have heavier tails than the standard Gaussian density)** [Figure 3](#fig-t-densities) plots the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in [Equation 4](#eq-t-density) for $\operatorname{df}= 1, 4, 30$, with the [standard Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) for comparison. Each t density is symmetric about $0$, like the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal), but puts more [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) far from $0$. As $\operatorname{df}$ grows, the t density approaches the Gaussian density.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > df_values <- c(1, 4, 30)
+> > x_grid <- seq(-5, 5, length.out = 401)
+> >
+> > df_table <- tibble::tibble(k = df_values)
+> > x_table <- tibble::tibble(x = x_grid)
+> >
+> > t_curves <- df_table |>
+> >   dplyr::cross_join(x_table) |>
+> >   dplyr::mutate(
+> >     density = dt(x, df = k),
+> >     distribution = paste0("t, ", k, " df")
+> >   )
+> >
+> > gaussian_curve <- x_table |>
+> >   dplyr::mutate(
+> >     density = dnorm(x),
+> >     distribution = "standard Gaussian"
+> >   )
+> >
+> > t_labels <- paste0("t, ", df_values, " df")
+> > curve_levels <- c(t_labels, "standard Gaussian")
+> >
+> > t_curves |>
+> >   dplyr::bind_rows(gaussian_curve) |>
+> >   dplyr::mutate(
+> >     distribution = factor(distribution, levels = curve_levels)
+> >   ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = x,
+> >     y = density,
+> >     col = distribution
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Line graph of four bell-shaped densities against x from -5 to 5, all centered at 0. The t density with 1 degree of freedom has the lowest peak and the highest tails. The t density with 4 degrees of freedom lies between it and the standard Gaussian density, and the t density with 30 degrees of freedom almost coincides with the Gaussian density.](inference_files/figure-html/unnamed-chunk-5-1.png)](inference_files/figure-html/unnamed-chunk-5-1.png "Figure 3: Densities of the t-distribution with 1, 4, and 30 degrees of freedom,  and the standard Gaussian density")
+> >
+> > Figure 3: [Densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the [t-distribution](#def-t-dist) with 1, 4, and 30 degrees of freedom, and the [standard Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal)
+
+> **NOTE:**
+>
+> **Theorem 2 (A standard Gaussian over the root of an independent scaled chi-square has a t-distribution)** Let $Z$ have the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal), let $V$ have the [chi-square distribution](#def-chi-square-dist) with $\operatorname{df}$ degrees of freedom, and let $Z$ and $V$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). Then $Z$ divided by $\sqrt{V/\operatorname{df}}$ has the [t-distribution](#def-t-dist) with $\operatorname{df}$ degrees of freedom:
+>
+> $$\frac{Z}{\sqrt{V/\operatorname{df}}} \sim \operatorname{t}_{\operatorname{df}}
+> \tag{5}$$
+>
+> Source: Wikipedia contributors [\[14\]](#ref-wikipedia_students_t_distribution).
+
+> **NOTE:**
+>
+> **Example 7 (t quantiles approach Gaussian quantiles)** The 0.975 quantile of $t_k$ is larger than the standard Gaussian’s 0.975 quantile, 1.96, and approaches it as $k$ grows:
 >
 > ``` downlit
 > k <- c(4, 9, 29, 99, 2760)
@@ -174,25 +325,116 @@ The tests on this page compare a test statistic with one of three families of di
 
 > **NOTE:**
 >
-> **Definition 11 (F-distribution)** Let $U$ have the $\chi^2_{k_1}$ distribution, let $V$ have the $\chi^2_{k_2}$ distribution, and let $U$ and $V$ be independent. The distribution of
+> **Definition 11 (F-distribution)** Let $\operatorname{df}_1, \operatorname{df}_2 \in {\mathbb{Z}_{> 0}}$. A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ has the **F-distribution with** $\operatorname{df}_1$ and $\operatorname{df}_2$ degrees of freedom, written $X\sim \operatorname{F}_{\operatorname{df}_1, \operatorname{df}_2}$, if $X$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
 >
-> $$\frac{U / k_1}{V / k_2}$$
+> $${\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}\begin{cases}
+> \frac{\Gamma\mathopen{}\left((\operatorname{df}_1 + \operatorname{df}_2)/2\right)\mathclose{}}{\Gamma(\operatorname{df}_1/2) \, \Gamma(\operatorname{df}_2/2)}
+> {\mathopen{}\left(\frac{\operatorname{df}_1}{\operatorname{df}_2}\right)\mathclose{}}^{\operatorname{df}_1/2}
+> x^{\operatorname{df}_1/2 - 1}
+> {\mathopen{}\left(1 + \frac{\operatorname{df}_1 x}{\operatorname{df}_2}\right)\mathclose{}}^{-(\operatorname{df}_1 + \operatorname{df}_2)/2}, & x> 0 \\
+> 0, & x\le 0
+> \end{cases}
+> \tag{6}$$
 >
-> is the **F-distribution with** $k_1$ and $k_2$ degrees of freedom, written $F_{k_1, k_2}$.
+> where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function).
+>
+> Source: Wikipedia contributors [\[15\]](#ref-wikipedia_f_distribution).
 
 > **NOTE:**
 >
-> **Example 6 (A squared t random variable has an F-distribution)** Let $T = Z / \sqrt{V/k}$ as in [Definition 10](#def-t-dist). Then
+> **Example 8 (F densities for several pairs of degrees of freedom)** [Figure 4](#fig-f-densities) plots the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in [Equation 6](#eq-f-density) for three [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) $(\operatorname{df}_1, \operatorname{df}_2)$. With $\operatorname{df}_1 = 1$, the density decreases on $(0, \infty)$, so its values are largest near $0$. As $\operatorname{df}_1$ and $\operatorname{df}_2$ grow, the peak moves toward $1$ and the density concentrates around it.
 >
-> $$T^2 = \frac{Z^2 / 1}{V / k},$$
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > x_grid <- seq(0.02, 4, length.out = 300)
+> > y_window <- c(0, 1.5)
+> >
+> > df_pairs <- dplyr::tribble(
+> >   ~k1, ~k2,
+> >   1, 10,
+> >   5, 10,
+> >   20, 30
+> > )
+> > x_table <- tibble::tibble(x = x_grid)
+> > pair_labels <- paste0(df_pairs$k1, " and ", df_pairs$k2)
+> >
+> > f_curves <- df_pairs |>
+> >   dplyr::cross_join(x_table) |>
+> >   dplyr::mutate(
+> >     density = df(x, df1 = k1, df2 = k2),
+> >     `degrees of freedom` = paste0(k1, " and ", k2),
+> >     `degrees of freedom` = factor(`degrees of freedom`, levels = pair_labels)
+> >   )
+> >
+> > f_curves |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = x,
+> >     y = density,
+> >     col = `degrees of freedom`
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::coord_cartesian(ylim = y_window) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Line graph of three F densities against x from 0 to 4. The density with 1 and 10 degrees of freedom decreases from its largest values near 0. The densities with 5 and 10, and with 20 and 30, degrees of freedom rise to a peak below 1 and then fall, and the one with 20 and 30 degrees of freedom has the highest, narrowest peak.](inference_files/figure-html/unnamed-chunk-7-1.png)](inference_files/figure-html/unnamed-chunk-7-1.png "Figure 4: Densities of the F-distribution for three pairs of degrees of freedom ")
+> >
+> > Figure 4: [Densities](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of the [F-distribution](#def-f-dist) for three pairs of degrees of freedom
+
+> **NOTE:**
 >
-> where $Z^2$ has the $\chi^2_1$ distribution ([Definition 9](#def-chi-square-dist)) and is independent of $V$. So $T^2$ has the $F_{1, k}$ distribution ([Definition 11](#def-f-dist)), and the 0.95 quantile of $F_{1, k}$ is the square of the 0.975 quantile of $t_k$:
+> **Theorem 3 (A ratio of independent scaled chi-squares has an F-distribution)** Let $V_1$ and $V_2$ have [chi-square distributions](#def-chi-square-dist) with $\operatorname{df}_1$ and $\operatorname{df}_2$ degrees of freedom, and let $V_1$ and $V_2$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). Then the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of $V_1 / \operatorname{df}_1$ to $V_2 / \operatorname{df}_2$ has the [F-distribution](#def-f-dist) with $\operatorname{df}_1$ and $\operatorname{df}_2$ degrees of freedom:
+>
+> $$\frac{V_1 / \operatorname{df}_1}{V_2 / \operatorname{df}_2} \sim \operatorname{F}_{\operatorname{df}_1, \operatorname{df}_2}
+> \tag{7}$$
+>
+> Source: Wikipedia contributors [\[15\]](#ref-wikipedia_f_distribution).
+
+> **NOTE:**
+>
+> **Example 9 (A squared t random variable has an F-distribution)** Let $X= Z/ \sqrt{V/\operatorname{df}}$ as in [Theorem 2](#thm-t-ratio). Then
+>
+> $$X^2 = \frac{Z^2 / 1}{V/ \operatorname{df}},
+> \tag{8}$$
+>
+> where, as [Theorem 1](#thm-chi-square-sum-squares) shows, $Z^2$ has the $\chi^{2}_{1}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), and $Z^2$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $V$. So, as [Theorem 3](#thm-f-ratio) shows, $X^2$ has the $\operatorname{F}_{1, \operatorname{df}}$ distribution, and the 0.95 quantile of $\operatorname{F}_{1, \operatorname{df}}$ is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of $\operatorname{t}_{\operatorname{df}}$. For $\operatorname{df}= 9$, [Figure 5](#fig-f-quantile) marks this quantile on the $\operatorname{F}_{1, 9}$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
 >
 > ``` downlit
 > c(f = qf(0.95, df1 = 1, df2 = 9), t_squared = qt(0.975, df = 9)^2)
 > #>         f t_squared 
 > #>   5.11736   5.11736
 > ```
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > f_quantile <- qf(0.95, df1 = 1, df2 = 9)
+> > x_grid <- seq(0.02, 8, length.out = 300)
+> > y_window <- c(0, 1)
+> > f_density <- df(x_grid, df1 = 1, df2 = 9)
+> >
+> > f_curve <- tibble::tibble(
+> >   x = x_grid,
+> >   density = f_density
+> > )
+> >
+> > f_curve |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = x, y = density) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_vline(xintercept = f_quantile, linetype = "dashed") +
+> >   ggplot2::coord_cartesian(ylim = y_window)
+> > ```
+> >
+> > [![Line graph of the F density with 1 and 9 degrees of freedom against x from 0 to 8. The density decreases from its largest values near 0. A dashed vertical line marks the 0.95 quantile.](inference_files/figure-html/unnamed-chunk-9-1.png)](inference_files/figure-html/unnamed-chunk-9-1.png "Figure 5: The \operatorname{F}_{1, 9} density, with its 0.95 quantile, 5.12, which is also the square of the 0.975 quantile of \operatorname{t}_{9} (dashed line)")
+> >
+> > Figure 5: The $\operatorname{F}_{1, 9}$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), with its 0.95 quantile, $5.12$, which is also the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of $\operatorname{t}_{9}$ (dashed line)
 
 # 4 Confidence intervals
 
@@ -238,7 +480,7 @@ The tests on this page compare a test statistic with one of three families of di
 
 > **NOTE:**
 >
-> **Example 7 (A conservative interval for a binomial proportion)** Let $X \sim \text{Bin}(n, p)$ with $n = 20$, and let ${\mathopen{}\left[{L\mathopen{}\left(X\right)\mathclose{}}, {U\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}$ be the Clopper-Pearson 95% interval returned by [`binom.test()`](https://rdrr.io/r/stats/binom.test.html). Its [coverage probability](#def-coverage-probability) at each $p$ is the sum of the binomial [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the values $x$ of $X$ for which ${\mathopen{}\left[{L\mathopen{}\left(x\right)\mathclose{}}, {U\mathopen{}\left(x\right)\mathclose{}}\right]\mathclose{}}$ contains $p$:
+> **Example 10 (A conservative interval for a binomial proportion)** Let $X \sim \text{Bin}(n, p)$ with $n = 20$, and let ${\mathopen{}\left[{L\mathopen{}\left(X\right)\mathclose{}}, {U\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}$ be the Clopper-Pearson 95% interval returned by [`binom.test()`](https://rdrr.io/r/stats/binom.test.html). Its [coverage probability](#def-coverage-probability) at each $p$ is the sum of the binomial [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of the values $x$ of $X$ for which ${\mathopen{}\left[{L\mathopen{}\left(x\right)\mathclose{}}, {U\mathopen{}\left(x\right)\mathclose{}}\right]\mathclose{}}$ contains $p$:
 >
 > ``` downlit
 > n <- 20
@@ -256,7 +498,7 @@ The tests on this page compare a test statistic with one of three families of di
 
 > **NOTE:**
 >
-> *Remark 5* (Why most intervals are conservative). [Definition 12](#def-confidence-interval) requires the [coverage probability](#def-coverage-probability) to be at least $1 - \alpha$ at every $\theta$, which is the same as requiring the [confidence coefficient](#def-confidence-coefficient) to be at least $1 - \alpha$. The coverage probability can depend on $\theta$, and the confidence coefficient is its greatest [lower bound](https://morrison-lab.github.io/mcs/sets.html#def-bound), which the coverage probability need not attain at any $\theta$. An [exact](#def-exact-confidence-interval) interval has the same coverage probability at every $\theta$. [Discrete](data.llms.md#def-discrete-var) data take only countably many values, so they usually allow only a [conservative](#def-conservative-confidence-interval) interval, as [Example 7](#exm-conservative-interval) shows. A [confidence set](#def-confidence-set) drops the requirement that the region be an interval.
+> *Remark 5* (Why most intervals are conservative). [Definition 12](#def-confidence-interval) requires the [coverage probability](#def-coverage-probability) to be at least $1 - \alpha$ at every $\theta$, which is the same as requiring the [confidence coefficient](#def-confidence-coefficient) to be at least $1 - \alpha$. The coverage probability can depend on $\theta$, and the confidence coefficient is its greatest [lower bound](https://morrison-lab.github.io/mcs/sets.html#def-bound), which the coverage probability need not attain at any $\theta$. An [exact](#def-exact-confidence-interval) interval has the same coverage probability at every $\theta$. [Discrete](data.llms.md#def-discrete-var) data take only countably many values, so they usually allow only a [conservative](#def-conservative-confidence-interval) interval, as [Example 10](#exm-conservative-interval) shows. A [confidence set](#def-confidence-set) drops the requirement that the region be an interval.
 
 > **NOTE:**
 >
@@ -264,7 +506,7 @@ The tests on this page compare a test statistic with one of three families of di
 
 > **NOTE:**
 >
-> **Example 8 (Confidence interval for population mean cholesterol in the WCGS)** By the [central limit theorem](https://morrison-lab.github.io/pds/limit-theorems.html#sec-clt), the sample mean $\bar X$ of a large sample has approximately a Gaussian distribution with mean $\mu$ and [standard error](estimation.llms.md#def-SE) $\sigma/\sqrt{n}$, which we estimate by $s/\sqrt{n}$. So $\bar x \pm z_{0.975} \, s/\sqrt{n}$, where $z_{0.975} \approx 1.96$ is the 0.975 quantile of the standard Gaussian distribution, is an [approximate](#def-approximate-ci) 95% confidence interval for $\mu$:
+> **Example 11 (Confidence interval for population mean cholesterol in the WCGS)** By the [central limit theorem](https://morrison-lab.github.io/pds/limit-theorems.html#sec-clt), the sample mean $\bar X$ of a large sample has approximately a Gaussian distribution with mean $\mu$ and [standard error](estimation.llms.md#def-SE) $\sigma/\sqrt{n}$, which we estimate by $s/\sqrt{n}$. So $\bar x \pm z_{0.975} \, s/\sqrt{n}$, where $z_{0.975} \approx 1.96$ is the 0.975 quantile of the standard Gaussian distribution, is an [approximate](#def-approximate-ci) 95% confidence interval for $\mu$:
 >
 > ``` downlit
 > chol <- wcgs$chol[!is.na(wcgs$chol)]
@@ -280,11 +522,11 @@ The tests on this page compare a test statistic with one of three families of di
 >
 > $$\text{margin of error} = \frac{{U\mathopen{}\left(X\right)\mathclose{}} - {L\mathopen{}\left(X\right)\mathclose{}}}{2}.$$
 >
-> Source: Wikipedia contributors [\[15\]](#ref-wikipedia_margin_of_error).
+> Source: Wikipedia contributors [\[16\]](#ref-wikipedia_margin_of_error).
 
 > **NOTE:**
 >
-> **Example 9 (Margin of error for population mean cholesterol)** In [Example 8](#exm-confidence-interval-wcgs), the margin of error is $z_{0.975} \times s/\sqrt{n} \approx$ 1.52 mg/dL.
+> **Example 12 (Margin of error for population mean cholesterol)** In [Example 11](#exm-confidence-interval-wcgs), the margin of error is $z_{0.975} \times s/\sqrt{n} \approx$ 1.52 mg/dL.
 
 > **NOTE:**
 >
@@ -319,7 +561,7 @@ P-values do not distinguish between absence of evidence and evidence of absence.
 
 Conversely, even statistically significant evidence of a non-null value does not mean the value is large enough to matter; that depends on what the estimand is. For example, we might have statistically significant evidence that an exercise program prolongs human lifespans by 20 seconds, but an effect that small would be negligible in practical terms.
 
-[Figure 1](#fig-CI-interp) sketches these scenarios.
+[Figure 6](#fig-CI-interp) sketches these scenarios.
 
 > **NOTE:**
 >
@@ -348,11 +590,11 @@ Conversely, even statistically significant evidence of a non-null value does not
 >   ggplot2::labs(x = "Ratio estimand (log scale); null value = 1", y = NULL)
 > ```
 >
-> [![](inference_files/figure-html/unnamed-chunk-7-1.png)](inference_files/figure-html/unnamed-chunk-7-1.png "Figure 1: Interpretations of hypothetical 95% confidence intervals for a ratio (such as an odds ratio), relative to the null value 1 (dashed line). Adapted from a whiteboard sketch made in office hours.")
+> [![](inference_files/figure-html/unnamed-chunk-12-1.png)](inference_files/figure-html/unnamed-chunk-12-1.png "Figure 6: Interpretations of hypothetical 95% confidence intervals for a ratio (such as an odds ratio), relative to the null value 1 (dashed line). Adapted from a whiteboard sketch made in office hours.")
 >
-> Figure 1: Interpretations of hypothetical 95% confidence intervals for a ratio (such as an odds ratio), relative to the null value 1 (dashed line). Adapted from a whiteboard sketch made in office hours.
+> Figure 6: Interpretations of hypothetical 95% confidence intervals for a ratio (such as an odds ratio), relative to the null value 1 (dashed line). Adapted from a whiteboard sketch made in office hours.
 
-See also [\[16, Sec. 3.7\]](#ref-vittinghoff2e).
+See also [\[17, Sec. 3.7\]](#ref-vittinghoff2e).
 
 # Definitions on this page
 
@@ -436,9 +678,13 @@ Wikipedia contributors, “Student’s t-distribution — Wikipedia, the free en
 
 \[15\]
 
-Wikipedia contributors, “Margin of error — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Margin_of_error>
+Wikipedia contributors, “F-distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/F-distribution>
 
 \[16\]
+
+Wikipedia contributors, “Margin of error — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Margin_of_error>
+
+\[17\]
 
 E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. doi: [10.1007/978-1-4614-1353-0](https://doi.org/10.1007/978-1-4614-1353-0).
 

@@ -410,6 +410,16 @@
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative"
   },
   {
+   "id": "mds/calculus-ftc#def-gamma-function",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "def-gamma-function",
+   "kind": "def",
+   "title": "gamma function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function"
+  },
+  {
    "id": "mds/linear-algebra-subspaces#def-full-column-rank",
    "site": "mds",
    "page": "linear-algebra-subspaces",
@@ -778,6 +788,16 @@
    "title": "range",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-range"
+  },
+  {
+   "id": "pds/random-variables#def-std-normal",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-std-normal",
+   "kind": "def",
+   "title": "std normal",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-std-normal"
   },
   {
    "id": "pds/variance-covariance#def-cond-variance",
@@ -3207,7 +3227,7 @@
    "kind": "def",
    "title": "Approximate confidence interval",
    "external": false,
-   "position": 17
+   "position": 20
   },
   {
    "id": "sds/inference#def-chi-square-dist",
@@ -3227,7 +3247,7 @@
    "kind": "def",
    "title": "Confidence coefficient",
    "external": false,
-   "position": 13
+   "position": 16
   },
   {
    "id": "sds/inference#def-confidence-interval",
@@ -3237,7 +3257,7 @@
    "kind": "def",
    "title": "Confidence interval",
    "external": false,
-   "position": 11
+   "position": 14
   },
   {
    "id": "sds/inference#def-confidence-set",
@@ -3247,7 +3267,7 @@
    "kind": "def",
    "title": "Confidence set",
    "external": false,
-   "position": 16
+   "position": 19
   },
   {
    "id": "sds/inference#def-conservative-confidence-interval",
@@ -3257,7 +3277,7 @@
    "kind": "def",
    "title": "Conservative confidence interval",
    "external": false,
-   "position": 15
+   "position": 18
   },
   {
    "id": "sds/inference#def-coverage-probability",
@@ -3267,7 +3287,7 @@
    "kind": "def",
    "title": "Coverage probability",
    "external": false,
-   "position": 12
+   "position": 15
   },
   {
    "id": "sds/inference#def-exact-confidence-interval",
@@ -3277,7 +3297,7 @@
    "kind": "def",
    "title": "Exact confidence interval",
    "external": false,
-   "position": 14
+   "position": 17
   },
   {
    "id": "sds/inference#def-f-dist",
@@ -3287,7 +3307,7 @@
    "kind": "def",
    "title": "F-distribution",
    "external": false,
-   "position": 10
+   "position": 12
   },
   {
    "id": "sds/inference#def-inference",
@@ -3307,7 +3327,7 @@
    "kind": "def",
    "title": "Margin of error, radius, half-width",
    "external": false,
-   "position": 18
+   "position": 21
   },
   {
    "id": "sds/inference#def-null-hypothesis",
@@ -3357,7 +3377,7 @@
    "kind": "def",
    "title": "t-distribution (Student's t-distribution)",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "sds/inference#def-test-statistic",
@@ -3378,6 +3398,36 @@
    "title": "Two-sided alternative",
    "external": false,
    "position": 3
+  },
+  {
+   "id": "sds/inference#thm-chi-square-sum-squares",
+   "site": "sds",
+   "page": "inference",
+   "div": "thm-chi-square-sum-squares",
+   "kind": "thm",
+   "title": "A sum of squared standard Gaussians has a chi-square distribution",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "sds/inference#thm-f-ratio",
+   "site": "sds",
+   "page": "inference",
+   "div": "thm-f-ratio",
+   "kind": "thm",
+   "title": "A ratio of independent scaled chi-squares has an F-distribution",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "sds/inference#thm-t-ratio",
+   "site": "sds",
+   "page": "inference",
+   "div": "thm-t-ratio",
+   "kind": "thm",
+   "title": "A standard Gaussian over the root of an independent scaled chi-square has a t-distribution",
+   "external": false,
+   "position": 11
   },
   {
    "id": "sds/intro-MLEs#def-einf",
@@ -7474,6 +7524,22 @@
    "sds/inference#def-coverage-probability"
   ],
   [
+   "sds/inference#def-chi-square-dist",
+   "mds/calculus-ftc#def-gamma-function"
+  ],
+  [
+   "sds/inference#def-chi-square-dist",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "sds/inference#def-chi-square-dist",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "sds/inference#def-chi-square-dist",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
    "sds/inference#def-confidence-coefficient",
    "sds/inference#def-coverage-probability"
   ],
@@ -7518,6 +7584,22 @@
    "sds/inference#def-coverage-probability"
   ],
   [
+   "sds/inference#def-f-dist",
+   "mds/calculus-ftc#def-gamma-function"
+  ],
+  [
+   "sds/inference#def-f-dist",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "sds/inference#def-f-dist",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "sds/inference#def-f-dist",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
    "sds/inference#def-margin-error",
    "sds/inference#def-confidence-interval"
   ],
@@ -7543,11 +7625,71 @@
   ],
   [
    "sds/inference#def-t-dist",
-   "sds/inference#def-chi-square-dist"
+   "mds/calculus-ftc#def-gamma-function"
+  ],
+  [
+   "sds/inference#def-t-dist",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "sds/inference#def-t-dist",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "sds/inference#def-t-dist",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "sds/inference#def-test-statistic",
    "sds/inference#def-null-hypothesis"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "pds/random-variables#def-std-normal"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "sds/inference#def-chi-square-dist"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
+   "sds/inference#def-chi-square-dist"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
+   "sds/inference#def-f-dist"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "pds/random-variables#def-std-normal"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "sds/inference#def-chi-square-dist"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "sds/inference#def-t-dist"
   ],
   [
    "sds/intro-MLEs#def-einf",
