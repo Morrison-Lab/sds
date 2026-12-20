@@ -1,9 +1,10 @@
 ::: {#thm-f-ratio}
 #### A ratio of independent scaled chi-squares has an F-distribution
 
-Let $U \sim \chi^2_{k_1}$ and $V \sim \chi^2_{k_2}$ (@def-chi-square-dist),
+Let $U$ and $V$ have [chi-square distributions](#def-chi-square-dist)
+with $k_1$ and $k_2$ degrees of freedom,
 and let $U$ and $V$ be independent.
-Then:
+Then the ratio of $U / k_1$ to $V / k_2$ has the [F-distribution](#def-f-dist) with $k_1$ and $k_2$ degrees of freedom:
 
 $$
 \frac{U / k_1}{V / k_2} \sim F_{k_1, k_2}

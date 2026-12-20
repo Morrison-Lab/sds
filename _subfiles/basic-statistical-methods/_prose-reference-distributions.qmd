@@ -1,6 +1,7 @@
 The tests on this page compare a test statistic
 with one of three families of distributions.
-Each family is defined by its density,
-and a theorem after each definition builds the family from independent standard Gaussian random variables.
-Here, "independent" means mutually
-[independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+Each family is defined by its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf).
+A [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) after each definition
+builds the family from mutually [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt)
+[random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable)
+with the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal).

@@ -12,4 +12,37 @@ is the square of the 0.975 quantile of the standard Gaussian distribution:
 c(chisq = qchisq(0.95, df = 1), gaussian_squared = qnorm(0.975)^2)
 ```
 
+::: {#fig-chi-square-quantile}
+
+```{r}
+#| fig-alt: >
+#|   Line graph of the chi-square density with 1 degree of freedom
+#|   against x from 0 to 8.
+#|   The density decreases from its largest values near 0.
+#|   A dashed vertical line marks the 0.95 quantile, about 3.84.
+chisq_quantile <- qchisq(0.95, df = 1)
+x_grid <- seq(0.02, 8, length.out = 300)
+y_window <- c(0, 1)
+chisq_density <- dchisq(x_grid, df = 1)
+
+chisq_curve <- tibble::tibble(
+  x = x_grid,
+  density = chisq_density
+)
+
+chisq_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = density) +
+  ggplot2::geom_line() +
+  ggplot2::geom_vline(xintercept = chisq_quantile, linetype = "dashed") +
+  ggplot2::coord_cartesian(ylim = y_window)
+```
+
+The $\chi^2_1$ density, with its 0.95 quantile,
+$`r round(chisq_quantile, 2)`$,
+which is also the square of the 0.975 quantile of the standard Gaussian distribution
+(dashed line)
+
+:::
+
 :::

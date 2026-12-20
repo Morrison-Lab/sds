@@ -2,9 +2,9 @@
 #### A standard Gaussian divided by an independent scaled chi-square root has a t-distribution
 
 Let $Z$ have the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal),
-let $V \sim \chi^2_k$ (@def-chi-square-dist),
+let $V$ have the [chi-square distribution](#def-chi-square-dist) with $k$ degrees of freedom,
 and let $Z$ and $V$ be independent.
-Then:
+Then $Z$ divided by $\sqrt{V/k}$ has the [t-distribution](#def-t-dist) with $k$ degrees of freedom:
 
 $$
 \frac{Z}{\sqrt{V/k}} \sim t_k

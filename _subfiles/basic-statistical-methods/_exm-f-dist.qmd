@@ -6,9 +6,9 @@ Then
 
 $$T^2 = \frac{Z^2 / 1}{V / k},$$
 
-where $Z^2$ has the $\chi^2_1$ distribution (@thm-chi-square-sum-squares)
-and is independent of $V$.
-So $T^2$ has the $F_{1, k}$ distribution (@thm-f-ratio),
+where, as @thm-chi-square-sum-squares shows, $Z^2$ has the $\chi^2_1$ distribution,
+and $Z^2$ is independent of $V$.
+So, as @thm-f-ratio shows, $T^2$ has the $F_{1, k}$ distribution,
 and the 0.95 quantile of $F_{1, k}$
 is the square of the 0.975 quantile of $t_k$:
 
@@ -16,5 +16,37 @@ is the square of the 0.975 quantile of $t_k$:
 #| code-fold: false
 c(f = qf(0.95, df1 = 1, df2 = 9), t_squared = qt(0.975, df = 9)^2)
 ```
+
+::: {#fig-f-quantile}
+
+```{r}
+#| fig-alt: >
+#|   Line graph of the F density with 1 and 9 degrees of freedom
+#|   against x from 0 to 8.
+#|   The density decreases from its largest values near 0.
+#|   A dashed vertical line marks the 0.95 quantile, about 5.1.
+f_quantile <- qf(0.95, df1 = 1, df2 = 9)
+x_grid <- seq(0.02, 8, length.out = 300)
+y_window <- c(0, 1)
+f_density <- df(x_grid, df1 = 1, df2 = 9)
+
+f_curve <- tibble::tibble(
+  x = x_grid,
+  density = f_density
+)
+
+f_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = density) +
+  ggplot2::geom_line() +
+  ggplot2::geom_vline(xintercept = f_quantile, linetype = "dashed") +
+  ggplot2::coord_cartesian(ylim = y_window)
+```
+
+The $F_{1, 9}$ density, with its 0.95 quantile,
+$`r round(f_quantile, 2)`$, which is also the square of the 0.975 quantile of $t_9$
+(dashed line)
+
+:::
 
 :::

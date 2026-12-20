@@ -3,7 +3,7 @@
 
 Let $Z_1, \ldots, Z_k$ be independent random variables,
 each with the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal).
-Then:
+Then the sum of their squares has the [chi-square distribution](#def-chi-square-dist) with $k$ degrees of freedom:
 
 $$
 \sumto{j}{k} Z_j^2 \sim \chi^2_k
