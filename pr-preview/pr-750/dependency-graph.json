@@ -3425,7 +3425,7 @@
    "page": "inference",
    "div": "thm-t-ratio",
    "kind": "thm",
-   "title": "A standard Gaussian divided by an independent scaled chi-square root has a t-distribution",
+   "title": "A standard Gaussian over the root of an independent scaled chi-square has a t-distribution",
    "external": false,
    "position": 11
   },
@@ -7645,6 +7645,14 @@
   ],
   [
    "sds/inference#thm-chi-square-sum-squares",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
    "pds/random-variables#def-std-normal"
   ],
   [
@@ -7657,11 +7665,19 @@
   ],
   [
    "sds/inference#thm-f-ratio",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
    "sds/inference#def-chi-square-dist"
   ],
   [
    "sds/inference#thm-f-ratio",
    "sds/inference#def-f-dist"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "pds/independence#def-indpt"
   ],
   [
    "sds/inference#thm-t-ratio",

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-19 22:42:38 (PST)
+Last modified: 2026-12-19 23:15:10 (PST)
 
 # 1 Inference
 
@@ -139,11 +139,11 @@ The tests on this page compare a test statistic with one of three families of [d
 
 > **NOTE:**
 >
-> **Definition 9 (Chi-square distribution)** Let $k \in {\mathbb{Z}_{> 0}}$. A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ has the **chi-square distribution with** $k$ degrees of freedom, written $X \sim \chi^2_k$, if $X$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
+> **Definition 9 (Chi-square distribution)** Let $\operatorname{df}\in {\mathbb{Z}_{> 0}}$. A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ has the **chi-square distribution with** $\operatorname{df}$ degrees of freedom, written $X\sim \chi^{2}_{\operatorname{df}}$, if $X$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
 >
-> $$f(x) \stackrel{\text{def}}{=}\begin{cases}
-> \frac{1}{2^{k/2} \Gamma(k/2)} \, x^{k/2 - 1} \text{e}^{-x/2}, & x > 0 \\
-> 0, & x \le 0
+> $${\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}\begin{cases}
+> \frac{1}{2^{\operatorname{df}/2} \Gamma(\operatorname{df}/2)} \, x^{\operatorname{df}/2 - 1} \text{e}^{-x/2}, & x> 0 \\
+> 0, & x\le 0
 > \end{cases}
 > \tag{1}$$
 >
@@ -153,7 +153,7 @@ The tests on this page compare a test statistic with one of three families of [d
 
 > **NOTE:**
 >
-> **Example 4 (Chi-square densities for several degrees of freedom)** [Figure 1](#fig-chi-square-densities) graphs the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in [Equation 1](#eq-chi-square-density) for $k = 1, 2, 4, 8$. For $k \le 2$, the density is largest at the left end of its support, near $0$. For $k \ge 3$, it is largest at $x = k - 2$, so its peak moves right as $k$ grows.
+> **Example 4 (Chi-square densities for several degrees of freedom)** [Figure 1](#fig-chi-square-densities) plots the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in [Equation 1](#eq-chi-square-density) for $\operatorname{df}= 1, 2, 4, 8$. For $\operatorname{df}\le 2$, the density decreases on $(0, \infty)$, so its values are largest near $0$. For $\operatorname{df}\ge 3$, it is largest at $x= \operatorname{df}- 2$, so its peak moves right as $\operatorname{df}$ grows.
 >
 > > **NOTE:**
 > >
@@ -192,21 +192,21 @@ The tests on this page compare a test statistic with one of three families of [d
 
 > **NOTE:**
 >
-> **Theorem 1 (A sum of squared standard Gaussians has a chi-square distribution)** Let $Z_1, \ldots, Z_k$ be independent random variables, each with the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal). Then the sum of their squares has the [chi-square distribution](#def-chi-square-dist) with $k$ degrees of freedom:
+> **Theorem 1 (A sum of squared standard Gaussians has a chi-square distribution)** Let $Z_1, \ldots, Z_{\operatorname{df}}$ be [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), each with the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal). Then the sum of their squares has the [chi-square distribution](#def-chi-square-dist) with $\operatorname{df}$ degrees of freedom:
 >
-> $$\sum_{j=1}^{k} Z_j^2 \sim \chi^2_k
+> $$Z_1^2 + \cdots + Z_{\operatorname{df}}^2 \sim \chi^{2}_{\operatorname{df}}
 > \tag{2}$$
 >
 > Source: Wikipedia contributors [\[13\]](#ref-wikipedia_chi_squared_distribution).
 
 > **NOTE:**
 >
-> **Example 5 (The 0.95 quantile of** $\chi^2_1$) By [Theorem 1](#thm-chi-square-sum-squares), $Z^2$ is a $\chi^2_1$ [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) for a standard Gaussian $Z$. The [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that $Z^2$ is at most $c$ is the event that $Z$ lies between $-\sqrt{c}$ and $\sqrt{c}$:
+> **Example 5 (The 0.95 quantile of** $\chi^{2}_{1}$) By [Theorem 1](#thm-chi-square-sum-squares), $Z^2$ is a $\chi^{2}_{1}$ [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) for a [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) $Z$. For every $x\ge 0$, the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that $Z^2$ is at most $x$ is the event that $Z$ lies between $-\sqrt{x}$ and $\sqrt{x}$:
 >
-> $${\Pr\mathopen{}\left(Z^2 \le c\right)\mathclose{}} = {\Pr\mathopen{}\left(Z \in \mathopen{}\left[-\sqrt{c}, \sqrt{c}\right]\mathclose{}\right)\mathclose{}}
+> $${\Pr\mathopen{}\left(Z^2 \le x\right)\mathclose{}} = {\Pr\mathopen{}\left(Z\in \mathopen{}\left[-\sqrt{x}, \sqrt{x}\right]\mathclose{}\right)\mathclose{}}
 > \tag{3}$$
 >
-> So the 0.95 quantile of $\chi^2_1$ is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal), as [Figure 2](#fig-chi-square-quantile) shows:
+> So the 0.95 quantile of $\chi^{2}_{1}$ is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal), as [Figure 2](#fig-chi-square-quantile) shows:
 >
 > ``` downlit
 > c(chisq = qchisq(0.95, df = 1), gaussian_squared = qnorm(0.975)^2)
@@ -237,23 +237,25 @@ The tests on this page compare a test statistic with one of three families of [d
 > >   ggplot2::coord_cartesian(ylim = y_window)
 > > ```
 > >
-> > [![Line graph of the chi-square density with 1 degree of freedom against x from 0 to 8. The density decreases from its largest values near 0. A dashed vertical line marks the 0.95 quantile, about 3.84.](inference_files/figure-html/unnamed-chunk-4-1.png)](inference_files/figure-html/unnamed-chunk-4-1.png "Figure 2: The \chi^2_1 density, with its 0.95 quantile, 3.84, which is also the square of the 0.975 quantile of the standard Gaussian distribution (dashed line)")
+> > [![Line graph of the chi-square density with 1 degree of freedom against x from 0 to 8. The density decreases from its largest values near 0. A dashed vertical line marks the 0.95 quantile.](inference_files/figure-html/unnamed-chunk-4-1.png)](inference_files/figure-html/unnamed-chunk-4-1.png "Figure 2: The \chi^{2}_{1} density, with its 0.95 quantile, 3.84, which is also the square of the 0.975 quantile of the standard Gaussian distribution (dashed line)")
 > >
-> > Figure 2: The $\chi^2_1$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), with its 0.95 quantile, $3.84$, which is also the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) (dashed line)
+> > Figure 2: The $\chi^{2}_{1}$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), with its 0.95 quantile, $3.84$, which is also the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) (dashed line)
 
 > **NOTE:**
 >
-> **Definition 10 (t-distribution (Student’s t-distribution))** Let $k \in {\mathbb{Z}_{> 0}}$. A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ has the **t-distribution with** $k$ degrees of freedom (or **Student’s t-distribution**), written $X \sim t_k$, if $X$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
+> **Definition 10 (t-distribution (Student’s t-distribution))** Let $\operatorname{df}\in {\mathbb{Z}_{> 0}}$. A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ has the **t-distribution with** $\operatorname{df}$ degrees of freedom (or **Student’s t-distribution**), written $X\sim \operatorname{t}_{\operatorname{df}}$, if $X$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
 >
-> $$f(x) \stackrel{\text{def}}{=}\frac{\Gamma\mathopen{}\left((k + 1)/2\right)\mathclose{}}{\sqrt{k \pi} \, \Gamma(k/2)}
-> \mathopen{}\left(1 + \frac{x^2}{k}\right)\mathclose{}^{-(k + 1)/2}
+> $${\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{\Gamma\mathopen{}\left((\operatorname{df}+ 1)/2\right)\mathclose{}}{\sqrt{\operatorname{df}\pi} \, \Gamma(\operatorname{df}/2)}
+> {\mathopen{}\left(1 + \frac{x^2}{\operatorname{df}}\right)\mathclose{}}^{-(\operatorname{df}+ 1)/2}
 > \tag{4}$$
 >
-> for every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x$, where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function) [\[14\]](#ref-wikipedia_students_t_distribution).
+> for every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x$, where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function).
+>
+> Source: Wikipedia contributors [\[14\]](#ref-wikipedia_students_t_distribution).
 
 > **NOTE:**
 >
-> **Example 6 (t densities have heavier tails than the standard Gaussian density)** [Figure 3](#fig-t-densities) graphs the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in [Equation 4](#eq-t-density) for $k = 1, 4, 30$, with the [standard Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) for comparison. Each t density is symmetric about $0$, like the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal), but puts more [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) far from $0$. As $k$ grows, the t density approaches the Gaussian density.
+> **Example 6 (t densities have heavier tails than the standard Gaussian density)** [Figure 3](#fig-t-densities) plots the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in [Equation 4](#eq-t-density) for $\operatorname{df}= 1, 4, 30$, with the [standard Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) for comparison. Each t density is symmetric about $0$, like the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal), but puts more [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) far from $0$. As $\operatorname{df}$ grows, the t density approaches the Gaussian density.
 >
 > > **NOTE:**
 > >
@@ -303,9 +305,9 @@ The tests on this page compare a test statistic with one of three families of [d
 
 > **NOTE:**
 >
-> **Theorem 2 (A standard Gaussian divided by an independent scaled chi-square root has a t-distribution)** Let $Z$ have the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal), let $V$ have the [chi-square distribution](#def-chi-square-dist) with $k$ degrees of freedom, and let $Z$ and $V$ be independent. Then $Z$ divided by $\sqrt{V/k}$ has the [t-distribution](#def-t-dist) with $k$ degrees of freedom:
+> **Theorem 2 (A standard Gaussian over the root of an independent scaled chi-square has a t-distribution)** Let $Z$ have the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal), let $V$ have the [chi-square distribution](#def-chi-square-dist) with $\operatorname{df}$ degrees of freedom, and let $Z$ and $V$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). Then $Z$ divided by $\sqrt{V/\operatorname{df}}$ has the [t-distribution](#def-t-dist) with $\operatorname{df}$ degrees of freedom:
 >
-> $$\frac{Z}{\sqrt{V/k}} \sim t_k
+> $$\frac{Z}{\sqrt{V/\operatorname{df}}} \sim \operatorname{t}_{\operatorname{df}}
 > \tag{5}$$
 >
 > Source: Wikipedia contributors [\[14\]](#ref-wikipedia_students_t_distribution).
@@ -323,14 +325,14 @@ The tests on this page compare a test statistic with one of three families of [d
 
 > **NOTE:**
 >
-> **Definition 11 (F-distribution)** Let $k_1, k_2 \in {\mathbb{Z}_{> 0}}$. A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ has the **F-distribution with** $k_1$ and $k_2$ degrees of freedom, written $X \sim F_{k_1, k_2}$, if $X$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
+> **Definition 11 (F-distribution)** Let $\operatorname{df}_1, \operatorname{df}_2 \in {\mathbb{Z}_{> 0}}$. A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ has the **F-distribution with** $\operatorname{df}_1$ and $\operatorname{df}_2$ degrees of freedom, written $X\sim \operatorname{F}_{\operatorname{df}_1, \operatorname{df}_2}$, if $X$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
 >
-> $$f(x) \stackrel{\text{def}}{=}\begin{cases}
-> \frac{\Gamma\mathopen{}\left((k_1 + k_2)/2\right)\mathclose{}}{\Gamma(k_1/2) \, \Gamma(k_2/2)}
-> \mathopen{}\left(\frac{k_1}{k_2}\right)\mathclose{}^{k_1/2}
-> x^{k_1/2 - 1}
-> \mathopen{}\left(1 + \frac{k_1 x}{k_2}\right)\mathclose{}^{-(k_1 + k_2)/2}, & x > 0 \\
-> 0, & x \le 0
+> $${\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}\begin{cases}
+> \frac{\Gamma\mathopen{}\left((\operatorname{df}_1 + \operatorname{df}_2)/2\right)\mathclose{}}{\Gamma(\operatorname{df}_1/2) \, \Gamma(\operatorname{df}_2/2)}
+> {\mathopen{}\left(\frac{\operatorname{df}_1}{\operatorname{df}_2}\right)\mathclose{}}^{\operatorname{df}_1/2}
+> x^{\operatorname{df}_1/2 - 1}
+> {\mathopen{}\left(1 + \frac{\operatorname{df}_1 x}{\operatorname{df}_2}\right)\mathclose{}}^{-(\operatorname{df}_1 + \operatorname{df}_2)/2}, & x> 0 \\
+> 0, & x\le 0
 > \end{cases}
 > \tag{6}$$
 >
@@ -340,7 +342,7 @@ The tests on this page compare a test statistic with one of three families of [d
 
 > **NOTE:**
 >
-> **Example 8 (F densities for several pairs of degrees of freedom)** [Figure 4](#fig-f-densities) graphs the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in [Equation 6](#eq-f-density) for three [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) $(k_1, k_2)$. With $k_1 = 1$, the density is largest near $0$. As $k_1$ and $k_2$ grow, the peak moves toward $1$ and the density concentrates around it.
+> **Example 8 (F densities for several pairs of degrees of freedom)** [Figure 4](#fig-f-densities) plots the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in [Equation 6](#eq-f-density) for three [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) $(\operatorname{df}_1, \operatorname{df}_2)$. With $\operatorname{df}_1 = 1$, the density decreases on $(0, \infty)$, so its values are largest near $0$. As $\operatorname{df}_1$ and $\operatorname{df}_2$ grow, the peak moves toward $1$ and the density concentrates around it.
 >
 > > **NOTE:**
 > >
@@ -385,20 +387,21 @@ The tests on this page compare a test statistic with one of three families of [d
 
 > **NOTE:**
 >
-> **Theorem 3 (A ratio of independent scaled chi-squares has an F-distribution)** Let $U$ and $V$ have [chi-square distributions](#def-chi-square-dist) with $k_1$ and $k_2$ degrees of freedom, and let $U$ and $V$ be independent. Then the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of $U / k_1$ to $V / k_2$ has the [F-distribution](#def-f-dist) with $k_1$ and $k_2$ degrees of freedom:
+> **Theorem 3 (A ratio of independent scaled chi-squares has an F-distribution)** Let $V_1$ and $V_2$ have [chi-square distributions](#def-chi-square-dist) with $\operatorname{df}_1$ and $\operatorname{df}_2$ degrees of freedom, and let $V_1$ and $V_2$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). Then the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of $V_1 / \operatorname{df}_1$ to $V_2 / \operatorname{df}_2$ has the [F-distribution](#def-f-dist) with $\operatorname{df}_1$ and $\operatorname{df}_2$ degrees of freedom:
 >
-> $$\frac{U / k_1}{V / k_2} \sim F_{k_1, k_2}
+> $$\frac{V_1 / \operatorname{df}_1}{V_2 / \operatorname{df}_2} \sim \operatorname{F}_{\operatorname{df}_1, \operatorname{df}_2}
 > \tag{7}$$
 >
 > Source: Wikipedia contributors [\[15\]](#ref-wikipedia_f_distribution).
 
 > **NOTE:**
 >
-> **Example 9 (A squared t random variable has an F-distribution)** Let $T = Z / \sqrt{V/k}$ as in [Theorem 2](#thm-t-ratio). Then
+> **Example 9 (A squared t random variable has an F-distribution)** Let $X= Z/ \sqrt{V/\operatorname{df}}$ as in [Theorem 2](#thm-t-ratio). Then
 >
-> $$T^2 = \frac{Z^2 / 1}{V / k},$$
+> $$X^2 = \frac{Z^2 / 1}{V/ \operatorname{df}},
+> \tag{8}$$
 >
-> where, as [Theorem 1](#thm-chi-square-sum-squares) shows, $Z^2$ has the $\chi^2_1$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), and $Z^2$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $V$. So, as [Theorem 3](#thm-f-ratio) shows, $T^2$ has the $F_{1, k}$ distribution, and the 0.95 quantile of $F_{1, k}$ is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of $t_k$. For $k = 9$, [Figure 5](#fig-f-quantile) marks this quantile on the $F_{1, 9}$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
+> where, as [Theorem 1](#thm-chi-square-sum-squares) shows, $Z^2$ has the $\chi^{2}_{1}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), and $Z^2$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $V$. So, as [Theorem 3](#thm-f-ratio) shows, $X^2$ has the $\operatorname{F}_{1, \operatorname{df}}$ distribution, and the 0.95 quantile of $\operatorname{F}_{1, \operatorname{df}}$ is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of $\operatorname{t}_{\operatorname{df}}$. For $\operatorname{df}= 9$, [Figure 5](#fig-f-quantile) marks this quantile on the $\operatorname{F}_{1, 9}$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
 >
 > ``` downlit
 > c(f = qf(0.95, df1 = 1, df2 = 9), t_squared = qt(0.975, df = 9)^2)
@@ -429,9 +432,9 @@ The tests on this page compare a test statistic with one of three families of [d
 > >   ggplot2::coord_cartesian(ylim = y_window)
 > > ```
 > >
-> > [![Line graph of the F density with 1 and 9 degrees of freedom against x from 0 to 8. The density decreases from its largest values near 0. A dashed vertical line marks the 0.95 quantile, about 5.1.](inference_files/figure-html/unnamed-chunk-9-1.png)](inference_files/figure-html/unnamed-chunk-9-1.png "Figure 5: The F_{1, 9} density, with its 0.95 quantile, 5.12, which is also the square of the 0.975 quantile of t_9 (dashed line)")
+> > [![Line graph of the F density with 1 and 9 degrees of freedom against x from 0 to 8. The density decreases from its largest values near 0. A dashed vertical line marks the 0.95 quantile.](inference_files/figure-html/unnamed-chunk-9-1.png)](inference_files/figure-html/unnamed-chunk-9-1.png "Figure 5: The \operatorname{F}_{1, 9} density, with its 0.95 quantile, 5.12, which is also the square of the 0.975 quantile of \operatorname{t}_{9} (dashed line)")
 > >
-> > Figure 5: The $F_{1, 9}$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), with its 0.95 quantile, $5.12$, which is also the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of $t_9$ (dashed line)
+> > Figure 5: The $\operatorname{F}_{1, 9}$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), with its 0.95 quantile, $5.12$, which is also the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of $\operatorname{t}_{9}$ (dashed line)
 
 # 4 Confidence intervals
 
