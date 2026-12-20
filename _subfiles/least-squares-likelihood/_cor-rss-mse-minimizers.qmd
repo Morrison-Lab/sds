@@ -1,20 +1,20 @@
 ::: {#cor-rss-mse-minimizers}
 #### Minimizing the residual sum of squares minimizes the sample mean squared error
 
-For a regression model with conditional mean $\mean(x; \vparam)$,
+For a regression model with [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation) $\mean(x; \vparam)$,
 let $\fitted_\iobs \eqdef \mean(\predvar_\iobs; \vparam)$
-be its predictions of $n \ge 1$ outcomes $\dsn{y}$.
-A parameter vector minimizes the [residual sum of squares](correlation-regression.qmd#def-rss) $\RSS(\vparam)$
-if and only if it minimizes the [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) of those predictions:
+be its [predictions](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) of $n \ge 1$ [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $\dsn{y}$.
+A parameter [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) minimizes the [residual sum of squares](correlation-regression.qmd#def-rss) $\RSS(\vparam)$
+[if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) it minimizes the [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) of those predictions:
 
 $$\argmin_{\vparam} \sMSE{\fitted} = \argmin_{\vparam} \RSS(\vparam).$$ {#eq-rss-mse-minimizers}
 :::
 
 ::: proof
-Let $\est{\vparam}$ and $\vparam$ be any two parameter vectors,
-and write $\est{\fitted}$ and $\fitted$ for their predictions.
+Let $\est{\vparam}$ and $\vparam$ be any two parameter [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector),
+and write $\est{\fitted}$ and $\fitted$ for their [predictions](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value).
 By [the sMSE identity](correlation-regression.qmd#thm-mse-rss),
-each sMSE is the matching residual sum of squares divided by $n$,
+each [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) is the matching [residual sum of squares](correlation-regression.qmd#def-rss) divided by $n$,
 and $n > 0$, so
 
 $$

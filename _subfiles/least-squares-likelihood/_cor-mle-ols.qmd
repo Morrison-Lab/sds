@@ -12,7 +12,7 @@ $$\argmax_{\vparam} \llik(\vparam, \varpar) = \argmin_{\vparam} \RSS(\vparam).$$
 :::
 
 ::: proof
-Hold $\varpar > 0$ fixed, and let $\est{\vparam}$ and $\vparam$ be any two parameter vectors.
+Hold $\varpar > 0$ fixed, and let $\est{\vparam}$ and $\vparam$ be any two parameter [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector).
 By @thm-gaussian-loglik-rss,
 
 $$
@@ -20,7 +20,7 @@ $$
 \llik(\est{\vparam}, \varpar) \ge \llik(\vparam, \varpar)
 &\iff -\frac{n}{2}\logf{2\circconst\varpar} - \frac{1}{2\varpar}\RSS(\est{\vparam})
 \ge -\frac{n}{2}\logf{2\circconst\varpar} - \frac{1}{2\varpar}\RSS(\vparam)
-&& \text{(@thm-gaussian-loglik-rss)}\\
+&& \text{(log-likelihood in terms of RSS)}\\
 &\iff -\frac{1}{2\varpar}\RSS(\est{\vparam}) \ge -\frac{1}{2\varpar}\RSS(\vparam)
 && \text{(add $\tfrac{n}{2}\logf{2\circconst\varpar}$ to both sides)}\\
 &\iff \RSS(\est{\vparam}) \le \RSS(\vparam)
@@ -28,8 +28,8 @@ $$
 \end{aligned}
 $$ {#eq-mle-ols-order}
 
-So $\est{\vparam}$ has a log-likelihood no smaller than that of every $\vparam$
-exactly when it has a residual sum of squares no larger than that of every $\vparam$.
+So $\est{\vparam}$ has a [log-likelihood](intro-MLEs.qmd#def-loglik) no smaller than that of every $\vparam$
+exactly when it has a [residual sum of squares](correlation-regression.qmd#def-rss) no larger than that of every $\vparam$.
 The same $\est{\vparam}$ works for every $\varpar$,
 so the mean parameters of the joint maximizer of $\llik(\vparam, \varpar)$ minimize $\RSS(\vparam)$.
 :::
