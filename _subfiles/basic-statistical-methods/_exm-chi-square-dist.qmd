@@ -2,7 +2,7 @@
 #### The 0.95 quantile of $\dchisq_{1}$
 
 By @thm-chi-square-sum-squares, $\Stdgauss^2$ is a $\dchisq_{1}$ [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable)
-for a standard Gaussian $\Stdgauss$.
+for a [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) $\Stdgauss$.
 For every $\rvar \ge 0$, the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that $\Stdgauss^2$ is at most $\rvar$ is the event that $\Stdgauss$ lies between $-\sqrt{\rvar}$ and $\sqrt{\rvar}$:
 
 $$
