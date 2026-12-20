@@ -3,7 +3,7 @@
 
 Let $\Stdgauss$ have the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal),
 let $\Chisqvar$ have the [chi-square distribution](#def-chi-square-dist) with $\df$ degrees of freedom, <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
-and let $\Stdgauss$ and $\Chisqvar$ be independent.
+and let $\Stdgauss$ and $\Chisqvar$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
 Then $\Stdgauss$ divided by $\sqrt{\Chisqvar/\df}$ has the [t-distribution](#def-t-dist) with $\df$ degrees of freedom: <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
 
 $$
