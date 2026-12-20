@@ -10,7 +10,8 @@ The points fall on a straight line with [slope](https://morrison-lab.github.io/m
 $-1 / (2\varpar) = `r signif(loglik_rss_slope, 3)`$,
 as @thm-gaussian-loglik-rss says.
 At the OLS line,
-the theorem gives a log-likelihood of `r ols_loglik_formula_text`,
+[the theorem](#thm-gaussian-loglik-rss) gives a log-likelihood of `r ols_loglik_formula_text`, <!-- check-term-links: allow: "the theorem" names the theorem this example illustrates, linked here -->
+
 and R's `logLik()` of the fitted model gives `r ols_loglik_r_text`. <!-- check-forward-crossrefs: allow: names the R object that lm() returns, not the defined term --> <!-- check-term-links: allow: "fitted model" names the R object that lm() returns -->
 
 ::: {#fig-loglik-rss}
