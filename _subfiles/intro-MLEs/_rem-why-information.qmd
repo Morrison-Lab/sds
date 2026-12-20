@@ -3,18 +3,21 @@
 
 The [observed information](#def-oinf) is minus the curvature of the [log-likelihood](#def-loglik).
 When it is large,
-the log-likelihood falls steeply on either side of its peak,
-so the [observations](exploratory-descriptive.qmd#def-observation) make parameter values even slightly away from the peak much less likely than the peak itself.
+the log-likelihood falls steeply on either side of its peak.
+Then the [observations](exploratory-descriptive.qmd#def-observation) make parameter values even slightly away from the peak
+much less likely than the peak itself.
 When it is small,
 the log-likelihood is nearly flat, <!-- check-term-links: allow: flat describes the curve's shape, not a flat prior -->
 and the observations barely tell nearby parameter values apart.
 So a larger information means that the observations say more about the parameter, <!-- check-term-links: allow: means is the verb, not an average -->
 which is what the name describes.
 
-@thm-dist-mle states this relationship exactly:
+@thm-dist-mle states this relationship exactly.
+By that theorem,
 the approximate [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of the MLE
-is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of the [expected information](#def-einf),
-so more information means a smaller [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). <!-- check-term-links: allow: means is the verb, not an average -->
+is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse)
+of the [expected information](#def-einf).
+So more information means a smaller [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). <!-- check-term-links: allow: means is the verb, not an average -->
 In @exm-dist-mle-poisson,
 the expected information $\nobs/\rate$ is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional)
 to the number of observations $\nobs$,
@@ -24,8 +27,9 @@ The name also fits [information theory](https://en.wikipedia.org/wiki/Informatio
 whose measure of how far one [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is from another
 is the [Kullback--Leibler divergence](#def-model-kl-divergence).
 By @thm-fisher-kl-curvature,
-the expected information is the curvature of [that divergence](#def-model-kl-divergence) at the true parameter value,
-so a larger information means that the distributions at nearby parameter values are easier to tell apart. <!-- check-term-links: allow: means is the verb, not an average -->
+the expected information is the curvature of [that divergence](#def-model-kl-divergence)
+at the true parameter value.
+So a larger information means that the distributions at nearby parameter values are easier to tell apart. <!-- check-term-links: allow: means is the verb, not an average -->
 
 Source: @wikipedia_fisher_information.
 :::

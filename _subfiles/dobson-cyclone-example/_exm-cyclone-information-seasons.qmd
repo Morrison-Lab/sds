@@ -34,12 +34,16 @@ minus its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-m
 for the first 4 [observations](exploratory-descriptive.qmd#def-observation) of the cyclone [data set](model-validation.qmd#def-data-set) alone <!-- check-forward-crossrefs: allow: data set is defined only on the later model-validation page, which sds#710 is moving to lds -->
 and for all `r nrow(cyclones)` seasons. <!-- check-term-links: allow: all counts seasons, not a quantifier -->
 By the [Information for Poisson data](intro-MLEs.qmd#exm-information-poisson) example,
-the [observed information](intro-MLEs.qmd#def-oinf) at the MLE $\hat\rate = \smean{\rvar}$
-is $\sumin \rvar_\iobs / \hat\rate^2 = \nobs / \hat\rate$.
+the [observed information](intro-MLEs.qmd#def-oinf) at the MLE $\erate = \smean{\rvar}$
+is $\sumin \rvar_\iobs / \erate^2 = \nobs / \erate$.
 It is `r round(info_few, 2)` for the first 4 seasons
-and `r round(info_all, 2)` for all `r nrow(cyclones)`, <!-- check-term-links: allow: all counts seasons, not a quantifier -->
-so the `r nrow(cyclones)`-season curve falls away from its peak more steeply,
-and the observations rule out more values of $\rate$ near the peak, as the [why information measures sharpness](intro-MLEs.qmd#rem-why-information) remark explains.
+and `r round(info_all, 2)` for all `r nrow(cyclones)`. <!-- check-term-links: allow: all counts seasons, not a quantifier -->
+So the `r nrow(cyclones)`-season curve falls away from its peak more steeply.
+It drops below $-4$ for values of $\rate$ well inside the plotted range,
+while the 4-season curve stays above $-4$ across the whole range.
+The remark on [why the negative Hessian is called information](intro-MLEs.qmd#rem-why-information),
+on the overview page,
+explains what that steeper fall means.
 
 ::: {#fig-cyclone-information-seasons}
 
