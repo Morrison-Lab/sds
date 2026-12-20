@@ -39,8 +39,14 @@ gaussian_curve <- x_table |>
     distribution = "standard Gaussian"
   )
 
+t_labels <- paste0("t, ", df_values, " df")
+curve_levels <- c(t_labels, "standard Gaussian")
+
 t_curves |>
   dplyr::bind_rows(gaussian_curve) |>
+  dplyr::mutate(
+    distribution = factor(distribution, levels = curve_levels)
+  ) |>
   ggplot2::ggplot() +
   ggplot2::aes(
     x = x,

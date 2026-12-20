@@ -28,12 +28,14 @@ df_pairs <- dplyr::tribble(
   20, 30
 )
 x_table <- tibble::tibble(x = x_grid)
+pair_labels <- paste0(df_pairs$k1, " and ", df_pairs$k2)
 
 f_curves <- df_pairs |>
   dplyr::cross_join(x_table) |>
   dplyr::mutate(
     density = df(x, df1 = k1, df2 = k2),
-    `degrees of freedom` = paste0(k1, " and ", k2)
+    `degrees of freedom` = paste0(k1, " and ", k2),
+    `degrees of freedom` = factor(`degrees of freedom`, levels = pair_labels)
   )
 
 f_curves |>
