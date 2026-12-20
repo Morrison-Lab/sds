@@ -1,17 +1,19 @@
 ::: {#exm-f-dist}
 #### A squared t random variable has an F-distribution
 
-Let $T = Z / \sqrt{V/k}$ as in @thm-t-ratio.
+Let $\Rvar = \Stdgauss / \sqrt{\Chisqvar/\df}$ as in @thm-t-ratio.
 Then
 
-$$T^2 = \frac{Z^2 / 1}{V / k},$$
+$$
+\Rvar^2 = \frac{\Stdgauss^2 / 1}{\Chisqvar / \df},
+$$ {#eq-t-squared-ratio}
 
-where, as @thm-chi-square-sum-squares shows, $Z^2$ has the $\chi^2_1$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution),
-and $Z^2$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $V$.
-So, as @thm-f-ratio shows, $T^2$ has the $F_{1, k}$ distribution,
-and the 0.95 quantile of $F_{1, k}$
-is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of $t_k$.
-For $k = 9$, @fig-f-quantile marks this quantile on the $F_{1, 9}$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
+where, as @thm-chi-square-sum-squares shows, $\Stdgauss^2$ has the $\dchisq_{1}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution),
+and $\Stdgauss^2$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\Chisqvar$.
+So, as @thm-f-ratio shows, $\Rvar^2$ has the $\dF_{1, \df}$ distribution,
+and the 0.95 quantile of $\dF_{1, \df}$
+is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of $\dt_{\df}$.
+For $\df = 9$, @fig-f-quantile marks this quantile on the $\dF_{1, 9}$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
 
 ```{r}
 #| code-fold: false
@@ -44,8 +46,8 @@ f_curve |>
   ggplot2::coord_cartesian(ylim = y_window)
 ```
 
-The $F_{1, 9}$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), with its 0.95 quantile,
-$`r round(f_quantile, 2)`$, which is also the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of $t_9$
+The $\dF_{1, 9}$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf), with its 0.95 quantile,
+$`r round(f_quantile, 2)`$, which is also the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of $\dt_{9}$
 (dashed line)
 
 :::

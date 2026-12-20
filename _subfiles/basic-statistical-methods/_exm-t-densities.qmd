@@ -2,11 +2,11 @@
 #### t densities have heavier tails than the standard Gaussian density
 
 @fig-t-densities plots the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in @eq-t-density
-for $k = 1, 4, 30$,
+for $\df = 1, 4, 30$,
 with the [standard Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) for comparison.
-Each t density is symmetric about $0$, like the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal), <!-- check-term-links: allow: symmetric means f(-x) = f(x) here, and no definition of a symmetric density exists yet -->
+Each t density is symmetric about $0$, like the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal), <!-- check-term-links: allow: symmetric means the density takes equal values at each number and its negative here, and no definition of a symmetric density exists yet -->
 but puts more [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) far from $0$.
-As $k$ grows, the t density approaches the Gaussian density.
+As $\df$ grows, the t density approaches the Gaussian density.
 
 ::: {#fig-t-densities}
 

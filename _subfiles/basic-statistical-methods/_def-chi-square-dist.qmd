@@ -1,16 +1,16 @@
 ::: {#def-chi-square-dist}
 #### Chi-square distribution
 
-Let $k \in \posints$.
-A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ has the **chi-square distribution with $k$ degrees of freedom**, <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
-written $X \sim \chi^2_k$,
-if $X$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv)
+Let $\df \in \posints$.
+A [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $\Rvar$ has the **chi-square distribution with $\df$ degrees of freedom**, <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+written $\Rvar \sim \dchisq_{\df}$,
+if $\Rvar$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv)
 with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
 
 $$
-f(x) \eqdef \begin{cases}
-\frac{1}{2^{k/2} \gammafn(k/2)} \, x^{k/2 - 1} \ef{-x/2}, & x > 0 \\
-0, & x \le 0
+\pf{\rvar} \eqdef \begin{cases}
+\frac{1}{2^{\df/2} \gammafn(\df/2)} \, \rvar^{\df/2 - 1} \ef{-\rvar/2}, & \rvar > 0 \\
+0, & \rvar \le 0
 \end{cases}
 $$ {#eq-chi-square-density}
 

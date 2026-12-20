@@ -1,13 +1,13 @@
 ::: {#thm-t-ratio}
 #### A standard Gaussian over the root of an independent scaled chi-square has a t-distribution
 
-Let $Z$ have the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal),
-let $V$ have the [chi-square distribution](#def-chi-square-dist) with $k$ degrees of freedom, <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
-and let $Z$ and $V$ be independent.
-Then $Z$ divided by $\sqrt{V/k}$ has the [t-distribution](#def-t-dist) with $k$ degrees of freedom: <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+Let $\Stdgauss$ have the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal),
+let $\Chisqvar$ have the [chi-square distribution](#def-chi-square-dist) with $\df$ degrees of freedom, <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+and let $\Stdgauss$ and $\Chisqvar$ be independent.
+Then $\Stdgauss$ divided by $\sqrt{\Chisqvar/\df}$ has the [t-distribution](#def-t-dist) with $\df$ degrees of freedom: <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
 
 $$
-\frac{Z}{\sqrt{V/k}} \sim t_k
+\frac{\Stdgauss}{\sqrt{\Chisqvar/\df}} \sim \dt_{\df}
 $$ {#eq-t-ratio}
 
 Source: @wikipedia_students_t_distribution.
