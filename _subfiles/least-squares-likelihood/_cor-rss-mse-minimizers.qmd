@@ -14,7 +14,7 @@ $$\argmin_{\vparam} \sMSE{\fitted} = \argmin_{\vparam} \RSS(\vparam).$$ {#eq-rss
 Let $\est{\vparam}$ and $\vparam$ be any two parameter [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector),
 and write $\est{\fitted}$ and $\fitted$ for their [predictions](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value).
 By [the sMSE identity](correlation-regression.qmd#thm-mse-rss),
-each [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) is the matching [residual sum of squares](correlation-regression.qmd#def-rss) divided by the number of observations,
+each [sMSE](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse) is the matching [residual sum of squares](correlation-regression.qmd#def-rss) divided by the number of [observations](exploratory-descriptive.qmd#def-observation),
 which is positive, so
 
 $$
