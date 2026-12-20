@@ -1,0 +1,66 @@
+---
+title: "Least Squares and Maximum Likelihood"
+format:
+  html: default
+  revealjs:
+    output-file: least-squares-likelihood-slides.html
+    shift-heading-level-by: 1
+  pdf:
+    output-file: least-squares-likelihood-handout.pdf
+  docx:
+    output-file: least-squares-likelihood-handout.docx
+---
+
+{{< include sds/_subfiles/shared-config.qmd >}}
+
+Fitting a regression by [least squares](correlation-regression.qmd#def-ols),
+by the smallest [mean squared error](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse),
+and by [maximum likelihood](intro-MLEs.qmd#def-mle) under [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) errors
+all give the same [estimate](estimation.qmd#def-estimate) of the parameters of the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation).
+
+# The HERS data
+
+{{< include sds/_subfiles/basic-statistical-methods/_load-hers-short.qmd >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_setup-slope-curve.qmd >}}
+
+# Residual sum of squares and mean squared error {#sec-rss-mse}
+
+<!-- No slidebreak here: the heading shares its slide with the cor-rss-mse-minimizers div. -->
+
+{{< include sds/_subfiles/least-squares-likelihood/_cor-rss-mse-minimizers.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_exm-rss-mse-minimizers.qmd >}}
+
+# Residual sum of squares and likelihood {#sec-rss-likelihood}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-gaussian-loglik-rss div. -->
+
+{{< include sds/_subfiles/least-squares-likelihood/_exr-gaussian-loglik-rss.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_thm-gaussian-loglik-rss.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_exm-gaussian-loglik-rss.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_cor-mle-ols.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_exm-mle-ols.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_rem-mle-ols.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

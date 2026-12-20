@@ -1,0 +1,35 @@
+::: {#cor-mle-ols}
+#### The Gaussian log-likelihood and the residual sum of squares have the same optimizers
+
+For [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) from a [homoskedastic](correlation-regression.qmd#def-homoskedastic)
+[conditional Gaussian model](correlation-regression.qmd#def-cond-gaussian)
+with [mean function](model-validation.qmd#def-mean-function) $\mean(\predvar; \vparam)$, <!-- check-forward-crossrefs: allow: the conditional Gaussian model definition linked above already names its mean function, and sds#710 is moving the page that defines the term to lds -->
+and for every [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar > 0$,
+the mean parameter [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) that maximize the [log-likelihood](intro-MLEs.qmd#def-loglik)
+are the ones that minimize the [residual sum of squares](correlation-regression.qmd#def-rss):
+
+$$\argmax_{\vparam} \llikf{\vparam, \varpar} = \argmin_{\vparam} \RSS(\vparam).$$ {#eq-mle-ols}
+:::
+
+::: proof
+Hold $\varpar > 0$ fixed, and let $\est{\vparam}$ and $\vparam$ be any two parameter [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector).
+By @thm-gaussian-loglik-rss,
+
+$$
+\begin{aligned}
+\llikf{\est{\vparam}, \varpar} \ge \llikf{\vparam, \varpar}
+&\iff -\frac{\nobs}{2}\logf{2\circconst\varpar} - \frac{1}{2\varpar}\RSS(\est{\vparam})
+\ge -\frac{\nobs}{2}\logf{2\circconst\varpar} - \frac{1}{2\varpar}\RSS(\vparam)
+&& \text{(log-likelihood in terms of RSS)}\\
+&\iff -\frac{1}{2\varpar}\RSS(\est{\vparam}) \ge -\frac{1}{2\varpar}\RSS(\vparam)
+&& \text{(add $\tfrac{\nobs}{2}\logf{2\circconst\varpar}$ to both sides)}\\
+&\iff \RSS(\est{\vparam}) \le \RSS(\vparam)
+&& \text{(multiply both sides by $-2\varpar < 0$)}
+\end{aligned}
+$$ {#eq-mle-ols-order}
+
+So $\est{\vparam}$ has a [log-likelihood](intro-MLEs.qmd#def-loglik) no smaller than that of every $\vparam$
+exactly when it has a [residual sum of squares](correlation-regression.qmd#def-rss) no larger than that of every $\vparam$.
+This equivalence holds for each fixed $\varpar > 0$,
+so the two sets of optimizers in @eq-mle-ols are equal.
+:::

@@ -1,0 +1,56 @@
+:::{#exr-gaussian-loglik-rss}
+#### Gaussian log-likelihood in terms of the residual sum of squares
+
+Suppose [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $\dsn{\outvar}$ with [covariate](model-validation.qmd#def-covariate) values $\dsn{\predvar}$ <!-- check-forward-crossrefs: allow: the conditional Gaussian model definition linked below already names covariates, and sds#710 is moving the page that defines the term to lds -->
+follow a [homoskedastic](correlation-regression.qmd#def-homoskedastic)
+[conditional Gaussian model](correlation-regression.qmd#def-cond-gaussian)
+whose [mean function](model-validation.qmd#def-mean-function) $\mean(\predvar; \vparam)$ depends on a parameter [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vparam$, <!-- check-forward-crossrefs: allow: the conditional Gaussian model definition linked on this line already names its mean function, and sds#710 is moving the page that defines the term to lds -->
+with shared [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$.
+
+Express the [log-likelihood](intro-MLEs.qmd#def-loglik) $\llikf{\vparam, \varpar}$
+in terms of the [residual sum of squares](correlation-regression.qmd#def-rss) $\RSS(\vparam)$.
+:::
+
+{{< slidebreak >}}
+
+:::{#sol-gaussian-loglik-rss}
+
+Given the [covariates](model-validation.qmd#def-covariate), the [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), <!-- check-forward-crossrefs: allow: the conditional Gaussian model definition linked in the exercise already names covariates, and sds#710 is moving the page that defines the term to lds -->
+and outcome $\Outvar_\iobs$ has the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with mean $\mean(\predvar_\iobs; \vparam)$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$.
+By [the log-likelihood of independent data](intro-MLEs.qmd#thm-loglik-iid),
+the log-likelihood is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of $\nobs$ log-densities:
+
+$$
+\begin{aligned}
+\llikf{\vparam, \varpar}
+&= \sumin \logf{\powf{2\circconst\varpar}{-1/2}
+\expf{-\frac{\sqf{\outvar_\iobs - \mean(\predvar_\iobs; \vparam)}}{2\varpar}}}
+&& \text{(log of each Gaussian density)}\\
+&= \sumin \logf{\powf{2\circconst\varpar}{-1/2}
+\expf{-\frac{\sqf{\resid_\iobs(\vparam)}}{2\varpar}}}
+&& \text{(definition of $\resid_\iobs(\vparam)$)}\\
+&= \sumin \paren{\logf{\powf{2\circconst\varpar}{-1/2}}
+ + \logf{\expf{-\frac{\sqf{\resid_\iobs(\vparam)}}{2\varpar}}}}
+&& \text{(log of a product)}\\
+&= \sumin \paren{-\frac{1}{2}\logf{2\circconst\varpar}
+ + \logf{\expf{-\frac{\sqf{\resid_\iobs(\vparam)}}{2\varpar}}}}
+&& \text{(log of a power)}\\
+&= \sumin \paren{-\frac{1}{2}\logf{2\circconst\varpar}
+ - \frac{\sqf{\resid_\iobs(\vparam)}}{2\varpar}}
+&& \text{($\logt$ undoes $\expt$)}\\
+&= \sumin \paren{-\frac{1}{2}\logf{2\circconst\varpar}}
+ - \sumin \frac{\sqf{\resid_\iobs(\vparam)}}{2\varpar}
+&& \text{(split the sum over the two terms)}\\
+&= -\frac{\nobs}{2}\logf{2\circconst\varpar}
+ - \sumin \frac{\sqf{\resid_\iobs(\vparam)}}{2\varpar}
+&& \text{(sum of $\nobs$ identical terms)}\\
+&= -\frac{\nobs}{2}\logf{2\circconst\varpar}
+ - \frac{1}{2\varpar}\sumin \sqf{\resid_\iobs(\vparam)}
+&& \text{(factor $\tfrac{1}{2\varpar}$ out of the sum)}\\
+&= -\frac{\nobs}{2}\logf{2\circconst\varpar}
+ - \frac{1}{2\varpar}\RSS(\vparam)
+&& \text{(definition of RSS)}
+\end{aligned}
+$$ {#eq-gaussian-loglik-rss-derivation}
+
+:::
