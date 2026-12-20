@@ -13,7 +13,7 @@ So a larger information means that the observations say more about the parameter
 which is what the name describes.
 
 @thm-dist-mle states this relationship exactly.
-By that theorem,
+By that [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem),
 the approximate [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of the MLE
 is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse)
 of the [expected information](#def-einf).

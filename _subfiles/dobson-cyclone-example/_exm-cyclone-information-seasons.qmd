@@ -39,11 +39,11 @@ is $\sumin \rvar_\iobs / \erate^2 = \nobs / \erate$.
 It is `r round(info_few, 2)` for the first 4 seasons
 and `r round(info_all, 2)` for all `r nrow(cyclones)`. <!-- check-term-links: allow: all counts seasons, not a quantifier -->
 So the `r nrow(cyclones)`-season curve falls away from its peak more steeply.
-It drops below $-4$ for values of $\rate$ well inside the plotted range,
-while the 4-season curve stays above $-4$ across the whole range.
+It drops below $-4$ for values of $\rate$ well inside the plotted range, <!-- check-term-links: allow: range is the span of the horizontal axis, not a random variable's range -->
+while the 4-season curve stays above $-4$ across the whole range. <!-- check-term-links: allow: range is the span of the horizontal axis, not a random variable's range -->
 The remark on [why the negative Hessian is called information](intro-MLEs.qmd#rem-why-information),
 on the overview page,
-explains what that steeper fall means.
+explains what that steeper fall means. <!-- check-term-links: allow: means is the verb, not an average -->
 
 ::: {#fig-cyclone-information-seasons}
 
