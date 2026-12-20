@@ -8,14 +8,18 @@ Each t density is symmetric about $0$, like the Gaussian density,
 but puts more probability far from $0$.
 As $k$ grows, the t density approaches the Gaussian density.
 
+::: {#fig-t-densities}
+
 ```{r}
-#| label: fig-t-densities
-#| fig-cap: "Densities of the t-distribution with 1, 4 and 30 degrees of freedom, and the standard Gaussian density"
 #| fig-alt: >
-#|   Line graph of four bell-shaped densities against x from -5 to 5, all centered at 0.
-#|   The t density with 1 degree of freedom has the lowest peak and the highest tails.
-#|   The t density with 4 degrees of freedom lies between it and the standard Gaussian density,
-#|   and the t density with 30 degrees of freedom almost coincides with the Gaussian density.
+#|   Line graph of four bell-shaped densities against x from -5 to 5, all
+#|   centered at 0.
+#|   The t density with 1 degree of freedom has the lowest peak and the
+#|   highest tails.
+#|   The t density with 4 degrees of freedom lies between it and the standard
+#|   Gaussian density,
+#|   and the t density with 30 degrees of freedom almost coincides with the
+#|   Gaussian density.
 df_values <- c(1, 4, 30)
 x_grid <- seq(-5, 5, length.out = 401)
 
@@ -46,5 +50,9 @@ t_curves |>
   ggplot2::geom_line() +
   ggplot2::theme(legend.position = "bottom")
 ```
+
+Densities of the t-distribution with 1, 4 and 30 degrees of freedom, and the standard Gaussian density
+
+:::
 
 :::

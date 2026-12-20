@@ -7,14 +7,17 @@ With $k_1 = 1$, the density is largest near $0$.
 As $k_1$ and $k_2$ grow, the peak moves toward $1$
 and the density concentrates around it.
 
+::: {#fig-f-densities}
+
 ```{r}
-#| label: fig-f-densities
-#| fig-cap: "Densities of the F-distribution for three pairs of degrees of freedom"
 #| fig-alt: >
 #|   Line graph of three F densities against x from 0 to 4.
-#|   The density with 1 and 10 degrees of freedom decreases from its largest values near 0.
-#|   The densities with 5 and 10, and with 20 and 30, degrees of freedom rise to a peak below 1 and then fall,
-#|   and the one with 20 and 30 degrees of freedom has the highest, narrowest peak.
+#|   The density with 1 and 10 degrees of freedom decreases from its largest
+#|   values near 0.
+#|   The densities with 5 and 10, and with 20 and 30, degrees of freedom rise
+#|   to a peak below 1 and then fall,
+#|   and the one with 20 and 30 degrees of freedom has the highest, narrowest
+#|   peak.
 x_grid <- seq(0.02, 4, length.out = 300)
 y_window <- c(0, 1.5)
 
@@ -44,5 +47,9 @@ f_curves |>
   ggplot2::coord_cartesian(ylim = y_window) +
   ggplot2::theme(legend.position = "bottom")
 ```
+
+Densities of the F-distribution for three pairs of degrees of freedom
+
+:::
 
 :::
