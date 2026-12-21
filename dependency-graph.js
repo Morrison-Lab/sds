@@ -46,7 +46,17 @@
     if (n.site !== g.site && g.bases && g.bases[n.site]) return g.bases[n.site] + n.page + ".html#" + n.div;
     if (n.url) return n.url;
     if (n.site !== g.site) return null;  // a site whose graph has no base yet: no link beats a broken one
-    return (n.page === page ? "" : n.page + ".html") + "#" + n.div;
+    return pageHref(n.page, g) + "#" + n.div;
+  }
+  /* A page of this site: "" when it is the page being read, else its URL.  The graph's "pages" is
+     the pages' folder relative to the JSON, which sits beside this script, so the link is right
+     wherever the page showing the graph sits (mcs#390).  A graph from before "pages" existed
+     keeps the old link, relative to the page being read. */
+  function pageHref(p, g) {
+    if (typeof g.pages !== "string") return p === page ? "" : p + ".html";
+    var u = new URL(g.pages + p + ".html", base || location.href);
+    var here = location.pathname.replace(/\.html$/, "").replace(/\/$/, "/index");
+    return u.pathname.replace(/\.html$/, "") === here ? "" : u.href;
   }
   function clip(s) { return s.length > 30 ? s.slice(0, 29) + "…" : s; }
   function tip(n, g) {
@@ -135,7 +145,7 @@
     function leaf(pk, title) {
       var parts = pk.split("/"), p = parts[1];
       return { id: pk, title: title || p, keys: byPage[pk],
-        href: parts[0] === g.site ? (p === page ? "#" : p + ".html") : null };
+        href: parts[0] === g.site ? (pageHref(p, g) || "#") : null };
     }
     if (mode === "none") return [{ title: "", leaves: [{ id: "all", title: "", keys: keys.slice() }] }];
     if (mode === "repo") {
@@ -996,8 +1006,30 @@
       Object.keys(nodes).forEach(function (k) {  // a site linked to but not loaded goes last
         if (siteOrder.indexOf(nodes[k].site) < 0) siteOrder.push(nodes[k].site);
       });
-      tree(host, { site: "", edges: edges, bases: bases, siteOrder: siteOrder }, nodes, uses, keys, ["repo", "none"]);
+      tree(host, { site: "", edges: edges, bases: bases, siteOrder: prerequisitesFirst(siteOrder, nodes, edges) }, nodes, uses, keys, ["repo", "none"]);
     });
+  }
+
+  /* Sort sites so each comes after every site it uses (an edge [a, b] means a uses b), keeping the
+     given order among sites that do not depend on one another.  A cycle between sites cannot be
+     ordered, so the site with the fewest unplaced prerequisites goes next. */
+  function prerequisitesFirst(sites, nodes, edges) {
+    var need = {};
+    sites.forEach(function (s) { need[s] = {}; });
+    edges.forEach(function (e) {
+      var a = nodes[e[0]], b = nodes[e[1]];
+      if (a && b && a.site !== b.site && need[a.site]) need[a.site][b.site] = 1;
+    });
+    var placed = {}, out = [], rest = sites.slice();
+    function open(s) { return Object.keys(need[s]).filter(function (p) { return !placed[p]; }).length; }
+    while (rest.length) {
+      var next = rest.filter(function (s) { return open(s) === 0; })[0];
+      if (!next) next = rest.slice().sort(function (x, y) { return open(x) - open(y); })[0];
+      placed[next] = 1;
+      out.push(next);
+      rest.splice(rest.indexOf(next), 1);
+    }
+    return out;
   }
 
   var all = document.getElementById("dependency-graph-all");
