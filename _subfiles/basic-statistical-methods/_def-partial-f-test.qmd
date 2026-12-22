@@ -25,6 +25,9 @@ $$
 Its [p-value](inference.qmd#def-p-value) is $\Pr(F^* \ge F)$,
 where $F^*$ has the $F_{q,\, n-p-1}$ distribution ([F-distribution](inference.qmd#def-f-dist)).
 
-Sources: @vittinghoff2e [Section 4.3], @dobson4e [Section 6.3], @wikipedia_f_test, and @wiktionary_partial.
+Source: [@vittinghoff2e, Section 4.3;
+@dobson4e, Section 6.3;
+@wikipedia_f_test;
+@wiktionary_partial].
 <!-- def-equiv-ok: the first display states the null hypothesis; only F is defined by an equation -->
 :::
