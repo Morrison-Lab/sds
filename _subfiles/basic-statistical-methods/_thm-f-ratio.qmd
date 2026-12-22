@@ -12,3 +12,72 @@ $$ {#eq-f-ratio}
 
 Source: @wikipedia_f_distribution.
 :::
+
+::: proof
+
+Let $\Rvar = \frac{\Chisqvar_1 / \df_1}{\Chisqvar_2 / \df_2}$,
+which is positive.
+For every $\rvar > 0$:
+
+$$
+\ba
+\Prf{\Rvar \le \rvar}
+&= \Prf{\Chisqvar_1 \le \rvar \cd \frac{\df_1 \Chisqvar_2}{\df_2}}
+&& \text{(multiply by } \df_1 \Chisqvar_2 / \df_2 > 0 \text{)} \\
+&= \int_{0}^{\infty} \int_{0}^{\rvar \df_1 \chisqvar_2 / \df_2} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \chisqvar_2} \, d\chisqvar_1 \, d\chisqvar_2
+&& \text{(independence)} \\
+&= \int_{0}^{\infty} \int_{0}^{\rvar} \pf{\Chisqvar_1 = \intvar \, \frac{\df_1 \chisqvar_2}{\df_2}} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \frac{\df_1 \chisqvar_2}{\df_2} \, d\intvar \, d\chisqvar_2
+&& \text{(substitute } \chisqvar_1 = \intvar \df_1 \chisqvar_2 / \df_2 \text{)} \\
+&= \int_{0}^{\rvar} \int_{0}^{\infty} \pf{\Chisqvar_1 = \intvar \, \frac{\df_1 \chisqvar_2}{\df_2}} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \frac{\df_1 \chisqvar_2}{\df_2} \, d\chisqvar_2 \, d\intvar
+&& \text{(change the order of integration)}
+\ea
+$$ {#eq-f-ratio-cdf}
+
+The second step uses the [product of the two densities as the joint density](https://morrison-lab.github.io/pds/independence.html#thm-indpt-density),
+and the last is [Tonelli's theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure).
+So $\Rvar$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv),
+and the inner integral is its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) at $\intvar$.
+At $\rvar > 0$, the density is:
+
+$$
+\ba
+\pf{\Rvar = \rvar}
+&= \int_{0}^{\infty} \pf{\Chisqvar_1 = \rvar \, \frac{\df_1 \chisqvar_2}{\df_2}} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \frac{\df_1 \chisqvar_2}{\df_2} \, d\chisqvar_2
+&& \text{(the inner integral at } \rvar \text{)} \\
+&= \int_{0}^{\infty} \frac{\powf{\frac{\df_1}{\df_2} \rvar \chisqvar_2}{\df_1/2 - 1} \e{-\frac{\df_1 \rvar}{2 \df_2} \chisqvar_2}}{2^{\df_1/2} \gammafn(\df_1/2)} \cd \frac{\chisqvar_2^{\df_2/2 - 1} \e{-\chisqvar_2/2}}{2^{\df_2/2} \gammafn(\df_2/2)} \cd \frac{\df_1 \chisqvar_2}{\df_2} \, d\chisqvar_2
+&& \text{(the two densities)} \\
+&= \frac{\powf{\frac{\df_1}{\df_2}}{\df_1/2} \rvar^{\df_1/2 - 1}}{2^{(\df_1 + \df_2)/2} \gammafn(\df_1/2) \, \gammafn(\df_2/2)} \int_{0}^{\infty} \chisqvar_2^{\df_1/2 - 1} \e{-\frac{\df_1 \rvar}{2 \df_2} \chisqvar_2} \, \chisqvar_2^{\df_2/2 - 1} \e{-\chisqvar_2/2} \, \chisqvar_2 \, d\chisqvar_2
+&& \text{(factor out what does not depend on } \chisqvar_2 \text{)} \\
+&= \frac{\powf{\frac{\df_1}{\df_2}}{\df_1/2} \rvar^{\df_1/2 - 1}}{2^{(\df_1 + \df_2)/2} \gammafn(\df_1/2) \, \gammafn(\df_2/2)} \int_{0}^{\infty} \chisqvar_2^{(\df_1 + \df_2)/2 - 1} \e{-\frac{1}{2} \paren{1 + \df_1 \rvar / \df_2} \chisqvar_2} \, d\chisqvar_2
+&& \text{(add the exponents)}
+\ea
+$$ {#eq-f-ratio-density}
+
+By @eq-gamma-density-integral with $\shape = (\df_1 + \df_2)/2$ and $\rate = \frac{1}{2} \paren{1 + \df_1 \rvar / \df_2}$,
+the [integral](https://morrison-lab.github.io/mds/calculus-ftc.html#def-definite-integral) is:
+
+$$
+\ba
+\int_{0}^{\infty} \chisqvar_2^{(\df_1 + \df_2)/2 - 1} \e{-\frac{1}{2} \paren{1 + \df_1 \rvar / \df_2} \chisqvar_2} \, d\chisqvar_2
+&= \gammafn\paren{(\df_1 + \df_2)/2} \, \powf{\frac{1}{2} \paren{1 + \frac{\df_1 \rvar}{\df_2}}}{-(\df_1 + \df_2)/2}
+&& \text{(gamma density)} \\
+&= \gammafn\paren{(\df_1 + \df_2)/2} \, 2^{(\df_1 + \df_2)/2} \, \powf{1 + \frac{\df_1 \rvar}{\df_2}}{-(\df_1 + \df_2)/2}
+&& \text{(power of a product)}
+\ea
+$$ {#eq-f-ratio-integral}
+
+Substituting this integral into the last line of @eq-f-ratio-density,
+where the factor $2^{(\df_1 + \df_2)/2}$ divides out,
+gives for $\rvar > 0$:
+
+$$
+\pf{\Rvar = \rvar} = \frac{\gammafn\paren{(\df_1 + \df_2)/2}}{\gammafn(\df_1/2) \, \gammafn(\df_2/2)}
+\powf{\frac{\df_1}{\df_2}}{\df_1/2}
+\rvar^{\df_1/2 - 1}
+\powf{1 + \frac{\df_1 \rvar}{\df_2}}{-(\df_1 + \df_2)/2}
+$$ {#eq-f-ratio-density-result}
+
+For $\rvar \le 0$, the density is $0$, because $\Rvar$ is positive.
+So $\Rvar$ has the $\dF_{\df_1, \df_2}$ density in @eq-f-density.
+
+:::

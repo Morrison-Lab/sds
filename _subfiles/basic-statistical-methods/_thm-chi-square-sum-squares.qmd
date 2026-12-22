@@ -11,3 +11,90 @@ $$ {#eq-chi-square-sum-squares}
 
 Source: @wikipedia_chi_squared_distribution.
 :::
+
+::: proof
+
+The proof is by [induction](https://morrison-lab.github.io/mcs/chapters/induction.html#def-proof-by-induction) on $\df$.
+
+**Base case.**
+For $\df = 1$ and every $\rvar > 0$:
+
+$$
+\ba
+\Prf{\Stdgauss_1^2 \le \rvar}
+&= \Prf{-\sqrt{\rvar} \le \Stdgauss_1 \le \sqrt{\rvar}}
+&& \text{(take square roots)} \\
+&= \int_{-\sqrt{\rvar}}^{\sqrt{\rvar}} \frac{1}{\sqrt{2\circconst}} \, \e{-\stdgauss^2/2} \, d\stdgauss
+&& \text{(standard Gaussian density)} \\
+&= 2 \int_{0}^{\sqrt{\rvar}} \frac{1}{\sqrt{2\circconst}} \, \e{-\stdgauss^2/2} \, d\stdgauss
+&& \text{(the integrand is an even function)} \\
+&= 2 \int_{0}^{\rvar} \frac{1}{\sqrt{2\circconst}} \, \e{-\intvar/2} \, \frac{1}{2\sqrt{\intvar}} \, d\intvar
+&& \text{(substitute } \stdgauss = \sqrt{\intvar} \text{)} \\
+&= \int_{0}^{\rvar} \frac{1}{\sqrt{2\circconst}} \, \intvar^{1/2 - 1} \e{-\intvar/2} \, d\intvar
+&& \text{(collect the powers of } \intvar \text{)}
+\ea
+$$ {#eq-chi-square-base-cdf}
+
+The third step is the [integral of an even function](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-even-function).
+So $\Stdgauss_1^2$ has a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) that is a constant times $\rvar^{1/2 - 1} \e{-\rvar/2}$ for $\rvar > 0$,
+and $0$ for $\rvar \le 0$.
+By @eq-chi-square-density,
+the $\dchisq_{1}$ density is also a constant times $\rvar^{1/2 - 1} \e{-\rvar/2}$ there.
+Both densities [integrate](https://morrison-lab.github.io/mds/calculus-ftc.html#def-definite-integral) to $1$,
+so the two constants are equal,
+and $\Stdgauss_1^2 \sim \dchisq_{1}$.
+
+**Inductive step.**
+Suppose that the theorem holds for $\df$,
+and let $\Stdgauss_1, \ldots, \Stdgauss_{\df + 1}$ be mutually independent standard Gaussians.
+Let $\Chisqvar_1 = \Stdgauss_1^2 + \cdots + \Stdgauss_{\df}^2$
+and $\Chisqvar_2 = \Stdgauss_{\df + 1}^2$.
+Then $\Chisqvar_1 \sim \dchisq_{\df}$ by the inductive hypothesis,
+$\Chisqvar_2 \sim \dchisq_{1}$ by the base case,
+and $\Chisqvar_1$ and $\Chisqvar_2$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+because they are [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of separate groups of mutually independent random variables.
+For every $\rvar > 0$:
+
+$$
+\ba
+\Prf{\Chisqvar_1 + \Chisqvar_2 \le \rvar}
+&= \int_{0}^{\rvar} \int_{0}^{\rvar - \chisqvar_1} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \chisqvar_2} \, d\chisqvar_2 \, d\chisqvar_1
+&& \text{(independence)} \\
+&= \int_{0}^{\rvar} \int_{\chisqvar_1}^{\rvar} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \intvar - \chisqvar_1} \, d\intvar \, d\chisqvar_1
+&& \text{(substitute } \chisqvar_2 = \intvar - \chisqvar_1 \text{)} \\
+&= \int_{0}^{\rvar} \int_{0}^{\intvar} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \intvar - \chisqvar_1} \, d\chisqvar_1 \, d\intvar
+&& \text{(change the order of integration)}
+\ea
+$$ {#eq-chi-square-step-cdf}
+
+The first step uses the [product of the two densities as the joint density](https://morrison-lab.github.io/pds/independence.html#thm-indpt-density),
+and the last is [Tonelli's theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure).
+So the inner integral is the density of $\Chisqvar_1 + \Chisqvar_2$ at $\intvar$.
+At $\rvar > 0$, the density is:
+
+$$
+\ba
+\pf{\Chisqvar_1 + \Chisqvar_2 = \rvar}
+&= \int_{0}^{\rvar} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \rvar - \chisqvar_1} \, d\chisqvar_1
+&& \text{(the inner integral at } \rvar \text{)} \\
+&\propto \int_{0}^{\rvar} \chisqvar_1^{\df/2 - 1} \e{-\chisqvar_1/2} \, \powf{\rvar - \chisqvar_1}{-1/2} \e{-(\rvar - \chisqvar_1)/2} \, d\chisqvar_1
+&& \text{(chi-square densities, without their constants)} \\
+&= \e{-\rvar/2} \int_{0}^{\rvar} \chisqvar_1^{\df/2 - 1} \powf{\rvar - \chisqvar_1}{-1/2} \, d\chisqvar_1
+&& \text{(multiply the exponentials)} \\
+&= \e{-\rvar/2} \int_{0}^{1} \powf{\rvar \intvar}{\df/2 - 1} \powf{\rvar - \rvar \intvar}{-1/2} \, \rvar \, d\intvar
+&& \text{(substitute } \chisqvar_1 = \rvar \intvar \text{)} \\
+&= \rvar^{(\df + 1)/2 - 1} \e{-\rvar/2} \int_{0}^{1} \intvar^{\df/2 - 1} \powf{1 - \intvar}{-1/2} \, d\intvar
+&& \text{(factor out the powers of } \rvar \text{)} \\
+&\propto \rvar^{(\df + 1)/2 - 1} \e{-\rvar/2}
+&& \text{(the integral does not depend on } \rvar \text{)}
+\ea
+$$ {#eq-chi-square-step-density}
+
+Here, $\propto$ means equal up to a constant factor that does not depend on $\rvar$.
+By @eq-chi-square-density,
+the $\dchisq_{\df + 1}$ density is also a constant times $\rvar^{(\df + 1)/2 - 1} \e{-\rvar/2}$ for $\rvar > 0$.
+Both densities are $0$ for $\rvar \le 0$ and integrate to $1$,
+so the two constants are equal,
+and $\Stdgauss_1^2 + \cdots + \Stdgauss_{\df + 1}^2 \sim \dchisq_{\df + 1}$.
+
+:::

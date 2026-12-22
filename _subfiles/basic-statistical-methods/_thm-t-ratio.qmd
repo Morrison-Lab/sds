@@ -12,3 +12,68 @@ $$ {#eq-t-ratio}
 
 Source: @wikipedia_students_t_distribution.
 :::
+
+::: proof
+
+Let $\Rvar = \Stdgauss / \sqrt{\Chisqvar/\df}$.
+For every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\rvar$:
+
+$$
+\ba
+\Prf{\Rvar \le \rvar}
+&= \Prf{\Stdgauss \le \rvar \sqrt{\Chisqvar/\df}}
+&& \text{(multiply by } \sqrt{\Chisqvar/\df} > 0 \text{)} \\
+&= \int_{0}^{\infty} \int_{-\infty}^{\rvar \sqrt{\chisqvar/\df}} \pf{\Stdgauss = \stdgauss} \, \pf{\Chisqvar = \chisqvar} \, d\stdgauss \, d\chisqvar
+&& \text{(independence)} \\
+&= \int_{0}^{\infty} \int_{-\infty}^{\rvar} \pf{\Stdgauss = \intvar \sqrt{\chisqvar/\df}} \, \pf{\Chisqvar = \chisqvar} \, \sqrt{\chisqvar/\df} \, d\intvar \, d\chisqvar
+&& \text{(substitute } \stdgauss = \intvar \sqrt{\chisqvar/\df} \text{)} \\
+&= \int_{-\infty}^{\rvar} \int_{0}^{\infty} \pf{\Stdgauss = \intvar \sqrt{\chisqvar/\df}} \, \pf{\Chisqvar = \chisqvar} \, \sqrt{\chisqvar/\df} \, d\chisqvar \, d\intvar
+&& \text{(change the order of integration)}
+\ea
+$$ {#eq-t-ratio-cdf}
+
+The second step uses the [product of the two densities as the joint density](https://morrison-lab.github.io/pds/independence.html#thm-indpt-density),
+and the last is [Tonelli's theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure).
+So $\Rvar$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv),
+and the inner integral is its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) at $\intvar$.
+At $\rvar$, the density is:
+
+$$
+\ba
+\pf{\Rvar = \rvar}
+&= \int_{0}^{\infty} \pf{\Stdgauss = \rvar \sqrt{\chisqvar/\df}} \, \pf{\Chisqvar = \chisqvar} \, \sqrt{\chisqvar/\df} \, d\chisqvar
+&& \text{(the inner integral at } \rvar \text{)} \\
+&= \int_{0}^{\infty} \frac{\e{-\rvar^2 \chisqvar/(2\df)}}{\sqrt{2\circconst}} \cd \frac{\chisqvar^{\df/2 - 1} \e{-\chisqvar/2}}{2^{\df/2} \gammafn(\df/2)} \cd \sqrt{\chisqvar/\df} \, d\chisqvar
+&& \text{(the two densities)} \\
+&= \frac{1}{\sqrt{2\circconst\df} \, 2^{\df/2} \gammafn(\df/2)} \int_{0}^{\infty} \e{-\rvar^2 \chisqvar/(2\df)} \, \chisqvar^{\df/2 - 1} \e{-\chisqvar/2} \, \sqrt{\chisqvar} \, d\chisqvar
+&& \text{(factor out the constants)} \\
+&= \frac{1}{\sqrt{2\circconst\df} \, 2^{\df/2} \gammafn(\df/2)} \int_{0}^{\infty} \chisqvar^{(\df + 1)/2 - 1} \e{-\frac{1}{2} \paren{1 + \rvar^2/\df} \chisqvar} \, d\chisqvar
+&& \text{(add the exponents)}
+\ea
+$$ {#eq-t-ratio-density}
+
+For all $\shape > 0$ and $\rate > 0$,
+the [gamma density](https://morrison-lab.github.io/pds/distributions.html#def-gamma) with shape $\shape$ and rate $\rate$ [integrates](https://morrison-lab.github.io/mds/calculus-ftc.html#def-definite-integral) to $1$,
+so:
+
+$$
+\int_{0}^{\infty} \chisqvar^{\shape - 1} \e{-\rate \chisqvar} \, d\chisqvar = \frac{\gammafn(\shape)}{\rate^{\shape}}
+$$ {#eq-gamma-density-integral}
+
+With $\shape = (\df + 1)/2$ and $\rate = \frac{1}{2} \paren{1 + \rvar^2/\df}$:
+
+$$
+\ba
+\pf{\Rvar = \rvar}
+&= \frac{\gammafn\paren{(\df + 1)/2}}{\sqrt{2\circconst\df} \, 2^{\df/2} \gammafn(\df/2)} \powf{\frac{1}{2} \paren{1 + \frac{\rvar^2}{\df}}}{-(\df + 1)/2}
+&& \text{(the gamma integral above)} \\
+&= \frac{\gammafn\paren{(\df + 1)/2} \, 2^{(\df + 1)/2}}{\sqrt{2\circconst\df} \, 2^{\df/2} \gammafn(\df/2)} \powf{1 + \frac{\rvar^2}{\df}}{-(\df + 1)/2}
+&& \text{(power of a product)} \\
+&= \frac{\gammafn\paren{(\df + 1)/2}}{\sqrt{\df\circconst} \, \gammafn(\df/2)} \powf{1 + \frac{\rvar^2}{\df}}{-(\df + 1)/2}
+&& \text{(} 2^{(\df + 1)/2} = \sqrt{2} \cd 2^{\df/2} \text{)}
+\ea
+$$ {#eq-t-ratio-density-result}
+
+The last line is the $\dt_{\df}$ density in @eq-t-density.
+
+:::
