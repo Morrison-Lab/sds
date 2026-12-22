@@ -91,7 +91,8 @@ $$
 \ea
 $$ {#eq-chi-square-step-density}
 
-Here, $\propto$ denotes equality up to a constant factor that does not depend on $\rvar$.
+Here, $\propto$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) that the two sides are [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) as $\rvar$ varies:
+the constant factor between them does not depend on $\rvar$.
 By @eq-chi-square-density,
 the $\dchisq_{\df + 1}$ density is also a constant times $\rvar^{(\df + 1)/2 - 1} \e{-\rvar/2}$ for $\rvar > 0$.
 Both densities are $0$ for $\rvar \le 0$.
