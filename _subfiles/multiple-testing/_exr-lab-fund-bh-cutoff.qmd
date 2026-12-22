@@ -1,10 +1,10 @@
 ::: {#exr-lab-fund-bh-cutoff}
 
-#### Lab: the Benjamini–Hochberg cutoff rank
+#### Lab: the Benjamini--Hochberg cutoff rank
 
 The managers' [p-values](inference.qmd#def-p-value) are those of @sol-lab-fund-all.
 
-Find the [Benjamini–Hochberg cutoff rank](multiple-testing.qmd#def-bh-cutoff) at [false discovery rate](multiple-testing.qmd#def-fdr) $0.1$ directly from the sorted p-values.
+Find the [Benjamini--Hochberg cutoff rank](multiple-testing.qmd#def-bh-cutoff) at [false discovery rate](multiple-testing.qmd#def-fdr) $0.1$ directly from the sorted p-values.
 
 ::: {.callout-tip}
 
