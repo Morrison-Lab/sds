@@ -4,8 +4,8 @@
 
 Use the [`Fund` data](#dat-fund).
 
-Apply the [test](basic-statistical-methods.qmd#def-one-sample-t-test) of @sol-lab-fund-ttest to each of the managers,
-then count the managers whose [p-value](inference.qmd#def-p-value) is below $0.05$.
+For how many managers does the [test](basic-statistical-methods.qmd#def-one-sample-t-test) of @sol-lab-fund-ttest
+give a [p-value](inference.qmd#def-p-value) below $0.05$?
 
 ::: {.callout-tip}
 

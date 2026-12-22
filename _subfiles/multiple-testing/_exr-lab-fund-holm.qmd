@@ -4,10 +4,9 @@
 
 The first five managers' [p-values](inference.qmd#def-p-value) are among those of @sol-lab-fund-all.
 
-Adjust them with the [Bonferroni correction](multiple-testing.qmd#def-bonferroni) and with [Holm's method](multiple-testing.qmd#def-holm),
-to hold the [family-wise error rate](multiple-testing.qmd#def-fwer) at $0.05$.
-
-Which managers does each method reject?
+With the [family-wise error rate](multiple-testing.qmd#def-fwer) held at $0.05$,
+how many more of these five managers does [Holm's method](multiple-testing.qmd#def-holm) reject
+than the [Bonferroni correction](multiple-testing.qmd#def-bonferroni)?
 
 ::: {.callout-tip}
 

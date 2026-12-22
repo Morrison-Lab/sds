@@ -1,10 +1,10 @@
 ::: {#exr-lab-fund-mean}
 
-#### Lab: the first manager's returns
+#### Lab: the first manager's mean return
 
 Use the [`Fund` data](#dat-fund).
 
-What are the [sample mean](exploratory-descriptive.qmd#def-sample-mean) and [sample standard deviation](exploratory-descriptive.qmd#def-sample-sd) of the excess returns of `Manager1`?
+What is the [sample mean](exploratory-descriptive.qmd#def-sample-mean) of the excess returns of `Manager1`?
 
 ::: {.callout-tip}
 

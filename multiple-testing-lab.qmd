@@ -25,7 +25,7 @@ library(tidymodels) # nolint: undesirable_function_linter
 py_require(py_packages)
 ```
 
-# The book's Chapter 13 lab {#sec-multiple-testing-isl-lab}
+# The Chapter 13 lab of *An Introduction to Statistical Learning* {#sec-multiple-testing-isl-lab}
 
 This page holds the code lab for the [multiple testing](multiple-testing.qmd) notes.
 
@@ -50,6 +50,14 @@ while the R code uses the tidyverse.
 {{< slidebreak >}}
 
 {{< include sds/_subfiles/multiple-testing/_sol-lab-fund-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exr-lab-fund-sd.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_sol-lab-fund-sd.qmd >}}
 
 {{< slidebreak >}}
 

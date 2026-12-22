@@ -12,7 +12,7 @@ This solution continues @sol-lab-fund-mean.
 #| code-fold: show
 #| fig-alt: >-
 #|   Histogram of the sample mean excess return of each of 2000 fund managers,
-#|   with a sharp peak at zero and heavy tails on both sides.
+#|   with most bars near zero and a few far out on both sides.
 import matplotlib.pyplot as plt
 
 fund_means = fund.mean()
@@ -30,7 +30,7 @@ plt.show()
 #| message: false
 #| fig-alt: >-
 #|   Histogram of the sample mean excess return of each of 2000 fund managers,
-#|   with a sharp peak at zero and heavy tails on both sides.
+#|   with most bars near zero and a few far out on both sides.
 library(ggplot2) # nolint: undesirable_function_linter
 
 fund_means <- map_dbl(fund, mean)
@@ -50,9 +50,15 @@ Bars counting the fund managers at each level of excess return, averaged over th
 
 ```{r}
 fund_per_bin <- length(fund_means) / 30
+fund_probs <- c(0.25, 0.75)
+fund_quartiles <- quantile(fund_means, fund_probs) |>
+  round(2)
+fund_range <- range(fund_means) |>
+  round(2)
 ```
 
-@fig-lab-fund-histogram shows a sharp peak at zero and heavy tails on both sides.
+In @fig-lab-fund-histogram, half of the managers' [means](exploratory-descriptive.qmd#def-sample-mean) lie between `{r} fund_quartiles[1]` and `{r} fund_quartiles[2]`,
+while the most extreme reach `{r} fund_range[1]` and `{r} fund_range[2]`.
 
 I chose 30 [bins](exploratory-descriptive.qmd#def-bin),
 which is `{r} round(fund_per_bin)` managers per bar on [average](exploratory-descriptive.qmd#def-sample-mean).

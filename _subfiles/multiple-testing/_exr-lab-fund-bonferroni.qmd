@@ -12,7 +12,7 @@ when it holds the [family-wise error rate](multiple-testing.qmd#def-fwer) at $0.
 #### Hint
 
 Multiply each [p-value](inference.qmd#def-p-value) by the count of [tests](basic-statistical-methods.qmd#def-one-sample-t-test),
-then [compare it](https://morrison-lab.github.io/lds/chapters/programming-primer-data-frames-plots.html#exm-prog-pandas) with $0.05$.
+then compare it with $0.05$.
 In R, `p.adjust()` does the multiplication.
 
 :::

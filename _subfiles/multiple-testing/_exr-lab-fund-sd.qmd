@@ -1,0 +1,18 @@
+::: {#exr-lab-fund-sd}
+
+#### Lab: the spread of the first manager's returns
+
+Use the [`Fund` data](#dat-fund).
+
+What is the [sample standard deviation](exploratory-descriptive.qmd#def-sample-sd) of the excess returns of `Manager1`?
+
+::: {.callout-tip}
+
+#### Hint
+
+Apply a summary function to the `Manager1` [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column),
+as in @sol-lab-fund-mean.
+
+:::
+
+:::
