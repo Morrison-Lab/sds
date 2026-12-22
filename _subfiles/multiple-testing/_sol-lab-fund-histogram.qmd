@@ -60,7 +60,7 @@ fund_range <- range(fund_means) |>
 In @fig-lab-fund-histogram, half of the managers' [means](exploratory-descriptive.qmd#def-sample-mean) lie between `{r} fund_quartiles[1]` and `{r} fund_quartiles[2]`,
 while the most extreme reach `{r} fund_range[1]` and `{r} fund_range[2]`.
 
-I chose 30 [bins](exploratory-descriptive.qmd#def-bin),
+The [histogram](exploratory-descriptive.qmd#def-histogram) uses 30 [bins](exploratory-descriptive.qmd#def-bin),
 which is `{r} round(fund_per_bin)` managers per bar on [average](exploratory-descriptive.qmd#def-sample-mean).
 Far fewer bins would hide the shape inside a few wide bars,
 and far more would leave most bars with only a few managers,
