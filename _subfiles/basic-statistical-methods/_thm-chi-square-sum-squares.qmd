@@ -65,12 +65,15 @@ and $\Chisqvar_2 = \Stdgauss_{\df + 1}^2$.
 Then $\Chisqvar_1 \sim \dchisq_{\df}$ by that assumption,
 and $\Chisqvar_2 \sim \dchisq_{1}$ by the first case.
 
-$\Chisqvar_1$ and $\Chisqvar_2$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+$\Chisqvar_1$ and $\Chisqvar_2$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
+because they are [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of two separate groups of independent variables.
+To see why that is enough, start from the densities.
 The [joint density](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pdf) of $\Stdgauss_1, \ldots, \Stdgauss_{\df + 1}$ is the [product of their densities](https://morrison-lab.github.io/pds/independence.html#thm-indpt-density).
 An [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) about $\Chisqvar_1$ restricts only the first $\df$ variables,
 and an event about $\Chisqvar_2$ restricts only the last one.
-So the integral that gives the probability of both events is the product of an integral over the first $\df$ variables and an integral over the last one,
-which are the probabilities of the two events.
+So the probability of both events is a product of two integrals:
+one over the first $\df$ variables, and one over the last variable.
+These two integrals are the probabilities of the two events.
 
 By @eq-chi-square-density,
 $\Chisqvar_1$ and $\Chisqvar_2$ are positive with probability one.
