@@ -344,6 +344,26 @@
    "url": "https://morrison-lab.github.io/mcs/sets.html#def-subset"
   },
   {
+   "id": "mds/algebra-basics#def-power",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-power",
+   "kind": "def",
+   "title": "power",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-power"
+  },
+  {
+   "id": "mds/algebra-basics#def-square",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-square",
+   "kind": "def",
+   "title": "square",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square"
+  },
+  {
    "id": "mds/algebra-basics#def-square-root",
    "site": "mds",
    "page": "algebra-basics",
@@ -394,6 +414,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term"
   },
   {
+   "id": "mds/algebra-sums#def-proportional",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-proportional",
+   "kind": "def",
+   "title": "proportional",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional"
+  },
+  {
    "id": "mds/algebra-sums#def-ratio",
    "site": "mds",
    "page": "algebra-sums",
@@ -434,6 +464,16 @@
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative"
   },
   {
+   "id": "mds/calculus-double-integrals#thm-tonelli-measure",
+   "site": "mds",
+   "page": "calculus-double-integrals",
+   "div": "thm-tonelli-measure",
+   "kind": "thm",
+   "title": "tonelli measure",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure"
+  },
+  {
    "id": "mds/calculus-ftc#def-gamma-function",
    "site": "mds",
    "page": "calculus-ftc",
@@ -444,6 +484,46 @@
    "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function"
   },
   {
+   "id": "mds/calculus-ftc#thm-ftc-part1",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "thm-ftc-part1",
+   "kind": "thm",
+   "title": "ftc part1",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part1"
+  },
+  {
+   "id": "mds/calculus-ftc#thm-integral-even-function",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "thm-integral-even-function",
+   "kind": "thm",
+   "title": "integral even function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-even-function"
+  },
+  {
+   "id": "mds/calculus-integration#def-continuous",
+   "site": "mds",
+   "page": "calculus-integration",
+   "div": "def-continuous",
+   "kind": "def",
+   "title": "continuous",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous"
+  },
+  {
+   "id": "mds/calculus-integration#def-integrand",
+   "site": "mds",
+   "page": "calculus-integration",
+   "div": "def-integrand",
+   "kind": "def",
+   "title": "integrand",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand"
+  },
+  {
    "id": "mds/linear-algebra-subspaces#def-full-column-rank",
    "site": "mds",
    "page": "linear-algebra-subspaces",
@@ -452,6 +532,16 @@
    "title": "full column rank",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/linear-algebra-subspaces.html#def-full-column-rank"
+  },
+  {
+   "id": "mds/measures-integrals#def-integral",
+   "site": "mds",
+   "page": "measures-integrals",
+   "div": "def-integral",
+   "kind": "def",
+   "title": "integral",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/measures-integrals.html#def-integral"
   },
   {
    "id": "pds/distributions#def-event-rate",
@@ -602,6 +692,16 @@
    "title": "indpt",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/independence.html#def-indpt"
+  },
+  {
+   "id": "pds/independence#thm-indpt-density",
+   "site": "pds",
+   "page": "independence",
+   "div": "thm-indpt-density",
+   "kind": "thm",
+   "title": "indpt density",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/independence.html#thm-indpt-density"
   },
   {
    "id": "pds/limit-theorems#def-convergence-in-probability",
@@ -774,6 +874,26 @@
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv"
   },
   {
+   "id": "pds/random-variables#def-joint-pdf",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-joint-pdf",
+   "kind": "def",
+   "title": "joint pdf",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-joint-pdf"
+  },
+  {
+   "id": "pds/random-variables#def-normal",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-normal",
+   "kind": "def",
+   "title": "normal",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-normal"
+  },
+  {
    "id": "pds/random-variables#def-pdf",
    "site": "pds",
    "page": "random-variables",
@@ -822,6 +942,26 @@
    "title": "std normal",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-std-normal"
+  },
+  {
+   "id": "pds/random-variables#thm-cdf-derivative-density",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "thm-cdf-derivative-density",
+   "kind": "thm",
+   "title": "cdf derivative density",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#thm-cdf-derivative-density"
+  },
+  {
+   "id": "pds/random-variables#thm-density-sums-to-one",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "thm-density-sums-to-one",
+   "kind": "thm",
+   "title": "density sums to one",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#thm-density-sums-to-one"
   },
   {
    "id": "pds/variance-covariance#def-cond-variance",
@@ -3251,7 +3391,7 @@
    "kind": "def",
    "title": "Approximate confidence interval",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "sds/inference#def-chi-square-dist",
@@ -3271,7 +3411,7 @@
    "kind": "def",
    "title": "Confidence coefficient",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "sds/inference#def-confidence-interval",
@@ -3281,7 +3421,7 @@
    "kind": "def",
    "title": "Confidence interval",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "sds/inference#def-confidence-set",
@@ -3291,7 +3431,7 @@
    "kind": "def",
    "title": "Confidence set",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "sds/inference#def-conservative-confidence-interval",
@@ -3301,7 +3441,7 @@
    "kind": "def",
    "title": "Conservative confidence interval",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "sds/inference#def-coverage-probability",
@@ -3311,7 +3451,7 @@
    "kind": "def",
    "title": "Coverage probability",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "sds/inference#def-exact-confidence-interval",
@@ -3321,7 +3461,7 @@
    "kind": "def",
    "title": "Exact confidence interval",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "sds/inference#def-f-dist",
@@ -3331,7 +3471,7 @@
    "kind": "def",
    "title": "F-distribution",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "sds/inference#def-inference",
@@ -3351,7 +3491,7 @@
    "kind": "def",
    "title": "Margin of error, radius, half-width",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "sds/inference#def-null-hypothesis",
@@ -3424,6 +3564,16 @@
    "position": 3
   },
   {
+   "id": "sds/inference#lem-gamma-integral",
+   "site": "sds",
+   "page": "inference",
+   "div": "lem-gamma-integral",
+   "kind": "lem",
+   "title": "An integral of a power times an exponential is a gamma function over a power",
+   "external": false,
+   "position": 11
+  },
+  {
    "id": "sds/inference#thm-chi-square-sum-squares",
    "site": "sds",
    "page": "inference",
@@ -3441,7 +3591,7 @@
    "kind": "thm",
    "title": "A ratio of independent scaled chi-squares has an F-distribution",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "sds/inference#thm-t-ratio",
@@ -3451,7 +3601,7 @@
    "kind": "thm",
    "title": "A standard Gaussian over the root of an independent scaled chi-square has a t-distribution",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "sds/intro-MLEs#def-einf",
@@ -7698,8 +7848,76 @@
    "sds/inference#def-null-hypothesis"
   ],
   [
+   "sds/inference#lem-gamma-integral",
+   "mds/calculus-ftc#def-gamma-function"
+  ],
+  [
+   "sds/inference#lem-gamma-integral",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "mds/algebra-sums#def-proportional"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "mds/calculus-double-integrals#thm-tonelli-measure"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "mds/calculus-ftc#thm-ftc-part1"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "mds/calculus-ftc#thm-integral-even-function"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "mds/calculus-integration#def-integrand"
+  ],
+  [
    "sds/inference#thm-chi-square-sum-squares",
    "pds/independence#def-indpt"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "pds/independence#thm-indpt-density"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "pds/random-variables#def-cdf"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "pds/random-variables#def-joint-pdf"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "pds/random-variables#def-normal"
   ],
   [
    "sds/inference#thm-chi-square-sum-squares",
@@ -7711,7 +7929,23 @@
   ],
   [
    "sds/inference#thm-chi-square-sum-squares",
+   "pds/random-variables#thm-cdf-derivative-density"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "pds/random-variables#thm-density-sums-to-one"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
    "sds/inference#def-chi-square-dist"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
+   "mds/algebra-basics#def-power"
   ],
   [
    "sds/inference#thm-f-ratio",
@@ -7719,7 +7953,51 @@
   ],
   [
    "sds/inference#thm-f-ratio",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
+   "mds/calculus-double-integrals#thm-tonelli-measure"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
+   "mds/calculus-ftc#thm-ftc-part1"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
+   "mds/calculus-integration#def-integrand"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
    "pds/independence#def-indpt"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
+   "pds/independence#thm-indpt-density"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
+   "pds/random-variables#def-cdf"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
+   "pds/random-variables#thm-cdf-derivative-density"
   ],
   [
    "sds/inference#thm-f-ratio",
@@ -7730,12 +8008,80 @@
    "sds/inference#def-f-dist"
   ],
   [
+   "sds/inference#thm-f-ratio",
+   "sds/inference#lem-gamma-integral"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "mds/algebra-basics#def-power"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "mds/calculus-double-integrals#thm-tonelli-measure"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "mds/calculus-ftc#thm-ftc-part1"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "mds/calculus-integration#def-integrand"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
    "sds/inference#thm-t-ratio",
    "pds/independence#def-indpt"
   ],
   [
    "sds/inference#thm-t-ratio",
+   "pds/independence#thm-indpt-density"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "pds/random-variables#def-cdf"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
    "pds/random-variables#def-std-normal"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "pds/random-variables#thm-cdf-derivative-density"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "sds/inference#thm-t-ratio",
@@ -7744,6 +8090,10 @@
   [
    "sds/inference#thm-t-ratio",
    "sds/inference#def-t-dist"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "sds/inference#lem-gamma-integral"
   ],
   [
    "sds/intro-MLEs#def-einf",

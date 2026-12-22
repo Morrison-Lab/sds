@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-20 21:26:15 (PST)
+Last modified: 2026-12-22 06:48:29 (PST)
 
 # 1 Inference
 
@@ -201,10 +201,83 @@ The tests on this page compare a test statistic with one of three families of [d
 
 > **NOTE:**
 >
+> *Proof*. The proof is by [induction](https://morrison-lab.github.io/mcs/chapters/induction.html#def-proof-by-induction) on $\operatorname{df}$.
+>
+> **The case** $\operatorname{df}= 1$. For every $x> 0$:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(Z_1^2 \le x\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(Z_1 \in \mathopen{}\left[-\sqrt{x}, \sqrt{x}\right]\mathclose{}\right)\mathclose{}}
+> && \text{(take square roots)} \\
+> &= \int_{-\sqrt{x}}^{\sqrt{x}} \frac{1}{\sqrt{2\pi}} \, \text{e}^{-z^2/2} \, dz
+> && \text{(definition of the standard Gaussian density)} \\
+> &= 2 \int_{0}^{\sqrt{x}} \frac{1}{\sqrt{2\pi}} \, \text{e}^{-z^2/2} \, dz
+> && \text{(the integrand is an even function)} \\
+> &= 2 \int_{0}^{x} \frac{1}{\sqrt{2\pi}} \, \text{e}^{-u/2} \, \frac{1}{2\sqrt{u}} \, du
+> && \text{(substitute } z= \sqrt{u} \text{, } dz= \tfrac{1}{2\sqrt{u}} \, du\text{)} \\
+> &= \int_{0}^{x} \frac{1}{\sqrt{2\pi}} \, \text{e}^{-u/2} \, \frac{1}{\sqrt{u}} \, du
+> && \text{(multiply } 2 \text{ by } \tfrac{1}{2} \text{)} \\
+> &= \int_{0}^{x} \frac{1}{\sqrt{2\pi}} \, u^{1/2 - 1} \text{e}^{-u/2} \, du
+> && \text{(} \tfrac{1}{\sqrt{u}} = u^{1/2 - 1} \text{)}
+> \end{aligned}
+> \tag{3}$$
+>
+> The second step uses the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with mean $0$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1$, and the third is the rule for the [integral of an even function](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-even-function). The last [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) for $u> 0$, so by the [fundamental theorem of calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part1), its value at $x$ is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [cumulative distribution function](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) of $Z_1^2$. For $x\le 0$, that function is $0$: a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is never negative, and $Z_1$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), so the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that its square is $0$ is $0$. So $Z_1^2$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), and the [derivative of its cumulative distribution function is its density](https://morrison-lab.github.io/pds/random-variables.html#thm-cdf-derivative-density). This density is a constant times $x^{1/2 - 1} \text{e}^{-x/2}$ for $x> 0$, and $0$ for $x\le 0$.
+>
+> By [Equation 1](#eq-chi-square-density), the $\chi^{2}_{1}$ density has the same form. [Every density integrates to one](https://morrison-lab.github.io/pds/random-variables.html#thm-density-sums-to-one), so the two constants are equal. Thus $Z_1^2 \sim \chi^{2}_{1}$.
+>
+> **From** $\operatorname{df}$ to $\operatorname{df}+ 1$. Suppose that the result holds for every [collection](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-collection) of $\operatorname{df}$ such [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable), and let $Z_1, \ldots, Z_{\operatorname{df}+ 1}$ be [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) random variables, each with the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal). Let $V_1 = Z_1^2 + \cdots + Z_{\operatorname{df}}^2$ and $V_2 = Z_{\operatorname{df}+ 1}^2$. Then $V_1 \sim \chi^{2}_{\operatorname{df}}$ by that assumption, and $V_2 \sim \chi^{2}_{1}$ by the first case.
+>
+> $V_1$ and $V_2$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), because they are [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of two separate groups of independent variables. The densities show why that is enough. The [joint density](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pdf) of $Z_1, \ldots, Z_{\operatorname{df}+ 1}$ is the [product of their densities](https://morrison-lab.github.io/pds/independence.html#thm-indpt-density). An [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) about $V_1$ restricts only the first $\operatorname{df}$ variables, and an event about $V_2$ restricts only the last one. So the probability of both events is a product of two integrals: one over the first $\operatorname{df}$ variables, and one over the last variable. These two integrals are the probabilities of the two events.
+>
+> By [Equation 1](#eq-chi-square-density), $V_1$ and $V_2$ are positive with probability one. So ${\Pr\mathopen{}\left(V_1 + V_2 \le x\right)\mathclose{}} = 0$ for $x\le 0$. For every $x> 0$:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(V_1 + V_2 \le x\right)\mathclose{}}
+> &= \int_{0}^{x} \int_{0}^{x- v_1} {\mathbb{p}\mathopen{}\left(V_1 = v_1\right)\mathclose{}} \, {\mathbb{p}\mathopen{}\left(V_2 = v_2\right)\mathclose{}} \, dv_2 \, dv_1
+> && \text{(independence)} \\
+> &= \int_{0}^{x} \int_{v_1}^{x} {\mathbb{p}\mathopen{}\left(V_1 = v_1\right)\mathclose{}} \, {\mathbb{p}\mathopen{}\left(V_2 = u- v_1\right)\mathclose{}} \, du\, dv_1
+> && \text{(substitute } v_2 = u- v_1 \text{, } dv_2 = du\text{)} \\
+> &= \int_{0}^{x} \int_{0}^{u} {\mathbb{p}\mathopen{}\left(V_1 = v_1\right)\mathclose{}} \, {\mathbb{p}\mathopen{}\left(V_2 = u- v_1\right)\mathclose{}} \, dv_1 \, du
+> && \text{(change the order of integration)}
+> \end{aligned}
+> \tag{4}$$
+>
+> The first step uses the [product of the two densities as the joint density](https://morrison-lab.github.io/pds/independence.html#thm-indpt-density). The last step is [Tonelli’s theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure), which applies because the integrand is never negative. Both orders cover the same triangle, where $v_1$ runs from $0$ to $u$ and $u$ runs up to $x$. Let ${g\mathopen{}\left(u\right)\mathclose{}}$ be the inner integral in the last line. For every $x> 0$:
+>
+> $$\begin{aligned}
+> {g\mathopen{}\left(x\right)\mathclose{}}
+> &= \int_{0}^{x} {\mathbb{p}\mathopen{}\left(V_1 = v_1\right)\mathclose{}} \, {\mathbb{p}\mathopen{}\left(V_2 = x- v_1\right)\mathclose{}} \, dv_1
+> && \text{(definition of } g\text{)} \\
+> &\propto \int_{0}^{x} v_1^{\operatorname{df}/2 - 1} \text{e}^{-v_1/2} \, {\mathopen{}\left(x- v_1\right)\mathclose{}}^{1/2 - 1} \text{e}^{-(x- v_1)/2} \, dv_1
+> && \text{(definition of the chi-square density)} \\
+> &= \int_{0}^{x} v_1^{\operatorname{df}/2 - 1} {\mathopen{}\left(x- v_1\right)\mathclose{}}^{1/2 - 1} \, \text{e}^{-x/2} \, dv_1
+> && \text{(add the exponents of } \text{e}\text{)} \\
+> &= \text{e}^{-x/2} \int_{0}^{x} v_1^{\operatorname{df}/2 - 1} {\mathopen{}\left(x- v_1\right)\mathclose{}}^{1/2 - 1} \, dv_1
+> && \text{(factor out } \text{e}^{-x/2} \text{)} \\
+> &= \text{e}^{-x/2} \int_{0}^{1} {\mathopen{}\left(xu\right)\mathclose{}}^{\operatorname{df}/2 - 1} {\mathopen{}\left(x- xu\right)\mathclose{}}^{1/2 - 1} \, x\, du
+> && \text{(substitute } v_1 = xu\text{, } dv_1 = x\, du\text{)} \\
+> &= \text{e}^{-x/2} \int_{0}^{1} {\mathopen{}\left(xu\right)\mathclose{}}^{\operatorname{df}/2 - 1} {\mathopen{}\left(x\mathopen{}\left[1 - u\right]\mathclose{}\right)\mathclose{}}^{1/2 - 1} \, x\, du
+> && \text{(factor } x\text{ out of } x- xu\text{)} \\
+> &= \text{e}^{-x/2} \int_{0}^{1} x^{\operatorname{df}/2 - 1} u^{\operatorname{df}/2 - 1} \, x^{1/2 - 1} {\mathopen{}\left(1 - u\right)\mathclose{}}^{1/2 - 1} \, x\, du
+> && \text{(power of a product)} \\
+> &= x^{\operatorname{df}/2 - 1} \, x^{1/2 - 1} \, x\, \text{e}^{-x/2} \int_{0}^{1} u^{\operatorname{df}/2 - 1} {\mathopen{}\left(1 - u\right)\mathclose{}}^{1/2 - 1} \, du
+> && \text{(factor out the powers of } x\text{)} \\
+> &= x^{(\operatorname{df}+ 1)/2 - 1} \text{e}^{-x/2} \int_{0}^{1} u^{\operatorname{df}/2 - 1} {\mathopen{}\left(1 - u\right)\mathclose{}}^{1/2 - 1} \, du
+> && \text{(add the exponents of } x\text{)} \\
+> &\propto x^{(\operatorname{df}+ 1)/2 - 1} \text{e}^{-x/2}
+> && \text{(the integral does not depend on } x\text{)}
+> \end{aligned}
+> \tag{5}$$
+>
+> Here, $\propto$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) that the two sides are [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) as $x$ varies: the constant factor between them does not depend on $x$. So $g$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) every positive number, and as in the first case, $V_1 + V_2$ is continuous with density ${g\mathopen{}\left(x\right)\mathclose{}}$ for $x> 0$ and $0$ for $x\le 0$. By [Equation 1](#eq-chi-square-density), the $\chi^{2}_{\operatorname{df}+ 1}$ density is also a constant times $x^{(\operatorname{df}+ 1)/2 - 1} \text{e}^{-x/2}$ for $x> 0$, and $0$ for $x\le 0$. Both densities integrate to one, so the two constants are equal. Thus $Z_1^2 + \cdots + Z_{\operatorname{df}+ 1}^2 \sim \chi^{2}_{\operatorname{df}+ 1}$.
+
+> **NOTE:**
+>
 > **Example 5 (The 0.95 quantile of** $\chi^{2}_{1}$) By [Theorem 1](#thm-chi-square-sum-squares), $Z^2$ is a $\chi^{2}_{1}$ [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) for a [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) $Z$. For every $x\ge 0$, the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that $Z^2$ is at most $x$ is the event that $Z$ lies between $-\sqrt{x}$ and $\sqrt{x}$:
 >
 > $${\Pr\mathopen{}\left(Z^2 \le x\right)\mathclose{}} = {\Pr\mathopen{}\left(Z\in \mathopen{}\left[-\sqrt{x}, \sqrt{x}\right]\mathclose{}\right)\mathclose{}}
-> \tag{3}$$
+> \tag{6}$$
 >
 > So the 0.95 quantile of $\chi^{2}_{1}$ is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal), as [Figure 2](#fig-chi-square-quantile) shows:
 >
@@ -247,7 +320,7 @@ The tests on this page compare a test statistic with one of three families of [d
 >
 > $${\mathbb{p}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{\Gamma\mathopen{}\left((\operatorname{df}+ 1)/2\right)\mathclose{}}{\sqrt{\operatorname{df}\pi} \, \Gamma(\operatorname{df}/2)}
 > {\mathopen{}\left(1 + \frac{x^2}{\operatorname{df}}\right)\mathclose{}}^{-(\operatorname{df}+ 1)/2}
-> \tag{4}$$
+> \tag{7}$$
 >
 > for every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x$, where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function).
 >
@@ -255,7 +328,7 @@ The tests on this page compare a test statistic with one of three families of [d
 
 > **NOTE:**
 >
-> **Example 6 (t densities have heavier tails than the standard Gaussian density)** [Figure 3](#fig-t-densities) plots the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in [Equation 4](#eq-t-density) for $\operatorname{df}= 1, 4, 30$, with the [standard Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) for comparison. Each t density is symmetric about $0$, like the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal), but puts more [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) far from $0$. As $\operatorname{df}$ grows, the t density approaches the Gaussian density.
+> **Example 6 (t densities have heavier tails than the standard Gaussian density)** [Figure 3](#fig-t-densities) plots the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in [Equation 7](#eq-t-density) for $\operatorname{df}= 1, 4, 30$, with the [standard Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) for comparison. Each t density is symmetric about $0$, like the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal), but puts more [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) far from $0$. As $\operatorname{df}$ grows, the t density approaches the Gaussian density.
 >
 > > **NOTE:**
 > >
@@ -305,12 +378,111 @@ The tests on this page compare a test statistic with one of three families of [d
 
 > **NOTE:**
 >
+> **Lemma 1 (An integral of a power times an exponential is a gamma function over a power)** For every positive number $\alpha$ and every positive number ${\lambda}$, the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $v^{\alpha- 1} \text{e}^{-{\lambda}v}$ over the positive numbers is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function) at $\alpha$, divided by ${\lambda}^{\alpha}$:
+>
+> $$\int_{0}^{\infty} v^{\alpha- 1} \text{e}^{-{\lambda}v} \, dv= \frac{\Gamma(\alpha)}{{\lambda}^{\alpha}}
+> \tag{8}$$
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> \int_{0}^{\infty} v^{\alpha- 1} \text{e}^{-{\lambda}v} \, dv
+> &= \int_{0}^{\infty} {\mathopen{}\left(\frac{u}{{\lambda}}\right)\mathclose{}}^{\alpha- 1} \text{e}^{-u} \, \frac{1}{{\lambda}} \, du
+> && \text{(substitute } v= \tfrac{u}{{\lambda}} \text{, } dv= \tfrac{1}{{\lambda}} \, du\text{)} \\
+> &= \int_{0}^{\infty} \frac{u^{\alpha- 1}}{{\lambda}^{\alpha- 1}} \, \text{e}^{-u} \, \frac{1}{{\lambda}} \, du
+> && \text{(power of a quotient)} \\
+> &= \int_{0}^{\infty} \frac{u^{\alpha- 1}}{{\lambda}^{\alpha}} \, \text{e}^{-u} \, du
+> && \text{(} {\lambda}^{\alpha- 1} \cdot{\lambda}= {\lambda}^{\alpha} \text{)} \\
+> &= \frac{1}{{\lambda}^{\alpha}} \int_{0}^{\infty} u^{\alpha- 1} \text{e}^{-u} \, du
+> && \text{(factor out the constant)} \\
+> &= \frac{\Gamma(\alpha)}{{\lambda}^{\alpha}}
+> && \text{(definition of the gamma function)}
+> \end{aligned}
+> \tag{9}$$
+
+> **NOTE:**
+>
 > **Theorem 2 (A standard Gaussian over the root of an independent scaled chi-square has a t-distribution)** Let $Z$ have the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal), let $V$ have the [chi-square distribution](#def-chi-square-dist) with $\operatorname{df}$ degrees of freedom, and let $Z$ and $V$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). Then $Z$ divided by $\sqrt{V/\operatorname{df}}$ has the [t-distribution](#def-t-dist) with $\operatorname{df}$ degrees of freedom:
 >
 > $$\frac{Z}{\sqrt{V/\operatorname{df}}} \sim \operatorname{t}_{\operatorname{df}}
-> \tag{5}$$
+> \tag{10}$$
 >
 > Source: Wikipedia contributors [\[14\]](#ref-wikipedia_students_t_distribution).
+
+> **NOTE:**
+>
+> *Proof*. By [Equation 1](#eq-chi-square-density), $V$ is positive with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) one, so the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $X= Z/ \sqrt{V/\operatorname{df}}$ is defined with probability one. For every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x$:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(X\le x\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(Z\le x\sqrt{V/\operatorname{df}}\right)\mathclose{}}
+> && \text{(multiply by } \sqrt{V/\operatorname{df}} > 0 \text{)} \\
+> &= \int_{0}^{\infty} \int_{-\infty}^{x\sqrt{v/\operatorname{df}}} {\mathbb{p}\mathopen{}\left(Z= z\right)\mathclose{}} \, {\mathbb{p}\mathopen{}\left(V= v\right)\mathclose{}} \, dz\, dv
+> && \text{(independence)} \\
+> &= \int_{0}^{\infty} \int_{-\infty}^{x} {\mathbb{p}\mathopen{}\left(Z= u\sqrt{v/\operatorname{df}}\right)\mathclose{}} \, {\mathbb{p}\mathopen{}\left(V= v\right)\mathclose{}} \, \sqrt{v/\operatorname{df}} \, du\, dv
+> && \text{(substitute } z= u\sqrt{v/\operatorname{df}} \text{, } dz= \sqrt{v/\operatorname{df}} \, du\text{)} \\
+> &= \int_{-\infty}^{x} \int_{0}^{\infty} {\mathbb{p}\mathopen{}\left(Z= u\sqrt{v/\operatorname{df}}\right)\mathclose{}} \, {\mathbb{p}\mathopen{}\left(V= v\right)\mathclose{}} \, \sqrt{v/\operatorname{df}} \, dv\, du
+> && \text{(change the order of integration)}
+> \end{aligned}
+> \tag{11}$$
+>
+> The second step uses the [product of the two densities as the joint density](https://morrison-lab.github.io/pds/independence.html#thm-indpt-density). The last step is [Tonelli’s theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure), which applies because the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is never negative. Let ${g\mathopen{}\left(u\right)\mathclose{}}$ be the inner [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) in the last line. The densities in it are the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with mean $0$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1$ and the chi-square density in [Equation 1](#eq-chi-square-density):
+>
+> $$\begin{aligned}
+> {g\mathopen{}\left(x\right)\mathclose{}}
+> &= \int_{0}^{\infty} {\mathbb{p}\mathopen{}\left(Z= x\sqrt{v/\operatorname{df}}\right)\mathclose{}} \, {\mathbb{p}\mathopen{}\left(V= v\right)\mathclose{}} \, \sqrt{v/\operatorname{df}} \, dv
+> && \text{(definition of } g\text{)} \\
+> &= \int_{0}^{\infty} \frac{\text{e}^{-x^2 v/(2\operatorname{df})}}{\sqrt{2\pi}} \cdot\frac{v^{\operatorname{df}/2 - 1} \text{e}^{-v/2}}{2^{\operatorname{df}/2} \Gamma(\operatorname{df}/2)} \cdot\sqrt{v/\operatorname{df}} \, dv
+> && \text{(definitions of the two densities)} \\
+> &= \int_{0}^{\infty} \frac{\text{e}^{-x^2 v/(2\operatorname{df})}}{\sqrt{2\pi}} \cdot\frac{v^{\operatorname{df}/2 - 1} \text{e}^{-v/2}}{2^{\operatorname{df}/2} \Gamma(\operatorname{df}/2)} \cdot\frac{v^{1/2}}{\sqrt{\operatorname{df}}} \, dv
+> && \text{(root of a quotient)} \\
+> &= \frac{1}{\sqrt{2\pi} \, 2^{\operatorname{df}/2} \Gamma(\operatorname{df}/2) \sqrt{\operatorname{df}}} \int_{0}^{\infty} \text{e}^{-x^2 v/(2\operatorname{df})} v^{\operatorname{df}/2 - 1} \text{e}^{-v/2} v^{1/2} \, dv
+> && \text{(factor out the constants)} \\
+> &= \frac{1}{\sqrt{2\pi} \, 2^{\operatorname{df}/2} \Gamma(\operatorname{df}/2) \sqrt{\operatorname{df}}} \int_{0}^{\infty} v^{(\operatorname{df}+ 1)/2 - 1} \text{e}^{-x^2 v/(2\operatorname{df})} \text{e}^{-v/2} \, dv
+> && \text{(add the exponents of } v\text{)} \\
+> &= \frac{1}{\sqrt{2\pi} \, 2^{\operatorname{df}/2} \Gamma(\operatorname{df}/2) \sqrt{\operatorname{df}}} \int_{0}^{\infty} v^{(\operatorname{df}+ 1)/2 - 1} \text{e}^{-x^2 v/(2\operatorname{df}) - v/2} \, dv
+> && \text{(add the exponents of } \text{e}\text{)} \\
+> &= \frac{1}{\sqrt{2\pi} \, 2^{\operatorname{df}/2} \Gamma(\operatorname{df}/2) \sqrt{\operatorname{df}}} \int_{0}^{\infty} v^{(\operatorname{df}+ 1)/2 - 1} \text{e}^{-\frac{1}{2} \mathopen{}\left(1 + x^2/\operatorname{df}\right)\mathclose{} v} \, dv
+> && \text{(factor out } -v/2 \text{)}
+> \end{aligned}
+> \tag{12}$$
+>
+> [Lemma 1](#lem-gamma-integral) gives the last integral, with $\alpha= (\operatorname{df}+ 1)/2$ and ${\lambda}= \frac{1}{2} \mathopen{}\left(1 + x^2/\operatorname{df}\right)\mathclose{}$:
+>
+> $$\begin{aligned}
+> \int_{0}^{\infty} v^{(\operatorname{df}+ 1)/2 - 1} \text{e}^{-\frac{1}{2} \mathopen{}\left(1 + x^2/\operatorname{df}\right)\mathclose{} v} \, dv
+> &= \Gamma\mathopen{}\left((\operatorname{df}+ 1)/2\right)\mathclose{} \, {\mathopen{}\left(\frac{1}{2} \mathopen{}\left(1 + \frac{x^2}{\operatorname{df}}\right)\mathclose{}\right)\mathclose{}}^{-(\operatorname{df}+ 1)/2}
+> && \text{(gamma integral)} \\
+> &= \Gamma\mathopen{}\left((\operatorname{df}+ 1)/2\right)\mathclose{} \, {\mathopen{}\left(\frac{1}{2}\right)\mathclose{}}^{-(\operatorname{df}+ 1)/2} {\mathopen{}\left(1 + \frac{x^2}{\operatorname{df}}\right)\mathclose{}}^{-(\operatorname{df}+ 1)/2}
+> && \text{(power of a product)} \\
+> &= \Gamma\mathopen{}\left((\operatorname{df}+ 1)/2\right)\mathclose{} \, 2^{(\operatorname{df}+ 1)/2} {\mathopen{}\left(1 + \frac{x^2}{\operatorname{df}}\right)\mathclose{}}^{-(\operatorname{df}+ 1)/2}
+> && \text{(negative power of } \tfrac{1}{2} \text{)}
+> \end{aligned}
+> \tag{13}$$
+>
+> The [powers](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of $2$ and the [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) in the two displays combine:
+>
+> $$\begin{aligned}
+> \frac{2^{(\operatorname{df}+ 1)/2}}{\sqrt{2\pi} \, 2^{\operatorname{df}/2} \sqrt{\operatorname{df}}}
+> &= \frac{\sqrt{2} \cdot 2^{\operatorname{df}/2}}{\sqrt{2\pi} \, 2^{\operatorname{df}/2} \sqrt{\operatorname{df}}}
+> && \text{(split the exponent of } 2 \text{)} \\
+> &= \frac{\sqrt{2}}{\sqrt{2\pi} \sqrt{\operatorname{df}}}
+> && \text{(divide top and bottom by } 2^{\operatorname{df}/2} \text{)} \\
+> &= \frac{\sqrt{2}}{\sqrt{2} \sqrt{\pi} \sqrt{\operatorname{df}}}
+> && \text{(root of a product)} \\
+> &= \frac{1}{\sqrt{\pi} \sqrt{\operatorname{df}}}
+> && \text{(divide top and bottom by } \sqrt{2} \text{)} \\
+> &= \frac{1}{\sqrt{\operatorname{df}\pi}}
+> && \text{(root of a product)}
+> \end{aligned}
+> \tag{14}$$
+>
+> Together, [Equation 12](#eq-t-ratio-density), [Equation 13](#eq-t-ratio-integral), and [Equation 14](#eq-t-ratio-constant) give:
+>
+> $${g\mathopen{}\left(x\right)\mathclose{}} = \frac{\Gamma\mathopen{}\left((\operatorname{df}+ 1)/2\right)\mathclose{}}{\sqrt{\operatorname{df}\pi} \, \Gamma(\operatorname{df}/2)} {\mathopen{}\left(1 + \frac{x^2}{\operatorname{df}}\right)\mathclose{}}^{-(\operatorname{df}+ 1)/2}
+> \tag{15}$$
+>
+> So $g$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), and by [Equation 11](#eq-t-ratio-cdf) and the [fundamental theorem of calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part1), $g$ is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [cumulative distribution function](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) of $X$. Thus $X$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), and [that derivative is its density](https://morrison-lab.github.io/pds/random-variables.html#thm-cdf-derivative-density). By [Equation 7](#eq-t-density), $g$ is the $\operatorname{t}_{\operatorname{df}}$ density.
 
 > **NOTE:**
 >
@@ -334,7 +506,7 @@ The tests on this page compare a test statistic with one of three families of [d
 > {\mathopen{}\left(1 + \frac{\operatorname{df}_1 x}{\operatorname{df}_2}\right)\mathclose{}}^{-(\operatorname{df}_1 + \operatorname{df}_2)/2}, & x> 0 \\
 > 0, & x\le 0
 > \end{cases}
-> \tag{6}$$
+> \tag{16}$$
 >
 > where $\Gamma$ is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function).
 >
@@ -342,7 +514,7 @@ The tests on this page compare a test statistic with one of three families of [d
 
 > **NOTE:**
 >
-> **Example 8 (F densities for several pairs of degrees of freedom)** [Figure 4](#fig-f-densities) plots the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in [Equation 6](#eq-f-density) for three [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) $(\operatorname{df}_1, \operatorname{df}_2)$. With $\operatorname{df}_1 = 1$, the density decreases on $(0, \infty)$, so its values are largest near $0$. As $\operatorname{df}_1$ and $\operatorname{df}_2$ grow, the peak moves toward $1$ and the density concentrates around it.
+> **Example 8 (F densities for several pairs of degrees of freedom)** [Figure 4](#fig-f-densities) plots the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) in [Equation 16](#eq-f-density) for three [pairs](https://morrison-lab.github.io/mcs/chapters/sets.html#def-ordered-pair) $(\operatorname{df}_1, \operatorname{df}_2)$. With $\operatorname{df}_1 = 1$, the density decreases on $(0, \infty)$, so its values are largest near $0$. As $\operatorname{df}_1$ and $\operatorname{df}_2$ grow, the peak moves toward $1$ and the density concentrates around it.
 >
 > > **NOTE:**
 > >
@@ -390,16 +562,97 @@ The tests on this page compare a test statistic with one of three families of [d
 > **Theorem 3 (A ratio of independent scaled chi-squares has an F-distribution)** Let $V_1$ and $V_2$ have [chi-square distributions](#def-chi-square-dist) with $\operatorname{df}_1$ and $\operatorname{df}_2$ degrees of freedom, and let $V_1$ and $V_2$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). Then the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of $V_1 / \operatorname{df}_1$ to $V_2 / \operatorname{df}_2$ has the [F-distribution](#def-f-dist) with $\operatorname{df}_1$ and $\operatorname{df}_2$ degrees of freedom:
 >
 > $$\frac{V_1 / \operatorname{df}_1}{V_2 / \operatorname{df}_2} \sim \operatorname{F}_{\operatorname{df}_1, \operatorname{df}_2}
-> \tag{7}$$
+> \tag{17}$$
 >
 > Source: Wikipedia contributors [\[15\]](#ref-wikipedia_f_distribution).
+
+> **NOTE:**
+>
+> *Proof*. By [Equation 1](#eq-chi-square-density), $V_1$ and $V_2$ are positive with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) one, so the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $X= \frac{V_1 / \operatorname{df}_1}{V_2 / \operatorname{df}_2}$ is defined and positive with probability one. For every $x> 0$:
+>
+> $$\begin{aligned}
+> {\Pr\mathopen{}\left(X\le x\right)\mathclose{}}
+> &= {\Pr\mathopen{}\left(V_1 \le x\, \frac{\operatorname{df}_1 V_2}{\operatorname{df}_2}\right)\mathclose{}}
+> && \text{(multiply by } \operatorname{df}_1 V_2 / \operatorname{df}_2 > 0 \text{)} \\
+> &= \int_{0}^{\infty} \int_{0}^{x\operatorname{df}_1 v_2 / \operatorname{df}_2} {\mathbb{p}\mathopen{}\left(V_1 = v_1\right)\mathclose{}} \, {\mathbb{p}\mathopen{}\left(V_2 = v_2\right)\mathclose{}} \, dv_1 \, dv_2
+> && \text{(independence)} \\
+> &= \int_{0}^{\infty} \int_{0}^{x} {\mathbb{p}\mathopen{}\left(V_1 = u\, \frac{\operatorname{df}_1 v_2}{\operatorname{df}_2}\right)\mathclose{}} \, {\mathbb{p}\mathopen{}\left(V_2 = v_2\right)\mathclose{}} \, \frac{\operatorname{df}_1 v_2}{\operatorname{df}_2} \, du\, dv_2
+> && \text{(substitute } v_1 = u\, \tfrac{\operatorname{df}_1 v_2}{\operatorname{df}_2} \text{, } dv_1 = \tfrac{\operatorname{df}_1 v_2}{\operatorname{df}_2} \, du\text{)} \\
+> &= \int_{0}^{x} \int_{0}^{\infty} {\mathbb{p}\mathopen{}\left(V_1 = u\, \frac{\operatorname{df}_1 v_2}{\operatorname{df}_2}\right)\mathclose{}} \, {\mathbb{p}\mathopen{}\left(V_2 = v_2\right)\mathclose{}} \, \frac{\operatorname{df}_1 v_2}{\operatorname{df}_2} \, dv_2 \, du
+> && \text{(change the order of integration)}
+> \end{aligned}
+> \tag{18}$$
+>
+> The second step uses the [product of the two densities as the joint density](https://morrison-lab.github.io/pds/independence.html#thm-indpt-density). The last step is [Tonelli’s theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure), which applies because the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is never negative. Let ${g\mathopen{}\left(u\right)\mathclose{}}$ be the inner [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) in the last line. Both densities in it are the chi-square density in [Equation 1](#eq-chi-square-density). For every $x> 0$:
+>
+> $$\begin{aligned}
+> {g\mathopen{}\left(x\right)\mathclose{}}
+> &= \int_{0}^{\infty} {\mathbb{p}\mathopen{}\left(V_1 = x\, \frac{\operatorname{df}_1 v_2}{\operatorname{df}_2}\right)\mathclose{}} \, {\mathbb{p}\mathopen{}\left(V_2 = v_2\right)\mathclose{}} \, \frac{\operatorname{df}_1 v_2}{\operatorname{df}_2} \, dv_2
+> && \text{(definition of } g\text{)} \\
+> &= \int_{0}^{\infty} \frac{{\mathopen{}\left(\frac{\operatorname{df}_1}{\operatorname{df}_2} xv_2\right)\mathclose{}}^{\operatorname{df}_1/2 - 1} \text{e}^{-\frac{\operatorname{df}_1 x}{2 \operatorname{df}_2} v_2}}{2^{\operatorname{df}_1/2} \Gamma(\operatorname{df}_1/2)} \cdot\frac{v_2^{\operatorname{df}_2/2 - 1} \text{e}^{-v_2/2}}{2^{\operatorname{df}_2/2} \Gamma(\operatorname{df}_2/2)} \cdot\frac{\operatorname{df}_1}{\operatorname{df}_2} \, v_2 \, dv_2
+> && \text{(definition of the chi-square density)} \\
+> &= \int_{0}^{\infty} \frac{{\mathopen{}\left(\frac{\operatorname{df}_1}{\operatorname{df}_2}\right)\mathclose{}}^{\operatorname{df}_1/2 - 1} x^{\operatorname{df}_1/2 - 1} v_2^{\operatorname{df}_1/2 - 1} \text{e}^{-\frac{\operatorname{df}_1 x}{2 \operatorname{df}_2} v_2}}{2^{\operatorname{df}_1/2} \Gamma(\operatorname{df}_1/2)} \cdot\frac{v_2^{\operatorname{df}_2/2 - 1} \text{e}^{-v_2/2}}{2^{\operatorname{df}_2/2} \Gamma(\operatorname{df}_2/2)} \cdot\frac{\operatorname{df}_1}{\operatorname{df}_2} \, v_2 \, dv_2
+> && \text{(power of a product)} \\
+> &= \frac{{\mathopen{}\left(\frac{\operatorname{df}_1}{\operatorname{df}_2}\right)\mathclose{}}^{\operatorname{df}_1/2 - 1} \frac{\operatorname{df}_1}{\operatorname{df}_2} \, x^{\operatorname{df}_1/2 - 1}}{2^{\operatorname{df}_1/2} \Gamma(\operatorname{df}_1/2) \, 2^{\operatorname{df}_2/2} \Gamma(\operatorname{df}_2/2)} \int_{0}^{\infty} v_2^{\operatorname{df}_1/2 - 1} \text{e}^{-\frac{\operatorname{df}_1 x}{2 \operatorname{df}_2} v_2} v_2^{\operatorname{df}_2/2 - 1} \text{e}^{-v_2/2} v_2 \, dv_2
+> && \text{(factor out what does not depend on } v_2 \text{)}
+> \end{aligned}
+> \tag{19}$$
+>
+> The integrand simplifies:
+>
+> $$\begin{aligned}
+> v_2^{\operatorname{df}_1/2 - 1} \text{e}^{-\frac{\operatorname{df}_1 x}{2 \operatorname{df}_2} v_2} v_2^{\operatorname{df}_2/2 - 1} \text{e}^{-v_2/2} v_2
+> &= v_2^{(\operatorname{df}_1 + \operatorname{df}_2)/2 - 1} \text{e}^{-\frac{\operatorname{df}_1 x}{2 \operatorname{df}_2} v_2} \text{e}^{-v_2/2}
+> && \text{(add the exponents of } v_2 \text{)} \\
+> &= v_2^{(\operatorname{df}_1 + \operatorname{df}_2)/2 - 1} \text{e}^{-\frac{\operatorname{df}_1 x}{2 \operatorname{df}_2} v_2 - v_2/2}
+> && \text{(add the exponents of } \text{e}\text{)} \\
+> &= v_2^{(\operatorname{df}_1 + \operatorname{df}_2)/2 - 1} \text{e}^{-\frac{1}{2} \mathopen{}\left(1 + \operatorname{df}_1 x/ \operatorname{df}_2\right)\mathclose{} v_2}
+> && \text{(factor out } -v_2/2 \text{)}
+> \end{aligned}
+> \tag{20}$$
+>
+> [Lemma 1](#lem-gamma-integral) gives its integral, with $\alpha= (\operatorname{df}_1 + \operatorname{df}_2)/2$ and ${\lambda}= \frac{1}{2} \mathopen{}\left(1 + \operatorname{df}_1 x/ \operatorname{df}_2\right)\mathclose{}$:
+>
+> $$\begin{aligned}
+> \int_{0}^{\infty} v_2^{(\operatorname{df}_1 + \operatorname{df}_2)/2 - 1} \text{e}^{-\frac{1}{2} \mathopen{}\left(1 + \operatorname{df}_1 x/ \operatorname{df}_2\right)\mathclose{} v_2} \, dv_2
+> &= \Gamma\mathopen{}\left((\operatorname{df}_1 + \operatorname{df}_2)/2\right)\mathclose{} \, {\mathopen{}\left(\frac{1}{2} \mathopen{}\left(1 + \frac{\operatorname{df}_1 x}{\operatorname{df}_2}\right)\mathclose{}\right)\mathclose{}}^{-(\operatorname{df}_1 + \operatorname{df}_2)/2}
+> && \text{(gamma integral)} \\
+> &= \Gamma\mathopen{}\left((\operatorname{df}_1 + \operatorname{df}_2)/2\right)\mathclose{} \, {\mathopen{}\left(\frac{1}{2}\right)\mathclose{}}^{-(\operatorname{df}_1 + \operatorname{df}_2)/2} {\mathopen{}\left(1 + \frac{\operatorname{df}_1 x}{\operatorname{df}_2}\right)\mathclose{}}^{-(\operatorname{df}_1 + \operatorname{df}_2)/2}
+> && \text{(power of a product)} \\
+> &= \Gamma\mathopen{}\left((\operatorname{df}_1 + \operatorname{df}_2)/2\right)\mathclose{} \, 2^{(\operatorname{df}_1 + \operatorname{df}_2)/2} {\mathopen{}\left(1 + \frac{\operatorname{df}_1 x}{\operatorname{df}_2}\right)\mathclose{}}^{-(\operatorname{df}_1 + \operatorname{df}_2)/2}
+> && \text{(negative power of } \tfrac{1}{2} \text{)}
+> \end{aligned}
+> \tag{21}$$
+>
+> The factors in front of the integral combine with the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of $2$ here:
+>
+> $$\begin{aligned}
+> \frac{{\mathopen{}\left(\frac{\operatorname{df}_1}{\operatorname{df}_2}\right)\mathclose{}}^{\operatorname{df}_1/2 - 1} \frac{\operatorname{df}_1}{\operatorname{df}_2} \cdot 2^{(\operatorname{df}_1 + \operatorname{df}_2)/2}}{2^{\operatorname{df}_1/2} \, 2^{\operatorname{df}_2/2}}
+> &= \frac{{\mathopen{}\left(\frac{\operatorname{df}_1}{\operatorname{df}_2}\right)\mathclose{}}^{\operatorname{df}_1/2} \cdot 2^{(\operatorname{df}_1 + \operatorname{df}_2)/2}}{2^{\operatorname{df}_1/2} \, 2^{\operatorname{df}_2/2}}
+> && \text{(add the exponents of } \tfrac{\operatorname{df}_1}{\operatorname{df}_2} \text{)} \\
+> &= \frac{{\mathopen{}\left(\frac{\operatorname{df}_1}{\operatorname{df}_2}\right)\mathclose{}}^{\operatorname{df}_1/2} \cdot 2^{(\operatorname{df}_1 + \operatorname{df}_2)/2}}{2^{(\operatorname{df}_1 + \operatorname{df}_2)/2}}
+> && \text{(add the exponents of } 2 \text{)} \\
+> &= {\mathopen{}\left(\frac{\operatorname{df}_1}{\operatorname{df}_2}\right)\mathclose{}}^{\operatorname{df}_1/2}
+> && \text{(divide top and bottom by } 2^{(\operatorname{df}_1 + \operatorname{df}_2)/2} \text{)}
+> \end{aligned}
+> \tag{22}$$
+>
+> Together, [Equation 19](#eq-f-ratio-density), [Equation 20](#eq-f-ratio-integrand), [Equation 21](#eq-f-ratio-integral), and [Equation 22](#eq-f-ratio-constant) give, for every $x> 0$:
+>
+> $${g\mathopen{}\left(x\right)\mathclose{}} = \frac{\Gamma\mathopen{}\left((\operatorname{df}_1 + \operatorname{df}_2)/2\right)\mathclose{}}{\Gamma(\operatorname{df}_1/2) \, \Gamma(\operatorname{df}_2/2)}
+> {\mathopen{}\left(\frac{\operatorname{df}_1}{\operatorname{df}_2}\right)\mathclose{}}^{\operatorname{df}_1/2}
+> x^{\operatorname{df}_1/2 - 1}
+> {\mathopen{}\left(1 + \frac{\operatorname{df}_1 x}{\operatorname{df}_2}\right)\mathclose{}}^{-(\operatorname{df}_1 + \operatorname{df}_2)/2}
+> \tag{23}$$
+>
+> So $g$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) every positive number, and by [Equation 18](#eq-f-ratio-cdf) and the [fundamental theorem of calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part1), ${g\mathopen{}\left(x\right)\mathclose{}}$ is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [cumulative distribution function](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) of $X$ at every $x> 0$. For $x\le 0$, that function is $0$, because $X$ is positive with probability one. Thus $X$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), and [the derivative of its cumulative distribution function is its density](https://morrison-lab.github.io/pds/random-variables.html#thm-cdf-derivative-density): ${g\mathopen{}\left(x\right)\mathclose{}}$ for $x> 0$, and $0$ for $x\le 0$. By [Equation 16](#eq-f-density), this density is the $\operatorname{F}_{\operatorname{df}_1, \operatorname{df}_2}$ density.
 
 > **NOTE:**
 >
 > **Example 9 (A squared t random variable has an F-distribution)** Let $X= Z/ \sqrt{V/\operatorname{df}}$ as in [Theorem 2](#thm-t-ratio). Then
 >
 > $$X^2 = \frac{Z^2 / 1}{V/ \operatorname{df}},
-> \tag{8}$$
+> \tag{24}$$
 >
 > where, as [Theorem 1](#thm-chi-square-sum-squares) shows, $Z^2$ has the $\chi^{2}_{1}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), and $Z^2$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $V$. So, as [Theorem 3](#thm-f-ratio) shows, $X^2$ has the $\operatorname{F}_{1, \operatorname{df}}$ distribution, and the 0.95 quantile of $\operatorname{F}_{1, \operatorname{df}}$ is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the 0.975 quantile of $\operatorname{t}_{\operatorname{df}}$. For $\operatorname{df}= 9$, [Figure 5](#fig-f-quantile) marks this quantile on the $\operatorname{F}_{1, 9}$ [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf):
 >
