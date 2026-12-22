@@ -44,7 +44,8 @@ so by the [fundamental theorem of calculus](https://morrison-lab.github.io/mds/c
 its value at $\rvar$ is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [cumulative distribution function](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) of $\Stdgauss_1^2$.
 For $\rvar \le 0$, that function is $0$:
 a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is never negative,
-and $\Stdgauss_1$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), so the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that its square is $0$ is $0$.
+and $\Stdgauss_1$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv),
+so the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that its square is $0$ is $0$.
 So $\Stdgauss_1^2$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv),
 and the [derivative of its cumulative distribution function is its density](https://morrison-lab.github.io/pds/random-variables.html#thm-cdf-derivative-density).
 This density is a constant times $\rvar^{1/2 - 1} \e{-\rvar/2}$ for $\rvar > 0$,
@@ -66,13 +67,14 @@ Then $\Chisqvar_1 \sim \dchisq_{\df}$ by that assumption,
 and $\Chisqvar_2 \sim \dchisq_{1}$ by the first case.
 
 $\Chisqvar_1$ and $\Chisqvar_2$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
-because they are [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of two separate groups of independent variables.
-To see why that is enough, start from the densities.
+because they are [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of two separate groups of independent variables.
+The densities show why that is enough.
 The [joint density](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pdf) of $\Stdgauss_1, \ldots, \Stdgauss_{\df + 1}$ is the [product of their densities](https://morrison-lab.github.io/pds/independence.html#thm-indpt-density).
 An [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) about $\Chisqvar_1$ restricts only the first $\df$ variables,
 and an event about $\Chisqvar_2$ restricts only the last one.
 So the probability of both events is a product of two integrals:
-one over the first $\df$ variables, and one over the last variable.
+one over the first $\df$ variables,
+and one over the last variable.
 These two integrals are the probabilities of the two events.
 
 By @eq-chi-square-density,
