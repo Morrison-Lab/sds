@@ -25,6 +25,7 @@ sum(fund_pvalues < 0.05)
 :::
 
 ```{r}
+#| include: false
 fund_rejected <- sum(fund_pvalues < 0.05)
 fund_expected <- 0.05 * length(fund_pvalues)
 ```

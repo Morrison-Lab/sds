@@ -11,7 +11,7 @@ give a [p-value](inference.qmd#def-p-value) below $0.05$?
 
 #### Hint
 
-The [test routine](https://morrison-lab.github.io/lds/chapters/programming-primer-functions-libraries.html#exm-prog-scipy) in Python takes a whole table plus an axis,
+In Python, the `ttest_1samp()` function of the [`scipy.stats` module](https://morrison-lab.github.io/lds/chapters/programming-primer-functions-libraries.html#exm-prog-scipy) [tests](basic-statistical-methods.qmd#def-one-sample-t-test) every [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of a table at once,
 while in R you can [apply the test to each column](https://morrison-lab.github.io/lds/chapters/programming-primer-data-frames-plots.html#exm-prog-tidyverse-more).
 
 :::

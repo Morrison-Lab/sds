@@ -49,6 +49,7 @@ Bars counting the fund managers at each level of excess return, averaged over th
 :::
 
 ```{r}
+#| include: false
 fund_per_bin <- length(fund_means) / 30
 fund_probs <- c(0.25, 0.75)
 fund_quartiles <- quantile(fund_means, fund_probs) |>

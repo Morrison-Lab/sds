@@ -4,7 +4,7 @@ The data ship as the `Fund` data frame in the R package [`ISLR2`](https://CRAN.R
 and in the Python package [`ISLP`](https://pypi.org/project/ISLP/) [@hastie2026islp],
 with one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) per manager and one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per month,
 so the code on this page loads them from those packages.
-The returns are simulated, not observed [@james2022islr2, help page for `Fund`].
+The `Fund` help page in `ISLR2` says the returns are simulated, not observed.
 A manager's excess return is the manager's return minus a benchmark's,
 so a manager with no skill has an excess return of zero on average.
 

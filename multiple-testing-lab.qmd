@@ -14,7 +14,7 @@ format:
 {{< include sds/_subfiles/shared-config.qmd >}}
 
 ```{r}
-#| message: false
+#| include: false
 # The Python chunks on this page import ISLP, matplotlib, numpy, pandas,
 # scipy and statsmodels; reticulate provisions them.
 py_packages <- c(
