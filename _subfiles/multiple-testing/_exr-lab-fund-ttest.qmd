@@ -11,7 +11,7 @@ for the [null hypothesis](inference.qmd#def-null-hypothesis) that `Manager1` has
 
 #### Hint
 
-The [`scipy.stats` module](https://morrison-lab.github.io/lds/chapters/programming-primer-functions-libraries.html#exm-prog-scipy) has a [t-test](basic-statistical-methods.qmd#def-one-sample-t-test) in Python,
+In Python, `scipy.stats.ttest_1samp()` runs a [one-sample t-test](basic-statistical-methods.qmd#def-one-sample-t-test),
 while R has `t.test()`.
 
 :::
