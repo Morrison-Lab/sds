@@ -16,7 +16,7 @@ $$
 \end{aligned}
 $$
 
-uses the [statistic](sufficiency.qmd#def-statistic) below:
+uses the [statistic](sufficiency.qmd#def-statistic) $F$:
 
 $$
 F \eqdef \frac{(\text{RSS}_0 - \text{RSS}_1) / q}{\text{RSS}_1 / (n - p - 1)}.

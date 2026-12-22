@@ -1,8 +1,8 @@
 ::: {#rem-t-statistic-nongaussian}
 #### Non-Gaussian data
 
-When the observations are not Gaussian,
-$T$ still has approximately the standard Gaussian distribution
+When the observations are not [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal),
+$T$ still has approximately the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal)
 when $n$ is large,
 by the [central limit theorem](https://morrison-lab.github.io/pds/limit-theorems.html#sec-clt),
 and then $t_{n-1}$ is close to the standard Gaussian distribution

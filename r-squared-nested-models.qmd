@@ -35,6 +35,10 @@ format:
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/basic-statistical-methods/_rem-r-squared-interpretation.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/basic-statistical-methods/_exr-rss-ols-fit.qmd >}}
 
 {{< slidebreak >}}
