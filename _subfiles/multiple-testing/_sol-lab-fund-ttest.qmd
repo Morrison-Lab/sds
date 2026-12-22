@@ -28,6 +28,6 @@ round(fund_p, 4)
 
 The [p-value](inference.qmd#def-p-value) is `{r} round(fund_p, 4)`.
 At [significance level](inference.qmd#def-significance-level) $0.05$,
-the [test](basic-statistical-methods.qmd#def-one-sample-t-test) `{r} if (fund_p < 0.05) "rejects" else "does not reject"` the [null hypothesis](inference.qmd#def-null-hypothesis) for this one manager.
+the [test](basic-statistical-methods.qmd#def-one-sample-t-test) `{r} if (fund_p <= 0.05) "rejects" else "does not reject"` the [null hypothesis](inference.qmd#def-null-hypothesis) for this one manager.
 
 :::

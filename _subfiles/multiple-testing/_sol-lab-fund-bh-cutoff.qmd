@@ -33,7 +33,7 @@ max(fund_below)
 :::
 
 The [cutoff](multiple-testing.qmd#def-bh-cutoff) is `{r} max(fund_below)`,
-and it matches the `{r} sum(fund_bh < 0.1)` managers that @sol-lab-fund-bh rejects.
+and it matches the `{r} sum(fund_bh <= 0.1)` managers that @sol-lab-fund-bh rejects.
 The method rejects every manager whose [p-value](inference.qmd#def-p-value) is at most the p-value at the cutoff,
 so the number of managers rejected is the cutoff itself.
 

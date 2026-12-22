@@ -5,7 +5,7 @@
 Use the [`Fund` data](#dat-fund).
 
 For how many managers does the [test](basic-statistical-methods.qmd#def-one-sample-t-test) of @sol-lab-fund-ttest
-give a [p-value](inference.qmd#def-p-value) below $0.05$?
+give a [p-value](inference.qmd#def-p-value) of at most $0.05$?
 
 ::: {.callout-tip}
 

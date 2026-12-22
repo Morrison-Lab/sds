@@ -131,7 +131,7 @@ while the R code uses the tidyverse.
 
 {{< slidebreak >}}
 
-# A re-sampling approach {#sec-multiple-testing-lab-resampling}
+# A resampling approach {#sec-multiple-testing-lab-resampling}
 
 {{< slidebreak >}}
 

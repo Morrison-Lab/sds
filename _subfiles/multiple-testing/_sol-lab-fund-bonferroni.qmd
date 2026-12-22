@@ -9,7 +9,7 @@ This solution continues @sol-lab-fund-all.
 ```{python}
 #| code-fold: show
 fund_bonf = fund_ps * len(fund_ps)
-fund_bonf_below = fund_bonf < 0.05
+fund_bonf_below = fund_bonf <= 0.05
 fund_bonf_below.sum().item()
 ```
 
@@ -18,12 +18,12 @@ fund_bonf_below.sum().item()
 ```{r}
 #| code-fold: show
 fund_bonf <- p.adjust(fund_pvalues, method = "bonferroni")
-sum(fund_bonf < 0.05)
+sum(fund_bonf <= 0.05)
 ```
 
 :::
 
-The correction rejects `{r} sum(fund_bonf < 0.05)` of the `{r} length(fund_pvalues)` managers.
+The correction rejects `{r} sum(fund_bonf <= 0.05)` of the `{r} length(fund_pvalues)` managers.
 It rejects far fewer managers than the uncorrected [test](basic-statistical-methods.qmd#def-one-sample-t-test) did,
 because it guards against any wrong call across all the tests.
 

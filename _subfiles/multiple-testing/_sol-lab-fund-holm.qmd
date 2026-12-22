@@ -36,8 +36,8 @@ round(fund_five_holm, 4)
 
 ```{r}
 #| include: false
-fund_five_bonf_rejects <- fund_five_bonf[fund_five_bonf < 0.05] |> names()
-fund_five_holm_rejects <- fund_five_holm[fund_five_holm < 0.05] |> names()
+fund_five_bonf_rejects <- fund_five_bonf[fund_five_bonf <= 0.05] |> names()
+fund_five_holm_rejects <- fund_five_holm[fund_five_holm <= 0.05] |> names()
 ```
 
 The [Bonferroni correction](multiple-testing.qmd#def-bonferroni) rejects `{r} toString(fund_five_bonf_rejects)`,

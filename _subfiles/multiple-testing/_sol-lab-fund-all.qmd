@@ -10,7 +10,7 @@ This solution continues @sol-lab-fund-ttest.
 #| code-fold: show
 fund_all = stats.ttest_1samp(fund, 0)
 fund_ps = fund_all.pvalue
-fund_ps_below = fund_ps < 0.05
+fund_ps_below = fund_ps <= 0.05
 fund_ps_below.sum().item()
 ```
 
@@ -19,14 +19,14 @@ fund_ps_below.sum().item()
 ```{r}
 #| code-fold: show
 fund_pvalues <- map_dbl(fund, \(x) t.test(x)$p.value)
-sum(fund_pvalues < 0.05)
+sum(fund_pvalues <= 0.05)
 ```
 
 :::
 
 ```{r}
 #| include: false
-fund_rejected <- sum(fund_pvalues < 0.05)
+fund_rejected <- sum(fund_pvalues <= 0.05)
 fund_expected <- 0.05 * length(fund_pvalues)
 ```
 
