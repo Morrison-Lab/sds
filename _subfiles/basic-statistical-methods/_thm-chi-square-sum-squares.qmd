@@ -37,13 +37,14 @@ $$
 \ea
 $$ {#eq-chi-square-base-cdf}
 
-The second step uses the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with mean $0$ and variance $1$,
+The second step uses the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with mean $0$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1$,
 and the third is the rule for the [integral of an even function](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-even-function).
-The last integrand is continuous for $\intvar > 0$,
+The last [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) for $\intvar > 0$,
 so by the [fundamental theorem of calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part1),
-its value at $\rvar$ is the derivative of $\Prf{\Stdgauss_1^2 \le \rvar}$.
-For $\rvar \le 0$, $\Prf{\Stdgauss_1^2 \le \rvar} = 0$,
-because $\Stdgauss_1^2$ is never negative and $\Prf{\Stdgauss_1 = 0} = 0$.
+its value at $\rvar$ is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [cumulative distribution function](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) of $\Stdgauss_1^2$.
+For $\rvar \le 0$, that function is $0$:
+a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) is never negative,
+and $\Stdgauss_1$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), so the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that its square is $0$ is $0$.
 So $\Stdgauss_1^2$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv),
 and the [derivative of its cumulative distribution function is its density](https://morrison-lab.github.io/pds/random-variables.html#thm-cdf-derivative-density).
 This density is a constant times $\rvar^{1/2 - 1} \e{-\rvar/2}$ for $\rvar > 0$,
@@ -56,8 +57,8 @@ so the two constants are equal.
 Thus $\Stdgauss_1^2 \sim \dchisq_{1}$.
 
 **From $\df$ to $\df + 1$.**
-Suppose that the result holds for every collection of $\df$ such random variables,
-and let $\Stdgauss_1, \ldots, \Stdgauss_{\df + 1}$ be [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable),
+Suppose that the result holds for every [collection](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-collection) of $\df$ such [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable),
+and let $\Stdgauss_1, \ldots, \Stdgauss_{\df + 1}$ be [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) random variables,
 each with the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal).
 Let $\Chisqvar_1 = \Stdgauss_1^2 + \cdots + \Stdgauss_{\df}^2$
 and $\Chisqvar_2 = \Stdgauss_{\df + 1}^2$.
@@ -65,8 +66,8 @@ Then $\Chisqvar_1 \sim \dchisq_{\df}$ by that assumption,
 and $\Chisqvar_2 \sim \dchisq_{1}$ by the first case.
 
 $\Chisqvar_1$ and $\Chisqvar_2$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
-The joint density of $\Stdgauss_1, \ldots, \Stdgauss_{\df + 1}$ is the product of their densities.
-An event about $\Chisqvar_1$ restricts only the first $\df$ variables,
+The [joint density](https://morrison-lab.github.io/pds/random-variables.html#def-joint-pdf) of $\Stdgauss_1, \ldots, \Stdgauss_{\df + 1}$ is the [product of their densities](https://morrison-lab.github.io/pds/independence.html#thm-indpt-density).
+An [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) about $\Chisqvar_1$ restricts only the first $\df$ variables,
 and an event about $\Chisqvar_2$ restricts only the last one.
 So the integral that gives the probability of both events is the product of an integral over the first $\df$ variables and an integral over the last one,
 which are the probabilities of the two events.
@@ -101,21 +102,21 @@ $$
 \genfnf{\rvar}
 &= \int_{0}^{\rvar} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \rvar - \chisqvar_1} \, \diffl\chisqvar_1
 && \text{(definition of } \genfn \text{)} \\
-&\propto \int_{0}^{\rvar} \chisqvar_1^{\df/2 - 1} \e{-\chisqvar_1/2} \, \powf{\rvar - \chisqvar_1}{-1/2} \e{-(\rvar - \chisqvar_1)/2} \, \diffl\chisqvar_1
+&\propto \int_{0}^{\rvar} \chisqvar_1^{\df/2 - 1} \e{-\chisqvar_1/2} \, \powf{\rvar - \chisqvar_1}{1/2 - 1} \e{-(\rvar - \chisqvar_1)/2} \, \diffl\chisqvar_1
 && \text{(definition of the chi-square density)} \\
-&= \int_{0}^{\rvar} \chisqvar_1^{\df/2 - 1} \powf{\rvar - \chisqvar_1}{-1/2} \, \e{-\rvar/2} \, \diffl\chisqvar_1
+&= \int_{0}^{\rvar} \chisqvar_1^{\df/2 - 1} \powf{\rvar - \chisqvar_1}{1/2 - 1} \, \e{-\rvar/2} \, \diffl\chisqvar_1
 && \text{(add the exponents of } \euler \text{)} \\
-&= \e{-\rvar/2} \int_{0}^{\rvar} \chisqvar_1^{\df/2 - 1} \powf{\rvar - \chisqvar_1}{-1/2} \, \diffl\chisqvar_1
+&= \e{-\rvar/2} \int_{0}^{\rvar} \chisqvar_1^{\df/2 - 1} \powf{\rvar - \chisqvar_1}{1/2 - 1} \, \diffl\chisqvar_1
 && \text{(factor out } \e{-\rvar/2} \text{)} \\
-&= \e{-\rvar/2} \int_{0}^{1} \powf{\rvar \intvar}{\df/2 - 1} \powf{\rvar - \rvar \intvar}{-1/2} \, \rvar \, \diffl\intvar
+&= \e{-\rvar/2} \int_{0}^{1} \powf{\rvar \intvar}{\df/2 - 1} \powf{\rvar - \rvar \intvar}{1/2 - 1} \, \rvar \, \diffl\intvar
 && \text{(substitute } \chisqvar_1 = \rvar \intvar \text{, } \diffl\chisqvar_1 = \rvar \, \diffl\intvar \text{)} \\
-&= \e{-\rvar/2} \int_{0}^{1} \powf{\rvar \intvar}{\df/2 - 1} \powf{\rvar \paren{1 - \intvar}}{-1/2} \, \rvar \, \diffl\intvar
+&= \e{-\rvar/2} \int_{0}^{1} \powf{\rvar \intvar}{\df/2 - 1} \powf{\rvar \sb{1 - \intvar}}{1/2 - 1} \, \rvar \, \diffl\intvar
 && \text{(factor } \rvar \text{ out of } \rvar - \rvar \intvar \text{)} \\
-&= \e{-\rvar/2} \int_{0}^{1} \rvar^{\df/2 - 1} \intvar^{\df/2 - 1} \, \rvar^{-1/2} \powf{1 - \intvar}{-1/2} \, \rvar \, \diffl\intvar
+&= \e{-\rvar/2} \int_{0}^{1} \rvar^{\df/2 - 1} \intvar^{\df/2 - 1} \, \rvar^{1/2 - 1} \powf{1 - \intvar}{1/2 - 1} \, \rvar \, \diffl\intvar
 && \text{(power of a product)} \\
-&= \rvar^{\df/2 - 1} \, \rvar^{-1/2} \, \rvar \, \e{-\rvar/2} \int_{0}^{1} \intvar^{\df/2 - 1} \powf{1 - \intvar}{-1/2} \, \diffl\intvar
+&= \rvar^{\df/2 - 1} \, \rvar^{1/2 - 1} \, \rvar \, \e{-\rvar/2} \int_{0}^{1} \intvar^{\df/2 - 1} \powf{1 - \intvar}{1/2 - 1} \, \diffl\intvar
 && \text{(factor out the powers of } \rvar \text{)} \\
-&= \rvar^{(\df + 1)/2 - 1} \e{-\rvar/2} \int_{0}^{1} \intvar^{\df/2 - 1} \powf{1 - \intvar}{-1/2} \, \diffl\intvar
+&= \rvar^{(\df + 1)/2 - 1} \e{-\rvar/2} \int_{0}^{1} \intvar^{\df/2 - 1} \powf{1 - \intvar}{1/2 - 1} \, \diffl\intvar
 && \text{(add the exponents of } \rvar \text{)} \\
 &\propto \rvar^{(\df + 1)/2 - 1} \e{-\rvar/2}
 && \text{(the integral does not depend on } \rvar \text{)}
@@ -124,7 +125,7 @@ $$ {#eq-chi-square-step-density}
 
 Here, $\propto$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) that the two sides are [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) as $\rvar$ varies:
 the constant factor between them does not depend on $\rvar$.
-So $\genfn$ is continuous on the positive numbers,
+So $\genfn$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) every positive number,
 and as in the first case,
 $\Chisqvar_1 + \Chisqvar_2$ is continuous with density $\genfnf{\rvar}$ for $\rvar > 0$ and $0$ for $\rvar \le 0$.
 By @eq-chi-square-density,

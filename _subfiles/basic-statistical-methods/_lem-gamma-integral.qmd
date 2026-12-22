@@ -1,7 +1,7 @@
 ::: {#lem-gamma-integral}
 #### An integral of a power times an exponential is a gamma function over a power
 
-For every $\shape > 0$ and every $\rate > 0$,
+For every positive number $\shape$ and every positive number $\rate$,
 the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $\chisqvar^{\shape - 1} \e{-\rate \chisqvar}$ over the positive numbers is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function) at $\shape$, divided by $\rate^{\shape}$:
 
 $$

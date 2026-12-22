@@ -16,8 +16,8 @@ Source: @wikipedia_students_t_distribution.
 ::: proof
 
 By @eq-chi-square-density,
-$\Chisqvar$ is positive with probability one,
-so the ratio $\Rvar = \Stdgauss / \sqrt{\Chisqvar/\df}$ is defined with probability one.
+$\Chisqvar$ is positive with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) one,
+so the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $\Rvar = \Stdgauss / \sqrt{\Chisqvar/\df}$ is defined with probability one.
 For every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\rvar$:
 
 $$
@@ -36,9 +36,9 @@ $$ {#eq-t-ratio-cdf}
 
 The second step uses the [product of the two densities as the joint density](https://morrison-lab.github.io/pds/independence.html#thm-indpt-density).
 The last step is [Tonelli's theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure),
-which applies because the integrand is never negative.
+which applies because the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is never negative.
 Let $\genfnf{\intvar}$ be the inner [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) in the last line.
-The densities in it are the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with mean $0$ and variance $1$
+The densities in it are the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with mean $0$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1$
 and the chi-square density in @eq-chi-square-density:
 
 $$
@@ -76,7 +76,7 @@ $$
 \ea
 $$ {#eq-t-ratio-integral}
 
-The powers of $2$ and the square roots in the two displays combine:
+The [powers](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of $2$ and the [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) in the two displays combine:
 
 $$
 \ba
@@ -94,17 +94,17 @@ $$
 \ea
 $$ {#eq-t-ratio-constant}
 
-Together, @eq-t-ratio-density, @eq-t-ratio-integral and @eq-t-ratio-constant give:
+Together, @eq-t-ratio-density, @eq-t-ratio-integral, and @eq-t-ratio-constant give:
 
 $$
 \genfnf{\rvar} = \frac{\gammafn\paren{(\df + 1)/2}}{\sqrt{\df\circconst} \, \gammafn(\df/2)} \powf{1 + \frac{\rvar^2}{\df}}{-(\df + 1)/2}
 $$ {#eq-t-ratio-density-result}
 
-So $\genfn$ is continuous,
+So $\genfn$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous),
 and by @eq-t-ratio-cdf and the [fundamental theorem of calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part1),
-$\genfnf{\rvar}$ is the derivative of $\Prf{\Rvar \le \rvar}$.
+$\genfn$ is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [cumulative distribution function](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) of $\Rvar$.
 Thus $\Rvar$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv),
-and [the derivative of its cumulative distribution function, $\genfn$, is its density](https://morrison-lab.github.io/pds/random-variables.html#thm-cdf-derivative-density).
+and [that derivative is its density](https://morrison-lab.github.io/pds/random-variables.html#thm-cdf-derivative-density).
 By @eq-t-density, $\genfn$ is the $\dt_{\df}$ density.
 
 :::
