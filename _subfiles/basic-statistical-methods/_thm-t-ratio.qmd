@@ -12,3 +12,99 @@ $$ {#eq-t-ratio}
 
 Source: @wikipedia_students_t_distribution.
 :::
+
+::: proof
+
+By @eq-chi-square-density,
+$\Chisqvar$ is positive with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) one,
+so the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $\Rvar = \Stdgauss / \sqrt{\Chisqvar/\df}$ is defined with probability one.
+For every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\rvar$:
+
+$$
+\ba
+\Prf{\Rvar \le \rvar}
+&= \Prf{\Stdgauss \le \rvar \sqrt{\Chisqvar/\df}}
+&& \text{(multiply by } \sqrt{\Chisqvar/\df} > 0 \text{)} \\
+&= \int_{0}^{\infty} \int_{-\infty}^{\rvar \sqrt{\chisqvar/\df}} \pf{\Stdgauss = \stdgauss} \, \pf{\Chisqvar = \chisqvar} \, \diffl\stdgauss \, \diffl\chisqvar
+&& \text{(independence)} \\
+&= \int_{0}^{\infty} \int_{-\infty}^{\rvar} \pf{\Stdgauss = \intvar \sqrt{\chisqvar/\df}} \, \pf{\Chisqvar = \chisqvar} \, \sqrt{\chisqvar/\df} \, \diffl\intvar \, \diffl\chisqvar
+&& \text{(substitute } \stdgauss = \intvar \sqrt{\chisqvar/\df} \text{, } \diffl\stdgauss = \sqrt{\chisqvar/\df} \, \diffl\intvar \text{)} \\
+&= \int_{-\infty}^{\rvar} \int_{0}^{\infty} \pf{\Stdgauss = \intvar \sqrt{\chisqvar/\df}} \, \pf{\Chisqvar = \chisqvar} \, \sqrt{\chisqvar/\df} \, \diffl\chisqvar \, \diffl\intvar
+&& \text{(change the order of integration)}
+\ea
+$$ {#eq-t-ratio-cdf}
+
+The second step uses the [product of the two densities as the joint density](https://morrison-lab.github.io/pds/independence.html#thm-indpt-density).
+The last step is [Tonelli's theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure),
+which applies because the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is never negative.
+Let $\genfnf{\intvar}$ be the inner [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) in the last line.
+The densities in it are the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with mean $0$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $1$
+and the chi-square density in @eq-chi-square-density:
+
+$$
+\ba
+\genfnf{\rvar}
+&= \int_{0}^{\infty} \pf{\Stdgauss = \rvar \sqrt{\chisqvar/\df}} \, \pf{\Chisqvar = \chisqvar} \, \sqrt{\chisqvar/\df} \, \diffl\chisqvar
+&& \text{(definition of } \genfn \text{)} \\
+&= \int_{0}^{\infty} \frac{\e{-\rvar^2 \chisqvar/(2\df)}}{\sqrt{2\circconst}} \cd \frac{\chisqvar^{\df/2 - 1} \e{-\chisqvar/2}}{2^{\df/2} \gammafn(\df/2)} \cd \sqrt{\chisqvar/\df} \, \diffl\chisqvar
+&& \text{(definitions of the two densities)} \\
+&= \int_{0}^{\infty} \frac{\e{-\rvar^2 \chisqvar/(2\df)}}{\sqrt{2\circconst}} \cd \frac{\chisqvar^{\df/2 - 1} \e{-\chisqvar/2}}{2^{\df/2} \gammafn(\df/2)} \cd \frac{\chisqvar^{1/2}}{\sqrt{\df}} \, \diffl\chisqvar
+&& \text{(root of a quotient)} \\
+&= \frac{1}{\sqrt{2\circconst} \, 2^{\df/2} \gammafn(\df/2) \sqrt{\df}} \int_{0}^{\infty} \e{-\rvar^2 \chisqvar/(2\df)} \chisqvar^{\df/2 - 1} \e{-\chisqvar/2} \chisqvar^{1/2} \, \diffl\chisqvar
+&& \text{(factor out the constants)} \\
+&= \frac{1}{\sqrt{2\circconst} \, 2^{\df/2} \gammafn(\df/2) \sqrt{\df}} \int_{0}^{\infty} \chisqvar^{(\df + 1)/2 - 1} \e{-\rvar^2 \chisqvar/(2\df)} \e{-\chisqvar/2} \, \diffl\chisqvar
+&& \text{(add the exponents of } \chisqvar \text{)} \\
+&= \frac{1}{\sqrt{2\circconst} \, 2^{\df/2} \gammafn(\df/2) \sqrt{\df}} \int_{0}^{\infty} \chisqvar^{(\df + 1)/2 - 1} \e{-\rvar^2 \chisqvar/(2\df) - \chisqvar/2} \, \diffl\chisqvar
+&& \text{(add the exponents of } \euler \text{)} \\
+&= \frac{1}{\sqrt{2\circconst} \, 2^{\df/2} \gammafn(\df/2) \sqrt{\df}} \int_{0}^{\infty} \chisqvar^{(\df + 1)/2 - 1} \e{-\frac{1}{2} \paren{1 + \rvar^2/\df} \chisqvar} \, \diffl\chisqvar
+&& \text{(factor out } -\chisqvar/2 \text{)}
+\ea
+$$ {#eq-t-ratio-density}
+
+@lem-gamma-integral gives the last integral,
+with $\shape = (\df + 1)/2$ and $\rate = \frac{1}{2} \paren{1 + \rvar^2/\df}$:
+
+$$
+\ba
+\int_{0}^{\infty} \chisqvar^{(\df + 1)/2 - 1} \e{-\frac{1}{2} \paren{1 + \rvar^2/\df} \chisqvar} \, \diffl\chisqvar
+&= \gammafn\paren{(\df + 1)/2} \, \powf{\frac{1}{2} \paren{1 + \frac{\rvar^2}{\df}}}{-(\df + 1)/2}
+&& \text{(gamma integral)} \\
+&= \gammafn\paren{(\df + 1)/2} \, \powf{\frac{1}{2}}{-(\df + 1)/2} \powf{1 + \frac{\rvar^2}{\df}}{-(\df + 1)/2}
+&& \text{(power of a product)} \\
+&= \gammafn\paren{(\df + 1)/2} \, 2^{(\df + 1)/2} \powf{1 + \frac{\rvar^2}{\df}}{-(\df + 1)/2}
+&& \text{(negative power of } \tfrac{1}{2} \text{)}
+\ea
+$$ {#eq-t-ratio-integral}
+
+The [powers](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of $2$ and the [square roots](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) in the two displays combine:
+
+$$
+\ba
+\frac{2^{(\df + 1)/2}}{\sqrt{2\circconst} \, 2^{\df/2} \sqrt{\df}}
+&= \frac{\sqrt{2} \cd 2^{\df/2}}{\sqrt{2\circconst} \, 2^{\df/2} \sqrt{\df}}
+&& \text{(split the exponent of } 2 \text{)} \\
+&= \frac{\sqrt{2}}{\sqrt{2\circconst} \sqrt{\df}}
+&& \text{(divide top and bottom by } 2^{\df/2} \text{)} \\
+&= \frac{\sqrt{2}}{\sqrt{2} \sqrt{\circconst} \sqrt{\df}}
+&& \text{(root of a product)} \\
+&= \frac{1}{\sqrt{\circconst} \sqrt{\df}}
+&& \text{(divide top and bottom by } \sqrt{2} \text{)} \\
+&= \frac{1}{\sqrt{\df \circconst}}
+&& \text{(root of a product)}
+\ea
+$$ {#eq-t-ratio-constant}
+
+Together, @eq-t-ratio-density, @eq-t-ratio-integral, and @eq-t-ratio-constant give:
+
+$$
+\genfnf{\rvar} = \frac{\gammafn\paren{(\df + 1)/2}}{\sqrt{\df\circconst} \, \gammafn(\df/2)} \powf{1 + \frac{\rvar^2}{\df}}{-(\df + 1)/2}
+$$ {#eq-t-ratio-density-result}
+
+So $\genfn$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous),
+and by @eq-t-ratio-cdf and the [fundamental theorem of calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part1),
+$\genfn$ is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [cumulative distribution function](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) of $\Rvar$.
+Thus $\Rvar$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv),
+and [that derivative is its density](https://morrison-lab.github.io/pds/random-variables.html#thm-cdf-derivative-density).
+By @eq-t-density, $\genfn$ is the $\dt_{\df}$ density.
+
+:::

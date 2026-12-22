@@ -12,3 +12,109 @@ $$ {#eq-f-ratio}
 
 Source: @wikipedia_f_distribution.
 :::
+
+::: proof
+
+By @eq-chi-square-density,
+$\Chisqvar_1$ and $\Chisqvar_2$ are positive with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) one,
+so the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $\Rvar = \frac{\Chisqvar_1 / \df_1}{\Chisqvar_2 / \df_2}$ is defined and positive with probability one.
+For every $\rvar > 0$:
+
+$$
+\ba
+\Prf{\Rvar \le \rvar}
+&= \Prf{\Chisqvar_1 \le \rvar \, \frac{\df_1 \Chisqvar_2}{\df_2}}
+&& \text{(multiply by } \df_1 \Chisqvar_2 / \df_2 > 0 \text{)} \\
+&= \int_{0}^{\infty} \int_{0}^{\rvar \df_1 \chisqvar_2 / \df_2} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \diffl\chisqvar_1 \, \diffl\chisqvar_2
+&& \text{(independence)} \\
+&= \int_{0}^{\infty} \int_{0}^{\rvar} \pf{\Chisqvar_1 = \intvar \, \frac{\df_1 \chisqvar_2}{\df_2}} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \frac{\df_1 \chisqvar_2}{\df_2} \, \diffl\intvar \, \diffl\chisqvar_2
+&& \text{(substitute } \chisqvar_1 = \intvar \, \tfrac{\df_1 \chisqvar_2}{\df_2} \text{, } \diffl\chisqvar_1 = \tfrac{\df_1 \chisqvar_2}{\df_2} \, \diffl\intvar \text{)} \\
+&= \int_{0}^{\rvar} \int_{0}^{\infty} \pf{\Chisqvar_1 = \intvar \, \frac{\df_1 \chisqvar_2}{\df_2}} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \frac{\df_1 \chisqvar_2}{\df_2} \, \diffl\chisqvar_2 \, \diffl\intvar
+&& \text{(change the order of integration)}
+\ea
+$$ {#eq-f-ratio-cdf}
+
+The second step uses the [product of the two densities as the joint density](https://morrison-lab.github.io/pds/independence.html#thm-indpt-density).
+The last step is [Tonelli's theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure),
+which applies because the [integrand](https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand) is never negative.
+Let $\genfnf{\intvar}$ be the inner [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) in the last line.
+Both densities in it are the chi-square density in @eq-chi-square-density.
+For every $\rvar > 0$:
+
+$$
+\ba
+\genfnf{\rvar}
+&= \int_{0}^{\infty} \pf{\Chisqvar_1 = \rvar \, \frac{\df_1 \chisqvar_2}{\df_2}} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \frac{\df_1 \chisqvar_2}{\df_2} \, \diffl\chisqvar_2
+&& \text{(definition of } \genfn \text{)} \\
+&= \int_{0}^{\infty} \frac{\powf{\frac{\df_1}{\df_2} \rvar \chisqvar_2}{\df_1/2 - 1} \e{-\frac{\df_1 \rvar}{2 \df_2} \chisqvar_2}}{2^{\df_1/2} \gammafn(\df_1/2)} \cd \frac{\chisqvar_2^{\df_2/2 - 1} \e{-\chisqvar_2/2}}{2^{\df_2/2} \gammafn(\df_2/2)} \cd \frac{\df_1}{\df_2} \, \chisqvar_2 \, \diffl\chisqvar_2
+&& \text{(definition of the chi-square density)} \\
+&= \int_{0}^{\infty} \frac{\powf{\frac{\df_1}{\df_2}}{\df_1/2 - 1} \rvar^{\df_1/2 - 1} \chisqvar_2^{\df_1/2 - 1} \e{-\frac{\df_1 \rvar}{2 \df_2} \chisqvar_2}}{2^{\df_1/2} \gammafn(\df_1/2)} \cd \frac{\chisqvar_2^{\df_2/2 - 1} \e{-\chisqvar_2/2}}{2^{\df_2/2} \gammafn(\df_2/2)} \cd \frac{\df_1}{\df_2} \, \chisqvar_2 \, \diffl\chisqvar_2
+&& \text{(power of a product)} \\
+&= \frac{\powf{\frac{\df_1}{\df_2}}{\df_1/2 - 1} \frac{\df_1}{\df_2} \, \rvar^{\df_1/2 - 1}}{2^{\df_1/2} \gammafn(\df_1/2) \, 2^{\df_2/2} \gammafn(\df_2/2)} \int_{0}^{\infty} \chisqvar_2^{\df_1/2 - 1} \e{-\frac{\df_1 \rvar}{2 \df_2} \chisqvar_2} \chisqvar_2^{\df_2/2 - 1} \e{-\chisqvar_2/2} \chisqvar_2 \, \diffl\chisqvar_2
+&& \text{(factor out what does not depend on } \chisqvar_2 \text{)}
+\ea
+$$ {#eq-f-ratio-density}
+
+The integrand simplifies:
+
+$$
+\ba
+\chisqvar_2^{\df_1/2 - 1} \e{-\frac{\df_1 \rvar}{2 \df_2} \chisqvar_2} \chisqvar_2^{\df_2/2 - 1} \e{-\chisqvar_2/2} \chisqvar_2
+&= \chisqvar_2^{(\df_1 + \df_2)/2 - 1} \e{-\frac{\df_1 \rvar}{2 \df_2} \chisqvar_2} \e{-\chisqvar_2/2}
+&& \text{(add the exponents of } \chisqvar_2 \text{)} \\
+&= \chisqvar_2^{(\df_1 + \df_2)/2 - 1} \e{-\frac{\df_1 \rvar}{2 \df_2} \chisqvar_2 - \chisqvar_2/2}
+&& \text{(add the exponents of } \euler \text{)} \\
+&= \chisqvar_2^{(\df_1 + \df_2)/2 - 1} \e{-\frac{1}{2} \paren{1 + \df_1 \rvar / \df_2} \chisqvar_2}
+&& \text{(factor out } -\chisqvar_2/2 \text{)}
+\ea
+$$ {#eq-f-ratio-integrand}
+
+@lem-gamma-integral gives its integral,
+with $\shape = (\df_1 + \df_2)/2$ and $\rate = \frac{1}{2} \paren{1 + \df_1 \rvar / \df_2}$:
+
+$$
+\ba
+\int_{0}^{\infty} \chisqvar_2^{(\df_1 + \df_2)/2 - 1} \e{-\frac{1}{2} \paren{1 + \df_1 \rvar / \df_2} \chisqvar_2} \, \diffl\chisqvar_2
+&= \gammafn\paren{(\df_1 + \df_2)/2} \, \powf{\frac{1}{2} \paren{1 + \frac{\df_1 \rvar}{\df_2}}}{-(\df_1 + \df_2)/2}
+&& \text{(gamma integral)} \\
+&= \gammafn\paren{(\df_1 + \df_2)/2} \, \powf{\frac{1}{2}}{-(\df_1 + \df_2)/2} \powf{1 + \frac{\df_1 \rvar}{\df_2}}{-(\df_1 + \df_2)/2}
+&& \text{(power of a product)} \\
+&= \gammafn\paren{(\df_1 + \df_2)/2} \, 2^{(\df_1 + \df_2)/2} \powf{1 + \frac{\df_1 \rvar}{\df_2}}{-(\df_1 + \df_2)/2}
+&& \text{(negative power of } \tfrac{1}{2} \text{)}
+\ea
+$$ {#eq-f-ratio-integral}
+
+The factors in front of the integral combine with the [power](https://morrison-lab.github.io/mds/algebra-basics.html#def-power) of $2$ here:
+
+$$
+\ba
+\frac{\powf{\frac{\df_1}{\df_2}}{\df_1/2 - 1} \frac{\df_1}{\df_2} \cd 2^{(\df_1 + \df_2)/2}}{2^{\df_1/2} \, 2^{\df_2/2}}
+&= \frac{\powf{\frac{\df_1}{\df_2}}{\df_1/2} \cd 2^{(\df_1 + \df_2)/2}}{2^{\df_1/2} \, 2^{\df_2/2}}
+&& \text{(add the exponents of } \tfrac{\df_1}{\df_2} \text{)} \\
+&= \frac{\powf{\frac{\df_1}{\df_2}}{\df_1/2} \cd 2^{(\df_1 + \df_2)/2}}{2^{(\df_1 + \df_2)/2}}
+&& \text{(add the exponents of } 2 \text{)} \\
+&= \powf{\frac{\df_1}{\df_2}}{\df_1/2}
+&& \text{(divide top and bottom by } 2^{(\df_1 + \df_2)/2} \text{)}
+\ea
+$$ {#eq-f-ratio-constant}
+
+Together, @eq-f-ratio-density, @eq-f-ratio-integrand, @eq-f-ratio-integral, and @eq-f-ratio-constant give, for every $\rvar > 0$:
+
+$$
+\genfnf{\rvar} = \frac{\gammafn\paren{(\df_1 + \df_2)/2}}{\gammafn(\df_1/2) \, \gammafn(\df_2/2)}
+\powf{\frac{\df_1}{\df_2}}{\df_1/2}
+\rvar^{\df_1/2 - 1}
+\powf{1 + \frac{\df_1 \rvar}{\df_2}}{-(\df_1 + \df_2)/2}
+$$ {#eq-f-ratio-density-result}
+
+So $\genfn$ is [continuous at](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) every positive number,
+and by @eq-f-ratio-cdf and the [fundamental theorem of calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part1),
+$\genfnf{\rvar}$ is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [cumulative distribution function](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) of $\Rvar$ at every $\rvar > 0$.
+For $\rvar \le 0$, that function is $0$,
+because $\Rvar$ is positive with probability one.
+Thus $\Rvar$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv),
+and [the derivative of its cumulative distribution function is its density](https://morrison-lab.github.io/pds/random-variables.html#thm-cdf-derivative-density):
+$\genfnf{\rvar}$ for $\rvar > 0$, and $0$ for $\rvar \le 0$.
+By @eq-f-density, this density is the $\dF_{\df_1, \df_2}$ density.
+
+:::
