@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 14:08:07 (PST)
+Last modified: 2026-12-22 14:52:00 (PST)
 
 # 1 The Chapter 13 lab of *An Introduction to Statistical Learning*
 
@@ -312,7 +312,7 @@ print(managers.describe())
 >
 > > **TIP:**
 > >
-> > The [`scipy.stats` module](https://morrison-lab.github.io/lds/chapters/programming-primer-functions-libraries.html#exm-prog-scipy) has a [t-test](basic-statistical-methods.llms.md#def-one-sample-t-test) in Python, while R has [`t.test()`](https://rdrr.io/r/stats/t.test.html).
+> > In Python, `scipy.stats.ttest_1samp()` runs a [one-sample t-test](basic-statistical-methods.llms.md#def-one-sample-t-test), while R has [`t.test()`](https://rdrr.io/r/stats/t.test.html).
 
 > **NOTE:**
 >
@@ -477,11 +477,11 @@ print(managers.describe())
 >
 > **Exercise 8 (Lab: the Benjamini–Hochberg procedure)** Use the [p-values](inference.llms.md#def-p-value) of [Solution 5](#sol-lab-fund-all).
 >
-> How many managers does the [Benjamini–Hochberg procedure](multiple-testing.llms.md#thm-bh-fdr) reject when it holds the [false discovery rate](multiple-testing.llms.md#def-fdr) at $0.1$?
+> How many managers does the [Benjamini–Hochberg procedure](multiple-testing.llms.md#def-bh) reject when it holds the [false discovery rate](multiple-testing.llms.md#def-fdr) at $0.1$?
 >
 > > **TIP:**
 > >
-> > The [`scipy.stats` module](https://morrison-lab.github.io/lds/chapters/programming-primer-functions-libraries.html#exm-prog-scipy) adjusts [p-values](inference.llms.md#def-p-value) in Python, while R’s [`p.adjust()`](https://rdrr.io/r/stats/p.adjust.html) takes the method `"BH"`.
+> > In Python, `scipy.stats.false_discovery_control()` adjusts [p-values](inference.llms.md#def-p-value) by the [Benjamini–Hochberg procedure](multiple-testing.llms.md#def-bh), while R’s [`p.adjust()`](https://rdrr.io/r/stats/p.adjust.html) takes the method `"BH"`.
 
 > **NOTE:**
 >
@@ -518,7 +518,7 @@ print(managers.describe())
 >
 > > **TIP:**
 > >
-> > Sort the [p-values](inference.llms.md#def-p-value), compare each one with $0.1$ times its position in the sorted order, divided by the number of managers, and take the last position at which the p-value is at most that [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound).
+> > Sort the [p-values](inference.llms.md#def-p-value), compare each one with $0.1$ times its position in the sorted order, divided by the number of managers, and take the last position at which the p-value is at most that threshold.
 
 > **NOTE:**
 >
@@ -558,7 +558,7 @@ print(managers.describe())
 
 > **NOTE:**
 >
-> **Exercise 10 (Lab: a permutation test for one gene)** Activity levels of $2308$ genes in tissue [samples](exploratory-descriptive.llms.md#def-sample) from children with four types of small round blue cell tumors make up the `Khan` [data](model-validation.llms.md#def-data-set) [\[1, Sec. 13.6\]](#ref-james2023introduction). They ship in the R package [`ISLR2`](https://CRAN.R-project.org/package=ISLR2) [\[2\]](#ref-james2022islr2) and in the Python package [`ISLP`](https://pypi.org/project/ISLP/) [\[3\]](#ref-hastie2026islp). The two-sample t-[statistic](sufficiency.llms.md#def-statistic) compares the eleventh gene’s activity between tumor types $2$ and $4$ in `xtrain`.
+> **Exercise 10 (Lab: a permutation test for one gene)** Activity levels of $2308$ genes in tissue [samples](exploratory-descriptive.llms.md#def-sample) from children with four types of small round blue cell tumors make up the `Khan` [data](model-validation.llms.md#def-data-set) [\[1, Sec. 13.6\]](#ref-james2023introduction). The measurements come from the study of Khan et al. [\[4\]](#ref-khan2001classification). They ship in the R package [`ISLR2`](https://CRAN.R-project.org/package=ISLR2) [\[2\]](#ref-james2022islr2) and in the Python package [`ISLP`](https://pypi.org/project/ISLP/) [\[3\]](#ref-hastie2026islp). The t-[statistic](sufficiency.llms.md#def-statistic) of [Welch’s two-sample t-test](basic-statistical-methods.llms.md#def-two-sample-t-test) compares the eleventh gene’s activity between tumor types $2$ and $4$ in `xtrain`.
 >
 > Find a [permutation p-value](permutation-tests.llms.md#def-permutation-p-value) for it from $10{,}000$ shuffles of the tumor types.
 >
@@ -641,5 +641,9 @@ G. James, D. Witten, T. Hastie, and R. Tibshirani, *ISLR2: Introduction to stati
 \[3\]
 
 T. Hastie, G. James, J. Taylor, R. Tibshirani, and D. Witten, “ISLP: Library for ISLP labs.” Python package version 0.6.0, 2026. Available: <https://pypi.org/project/ISLP/>
+
+\[4\]
+
+J. Khan *et al.*, “Classification and diagnostic prediction of cancers using gene expression profiling and artificial neural networks,” *Nature Medicine*, vol. 7, no. 6, pp. 673–679, 2001, doi: [10.1038/89044](https://doi.org/10.1038/89044).
 
 Back to top
