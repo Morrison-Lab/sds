@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 12:29:31 (PST)
+Last modified: 2026-12-22 13:25:36 (PST)
 
 Show code
 
@@ -38,6 +38,12 @@ Each solution shows the code in Python and in R.
 Source: Section 13.6 of the book [\[1\]](#ref-james2023introduction) is the source of these exercises. The Python code uses pandas, matplotlib, NumPy, SciPy, plus statsmodels, while the R code uses the tidyverse.
 
 # 2 Exploring the Fund data
+
+Monthly excess returns of 2000 fund managers over 50 months make up the `Fund` [data](model-validation.llms.md#def-data-set) [\[1, Sec. 13.6\]](#ref-james2023introduction). The data ship as the `Fund` data frame in the R package [`ISLR2`](https://CRAN.R-project.org/package=ISLR2) [\[2\]](#ref-james2022islr2) and in the Python package [`ISLP`](https://pypi.org/project/ISLP/) [\[3\]](#ref-hastie2026islp), with one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) per manager and one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per month, so the code on this page loads them from those packages. The returns are simulated, not observed [\[2\]](#ref-james2022islr2), help page for`Fund`. A manager’s excess return is the manager’s return minus a benchmark’s, so a manager with no skill has an excess return of zero on average.
+
+Dataset 1: The fund manager (`Fund`) data
+
+## R
 
 Code: load the Fund data and show it
 
@@ -78,6 +84,13 @@ fund_preview |>
   gtsummary::add_stat_label() |>
   gtsummary::as_flex_table()
 ```
+
+| Characteristic        | N = 2,000           |
+|-----------------------|---------------------|
+| mean, Median (Q1, Q3) | -0.04 (-0.74, 0.68) |
+| sd, Median (Q1, Q3)   | 7.04 (5.05, 8.62)   |
+
+## Python
 
 Code: load the Fund data and show it
 
@@ -169,19 +182,6 @@ print(managers.describe())
 #> max       4.873134     9.997874
 ```
 
-Monthly excess returns of 2000 fund managers over 50 months make up the `Fund` [data](model-validation.llms.md#def-data-set) [\[1, Sec. 13.6\]](#ref-james2023introduction). The data ship as the `Fund` data frame in the R package [`ISLR2`](https://CRAN.R-project.org/package=ISLR2) [\[2\]](#ref-james2022islr2) and in the Python package [`ISLP`](https://pypi.org/project/ISLP/) [\[3\]](#ref-hastie2026islp), with one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) per manager and one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per month, so the code on this page loads them from those packages. The returns are simulated, not observed [\[2\]](#ref-james2022islr2), help page for`Fund`. A manager’s excess return is the manager’s return minus a benchmark’s, so a manager with no skill has an excess return of zero on average.
-
-## R
-
-| Characteristic        | N = 2,000           |
-|-----------------------|---------------------|
-| mean, Median (Q1, Q3) | -0.04 (-0.74, 0.68) |
-| sd, Median (Q1, Q3)   | 7.04 (5.05, 8.62)   |
-
-## Python
-
-Dataset 1: The fund manager (`Fund`) data
-
 > **NOTE:**
 >
 > **Exercise 1 (Lab: the first manager’s mean return)** Use the [`Fund` data](#dat-fund).
@@ -190,7 +190,7 @@ Dataset 1: The fund manager (`Fund`) data
 >
 > > **TIP:**
 > >
-> > [Read the file](https://morrison-lab.github.io/lds/chapters/programming-primer-data-frames-plots.html#exm-prog-pandas) into a table, then apply a summary function to one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column).
+> > [Load the data](https://morrison-lab.github.io/lds/chapters/programming-primer-data-frames-plots.html#exm-prog-pandas) into a table, then apply a summary function to one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column).
 
 > **NOTE:**
 >
@@ -454,7 +454,7 @@ Dataset 1: The fund manager (`Fund`) data
 
 > **NOTE:**
 >
-> **Exercise 7 (Lab: Holm’s method on five managers)** The first five managers’ [p-values](inference.llms.md#def-p-value) are among those of [Solution 5](#sol-lab-fund-all).
+> **Exercise 7 (Lab: Holm’s method on five managers)** The first five managers’ [p-values](inference.llms.md#def-p-value) are among those of [Solution 5](#sol-lab-fund-all). Treat these five p-values as the whole family of [tests](basic-statistical-methods.llms.md#def-one-sample-t-test).
 >
 > With the [family-wise error rate](multiple-testing.llms.md#def-fwer) held at $0.05$, how many more of these five managers does [Holm’s method](multiple-testing.llms.md#def-holm) reject than the [Bonferroni correction](multiple-testing.llms.md#def-bonferroni)?
 >
@@ -542,7 +542,7 @@ Dataset 1: The fund manager (`Fund`) data
 > #> [1] 146
 > ```
 >
-> The method rejects 146 managers, more than the correction of [Solution 6](#sol-lab-fund-bonferroni) does, because allowing a small share of wrong calls is a weaker aim than allowing none.
+> The method rejects 146 managers, more than the correction of [Solution 6](#sol-lab-fund-bonferroni) does, because holding the [false discovery rate](multiple-testing.llms.md#def-fdr) at $0.1$ is a weaker aim than holding the [family-wise error rate](multiple-testing.llms.md#def-fwer) at $0.05$.
 
 > **NOTE:**
 >
