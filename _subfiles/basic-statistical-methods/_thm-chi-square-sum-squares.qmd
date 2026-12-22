@@ -84,8 +84,12 @@ $$
 && \text{(multiply the exponentials)} \\
 &= \e{-\rvar/2} \int_{0}^{1} \powf{\rvar \intvar}{\df/2 - 1} \powf{\rvar - \rvar \intvar}{-1/2} \, \rvar \, \diffl\intvar
 && \text{(substitute } \chisqvar_1 = \rvar \intvar \text{)} \\
-&= \rvar^{(\df + 1)/2 - 1} \e{-\rvar/2} \int_{0}^{1} \intvar^{\df/2 - 1} \powf{1 - \intvar}{-1/2} \, \diffl\intvar
+&= \e{-\rvar/2} \int_{0}^{1} \rvar^{\df/2 - 1} \intvar^{\df/2 - 1} \, \rvar^{-1/2} \powf{1 - \intvar}{-1/2} \, \rvar \, \diffl\intvar
+&& \text{(power of a product)} \\
+&= \rvar^{\df/2 - 1} \, \rvar^{-1/2} \, \rvar \, \e{-\rvar/2} \int_{0}^{1} \intvar^{\df/2 - 1} \powf{1 - \intvar}{-1/2} \, \diffl\intvar
 && \text{(factor out the powers of } \rvar \text{)} \\
+&= \rvar^{(\df + 1)/2 - 1} \e{-\rvar/2} \int_{0}^{1} \intvar^{\df/2 - 1} \powf{1 - \intvar}{-1/2} \, \diffl\intvar
+&& \text{(add the exponents of } \rvar \text{)} \\
 &\propto \rvar^{(\df + 1)/2 - 1} \e{-\rvar/2}
 && \text{(the integral does not depend on } \rvar \text{)}
 \ea

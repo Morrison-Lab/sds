@@ -46,6 +46,8 @@ $$
 && \text{(the inner integral at } \rvar \text{)} \\
 &= \int_{0}^{\infty} \frac{\powf{\frac{\df_1}{\df_2} \rvar \chisqvar_2}{\df_1/2 - 1} \e{-\frac{\df_1 \rvar}{2 \df_2} \chisqvar_2}}{2^{\df_1/2} \gammafn(\df_1/2)} \cd \frac{\chisqvar_2^{\df_2/2 - 1} \e{-\chisqvar_2/2}}{2^{\df_2/2} \gammafn(\df_2/2)} \cd \frac{\df_1 \chisqvar_2}{\df_2} \, \diffl\chisqvar_2
 && \text{(the two densities)} \\
+&= \int_{0}^{\infty} \frac{\powf{\frac{\df_1}{\df_2}}{\df_1/2 - 1} \rvar^{\df_1/2 - 1} \chisqvar_2^{\df_1/2 - 1} \e{-\frac{\df_1 \rvar}{2 \df_2} \chisqvar_2}}{2^{\df_1/2} \gammafn(\df_1/2)} \cd \frac{\chisqvar_2^{\df_2/2 - 1} \e{-\chisqvar_2/2}}{2^{\df_2/2} \gammafn(\df_2/2)} \cd \frac{\df_1 \chisqvar_2}{\df_2} \, \diffl\chisqvar_2
+&& \text{(power of a product)} \\
 &= \frac{\powf{\frac{\df_1}{\df_2}}{\df_1/2} \rvar^{\df_1/2 - 1}}{2^{(\df_1 + \df_2)/2} \gammafn(\df_1/2) \, \gammafn(\df_2/2)} \int_{0}^{\infty} \chisqvar_2^{\df_1/2 - 1} \e{-\frac{\df_1 \rvar}{2 \df_2} \chisqvar_2} \, \chisqvar_2^{\df_2/2 - 1} \e{-\chisqvar_2/2} \, \chisqvar_2 \, \diffl\chisqvar_2
 && \text{(factor out what does not depend on } \chisqvar_2 \text{)} \\
 &= \frac{\powf{\frac{\df_1}{\df_2}}{\df_1/2} \rvar^{\df_1/2 - 1}}{2^{(\df_1 + \df_2)/2} \gammafn(\df_1/2) \, \gammafn(\df_2/2)} \int_{0}^{\infty} \chisqvar_2^{(\df_1 + \df_2)/2 - 1} \e{-\frac{1}{2} \paren{1 + \df_1 \rvar / \df_2} \chisqvar_2} \, \diffl\chisqvar_2
