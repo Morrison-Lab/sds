@@ -14,20 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 13:25:36 (PST)
-
-Show code
-
-``` downlit
-# The Python chunks on this page import ISLP, matplotlib, numpy, pandas,
-# scipy and statsmodels; reticulate provisions them.
-py_packages <- c(
-  "ISLP", "matplotlib", "numpy", "pandas", "scipy", "statsmodels"
-)
-library(reticulate) # nolint: undesirable_function_linter
-library(tidymodels) # nolint: undesirable_function_linter
-py_require(py_packages)
-```
+Last modified: 2026-12-22 14:08:07 (PST)
 
 # 1 The Chapter 13 lab of *An Introduction to Statistical Learning*
 
@@ -39,7 +26,7 @@ Source: Section 13.6 of the book [\[1\]](#ref-james2023introduction) is the sour
 
 # 2 Exploring the Fund data
 
-Monthly excess returns of 2000 fund managers over 50 months make up the `Fund` [data](model-validation.llms.md#def-data-set) [\[1, Sec. 13.6\]](#ref-james2023introduction). The data ship as the `Fund` data frame in the R package [`ISLR2`](https://CRAN.R-project.org/package=ISLR2) [\[2\]](#ref-james2022islr2) and in the Python package [`ISLP`](https://pypi.org/project/ISLP/) [\[3\]](#ref-hastie2026islp), with one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) per manager and one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per month, so the code on this page loads them from those packages. The returns are simulated, not observed [\[2\]](#ref-james2022islr2), help page for`Fund`. A manager’s excess return is the manager’s return minus a benchmark’s, so a manager with no skill has an excess return of zero on average.
+Monthly excess returns of 2000 fund managers over 50 months make up the `Fund` [data](model-validation.llms.md#def-data-set) [\[1, Sec. 13.6\]](#ref-james2023introduction). The data ship as the `Fund` data frame in the R package [`ISLR2`](https://CRAN.R-project.org/package=ISLR2) [\[2\]](#ref-james2022islr2) and in the Python package [`ISLP`](https://pypi.org/project/ISLP/) [\[3\]](#ref-hastie2026islp), with one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) per manager and one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per month, so the code on this page loads them from those packages. The `Fund` help page in `ISLR2` says the returns are simulated, not observed. A manager’s excess return is the manager’s return minus a benchmark’s, so a manager with no skill has an excess return of zero on average.
 
 Dataset 1: The fund manager (`Fund`) data
 
@@ -311,17 +298,6 @@ print(managers.describe())
 > >
 > > Figure 1: Bars counting the fund managers at each level of excess return, averaged over the months.
 >
-> Show code
->
-> ``` downlit
-> fund_per_bin <- length(fund_means) / 30
-> fund_probs <- c(0.25, 0.75)
-> fund_quartiles <- quantile(fund_means, fund_probs) |>
->   round(2)
-> fund_range <- range(fund_means) |>
->   round(2)
-> ```
->
 > In [Figure 1](#fig-lab-fund-histogram), half of the managers’ [means](exploratory-descriptive.llms.md#def-sample-mean) lie between -0.74 and 0.68, while the most extreme reach -4.81 and 4.87.
 >
 > The [histogram](exploratory-descriptive.llms.md#def-histogram) uses 30 [bins](exploratory-descriptive.llms.md#def-bin), which is 67 managers per bar on [average](exploratory-descriptive.llms.md#def-sample-mean). Far fewer bins would hide the shape inside a few wide bars, and far more would leave most bars with only a few managers, so the outline would look ragged. So 30 bins is a compromise between too few bins and too many.
@@ -376,7 +352,7 @@ print(managers.describe())
 >
 > > **TIP:**
 > >
-> > The [test routine](https://morrison-lab.github.io/lds/chapters/programming-primer-functions-libraries.html#exm-prog-scipy) in Python takes a whole table plus an axis, while in R you can [apply the test to each column](https://morrison-lab.github.io/lds/chapters/programming-primer-data-frames-plots.html#exm-prog-tidyverse-more).
+> > In Python, the `ttest_1samp()` function of the [`scipy.stats` module](https://morrison-lab.github.io/lds/chapters/programming-primer-functions-libraries.html#exm-prog-scipy) [tests](basic-statistical-methods.llms.md#def-one-sample-t-test) every [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of a table at once, while in R you can [apply the test to each column](https://morrison-lab.github.io/lds/chapters/programming-primer-data-frames-plots.html#exm-prog-tidyverse-more).
 
 > **NOTE:**
 >
@@ -402,13 +378,6 @@ print(managers.describe())
 > fund_pvalues <- map_dbl(fund, \(x) t.test(x)$p.value)
 > sum(fund_pvalues < 0.05)
 > #> [1] 289
-> ```
->
-> Show code
->
-> ``` downlit
-> fund_rejected <- sum(fund_pvalues < 0.05)
-> fund_expected <- 0.05 * length(fund_pvalues)
 > ```
 >
 > The [test](basic-statistical-methods.llms.md#def-one-sample-t-test) rejects for 289 of the 2000 managers. If no manager had any skill, each test would reject $5\%$ of the time, so about 100 managers would be rejected by chance alone. This $5\%$ figure is why a count of rejected managers at level $0.05$ cannot by itself identify skilled managers.
@@ -476,8 +445,12 @@ print(managers.describe())
 > fund_five = fund_ps[:5]
 > fund_five_bonf = multipletests(fund_five, method="bonferroni")[1]
 > fund_five_holm = multipletests(fund_five, method="holm")[1]
-> fund_five_bonf.round(4), fund_five_holm.round(4)
-> #> (array([0.031, 1.   , 0.058, 1.   , 1.   ]), array([0.031 , 1.    , 0.0464, 1.    , 1.    ]))
+> fund_five_bonf_rounded = fund_five_bonf.round(4)
+> fund_five_holm_rounded = fund_five_holm.round(4)
+> print(fund_five_bonf_rounded)
+> #> [0.031 1.    0.058 1.    1.   ]
+> print(fund_five_holm_rounded)
+> #> [0.031  1.     0.0464 1.     1.    ]
 > ```
 >
 > ## R
@@ -494,13 +467,6 @@ print(managers.describe())
 > round(fund_five_holm, 4)
 > #> Manager1 Manager2 Manager3 Manager4 Manager5 
 > #>   0.0310   1.0000   0.0464   1.0000   1.0000
-> ```
->
-> Code: name the rejected managers
->
-> ``` downlit
-> fund_five_bonf_rejects <- fund_five_bonf[fund_five_bonf < 0.05] |> names()
-> fund_five_holm_rejects <- fund_five_holm[fund_five_holm < 0.05] |> names()
 > ```
 >
 > The [Bonferroni correction](multiple-testing.llms.md#def-bonferroni) rejects Manager1, and [Holm’s method](multiple-testing.llms.md#def-holm) rejects Manager1, Manager3. Holm’s method rejects at least as many managers as the Bonferroni correction does, and it holds the [family-wise error rate](multiple-testing.llms.md#def-fwer) at the same level, so it is never less powerful. Here it rejects 1 more.

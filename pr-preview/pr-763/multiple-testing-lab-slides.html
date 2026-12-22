@@ -366,24 +366,12 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 13:25:36 (PST)</p>
+  <p class="date">Last modified: 2026-12-22 14:08:07 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
 }
-</style>
-<div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="co"># The Python chunks on this page import ISLP, matplotlib, numpy, pandas,</span></span>
-<span id="cb1-2"><a aria-label="2"></a><span class="co"># scipy and statsmodels; reticulate provisions them.</span></span>
-<span id="cb1-3"><a aria-label="3"></a>py_packages <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb1-4"><a aria-label="4"></a>  <span class="st">"ISLP"</span>, <span class="st">"matplotlib"</span>, <span class="st">"numpy"</span>, <span class="st">"pandas"</span>, <span class="st">"scipy"</span>, <span class="st">"statsmodels"</span></span>
-<span id="cb1-5"><a aria-label="5"></a>)</span>
-<span id="cb1-6"><a aria-label="6"></a><span class="fu">library</span>(reticulate) <span class="co"># nolint: undesirable_function_linter</span></span>
-<span id="cb1-7"><a aria-label="7"></a><span class="fu">library</span>(tidymodels) <span class="co"># nolint: undesirable_function_linter</span></span>
-<span id="cb1-8"><a aria-label="8"></a><span class="fu">py_require</span>(py_packages)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-</section><section id="sec-multiple-testing-isl-lab" class="slide level2" data-number="1"><h2>
+</style></section><section id="sec-multiple-testing-isl-lab" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The Chapter 13 lab of <em>An Introduction to Statistical Learning</em>
 </h2>
 </section><section class="slide level2"><p>This page holds the code lab for the <a href="./multiple-testing.html">multiple testing</a> notes.</p>
@@ -393,7 +381,7 @@ text-align: center;
 <span class="header-section-number">2</span> Exploring the Fund data</h2>
 </section><section class="slide level2"></section><section class="slide level2"><div id="dat-fund" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-dat"><div aria-describedby="dat-fund-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<p>Monthly excess returns of 2000 fund managers over 50 months make up the <code>Fund</code> <a href="./model-validation.html#def-data-set">data</a> <span class="citation" data-cites="james2023introduction"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 13.6]</a></span>. The data ship as the <code>Fund</code> data frame in the R package <a href="https://CRAN.R-project.org/package=ISLR2"><code>ISLR2</code></a> <span class="citation" data-cites="james2022islr2"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> and in the Python package <a href="https://pypi.org/project/ISLP/"><code>ISLP</code></a> <span class="citation" data-cites="hastie2026islp"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, with one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column">column</a> per manager and one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row">row</a> per month, so the code on this page loads them from those packages. The returns are simulated, not observed <span class="citation" data-cites="james2022islr2"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, help page for<code>Fund</code></span>. A manager’s excess return is the manager’s return minus a benchmark’s, so a manager with no skill has an excess return of zero on average.</p>
+<p>Monthly excess returns of 2000 fund managers over 50 months make up the <code>Fund</code> <a href="./model-validation.html#def-data-set">data</a> <span class="citation" data-cites="james2023introduction"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 13.6]</a></span>. The data ship as the <code>Fund</code> data frame in the R package <a href="https://CRAN.R-project.org/package=ISLR2"><code>ISLR2</code></a> <span class="citation" data-cites="james2022islr2"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> and in the Python package <a href="https://pypi.org/project/ISLP/"><code>ISLP</code></a> <span class="citation" data-cites="hastie2026islp"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, with one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column">column</a> per manager and one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row">row</a> per month, so the code on this page loads them from those packages. The <code>Fund</code> help page in <code>ISLR2</code> says the returns are simulated, not observed. A manager’s excess return is the manager’s return minus a benchmark’s, so a manager with no skill has an excess return of zero on average.</p>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-dat" id="dat-fund-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Dataset&nbsp;1: The fund manager (<code>Fund</code>) data
@@ -407,9 +395,9 @@ Dataset&nbsp;1: The fund manager (<code>Fund</code>) data
 <div class="tab-content" data-group="language">
 <div id="tabset-1-1">
 <div class="cell">
-<details class="code-fold"><summary>Code: load the Fund data and show it</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>fund_preview <span class="ot">&lt;-</span> ISLR2<span class="sc">::</span>Fund <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a aria-label="2"></a>  tibble<span class="sc">::</span><span class="fu">as_tibble</span>()</span>
-<span id="cb2-3"><a aria-label="3"></a>fund_preview</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code: load the Fund data and show it</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>fund_preview <span class="ot">&lt;-</span> ISLR2<span class="sc">::</span>Fund <span class="sc">|&gt;</span></span>
+<span id="cb1-2"><a aria-label="2"></a>  tibble<span class="sc">::</span><span class="fu">as_tibble</span>()</span>
+<span id="cb1-3"><a aria-label="3"></a>fund_preview</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -420,33 +408,33 @@ Dataset&nbsp;1: The fund manager (<code>Fund</code>) data
 </div>
 <!-- check-table-captions: allow: a preview right after the dat-fund div, whose caption names the data -->
 <div class="cell">
-<details class="code-fold"><summary>Code: summarize the managers’ excess returns in the Fund data</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">dim</span>(fund_preview)</span>
-<span id="cb3-2"><a aria-label="2"></a><span class="co">#&gt; [1]   50 2000</span></span>
-<span id="cb3-3"><a aria-label="3"></a>fund_preview <span class="sc">|&gt;</span></span>
-<span id="cb3-4"><a aria-label="4"></a>  <span class="fu">is.na</span>() <span class="sc">|&gt;</span></span>
-<span id="cb3-5"><a aria-label="5"></a>  <span class="fu">sum</span>()</span>
-<span id="cb3-6"><a aria-label="6"></a><span class="co">#&gt; [1] 0</span></span>
-<span id="cb3-7"><a aria-label="7"></a><span class="co"># With one column per manager, a table of each variable would have</span></span>
-<span id="cb3-8"><a aria-label="8"></a><span class="co"># 2,000 rows, so compute each manager's mean and standard deviation</span></span>
-<span id="cb3-9"><a aria-label="9"></a><span class="co"># and summarize how those two vary across the managers.</span></span>
-<span id="cb3-10"><a aria-label="10"></a>fund_preview <span class="sc">|&gt;</span></span>
-<span id="cb3-11"><a aria-label="11"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
-<span id="cb3-12"><a aria-label="12"></a>    dplyr<span class="sc">::</span><span class="fu">everything</span>(),</span>
-<span id="cb3-13"><a aria-label="13"></a>    <span class="at">names_to =</span> <span class="st">"manager"</span>,</span>
-<span id="cb3-14"><a aria-label="14"></a>    <span class="at">values_to =</span> <span class="st">"excess_return"</span></span>
-<span id="cb3-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb3-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(</span>
-<span id="cb3-17"><a aria-label="17"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(excess_return, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb3-18"><a aria-label="18"></a>    <span class="at">sd =</span> <span class="fu">sd</span>(excess_return, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb3-19"><a aria-label="19"></a>    <span class="at">.by =</span> manager</span>
-<span id="cb3-20"><a aria-label="20"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb3-21"><a aria-label="21"></a>  gtsummary<span class="sc">::</span><span class="fu">tbl_summary</span>(</span>
-<span id="cb3-22"><a aria-label="22"></a>    <span class="at">include =</span> <span class="sc">-</span>manager,</span>
-<span id="cb3-23"><a aria-label="23"></a>    <span class="at">type =</span> gtsummary<span class="sc">::</span><span class="fu">everything</span>() <span class="sc">~</span> <span class="st">"continuous"</span>,</span>
-<span id="cb3-24"><a aria-label="24"></a>    <span class="at">missing_text =</span> <span class="st">"Missing"</span></span>
-<span id="cb3-25"><a aria-label="25"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb3-26"><a aria-label="26"></a>  gtsummary<span class="sc">::</span><span class="fu">add_stat_label</span>() <span class="sc">|&gt;</span></span>
-<span id="cb3-27"><a aria-label="27"></a>  gtsummary<span class="sc">::</span><span class="fu">as_flex_table</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code: summarize the managers’ excess returns in the Fund data</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">dim</span>(fund_preview)</span>
+<span id="cb2-2"><a aria-label="2"></a><span class="co">#&gt; [1]   50 2000</span></span>
+<span id="cb2-3"><a aria-label="3"></a>fund_preview <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a aria-label="4"></a>  <span class="fu">is.na</span>() <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a aria-label="5"></a>  <span class="fu">sum</span>()</span>
+<span id="cb2-6"><a aria-label="6"></a><span class="co">#&gt; [1] 0</span></span>
+<span id="cb2-7"><a aria-label="7"></a><span class="co"># With one column per manager, a table of each variable would have</span></span>
+<span id="cb2-8"><a aria-label="8"></a><span class="co"># 2,000 rows, so compute each manager's mean and standard deviation</span></span>
+<span id="cb2-9"><a aria-label="9"></a><span class="co"># and summarize how those two vary across the managers.</span></span>
+<span id="cb2-10"><a aria-label="10"></a>fund_preview <span class="sc">|&gt;</span></span>
+<span id="cb2-11"><a aria-label="11"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb2-12"><a aria-label="12"></a>    dplyr<span class="sc">::</span><span class="fu">everything</span>(),</span>
+<span id="cb2-13"><a aria-label="13"></a>    <span class="at">names_to =</span> <span class="st">"manager"</span>,</span>
+<span id="cb2-14"><a aria-label="14"></a>    <span class="at">values_to =</span> <span class="st">"excess_return"</span></span>
+<span id="cb2-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(</span>
+<span id="cb2-17"><a aria-label="17"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(excess_return, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb2-18"><a aria-label="18"></a>    <span class="at">sd =</span> <span class="fu">sd</span>(excess_return, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb2-19"><a aria-label="19"></a>    <span class="at">.by =</span> manager</span>
+<span id="cb2-20"><a aria-label="20"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-21"><a aria-label="21"></a>  gtsummary<span class="sc">::</span><span class="fu">tbl_summary</span>(</span>
+<span id="cb2-22"><a aria-label="22"></a>    <span class="at">include =</span> <span class="sc">-</span>manager,</span>
+<span id="cb2-23"><a aria-label="23"></a>    <span class="at">type =</span> gtsummary<span class="sc">::</span><span class="fu">everything</span>() <span class="sc">~</span> <span class="st">"continuous"</span>,</span>
+<span id="cb2-24"><a aria-label="24"></a>    <span class="at">missing_text =</span> <span class="st">"Missing"</span></span>
+<span id="cb2-25"><a aria-label="25"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-26"><a aria-label="26"></a>  gtsummary<span class="sc">::</span><span class="fu">add_stat_label</span>() <span class="sc">|&gt;</span></span>
+<span id="cb2-27"><a aria-label="27"></a>  gtsummary<span class="sc">::</span><span class="fu">as_flex_table</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div class="tabwid">
 <style>.cl-d8bad469{}.cl-8a796ab5{font-family:'DejaVu Sans';font-size:11pt;font-weight:bold;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-5430bca3{font-family:'DejaVu Sans';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-07c8369e{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1.164;background-color:transparent;}.cl-79297332{margin:0;text-align:center;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:2pt;padding-top:2pt;padding-left:5pt;padding-right:5pt;line-height: 1.164;background-color:transparent;}.cl-c1334671{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.164;background-color:transparent;}.cl-c3251262{margin:0;text-align:center;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1.164;background-color:transparent;}.cl-2b499d46{width:2.071in;background-color:transparent;vertical-align: middle;border-bottom: 1pt solid rgba(0, 0, 0, 1.00);border-top: 1pt solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-658793c6{width:1.681in;background-color:transparent;vertical-align: middle;border-bottom: 1pt solid rgba(0, 0, 0, 1.00);border-top: 1pt solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-d0af146c{width:2.071in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-42cfe7c2{width:1.681in;background-color:transparent;vertical-align: top;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-3e411611{width:2.071in;background-color:transparent;vertical-align: top;border-bottom: 1pt solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-a804c7b6{width:1.681in;background-color:transparent;vertical-align: top;border-bottom: 1pt solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style>
@@ -472,89 +460,89 @@ Dataset&nbsp;1: The fund manager (<code>Fund</code>) data
 </div>
 <div id="tabset-1-2">
 <div class="cell">
-<details class="code-fold"><summary>Code: load the Fund data and show it</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb4-2"><a aria-label="2"></a><span class="im">from</span> ISLP <span class="im">import</span> load_data</span>
-<span id="cb4-3"><a aria-label="3"></a></span>
-<span id="cb4-4"><a aria-label="4"></a>fund_preview <span class="op">=</span> load_data(<span class="st">"Fund"</span>)</span>
-<span id="cb4-5"><a aria-label="5"></a>fund_preview</span>
-<span id="cb4-6"><a aria-label="6"></a><span class="co">#&gt;      Manager1   Manager2   Manager3  ...  Manager1998  Manager1999  Manager2000</span></span>
-<span id="cb4-7"><a aria-label="7"></a><span class="co">#&gt; 0   -3.341992  -4.167469   9.389223  ...    -1.534710    -3.359419     6.585654</span></span>
-<span id="cb4-8"><a aria-label="8"></a><span class="co">#&gt; 1    3.759627  12.525254   3.403366  ...    -0.073008    -8.547683    -2.382629</span></span>
-<span id="cb4-9"><a aria-label="9"></a><span class="co">#&gt; 2   12.970091  -2.581061  -0.824734  ...     0.005562    -5.105035     2.292429</span></span>
-<span id="cb4-10"><a aria-label="10"></a><span class="co">#&gt; 3   -4.874630   7.981743  -4.026743  ...    -1.048299    -0.016154     1.196832</span></span>
-<span id="cb4-11"><a aria-label="11"></a><span class="co">#&gt; 4    2.019279  -5.370236  -4.854669  ...     2.488612     0.032060    -7.510032</span></span>
-<span id="cb4-12"><a aria-label="12"></a><span class="co">#&gt; 5    3.415439 -10.647755  16.549797  ...    -0.137823    10.510394     2.984115</span></span>
-<span id="cb4-13"><a aria-label="13"></a><span class="co">#&gt; 6    7.193738  -1.205938   8.399702  ...     0.974756    -2.400597    -2.840203</span></span>
-<span id="cb4-14"><a aria-label="14"></a><span class="co">#&gt; 7    0.972538   6.028601  16.260359  ...     1.695807    -0.356199    10.418316</span></span>
-<span id="cb4-15"><a aria-label="15"></a><span class="co">#&gt; 8   15.573899   7.197357  -1.612454  ...     1.117535    -4.636334     0.508280</span></span>
-<span id="cb4-16"><a aria-label="16"></a><span class="co">#&gt; 9    1.635003  10.257006  -1.093647  ...    -1.883687    -0.718631     7.474730</span></span>
-<span id="cb4-17"><a aria-label="17"></a><span class="co">#&gt; 10   5.287935  -9.626878  -6.069565  ...     0.758881     1.212687     5.116861</span></span>
-<span id="cb4-18"><a aria-label="18"></a><span class="co">#&gt; 11   8.991182  12.323770  -0.355840  ...     1.658391    -5.789563     2.888022</span></span>
-<span id="cb4-19"><a aria-label="19"></a><span class="co">#&gt; 12  -0.031867  -3.390801   4.957171  ...    -0.650920    -1.745500    -3.492869</span></span>
-<span id="cb4-20"><a aria-label="20"></a><span class="co">#&gt; 13  -4.279154   1.559158  11.481544  ...    -0.438436     5.993660     2.015643</span></span>
-<span id="cb4-21"><a aria-label="21"></a><span class="co">#&gt; 14  14.246191   3.559523   5.636094  ...    -1.287517     0.213635     1.358994</span></span>
-<span id="cb4-22"><a aria-label="22"></a><span class="co">#&gt; 15 -12.625709  -4.062344   4.840380  ...     0.979046     1.148703    -6.122679</span></span>
-<span id="cb4-23"><a aria-label="23"></a><span class="co">#&gt; 16   8.314030 -10.837227  10.540220  ...    -0.324227    -0.370287    -1.229661</span></span>
-<span id="cb4-24"><a aria-label="24"></a><span class="co">#&gt; 17   2.781186  -2.104321   9.923757  ...    -0.125676     2.646920     1.418817</span></span>
-<span id="cb4-25"><a aria-label="25"></a><span class="co">#&gt; 18   9.195191   1.133966   2.270716  ...    -1.223979    -2.105299     3.716732</span></span>
-<span id="cb4-26"><a aria-label="26"></a><span class="co">#&gt; 19   5.383877  -4.496195  -4.274503  ...    -1.977991     1.586593     1.620753</span></span>
-<span id="cb4-27"><a aria-label="27"></a><span class="co">#&gt; 20  16.272040  -4.644405  10.615580  ...    -0.486475     1.288131     3.754551</span></span>
-<span id="cb4-28"><a aria-label="28"></a><span class="co">#&gt; 21  -5.331217   2.549282   2.507987  ...     0.164515     1.693974     2.110926</span></span>
-<span id="cb4-29"><a aria-label="29"></a><span class="co">#&gt; 22  12.981861  -0.163945  14.068196  ...     1.338773    -1.403556     8.304788</span></span>
-<span id="cb4-30"><a aria-label="30"></a><span class="co">#&gt; 23  15.378120   3.149261  -1.680615  ...    -0.109284    -0.115596    -5.000039</span></span>
-<span id="cb4-31"><a aria-label="31"></a><span class="co">#&gt; 24   2.578536   0.341438  -6.193488  ...    -0.421611    -3.803831    -5.554884</span></span>
-<span id="cb4-32"><a aria-label="32"></a><span class="co">#&gt; 25 -13.548972  -4.562997   5.440534  ...     1.610055    -0.446852    -1.313333</span></span>
-<span id="cb4-33"><a aria-label="33"></a><span class="co">#&gt; 26   5.679112   8.141491  -3.438028  ...     1.724273    -0.575970     4.923144</span></span>
-<span id="cb4-34"><a aria-label="34"></a><span class="co">#&gt; 27  -1.370197   5.085672   6.185040  ...    -0.470642    -2.794902     3.409684</span></span>
-<span id="cb4-35"><a aria-label="35"></a><span class="co">#&gt; 28   7.746818   6.699066 -11.193045  ...     1.830010     1.915032     0.765964</span></span>
-<span id="cb4-36"><a aria-label="36"></a><span class="co">#&gt; 29   4.447542  -7.453333 -11.328671  ...    -0.584934     2.433682    -5.425927</span></span>
-<span id="cb4-37"><a aria-label="37"></a><span class="co">#&gt; 30   7.397143   6.374124   6.560129  ...     1.412398     4.981741     4.050216</span></span>
-<span id="cb4-38"><a aria-label="38"></a><span class="co">#&gt; 31   4.640048  -9.095409   3.920895  ...     1.576177    -1.146223   -11.407383</span></span>
-<span id="cb4-39"><a aria-label="39"></a><span class="co">#&gt; 32   9.610980  -2.415117   7.893301  ...     0.110111     1.111660    -3.577596</span></span>
-<span id="cb4-40"><a aria-label="40"></a><span class="co">#&gt; 33   0.680666  -7.236275 -13.342552  ...     1.491945    -4.818450    -6.808762</span></span>
-<span id="cb4-41"><a aria-label="41"></a><span class="co">#&gt; 34  -2.552639 -12.038772  10.405078  ...     0.317574    -4.156702    -3.908504</span></span>
-<span id="cb4-42"><a aria-label="42"></a><span class="co">#&gt; 35  -1.364304  11.121954  10.316198  ...     0.168052     6.458413    -3.455227</span></span>
-<span id="cb4-43"><a aria-label="43"></a><span class="co">#&gt; 36  -8.784683  -3.104881   9.077442  ...     0.634679     1.115192    10.298176</span></span>
-<span id="cb4-44"><a aria-label="44"></a><span class="co">#&gt; 37  -3.379215  -0.985886   7.270655  ...     1.000359    -6.686276     6.681286</span></span>
-<span id="cb4-45"><a aria-label="45"></a><span class="co">#&gt; 38  -1.124039  -1.573624  17.006044  ...     0.637291    -2.495912    -2.766528</span></span>
-<span id="cb4-46"><a aria-label="46"></a><span class="co">#&gt; 39   0.927801   2.872526  -9.205903  ...     1.048537     1.610299    -4.179105</span></span>
-<span id="cb4-47"><a aria-label="47"></a><span class="co">#&gt; 40   0.027933   9.847658  -2.801962  ...     0.181790     3.586991     4.577482</span></span>
-<span id="cb4-48"><a aria-label="48"></a><span class="co">#&gt; 41 -10.315104  10.311810   4.500172  ...     1.788593    -1.898624    -2.080827</span></span>
-<span id="cb4-49"><a aria-label="49"></a><span class="co">#&gt; 42  -2.979550  -6.152025  -4.448557  ...    -0.490541    -1.768348     1.002764</span></span>
-<span id="cb4-50"><a aria-label="50"></a><span class="co">#&gt; 43  15.042629  -7.156896   2.115913  ...     1.275383     0.661441    -4.182573</span></span>
-<span id="cb4-51"><a aria-label="51"></a><span class="co">#&gt; 44   6.632701  -8.043164   6.975231  ...    -1.294427    -0.373932    -5.548404</span></span>
-<span id="cb4-52"><a aria-label="52"></a><span class="co">#&gt; 45  15.616219  -6.551434  -3.320990  ...    -0.233766    -4.885333     2.256023</span></span>
-<span id="cb4-53"><a aria-label="53"></a><span class="co">#&gt; 46   0.540664  11.910643   6.319637  ...     1.071470    -3.789881    -8.273449</span></span>
-<span id="cb4-54"><a aria-label="54"></a><span class="co">#&gt; 47   1.949741   0.694124   5.531218  ...     1.232276     2.526714    -3.757178</span></span>
-<span id="cb4-55"><a aria-label="55"></a><span class="co">#&gt; 48   1.337127  -4.192342  -4.446701  ...     0.795808     7.523841     2.254758</span></span>
-<span id="cb4-56"><a aria-label="56"></a><span class="co">#&gt; 49  -5.323614  -2.804695  -5.848912  ...     2.052304    -3.432752     6.680242</span></span>
-<span id="cb4-57"><a aria-label="57"></a><span class="co">#&gt; </span></span>
-<span id="cb4-58"><a aria-label="58"></a><span class="co">#&gt; [50 rows x 2000 columns]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code: load the Fund data and show it</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb3-2"><a aria-label="2"></a><span class="im">from</span> ISLP <span class="im">import</span> load_data</span>
+<span id="cb3-3"><a aria-label="3"></a></span>
+<span id="cb3-4"><a aria-label="4"></a>fund_preview <span class="op">=</span> load_data(<span class="st">"Fund"</span>)</span>
+<span id="cb3-5"><a aria-label="5"></a>fund_preview</span>
+<span id="cb3-6"><a aria-label="6"></a><span class="co">#&gt;      Manager1   Manager2   Manager3  ...  Manager1998  Manager1999  Manager2000</span></span>
+<span id="cb3-7"><a aria-label="7"></a><span class="co">#&gt; 0   -3.341992  -4.167469   9.389223  ...    -1.534710    -3.359419     6.585654</span></span>
+<span id="cb3-8"><a aria-label="8"></a><span class="co">#&gt; 1    3.759627  12.525254   3.403366  ...    -0.073008    -8.547683    -2.382629</span></span>
+<span id="cb3-9"><a aria-label="9"></a><span class="co">#&gt; 2   12.970091  -2.581061  -0.824734  ...     0.005562    -5.105035     2.292429</span></span>
+<span id="cb3-10"><a aria-label="10"></a><span class="co">#&gt; 3   -4.874630   7.981743  -4.026743  ...    -1.048299    -0.016154     1.196832</span></span>
+<span id="cb3-11"><a aria-label="11"></a><span class="co">#&gt; 4    2.019279  -5.370236  -4.854669  ...     2.488612     0.032060    -7.510032</span></span>
+<span id="cb3-12"><a aria-label="12"></a><span class="co">#&gt; 5    3.415439 -10.647755  16.549797  ...    -0.137823    10.510394     2.984115</span></span>
+<span id="cb3-13"><a aria-label="13"></a><span class="co">#&gt; 6    7.193738  -1.205938   8.399702  ...     0.974756    -2.400597    -2.840203</span></span>
+<span id="cb3-14"><a aria-label="14"></a><span class="co">#&gt; 7    0.972538   6.028601  16.260359  ...     1.695807    -0.356199    10.418316</span></span>
+<span id="cb3-15"><a aria-label="15"></a><span class="co">#&gt; 8   15.573899   7.197357  -1.612454  ...     1.117535    -4.636334     0.508280</span></span>
+<span id="cb3-16"><a aria-label="16"></a><span class="co">#&gt; 9    1.635003  10.257006  -1.093647  ...    -1.883687    -0.718631     7.474730</span></span>
+<span id="cb3-17"><a aria-label="17"></a><span class="co">#&gt; 10   5.287935  -9.626878  -6.069565  ...     0.758881     1.212687     5.116861</span></span>
+<span id="cb3-18"><a aria-label="18"></a><span class="co">#&gt; 11   8.991182  12.323770  -0.355840  ...     1.658391    -5.789563     2.888022</span></span>
+<span id="cb3-19"><a aria-label="19"></a><span class="co">#&gt; 12  -0.031867  -3.390801   4.957171  ...    -0.650920    -1.745500    -3.492869</span></span>
+<span id="cb3-20"><a aria-label="20"></a><span class="co">#&gt; 13  -4.279154   1.559158  11.481544  ...    -0.438436     5.993660     2.015643</span></span>
+<span id="cb3-21"><a aria-label="21"></a><span class="co">#&gt; 14  14.246191   3.559523   5.636094  ...    -1.287517     0.213635     1.358994</span></span>
+<span id="cb3-22"><a aria-label="22"></a><span class="co">#&gt; 15 -12.625709  -4.062344   4.840380  ...     0.979046     1.148703    -6.122679</span></span>
+<span id="cb3-23"><a aria-label="23"></a><span class="co">#&gt; 16   8.314030 -10.837227  10.540220  ...    -0.324227    -0.370287    -1.229661</span></span>
+<span id="cb3-24"><a aria-label="24"></a><span class="co">#&gt; 17   2.781186  -2.104321   9.923757  ...    -0.125676     2.646920     1.418817</span></span>
+<span id="cb3-25"><a aria-label="25"></a><span class="co">#&gt; 18   9.195191   1.133966   2.270716  ...    -1.223979    -2.105299     3.716732</span></span>
+<span id="cb3-26"><a aria-label="26"></a><span class="co">#&gt; 19   5.383877  -4.496195  -4.274503  ...    -1.977991     1.586593     1.620753</span></span>
+<span id="cb3-27"><a aria-label="27"></a><span class="co">#&gt; 20  16.272040  -4.644405  10.615580  ...    -0.486475     1.288131     3.754551</span></span>
+<span id="cb3-28"><a aria-label="28"></a><span class="co">#&gt; 21  -5.331217   2.549282   2.507987  ...     0.164515     1.693974     2.110926</span></span>
+<span id="cb3-29"><a aria-label="29"></a><span class="co">#&gt; 22  12.981861  -0.163945  14.068196  ...     1.338773    -1.403556     8.304788</span></span>
+<span id="cb3-30"><a aria-label="30"></a><span class="co">#&gt; 23  15.378120   3.149261  -1.680615  ...    -0.109284    -0.115596    -5.000039</span></span>
+<span id="cb3-31"><a aria-label="31"></a><span class="co">#&gt; 24   2.578536   0.341438  -6.193488  ...    -0.421611    -3.803831    -5.554884</span></span>
+<span id="cb3-32"><a aria-label="32"></a><span class="co">#&gt; 25 -13.548972  -4.562997   5.440534  ...     1.610055    -0.446852    -1.313333</span></span>
+<span id="cb3-33"><a aria-label="33"></a><span class="co">#&gt; 26   5.679112   8.141491  -3.438028  ...     1.724273    -0.575970     4.923144</span></span>
+<span id="cb3-34"><a aria-label="34"></a><span class="co">#&gt; 27  -1.370197   5.085672   6.185040  ...    -0.470642    -2.794902     3.409684</span></span>
+<span id="cb3-35"><a aria-label="35"></a><span class="co">#&gt; 28   7.746818   6.699066 -11.193045  ...     1.830010     1.915032     0.765964</span></span>
+<span id="cb3-36"><a aria-label="36"></a><span class="co">#&gt; 29   4.447542  -7.453333 -11.328671  ...    -0.584934     2.433682    -5.425927</span></span>
+<span id="cb3-37"><a aria-label="37"></a><span class="co">#&gt; 30   7.397143   6.374124   6.560129  ...     1.412398     4.981741     4.050216</span></span>
+<span id="cb3-38"><a aria-label="38"></a><span class="co">#&gt; 31   4.640048  -9.095409   3.920895  ...     1.576177    -1.146223   -11.407383</span></span>
+<span id="cb3-39"><a aria-label="39"></a><span class="co">#&gt; 32   9.610980  -2.415117   7.893301  ...     0.110111     1.111660    -3.577596</span></span>
+<span id="cb3-40"><a aria-label="40"></a><span class="co">#&gt; 33   0.680666  -7.236275 -13.342552  ...     1.491945    -4.818450    -6.808762</span></span>
+<span id="cb3-41"><a aria-label="41"></a><span class="co">#&gt; 34  -2.552639 -12.038772  10.405078  ...     0.317574    -4.156702    -3.908504</span></span>
+<span id="cb3-42"><a aria-label="42"></a><span class="co">#&gt; 35  -1.364304  11.121954  10.316198  ...     0.168052     6.458413    -3.455227</span></span>
+<span id="cb3-43"><a aria-label="43"></a><span class="co">#&gt; 36  -8.784683  -3.104881   9.077442  ...     0.634679     1.115192    10.298176</span></span>
+<span id="cb3-44"><a aria-label="44"></a><span class="co">#&gt; 37  -3.379215  -0.985886   7.270655  ...     1.000359    -6.686276     6.681286</span></span>
+<span id="cb3-45"><a aria-label="45"></a><span class="co">#&gt; 38  -1.124039  -1.573624  17.006044  ...     0.637291    -2.495912    -2.766528</span></span>
+<span id="cb3-46"><a aria-label="46"></a><span class="co">#&gt; 39   0.927801   2.872526  -9.205903  ...     1.048537     1.610299    -4.179105</span></span>
+<span id="cb3-47"><a aria-label="47"></a><span class="co">#&gt; 40   0.027933   9.847658  -2.801962  ...     0.181790     3.586991     4.577482</span></span>
+<span id="cb3-48"><a aria-label="48"></a><span class="co">#&gt; 41 -10.315104  10.311810   4.500172  ...     1.788593    -1.898624    -2.080827</span></span>
+<span id="cb3-49"><a aria-label="49"></a><span class="co">#&gt; 42  -2.979550  -6.152025  -4.448557  ...    -0.490541    -1.768348     1.002764</span></span>
+<span id="cb3-50"><a aria-label="50"></a><span class="co">#&gt; 43  15.042629  -7.156896   2.115913  ...     1.275383     0.661441    -4.182573</span></span>
+<span id="cb3-51"><a aria-label="51"></a><span class="co">#&gt; 44   6.632701  -8.043164   6.975231  ...    -1.294427    -0.373932    -5.548404</span></span>
+<span id="cb3-52"><a aria-label="52"></a><span class="co">#&gt; 45  15.616219  -6.551434  -3.320990  ...    -0.233766    -4.885333     2.256023</span></span>
+<span id="cb3-53"><a aria-label="53"></a><span class="co">#&gt; 46   0.540664  11.910643   6.319637  ...     1.071470    -3.789881    -8.273449</span></span>
+<span id="cb3-54"><a aria-label="54"></a><span class="co">#&gt; 47   1.949741   0.694124   5.531218  ...     1.232276     2.526714    -3.757178</span></span>
+<span id="cb3-55"><a aria-label="55"></a><span class="co">#&gt; 48   1.337127  -4.192342  -4.446701  ...     0.795808     7.523841     2.254758</span></span>
+<span id="cb3-56"><a aria-label="56"></a><span class="co">#&gt; 49  -5.323614  -2.804695  -5.848912  ...     2.052304    -3.432752     6.680242</span></span>
+<span id="cb3-57"><a aria-label="57"></a><span class="co">#&gt; </span></span>
+<span id="cb3-58"><a aria-label="58"></a><span class="co">#&gt; [50 rows x 2000 columns]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
-<details class="code-fold"><summary>Code: summarize the managers’ excess returns in the Fund data</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a>fund_preview.info()</span>
-<span id="cb5-2"><a aria-label="2"></a><span class="co">#&gt; &lt;class 'pandas.DataFrame'&gt;</span></span>
-<span id="cb5-3"><a aria-label="3"></a><span class="co">#&gt; RangeIndex: 50 entries, 0 to 49</span></span>
-<span id="cb5-4"><a aria-label="4"></a><span class="co">#&gt; Columns: 2000 entries, Manager1 to Manager2000</span></span>
-<span id="cb5-5"><a aria-label="5"></a><span class="co">#&gt; dtypes: float64(2000)</span></span>
-<span id="cb5-6"><a aria-label="6"></a><span class="co">#&gt; memory usage: 781.4 KB</span></span>
-<span id="cb5-7"><a aria-label="7"></a><span class="bu">print</span>(fund_preview.isna().<span class="bu">sum</span>().<span class="bu">sum</span>())</span>
-<span id="cb5-8"><a aria-label="8"></a><span class="co">#&gt; 0</span></span>
-<span id="cb5-9"><a aria-label="9"></a>managers <span class="op">=</span> pd.DataFrame({</span>
-<span id="cb5-10"><a aria-label="10"></a>    <span class="st">"mean"</span>: fund_preview.mean(),</span>
-<span id="cb5-11"><a aria-label="11"></a>    <span class="st">"sd"</span>: fund_preview.std(),</span>
-<span id="cb5-12"><a aria-label="12"></a>})</span>
-<span id="cb5-13"><a aria-label="13"></a><span class="bu">print</span>(managers.describe())</span>
-<span id="cb5-14"><a aria-label="14"></a><span class="co">#&gt;               mean           sd</span></span>
-<span id="cb5-15"><a aria-label="15"></a><span class="co">#&gt; count  2000.000000  2000.000000</span></span>
-<span id="cb5-16"><a aria-label="16"></a><span class="co">#&gt; mean     -0.030184     6.673242</span></span>
-<span id="cb5-17"><a aria-label="17"></a><span class="co">#&gt; std       1.360138     2.331240</span></span>
-<span id="cb5-18"><a aria-label="18"></a><span class="co">#&gt; min      -4.809103     0.221510</span></span>
-<span id="cb5-19"><a aria-label="19"></a><span class="co">#&gt; 25%      -0.736572     5.054096</span></span>
-<span id="cb5-20"><a aria-label="20"></a><span class="co">#&gt; 50%      -0.036087     7.040215</span></span>
-<span id="cb5-21"><a aria-label="21"></a><span class="co">#&gt; 75%       0.680520     8.618827</span></span>
-<span id="cb5-22"><a aria-label="22"></a><span class="co">#&gt; max       4.873134     9.997874</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>Code: summarize the managers’ excess returns in the Fund data</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a>fund_preview.info()</span>
+<span id="cb4-2"><a aria-label="2"></a><span class="co">#&gt; &lt;class 'pandas.DataFrame'&gt;</span></span>
+<span id="cb4-3"><a aria-label="3"></a><span class="co">#&gt; RangeIndex: 50 entries, 0 to 49</span></span>
+<span id="cb4-4"><a aria-label="4"></a><span class="co">#&gt; Columns: 2000 entries, Manager1 to Manager2000</span></span>
+<span id="cb4-5"><a aria-label="5"></a><span class="co">#&gt; dtypes: float64(2000)</span></span>
+<span id="cb4-6"><a aria-label="6"></a><span class="co">#&gt; memory usage: 781.4 KB</span></span>
+<span id="cb4-7"><a aria-label="7"></a><span class="bu">print</span>(fund_preview.isna().<span class="bu">sum</span>().<span class="bu">sum</span>())</span>
+<span id="cb4-8"><a aria-label="8"></a><span class="co">#&gt; 0</span></span>
+<span id="cb4-9"><a aria-label="9"></a>managers <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb4-10"><a aria-label="10"></a>    <span class="st">"mean"</span>: fund_preview.mean(),</span>
+<span id="cb4-11"><a aria-label="11"></a>    <span class="st">"sd"</span>: fund_preview.std(),</span>
+<span id="cb4-12"><a aria-label="12"></a>})</span>
+<span id="cb4-13"><a aria-label="13"></a><span class="bu">print</span>(managers.describe())</span>
+<span id="cb4-14"><a aria-label="14"></a><span class="co">#&gt;               mean           sd</span></span>
+<span id="cb4-15"><a aria-label="15"></a><span class="co">#&gt; count  2000.000000  2000.000000</span></span>
+<span id="cb4-16"><a aria-label="16"></a><span class="co">#&gt; mean     -0.030184     6.673242</span></span>
+<span id="cb4-17"><a aria-label="17"></a><span class="co">#&gt; std       1.360138     2.331240</span></span>
+<span id="cb4-18"><a aria-label="18"></a><span class="co">#&gt; min      -4.809103     0.221510</span></span>
+<span id="cb4-19"><a aria-label="19"></a><span class="co">#&gt; 25%      -0.736572     5.054096</span></span>
+<span id="cb4-20"><a aria-label="20"></a><span class="co">#&gt; 50%      -0.036087     7.040215</span></span>
+<span id="cb4-21"><a aria-label="21"></a><span class="co">#&gt; 75%       0.680520     8.618827</span></span>
+<span id="cb4-22"><a aria-label="22"></a><span class="co">#&gt; max       4.873134     9.997874</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -587,21 +575,21 @@ Dataset&nbsp;1: The fund manager (<code>Fund</code>) data
 <div class="tab-content" data-group="language">
 <div id="tabset-2-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="im">from</span> ISLP <span class="im">import</span> load_data</span>
-<span id="cb6-2"><a aria-label="2"></a></span>
-<span id="cb6-3"><a aria-label="3"></a>fund <span class="op">=</span> load_data(<span class="st">"Fund"</span>)</span>
-<span id="cb6-4"><a aria-label="4"></a>fund_mean <span class="op">=</span> fund[<span class="st">"Manager1"</span>].mean().item()</span>
-<span id="cb6-5"><a aria-label="5"></a><span class="bu">round</span>(fund_mean, <span class="dv">2</span>)</span>
-<span id="cb6-6"><a aria-label="6"></a><span class="co">#&gt; 3.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a><span class="im">from</span> ISLP <span class="im">import</span> load_data</span>
+<span id="cb5-2"><a aria-label="2"></a></span>
+<span id="cb5-3"><a aria-label="3"></a>fund <span class="op">=</span> load_data(<span class="st">"Fund"</span>)</span>
+<span id="cb5-4"><a aria-label="4"></a>fund_mean <span class="op">=</span> fund[<span class="st">"Manager1"</span>].mean().item()</span>
+<span id="cb5-5"><a aria-label="5"></a><span class="bu">round</span>(fund_mean, <span class="dv">2</span>)</span>
+<span id="cb5-6"><a aria-label="6"></a><span class="co">#&gt; 3.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 <div id="tabset-2-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>fund <span class="ot">&lt;-</span> ISLR2<span class="sc">::</span>Fund</span>
-<span id="cb7-2"><a aria-label="2"></a>fund_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(fund<span class="sc">$</span>Manager1)</span>
-<span id="cb7-3"><a aria-label="3"></a>fund_mean</span>
-<span id="cb7-4"><a aria-label="4"></a><span class="co">#&gt; [1] 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>fund <span class="ot">&lt;-</span> ISLR2<span class="sc">::</span>Fund</span>
+<span id="cb6-2"><a aria-label="2"></a>fund_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(fund<span class="sc">$</span>Manager1)</span>
+<span id="cb6-3"><a aria-label="3"></a>fund_mean</span>
+<span id="cb6-4"><a aria-label="4"></a><span class="co">#&gt; [1] 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -636,17 +624,17 @@ Dataset&nbsp;1: The fund manager (<code>Fund</code>) data
 <div class="tab-content" data-group="language">
 <div id="tabset-3-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a>fund_sd <span class="op">=</span> fund[<span class="st">"Manager1"</span>].std().item()</span>
-<span id="cb8-2"><a aria-label="2"></a><span class="bu">round</span>(fund_sd, <span class="dv">2</span>)</span>
-<span id="cb8-3"><a aria-label="3"></a><span class="co">#&gt; 7.42</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a>fund_sd <span class="op">=</span> fund[<span class="st">"Manager1"</span>].std().item()</span>
+<span id="cb7-2"><a aria-label="2"></a><span class="bu">round</span>(fund_sd, <span class="dv">2</span>)</span>
+<span id="cb7-3"><a aria-label="3"></a><span class="co">#&gt; 7.42</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 <div id="tabset-3-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>fund_sd <span class="ot">&lt;-</span> <span class="fu">sd</span>(fund<span class="sc">$</span>Manager1)</span>
-<span id="cb9-2"><a aria-label="2"></a>fund_sd</span>
-<span id="cb9-3"><a aria-label="3"></a><span class="co">#&gt; [1] 7.4162</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>fund_sd <span class="ot">&lt;-</span> <span class="fu">sd</span>(fund<span class="sc">$</span>Manager1)</span>
+<span id="cb8-2"><a aria-label="2"></a>fund_sd</span>
+<span id="cb8-3"><a aria-label="3"></a><span class="co">#&gt; [1] 7.4162</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -673,23 +661,23 @@ Dataset&nbsp;1: The fund manager (<code>Fund</code>) data
 </div>
 </section><section class="slide level2"><div id="sol-lab-fund-histogram" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span>This solution continues <a href="#/sol-lab-fund-mean" class="quarto-xref">Solution&nbsp;1</a>.</p>
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb9-2"><a aria-label="2"></a></span>
+<span id="cb9-3"><a aria-label="3"></a>fund_means <span class="op">=</span> fund.mean()</span>
+<span id="cb9-4"><a aria-label="4"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb9-5"><a aria-label="5"></a>ax.hist(fund_means, bins<span class="op">=</span><span class="dv">30</span>)<span class="op">;</span></span>
+<span id="cb9-6"><a aria-label="6"></a>ax.set_xlabel(<span class="st">"Sample mean excess return"</span>)<span class="op">;</span></span>
+<span id="cb9-7"><a aria-label="7"></a>ax.set_ylabel(<span class="st">"Number of managers"</span>)<span class="op">;</span></span>
+<span id="cb9-8"><a aria-label="8"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2) <span class="co"># nolint: undesirable_function_linter</span></span>
 <span id="cb10-2"><a aria-label="2"></a></span>
-<span id="cb10-3"><a aria-label="3"></a>fund_means <span class="op">=</span> fund.mean()</span>
-<span id="cb10-4"><a aria-label="4"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb10-5"><a aria-label="5"></a>ax.hist(fund_means, bins<span class="op">=</span><span class="dv">30</span>)<span class="op">;</span></span>
-<span id="cb10-6"><a aria-label="6"></a>ax.set_xlabel(<span class="st">"Sample mean excess return"</span>)<span class="op">;</span></span>
-<span id="cb10-7"><a aria-label="7"></a>ax.set_ylabel(<span class="st">"Number of managers"</span>)<span class="op">;</span></span>
-<span id="cb10-8"><a aria-label="8"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2) <span class="co"># nolint: undesirable_function_linter</span></span>
-<span id="cb11-2"><a aria-label="2"></a></span>
-<span id="cb11-3"><a aria-label="3"></a>fund_means <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(fund, mean)</span>
-<span id="cb11-4"><a aria-label="4"></a>fund_means_tbl <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="st">`</span><span class="at">Sample mean excess return</span><span class="st">`</span> <span class="ot">=</span> fund_means)</span>
-<span id="cb11-5"><a aria-label="5"></a>means_histogram <span class="ot">&lt;-</span> fund_means_tbl <span class="sc">|&gt;</span></span>
-<span id="cb11-6"><a aria-label="6"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb11-7"><a aria-label="7"></a>  <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">Sample mean excess return</span><span class="st">`</span>) <span class="sc">+</span></span>
-<span id="cb11-8"><a aria-label="8"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>)</span>
-<span id="cb11-9"><a aria-label="9"></a>means_histogram</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-3"><a aria-label="3"></a>fund_means <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(fund, mean)</span>
+<span id="cb10-4"><a aria-label="4"></a>fund_means_tbl <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="st">`</span><span class="at">Sample mean excess return</span><span class="st">`</span> <span class="ot">=</span> fund_means)</span>
+<span id="cb10-5"><a aria-label="5"></a>means_histogram <span class="ot">&lt;-</span> fund_means_tbl <span class="sc">|&gt;</span></span>
+<span id="cb10-6"><a aria-label="6"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb10-7"><a aria-label="7"></a>  <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">Sample mean excess return</span><span class="st">`</span>) <span class="sc">+</span></span>
+<span id="cb10-8"><a aria-label="8"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">30</span>)</span>
+<span id="cb10-9"><a aria-label="9"></a>means_histogram</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-lab-fund-histogram" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-lab-fund-histogram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Bars counting the fund managers at each level of excess return, averaged over the months.
@@ -725,15 +713,6 @@ Figure&nbsp;1: Bars counting the fund managers at each level of excess return, a
 </div>
 </figure>
 </div>
-<div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>fund_per_bin <span class="ot">&lt;-</span> <span class="fu">length</span>(fund_means) <span class="sc">/</span> <span class="dv">30</span></span>
-<span id="cb12-2"><a aria-label="2"></a>fund_probs <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.75</span>)</span>
-<span id="cb12-3"><a aria-label="3"></a>fund_quartiles <span class="ot">&lt;-</span> <span class="fu">quantile</span>(fund_means, fund_probs) <span class="sc">|&gt;</span></span>
-<span id="cb12-4"><a aria-label="4"></a>  <span class="fu">round</span>(<span class="dv">2</span>)</span>
-<span id="cb12-5"><a aria-label="5"></a>fund_range <span class="ot">&lt;-</span> <span class="fu">range</span>(fund_means) <span class="sc">|&gt;</span></span>
-<span id="cb12-6"><a aria-label="6"></a>  <span class="fu">round</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
 <p>In <a href="#/fig-lab-fund-histogram" class="quarto-xref">Figure&nbsp;1</a>, half of the managers’ <a href="./exploratory-descriptive.html#def-sample-mean">means</a> lie between -0.74 and 0.68, while the most extreme reach -4.81 and 4.87.</p>
 <p>The <a href="./exploratory-descriptive.html#def-histogram">histogram</a> uses 30 <a href="./exploratory-descriptive.html#def-bin">bins</a>, which is 67 managers per bar on <a href="./exploratory-descriptive.html#def-sample-mean">average</a>. Far fewer bins would hide the shape inside a few wide bars, and far more would leave most bars with only a few managers, so the outline would look ragged. So 30 bins is a compromise between too few bins and too many.</p>
 </div>
@@ -766,21 +745,21 @@ Figure&nbsp;1: Bars counting the fund managers at each level of excess return, a
 <div class="tab-content" data-group="language">
 <div id="tabset-5-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-label="1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
-<span id="cb13-2"><a aria-label="2"></a></span>
-<span id="cb13-3"><a aria-label="3"></a>fund_test <span class="op">=</span> stats.ttest_1samp(fund[<span class="st">"Manager1"</span>], <span class="dv">0</span>)</span>
-<span id="cb13-4"><a aria-label="4"></a>fund_p <span class="op">=</span> <span class="bu">float</span>(fund_test.pvalue)</span>
-<span id="cb13-5"><a aria-label="5"></a><span class="bu">round</span>(fund_p, <span class="dv">4</span>)</span>
-<span id="cb13-6"><a aria-label="6"></a><span class="co">#&gt; 0.0062</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-label="1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb11-2"><a aria-label="2"></a></span>
+<span id="cb11-3"><a aria-label="3"></a>fund_test <span class="op">=</span> stats.ttest_1samp(fund[<span class="st">"Manager1"</span>], <span class="dv">0</span>)</span>
+<span id="cb11-4"><a aria-label="4"></a>fund_p <span class="op">=</span> <span class="bu">float</span>(fund_test.pvalue)</span>
+<span id="cb11-5"><a aria-label="5"></a><span class="bu">round</span>(fund_p, <span class="dv">4</span>)</span>
+<span id="cb11-6"><a aria-label="6"></a><span class="co">#&gt; 0.0062</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 <div id="tabset-5-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>fund_test <span class="ot">&lt;-</span> <span class="fu">t.test</span>(fund<span class="sc">$</span>Manager1)</span>
-<span id="cb14-2"><a aria-label="2"></a>fund_p <span class="ot">&lt;-</span> fund_test<span class="sc">$</span>p.value</span>
-<span id="cb14-3"><a aria-label="3"></a><span class="fu">round</span>(fund_p, <span class="dv">4</span>)</span>
-<span id="cb14-4"><a aria-label="4"></a><span class="co">#&gt; [1] 0.0062</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>fund_test <span class="ot">&lt;-</span> <span class="fu">t.test</span>(fund<span class="sc">$</span>Manager1)</span>
+<span id="cb12-2"><a aria-label="2"></a>fund_p <span class="ot">&lt;-</span> fund_test<span class="sc">$</span>p.value</span>
+<span id="cb12-3"><a aria-label="3"></a><span class="fu">round</span>(fund_p, <span class="dv">4</span>)</span>
+<span id="cb12-4"><a aria-label="4"></a><span class="co">#&gt; [1] 0.0062</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -800,7 +779,7 @@ Figure&nbsp;1: Bars counting the fund managers at each level of excess return, a
 <p><strong>Hint</strong></p>
 </div>
 <div class="callout-content">
-<p>The <a href="https://morrison-lab.github.io/lds/chapters/programming-primer-functions-libraries.html#exm-prog-scipy">test routine</a> in Python takes a whole table plus an axis, while in R you can <a href="https://morrison-lab.github.io/lds/chapters/programming-primer-data-frames-plots.html#exm-prog-tidyverse-more">apply the test to each column</a>.</p>
+<p>In Python, the <code>ttest_1samp()</code> function of the <a href="https://morrison-lab.github.io/lds/chapters/programming-primer-functions-libraries.html#exm-prog-scipy"><code>scipy.stats</code> module</a> <a href="./basic-statistical-methods.html#def-one-sample-t-test">tests</a> every <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column">column</a> of a table at once, while in R you can <a href="https://morrison-lab.github.io/lds/chapters/programming-primer-data-frames-plots.html#exm-prog-tidyverse-more">apply the test to each column</a>.</p>
 </div>
 </div>
 </div>
@@ -815,28 +794,23 @@ Figure&nbsp;1: Bars counting the fund managers at each level of excess return, a
 <div class="tab-content" data-group="language">
 <div id="tabset-6-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-label="1"></a>fund_all <span class="op">=</span> stats.ttest_1samp(fund, <span class="dv">0</span>)</span>
-<span id="cb15-2"><a aria-label="2"></a>fund_ps <span class="op">=</span> fund_all.pvalue</span>
-<span id="cb15-3"><a aria-label="3"></a>fund_ps_below <span class="op">=</span> fund_ps <span class="op">&lt;</span> <span class="fl">0.05</span></span>
-<span id="cb15-4"><a aria-label="4"></a>fund_ps_below.<span class="bu">sum</span>().item()</span>
-<span id="cb15-5"><a aria-label="5"></a><span class="co">#&gt; 289</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a aria-label="1"></a>fund_all <span class="op">=</span> stats.ttest_1samp(fund, <span class="dv">0</span>)</span>
+<span id="cb13-2"><a aria-label="2"></a>fund_ps <span class="op">=</span> fund_all.pvalue</span>
+<span id="cb13-3"><a aria-label="3"></a>fund_ps_below <span class="op">=</span> fund_ps <span class="op">&lt;</span> <span class="fl">0.05</span></span>
+<span id="cb13-4"><a aria-label="4"></a>fund_ps_below.<span class="bu">sum</span>().item()</span>
+<span id="cb13-5"><a aria-label="5"></a><span class="co">#&gt; 289</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 <div id="tabset-6-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>fund_pvalues <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(fund, \(x) <span class="fu">t.test</span>(x)<span class="sc">$</span>p.value)</span>
-<span id="cb16-2"><a aria-label="2"></a><span class="fu">sum</span>(fund_pvalues <span class="sc">&lt;</span> <span class="fl">0.05</span>)</span>
-<span id="cb16-3"><a aria-label="3"></a><span class="co">#&gt; [1] 289</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>fund_pvalues <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(fund, \(x) <span class="fu">t.test</span>(x)<span class="sc">$</span>p.value)</span>
+<span id="cb14-2"><a aria-label="2"></a><span class="fu">sum</span>(fund_pvalues <span class="sc">&lt;</span> <span class="fl">0.05</span>)</span>
+<span id="cb14-3"><a aria-label="3"></a><span class="co">#&gt; [1] 289</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
-</div>
-<div class="cell">
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>fund_rejected <span class="ot">&lt;-</span> <span class="fu">sum</span>(fund_pvalues <span class="sc">&lt;</span> <span class="fl">0.05</span>)</span>
-<span id="cb17-2"><a aria-label="2"></a>fund_expected <span class="ot">&lt;-</span> <span class="fl">0.05</span> <span class="sc">*</span> <span class="fu">length</span>(fund_pvalues)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 </div>
 <p>The <a href="./basic-statistical-methods.html#def-one-sample-t-test">test</a> rejects for 289 of the 2000 managers. If no manager had any skill, each test would reject <span class="math inline">\(5\%\)</span> of the time, so about 100 managers would be rejected by chance alone. This <span class="math inline">\(5\%\)</span> figure is why a count of rejected managers at level <span class="math inline">\(0.05\)</span> cannot by itself identify skilled managers.</p>
 </div>
@@ -869,18 +843,18 @@ Figure&nbsp;1: Bars counting the fund managers at each level of excess return, a
 <div class="tab-content" data-group="language">
 <div id="tabset-7-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-label="1"></a>fund_bonf <span class="op">=</span> fund_ps <span class="op">*</span> <span class="bu">len</span>(fund_ps)</span>
-<span id="cb18-2"><a aria-label="2"></a>fund_bonf_below <span class="op">=</span> fund_bonf <span class="op">&lt;</span> <span class="fl">0.05</span></span>
-<span id="cb18-3"><a aria-label="3"></a>fund_bonf_below.<span class="bu">sum</span>().item()</span>
-<span id="cb18-4"><a aria-label="4"></a><span class="co">#&gt; 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a aria-label="1"></a>fund_bonf <span class="op">=</span> fund_ps <span class="op">*</span> <span class="bu">len</span>(fund_ps)</span>
+<span id="cb15-2"><a aria-label="2"></a>fund_bonf_below <span class="op">=</span> fund_bonf <span class="op">&lt;</span> <span class="fl">0.05</span></span>
+<span id="cb15-3"><a aria-label="3"></a>fund_bonf_below.<span class="bu">sum</span>().item()</span>
+<span id="cb15-4"><a aria-label="4"></a><span class="co">#&gt; 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 <div id="tabset-7-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>fund_bonf <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(fund_pvalues, <span class="at">method =</span> <span class="st">"bonferroni"</span>)</span>
-<span id="cb19-2"><a aria-label="2"></a><span class="fu">sum</span>(fund_bonf <span class="sc">&lt;</span> <span class="fl">0.05</span>)</span>
-<span id="cb19-3"><a aria-label="3"></a><span class="co">#&gt; [1] 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>fund_bonf <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(fund_pvalues, <span class="at">method =</span> <span class="st">"bonferroni"</span>)</span>
+<span id="cb16-2"><a aria-label="2"></a><span class="fu">sum</span>(fund_bonf <span class="sc">&lt;</span> <span class="fl">0.05</span>)</span>
+<span id="cb16-3"><a aria-label="3"></a><span class="co">#&gt; [1] 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -915,36 +889,35 @@ Figure&nbsp;1: Bars counting the fund managers at each level of excess return, a
 <div class="tab-content" data-group="language">
 <div id="tabset-8-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>Code: adjust the first five p-values</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a aria-label="1"></a><span class="im">from</span> statsmodels.stats.multitest <span class="im">import</span> multipletests</span>
-<span id="cb20-2"><a aria-label="2"></a></span>
-<span id="cb20-3"><a aria-label="3"></a>fund_five <span class="op">=</span> fund_ps[:<span class="dv">5</span>]</span>
-<span id="cb20-4"><a aria-label="4"></a>fund_five_bonf <span class="op">=</span> multipletests(fund_five, method<span class="op">=</span><span class="st">"bonferroni"</span>)[<span class="dv">1</span>]</span>
-<span id="cb20-5"><a aria-label="5"></a>fund_five_holm <span class="op">=</span> multipletests(fund_five, method<span class="op">=</span><span class="st">"holm"</span>)[<span class="dv">1</span>]</span>
-<span id="cb20-6"><a aria-label="6"></a>fund_five_bonf.<span class="bu">round</span>(<span class="dv">4</span>), fund_five_holm.<span class="bu">round</span>(<span class="dv">4</span>)</span>
-<span id="cb20-7"><a aria-label="7"></a><span class="co">#&gt; (array([0.031, 1.   , 0.058, 1.   , 1.   ]), array([0.031 , 1.    , 0.0464, 1.    , 1.    ]))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Code: adjust the first five p-values</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-label="1"></a><span class="im">from</span> statsmodels.stats.multitest <span class="im">import</span> multipletests</span>
+<span id="cb17-2"><a aria-label="2"></a></span>
+<span id="cb17-3"><a aria-label="3"></a>fund_five <span class="op">=</span> fund_ps[:<span class="dv">5</span>]</span>
+<span id="cb17-4"><a aria-label="4"></a>fund_five_bonf <span class="op">=</span> multipletests(fund_five, method<span class="op">=</span><span class="st">"bonferroni"</span>)[<span class="dv">1</span>]</span>
+<span id="cb17-5"><a aria-label="5"></a>fund_five_holm <span class="op">=</span> multipletests(fund_five, method<span class="op">=</span><span class="st">"holm"</span>)[<span class="dv">1</span>]</span>
+<span id="cb17-6"><a aria-label="6"></a>fund_five_bonf_rounded <span class="op">=</span> fund_five_bonf.<span class="bu">round</span>(<span class="dv">4</span>)</span>
+<span id="cb17-7"><a aria-label="7"></a>fund_five_holm_rounded <span class="op">=</span> fund_five_holm.<span class="bu">round</span>(<span class="dv">4</span>)</span>
+<span id="cb17-8"><a aria-label="8"></a><span class="bu">print</span>(fund_five_bonf_rounded)</span>
+<span id="cb17-9"><a aria-label="9"></a><span class="co">#&gt; [0.031 1.    0.058 1.    1.   ]</span></span>
+<span id="cb17-10"><a aria-label="10"></a><span class="bu">print</span>(fund_five_holm_rounded)</span>
+<span id="cb17-11"><a aria-label="11"></a><span class="co">#&gt; [0.031  1.     0.0464 1.     1.    ]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 <div id="tabset-8-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>Code: adjust the first five p-values</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>fund_five <span class="ot">&lt;-</span> fund_pvalues[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span>
-<span id="cb21-2"><a aria-label="2"></a>fund_five_bonf <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(fund_five, <span class="at">method =</span> <span class="st">"bonferroni"</span>)</span>
-<span id="cb21-3"><a aria-label="3"></a>fund_five_holm <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(fund_five, <span class="at">method =</span> <span class="st">"holm"</span>)</span>
-<span id="cb21-4"><a aria-label="4"></a><span class="fu">round</span>(fund_five_bonf, <span class="dv">4</span>)</span>
-<span id="cb21-5"><a aria-label="5"></a><span class="co">#&gt; Manager1 Manager2 Manager3 Manager4 Manager5 </span></span>
-<span id="cb21-6"><a aria-label="6"></a><span class="co">#&gt;    0.031    1.000    0.058    1.000    1.000</span></span>
-<span id="cb21-7"><a aria-label="7"></a><span class="fu">round</span>(fund_five_holm, <span class="dv">4</span>)</span>
-<span id="cb21-8"><a aria-label="8"></a><span class="co">#&gt; Manager1 Manager2 Manager3 Manager4 Manager5 </span></span>
-<span id="cb21-9"><a aria-label="9"></a><span class="co">#&gt;   0.0310   1.0000   0.0464   1.0000   1.0000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Code: adjust the first five p-values</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>fund_five <span class="ot">&lt;-</span> fund_pvalues[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span>
+<span id="cb18-2"><a aria-label="2"></a>fund_five_bonf <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(fund_five, <span class="at">method =</span> <span class="st">"bonferroni"</span>)</span>
+<span id="cb18-3"><a aria-label="3"></a>fund_five_holm <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(fund_five, <span class="at">method =</span> <span class="st">"holm"</span>)</span>
+<span id="cb18-4"><a aria-label="4"></a><span class="fu">round</span>(fund_five_bonf, <span class="dv">4</span>)</span>
+<span id="cb18-5"><a aria-label="5"></a><span class="co">#&gt; Manager1 Manager2 Manager3 Manager4 Manager5 </span></span>
+<span id="cb18-6"><a aria-label="6"></a><span class="co">#&gt;    0.031    1.000    0.058    1.000    1.000</span></span>
+<span id="cb18-7"><a aria-label="7"></a><span class="fu">round</span>(fund_five_holm, <span class="dv">4</span>)</span>
+<span id="cb18-8"><a aria-label="8"></a><span class="co">#&gt; Manager1 Manager2 Manager3 Manager4 Manager5 </span></span>
+<span id="cb18-9"><a aria-label="9"></a><span class="co">#&gt;   0.0310   1.0000   0.0464   1.0000   1.0000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 </div>
-</div>
-<div class="cell">
-<details class="code-fold"><summary>Code: name the rejected managers</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a>fund_five_bonf_rejects <span class="ot">&lt;-</span> fund_five_bonf[fund_five_bonf <span class="sc">&lt;</span> <span class="fl">0.05</span>] <span class="sc">|&gt;</span> <span class="fu">names</span>()</span>
-<span id="cb22-2"><a aria-label="2"></a>fund_five_holm_rejects <span class="ot">&lt;-</span> fund_five_holm[fund_five_holm <span class="sc">&lt;</span> <span class="fl">0.05</span>] <span class="sc">|&gt;</span> <span class="fu">names</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
 </div>
 <p>The <a href="./multiple-testing.html#def-bonferroni">Bonferroni correction</a> rejects Manager1, and <a href="./multiple-testing.html#def-holm">Holm’s method</a> rejects Manager1, Manager3. Holm’s method rejects at least as many managers as the Bonferroni correction does, and it holds the <a href="./multiple-testing.html#def-fwer">family-wise error rate</a> at the same level, so it is never less powerful. Here it rejects 1 more.</p>
 </div>
@@ -977,18 +950,18 @@ Figure&nbsp;1: Bars counting the fund managers at each level of excess return, a
 <div class="tab-content" data-group="language">
 <div id="tabset-9-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a aria-label="1"></a>fund_bh <span class="op">=</span> stats.false_discovery_control(fund_ps)</span>
-<span id="cb23-2"><a aria-label="2"></a>fund_bh_below <span class="op">=</span> fund_bh <span class="op">&lt;</span> <span class="fl">0.1</span></span>
-<span id="cb23-3"><a aria-label="3"></a>fund_bh_below.<span class="bu">sum</span>().item()</span>
-<span id="cb23-4"><a aria-label="4"></a><span class="co">#&gt; 146</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-label="1"></a>fund_bh <span class="op">=</span> stats.false_discovery_control(fund_ps)</span>
+<span id="cb19-2"><a aria-label="2"></a>fund_bh_below <span class="op">=</span> fund_bh <span class="op">&lt;</span> <span class="fl">0.1</span></span>
+<span id="cb19-3"><a aria-label="3"></a>fund_bh_below.<span class="bu">sum</span>().item()</span>
+<span id="cb19-4"><a aria-label="4"></a><span class="co">#&gt; 146</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 <div id="tabset-9-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>fund_bh <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(fund_pvalues, <span class="at">method =</span> <span class="st">"BH"</span>)</span>
-<span id="cb24-2"><a aria-label="2"></a><span class="fu">sum</span>(fund_bh <span class="sc">&lt;</span> <span class="fl">0.1</span>)</span>
-<span id="cb24-3"><a aria-label="3"></a><span class="co">#&gt; [1] 146</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>fund_bh <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(fund_pvalues, <span class="at">method =</span> <span class="st">"BH"</span>)</span>
+<span id="cb20-2"><a aria-label="2"></a><span class="fu">sum</span>(fund_bh <span class="sc">&lt;</span> <span class="fl">0.1</span>)</span>
+<span id="cb20-3"><a aria-label="3"></a><span class="co">#&gt; [1] 146</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -1023,25 +996,25 @@ Figure&nbsp;1: Bars counting the fund managers at each level of excess return, a
 <div class="tab-content" data-group="language">
 <div id="tabset-10-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>Code: find the cutoff rank from the sorted p-values</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb25-2"><a aria-label="2"></a></span>
-<span id="cb25-3"><a aria-label="3"></a>fund_sorted <span class="op">=</span> np.sort(fund_ps)</span>
-<span id="cb25-4"><a aria-label="4"></a>fund_ranks <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="bu">len</span>(fund_sorted) <span class="op">+</span> <span class="dv">1</span>)</span>
-<span id="cb25-5"><a aria-label="5"></a>fund_bounds <span class="op">=</span> <span class="fl">0.1</span> <span class="op">*</span> fund_ranks <span class="op">/</span> <span class="bu">len</span>(fund_sorted)</span>
-<span id="cb25-6"><a aria-label="6"></a>fund_below <span class="op">=</span> np.nonzero(fund_sorted <span class="op">&lt;=</span> fund_bounds)[<span class="dv">0</span>]</span>
-<span id="cb25-7"><a aria-label="7"></a><span class="bu">int</span>(fund_below.<span class="bu">max</span>() <span class="op">+</span> <span class="dv">1</span>)</span>
-<span id="cb25-8"><a aria-label="8"></a><span class="co">#&gt; 146</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Code: find the cutoff rank from the sorted p-values</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb21-2"><a aria-label="2"></a></span>
+<span id="cb21-3"><a aria-label="3"></a>fund_sorted <span class="op">=</span> np.sort(fund_ps)</span>
+<span id="cb21-4"><a aria-label="4"></a>fund_ranks <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="bu">len</span>(fund_sorted) <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb21-5"><a aria-label="5"></a>fund_bounds <span class="op">=</span> <span class="fl">0.1</span> <span class="op">*</span> fund_ranks <span class="op">/</span> <span class="bu">len</span>(fund_sorted)</span>
+<span id="cb21-6"><a aria-label="6"></a>fund_below <span class="op">=</span> np.nonzero(fund_sorted <span class="op">&lt;=</span> fund_bounds)[<span class="dv">0</span>]</span>
+<span id="cb21-7"><a aria-label="7"></a><span class="bu">int</span>(fund_below.<span class="bu">max</span>() <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb21-8"><a aria-label="8"></a><span class="co">#&gt; 146</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 <div id="tabset-10-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>Code: find the cutoff rank from the sorted p-values</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>fund_sorted <span class="ot">&lt;-</span> <span class="fu">sort</span>(fund_pvalues)</span>
-<span id="cb26-2"><a aria-label="2"></a>fund_ranks <span class="ot">&lt;-</span> <span class="fu">seq_along</span>(fund_sorted)</span>
-<span id="cb26-3"><a aria-label="3"></a>fund_bounds <span class="ot">&lt;-</span> <span class="fl">0.1</span> <span class="sc">*</span> fund_ranks <span class="sc">/</span> <span class="fu">length</span>(fund_sorted)</span>
-<span id="cb26-4"><a aria-label="4"></a>fund_below <span class="ot">&lt;-</span> <span class="fu">which</span>(fund_sorted <span class="sc">&lt;=</span> fund_bounds)</span>
-<span id="cb26-5"><a aria-label="5"></a><span class="fu">max</span>(fund_below)</span>
-<span id="cb26-6"><a aria-label="6"></a><span class="co">#&gt; [1] 146</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Code: find the cutoff rank from the sorted p-values</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a>fund_sorted <span class="ot">&lt;-</span> <span class="fu">sort</span>(fund_pvalues)</span>
+<span id="cb22-2"><a aria-label="2"></a>fund_ranks <span class="ot">&lt;-</span> <span class="fu">seq_along</span>(fund_sorted)</span>
+<span id="cb22-3"><a aria-label="3"></a>fund_bounds <span class="ot">&lt;-</span> <span class="fl">0.1</span> <span class="sc">*</span> fund_ranks <span class="sc">/</span> <span class="fu">length</span>(fund_sorted)</span>
+<span id="cb22-4"><a aria-label="4"></a>fund_below <span class="ot">&lt;-</span> <span class="fu">which</span>(fund_sorted <span class="sc">&lt;=</span> fund_bounds)</span>
+<span id="cb22-5"><a aria-label="5"></a><span class="fu">max</span>(fund_below)</span>
+<span id="cb22-6"><a aria-label="6"></a><span class="co">#&gt; [1] 146</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
@@ -1078,53 +1051,53 @@ Figure&nbsp;1: Bars counting the fund managers at each level of excess return, a
 <div class="tab-content" data-group="language">
 <div id="tabset-11-1">
 <div class="cell">
-<details open="" class="code-fold"><summary>Code: run the permutation test for one gene</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb27-2"><a aria-label="2"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
-<span id="cb27-3"><a aria-label="3"></a><span class="im">from</span> ISLP <span class="im">import</span> load_data</span>
-<span id="cb27-4"><a aria-label="4"></a></span>
-<span id="cb27-5"><a aria-label="5"></a>khan <span class="op">=</span> load_data(<span class="st">"Khan"</span>)</span>
-<span id="cb27-6"><a aria-label="6"></a>khan_x <span class="op">=</span> khan[<span class="st">"xtrain"</span>].to_numpy()</span>
-<span id="cb27-7"><a aria-label="7"></a>khan_y <span class="op">=</span> np.asarray(khan[<span class="st">"ytrain"</span>]).ravel()</span>
-<span id="cb27-8"><a aria-label="8"></a>khan_a <span class="op">=</span> khan_x[khan_y <span class="op">==</span> <span class="dv">2</span>, <span class="dv">10</span>]</span>
-<span id="cb27-9"><a aria-label="9"></a>khan_b <span class="op">=</span> khan_x[khan_y <span class="op">==</span> <span class="dv">4</span>, <span class="dv">10</span>]</span>
-<span id="cb27-10"><a aria-label="10"></a>khan_t <span class="op">=</span> stats.ttest_ind(khan_a, khan_b, equal_var<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb27-11"><a aria-label="11"></a>khan_perm <span class="op">=</span> stats.permutation_test(</span>
-<span id="cb27-12"><a aria-label="12"></a>    (khan_a, khan_b),</span>
-<span id="cb27-13"><a aria-label="13"></a>    <span class="kw">lambda</span> u, v: stats.ttest_ind(u, v, equal_var<span class="op">=</span><span class="va">False</span>).statistic,</span>
-<span id="cb27-14"><a aria-label="14"></a>    n_resamples<span class="op">=</span><span class="dv">10000</span>,</span>
-<span id="cb27-15"><a aria-label="15"></a>    rng<span class="op">=</span><span class="dv">1</span>,</span>
-<span id="cb27-16"><a aria-label="16"></a>)</span>
-<span id="cb27-17"><a aria-label="17"></a><span class="bu">float</span>(khan_t.statistic), <span class="bu">float</span>(khan_t.pvalue), <span class="bu">float</span>(khan_perm.pvalue)</span>
-<span id="cb27-18"><a aria-label="18"></a><span class="co">#&gt; (-1.6879380827853139, 0.10033846519298392, 0.09359064093590641)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Code: run the permutation test for one gene</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb23-2"><a aria-label="2"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb23-3"><a aria-label="3"></a><span class="im">from</span> ISLP <span class="im">import</span> load_data</span>
+<span id="cb23-4"><a aria-label="4"></a></span>
+<span id="cb23-5"><a aria-label="5"></a>khan <span class="op">=</span> load_data(<span class="st">"Khan"</span>)</span>
+<span id="cb23-6"><a aria-label="6"></a>khan_x <span class="op">=</span> khan[<span class="st">"xtrain"</span>].to_numpy()</span>
+<span id="cb23-7"><a aria-label="7"></a>khan_y <span class="op">=</span> np.asarray(khan[<span class="st">"ytrain"</span>]).ravel()</span>
+<span id="cb23-8"><a aria-label="8"></a>khan_a <span class="op">=</span> khan_x[khan_y <span class="op">==</span> <span class="dv">2</span>, <span class="dv">10</span>]</span>
+<span id="cb23-9"><a aria-label="9"></a>khan_b <span class="op">=</span> khan_x[khan_y <span class="op">==</span> <span class="dv">4</span>, <span class="dv">10</span>]</span>
+<span id="cb23-10"><a aria-label="10"></a>khan_t <span class="op">=</span> stats.ttest_ind(khan_a, khan_b, equal_var<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb23-11"><a aria-label="11"></a>khan_perm <span class="op">=</span> stats.permutation_test(</span>
+<span id="cb23-12"><a aria-label="12"></a>    (khan_a, khan_b),</span>
+<span id="cb23-13"><a aria-label="13"></a>    <span class="kw">lambda</span> u, v: stats.ttest_ind(u, v, equal_var<span class="op">=</span><span class="va">False</span>).statistic,</span>
+<span id="cb23-14"><a aria-label="14"></a>    n_resamples<span class="op">=</span><span class="dv">10000</span>,</span>
+<span id="cb23-15"><a aria-label="15"></a>    rng<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb23-16"><a aria-label="16"></a>)</span>
+<span id="cb23-17"><a aria-label="17"></a><span class="bu">float</span>(khan_t.statistic), <span class="bu">float</span>(khan_t.pvalue), <span class="bu">float</span>(khan_perm.pvalue)</span>
+<span id="cb23-18"><a aria-label="18"></a><span class="co">#&gt; (-1.6879380827853139, 0.10033846519298392, 0.09359064093590641)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
 <div id="tabset-11-2">
 <div class="cell">
-<details open="" class="code-fold"><summary>Code: run the permutation test for one gene</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
-<span id="cb28-2"><a aria-label="2"></a>khan <span class="ot">&lt;-</span> ISLR2<span class="sc">::</span>Khan</span>
-<span id="cb28-3"><a aria-label="3"></a>khan_keep <span class="ot">&lt;-</span> khan<span class="sc">$</span>ytrain <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>)</span>
-<span id="cb28-4"><a aria-label="4"></a>khan_type <span class="ot">&lt;-</span> khan<span class="sc">$</span>ytrain[khan_keep]</span>
-<span id="cb28-5"><a aria-label="5"></a>khan_order <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"2"</span>, <span class="st">"4"</span>)</span>
-<span id="cb28-6"><a aria-label="6"></a>khan_factor <span class="ot">&lt;-</span> <span class="fu">factor</span>(khan_type)</span>
-<span id="cb28-7"><a aria-label="7"></a>khan_gene <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb28-8"><a aria-label="8"></a>  <span class="at">activity =</span> khan<span class="sc">$</span>xtrain[khan_keep, <span class="dv">11</span>],</span>
-<span id="cb28-9"><a aria-label="9"></a>  <span class="at">type =</span> khan_factor</span>
-<span id="cb28-10"><a aria-label="10"></a>)</span>
-<span id="cb28-11"><a aria-label="11"></a>khan_spec <span class="ot">&lt;-</span> khan_gene <span class="sc">|&gt;</span></span>
-<span id="cb28-12"><a aria-label="12"></a>  <span class="fu">specify</span>(activity <span class="sc">~</span> type)</span>
-<span id="cb28-13"><a aria-label="13"></a>khan_t <span class="ot">&lt;-</span> khan_spec <span class="sc">|&gt;</span></span>
-<span id="cb28-14"><a aria-label="14"></a>  <span class="fu">calculate</span>(<span class="at">stat =</span> <span class="st">"t"</span>, <span class="at">order =</span> khan_order)</span>
-<span id="cb28-15"><a aria-label="15"></a>khan_null <span class="ot">&lt;-</span> khan_spec <span class="sc">|&gt;</span></span>
-<span id="cb28-16"><a aria-label="16"></a>  <span class="fu">hypothesize</span>(<span class="at">null =</span> <span class="st">"independence"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb28-17"><a aria-label="17"></a>  <span class="fu">generate</span>(<span class="at">reps =</span> <span class="dv">10000</span>, <span class="at">type =</span> <span class="st">"permute"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb28-18"><a aria-label="18"></a>  <span class="fu">calculate</span>(<span class="at">stat =</span> <span class="st">"t"</span>, <span class="at">order =</span> khan_order)</span>
-<span id="cb28-19"><a aria-label="19"></a>khan_perm_p <span class="ot">&lt;-</span> khan_null <span class="sc">|&gt;</span></span>
-<span id="cb28-20"><a aria-label="20"></a>  <span class="fu">get_p_value</span>(<span class="at">obs_stat =</span> khan_t, <span class="at">direction =</span> <span class="st">"two-sided"</span>)</span>
-<span id="cb28-21"><a aria-label="21"></a>khan_t_test <span class="ot">&lt;-</span> <span class="fu">t.test</span>(activity <span class="sc">~</span> type, <span class="at">data =</span> khan_gene)</span>
-<span id="cb28-22"><a aria-label="22"></a><span class="fu">c</span>(khan_t<span class="sc">$</span>stat, khan_t_test<span class="sc">$</span>p.value, khan_perm_p<span class="sc">$</span>p_value)</span>
-<span id="cb28-23"><a aria-label="23"></a><span class="co">#&gt;         t                     </span></span>
-<span id="cb28-24"><a aria-label="24"></a><span class="co">#&gt; -1.687938  0.100338  0.099200</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Code: run the permutation test for one gene</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb24-2"><a aria-label="2"></a>khan <span class="ot">&lt;-</span> ISLR2<span class="sc">::</span>Khan</span>
+<span id="cb24-3"><a aria-label="3"></a>khan_keep <span class="ot">&lt;-</span> khan<span class="sc">$</span>ytrain <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>)</span>
+<span id="cb24-4"><a aria-label="4"></a>khan_type <span class="ot">&lt;-</span> khan<span class="sc">$</span>ytrain[khan_keep]</span>
+<span id="cb24-5"><a aria-label="5"></a>khan_order <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"2"</span>, <span class="st">"4"</span>)</span>
+<span id="cb24-6"><a aria-label="6"></a>khan_factor <span class="ot">&lt;-</span> <span class="fu">factor</span>(khan_type)</span>
+<span id="cb24-7"><a aria-label="7"></a>khan_gene <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb24-8"><a aria-label="8"></a>  <span class="at">activity =</span> khan<span class="sc">$</span>xtrain[khan_keep, <span class="dv">11</span>],</span>
+<span id="cb24-9"><a aria-label="9"></a>  <span class="at">type =</span> khan_factor</span>
+<span id="cb24-10"><a aria-label="10"></a>)</span>
+<span id="cb24-11"><a aria-label="11"></a>khan_spec <span class="ot">&lt;-</span> khan_gene <span class="sc">|&gt;</span></span>
+<span id="cb24-12"><a aria-label="12"></a>  <span class="fu">specify</span>(activity <span class="sc">~</span> type)</span>
+<span id="cb24-13"><a aria-label="13"></a>khan_t <span class="ot">&lt;-</span> khan_spec <span class="sc">|&gt;</span></span>
+<span id="cb24-14"><a aria-label="14"></a>  <span class="fu">calculate</span>(<span class="at">stat =</span> <span class="st">"t"</span>, <span class="at">order =</span> khan_order)</span>
+<span id="cb24-15"><a aria-label="15"></a>khan_null <span class="ot">&lt;-</span> khan_spec <span class="sc">|&gt;</span></span>
+<span id="cb24-16"><a aria-label="16"></a>  <span class="fu">hypothesize</span>(<span class="at">null =</span> <span class="st">"independence"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb24-17"><a aria-label="17"></a>  <span class="fu">generate</span>(<span class="at">reps =</span> <span class="dv">10000</span>, <span class="at">type =</span> <span class="st">"permute"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb24-18"><a aria-label="18"></a>  <span class="fu">calculate</span>(<span class="at">stat =</span> <span class="st">"t"</span>, <span class="at">order =</span> khan_order)</span>
+<span id="cb24-19"><a aria-label="19"></a>khan_perm_p <span class="ot">&lt;-</span> khan_null <span class="sc">|&gt;</span></span>
+<span id="cb24-20"><a aria-label="20"></a>  <span class="fu">get_p_value</span>(<span class="at">obs_stat =</span> khan_t, <span class="at">direction =</span> <span class="st">"two-sided"</span>)</span>
+<span id="cb24-21"><a aria-label="21"></a>khan_t_test <span class="ot">&lt;-</span> <span class="fu">t.test</span>(activity <span class="sc">~</span> type, <span class="at">data =</span> khan_gene)</span>
+<span id="cb24-22"><a aria-label="22"></a><span class="fu">c</span>(khan_t<span class="sc">$</span>stat, khan_t_test<span class="sc">$</span>p.value, khan_perm_p<span class="sc">$</span>p_value)</span>
+<span id="cb24-23"><a aria-label="23"></a><span class="co">#&gt;         t                     </span></span>
+<span id="cb24-24"><a aria-label="24"></a><span class="co">#&gt; -1.687938  0.100338  0.099200</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </div>
