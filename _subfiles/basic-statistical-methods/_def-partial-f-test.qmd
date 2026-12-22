@@ -1,13 +1,13 @@
 ::: {#def-partial-f-test}
 #### Partial F-test
 
-Let a smaller [linear regression model](#def-linear-regression)
+Let a smaller [linear regression model](correlation-regression.qmd#def-linear-regression)
 be [nested](#def-nested-regression-models)
 in a [larger model](#def-nested-regression-models) with $p$ features,
 so that they differ by $q$ coefficients,
-and let both be fitted by [ordinary least squares](#def-ols) to $n$ observations.
+and let both be fitted by [ordinary least squares](correlation-regression.qmd#def-ols) to $n$ observations.
 Write $\text{RSS}_0$ and $\text{RSS}_1$ for the
-[residual sums of squares](#def-rss) of the smaller and the larger fit.
+[residual sums of squares](correlation-regression.qmd#def-rss) of the smaller and the larger fit.
 The **partial F-test** of
 
 $$
@@ -16,7 +16,7 @@ $$
 \end{aligned}
 $$
 
-uses the [statistic](sufficiency.qmd#def-statistic)
+uses the [statistic](sufficiency.qmd#def-statistic) below [@wiktionary_partial; @wikipedia_f_test]:
 
 $$
 F \eqdef \frac{(\text{RSS}_0 - \text{RSS}_1) / q}{\text{RSS}_1 / (n - p - 1)}.
@@ -26,4 +26,5 @@ Its [p-value](inference.qmd#def-p-value) is $\Pr(F^* \ge F)$,
 where $F^*$ has the $F_{q,\, n-p-1}$ distribution ([F-distribution](inference.qmd#def-f-dist)).
 
 Source: @vittinghoff2e [Section 4.3] and @dobson4e [Section 6.3].
+<!-- def-equiv-ok: the first display states the null hypothesis; only F is defined by an equation -->
 :::

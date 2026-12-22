@@ -1,0 +1,97 @@
+---
+title: "R-Squared and Nested Regression Models"
+format:
+  html: default
+  revealjs:
+    output-file: r-squared-nested-models-slides.html
+    shift-heading-level-by: 1
+  pdf:
+    output-file: r-squared-nested-models-handout.pdf
+  docx:
+    output-file: r-squared-nested-models-handout.docx
+---
+
+{{< include sds/_subfiles/shared-config.qmd >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_prose-intro-r-squared-nested.qmd >}}
+
+# The HERS data
+
+{{< include sds/_subfiles/basic-statistical-methods/_load-hers-short.qmd >}}
+
+# The coefficient of determination {#sec-r-squared}
+
+<!-- No slidebreak here: the heading shares its slide with the def-tss div. -->
+
+{{< include sds/_subfiles/basic-statistical-methods/_def-tss.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_exm-tss.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_def-r-squared.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_exr-rss-ols-fit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_lem-rss-ols-fit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_exr-r-squared-slr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_thm-r-squared-slr.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_exm-hers-r-squared.qmd >}}
+
+::: {.reading}
+- @hoggtanis2015 [Sec. 7.6, pp. 344--352] covers more regression.
+- @rice2007mathematical [Sec. 14.2.2, pp. 550--559] covers assessing the fit of a regression line.
+:::
+
+{{< slidebreak >}}
+
+# Comparing nested regression models {#sec-partial-f}
+
+{{< include sds/_subfiles/basic-statistical-methods/_def-nested-regression-models.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_exm-hers-nested-models.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_def-partial-f-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_thm-partial-f-null.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_exm-hers-partial-f.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/basic-statistical-methods/_rem-partial-f-lrt.qmd >}}
+
+{{< slidebreak >}}
+
+# Further reading
+
+{{< include sds/_subfiles/basic-statistical-methods/_prose-slr-further-reading.qmd >}}
+
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

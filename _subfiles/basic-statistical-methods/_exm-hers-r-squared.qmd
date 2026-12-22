@@ -1,7 +1,7 @@
 ::: {#exm-hers-r-squared}
 #### $R^2$ for the regression of glucose on BMI in HERS
 
-For the fit in @exm-hers-slr,
+For the [fit of glucose on BMI](correlation-regression.qmd#exm-hers-slr),
 $R^2$ computed from @def-r-squared,
 the square of the Pearson correlation, and `lm()`'s value agree:
 
@@ -19,4 +19,35 @@ c(
 BMI accounts for only about
 `r round(100 * summary(lm(glucose ~ BMI, data = hers))$r.squared)`% of the
 variation in baseline fasting glucose.
+@fig-hers-r-squared shows why:
+the [residuals](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-residual) of the [OLS](correlation-regression.qmd#def-ols) line are spread almost as widely as the [deviations from the mean](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean).
+
+::: {#fig-hers-r-squared}
+
+```{r}
+y_mean <- mean(y)
+centers <- c("From the mean", "From the OLS line")
+about_mean <- fit$model |>
+  dplyr::mutate(center = centers[1], deviation = glucose - y_mean)
+about_line <- fit$model |>
+  dplyr::mutate(center = centers[2], deviation = fit$residuals)
+deviations <- dplyr::bind_rows(about_mean, about_line) |>
+  dplyr::mutate(center = factor(center, levels = centers)) |>
+  dplyr::rename(
+    `BMI (kg/m^2)` = BMI,
+    `Deviation of glucose (mg/dL)` = deviation
+  )
+deviations |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `BMI (kg/m^2)`, y = `Deviation of glucose (mg/dL)`) +
+  ggplot2::geom_point(alpha = 0.2) +
+  ggplot2::geom_hline(yintercept = 0, color = "firebrick") +
+  ggplot2::facet_wrap(~center)
+```
+
+[Deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) of fasting glucose in HERS from its mean and from the [OLS](correlation-regression.qmd#def-ols) line, by BMI.
+The [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the deviations on the left add up to TSS,
+and those on the right to RSS.
+
+:::
 :::

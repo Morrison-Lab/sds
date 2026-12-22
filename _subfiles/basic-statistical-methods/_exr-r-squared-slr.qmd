@@ -1,11 +1,14 @@
 :::{#exr-r-squared-slr}
 #### $R^2$ and the correlation
 
-Assuming $\sspred > 0$ and $\ssout > 0$ (@def-centered-sums),
-use @exr-rss-ols-fit to write the
+Let the [centered sums of squares](correlation-regression.qmd#def-centered-sums) $\sspred$ and $\ssout$ be positive.
+
+<!-- single-ask-ok: the bound follows at once from the expression -->
+Express the
 [coefficient of determination](#def-r-squared) $R^2$ of the OLS fit
 in terms of the
 [Pearson correlation coefficient](exploratory-descriptive.qmd#def-pearson-r) $r$,
+using @exr-rss-ols-fit,
 and show that $0 \le R^2 \le 1$.
 :::
 
@@ -13,7 +16,7 @@ and show that $0 \le R^2 \le 1$.
 
 :::{#sol-r-squared-slr}
 
-The [total sum of squares](#def-tss) is $\ssout$ (@def-centered-sums),
+The [total sum of squares](#def-tss) is $\ssout$, by the [definition of $\ssout$](correlation-regression.qmd#def-centered-sums),
 and @exr-rss-ols-fit gives the residual sum of squares, so:
 
 $$

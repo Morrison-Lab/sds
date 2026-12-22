@@ -2,7 +2,7 @@
 #### $R^2$ of a simple linear regression
 
 For the OLS fit of a simple linear regression,
-with $\sspred > 0$ and $\ssout > 0$ (@def-centered-sums),
+with positive [centered sums of squares](correlation-regression.qmd#def-centered-sums) $\sspred$ and $\ssout$,
 $R^2$ is the square of the
 [Pearson correlation coefficient](exploratory-descriptive.qmd#def-pearson-r) $r$
 of the $\predvar_\iobs$ and $\outvar_\iobs$,

@@ -1,9 +1,10 @@
 :::{#exr-rss-ols-fit}
 #### Residual sum of squares of the OLS fit
 
-Assuming $\sspred > 0$ (@def-centered-sums),
-write the [residual sum of squares](#def-rss)
-at the OLS estimates (@thm-ols-slr),
+Let the [predictor](https://morrison-lab.github.io/pds/expectation.html#def-input)'s [centered sum of squares](correlation-regression.qmd#def-centered-sums) $\sspred$ be positive.
+
+Express the [residual sum of squares](correlation-regression.qmd#def-rss)
+at the [OLS estimates](correlation-regression.qmd#thm-ols-slr),
 $\text{RSS}(\hintcoef, \hcoef{x}) = \sumin \resid_\iobs^2$,
 in terms of $\sspred$, $\ssout$ and $\sspredout$.
 :::

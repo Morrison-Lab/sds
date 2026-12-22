@@ -53,6 +53,10 @@ This page is adapted from @vittinghoff2e, Chapter 3.
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/basic-statistical-methods/_rem-t-statistic-nongaussian.qmd >}}
+
+{{< slidebreak >}}
+
 ## Paired t-test {#sec-paired-t-test}
 
 <!-- No slidebreak here: the heading shares its slide with the def-paired-t-test div. -->
