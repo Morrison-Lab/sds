@@ -1,5 +1,27 @@
 ::: {.panel-tabset group="language"}
 
+### Python
+
+```{python}
+#| code-summary: "Code: load the Fund data and show it"
+import pandas as pd
+from ISLP import load_data
+
+fund_preview = load_data("Fund")
+fund_preview
+```
+
+```{python}
+#| code-summary: "Code: summarize the managers' excess returns in the Fund data"
+fund_preview.info()
+print(fund_preview.isna().sum().sum())
+managers = pd.DataFrame({
+    "mean": fund_preview.mean(),
+    "sd": fund_preview.std(),
+})
+print(managers.describe())
+```
+
 ### R
 
 ```{r}
@@ -37,28 +59,6 @@ fund_preview |>
   ) |>
   gtsummary::add_stat_label() |>
   gtsummary::as_flex_table()
-```
-
-### Python
-
-```{python}
-#| code-summary: "Code: load the Fund data and show it"
-import pandas as pd
-from ISLP import load_data
-
-fund_preview = load_data("Fund")
-fund_preview
-```
-
-```{python}
-#| code-summary: "Code: summarize the managers' excess returns in the Fund data"
-fund_preview.info()
-print(fund_preview.isna().sum().sum())
-managers = pd.DataFrame({
-    "mean": fund_preview.mean(),
-    "sd": fund_preview.std(),
-})
-print(managers.describe())
 ```
 
 :::

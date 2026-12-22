@@ -13,7 +13,7 @@ when it holds the [family-wise error rate](multiple-testing.qmd#def-fwer) at $0.
 
 Multiply each [p-value](inference.qmd#def-p-value) by the count of [tests](basic-statistical-methods.qmd#def-one-sample-t-test),
 then compare it with $0.05$.
-In R, `p.adjust()` does the multiplication.
+In R, `p.adjust()` with the method `"bonferroni"` does the multiplication.
 
 :::
 

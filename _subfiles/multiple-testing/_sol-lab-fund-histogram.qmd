@@ -19,7 +19,7 @@ fund_means = fund.mean()
 fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
 ax.hist(fund_means, bins=30);
 ax.set_xlabel("Sample mean excess return");
-ax.set_ylabel("Number of managers");
+ax.set_ylabel("count");
 plt.show()
 ```
 
