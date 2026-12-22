@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 14:52:00 (PST)
+Last modified: 2026-12-22 15:31:24 (PST)
 
 # 1 The Chapter 13 lab of *An Introduction to Statistical Learning*
 
@@ -29,53 +29,6 @@ Source: Section 13.6 of the book [\[1\]](#ref-james2023introduction) is the sour
 Monthly excess returns of 2000 fund managers over 50 months make up the `Fund` [data](model-validation.llms.md#def-data-set) [\[1, Sec. 13.6\]](#ref-james2023introduction). The data ship as the `Fund` data frame in the R package [`ISLR2`](https://CRAN.R-project.org/package=ISLR2) [\[2\]](#ref-james2022islr2) and in the Python package [`ISLP`](https://pypi.org/project/ISLP/) [\[3\]](#ref-hastie2026islp), with one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) per manager and one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per month, so the code on this page loads them from those packages. The `Fund` help page in `ISLR2` says the returns are simulated, not observed. A manager’s excess return is the manager’s return minus a benchmark’s, so a manager with no skill has an excess return of zero on average.
 
 Dataset 1: The fund manager (`Fund`) data
-
-## R
-
-Code: load the Fund data and show it
-
-``` downlit
-fund_preview <- ISLR2::Fund |>
-  tibble::as_tibble()
-fund_preview
-```
-
-Code: summarize the managers’ excess returns in the Fund data
-
-``` downlit
-dim(fund_preview)
-#> [1]   50 2000
-fund_preview |>
-  is.na() |>
-  sum()
-#> [1] 0
-# With one column per manager, a table of each variable would have
-# 2,000 rows, so compute each manager's mean and standard deviation
-# and summarize how those two vary across the managers.
-fund_preview |>
-  tidyr::pivot_longer(
-    dplyr::everything(),
-    names_to = "manager",
-    values_to = "excess_return"
-  ) |>
-  dplyr::summarise(
-    mean = mean(excess_return, na.rm = TRUE),
-    sd = sd(excess_return, na.rm = TRUE),
-    .by = manager
-  ) |>
-  gtsummary::tbl_summary(
-    include = -manager,
-    type = gtsummary::everything() ~ "continuous",
-    missing_text = "Missing"
-  ) |>
-  gtsummary::add_stat_label() |>
-  gtsummary::as_flex_table()
-```
-
-| Characteristic        | N = 2,000           |
-|-----------------------|---------------------|
-| mean, Median (Q1, Q3) | -0.04 (-0.74, 0.68) |
-| sd, Median (Q1, Q3)   | 7.04 (5.05, 8.62)   |
 
 ## Python
 
@@ -168,6 +121,53 @@ print(managers.describe())
 #> 75%       0.680520     8.618827
 #> max       4.873134     9.997874
 ```
+
+## R
+
+Code: load the Fund data and show it
+
+``` downlit
+fund_preview <- ISLR2::Fund |>
+  tibble::as_tibble()
+fund_preview
+```
+
+Code: summarize the managers’ excess returns in the Fund data
+
+``` downlit
+dim(fund_preview)
+#> [1]   50 2000
+fund_preview |>
+  is.na() |>
+  sum()
+#> [1] 0
+# With one column per manager, a table of each variable would have
+# 2,000 rows, so compute each manager's mean and standard deviation
+# and summarize how those two vary across the managers.
+fund_preview |>
+  tidyr::pivot_longer(
+    dplyr::everything(),
+    names_to = "manager",
+    values_to = "excess_return"
+  ) |>
+  dplyr::summarise(
+    mean = mean(excess_return, na.rm = TRUE),
+    sd = sd(excess_return, na.rm = TRUE),
+    .by = manager
+  ) |>
+  gtsummary::tbl_summary(
+    include = -manager,
+    type = gtsummary::everything() ~ "continuous",
+    missing_text = "Missing"
+  ) |>
+  gtsummary::add_stat_label() |>
+  gtsummary::as_flex_table()
+```
+
+| Characteristic        | N = 2,000           |
+|-----------------------|---------------------|
+| mean, Median (Q1, Q3) | -0.04 (-0.74, 0.68) |
+| sd, Median (Q1, Q3)   | 7.04 (5.05, 8.62)   |
 
 > **NOTE:**
 >
@@ -270,7 +270,7 @@ print(managers.describe())
 > > fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
 > > ax.hist(fund_means, bins=30);
 > > ax.set_xlabel("Sample mean excess return");
-> > ax.set_ylabel("Number of managers");
+> > ax.set_ylabel("count");
 > > plt.show()
 > > ```
 > >
@@ -348,7 +348,7 @@ print(managers.describe())
 >
 > **Exercise 5 (Lab: test every manager)** Use the [`Fund` data](#dat-fund).
 >
-> For how many managers does the [test](basic-statistical-methods.llms.md#def-one-sample-t-test) of [Solution 4](#sol-lab-fund-ttest) give a [p-value](inference.llms.md#def-p-value) below $0.05$?
+> For how many managers does the [test](basic-statistical-methods.llms.md#def-one-sample-t-test) of [Solution 4](#sol-lab-fund-ttest) give a [p-value](inference.llms.md#def-p-value) of at most $0.05$?
 >
 > > **TIP:**
 > >
@@ -365,7 +365,7 @@ print(managers.describe())
 > ``` python
 > fund_all = stats.ttest_1samp(fund, 0)
 > fund_ps = fund_all.pvalue
-> fund_ps_below = fund_ps < 0.05
+> fund_ps_below = fund_ps <= 0.05
 > fund_ps_below.sum().item()
 > #> 289
 > ```
@@ -376,7 +376,7 @@ print(managers.describe())
 >
 > ``` downlit
 > fund_pvalues <- map_dbl(fund, \(x) t.test(x)$p.value)
-> sum(fund_pvalues < 0.05)
+> sum(fund_pvalues <= 0.05)
 > #> [1] 289
 > ```
 >
@@ -392,7 +392,7 @@ print(managers.describe())
 >
 > > **TIP:**
 > >
-> > Multiply each [p-value](inference.llms.md#def-p-value) by the count of [tests](basic-statistical-methods.llms.md#def-one-sample-t-test), then compare it with $0.05$. In R, [`p.adjust()`](https://rdrr.io/r/stats/p.adjust.html) does the multiplication.
+> > Multiply each [p-value](inference.llms.md#def-p-value) by the count of [tests](basic-statistical-methods.llms.md#def-one-sample-t-test), then compare it with $0.05$. In R, [`p.adjust()`](https://rdrr.io/r/stats/p.adjust.html) with the method `"bonferroni"` does the multiplication.
 
 > **NOTE:**
 >
@@ -404,7 +404,7 @@ print(managers.describe())
 >
 > ``` python
 > fund_bonf = fund_ps * len(fund_ps)
-> fund_bonf_below = fund_bonf < 0.05
+> fund_bonf_below = fund_bonf <= 0.05
 > fund_bonf_below.sum().item()
 > #> 0
 > ```
@@ -415,7 +415,7 @@ print(managers.describe())
 >
 > ``` downlit
 > fund_bonf <- p.adjust(fund_pvalues, method = "bonferroni")
-> sum(fund_bonf < 0.05)
+> sum(fund_bonf <= 0.05)
 > #> [1] 0
 > ```
 >
@@ -493,7 +493,7 @@ print(managers.describe())
 >
 > ``` python
 > fund_bh = stats.false_discovery_control(fund_ps)
-> fund_bh_below = fund_bh < 0.1
+> fund_bh_below = fund_bh <= 0.1
 > fund_bh_below.sum().item()
 > #> 146
 > ```
@@ -504,7 +504,7 @@ print(managers.describe())
 >
 > ``` downlit
 > fund_bh <- p.adjust(fund_pvalues, method = "BH")
-> sum(fund_bh < 0.1)
+> sum(fund_bh <= 0.1)
 > #> [1] 146
 > ```
 >
@@ -554,7 +554,7 @@ print(managers.describe())
 >
 > The [cutoff](multiple-testing.llms.md#def-bh-cutoff) is 146, and it matches the 146 managers that [Solution 8](#sol-lab-fund-bh) rejects. The method rejects every manager whose [p-value](inference.llms.md#def-p-value) is at most the p-value at the cutoff, so the number of managers rejected is the cutoff itself.
 
-# 6 A re-sampling approach
+# 6 A resampling approach
 
 > **NOTE:**
 >
