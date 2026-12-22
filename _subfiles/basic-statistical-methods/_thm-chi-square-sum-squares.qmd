@@ -25,35 +25,55 @@ $$
 &= \Prf{\Stdgauss_1 \in \sb{-\sqrt{\rvar}, \sqrt{\rvar}}}
 && \text{(take square roots)} \\
 &= \int_{-\sqrt{\rvar}}^{\sqrt{\rvar}} \frac{1}{\sqrt{2\circconst}} \, \e{-\stdgauss^2/2} \, \diffl\stdgauss
-&& \text{(standard Gaussian density)} \\
+&& \text{(definition of the standard Gaussian density)} \\
 &= 2 \int_{0}^{\sqrt{\rvar}} \frac{1}{\sqrt{2\circconst}} \, \e{-\stdgauss^2/2} \, \diffl\stdgauss
 && \text{(the integrand is an even function)} \\
 &= 2 \int_{0}^{\rvar} \frac{1}{\sqrt{2\circconst}} \, \e{-\intvar/2} \, \frac{1}{2\sqrt{\intvar}} \, \diffl\intvar
-&& \text{(substitute } \stdgauss = \sqrt{\intvar} \text{)} \\
+&& \text{(substitute } \stdgauss = \sqrt{\intvar} \text{, } \diffl\stdgauss = \tfrac{1}{2\sqrt{\intvar}} \, \diffl\intvar \text{)} \\
+&= \int_{0}^{\rvar} \frac{1}{\sqrt{2\circconst}} \, \e{-\intvar/2} \, \frac{1}{\sqrt{\intvar}} \, \diffl\intvar
+&& \text{(multiply } 2 \text{ by } \tfrac{1}{2} \text{)} \\
 &= \int_{0}^{\rvar} \frac{1}{\sqrt{2\circconst}} \, \intvar^{1/2 - 1} \e{-\intvar/2} \, \diffl\intvar
-&& \text{(collect the powers of } \intvar \text{)}
+&& \text{(} \tfrac{1}{\sqrt{\intvar}} = \intvar^{1/2 - 1} \text{)}
 \ea
 $$ {#eq-chi-square-base-cdf}
 
-The third step is the rule for the [integral of an even function](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-even-function).
-So $\Stdgauss_1^2$ has a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) that is a constant times $\rvar^{1/2 - 1} \e{-\rvar/2}$ for $\rvar > 0$,
+The second step uses the [Gaussian density](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with mean $0$ and variance $1$,
+and the third is the rule for the [integral of an even function](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-even-function).
+The last integrand is continuous for $\intvar > 0$,
+so by the [fundamental theorem of calculus](https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part1),
+its value at $\rvar$ is the derivative of $\Prf{\Stdgauss_1^2 \le \rvar}$.
+For $\rvar \le 0$, $\Prf{\Stdgauss_1^2 \le \rvar} = 0$,
+because $\Stdgauss_1^2$ is never negative and $\Prf{\Stdgauss_1 = 0} = 0$.
+So $\Stdgauss_1^2$ is [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv),
+and the [derivative of its cumulative distribution function is its density](https://morrison-lab.github.io/pds/random-variables.html#thm-cdf-derivative-density).
+This density is a constant times $\rvar^{1/2 - 1} \e{-\rvar/2}$ for $\rvar > 0$,
 and $0$ for $\rvar \le 0$.
+
 By @eq-chi-square-density,
-the $\dchisq_{1}$ density is also a constant times $\rvar^{1/2 - 1} \e{-\rvar/2}$ there.
-The [integral](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral) of each density is one,
+the $\dchisq_{1}$ density has the same form.
+[Every density integrates to one](https://morrison-lab.github.io/pds/random-variables.html#thm-density-sums-to-one),
 so the two constants are equal.
 Thus $\Stdgauss_1^2 \sim \dchisq_{1}$.
 
 **From $\df$ to $\df + 1$.**
-Suppose that @eq-chi-square-sum-squares holds for $\df$,
+Suppose that the result holds for every collection of $\df$ such random variables,
 and let $\Stdgauss_1, \ldots, \Stdgauss_{\df + 1}$ be [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable),
 each with the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal).
 Let $\Chisqvar_1 = \Stdgauss_1^2 + \cdots + \Stdgauss_{\df}^2$
 and $\Chisqvar_2 = \Stdgauss_{\df + 1}^2$.
 Then $\Chisqvar_1 \sim \dchisq_{\df}$ by that assumption,
-$\Chisqvar_2 \sim \dchisq_{1}$ by the first case,
-and $\Chisqvar_1$ and $\Chisqvar_2$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt),
-because they are [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of separate groups of mutually independent random variables.
+and $\Chisqvar_2 \sim \dchisq_{1}$ by the first case.
+
+$\Chisqvar_1$ and $\Chisqvar_2$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
+The joint density of $\Stdgauss_1, \ldots, \Stdgauss_{\df + 1}$ is the product of their densities.
+An event about $\Chisqvar_1$ restricts only the first $\df$ variables,
+and an event about $\Chisqvar_2$ restricts only the last one.
+So the integral that gives the probability of both events is the product of an integral over the first $\df$ variables and an integral over the last one,
+which are the probabilities of the two events.
+
+By @eq-chi-square-density,
+$\Chisqvar_1$ and $\Chisqvar_2$ are positive with probability one.
+So $\Prf{\Chisqvar_1 + \Chisqvar_2 \le \rvar} = 0$ for $\rvar \le 0$.
 For every $\rvar > 0$:
 
 $$
@@ -62,28 +82,35 @@ $$
 &= \int_{0}^{\rvar} \int_{0}^{\rvar - \chisqvar_1} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \diffl\chisqvar_2 \, \diffl\chisqvar_1
 && \text{(independence)} \\
 &= \int_{0}^{\rvar} \int_{\chisqvar_1}^{\rvar} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \intvar - \chisqvar_1} \, \diffl\intvar \, \diffl\chisqvar_1
-&& \text{(substitute } \chisqvar_2 = \intvar - \chisqvar_1 \text{)} \\
+&& \text{(substitute } \chisqvar_2 = \intvar - \chisqvar_1 \text{, } \diffl\chisqvar_2 = \diffl\intvar \text{)} \\
 &= \int_{0}^{\rvar} \int_{0}^{\intvar} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \intvar - \chisqvar_1} \, \diffl\chisqvar_1 \, \diffl\intvar
 && \text{(change the order of integration)}
 \ea
 $$ {#eq-chi-square-step-cdf}
 
-The first step uses the [product of the two densities as the joint density](https://morrison-lab.github.io/pds/independence.html#thm-indpt-density),
-and the last is [Tonelli's theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure).
-So the inner integral is the density of $\Chisqvar_1 + \Chisqvar_2$ at $\intvar$.
-At $\rvar > 0$, the density is:
+The first step uses the [product of the two densities as the joint density](https://morrison-lab.github.io/pds/independence.html#thm-indpt-density).
+The last step is [Tonelli's theorem](https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure),
+which applies because the integrand is never negative.
+Both orders cover the same triangle,
+where $\chisqvar_1$ runs from $0$ to $\intvar$ and $\intvar$ runs up to $\rvar$.
+Let $\genfnf{\intvar}$ be the inner integral in the last line.
+For every $\rvar > 0$:
 
 $$
 \ba
-\pf{\Chisqvar_1 + \Chisqvar_2 = \rvar}
+\genfnf{\rvar}
 &= \int_{0}^{\rvar} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \rvar - \chisqvar_1} \, \diffl\chisqvar_1
-&& \text{(the inner integral at } \rvar \text{)} \\
+&& \text{(definition of } \genfn \text{)} \\
 &\propto \int_{0}^{\rvar} \chisqvar_1^{\df/2 - 1} \e{-\chisqvar_1/2} \, \powf{\rvar - \chisqvar_1}{-1/2} \e{-(\rvar - \chisqvar_1)/2} \, \diffl\chisqvar_1
-&& \text{(chi-square densities, without their constants)} \\
+&& \text{(definition of the chi-square density)} \\
+&= \int_{0}^{\rvar} \chisqvar_1^{\df/2 - 1} \powf{\rvar - \chisqvar_1}{-1/2} \, \e{-\rvar/2} \, \diffl\chisqvar_1
+&& \text{(add the exponents of } \euler \text{)} \\
 &= \e{-\rvar/2} \int_{0}^{\rvar} \chisqvar_1^{\df/2 - 1} \powf{\rvar - \chisqvar_1}{-1/2} \, \diffl\chisqvar_1
-&& \text{(multiply the exponentials)} \\
+&& \text{(factor out } \e{-\rvar/2} \text{)} \\
 &= \e{-\rvar/2} \int_{0}^{1} \powf{\rvar \intvar}{\df/2 - 1} \powf{\rvar - \rvar \intvar}{-1/2} \, \rvar \, \diffl\intvar
-&& \text{(substitute } \chisqvar_1 = \rvar \intvar \text{)} \\
+&& \text{(substitute } \chisqvar_1 = \rvar \intvar \text{, } \diffl\chisqvar_1 = \rvar \, \diffl\intvar \text{)} \\
+&= \e{-\rvar/2} \int_{0}^{1} \powf{\rvar \intvar}{\df/2 - 1} \powf{\rvar \paren{1 - \intvar}}{-1/2} \, \rvar \, \diffl\intvar
+&& \text{(factor } \rvar \text{ out of } \rvar - \rvar \intvar \text{)} \\
 &= \e{-\rvar/2} \int_{0}^{1} \rvar^{\df/2 - 1} \intvar^{\df/2 - 1} \, \rvar^{-1/2} \powf{1 - \intvar}{-1/2} \, \rvar \, \diffl\intvar
 && \text{(power of a product)} \\
 &= \rvar^{\df/2 - 1} \, \rvar^{-1/2} \, \rvar \, \e{-\rvar/2} \int_{0}^{1} \intvar^{\df/2 - 1} \powf{1 - \intvar}{-1/2} \, \diffl\intvar
@@ -97,10 +124,13 @@ $$ {#eq-chi-square-step-density}
 
 Here, $\propto$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) that the two sides are [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) as $\rvar$ varies:
 the constant factor between them does not depend on $\rvar$.
+So $\genfn$ is continuous on the positive numbers,
+and as in the first case,
+$\Chisqvar_1 + \Chisqvar_2$ is continuous with density $\genfnf{\rvar}$ for $\rvar > 0$ and $0$ for $\rvar \le 0$.
 By @eq-chi-square-density,
-the $\dchisq_{\df + 1}$ density is also a constant times $\rvar^{(\df + 1)/2 - 1} \e{-\rvar/2}$ for $\rvar > 0$.
-Both densities are $0$ for $\rvar \le 0$.
-The integral of each density is one,
+the $\dchisq_{\df + 1}$ density is also a constant times $\rvar^{(\df + 1)/2 - 1} \e{-\rvar/2}$ for $\rvar > 0$,
+and $0$ for $\rvar \le 0$.
+Both densities integrate to one,
 so the two constants are equal.
 Thus $\Stdgauss_1^2 + \cdots + \Stdgauss_{\df + 1}^2 \sim \dchisq_{\df + 1}$.
 

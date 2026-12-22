@@ -1,0 +1,30 @@
+::: {#lem-gamma-integral}
+#### An integral of a power times an exponential is a gamma function over a power
+
+For every $\shape > 0$ and every $\rate > 0$,
+the [integral](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) of $\chisqvar^{\shape - 1} \e{-\rate \chisqvar}$ over the positive numbers is the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function) at $\shape$, divided by $\rate^{\shape}$:
+
+$$
+\int_{0}^{\infty} \chisqvar^{\shape - 1} \e{-\rate \chisqvar} \, \diffl\chisqvar = \frac{\gammafn(\shape)}{\rate^{\shape}}
+$$ {#eq-gamma-integral}
+:::
+
+::: proof
+
+$$
+\ba
+\int_{0}^{\infty} \chisqvar^{\shape - 1} \e{-\rate \chisqvar} \, \diffl\chisqvar
+&= \int_{0}^{\infty} \powf{\frac{\intvar}{\rate}}{\shape - 1} \e{-\intvar} \, \frac{1}{\rate} \, \diffl\intvar
+&& \text{(substitute } \chisqvar = \tfrac{\intvar}{\rate} \text{, } \diffl\chisqvar = \tfrac{1}{\rate} \, \diffl\intvar \text{)} \\
+&= \int_{0}^{\infty} \frac{\intvar^{\shape - 1}}{\rate^{\shape - 1}} \, \e{-\intvar} \, \frac{1}{\rate} \, \diffl\intvar
+&& \text{(power of a quotient)} \\
+&= \int_{0}^{\infty} \frac{\intvar^{\shape - 1}}{\rate^{\shape}} \, \e{-\intvar} \, \diffl\intvar
+&& \text{(} \rate^{\shape - 1} \cd \rate = \rate^{\shape} \text{)} \\
+&= \frac{1}{\rate^{\shape}} \int_{0}^{\infty} \intvar^{\shape - 1} \e{-\intvar} \, \diffl\intvar
+&& \text{(factor out the constant)} \\
+&= \frac{\gammafn(\shape)}{\rate^{\shape}}
+&& \text{(definition of the gamma function)}
+\ea
+$$ {#eq-gamma-integral-proof}
+
+:::

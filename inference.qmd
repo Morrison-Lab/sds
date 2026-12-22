@@ -127,6 +127,10 @@ following the University of Washington's CSE 312 [@fiveminuteai_probstat].
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/basic-statistical-methods/_lem-gamma-integral.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/basic-statistical-methods/_thm-t-ratio.qmd >}}
 
 {{< slidebreak >}}
