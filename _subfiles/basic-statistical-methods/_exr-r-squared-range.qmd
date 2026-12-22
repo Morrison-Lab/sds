@@ -1,0 +1,22 @@
+:::{#exr-r-squared-range}
+#### Range of the coefficient of determination
+
+Let the [centered sums of squares](correlation-regression.qmd#def-centered-sums) $\sspred$ and $\ssout$ be positive.
+
+Show that the [coefficient of determination](#def-r-squared) of the [OLS](correlation-regression.qmd#def-ols) fit is in $[0, 1]$,
+using @exr-r-squared-slr.
+:::
+
+{{< slidebreak >}}
+
+:::{#sol-r-squared-range}
+
+By @exr-r-squared-slr, the [coefficient of determination](#def-r-squared) is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square)
+of the [Pearson correlation coefficient](exploratory-descriptive.qmd#def-pearson-r).
+That coefficient is in $[-1, 1]$
+([range of the correlation coefficient](exploratory-descriptive.qmd#thm-pearson-r-range)),
+so its square is at most 1.
+A square is never negative,
+so the coefficient of determination is in $[0, 1]$.
+
+:::

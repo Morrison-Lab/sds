@@ -46,8 +46,8 @@ deviations |>
 ```
 
 [Deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) of fasting glucose in HERS from its mean and from the [OLS](correlation-regression.qmd#def-ols) line, by BMI.
-The [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the deviations on the left add up to TSS,
-and those on the right to RSS.
+The [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of the deviations on the left add up to the [TSS](#def-tss),
+and those on the right to the [RSS](correlation-regression.qmd#def-rss).
 
 :::
 :::

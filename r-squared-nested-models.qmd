@@ -47,6 +47,10 @@ format:
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/basic-statistical-methods/_exr-r-squared-range.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/basic-statistical-methods/_thm-r-squared-slr.qmd >}}
 
 {{< slidebreak >}}

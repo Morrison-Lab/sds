@@ -28,4 +28,5 @@ Under $H_0$, $\lrstat$ and $q F$ therefore have approximately the $\chi^2_q$ dis
 but the F-test is exact for Gaussian errors at every $n$,
 while the [likelihood ratio test](intro-MLEs.qmd#def-lrt-stat) holds only approximately.
 <!-- check-results-in-remarks: allow -->
+<!-- sds#759 tracks moving the result to a theorem -->
 :::

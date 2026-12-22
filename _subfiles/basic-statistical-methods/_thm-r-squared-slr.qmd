@@ -18,7 +18,7 @@ $$
 
 ::: proof
 
-This is the solution to @exr-r-squared-slr,
-which uses the residual sum of squares from @lem-rss-ols-fit.
+The solution to @exr-r-squared-slr proves the first statement, using @lem-rss-ols-fit,
+and the solution to @exr-r-squared-range proves the second.
 
 :::

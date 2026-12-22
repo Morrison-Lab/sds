@@ -372,6 +372,12 @@ The login for the video site is posted
 
 {{< include sds/_subfiles/basic-statistical-methods/_exm-hers-slr.qmd >}}
 
+{{< slidebreak >}}
+
+# Further reading
+
+The [R-Squared and Nested Regression Models](r-squared-nested-models.qmd) page continues this topic,
+and it ends with further books and courses on [linear regression](#def-linear-regression).
 
 # References {.unnumbered}
 
