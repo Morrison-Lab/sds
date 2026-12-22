@@ -365,7 +365,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 14:59:05 (PST)</p>
+  <p class="date">Last modified: 2026-12-22 15:15:31 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -635,7 +635,7 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/variance-covariance.h
 F \stackrel{\text{def}}{=}\frac{(\text{RSS}_0 - \text{RSS}_1) / q}{\text{RSS}_1 / (n - p - 1)}.
 \]</span></span></p>
 <p>Its <a href="./inference.html#def-p-value">p-value</a> is <span class="math inline">\(\Pr(F^* \ge F)\)</span>, where <span class="math inline">\(F^*\)</span> has the <span class="math inline">\(F_{q,\, n-p-1}\)</span> distribution (<a href="./inference.html#def-f-dist">F-distribution</a>).</p>
-<p>Sources: <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 4.3]</a></span>, <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[6, Sec. 6.3]</a></span>, <span class="citation" data-cites="wikipedia_f_test">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>, and <span class="citation" data-cites="wiktionary_partial">Wiktionary contributors <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>. <!-- def-equiv-ok: the first display states the null hypothesis; only F is defined by an equation --></p>
+<p>Source: <span class="citation" data-cites="vittinghoff2e dobson4e wikipedia_f_test wiktionary_partial"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 4.3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6, Sec. 6.3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>. <!-- def-equiv-ok: the first display states the null hypothesis; only F is defined by an equation --></p>
 </div>
 </section><section class="slide level2"><div id="thm-partial-f-null" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2 (Null distribution of the partial F statistic)</strong></span> Let the errors of the <a href="#/def-nested-regression-models">larger model</a> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> and Gaussian with mean <span class="math inline">\(0\)</span> and the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a>. If <span class="math inline">\(H_0\)</span> of <a href="#/def-partial-f-test" class="quarto-xref">Definition&nbsp;4</a> holds, then <span class="math inline">\(F\)</span> has the <span class="math inline">\(F_{q,\, n-p-1}\)</span> distribution for every number of observations <span class="math inline">\(n &gt; p + 1\)</span>.</p>

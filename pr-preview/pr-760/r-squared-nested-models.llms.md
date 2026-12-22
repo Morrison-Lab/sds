@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 14:59:05 (PST)
+Last modified: 2026-12-22 15:15:31 (PST)
 
 This page continues [Correlation and Simple Linear Regression](correlation-regression.llms.md#sec-simple-linear-regression). It covers how much of the variation in the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) a regression explains, and the [partial F-test](#def-partial-f-test), which compares a regression model with a smaller one [nested](#def-nested-regression-models) in it. This page is adapted from Chapters 3 and 4 of Vittinghoff et al. [\[1\]](#ref-vittinghoff2e).
 
@@ -287,7 +287,7 @@ hers |> head()
 >
 > Its [p-value](inference.llms.md#def-p-value) is $\Pr(F^* \ge F)$, where $F^*$ has the $F_{q,\, n-p-1}$ distribution ([F-distribution](inference.llms.md#def-f-dist)).
 >
-> Sources: Vittinghoff et al. [\[1, Sec. 4.3\]](#ref-vittinghoff2e), Dobson and Barnett [\[6, Sec. 6.3\]](#ref-dobson4e), Wikipedia contributors [\[7\]](#ref-wikipedia_f_test), and Wiktionary contributors [\[8\]](#ref-wiktionary_partial).
+> Source: [\[1, Sec. 4.3\]](#ref-vittinghoff2e), [\[6, Sec. 6.3\]](#ref-dobson4e), [\[7\]](#ref-wikipedia_f_test), [\[8\]](#ref-wiktionary_partial).
 
 > **NOTE:**
 >
