@@ -23,6 +23,7 @@ cvest
 cvestof
 cvse
 cvseof
+dat
 DGP
 DOCX
 Dobson
@@ -220,6 +221,7 @@ maelr
 mathbb
 mathcal
 mathfrak
+matplotlib
 maximizer
 medroxyprogesterone
 mle
@@ -234,6 +236,7 @@ ndist
 neq
 noninformative
 nonparametrically
+NumPy
 nx
 oinf
 oinff
@@ -262,6 +265,7 @@ reparameterizing
 rme
 rulesets
 sb
+SciPy
 scoreexpf
 scoref
 scrollable
@@ -276,6 +280,7 @@ socio
 spearman
 sqf
 ss
+statsmodels
 subfiles
 submodule
 subseteq
@@ -291,6 +296,8 @@ th
 thm
 thmADistMLE
 thmHessij
+tidymodels
+tidyverse
 tp
 ttest
 uarto

@@ -29,6 +29,18 @@ filters:
   - revealjs-html-links.lua
   - latex-macros/citations/numeric-citations.lua
 
+# A dataset is described once in a `::: {#dat-name}` div whose last
+# paragraph is its caption, as lds does (lds#1689), so the multiple
+# testing lab's Fund data div keeps its id and caption after its move from lds.
+crossref:
+  custom:
+    - kind: float
+      key: dat
+      latex-env: datasetfloat
+      reference-prefix: Dataset
+      caption-prefix: Dataset
+      latex-list-of-description: Dataset
+
 format:
   pdf:
     filters:

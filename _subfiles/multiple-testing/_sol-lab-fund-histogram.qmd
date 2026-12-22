@@ -1,0 +1,64 @@
+::: {#sol-lab-fund-histogram}
+
+This solution continues @sol-lab-fund-mean.
+
+::: {#fig-lab-fund-histogram}
+
+::: {.panel-tabset}
+
+### Python
+
+```{python}
+#| code-fold: show
+#| fig-alt: >-
+#|   Histogram of the sample mean excess return of each of 2000 fund managers,
+#|   with a sharp peak at zero and heavy tails on both sides.
+import matplotlib.pyplot as plt
+
+fund_means = fund.mean()
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+ax.hist(fund_means, bins=30);
+ax.set_xlabel("Sample mean excess return");
+ax.set_ylabel("Number of managers");
+plt.show()
+```
+
+### R
+
+```{r}
+#| code-fold: show
+#| message: false
+#| fig-alt: >-
+#|   Histogram of the sample mean excess return of each of 2000 fund managers,
+#|   with a sharp peak at zero and heavy tails on both sides.
+library(ggplot2) # nolint: undesirable_function_linter
+
+fund_means <- map_dbl(fund, mean)
+fund_means_tbl <- tibble(`Sample mean excess return` = fund_means)
+means_histogram <- fund_means_tbl |>
+  ggplot() +
+  aes(x = `Sample mean excess return`) +
+  geom_histogram(bins = 30)
+means_histogram
+```
+
+:::
+
+Bars counting the fund managers at each level of excess return, averaged over the months.
+
+:::
+
+```{r}
+fund_per_bin <- length(fund_means) / 30
+```
+
+@fig-lab-fund-histogram shows a sharp peak at zero and heavy tails on both sides.
+
+I chose 30 [bins](exploratory-descriptive.qmd#def-bin),
+which is `{r} round(fund_per_bin)` managers per bar on [average](exploratory-descriptive.qmd#def-sample-mean).
+Far fewer bins would hide the shape inside a few wide bars,
+and far more would leave most bars with only a few managers,
+so the outline would look ragged.
+So 30 bins is a compromise between too few bins and too many.
+
+:::

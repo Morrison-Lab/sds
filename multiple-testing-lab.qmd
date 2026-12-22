@@ -1,0 +1,137 @@
+---
+title: "Multiple Testing Lab"
+format:
+  html: default
+  revealjs:
+    output-file: multiple-testing-lab-slides.html
+    shift-heading-level-by: 1
+  pdf:
+    output-file: multiple-testing-lab-handout.pdf
+  docx:
+    output-file: multiple-testing-lab-handout.docx
+---
+
+{{< include sds/_subfiles/shared-config.qmd >}}
+
+```{r}
+#| message: false
+# The Python chunks on this page import ISLP, matplotlib, numpy, pandas,
+# scipy and statsmodels; reticulate provisions them.
+py_packages <- c(
+  "ISLP", "matplotlib", "numpy", "pandas", "scipy", "statsmodels"
+)
+library(reticulate) # nolint: undesirable_function_linter
+library(tidymodels) # nolint: undesirable_function_linter
+py_require(py_packages)
+```
+
+# The book's Chapter 13 lab {#sec-multiple-testing-isl-lab}
+
+This page holds the code lab for the [multiple testing](multiple-testing.qmd) notes.
+
+Each solution shows the code in Python and in R.
+
+Source: Section 13.6 of the book [@james2023introduction] is the source of these exercises.
+The Python code uses pandas, matplotlib, NumPy, SciPy, plus statsmodels,
+while the R code uses the tidyverse.
+
+{{< slidebreak >}}
+
+# Exploring the Fund data {#sec-multiple-testing-lab-eda}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_dat-fund.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exr-lab-fund-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_sol-lab-fund-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exr-lab-fund-histogram.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_sol-lab-fund-histogram.qmd >}}
+
+{{< slidebreak >}}
+
+# Testing the managers {#sec-multiple-testing-lab-tests}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exr-lab-fund-ttest.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_sol-lab-fund-ttest.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exr-lab-fund-all.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_sol-lab-fund-all.qmd >}}
+
+{{< slidebreak >}}
+
+# Family-wise error rate {#sec-multiple-testing-lab-fwer}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exr-lab-fund-bonferroni.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_sol-lab-fund-bonferroni.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exr-lab-fund-holm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_sol-lab-fund-holm.qmd >}}
+
+{{< slidebreak >}}
+
+# False discovery rate {#sec-multiple-testing-lab-fdr}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exr-lab-fund-bh.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_sol-lab-fund-bh.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exr-lab-fund-bh-cutoff.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_sol-lab-fund-bh-cutoff.qmd >}}
+
+{{< slidebreak >}}
+
+# A re-sampling approach {#sec-multiple-testing-lab-resampling}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exr-lab-khan-permutation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_sol-lab-khan-permutation.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

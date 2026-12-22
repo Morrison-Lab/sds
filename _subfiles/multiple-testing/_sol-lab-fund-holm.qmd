@@ -1,0 +1,47 @@
+::: {#sol-lab-fund-holm}
+
+This solution continues @sol-lab-fund-bonferroni.
+
+::: {.panel-tabset}
+
+### Python
+
+```{python}
+#| code-fold: show
+#| code-summary: "Code: adjust the first five p-values"
+from statsmodels.stats.multitest import multipletests
+
+fund_five = fund_ps[:5]
+fund_five_bonf = multipletests(fund_five, method="bonferroni")[1]
+fund_five_holm = multipletests(fund_five, method="holm")[1]
+fund_five_bonf.round(4), fund_five_holm.round(4)
+```
+
+### R
+
+```{r}
+#| code-fold: show
+#| code-summary: "Code: adjust the first five p-values"
+fund_five <- fund_pvalues[1:5]
+fund_five_bonf <- p.adjust(fund_five, method = "bonferroni")
+fund_five_holm <- p.adjust(fund_five, method = "holm")
+round(fund_five_bonf, 4)
+round(fund_five_holm, 4)
+```
+
+:::
+
+```{r}
+#| code-summary: "Code: name the rejected managers"
+fund_five_bonf_rejects <- fund_five_bonf[fund_five_bonf < 0.05] |> names()
+fund_five_holm_rejects <- fund_five_holm[fund_five_holm < 0.05] |> names()
+```
+
+The [Bonferroni correction](multiple-testing.qmd#def-bonferroni) rejects `{r} toString(fund_five_bonf_rejects)`,
+and [Holm's method](multiple-testing.qmd#def-holm) rejects `{r} toString(fund_five_holm_rejects)`.
+Holm's method rejects at least as many managers as the Bonferroni correction does,
+and it holds the [family-wise error rate](multiple-testing.qmd#def-fwer) at the same level,
+so it is never less powerful.
+Here it rejects `{r} length(fund_five_holm_rejects) - length(fund_five_bonf_rejects)` more.
+
+:::

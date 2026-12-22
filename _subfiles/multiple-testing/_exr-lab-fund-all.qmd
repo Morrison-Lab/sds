@@ -1,0 +1,19 @@
+::: {#exr-lab-fund-all}
+
+#### Lab: test every manager
+
+Use the [`Fund` data](#dat-fund).
+
+Apply the [test](basic-statistical-methods.qmd#def-one-sample-t-test) of @sol-lab-fund-ttest to each of the managers,
+then count the managers whose [p-value](inference.qmd#def-p-value) is below $0.05$.
+
+::: {.callout-tip}
+
+#### Hint
+
+The [test routine](https://morrison-lab.github.io/lds/chapters/programming-primer-functions-libraries.html#exm-prog-scipy) in Python takes a whole table plus an axis,
+while in R you can [apply the test to each column](https://morrison-lab.github.io/lds/chapters/programming-primer-data-frames-plots.html#exm-prog-tidyverse-more).
+
+:::
+
+:::

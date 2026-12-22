@@ -1,0 +1,64 @@
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| code-summary: "Code: load the Fund data and show it"
+fund_preview <- ISLR2::Fund |>
+  tibble::as_tibble()
+fund_preview
+```
+
+<!-- check-table-captions: allow: a preview inside the dat-fund float, whose caption names the data -->
+```{r}
+#| code-summary: "Code: summarize the managers' excess returns in the Fund data"
+dim(fund_preview)
+fund_preview |>
+  is.na() |>
+  sum()
+# With one column per manager, a table of each variable would have
+# 2,000 rows, so compute each manager's mean and standard deviation
+# and summarize how those two vary across the managers.
+fund_preview |>
+  tidyr::pivot_longer(
+    dplyr::everything(),
+    names_to = "manager",
+    values_to = "excess_return"
+  ) |>
+  dplyr::summarise(
+    mean = mean(excess_return, na.rm = TRUE),
+    sd = sd(excess_return, na.rm = TRUE),
+    .by = manager
+  ) |>
+  gtsummary::tbl_summary(
+    include = -manager,
+    type = gtsummary::everything() ~ "continuous",
+    missing_text = "Missing"
+  ) |>
+  gtsummary::add_stat_label() |>
+  gtsummary::as_flex_table()
+```
+
+### Python
+
+```{python}
+#| code-summary: "Code: load the Fund data and show it"
+import pandas as pd
+from ISLP import load_data
+
+fund_preview = load_data("Fund")
+fund_preview
+```
+
+```{python}
+#| code-summary: "Code: summarize the managers' excess returns in the Fund data"
+fund_preview.info()
+print(fund_preview.isna().sum().sum())
+managers = pd.DataFrame({
+    "mean": fund_preview.mean(),
+    "sd": fund_preview.std(),
+})
+print(managers.describe())
+```
+
+:::

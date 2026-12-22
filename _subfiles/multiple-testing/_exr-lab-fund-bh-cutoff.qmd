@@ -1,0 +1,19 @@
+::: {#exr-lab-fund-bh-cutoff}
+
+#### Lab: the Benjamini–Hochberg cutoff rank
+
+The managers' [p-values](inference.qmd#def-p-value) are those of @sol-lab-fund-all.
+
+Find the [Benjamini–Hochberg cutoff rank](multiple-testing.qmd#def-bh-cutoff) at [false discovery rate](multiple-testing.qmd#def-fdr) $0.1$ directly from the sorted p-values.
+
+::: {.callout-tip}
+
+#### Hint
+
+Sort the [p-values](inference.qmd#def-p-value),
+compare each one with $0.1$ times its position in the sorted order, divided by the number of managers,
+and take the last position at which the p-value is at most that [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound).
+
+:::
+
+:::

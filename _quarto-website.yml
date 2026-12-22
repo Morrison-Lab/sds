@@ -106,6 +106,8 @@ website:
             href: permutation-tests.qmd
           - text: "Multiple Testing"
             href: multiple-testing.qmd
+          - text: "Multiple Testing Lab"
+            href: multiple-testing-lab.qmd
       - text: "Bayesian"
         menu:
           - text: "Bayesian Inference"
@@ -183,6 +185,8 @@ website:
             href: permutation-tests.qmd
           - text: "Multiple Testing"
             href: multiple-testing.qmd
+          - text: "Multiple Testing Lab"
+            href: multiple-testing-lab.qmd
       - section: "Bayesian"
         contents:
           - text: "Bayesian Inference"

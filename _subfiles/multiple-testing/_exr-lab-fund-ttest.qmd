@@ -1,0 +1,19 @@
+::: {#exr-lab-fund-ttest}
+
+#### Lab: test the first manager
+
+Use the [`Fund` data](#dat-fund).
+
+What [p-value](inference.qmd#def-p-value) does a [one-sample t-test](basic-statistical-methods.qmd#def-one-sample-t-test) give
+for the [null hypothesis](inference.qmd#def-null-hypothesis) that `Manager1` has no skill?
+
+::: {.callout-tip}
+
+#### Hint
+
+The [`scipy.stats` module](https://morrison-lab.github.io/lds/chapters/programming-primer-functions-libraries.html#exm-prog-scipy) has a [t-test](basic-statistical-methods.qmd#def-one-sample-t-test) in Python,
+while R has `t.test()`.
+
+:::
+
+:::
