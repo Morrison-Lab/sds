@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 11:40:47 (PST)
+Last modified: 2026-12-22 14:59:05 (PST)
 
 # 1 Introduction
 
@@ -167,7 +167,7 @@ The [Statistical Inference](inference.llms.md) page defines the [null hypothesis
 
 > **NOTE:**
 >
-> *Remark 1* (Non-Gaussian data). When the observations are not Gaussian, $T$ still has approximately the standard Gaussian distribution when $n$ is large, by the [central limit theorem](https://morrison-lab.github.io/pds/limit-theorems.html#sec-clt), and then $t_{n-1}$ is close to the standard Gaussian distribution ([t quantiles approach Gaussian quantiles](inference.llms.md#exm-t-dist)).
+> *Remark 1* (Non-Gaussian data). When the observations are not [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), $T$ still has approximately the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) when $n$ is large, by the [central limit theorem](https://morrison-lab.github.io/pds/limit-theorems.html#sec-clt), and then $t_{n-1}$ is close to the standard Gaussian distribution ([t quantiles approach Gaussian quantiles](inference.llms.md#exm-t-dist)).
 
 ## 4.3 Paired t-test
 
