@@ -2,7 +2,7 @@
 
 This solution continues @sol-lab-fund-mean.
 
-::: {.panel-tabset}
+::: {.panel-tabset group="language"}
 
 ### Python
 

@@ -10,7 +10,7 @@ What is the [sample mean](exploratory-descriptive.qmd#def-sample-mean) of the ex
 
 #### Hint
 
-[Read the file](https://morrison-lab.github.io/lds/chapters/programming-primer-data-frames-plots.html#exm-prog-pandas) into a table,
+[Load the data](https://morrison-lab.github.io/lds/chapters/programming-primer-data-frames-plots.html#exm-prog-pandas) into a table,
 then apply a summary function to one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column).
 
 :::

@@ -2,7 +2,7 @@
 
 This solution continues @sol-lab-fund-ttest.
 
-::: {.panel-tabset}
+::: {.panel-tabset group="language"}
 
 ### Python
 

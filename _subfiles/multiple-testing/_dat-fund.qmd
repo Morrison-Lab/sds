@@ -8,7 +8,5 @@ The returns are simulated, not observed [@james2022islr2, help page for `Fund`].
 A manager's excess return is the manager's return minus a benchmark's,
 so a manager with no skill has an excess return of zero on average.
 
-{{< include sds/_subfiles/multiple-testing/_dat-fund-preview.qmd >}}
-
 The fund manager (`Fund`) data
 :::

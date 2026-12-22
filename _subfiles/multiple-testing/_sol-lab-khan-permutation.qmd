@@ -1,6 +1,6 @@
 ::: {#sol-lab-khan-permutation}
 
-::: {.panel-tabset}
+::: {.panel-tabset group="language"}
 
 ### Python
 

@@ -43,6 +43,8 @@ while the R code uses the tidyverse.
 
 {{< include sds/_subfiles/multiple-testing/_dat-fund.qmd >}}
 
+{{< include sds/_subfiles/multiple-testing/_dat-fund-preview.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include sds/_subfiles/multiple-testing/_exr-lab-fund-mean.qmd >}}

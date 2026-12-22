@@ -4,7 +4,7 @@ This solution continues @sol-lab-fund-mean.
 
 ::: {#fig-lab-fund-histogram}
 
-::: {.panel-tabset}
+::: {.panel-tabset group="language"}
 
 ### Python
 

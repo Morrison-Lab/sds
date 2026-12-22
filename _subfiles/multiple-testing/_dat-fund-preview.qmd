@@ -9,7 +9,7 @@ fund_preview <- ISLR2::Fund |>
 fund_preview
 ```
 
-<!-- check-table-captions: allow: a preview inside the dat-fund float, whose caption names the data -->
+<!-- check-table-captions: allow: a preview right after the dat-fund div, whose caption names the data -->
 ```{r}
 #| code-summary: "Code: summarize the managers' excess returns in the Fund data"
 dim(fund_preview)

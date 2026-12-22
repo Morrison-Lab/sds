@@ -3,6 +3,7 @@
 #### Lab: Holm's method on five managers
 
 The first five managers' [p-values](inference.qmd#def-p-value) are among those of @sol-lab-fund-all.
+Treat these five p-values as the whole family of [tests](basic-statistical-methods.qmd#def-one-sample-t-test).
 
 With the [family-wise error rate](multiple-testing.qmd#def-fwer) held at $0.05$,
 how many more of these five managers does [Holm's method](multiple-testing.qmd#def-holm) reject
