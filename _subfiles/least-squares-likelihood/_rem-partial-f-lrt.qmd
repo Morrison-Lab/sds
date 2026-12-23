@@ -1,0 +1,19 @@
+::: {#rem-partial-f-lrt}
+#### The partial F-test and the likelihood ratio test agree in large samples
+
+Let the [larger model](r-squared-nested-models.qmd#def-nested-regression-models) of @thm-nested-lrt
+have $\ninputvars$ [coefficients](@lads:def-lincom-coefficient) besides the [intercept term](@mds:def-intercept-term),
+and let the smaller one have $\df$ fewer.
+For large $\nobs$ under the [null hypothesis](inference.qmd#def-null-hypothesis) that the smaller model is correct,
+the relative drop $(\RSS_0 - \RSS_1) / \RSS_1$ is near $0$,
+where the [logarithm](@mds:def-natural-log) of one plus a small number is close to that number.
+So by @eq-nested-lrt, $\lrstat$ is close to $\nobs (\RSS_0 - \RSS_1) / \RSS_1$.
+The [statistic](sufficiency.qmd#def-statistic) of the [partial F-test](r-squared-nested-models.qmd#def-partial-f-test), multiplied by $\df$,
+is $(\nobs - \ninputvars - 1) (\RSS_0 - \RSS_1) / \RSS_1$,
+which is close to the same value
+when $\nobs$ is much larger than $\ninputvars$.
+Under the null hypothesis, both quantities therefore have approximately the $\dchisq_{\df}$ [distribution](@pds:def-distribution).
+The partial F-test needs no large-sample approximation when the errors are [Gaussian](@pds:def-normal),
+while the [likelihood ratio test](intro-MLEs.qmd#def-lrt-stat) does.
+<!-- no-figure: the two statistics differ by a factor of (n - p - 1) / n, too little to see on a plot -->
+:::

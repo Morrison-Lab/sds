@@ -21,12 +21,11 @@ so keep the participants with all four variables measured:
 ```{r}
 #| label: hers-nested-fits
 #| code-fold: false
-hers_nested <- hers |>
-  tidyr::drop_na(glucose, BMI, age, exercise)
-fit_smaller <- lm(glucose ~ BMI, data = hers_nested)
-fit_larger <- lm(glucose ~ BMI + age + exercise, data = hers_nested)
-nrow(hers_nested)
+#| file: sds/_subfiles/basic-statistical-methods/_hers-nested-fits.R
 ```
 
 The smaller model sets $\coef{\text{age}} = \coef{\text{exercise}} = 0$ in the larger one.
+@fig-hers-nested-models draws both fits.
+
+{{< include sds/_subfiles/basic-statistical-methods/_fig-hers-nested-models.qmd >}}
 :::

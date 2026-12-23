@@ -1,0 +1,58 @@
+::: {#exr-nested-lrt}
+#### Likelihood ratio statistic of two small nested fits
+
+Two [nested linear regression models](r-squared-nested-models.qmd#def-nested-regression-models) have [Gaussian](@pds:def-normal) errors,
+and both use the same $\nobs = 20$ [observations](exploratory-descriptive.qmd#def-observation).
+[Ordinary least squares](correlation-regression.qmd#def-ols) leaves the [residual sum of squares](correlation-regression.qmd#def-rss) $\RSS_0 = 30$ in the smaller model
+and $\RSS_1 = 20$ in the larger one.
+
+What is the [likelihood ratio statistic](intro-MLEs.qmd#def-lrt-stat) of the [null hypothesis](inference.qmd#def-null-hypothesis) that the smaller model holds?
+:::
+
+{{< slidebreak >}}
+
+::: {#sol-nested-lrt}
+The [likelihood ratio statistic](intro-MLEs.qmd#def-lrt-stat) is twice the difference of the two maximized [log-likelihood](intro-MLEs.qmd#def-loglik) values,
+which @thm-max-gaussian-loglik gives.
+Let $\hthml$ and $\hparam_0$ be the [maximum likelihood estimates](intro-MLEs.qmd#def-mle) of the parameters of the larger and the smaller model.
+The smaller model's log-likelihood is largest at the [variance](@pds:def-variance) [estimate](estimation.qmd#def-estimate) $\evarpar_0 = 30 / 20 = 1.5$,
+and that of the [larger model](r-squared-nested-models.qmd#def-nested-regression-models) is largest at $\evarpar_1 = 20 / 20 = 1$.
+With $\nobs / 2 = 10$, factor $-10$ out of @eq-max-gaussian-loglik for each model:
+
+$$
+\begin{aligned}
+\llik(\hthml) &= -10 \paren{\logf{2 \circconst \cd 1} + 1}\\
+\llik(\hparam_0) &= -10 \paren{\logf{2 \circconst \cd 1.5} + 1}
+\end{aligned}
+$$ {#eq-nested-lrt-exercise-factored}
+
+So the [likelihood ratio statistic](intro-MLEs.qmd#def-lrt-stat) is
+
+$$
+\begin{aligned}
+\lrstat
+&= 2 \paren{\llik(\hthml) - \llik(\hparam_0)}
+&& \text{(definition of $\lrstat$)}\\
+&= 2 \paren{-10 \paren{\logf{2 \circconst \cd 1} + 1} + 10 \paren{\logf{2 \circconst \cd 1.5} + 1}}
+&& \text{(substitute)}\\
+&= 2 \cd 10 \paren{-\paren{\logf{2 \circconst \cd 1} + 1} + \paren{\logf{2 \circconst \cd 1.5} + 1}}
+&& \text{(factor out $10$)}\\
+&= 20 \paren{-\paren{\logf{2 \circconst \cd 1} + 1} + \paren{\logf{2 \circconst \cd 1.5} + 1}}
+&& \text{(multiply)}\\
+&= 20 \paren{-\logf{2 \circconst \cd 1} - 1 + \logf{2 \circconst \cd 1.5} + 1}
+&& \text{(distribute $-1$)}\\
+&= 20 \paren{\logf{2 \circconst \cd 1.5} - \logf{2 \circconst \cd 1} + 1 - 1}
+&& \text{(reorder the terms)}\\
+&= 20 \paren{\logf{2 \circconst \cd 1.5} - \logf{2 \circconst \cd 1} + 0}
+&& \text{(subtract)}\\
+&= 20 \paren{\logf{2 \circconst \cd 1.5} - \logf{2 \circconst \cd 1}}
+&& \text{(add $0$)}\\
+&= 20 \logf{\frac{2 \circconst \cd 1.5}{2 \circconst \cd 1}}
+&& \text{(log of a ratio)}\\
+&= 20 \logf{1.5}
+&& \text{(divide both by $2 \circconst$)}\\
+&\approx 8.11
+&& \text{(evaluate)}
+\end{aligned}
+$$ {#eq-nested-lrt-exercise}
+:::

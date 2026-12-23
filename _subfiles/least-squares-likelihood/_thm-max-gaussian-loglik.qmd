@@ -1,0 +1,38 @@
+::: {#thm-max-gaussian-loglik}
+#### The maximized Gaussian log-likelihood depends on the data only through the sample size and the residual sum of squares
+
+For [outcomes](@pds:def-outcome) from a [homoskedastic](correlation-regression.qmd#def-homoskedastic)
+[conditional Gaussian model](correlation-regression.qmd#def-cond-gaussian),
+let $\evparam$ minimize the [residual sum of squares](correlation-regression.qmd#def-rss),
+and let $\RSS(\evparam)$ be positive.
+Then the largest value of the [log-likelihood](intro-MLEs.qmd#def-loglik) over all $\vparam$ and all $\varpar > 0$ is
+
+$$\max_{\vparam,\, \varpar} \llikf{\vparam, \varpar} = -\frac{\nobs}{2} \logf{\frac{2 \circconst \RSS(\evparam)}{\nobs}} - \frac{\nobs}{2}$$ {#eq-max-gaussian-loglik}
+:::
+
+::: proof
+For every $\varpar$, the mean parameters $\evparam$ maximize the [log-likelihood](intro-MLEs.qmd#def-loglik), by @cor-mle-ols.
+Hold the mean parameters at $\evparam$.
+By @eq-gaussian-loglik-variance-derivative, the [derivative](@mds:def-derivative) with respect to $\varpar$ is positive for smaller values of $\varpar$ than $\RSS(\evparam) / \nobs$,
+and negative for larger ones.
+So the [maximum](@mds:def-maximum) over $\varpar$ is at $\varpar = \RSS(\evparam) / \nobs$.
+Substitute it into @eq-gaussian-loglik-rss:
+
+$$\llikf{\evparam, \RSS(\evparam) / \nobs} = -\frac{\nobs}{2} \logf{\frac{2 \circconst \RSS(\evparam)}{\nobs}} - \frac{\nobs}{2 \RSS(\evparam)} \RSS(\evparam)$$ {#eq-max-gaussian-loglik-proof}
+
+The last term simplifies to $\nobs / 2$, which gives @eq-max-gaussian-loglik:
+
+$$
+\begin{aligned}
+\frac{\nobs}{2 \RSS(\evparam)} \RSS(\evparam)
+&= \frac{\nobs}{2} \cd \frac{1}{\RSS(\evparam)} \cd \RSS(\evparam)
+&& \text{(multiply by the reciprocal)}\\
+&= \frac{\nobs}{2} \cd \paren{\frac{1}{\RSS(\evparam)} \cd \RSS(\evparam)}
+&& \text{(group two factors)}\\
+&= \frac{\nobs}{2} \cd 1
+&& \text{($\frac{1}{a} \cd a = 1$)}\\
+&= \frac{\nobs}{2}
+&& \text{($b \cd 1 = b$)}
+\end{aligned}
+$$ {#eq-max-gaussian-loglik-last-term}
+:::

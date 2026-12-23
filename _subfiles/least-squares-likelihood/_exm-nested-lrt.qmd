@@ -1,0 +1,28 @@
+::: {#exm-nested-lrt}
+#### Likelihood ratio test of age and exercise in HERS
+
+For the [nested models for fasting glucose](r-squared-nested-models.qmd#exm-hers-nested-models),
+@eq-nested-lrt gives the same [likelihood ratio statistic](intro-MLEs.qmd#def-lrt-stat) as twice the difference between the two values of `logLik()`:
+
+```{r}
+#| label: hers-nested-lrt
+#| code-fold: show
+rss_smaller <- deviance(fit_smaller)
+relative_drop <- (rss_smaller - rss_larger) / rss_larger
+lr_stat <- n_nested * log(1 + relative_drop)
+loglik_gain <- logLik(fit_larger) - logLik(fit_smaller)
+c(
+  from_formula = lr_stat,
+  from_loglik = 2 * as.numeric(loglik_gain)
+)
+lr_p_value <- pchisq(lr_stat, df = 2, lower.tail = FALSE)
+lr_p_value
+```
+
+The models differ by two [coefficients](@lads:def-lincom-coefficient),
+so [Wilks's theorem](intro-MLEs.qmd#thm-wilks) gives the [statistic](sufficiency.qmd#def-statistic),
+for large $\nobs$, approximately the $\dchisq_{2}$ [distribution](@pds:def-distribution) under the [null hypothesis](inference.qmd#def-null-hypothesis) that both are $0$.
+@fig-nested-lrt shades the [p-value](inference.qmd#def-p-value), `r signif(lr_p_value, 2)`, as an area under that distribution's curve.
+
+{{< include sds/_subfiles/least-squares-likelihood/_fig-nested-lrt.qmd >}}
+:::

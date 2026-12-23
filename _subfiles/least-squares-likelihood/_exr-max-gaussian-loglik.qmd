@@ -1,0 +1,30 @@
+::: {#exr-max-gaussian-loglik}
+#### The error variance that maximizes the Gaussian log-likelihood
+
+For [outcomes](@pds:def-outcome) from a [homoskedastic](correlation-regression.qmd#def-homoskedastic)
+[conditional Gaussian model](correlation-regression.qmd#def-cond-gaussian),
+hold the mean parameters at $\evparam$,
+where the [residual sum of squares](correlation-regression.qmd#def-rss) $\RSS(\evparam)$ is positive.
+
+Which value of the [variance](@pds:def-variance) $\varpar > 0$ maximizes the [log-likelihood](intro-MLEs.qmd#def-loglik) $\llikf{\evparam, \varpar}$ of @thm-gaussian-loglik-rss?
+:::
+
+{{< slidebreak >}}
+
+::: {#sol-max-gaussian-loglik}
+Differentiate @eq-gaussian-loglik-rss with respect to $\varpar$:
+
+$$
+\begin{aligned}
+\deriv{\varpar} \llikf{\evparam, \varpar}
+&= -\frac{\nobs}{2\varpar} + \frac{\RSS(\evparam)}{2 (\varpar)^2}
+&& \text{(differentiate each term)}\\
+&= \frac{\nobs}{2 (\varpar)^2} \paren{\frac{\RSS(\evparam)}{\nobs} - \varpar}
+&& \text{(factor out $\nobs / (2 (\varpar)^2)$)}
+\end{aligned}
+$$ {#eq-gaussian-loglik-variance-derivative}
+
+The [derivative](@mds:def-derivative) is positive while $\varpar < \RSS(\evparam) / \nobs$
+and negative once $\varpar > \RSS(\evparam) / \nobs$.
+So the [maximum](@mds:def-maximum) is at $\varpar = \RSS(\evparam) / \nobs$.
+:::

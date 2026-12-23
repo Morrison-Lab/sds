@@ -60,6 +60,36 @@ all give the same [estimate](estimation.qmd#def-estimate) of the parameters of t
 
 {{< include sds/_subfiles/least-squares-likelihood/_rem-mle-ols.qmd >}}
 
+# Likelihood ratio test of nested models {#sec-nested-lrt}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-max-gaussian-loglik div. -->
+
+{{< include sds/_subfiles/least-squares-likelihood/_exr-max-gaussian-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_thm-max-gaussian-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_exm-max-gaussian-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_exr-nested-lrt.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_thm-nested-lrt.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_exm-nested-lrt.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/least-squares-likelihood/_rem-partial-f-lrt.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

@@ -90,10 +90,6 @@ format:
 
 {{< slidebreak >}}
 
-{{< include sds/_subfiles/basic-statistical-methods/_rem-partial-f-lrt.qmd >}}
-
-{{< slidebreak >}}
-
 # Further reading
 
 {{< include sds/_subfiles/basic-statistical-methods/_prose-slr-further-reading.qmd >}}
