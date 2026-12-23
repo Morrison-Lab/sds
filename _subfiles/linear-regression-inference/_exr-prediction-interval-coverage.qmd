@@ -1,0 +1,13 @@
+::: {#exr-prediction-interval-coverage}
+
+#### An interval that catches the next observation
+
+Let $\Outvar_1, \ldots, \Outvar_{16}$ and $\Outvar_0$ be [independent](@pds:def-indpt),
+each [Gaussian](@pds:def-normal) with [mean](@pds:def-expectation) $\mean$ and [variance](@pds:def-variance) $\varpar$.
+Let $\smean{\Outvar}$ and $\evarpar$ be the [sample mean](exploratory-descriptive.qmd#def-sample-mean) and the [sample variance](exploratory-descriptive.qmd#def-sample-variance) of the first $16$.
+
+Find an [interval](@mcs:def-interval),
+computed from the first $16$ [observations](exploratory-descriptive.qmd#def-observation),
+that contains $\Outvar_0$ with [probability](@pds:def-probability) $0.95$.
+
+:::

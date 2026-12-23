@@ -392,7 +392,19 @@ Each section of this page follows [@james2023introduction, Chapter 3].
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/linear-regression-inference/_exr-prediction-interval-coverage.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_sol-prediction-interval-coverage.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/linear-regression-inference/_thm-prediction-interval-coverage.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-prediction-interval-coverage.qmd >}}
 
 {{< slidebreak >}}
 
