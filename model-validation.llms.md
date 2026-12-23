@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 19:45:28 (PST)
+Last modified: 2026-12-23 06:02:15 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -2724,13 +2724,13 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 >
 > $$R^2_{\text{adj}} \stackrel{\text{def}}{=}1 - \frac{\text{RSS}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}) / (n- p- 1)}{\text{TSS} / (n- 1)},$$
 >
-> one minus the [residual sum of squares](correlation-regression.llms.md#def-rss) per degree of freedom, divided by the [total sum of squares](correlation-regression.llms.md#def-tss) per degree of freedom. A larger value is better.
+> one minus the [residual sum of squares](correlation-regression.llms.md#def-rss) per degree of freedom, divided by the [total sum of squares](r-squared-nested-models.llms.md#def-tss) per degree of freedom. A larger value is better.
 >
 > Source: James et al. [\[7, Sec. 6.1.3\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
-> **Example 44 (Adjusted coefficient of determination of nested `mtcars` models)** The `mtcars` [data set](#def-data-set) has the fuel economy `mpg` of 32 cars from the 1974 *Motor Trend* magazine. This example fits four [nested](correlation-regression.llms.md#def-nested-regression-models) linear models of `mpg`, each adding one predictor to the one before, and computes [Definition 64](#def-adjusted-r-squared) from its formula.
+> **Example 44 (Adjusted coefficient of determination of nested `mtcars` models)** The `mtcars` [data set](#def-data-set) has the fuel economy `mpg` of 32 cars from the 1974 *Motor Trend* magazine. This example fits four [nested](r-squared-nested-models.llms.md#def-nested-regression-models) linear models of `mpg`, each adding one predictor to the one before, and computes [Definition 64](#def-adjusted-r-squared) from its formula.
 >
 > Show code
 >
@@ -2760,7 +2760,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > mtcars_criteria
 > ```
 >
-> The [coefficient of determination](correlation-regression.llms.md#def-r-squared) $R^2$ never falls as a predictor is added, and here it rises from 0.753 to 0.845. The [adjusted coefficient of determination](#def-adjusted-r-squared) rises more slowly, from 0.745 to 0.822, because each added predictor costs a degree of freedom. It is largest for the model with 4 predictors. Its formula matches the `adj.r.squared` that [`summary()`](https://rdrr.io/r/base/summary.html) reports: TRUE.
+> The [coefficient of determination](r-squared-nested-models.llms.md#def-r-squared) $R^2$ never falls as a predictor is added, and here it rises from 0.753 to 0.845. The [adjusted coefficient of determination](#def-adjusted-r-squared) rises more slowly, from 0.745 to 0.822, because each added predictor costs a degree of freedom. It is largest for the model with 4 predictors. Its formula matches the `adj.r.squared` that [`summary()`](https://rdrr.io/r/base/summary.html) reports: TRUE.
 
 > **NOTE:**
 >

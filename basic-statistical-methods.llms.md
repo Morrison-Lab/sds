@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 19:45:28 (PST)
+Last modified: 2026-12-23 06:02:15 (PST)
 
 # 1 Introduction
 
@@ -152,7 +152,7 @@ The [Statistical Inference](inference.llms.md) page defines the [null hypothesis
 
 > **NOTE:**
 >
-> *Proof*. We use a standard fact about Gaussian samples [\[4, Sec. 5.5\]](#ref-hoggtanis2015), pp. 203-205: $\bar X$ and $S^2$ are independent, and $V \stackrel{\text{def}}{=}(n-1) S^2 / \sigma^2$ has the $\chi^2_{n-1}$ distribution. Also, $Z \stackrel{\text{def}}{=}(\bar X - \mu_0) / (\sigma/ \sqrt{n})$ has the standard Gaussian distribution, and $Z$ is independent of $V$ because $\bar X$ is independent of $S^2$. So by the [definition of the t-distribution](inference.llms.md#def-t-dist), $Z / \sqrt{V / (n-1)}$ has the $t_{n-1}$ distribution, and this ratio equals $T$:
+> *Proof*. We use a standard fact about Gaussian samples [\[4, Sec. 5.5\]](#ref-hoggtanis2015), pp. 203-205: $\bar X$ and $S^2$ are independent, and $V \stackrel{\text{def}}{=}(n-1) S^2 / \sigma^2$ has the $\chi^2_{n-1}$ distribution. Also, $Z \stackrel{\text{def}}{=}(\bar X - \mu_0) / (\sigma/ \sqrt{n})$ has the standard Gaussian distribution, and $Z$ is independent of $V$ because $\bar X$ is independent of $S^2$. A [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) over the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of an independent scaled chi-square [has a t-distribution](inference.llms.md#thm-t-ratio), so $Z/ \sqrt{V/ (n-1)}$ has the $\operatorname{t}_{n-1}$ distribution, and this ratio equals $T$:
 >
 > $$\begin{aligned}
 > \frac{Z}{\sqrt{V/(n-1)}}
@@ -167,7 +167,7 @@ The [Statistical Inference](inference.llms.md) page defines the [null hypothesis
 
 > **NOTE:**
 >
-> *Remark 1* (Non-Gaussian data). When the observations are not Gaussian, $T$ still has approximately the standard Gaussian distribution when $n$ is large, by the [central limit theorem](https://morrison-lab.github.io/pds/limit-theorems.html#sec-clt), and then $t_{n-1}$ is close to the standard Gaussian distribution ([t quantiles approach Gaussian quantiles](inference.llms.md#exm-t-dist)).
+> *Remark 1* (Non-Gaussian data). When the observations are not [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), $T$ still has approximately the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) when $n$ is large, by the [central limit theorem](https://morrison-lab.github.io/pds/limit-theorems.html#sec-clt), and then $t_{n-1}$ is close to the standard Gaussian distribution ([t quantiles approach Gaussian quantiles](inference.llms.md#exm-t-dist)).
 
 ## 4.3 Paired t-test
 

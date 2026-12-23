@@ -77,6 +77,10 @@
      "title": "Correlation and Simple Linear Regression"
     },
     {
+     "page": "r-squared-nested-models",
+     "title": "R-Squared and Nested Regression Models"
+    },
+    {
      "page": "least-squares-likelihood",
      "title": "Least Squares and Maximum Likelihood"
     },
@@ -2158,16 +2162,6 @@
    "position": 10
   },
   {
-   "id": "sds/correlation-regression#def-nested-regression-models",
-   "site": "sds",
-   "page": "correlation-regression",
-   "div": "def-nested-regression-models",
-   "kind": "def",
-   "title": "Nested linear regression models",
-   "external": false,
-   "position": 44
-  },
-  {
    "id": "sds/correlation-regression#def-normal-equations",
    "site": "sds",
    "page": "correlation-regression",
@@ -2188,16 +2182,6 @@
    "position": 16
   },
   {
-   "id": "sds/correlation-regression#def-partial-f-test",
-   "site": "sds",
-   "page": "correlation-regression",
-   "div": "def-partial-f-test",
-   "kind": "def",
-   "title": "Partial F-test",
-   "external": false,
-   "position": 45
-  },
-  {
    "id": "sds/correlation-regression#def-pearson-test",
    "site": "sds",
    "page": "correlation-regression",
@@ -2216,16 +2200,6 @@
    "title": "Population correlation",
    "external": false,
    "position": 0
-  },
-  {
-   "id": "sds/correlation-regression#def-r-squared",
-   "site": "sds",
-   "page": "correlation-regression",
-   "div": "def-r-squared",
-   "kind": "def",
-   "title": "Coefficient of determination",
-   "external": false,
-   "position": 41
   },
   {
    "id": "sds/correlation-regression#def-rss",
@@ -2298,16 +2272,6 @@
    "position": 3
   },
   {
-   "id": "sds/correlation-regression#def-tss",
-   "site": "sds",
-   "page": "correlation-regression",
-   "div": "def-tss",
-   "kind": "def",
-   "title": "Total sum of squares",
-   "external": false,
-   "position": 40
-  },
-  {
    "id": "sds/correlation-regression#lem-normal-equations-vector",
    "site": "sds",
    "page": "correlation-regression",
@@ -2366,16 +2330,6 @@
    "title": "Hessian of RSS in vector notation",
    "external": false,
    "position": 33
-  },
-  {
-   "id": "sds/correlation-regression#lem-rss-ols-fit",
-   "site": "sds",
-   "page": "correlation-regression",
-   "div": "lem-rss-ols-fit",
-   "kind": "lem",
-   "title": "Residual sum of squares of the OLS fit",
-   "external": false,
-   "position": 42
   },
   {
    "id": "sds/correlation-regression#lem-slr-mean-dot-product",
@@ -2488,16 +2442,6 @@
    "position": 34
   },
   {
-   "id": "sds/correlation-regression#thm-partial-f-null",
-   "site": "sds",
-   "page": "correlation-regression",
-   "div": "thm-partial-f-null",
-   "kind": "thm",
-   "title": "Null distribution of the partial F statistic",
-   "external": false,
-   "position": 46
-  },
-  {
    "id": "sds/correlation-regression#thm-pearson-test-null",
    "site": "sds",
    "page": "correlation-regression",
@@ -2506,16 +2450,6 @@
    "title": "Null distribution of the correlation t statistic",
    "external": false,
    "position": 2
-  },
-  {
-   "id": "sds/correlation-regression#thm-r-squared-slr",
-   "site": "sds",
-   "page": "correlation-regression",
-   "div": "thm-r-squared-slr",
-   "kind": "thm",
-   "title": "$R^2$ of a simple linear regression",
-   "external": false,
-   "position": 43
   },
   {
    "id": "sds/correlation-regression#thm-slr-additive",
@@ -5848,6 +5782,76 @@
    "position": 2
   },
   {
+   "id": "sds/r-squared-nested-models#def-nested-regression-models",
+   "site": "sds",
+   "page": "r-squared-nested-models",
+   "div": "def-nested-regression-models",
+   "kind": "def",
+   "title": "Nested linear regression models",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "sds/r-squared-nested-models#def-partial-f-test",
+   "site": "sds",
+   "page": "r-squared-nested-models",
+   "div": "def-partial-f-test",
+   "kind": "def",
+   "title": "Partial F-test",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "sds/r-squared-nested-models#def-r-squared",
+   "site": "sds",
+   "page": "r-squared-nested-models",
+   "div": "def-r-squared",
+   "kind": "def",
+   "title": "Coefficient of determination",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "sds/r-squared-nested-models#def-tss",
+   "site": "sds",
+   "page": "r-squared-nested-models",
+   "div": "def-tss",
+   "kind": "def",
+   "title": "Total sum of squares",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "sds/r-squared-nested-models#lem-rss-ols-fit",
+   "site": "sds",
+   "page": "r-squared-nested-models",
+   "div": "lem-rss-ols-fit",
+   "kind": "lem",
+   "title": "Residual sum of squares of the OLS fit",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "sds/r-squared-nested-models#thm-partial-f-null",
+   "site": "sds",
+   "page": "r-squared-nested-models",
+   "div": "thm-partial-f-null",
+   "kind": "thm",
+   "title": "Null distribution of the partial F statistic",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "sds/r-squared-nested-models#thm-r-squared-slr",
+   "site": "sds",
+   "page": "r-squared-nested-models",
+   "div": "thm-r-squared-slr",
+   "kind": "thm",
+   "title": "$R^2$ of a simple linear regression",
+   "external": false,
+   "position": 3
+  },
+  {
    "id": "sds/simulation-studies#def-data-generating-process",
    "site": "sds",
    "page": "simulation-studies",
@@ -6097,11 +6101,19 @@
   ],
   [
    "sds/basic-statistical-methods#thm-one-sample-t-null",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "sds/basic-statistical-methods#thm-one-sample-t-null",
+   "pds/random-variables#def-std-normal"
+  ],
+  [
+   "sds/basic-statistical-methods#thm-one-sample-t-null",
    "sds/basic-statistical-methods#def-one-sample-t-test"
   ],
   [
    "sds/basic-statistical-methods#thm-one-sample-t-null",
-   "sds/inference#def-t-dist"
+   "sds/inference#thm-t-ratio"
   ],
   [
    "sds/basic-statistical-methods#thm-pooled-t-null",
@@ -6952,48 +6964,12 @@
    "sds/correlation-regression#def-homoskedastic"
   ],
   [
-   "sds/correlation-regression#def-nested-regression-models",
-   "sds/correlation-regression#def-linear-regression"
-  ],
-  [
-   "sds/correlation-regression#def-nested-regression-models",
-   "sds/correlation-regression#def-slr-intercept"
-  ],
-  [
    "sds/correlation-regression#def-normal-equations",
    "sds/correlation-regression#def-rss"
   ],
   [
    "sds/correlation-regression#def-ols",
    "sds/correlation-regression#def-rss"
-  ],
-  [
-   "sds/correlation-regression#def-partial-f-test",
-   "sds/correlation-regression#def-linear-regression"
-  ],
-  [
-   "sds/correlation-regression#def-partial-f-test",
-   "sds/correlation-regression#def-nested-regression-models"
-  ],
-  [
-   "sds/correlation-regression#def-partial-f-test",
-   "sds/correlation-regression#def-ols"
-  ],
-  [
-   "sds/correlation-regression#def-partial-f-test",
-   "sds/correlation-regression#def-rss"
-  ],
-  [
-   "sds/correlation-regression#def-partial-f-test",
-   "sds/inference#def-f-dist"
-  ],
-  [
-   "sds/correlation-regression#def-partial-f-test",
-   "sds/inference#def-p-value"
-  ],
-  [
-   "sds/correlation-regression#def-partial-f-test",
-   "sds/sufficiency#def-statistic"
   ],
   [
    "sds/correlation-regression#def-pearson-test",
@@ -7014,14 +6990,6 @@
   [
    "sds/correlation-regression#def-population-correlation",
    "pds/variance-covariance#def-variance"
-  ],
-  [
-   "sds/correlation-regression#def-r-squared",
-   "sds/correlation-regression#def-rss"
-  ],
-  [
-   "sds/correlation-regression#def-r-squared",
-   "sds/correlation-regression#def-tss"
   ],
   [
    "sds/correlation-regression#def-slr",
@@ -7066,18 +7034,6 @@
   [
    "sds/correlation-regression#lem-rss-hessian-vector",
    "sds/intro-MLEs#def-hessian"
-  ],
-  [
-   "sds/correlation-regression#lem-rss-ols-fit",
-   "sds/correlation-regression#def-centered-sums"
-  ],
-  [
-   "sds/correlation-regression#lem-rss-ols-fit",
-   "sds/correlation-regression#def-rss"
-  ],
-  [
-   "sds/correlation-regression#lem-rss-ols-fit",
-   "sds/correlation-regression#thm-ols-slr"
   ],
   [
    "sds/correlation-regression#lem-slr-mean-dot-product",
@@ -7208,36 +7164,8 @@
    "sds/correlation-regression#thm-ols-slr"
   ],
   [
-   "sds/correlation-regression#thm-partial-f-null",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "sds/correlation-regression#thm-partial-f-null",
-   "pds/variance-covariance#def-variance"
-  ],
-  [
-   "sds/correlation-regression#thm-partial-f-null",
-   "sds/correlation-regression#def-nested-regression-models"
-  ],
-  [
-   "sds/correlation-regression#thm-partial-f-null",
-   "sds/correlation-regression#def-partial-f-test"
-  ],
-  [
    "sds/correlation-regression#thm-pearson-test-null",
    "sds/correlation-regression#def-pearson-test"
-  ],
-  [
-   "sds/correlation-regression#thm-r-squared-slr",
-   "sds/correlation-regression#def-centered-sums"
-  ],
-  [
-   "sds/correlation-regression#thm-r-squared-slr",
-   "sds/correlation-regression#lem-rss-ols-fit"
-  ],
-  [
-   "sds/correlation-regression#thm-r-squared-slr",
-   "sds/exploratory-descriptive#def-pearson-r"
   ],
   [
    "sds/correlation-regression#thm-slr-additive",
@@ -8993,11 +8921,11 @@
   ],
   [
    "sds/model-validation#def-adjusted-r-squared",
-   "sds/correlation-regression#def-tss"
+   "sds/model-validation#def-fitted-model"
   ],
   [
    "sds/model-validation#def-adjusted-r-squared",
-   "sds/model-validation#def-fitted-model"
+   "sds/r-squared-nested-models#def-tss"
   ],
   [
    "sds/model-validation#def-aic",
@@ -10274,6 +10202,94 @@
   [
    "sds/poisson-regression#thm-poisson-rate-ratio",
    "sds/poisson-regression#def-rate-ratio"
+  ],
+  [
+   "sds/r-squared-nested-models#def-nested-regression-models",
+   "sds/correlation-regression#def-linear-regression"
+  ],
+  [
+   "sds/r-squared-nested-models#def-nested-regression-models",
+   "sds/correlation-regression#def-slr-intercept"
+  ],
+  [
+   "sds/r-squared-nested-models#def-partial-f-test",
+   "sds/correlation-regression#def-linear-regression"
+  ],
+  [
+   "sds/r-squared-nested-models#def-partial-f-test",
+   "sds/correlation-regression#def-ols"
+  ],
+  [
+   "sds/r-squared-nested-models#def-partial-f-test",
+   "sds/correlation-regression#def-rss"
+  ],
+  [
+   "sds/r-squared-nested-models#def-partial-f-test",
+   "sds/inference#def-f-dist"
+  ],
+  [
+   "sds/r-squared-nested-models#def-partial-f-test",
+   "sds/inference#def-p-value"
+  ],
+  [
+   "sds/r-squared-nested-models#def-partial-f-test",
+   "sds/r-squared-nested-models#def-nested-regression-models"
+  ],
+  [
+   "sds/r-squared-nested-models#def-partial-f-test",
+   "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/r-squared-nested-models#def-r-squared",
+   "sds/correlation-regression#def-rss"
+  ],
+  [
+   "sds/r-squared-nested-models#def-r-squared",
+   "sds/r-squared-nested-models#def-tss"
+  ],
+  [
+   "sds/r-squared-nested-models#lem-rss-ols-fit",
+   "pds/expectation#def-input"
+  ],
+  [
+   "sds/r-squared-nested-models#lem-rss-ols-fit",
+   "sds/correlation-regression#def-centered-sums"
+  ],
+  [
+   "sds/r-squared-nested-models#lem-rss-ols-fit",
+   "sds/correlation-regression#def-rss"
+  ],
+  [
+   "sds/r-squared-nested-models#lem-rss-ols-fit",
+   "sds/correlation-regression#thm-ols-slr"
+  ],
+  [
+   "sds/r-squared-nested-models#thm-partial-f-null",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/r-squared-nested-models#thm-partial-f-null",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/r-squared-nested-models#thm-partial-f-null",
+   "sds/r-squared-nested-models#def-nested-regression-models"
+  ],
+  [
+   "sds/r-squared-nested-models#thm-partial-f-null",
+   "sds/r-squared-nested-models#def-partial-f-test"
+  ],
+  [
+   "sds/r-squared-nested-models#thm-r-squared-slr",
+   "sds/correlation-regression#def-centered-sums"
+  ],
+  [
+   "sds/r-squared-nested-models#thm-r-squared-slr",
+   "sds/exploratory-descriptive#def-pearson-r"
+  ],
+  [
+   "sds/r-squared-nested-models#thm-r-squared-slr",
+   "sds/r-squared-nested-models#lem-rss-ols-fit"
   ],
   [
    "sds/simulation-studies#def-data-generating-process",

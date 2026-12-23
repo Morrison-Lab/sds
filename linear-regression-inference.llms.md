@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 19:45:28 (PST)
+Last modified: 2026-12-23 06:02:15 (PST)
 
 Show code
 
@@ -719,7 +719,7 @@ The proof needs the distribution of $\hat\sigma^2$ and its independence from $\h
 
 ## 2.8 Testing a group of features
 
-The next example, [Example 9](#exm-partial-f-test), uses the [partial](correlation-regression.llms.md#def-partial-f-test) $F$-test to ask whether $q$ [features](model-validation.llms.md#def-feature), taken together, add anything to a [linear regression model](correlation-regression.llms.md#def-linear-regression) that already contains the other $p- q$.
+The next example, [Example 9](#exm-partial-f-test), uses the [partial](r-squared-nested-models.llms.md#def-partial-f-test) $F$-test to ask whether $q$ [features](model-validation.llms.md#def-feature), taken together, add anything to a [linear regression model](correlation-regression.llms.md#def-linear-regression) that already contains the other $p- q$.
 
 > **NOTE:**
 >
@@ -756,12 +756,12 @@ The next example, [Example 9](#exm-partial-f-test), uses the [partial](correlat
 
 > **NOTE:**
 >
-> *Remark 1* (Two special cases of the partial $F$-test). For two values of $q$, the [partial](correlation-regression.llms.md#def-partial-f-test) $F$-statistic reduces to the $F$-statistic or the $t$-statistic defined earlier on this page [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 85, Equation 3.24 and footnote 7:
+> *Remark 1* (Two special cases of the partial $F$-test). For two values of $q$, the [partial](r-squared-nested-models.llms.md#def-partial-f-test) $F$-statistic reduces to the $F$-statistic or the $t$-statistic defined earlier on this page [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 85, Equation 3.24 and footnote 7:
 >
-> - **The case** $q = p$: the smaller [model](correlation-regression.llms.md#def-linear-regression) keeps none of the $p$ [features](model-validation.llms.md#def-feature), and its [residual sum of squares](correlation-regression.llms.md#def-rss) is the [total sum of squares](correlation-regression.llms.md#def-tss), so the partial $F$-statistic is the $F$-statistic.
+> - **The case** $q = p$: the smaller [model](correlation-regression.llms.md#def-linear-regression) keeps none of the $p$ [features](model-validation.llms.md#def-feature), and its [residual sum of squares](correlation-regression.llms.md#def-rss) is the [total sum of squares](r-squared-nested-models.llms.md#def-tss), so the partial $F$-statistic is the $F$-statistic.
 > - **The case** $q = 1$: the partial $F$-statistic is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of that feature’s $t$-statistic.
 >
-> [The rme notes](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#sec-partial-F-test) derive this [test](correlation-regression.llms.md#def-partial-f-test) and connect it to the [likelihood ratio test](intro-MLEs.llms.md#def-lrt-stat).
+> [The rme notes](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#sec-partial-F-test) derive this [test](r-squared-nested-models.llms.md#def-partial-f-test) and connect it to the [likelihood ratio test](intro-MLEs.llms.md#def-lrt-stat).
 
 ## 2.9 Confidence and prediction intervals
 

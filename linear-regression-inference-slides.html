@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-22 19:45:28 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 06:02:15 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -1208,7 +1208,7 @@ F = \frac{(\text{TSS} - \text{RSS}) / p}{\text{RSS} / (n - p - 1)},
 </section><section class="slide level2"><h3 data-number="2.8" id="testing-a-group-of-features">
 <span class="header-section-number">2.8</span> Testing a group of features</h3>
 <!-- heading shares the slide; do not re-flag -->
-<p>The next example, <a href="#/exm-partial-f-test" class="quarto-xref">Example&nbsp;9</a>, uses the <a href="./correlation-regression.html#def-partial-f-test">partial <span class="math inline">\(F\)</span>-test</a> to ask whether <span class="math inline">\(q\)</span> <a href="./model-validation.html#def-feature">features</a>, taken together, add anything to a <a href="./correlation-regression.html#def-linear-regression">linear regression model</a> that already contains the other <span class="math inline">\(p- q\)</span>.</p>
+<p>The next example, <a href="#/exm-partial-f-test" class="quarto-xref">Example&nbsp;9</a>, uses the <a href="./r-squared-nested-models.html#def-partial-f-test">partial <span class="math inline">\(F\)</span>-test</a> to ask whether <span class="math inline">\(q\)</span> <a href="./model-validation.html#def-feature">features</a>, taken together, add anything to a <a href="./correlation-regression.html#def-linear-regression">linear regression model</a> that already contains the other <span class="math inline">\(p- q\)</span>.</p>
 </section><section class="slide level2"><div id="exm-partial-f-test" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Does origin matter once weight is known?)</strong></span> &nbsp;</p>
 <!-- no-figure: the example computes one F-statistic and its p-value -->
@@ -1288,14 +1288,14 @@ F = \frac{(\text{TSS} - \text{RSS}) / p}{\text{RSS} / (n - p - 1)},
 <p><span class="math inline">\(F =\)</span> 6.13 on <span class="math inline">\(2\)</span> and 388 degrees of freedom, with <span class="math inline">\(p =\)</span> 0.0024. The data are unlikely if origin adds nothing once weight is known, even though <a href="https://morrison-lab.github.io/lds/chapters/linear-regression-auto.html#sol-lab-origin">the Auto lab</a> found that weight explains much of the raw gap between origins.</p>
 </div>
 </section><section class="slide level2"><div id="rem-partial-f-test-special-cases" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Two special cases of the partial <span class="math inline">\(F\)</span>-test). </span>For two values of <span class="math inline">\(q\)</span>, the <a href="./correlation-regression.html#def-partial-f-test">partial <span class="math inline">\(F\)</span>-statistic</a> reduces to the <a href="#/def-f-statistic"><span class="math inline">\(F\)</span>-statistic</a> or the <a href="#/def-coef-t-test"><span class="math inline">\(t\)</span>-statistic</a> defined earlier on this page <span class="citation" data-cites="james2023introduction"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 3.2.2]</a>, p.&nbsp;85, Equation 3.24 and footnote 7</span>:</p>
+<p><span class="proof-title"><em>Remark 1</em> (Two special cases of the partial <span class="math inline">\(F\)</span>-test). </span>For two values of <span class="math inline">\(q\)</span>, the <a href="./r-squared-nested-models.html#def-partial-f-test">partial <span class="math inline">\(F\)</span>-statistic</a> reduces to the <a href="#/def-f-statistic"><span class="math inline">\(F\)</span>-statistic</a> or the <a href="#/def-coef-t-test"><span class="math inline">\(t\)</span>-statistic</a> defined earlier on this page <span class="citation" data-cites="james2023introduction"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 3.2.2]</a>, p.&nbsp;85, Equation 3.24 and footnote 7</span>:</p>
 <ul>
 <li>
-<strong>The case <span class="math inline">\(q = p\)</span>:</strong> the smaller <a href="./correlation-regression.html#def-linear-regression">model</a> keeps none of the <span class="math inline">\(p\)</span> <a href="./model-validation.html#def-feature">features</a>, and its <a href="./correlation-regression.html#def-rss">residual sum of squares</a> is the <a href="./correlation-regression.html#def-tss">total sum of squares</a>, so the partial <span class="math inline">\(F\)</span>-statistic is the <span class="math inline">\(F\)</span>-statistic.</li>
+<strong>The case <span class="math inline">\(q = p\)</span>:</strong> the smaller <a href="./correlation-regression.html#def-linear-regression">model</a> keeps none of the <span class="math inline">\(p\)</span> <a href="./model-validation.html#def-feature">features</a>, and its <a href="./correlation-regression.html#def-rss">residual sum of squares</a> is the <a href="./r-squared-nested-models.html#def-tss">total sum of squares</a>, so the partial <span class="math inline">\(F\)</span>-statistic is the <span class="math inline">\(F\)</span>-statistic.</li>
 <li>
 <strong>The case <span class="math inline">\(q = 1\)</span>:</strong> the partial <span class="math inline">\(F\)</span>-statistic is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a> of that feature’s <span class="math inline">\(t\)</span>-statistic.</li>
 </ul>
-<aside class="notes"><p><a href="https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#sec-partial-F-test">The rme notes</a> derive this <a href="./correlation-regression.html#def-partial-f-test">test</a> and connect it to the <a href="./intro-MLEs.html#def-lrt-stat">likelihood ratio test</a>.</p>
+<aside class="notes"><p><a href="https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#sec-partial-F-test">The rme notes</a> derive this <a href="./r-squared-nested-models.html#def-partial-f-test">test</a> and connect it to the <a href="./intro-MLEs.html#def-lrt-stat">likelihood ratio test</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 19:45:28 (PST)
+Last modified: 2026-12-23 06:02:15 (PST)
 
 These notes collect the statistics that data science courses assume.
 
@@ -31,6 +31,7 @@ Methods:
 - [Comparing means](basic-statistical-methods.llms.md): t-tests and one-way ANOVA;
 - [Comparing proportions](categorical-tests.llms.md): the chi-square test and Fisher’s exact test;
 - [Correlation and simple linear regression](correlation-regression.llms.md);
+- [R-squared and nested regression models](r-squared-nested-models.llms.md): the [coefficient of determination](r-squared-nested-models.llms.md#def-r-squared) and the [partial F-test](r-squared-nested-models.llms.md#def-partial-f-test);
 - [The bootstrap](bootstrap.llms.md);
 - [Permutation tests](permutation-tests.llms.md): exchangeability, the permutation distribution, and exact and Monte Carlo permutation p-values;
 - [Multiple testing](multiple-testing.llms.md): the family-wise error rate, the false discovery rate, the Bonferroni, Holm, and Benjamini–Hochberg procedures, and adjusted p-values;
