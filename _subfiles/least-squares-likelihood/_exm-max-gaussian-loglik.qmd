@@ -1,7 +1,9 @@
 ::: {#exm-max-gaussian-loglik}
 #### Maximized log-likelihood of the larger glucose model
 
-Take the larger of the two [nested models for fasting glucose](r-squared-nested-models.qmd#exm-hers-nested-models) in HERS:
+Take the larger of the two [nested models for fasting glucose](r-squared-nested-models.qmd#exm-hers-nested-models) in HERS.
+Fit both models to the participants with all four variables measured,
+whom the last line of code counts:
 
 ```{r}
 #| label: hers-nested-fits-likelihood
