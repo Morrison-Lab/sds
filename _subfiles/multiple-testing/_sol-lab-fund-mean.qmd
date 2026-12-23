@@ -1,0 +1,30 @@
+::: {#sol-lab-fund-mean}
+
+::: {.panel-tabset group="language"}
+
+### Python
+
+```{python}
+#| code-fold: show
+from ISLP import load_data
+
+fund = load_data("Fund")
+fund_mean = fund["Manager1"].mean().item()
+round(fund_mean, 2)
+```
+
+### R
+
+```{r}
+#| code-fold: show
+fund <- ISLR2::Fund
+fund_mean <- mean(fund$Manager1)
+fund_mean
+```
+
+:::
+
+Over `{r} nrow(fund)` months,
+`Manager1` has a [mean](exploratory-descriptive.qmd#def-sample-mean) excess return of `{r} round(fund_mean, 2)`.
+
+:::

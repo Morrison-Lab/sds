@@ -1,0 +1,19 @@
+::: {#exr-lab-fund-all}
+
+#### Lab: test every manager
+
+Use the [`Fund` data](#dat-fund).
+
+For how many managers does the [test](basic-statistical-methods.qmd#def-one-sample-t-test) of @sol-lab-fund-ttest
+give a [p-value](inference.qmd#def-p-value) of at most $0.05$?
+
+::: {.callout-tip}
+
+#### Hint
+
+In Python, the `ttest_1samp()` function of the [`scipy.stats` module](https://morrison-lab.github.io/lds/chapters/programming-primer-functions-libraries.html#exm-prog-scipy) [tests](basic-statistical-methods.qmd#def-one-sample-t-test) every [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) of a table at once,
+while in R you can [apply the test to each column](https://morrison-lab.github.io/lds/chapters/programming-primer-data-frames-plots.html#exm-prog-tidyverse-more).
+
+:::
+
+:::

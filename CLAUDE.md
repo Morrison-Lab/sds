@@ -162,6 +162,11 @@ mcs -> mds -> lads -> vcods -> pds -> sds -+-> lds  (prediction-focused statisti
   (prediction, model validation and classification):
   until each move finishes, those pages link to the lds definitions that replaced their copies,
   as Ezra chose on 2026-12-13 ("Merge into lds pages").
+  A lab exercise's Hint may also link the lds programming primer for the code it needs,
+  since every lab hint links the primer and sds has none of its own
+  (Ezra, 2026-12-22, on [sds#763](https://github.com/Morrison-Lab/sds/pull/763)).
+  repo-only: he answered "Keep the lab hints' links to the lds programming primer in sds?"
+  with "Keep primer links, note exception".
 
 ## Relationship to rme
 

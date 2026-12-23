@@ -1,0 +1,39 @@
+::: {#sol-lab-fund-all}
+
+This solution continues @sol-lab-fund-ttest.
+
+::: {.panel-tabset group="language"}
+
+### Python
+
+```{python}
+#| code-fold: show
+fund_all = stats.ttest_1samp(fund, 0)
+fund_ps = fund_all.pvalue
+fund_ps_below = fund_ps <= 0.05
+fund_ps_below.sum().item()
+```
+
+### R
+
+```{r}
+#| code-fold: show
+fund_pvalues <- map_dbl(fund, \(x) t.test(x)$p.value)
+sum(fund_pvalues <= 0.05)
+```
+
+:::
+
+```{r}
+#| include: false
+fund_rejected <- sum(fund_pvalues <= 0.05)
+fund_expected <- 0.05 * length(fund_pvalues)
+```
+
+The [test](basic-statistical-methods.qmd#def-one-sample-t-test) rejects for `{r} fund_rejected` of the `{r} length(fund_pvalues)` managers.
+If no manager had any skill,
+each test would reject $5\%$ of the time,
+so about `{r} fund_expected` managers would be rejected by chance alone.
+This $5\%$ figure is why a count of rejected managers at level $0.05$ cannot by itself identify skilled managers.
+
+:::

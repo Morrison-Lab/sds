@@ -1,0 +1,22 @@
+::: {#exr-lab-fund-holm}
+
+#### Lab: Holm's method on five managers
+
+The first five managers' [p-values](inference.qmd#def-p-value) are among those of @sol-lab-fund-all.
+Treat these five p-values as the whole family of [tests](basic-statistical-methods.qmd#def-one-sample-t-test).
+
+With the [family-wise error rate](multiple-testing.qmd#def-fwer) held at $0.05$,
+how many more of these five managers does [Holm's method](multiple-testing.qmd#def-holm) reject
+than the [Bonferroni correction](multiple-testing.qmd#def-bonferroni)?
+
+::: {.callout-tip}
+
+#### Hint
+
+In Python, call `multipletests()` from `statsmodels.stats.multitest` with `method="bonferroni"` or `method="holm"`,
+and take the corrected [p-values](inference.qmd#def-p-value) it returns second.
+In R, call `p.adjust()` with the same method names.
+
+:::
+
+:::

@@ -1,0 +1,19 @@
+::: {#exr-lab-fund-bh}
+
+#### Lab: the Benjamini--Hochberg procedure
+
+Use the [p-values](inference.qmd#def-p-value) of @sol-lab-fund-all.
+
+How many managers does the [Benjamini--Hochberg procedure](multiple-testing.qmd#def-bh) reject
+when it holds the [false discovery rate](multiple-testing.qmd#def-fdr) at $0.1$?
+
+::: {.callout-tip}
+
+#### Hint
+
+In Python, `scipy.stats.false_discovery_control()` adjusts [p-values](inference.qmd#def-p-value) by the [Benjamini--Hochberg procedure](multiple-testing.qmd#def-bh),
+while R's `p.adjust()` takes the method `"BH"`.
+
+:::
+
+:::

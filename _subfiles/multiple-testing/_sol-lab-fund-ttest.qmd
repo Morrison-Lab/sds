@@ -1,0 +1,33 @@
+::: {#sol-lab-fund-ttest}
+
+This solution continues @sol-lab-fund-histogram.
+
+::: {.panel-tabset group="language"}
+
+### Python
+
+```{python}
+#| code-fold: show
+from scipy import stats
+
+fund_test = stats.ttest_1samp(fund["Manager1"], 0)
+fund_p = float(fund_test.pvalue)
+round(fund_p, 4)
+```
+
+### R
+
+```{r}
+#| code-fold: show
+fund_test <- t.test(fund$Manager1)
+fund_p <- fund_test$p.value
+round(fund_p, 4)
+```
+
+:::
+
+The [p-value](inference.qmd#def-p-value) is `{r} round(fund_p, 4)`.
+At [significance level](inference.qmd#def-significance-level) $0.05$,
+the [test](basic-statistical-methods.qmd#def-one-sample-t-test) `{r} if (fund_p <= 0.05) "rejects" else "does not reject"` the [null hypothesis](inference.qmd#def-null-hypothesis) for this one manager.
+
+:::

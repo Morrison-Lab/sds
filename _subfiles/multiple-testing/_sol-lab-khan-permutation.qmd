@@ -1,0 +1,74 @@
+::: {#sol-lab-khan-permutation}
+
+::: {.panel-tabset group="language"}
+
+### Python
+
+```{python}
+#| code-fold: show
+#| code-summary: "Code: run the permutation test for one gene"
+import numpy as np
+from scipy import stats
+from ISLP import load_data
+
+khan = load_data("Khan")
+khan_x = khan["xtrain"].to_numpy()
+khan_y = np.asarray(khan["ytrain"]).ravel()
+khan_a = khan_x[khan_y == 2, 10]
+khan_b = khan_x[khan_y == 4, 10]
+khan_t = stats.ttest_ind(khan_a, khan_b, equal_var=False)
+khan_perm = stats.permutation_test(
+    (khan_a, khan_b),
+    lambda u, v: stats.ttest_ind(u, v, equal_var=False).statistic,
+    n_resamples=10000,
+    rng=1,
+)
+float(khan_t.statistic), float(khan_t.pvalue), float(khan_perm.pvalue)
+```
+
+### R
+
+```{r}
+#| code-fold: show
+#| code-summary: "Code: run the permutation test for one gene"
+set.seed(1)
+khan <- ISLR2::Khan
+khan_keep <- khan$ytrain %in% c(2, 4)
+khan_type <- khan$ytrain[khan_keep]
+khan_order <- c("2", "4")
+khan_factor <- factor(khan_type)
+khan_gene <- tibble(
+  activity = khan$xtrain[khan_keep, 11],
+  type = khan_factor
+)
+khan_spec <- khan_gene |>
+  specify(activity ~ type)
+khan_t <- khan_spec |>
+  calculate(stat = "t", order = khan_order)
+khan_null <- khan_spec |>
+  hypothesize(null = "independence") |>
+  generate(reps = 10000, type = "permute") |>
+  calculate(stat = "t", order = khan_order)
+khan_perm_p <- khan_null |>
+  get_p_value(obs_stat = khan_t, direction = "two-sided")
+khan_t_test <- t.test(activity ~ type, data = khan_gene)
+c(khan_t$stat, khan_t_test$p.value, khan_perm_p$p_value)
+```
+
+:::
+
+The t-[statistic](sufficiency.qmd#def-statistic) is `{r} round(khan_t$stat, 2)`,
+with [p-value](inference.qmd#def-p-value) `{r} round(khan_t_test$p.value, 3)`.
+The [permutation p-value](permutation-tests.qmd#def-permutation-p-value) is `{r} round(khan_perm_p$p_value, 3)`,
+close to the [t-test](basic-statistical-methods.qmd#def-two-sample-t-test)'s.
+Shuffling the tumor types shows
+how the t-statistic varies
+when the two types do not differ in activity.
+Here that shuffled variation is close to
+the t curve that the t-test assumes,
+so the two p-values agree.
+The permutation approach does not rely on that assumption,
+so it also serves
+when the t curve fits poorly.
+
+:::

@@ -1,0 +1,18 @@
+::: {#exr-lab-fund-histogram}
+
+#### Lab: a histogram of the managers' mean returns
+
+Use the [`Fund` data](#dat-fund).
+
+Draw a [histogram](exploratory-descriptive.qmd#def-histogram) of the [sample mean](exploratory-descriptive.qmd#def-sample-mean) excess return of each of the managers.
+
+::: {.callout-tip}
+
+#### Hint
+
+[Summarize each column of the table](https://morrison-lab.github.io/lds/chapters/programming-primer-data-frames-plots.html#exm-prog-pandas) to get one value per manager,
+then [draw a histogram](https://morrison-lab.github.io/lds/chapters/programming-primer-data-frames-plots.html#exm-prog-plots) of those values.
+
+:::
+
+:::

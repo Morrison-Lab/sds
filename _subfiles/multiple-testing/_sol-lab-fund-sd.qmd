@@ -1,0 +1,27 @@
+::: {#sol-lab-fund-sd}
+
+This solution continues @sol-lab-fund-mean.
+
+::: {.panel-tabset group="language"}
+
+### Python
+
+```{python}
+#| code-fold: show
+fund_sd = fund["Manager1"].std().item()
+round(fund_sd, 2)
+```
+
+### R
+
+```{r}
+#| code-fold: show
+fund_sd <- sd(fund$Manager1)
+fund_sd
+```
+
+:::
+
+`Manager1`'s excess returns have a [standard deviation](exploratory-descriptive.qmd#def-sample-sd) of `{r} round(fund_sd, 2)`.
+
+:::

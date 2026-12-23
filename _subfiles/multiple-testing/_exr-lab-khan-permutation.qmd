@@ -1,0 +1,22 @@
+::: {#exr-lab-khan-permutation}
+
+#### Lab: a permutation test for one gene
+
+Activity levels of $2308$ genes in tissue [samples](exploratory-descriptive.qmd#def-sample) from children with four types of small round blue cell tumors make up the `Khan` [data](model-validation.qmd#def-data-set) [@james2023introduction, Section 13.6].
+The measurements come from the study of @khan2001classification.
+They ship in the R package [`ISLR2`](https://CRAN.R-project.org/package=ISLR2) [@james2022islr2] and in the Python package [`ISLP`](https://pypi.org/project/ISLP/) [@hastie2026islp].
+The t-[statistic](sufficiency.qmd#def-statistic) of [Welch's two-sample t-test](basic-statistical-methods.qmd#def-two-sample-t-test) compares the eleventh gene's activity between tumor types $2$ and $4$ in `xtrain`.
+
+Find a [permutation p-value](permutation-tests.qmd#def-permutation-p-value) for it from $10{,}000$ shuffles of the tumor types.
+
+::: {.callout-tip}
+
+#### Hint
+
+In Python, call `scipy.stats.permutation_test()` with the two sets of values and a function that returns the t-statistic.
+In R, the `infer` package in tidymodels shuffles the tumor types:
+use `specify()`, `hypothesize()`, `generate()`, and `calculate()`, then `get_p_value()`.
+
+:::
+
+:::

@@ -23,10 +23,12 @@ Imports:
     broom,
     coda,
     dplyr,
+    flextable,
     ggplot2,
     gtsummary,
     haven,
     insight,
+    ISLR2,
     knitr,
     MASS,
     parameters,
@@ -41,6 +43,7 @@ Imports:
     scales,
     SyncRNG,
     tibble,
-    tidymodels
+    tidymodels,
+    tidyr
 Remotes: 
     d-morrison/rmb

@@ -1,0 +1,31 @@
+::: {#sol-lab-fund-bh}
+
+This solution continues @sol-lab-fund-holm.
+
+::: {.panel-tabset group="language"}
+
+### Python
+
+```{python}
+#| code-fold: show
+fund_bh = stats.false_discovery_control(fund_ps)
+fund_bh_below = fund_bh <= 0.1
+fund_bh_below.sum().item()
+```
+
+### R
+
+```{r}
+#| code-fold: show
+fund_bh <- p.adjust(fund_pvalues, method = "BH")
+sum(fund_bh <= 0.1)
+```
+
+:::
+
+The method rejects `{r} sum(fund_bh <= 0.1)` managers,
+more than the correction of @sol-lab-fund-bonferroni does,
+because holding the [false discovery rate](multiple-testing.qmd#def-fdr) at $0.1$
+is a weaker aim than holding the [family-wise error rate](multiple-testing.qmd#def-fwer) at $0.05$.
+
+:::

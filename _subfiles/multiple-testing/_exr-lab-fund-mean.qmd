@@ -1,0 +1,18 @@
+::: {#exr-lab-fund-mean}
+
+#### Lab: the first manager's mean return
+
+Use the [`Fund` data](#dat-fund).
+
+What is the [sample mean](exploratory-descriptive.qmd#def-sample-mean) of the excess returns of `Manager1`?
+
+::: {.callout-tip}
+
+#### Hint
+
+[Load the data](https://morrison-lab.github.io/lds/chapters/programming-primer-data-frames-plots.html#exm-prog-pandas) into a table,
+then apply a summary function to one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column).
+
+:::
+
+:::
