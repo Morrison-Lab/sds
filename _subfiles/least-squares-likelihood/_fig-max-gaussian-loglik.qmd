@@ -21,7 +21,7 @@ variance_curve |>
   ggplot2::geom_vline(xintercept = mean_square, linetype = "dashed")
 ```
 
-[Log-likelihood](intro-MLEs.qmd#def-loglik) of the larger glucose model against the error [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance),
+[Log-likelihood](intro-MLEs.qmd#def-loglik) of the larger glucose model against the error [variance](@pds:def-variance),
 with the mean parameters at their [least squares](correlation-regression.qmd#def-ols) [estimates](estimation.qmd#def-estimate).
 The dashed line marks the [residual sum of squares](correlation-regression.qmd#def-rss) divided by the number of participants.
 

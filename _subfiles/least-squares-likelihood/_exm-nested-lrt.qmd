@@ -19,9 +19,9 @@ lr_p_value <- pchisq(lr_stat, df = 2, lower.tail = FALSE)
 lr_p_value
 ```
 
-The models differ by two [coefficients](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter),
+The models differ by two [coefficients](@lads:def-lincom-coefficient),
 so [Wilks's theorem](intro-MLEs.qmd#thm-wilks) gives the [statistic](sufficiency.qmd#def-statistic),
-for large $\nobs$, approximately the $\dchisq_{2}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) under the [null hypothesis](inference.qmd#def-null-hypothesis) that both are $0$.
+for large $\nobs$, approximately the $\dchisq_{2}$ [distribution](@pds:def-distribution) under the [null hypothesis](inference.qmd#def-null-hypothesis) that both are $0$.
 @fig-nested-lrt shades the [p-value](inference.qmd#def-p-value), `r signif(lr_p_value, 2)`, as an area under that distribution's curve.
 
 {{< include sds/_subfiles/least-squares-likelihood/_fig-nested-lrt.qmd >}}

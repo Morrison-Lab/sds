@@ -1,7 +1,7 @@
 ::: {#exr-nested-lrt}
 #### Likelihood ratio statistic of two small nested fits
 
-Two [nested linear regression models](r-squared-nested-models.qmd#def-nested-regression-models) have [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) errors,
+Two [nested linear regression models](r-squared-nested-models.qmd#def-nested-regression-models) have [Gaussian](@pds:def-normal) errors,
 and both use the same $\nobs = 20$ [observations](exploratory-descriptive.qmd#def-observation).
 [Ordinary least squares](correlation-regression.qmd#def-ols) leaves the [residual sum of squares](correlation-regression.qmd#def-rss) $\RSS_0 = 30$ in the smaller model
 and $\RSS_1 = 20$ in the larger one.
@@ -15,7 +15,7 @@ What is the [likelihood ratio statistic](intro-MLEs.qmd#def-lrt-stat) of the [nu
 The [likelihood ratio statistic](intro-MLEs.qmd#def-lrt-stat) is twice the difference of the two maximized [log-likelihood](intro-MLEs.qmd#def-loglik) values,
 which @thm-max-gaussian-loglik gives.
 Let $\hthml$ and $\hparam_0$ be the [maximum likelihood estimates](intro-MLEs.qmd#def-mle) of the parameters of the larger and the smaller model.
-The smaller model's log-likelihood is largest at the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [estimate](estimation.qmd#def-estimate) $\evarpar_0 = 30 / 20 = 1.5$,
+The smaller model's log-likelihood is largest at the [variance](@pds:def-variance) [estimate](estimation.qmd#def-estimate) $\evarpar_0 = 30 / 20 = 1.5$,
 and that of the [larger model](r-squared-nested-models.qmd#def-nested-regression-models) is largest at $\evarpar_1 = 20 / 20 = 1$.
 With $\nobs / 2 = 10$, factor $-10$ out of @eq-max-gaussian-loglik for each model:
 

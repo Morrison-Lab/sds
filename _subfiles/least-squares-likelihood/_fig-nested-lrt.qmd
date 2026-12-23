@@ -29,7 +29,7 @@ chisq_curve |>
   ggplot2::geom_vline(xintercept = lr_stat, linetype = "dashed")
 ```
 
-Approximate [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [likelihood ratio statistic](intro-MLEs.qmd#def-lrt-stat) under the [null hypothesis](inference.qmd#def-null-hypothesis), $\dchisq_{2}$.
+Approximate [distribution](@pds:def-distribution) of the [likelihood ratio statistic](intro-MLEs.qmd#def-lrt-stat) under the [null hypothesis](inference.qmd#def-null-hypothesis), $\dchisq_{2}$.
 The dashed line marks the [statistic](sufficiency.qmd#def-statistic) of the two glucose models,
 and the shaded area to its right is the [p-value](inference.qmd#def-p-value).
 
