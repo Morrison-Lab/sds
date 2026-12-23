@@ -21,7 +21,7 @@ loglik_curve |>
   ggplot2::geom_vline(xintercept = n_low / n_births, linetype = "dashed")
 ```
 
-[Log-likelihood](intro-MLEs.qmd#def-loglik) of the `birthwt` [data](model-validation.qmd#def-data-set) against the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a low birth weight. <!-- check-forward-crossrefs: allow: a source line naming the data, not a prerequisite -->
+[Log-likelihood](intro-MLEs.qmd#def-loglik) of the `birthwt` [data](model-validation.qmd#def-data-set) against the [probability](@pds:def-probability) of a low birth weight. <!-- check-forward-crossrefs: allow: a source line naming the data, not a prerequisite -->
 The dashed line marks the [sample mean](exploratory-descriptive.qmd#def-sample-mean).
 
 :::

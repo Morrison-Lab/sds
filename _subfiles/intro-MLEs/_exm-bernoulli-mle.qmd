@@ -2,9 +2,9 @@
 #### Maximum likelihood estimate of the proportion of low birth weights
 
 The `birthwt` [data](model-validation.qmd#def-data-set) hold births at Baystate Medical Center in Springfield, Massachusetts [@hosmer1989applied]. <!-- check-forward-crossrefs: allow: a source line naming the data, not a prerequisite -->
-Model the births as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt)
-[Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) variables,
-each with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\prob$ of a weight below 2.5 kg:
+Model the births as [independent](@pds:def-indpt)
+[Bernoulli](@pds:def-bernoulli) variables,
+each with [probability](@pds:def-probability) $\prob$ of a weight below 2.5 kg:
 
 ```{r}
 #| label: birthwt-low-counts
