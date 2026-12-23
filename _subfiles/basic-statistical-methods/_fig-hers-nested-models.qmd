@@ -2,7 +2,11 @@
 
 ```{r}
 #| label: hers-nested-models-lines
-#| fig-alt: "Three rising lines of mean glucose against BMI, close together. In the larger model, the line for participants who exercise runs about 3 mg/dL below the parallel line for those who do not. The line of the smaller model is slightly steeper and starts between them."
+#| fig-alt: >-
+#|   Three rising lines of mean glucose against BMI, close together. In the
+#|   larger model, the line for participants who exercise runs about 3 mg/dL
+#|   below the parallel line for those who do not. The line of the smaller
+#|   model is slightly steeper and starts between them.
 mean_age <- mean(hers_nested$age)
 nested_grid <- tidyr::expand_grid(
   BMI = 15:50,

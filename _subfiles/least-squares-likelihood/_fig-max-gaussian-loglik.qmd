@@ -2,7 +2,10 @@
 
 ```{r}
 #| label: max-loglik-curve
-#| fig-alt: "A curve of the log-likelihood against the variance. It climbs steeply, peaks where a dashed vertical line marks the residual sum of squares divided by the number of participants, and then falls more slowly."
+#| fig-alt: >-
+#|   A curve of the log-likelihood against the variance. It climbs steeply,
+#|   peaks where a dashed vertical line marks the residual sum of squares
+#|   divided by the number of participants, and then falls more slowly.
 #| fig-height: 3
 variance_curve <- dplyr::tibble(
   `Error variance, (mg/dL)^2` = seq(0.7, 1.5, by = 0.005) * mean_square,

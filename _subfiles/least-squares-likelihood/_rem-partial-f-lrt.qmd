@@ -2,8 +2,8 @@
 #### The partial F-test and the likelihood ratio test agree in large samples
 
 Let the [larger model](r-squared-nested-models.qmd#def-nested-regression-models) of @thm-nested-lrt
-have $\ninputvars$ [features](model-validation.qmd#def-feature),
-and let the smaller one drop $\df$ of their [coefficients](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter).
+have $\ninputvars$ [coefficients](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) besides the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term),
+and let the smaller one drop $\df$ of them.
 For large $\nobs$ under the [null hypothesis](inference.qmd#def-null-hypothesis) that the smaller model is correct,
 the relative drop $(\RSS_0 - \RSS_1) / \RSS_1$ is near $0$,
 where the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of one plus a small number is close to that number.

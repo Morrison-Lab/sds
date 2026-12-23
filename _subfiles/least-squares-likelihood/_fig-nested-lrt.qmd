@@ -2,7 +2,11 @@
 
 ```{r}
 #| label: nested-lrt-density
-#| fig-alt: "The density of the chi-squared distribution with 2 degrees of freedom falls steadily from one half at 0. A dashed vertical line marks the observed statistic, and the area under the curve to its right is shaded."
+#| fig-alt: >-
+#|   The density of the chi-squared distribution with 2 degrees of freedom
+#|   falls steadily from one half at 0. A dashed vertical line marks the
+#|   observed statistic, and the area under the curve to its right is
+#|   shaded.
 #| fig-height: 3
 chisq_curve <- dplyr::tibble(
   `Likelihood ratio statistic` = seq(0, 15, by = 0.05),
