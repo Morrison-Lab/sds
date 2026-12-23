@@ -16,5 +16,8 @@ The fitted odds of recovery in the treatment group are $`r round(wf_group_or_hat
 with interval $(`r round(wf_group_or[1], 2)`, `r round(wf_group_or[2], 1)`)$.
 The interval runs from a strong harm to a large benefit.
 Its width shows how little information six observations carry about the slope.
+@fig-logistic-odds-interval draws it.
+
+{{< include sds/_subfiles/logistic-inference/_fig-logistic-odds-interval.qmd >}}
 
 :::

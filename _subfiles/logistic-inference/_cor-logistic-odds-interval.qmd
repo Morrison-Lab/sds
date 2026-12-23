@@ -1,11 +1,34 @@
 ::: {#cor-logistic-odds-interval}
 
-#### Interval for the odds factor of a logistic coefficient
+#### Exponentiating an interval for a logistic coefficient gives an interval for its odds multiplier
 
-If $\paren{L, U}$ is a confidence interval for $\coef{j}$ from @cor-logistic-wald, then $\paren{e^{L}, e^{U}}$ is a confidence interval with the same level for $e^{\coef{j}}$, the factor by which a one-unit increase in $\predvar_j$, holding the other predictors fixed, multiplies the odds of $\outvar = 1$.
+Let $\paren{\cilo, \ciup}$ be the [Wald confidence interval](intro-MLEs.qmd#def-wald-ci) with level $1 - \siglevel$ for a coefficient $\coef{j}$ other than the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\coef{0}$,
+from @cor-logistic-wald.
+The [odds multiplier](#def-odds-multiplier) of a one-unit increase in $\predvar_j$
+that holds the other [predictors](https://morrison-lab.github.io/pds/loss-risk.html#def-input) fixed is $\e{\coef{j}}$.
+The [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $\paren{\e{\cilo}, \e{\ciup}}$ between the [exponentials](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function)
+of the [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval)
+is a [confidence interval](inference.qmd#def-confidence-interval) for this multiplier with the same level:
+
+$$
+\Prf{\e{\coef{j}} \in \paren{\e{\cilo}, \e{\ciup}}} = \Prf{\coef{j} \in \paren{\cilo, \ciup}}.
+$$ {#eq-logistic-odds-interval}
 
 :::
 
 ::: proof
-The exponential function is increasing, so $L \le \coef{j} \le U$ holds exactly when $e^{L} \le e^{\coef{j}} \le e^{U}$.
+
+Increasing $\predvar_j$ by one unit with the other [predictors](https://morrison-lab.github.io/pds/loss-risk.html#def-input) fixed
+is a change $\diffvpredvar$ in the predictor [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector)
+whose entry for $\predvar_j$ is $1$
+and whose other entries are $0$.
+Its [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) with $\vcoef$ is $\coef{j}$,
+so its [odds multiplier](#def-odds-multiplier) is $\e{\coef{j}}$.
+
+The [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) is strictly increasing,
+so it keeps the order of $\cilo$, $\coef{j}$, and $\ciup$.
+So $\coef{j}$ is in the first [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) exactly when $\e{\coef{j}}$ is in the second.
+The two [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) are the same,
+so they have the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+
 :::

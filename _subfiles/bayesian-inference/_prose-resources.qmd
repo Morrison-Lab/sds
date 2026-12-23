@@ -31,6 +31,8 @@ The following resources cover Bayesian inference in more depth.
 ### Books
 
 - @rossbayes, a free online textbook
+- @hoff2009first,
+  a first course with R code
 - @aragon2018population, on population health thinking with Bayesian networks
 - @statrethink2e,
   which [ECL 234](https://catalog.ucdavis.edu/search/?q=ECL+234) uses;
