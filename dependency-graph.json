@@ -111,6 +111,10 @@
     {
      "page": "multiple-testing",
      "title": "Multiple Testing"
+    },
+    {
+     "page": "multiple-testing-lab",
+     "title": "Multiple Testing Lab"
     }
    ]
   },

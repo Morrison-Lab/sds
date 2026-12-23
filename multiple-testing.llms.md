@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 09:21:23 (PST)
+Last modified: 2026-12-22 19:45:28 (PST)
 
 A [p-value](inference.llms.md#def-p-value) answers a question about one hypothesis. Many studies ask the question many times: a gene expression study tests every gene for a difference between two tumor types, and a screening study tests every candidate drug. Each test that uses the usual [significance level](inference.llms.md#def-significance-level) has a small chance of flagging a null hypothesis that is true, and those chances add up over thousands of tests [\[1\]](#ref-wikipedia_multiple_comparisons_problem).
 
@@ -919,7 +919,7 @@ table(tumor_class = khan_pair$tumor_class)
 
 # 8 Further reading
 
-- Chapter 13 of James et al. [\[4\]](#ref-james2021islr2e) covers the same procedures, with labs.
+- Chapter 13 of James et al. [\[4\]](#ref-james2021islr2e) covers the same procedures, with labs. The [multiple testing lab](multiple-testing-lab.llms.md) works the book’s Chapter 13 lab in Python and in R.
 - Chapter 15 of Efron and Hastie [\[14\]](#ref-efron2016computer) treats large-scale testing and the false discovery rate.
 - Andrew Lin’s [notes on Stanford STATS 300C](https://web.stanford.edu/~lindrew/stats300C.pdf) (Emmanuel Candès, Spring 2025) are student-written and cover global testing, the false discovery rate, e-values and conformal inference.
 - Will Fithian’s [Stat 212A, *Topics in Selective Inference*](https://www.stat.berkeley.edu/~wfithian/courses/stat212a/) (UC Berkeley, Fall 2015) has a syllabus, references and homework with solutions on inference after selection, including multiple testing.
