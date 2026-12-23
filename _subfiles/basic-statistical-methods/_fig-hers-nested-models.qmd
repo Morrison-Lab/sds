@@ -8,10 +8,11 @@
 #|   below the parallel line for those who do not. The line of the smaller
 #|   model is slightly steeper and starts between them.
 mean_age <- mean(hers_nested$age)
+exercise_levels <- c("no", "yes")
 nested_grid <- tidyr::expand_grid(
   BMI = 15:50,
   age = mean_age,
-  exercise = c("no", "yes")
+  exercise = exercise_levels
 )
 nested_lines <- nested_grid |>
   dplyr::mutate(
@@ -19,9 +20,9 @@ nested_lines <- nested_grid |>
     smaller = predict(fit_smaller, newdata = nested_grid)
   ) |>
   tidyr::pivot_longer(
-    c(larger, smaller),
+    larger:smaller,
     names_to = "model",
-    values_to = "mean_glucose"
+    values_to = "Mean glucose (mg/dL)"
   ) |>
   dplyr::mutate(
     Model = dplyr::case_when(
@@ -29,15 +30,18 @@ nested_lines <- nested_grid |>
       exercise == "yes" ~ "larger, exercises",
       .default = "larger, does not exercise"
     )
-  )
+  ) |>
+  dplyr::rename(`Body mass index (kg/m^2)` = BMI)
 
 nested_lines |>
   ggplot2::ggplot() +
   ggplot2::aes(
-    x = BMI, y = mean_glucose, color = Model, linetype = Model
+    x = `Body mass index (kg/m^2)`,
+    y = `Mean glucose (mg/dL)`,
+    color = Model,
+    linetype = Model
   ) +
   ggplot2::geom_line() +
-  ggplot2::labs(x = "Body mass index (kg/m^2)", y = "Mean glucose (mg/dL)") +
   ggplot2::theme(legend.position = "bottom")
 ```
 

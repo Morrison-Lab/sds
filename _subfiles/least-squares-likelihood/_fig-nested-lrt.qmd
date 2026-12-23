@@ -8,10 +8,11 @@
 #|   observed statistic, and the area under the curve to its right is
 #|   shaded.
 #| fig-height: 3
+statistic_grid <- seq(0, 15, by = 0.05)
+density_grid <- dchisq(statistic_grid, df = 2)
 chisq_curve <- dplyr::tibble(
-  `Likelihood ratio statistic` = seq(0, 15, by = 0.05),
-  `Density under the null hypothesis` =
-    dchisq(`Likelihood ratio statistic`, df = 2)
+  `Likelihood ratio statistic` = statistic_grid,
+  `Density under the null hypothesis` = density_grid
 )
 upper_tail <- chisq_curve |>
   dplyr::filter(`Likelihood ratio statistic` >= lr_stat)
