@@ -1,0 +1,30 @@
+::: {#sol-chi-square-sum-integral}
+
+Both variables are positive with [probability](@pds:def-probability) one,
+so the [sum](@mds:def-summation) is at most $\rvar$ when $\Chisqvar_1$ is between $0$ and $\rvar$
+and $\Chisqvar_2$ is between $0$ and $\rvar - \Chisqvar_1$:
+
+$$
+\ba
+\Prf{\Chisqvar_1 + \Chisqvar_2 \le \rvar}
+&= \int_{0}^{\rvar} \int_{0}^{\rvar - \chisqvar_1} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \diffl\chisqvar_2 \, \diffl\chisqvar_1
+&& \text{(independence)} \\
+&= \int_{0}^{\rvar} \int_{\chisqvar_1}^{\rvar} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \intvar - \chisqvar_1} \, \diffl\intvar \, \diffl\chisqvar_1
+&& \text{(substitute } \chisqvar_2 = \intvar - \chisqvar_1 \text{, } \diffl\chisqvar_2 = \diffl\intvar \text{)} \\
+&= \int_{0}^{\rvar} \int_{0}^{\intvar} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \intvar - \chisqvar_1} \, \diffl\chisqvar_1 \, \diffl\intvar
+&& \text{(change the order of integration)}
+\ea
+$$ {#eq-chi-square-sum-cdf}
+
+The first step uses the [product of the two densities as the joint density](@pds:thm-indpt-density).
+The last step is [Tonelli's theorem](@mds:thm-tonelli-measure).
+The last line is an [integral](@mds:def-integral) over $\intvar$ from $0$ to $\rvar$,
+and its [integrand](@mds:def-integrand) is never negative,
+so that integrand is a [density](@pds:def-pdf) of the sum.
+At $\intvar = \rvar$, it is:
+
+$$
+\pf{\Chisqvar_1 + \Chisqvar_2 = \rvar} = \int_{0}^{\rvar} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \rvar - \chisqvar_1} \, \diffl\chisqvar_1
+$$ {#eq-chi-square-sum-density}
+
+:::

@@ -1,0 +1,10 @@
+::: {#exr-t-ratio-integral}
+#### Density of a standard Gaussian over the root of a chi-square
+
+Let $\Stdgauss$ have the [standard Gaussian distribution](@pds:def-std-normal),
+let $\Chisqvar$ have the [chi-square distribution](#def-chi-square-dist) with $1$ degree of freedom, <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+and let $\Stdgauss$ and $\Chisqvar$ be [independent](@pds:def-indpt).
+
+Express the [density](@pds:def-pdf) of $\Rvar = \Stdgauss / \sqrt{\Chisqvar}$ at $\rvar$
+as an [integral](@mds:def-integral) over the values $\chisqvar$ of $\Chisqvar$.
+:::

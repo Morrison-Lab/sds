@@ -1,0 +1,31 @@
+::: {#sol-t-ratio-integral}
+
+$\Chisqvar$ is positive with [probability](@pds:def-probability) one,
+so $\Rvar \le \rvar$ when $\Stdgauss \le \rvar \sqrt{\Chisqvar}$:
+
+$$
+\ba
+\Prf{\Rvar \le \rvar}
+&= \Prf{\Stdgauss \le \rvar \sqrt{\Chisqvar}}
+&& \text{(multiply by } \sqrt{\Chisqvar} > 0 \text{)} \\
+&= \int_{0}^{\infty} \int_{-\infty}^{\rvar \sqrt{\chisqvar}} \pf{\Stdgauss = \stdgauss} \, \pf{\Chisqvar = \chisqvar} \, \diffl\stdgauss \, \diffl\chisqvar
+&& \text{(independence)} \\
+&= \int_{0}^{\infty} \int_{-\infty}^{\rvar} \pf{\Stdgauss = \intvar \sqrt{\chisqvar}} \, \pf{\Chisqvar = \chisqvar} \, \sqrt{\chisqvar} \, \diffl\intvar \, \diffl\chisqvar
+&& \text{(substitute } \stdgauss = \intvar \sqrt{\chisqvar} \text{, } \diffl\stdgauss = \sqrt{\chisqvar} \, \diffl\intvar \text{)} \\
+&= \int_{-\infty}^{\rvar} \int_{0}^{\infty} \pf{\Stdgauss = \intvar \sqrt{\chisqvar}} \, \pf{\Chisqvar = \chisqvar} \, \sqrt{\chisqvar} \, \diffl\chisqvar \, \diffl\intvar
+&& \text{(change the order of integration)}
+\ea
+$$ {#eq-t-ratio-one-cdf}
+
+The second step uses the [product of the two densities as the joint density](@pds:thm-indpt-density).
+The last step is [Tonelli's theorem](@mds:thm-tonelli-measure).
+The last line is an [integral](@mds:def-integral) over $\intvar$ up to $\rvar$,
+and its [integrand](@mds:def-integrand) is never negative,
+so that integrand is a [density](@pds:def-pdf) of $\Rvar$.
+At $\intvar = \rvar$, it is:
+
+$$
+\pf{\Rvar = \rvar} = \int_{0}^{\infty} \pf{\Stdgauss = \rvar \sqrt{\chisqvar}} \, \pf{\Chisqvar = \chisqvar} \, \sqrt{\chisqvar} \, \diffl\chisqvar
+$$ {#eq-t-ratio-one-density}
+
+:::

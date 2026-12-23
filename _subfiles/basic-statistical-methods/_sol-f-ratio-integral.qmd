@@ -1,0 +1,31 @@
+::: {#sol-f-ratio-integral}
+
+$\Chisqvar_2$ is positive with [probability](@pds:def-probability) one,
+so $\Rvar \le \rvar$ when $\Chisqvar_1 \le \rvar \Chisqvar_2$:
+
+$$
+\ba
+\Prf{\Rvar \le \rvar}
+&= \Prf{\Chisqvar_1 \le \rvar \Chisqvar_2}
+&& \text{(multiply by } \Chisqvar_2 > 0 \text{)} \\
+&= \int_{0}^{\infty} \int_{0}^{\rvar \chisqvar_2} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \diffl\chisqvar_1 \, \diffl\chisqvar_2
+&& \text{(independence)} \\
+&= \int_{0}^{\infty} \int_{0}^{\rvar} \pf{\Chisqvar_1 = \intvar \chisqvar_2} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \chisqvar_2 \, \diffl\intvar \, \diffl\chisqvar_2
+&& \text{(substitute } \chisqvar_1 = \intvar \chisqvar_2 \text{, } \diffl\chisqvar_1 = \chisqvar_2 \, \diffl\intvar \text{)} \\
+&= \int_{0}^{\rvar} \int_{0}^{\infty} \pf{\Chisqvar_1 = \intvar \chisqvar_2} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \chisqvar_2 \, \diffl\chisqvar_2 \, \diffl\intvar
+&& \text{(change the order of integration)}
+\ea
+$$ {#eq-f-ratio-two-cdf}
+
+The second step uses the [product of the two densities as the joint density](@pds:thm-indpt-density).
+The last step is [Tonelli's theorem](@mds:thm-tonelli-measure).
+The last line is an [integral](@mds:def-integral) over $\intvar$ from $0$ to $\rvar$,
+and its [integrand](@mds:def-integrand) is never negative,
+so that integrand is a [density](@pds:def-pdf) of $\Rvar$.
+At $\intvar = \rvar$, it is:
+
+$$
+\pf{\Rvar = \rvar} = \int_{0}^{\infty} \pf{\Chisqvar_1 = \rvar \chisqvar_2} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \chisqvar_2 \, \diffl\chisqvar_2
+$$ {#eq-f-ratio-two-density}
+
+:::

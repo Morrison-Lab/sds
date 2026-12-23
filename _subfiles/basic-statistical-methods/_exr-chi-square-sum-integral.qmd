@@ -1,0 +1,9 @@
+::: {#exr-chi-square-sum-integral}
+#### Density of a sum of two independent chi-square variables
+
+Let $\Chisqvar_1$ and $\Chisqvar_2$ be [independent](@pds:def-indpt),
+and let each have a [chi-square distribution](#def-chi-square-dist).
+
+Express the [density](@pds:def-pdf) of $\Chisqvar_1 + \Chisqvar_2$ at $\rvar > 0$
+as an [integral](@mds:def-integral) that uses the densities of $\Chisqvar_1$ and $\Chisqvar_2$.
+:::
