@@ -1,0 +1,20 @@
+::: {#rem-sum-of-squares-names}
+#### Names of the three sums of squares
+
+Books and software use several names for the [total sum of squares](#def-tss), the [explained sum of squares](#def-explained-sum-of-squares), and the [residual sum of squares](correlation-regression.qmd#def-rss) of a [fitted model](@lds:def-fitted-statistical-model) (@tbl-sum-of-squares-names)
+[@wikipedia_explained_sum_of_squares;
+@wikipedia_residual_sum_of_squares;
+@wikipedia_total_sum_of_squares].
+
+::: {#tbl-sum-of-squares-names}
+
+| These notes | Definition | Other names |
+|---|---|---|
+| [TSS](#def-tss) | $\sumin \sqf{\outvar_\iobs - \outbar}$ | SST |
+| [ESS](#def-explained-sum-of-squares) | $\sumin \sqf{\fitted_\iobs - \outbar}$ | SSR, [sum](@mds:def-summation) of [squares](@mds:def-square) due to **r**egression |
+| [RSS](correlation-regression.qmd#def-rss) | $\sumin \sqf{\outvar_\iobs - \fitted_\iobs}$ | SSR, sum of squared **r**esiduals; SSE, sum of squared **e**rrors |
+
+Names of the three sums of squares, in these notes and in other sources
+
+:::
+:::

@@ -1,0 +1,7 @@
+::: {#rem-ssr-two-meanings}
+#### SSR has two meanings
+
+SSR can abbreviate either the [explained sum of squares](#def-explained-sum-of-squares) or the [residual sum of squares](correlation-regression.qmd#def-rss),
+since "regression" and "[residual](@lds:def-residual)" start with the same letter.
+These notes write [ESS](#def-explained-sum-of-squares) and [RSS](correlation-regression.qmd#def-rss) instead.
+:::

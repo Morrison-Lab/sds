@@ -1,0 +1,26 @@
+::: {#exm-explained-sum-of-squares}
+#### Explained sum of squares of a line through three points
+
+<!-- no-figure: a hand computation with three numbers; the HERS example draws the same differences for real data -->
+
+Pair the three [outcomes](@pds:def-outcome) of @exm-tss, $1$, $2$, and $2$, with the [predictor](@pds:def-input) values $0$, $1$, and $2$.
+The mean of the outcomes is $\outbar = 5/3$.
+The [OLS](correlation-regression.qmd#def-ols) line has [intercept term](@mds:def-intercept-term) $\hintcoef = 7/6$ and [slope](@mds:def-slope) $\hcoef{\predvar} = 1/2$,
+so its [fitted values](@lds:def-fitted-value) are $7/6$, $5/3$, and $13/6$.
+The [explained sum of squares](#def-explained-sum-of-squares) is
+
+$$
+\begin{aligned}
+\text{ESS}(\hintcoef, \hcoef{\predvar})
+&= \sqf{\tfrac{7}{6} - \tfrac{5}{3}} + \sqf{\tfrac{5}{3} - \tfrac{5}{3}} + \sqf{\tfrac{13}{6} - \tfrac{5}{3}}
+&& \text{(definition of the ESS)}\\
+&= \sqf{-\tfrac{1}{2}} + 0^2 + \sqf{\tfrac{1}{2}}
+&& \text{(subtract)}\\
+&= \tfrac{1}{4} + 0 + \tfrac{1}{4}
+&& \text{(square)}\\
+&= \tfrac{1}{2}
+&& \text{(add)}
+\end{aligned}
+$$ {#eq-explained-sum-of-squares-exm}
+
+:::

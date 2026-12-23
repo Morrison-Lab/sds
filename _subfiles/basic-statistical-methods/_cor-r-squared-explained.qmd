@@ -1,0 +1,32 @@
+<!-- check-literal-math-letters: ignore-file: R^2 is the usual symbol of the coefficient of determination, as in its definition on this page -->
+
+::: {#cor-r-squared-explained}
+#### $R^2$ is the explained share of the total sum of squares
+
+For the [OLS](correlation-regression.qmd#def-ols) fit of a [simple linear regression](correlation-regression.qmd#def-linear-regression) with positive [centered sums of squares](correlation-regression.qmd#def-centered-sums) $\sspred$ and $\ssout$,
+the [coefficient of determination](#def-r-squared) $R^2$ is the [explained sum of squares](#def-explained-sum-of-squares) divided by the [total sum of squares](#def-tss):
+
+$$
+R^2 = \frac{\text{ESS}(\hintcoef, \hcoef{\predvar})}{\TSS}.
+$$ {#eq-r-squared-explained}
+:::
+
+::: proof
+
+By @thm-tss-decomposition:
+
+$$
+\begin{aligned}
+R^2
+&= 1 - \frac{\RSS(\hintcoef, \hcoef{\predvar})}{\TSS}
+&& \text{(definition of $R^2$)}\\
+&= \frac{\TSS}{\TSS} - \frac{\RSS(\hintcoef, \hcoef{\predvar})}{\TSS}
+&& \text{(write 1 as a quotient)}\\
+&= \frac{\TSS - \RSS(\hintcoef, \hcoef{\predvar})}{\TSS}
+&& \text{(subtract the quotients)}\\
+&= \frac{\text{ESS}(\hintcoef, \hcoef{\predvar})}{\TSS}
+&& \text{(the TSS is the ESS plus the RSS)}
+\end{aligned}
+$$ {#eq-r-squared-explained-proof}
+
+:::

@@ -1,0 +1,10 @@
+<!-- check-literal-math-letters: ignore-file: R^2 is the usual symbol of the coefficient of determination, as in its definition on this page -->
+
+::: {#exr-r-squared-explained}
+#### $R^2$ from the explained sum of squares
+
+Consider a [simple linear regression](correlation-regression.qmd#def-linear-regression) whose [centered sums of squares](correlation-regression.qmd#def-centered-sums) $\sspred$ and $\ssout$ are positive.
+
+Express the [coefficient of determination](#def-r-squared) $R^2$ of the [OLS](correlation-regression.qmd#def-ols) fit
+in terms of the [explained sum of squares](#def-explained-sum-of-squares) and the [total sum of squares](#def-tss).
+:::

@@ -1,0 +1,51 @@
+::: {#sol-ess-ols-fit}
+
+The [slope](@mds:def-slope) and the [intercept term](@mds:def-intercept-term) are $\hcoef{\predvar} = \sspredout / \sspred$ and $\hintcoef = \outbar - \hcoef{\predvar} \predbar$,
+by the [theorem on OLS estimates](correlation-regression.qmd#thm-ols-slr).
+So the difference between a [fitted value](@lds:def-fitted-value) and $\outbar$ is
+
+$$
+\begin{aligned}
+\fitted_\iobs - \outbar
+&= \hintcoef + \hcoef{\predvar} \predvar_\iobs - \outbar
+&& \text{(definition of a fitted value)}\\
+&= \outbar - \hcoef{\predvar} \predbar + \hcoef{\predvar} \predvar_\iobs - \outbar
+&& \text{(substitute $\hintcoef$)}\\
+&= \hcoef{\predvar} \predvar_\iobs - \hcoef{\predvar} \predbar + \outbar - \outbar
+&& \text{(reorder the terms)}\\
+&= \hcoef{\predvar} \predvar_\iobs - \hcoef{\predvar} \predbar + 0
+&& \text{(subtract $\outbar$ from itself)}\\
+&= \hcoef{\predvar} \predvar_\iobs - \hcoef{\predvar} \predbar
+&& \text{(drop the 0)}\\
+&= \hcoef{\predvar} \paren{\predvar_\iobs - \predbar}
+&& \text{(factor out $\hcoef{\predvar}$)}
+\end{aligned}
+$$ {#eq-ess-ols-fit-difference-sol}
+
+We [square](@mds:def-square) these differences and add them:
+
+$$
+\begin{aligned}
+\text{ESS}(\hintcoef, \hcoef{\predvar})
+&= \sumin \sqf{\hcoef{\predvar} \paren{\predvar_\iobs - \predbar}}
+&& \text{(substitute the differences)}\\
+&= \sumin \hcoef{\predvar}^2 \sqf{\predvar_\iobs - \predbar}
+&& \text{(square of a product)}\\
+&= \hcoef{\predvar}^2 \sumin \sqf{\predvar_\iobs - \predbar}
+&& \text{(constant factor out of the sum)}\\
+&= \hcoef{\predvar}^2 \sspred
+&& \text{(definition of $\sspred$)}\\
+&= \sqf{\frac{\sspredout}{\sspred}} \sspred
+&& \text{(substitute $\hcoef{\predvar}$)}\\
+&= \frac{\sspredout^2}{\sspred^2} \sspred
+&& \text{(square of a quotient)}\\
+&= \frac{\sspredout^2}{\sspred} \cdot \frac{\sspred}{\sspred}
+&& \text{(split the denominator)}\\
+&= \frac{\sspredout^2}{\sspred} \cdot 1
+&& \text{(divide $\sspred$ by itself)}\\
+&= \frac{\sspredout^2}{\sspred}
+&& \text{(multiply by 1)}
+\end{aligned}
+$$ {#eq-ess-ols-fit-sol}
+
+:::
