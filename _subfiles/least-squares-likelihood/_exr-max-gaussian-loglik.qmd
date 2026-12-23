@@ -3,10 +3,10 @@
 
 For [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) from a [homoskedastic](correlation-regression.qmd#def-homoskedastic)
 [conditional Gaussian model](correlation-regression.qmd#def-cond-gaussian),
-hold the mean parameters at $\est{\vparam}$,
-where the [residual sum of squares](correlation-regression.qmd#def-rss) $\RSS(\est{\vparam})$ is positive.
+hold the mean parameters at $\evparam$,
+where the [residual sum of squares](correlation-regression.qmd#def-rss) $\RSS(\evparam)$ is positive.
 
-Which value of the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar > 0$ maximizes the [log-likelihood](intro-MLEs.qmd#def-loglik) $\llikf{\est{\vparam}, \varpar}$ of @thm-gaussian-loglik-rss?
+Which value of the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar > 0$ maximizes the [log-likelihood](intro-MLEs.qmd#def-loglik) $\llikf{\evparam, \varpar}$ of @thm-gaussian-loglik-rss?
 :::
 
 {{< slidebreak >}}
@@ -16,15 +16,15 @@ Differentiate @eq-gaussian-loglik-rss with respect to $\varpar$:
 
 $$
 \begin{aligned}
-\deriv{\varpar} \llikf{\est{\vparam}, \varpar}
-&= -\frac{\nobs}{2\varpar} + \frac{\RSS(\est{\vparam})}{2 (\varpar)^2}
+\deriv{\varpar} \llikf{\evparam, \varpar}
+&= -\frac{\nobs}{2\varpar} + \frac{\RSS(\evparam)}{2 (\varpar)^2}
 && \text{(differentiate each term)}\\
-&= \frac{\nobs}{2 (\varpar)^2} \paren{\frac{\RSS(\est{\vparam})}{\nobs} - \varpar}
+&= \frac{\nobs}{2 (\varpar)^2} \paren{\frac{\RSS(\evparam)}{\nobs} - \varpar}
 && \text{(factor out $\nobs / (2 (\varpar)^2)$)}
 \end{aligned}
 $$ {#eq-gaussian-loglik-variance-derivative}
 
-The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is positive while $\varpar < \RSS(\est{\vparam}) / \nobs$
-and negative once $\varpar > \RSS(\est{\vparam}) / \nobs$.
-So the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) is at $\varpar = \RSS(\est{\vparam}) / \nobs$.
+The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is positive while $\varpar < \RSS(\evparam) / \nobs$
+and negative once $\varpar > \RSS(\evparam) / \nobs$.
+So the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) is at $\varpar = \RSS(\evparam) / \nobs$.
 :::

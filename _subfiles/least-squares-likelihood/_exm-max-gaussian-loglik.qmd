@@ -30,7 +30,7 @@ The two values are equal.
 
 @fig-max-gaussian-loglik shows the log-likelihood as a function of the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$,
 with the mean parameters at their [least squares](correlation-regression.qmd#def-ols) [estimates](estimation.qmd#def-estimate).
-Its peak is at $\varpar = \RSS(\est{\vparam}) / \nobs = `r signif(mean_square, 4)`$ (mg/dL)^2^.
+Its peak is at $\varpar = \RSS(\evparam) / \nobs = `r signif(mean_square, 4)`$ (mg/dL)^2^.
 
 {{< include sds/_subfiles/least-squares-likelihood/_fig-max-gaussian-loglik.qmd >}}
 :::
