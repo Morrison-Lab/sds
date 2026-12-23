@@ -1,0 +1,25 @@
+:::{#exm-false-negative}
+#### False negatives of a COVID-19 test
+
+In @exm-true-positive,
+700 people have COVID-19,
+and the [test](#def-diagnostic-test) is [positive](#def-positive-classification) for 693 of them.
+It is [negative](#def-negative-classification) for the other $700 - 693 = 7$.
+Each of the 7 has COVID-19 and tested negative,
+so the test gives 7 [false negatives](#def-false-negative).
+@fig-false-negative adds them to the grid.
+
+```{r}
+#| label: fig-false-negative
+#| code-fold: true
+#| code-summary: "Code: draw the true positives, false positives, and false negatives of the test"
+#| fig-cap: "The 693 true positives, 93 false positives, and 7 false negatives among 10,000 people who take a COVID-19 test. The gray cell, for people without COVID-19 who test negative, is still to be counted."
+#| fig-alt: "The same grid with three cells filled. Top row, positive tests: 693 true positives in the dark color and 93 false positives in the light color. Under the true positives is a light cell of 7 false negatives, the people with COVID-19 who test negative. The cell for people without COVID-19 who test negative is gray and empty."
+#| fig-width: 6
+#| fig-height: 3.6
+subset(outcome_counts, step <= 3) |>
+  ggplot2::ggplot() +
+  outcome_layers
+```
+
+:::

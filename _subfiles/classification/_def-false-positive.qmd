@@ -1,0 +1,12 @@
+:::{#def-false-positive}
+#### False positive
+
+A **false positive** is the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event)
+that a [diagnostic test](#def-diagnostic-test) is [positive](#def-positive-classification) ($\posclass$)
+and the person tested does not have the disease ($\neg D$, the [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement) of having it, $D$)
+[@wiktionary_false_positive; @wikipedia_sensitivity_and_specificity]:
+
+$$\text{false positive} \eqdef \posclass \cap \neg D$$ {#eq-false-positive}
+
+A person for whom this event [occurs](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs) is also called a false positive.
+:::

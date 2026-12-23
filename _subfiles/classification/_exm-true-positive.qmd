@@ -1,0 +1,77 @@
+:::{#exm-true-positive}
+#### True positives of a COVID-19 test
+
+Suppose 10,000 people take a COVID-19 [test](#def-diagnostic-test),
+and 700 of them have COVID-19.
+The test is [positive](#def-positive-classification) for 693 of these 700.
+Each of the 693 has COVID-19 and tested positive,
+so the test gives 693 [true positives](#def-true-positive).
+@fig-true-positive puts them in a grid of disease status and test result.
+
+```{r}
+#| label: fig-true-positive
+#| code-fold: true
+#| code-summary: "Code: draw the true positives of the test"
+#| fig-cap: "The 693 true positives among 10,000 people who take a COVID-19 test. The three gray cells are still to be counted."
+#| fig-alt: "A grid with two columns, for people with and without COVID-19, and two rows, for positive and negative tests. Three cells are gray and empty. The cell for people with COVID-19 who test positive reads 693 true positives, in the dark color for a test that is right."
+#| fig-width: 6
+#| fig-height: 3.6
+outcome_counts <- data.frame(
+  step = 1:4,
+  disease = c("Has COVID-19", "No COVID-19", "Has COVID-19", "No COVID-19"),
+  result = c("Positive", "Positive", "Negative", "Negative"),
+  outcome = c(
+    "true positives", "false positives", "false negatives", "true negatives"
+  ),
+  people = c(693, 93, 7, 9207),
+  verdict = c("Right", "Wrong", "Wrong", "Right")
+)
+
+outcome_layers <- list(
+  ggplot2::aes(
+    x = disease,
+    y = result,
+    fill = verdict,
+    color = verdict,
+    label = paste(format(people, big.mark = ",", trim = TRUE), outcome)
+  ),
+  ggplot2::geom_tile(
+    data = outcome_counts,
+    fill = "grey90",
+    color = "white",
+    linewidth = 2,
+    show.legend = FALSE
+  ),
+  ggplot2::geom_tile(color = "white", linewidth = 2, show.legend = TRUE),
+  ggplot2::geom_text(size = 5, show.legend = FALSE),
+  ggplot2::scale_fill_manual(
+    values = c(Right = "#08519c", Wrong = "#fdd0a2"),
+    limits = c("Right", "Wrong")
+  ),
+  ggplot2::scale_color_manual(
+    values = c(Right = "white", Wrong = "black"),
+    guide = "none"
+  ),
+  ggplot2::scale_x_discrete(
+    limits = c("Has COVID-19", "No COVID-19"),
+    position = "top"
+  ),
+  ggplot2::scale_y_discrete(limits = c("Negative", "Positive")),
+  ggplot2::labs(
+    x = "True disease status",
+    y = "Test result",
+    fill = "The test is"
+  ),
+  ggplot2::theme_minimal(base_size = 14),
+  ggplot2::theme(
+    panel.grid = ggplot2::element_blank(),
+    legend.position = "bottom"
+  )
+)
+
+subset(outcome_counts, step <= 1) |>
+  ggplot2::ggplot() +
+  outcome_layers
+```
+
+:::

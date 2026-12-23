@@ -1,0 +1,25 @@
+:::{#exr-test-outcomes}
+#### Outcomes of a diagnostic test
+
+A [diagnostic test](#def-diagnostic-test) is either [positive](#def-positive-classification) or [negative](#def-negative-classification),
+and the person tested either has the disease or does not have it.
+
+State every combination of its result and the person's disease status.
+:::
+
+{{< slidebreak >}}
+
+:::{#sol-test-outcomes}
+
+There are $2 \times 2 = 4$ combinations.
+The [test](#def-diagnostic-test) is right in two of them:
+
+- it is [positive](#def-positive-classification) and the person has the disease;
+- it is [negative](#def-negative-classification) and the person does not have the disease.
+
+The test is wrong in the other two:
+
+- it is positive and the person does not have the disease;
+- it is negative and the person has the disease.
+
+:::

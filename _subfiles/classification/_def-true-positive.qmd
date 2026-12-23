@@ -1,0 +1,12 @@
+:::{#def-true-positive}
+#### True positive
+
+A **true positive** is the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event)
+that a [diagnostic test](#def-diagnostic-test) is [positive](#def-positive-classification) ($\posclass$)
+and the person tested has the disease ($D$)
+[@wikipedia_true_positive; @wikipedia_sensitivity_and_specificity]:
+
+$$\text{true positive} \eqdef \posclass \cap D$$ {#eq-true-positive}
+
+A person for whom this event [occurs](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs) is also called a true positive.
+:::

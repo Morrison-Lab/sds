@@ -1,0 +1,11 @@
+:::{#def-diagnostic-test}
+#### Diagnostic test
+
+A **diagnostic test** for a disease (also called a **test**)
+is a [classification rule](#def-classification-rule) $\classrule$
+for the [binary classification problem](#def-binary-classification)
+in which $k_1$ is "has the disease" and $k_0$ is "does not have the disease"
+[@wikipedia_diagnostic_test; @wikipedia_sensitivity_and_specificity]:
+
+$$\classrule: x \mapsto \classrulef{x} \in \set{k_1, k_0}$$ {#eq-diagnostic-test}
+:::

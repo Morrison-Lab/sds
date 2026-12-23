@@ -1,0 +1,12 @@
+:::{#def-true-negative}
+#### True negative
+
+A **true negative** is the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event)
+that a [diagnostic test](#def-diagnostic-test) is [negative](#def-negative-classification) ($\negclass$)
+and the person tested does not have the disease ($\neg D$, the [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement) of having it, $D$)
+[@wikipedia_true_negative; @wikipedia_sensitivity_and_specificity]:
+
+$$\text{true negative} \eqdef \negclass \cap \neg D$$ {#eq-true-negative}
+
+A person for whom this event [occurs](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs) is also called a true negative.
+:::

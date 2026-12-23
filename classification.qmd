@@ -31,6 +31,10 @@ format:
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/classification/_def-diagnostic-test.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/classification/_def-positive-classification.qmd >}}
 
 {{< slidebreak >}}
@@ -53,7 +57,49 @@ format:
 
 {{< include sds/_subfiles/classification/_rem-classification-binary-labels.qmd >}}
 
-# Diagnostic test characteristics
+# Diagnostic tests {#sec-diagnostic-tests}
+
+## The four outcomes of a test {#sec-test-outcomes}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-test-outcomes div. -->
+
+{{< include sds/_subfiles/classification/_exr-test-outcomes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_def-true-positive.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_exm-true-positive.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_def-false-positive.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_exm-false-positive.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_def-false-negative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_exm-false-negative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_def-true-negative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_exm-true-negative.qmd >}}
+
+{{< slidebreak >}}
+
+## Diagnostic test characteristics
 
 <!-- No slidebreak here: the heading shares its slide with the def-sensitivity div. -->
 
@@ -79,7 +125,9 @@ format:
 
 {{< include sds/_subfiles/classification/_exm-prevalence.qmd >}}
 
-# Predictive values
+{{< slidebreak >}}
+
+## Predictive values
 
 <!-- No slidebreak here: the heading shares its slide with the def-ppv div. -->
 
@@ -101,7 +149,9 @@ format:
 
 {{< include sds/_subfiles/classification/_exm-npv.qmd >}}
 
-# PPV in terms of sensitivity, specificity, and prevalence
+{{< slidebreak >}}
+
+## PPV in terms of sensitivity, specificity, and prevalence
 
 <!-- No slidebreak here: the heading shares its slide with the exr-prob-positive div. -->
 
@@ -147,7 +197,9 @@ format:
 
 {{< include sds/_subfiles/classification/_exm-agreement-table.qmd >}}
 
-# Agreement proportions
+{{< slidebreak >}}
+
+## Agreement proportions
 
 <!-- No slidebreak here: the heading shares its slide with the def-overall-agreement div. -->
 
@@ -197,7 +249,9 @@ format:
 
 {{< include sds/_subfiles/classification/_exm-agreement-test-measures.qmd >}}
 
-# Positive and negative agreement as harmonic means
+{{< slidebreak >}}
+
+## Positive and negative agreement as harmonic means
 
 <!-- No slidebreak here: the heading shares its slide with the exr-pos-agreement-harmonic div. -->
 
@@ -223,7 +277,9 @@ format:
 
 {{< include sds/_subfiles/classification/_exm-neg-agreement-harmonic.qmd >}}
 
-# Cohen's kappa
+{{< slidebreak >}}
+
+## Cohen's kappa
 
 <!-- No slidebreak here: the heading shares its slide with the def-chance-agreement div. -->
 
