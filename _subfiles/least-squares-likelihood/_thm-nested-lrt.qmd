@@ -13,21 +13,64 @@ $$\lrstat = \nobs \logf{1 + \frac{\RSS_0 - \RSS_1}{\RSS_1}}$$ {#eq-nested-lrt}
 
 ::: proof
 By @cor-mle-ols, the [ordinary least squares](correlation-regression.qmd#def-ols) [coefficients](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) of each model maximize its [log-likelihood](intro-MLEs.qmd#def-loglik),
-so @thm-max-gaussian-loglik gives the maximized log-likelihood of each model:
+so @thm-max-gaussian-loglik gives the maximized log-likelihood of each model.
+To shorten the lines, let
+
+$$a_0 = \frac{\nobs}{2} \logf{\frac{2 \circconst \RSS_0}{\nobs}}, \quad a_1 = \frac{\nobs}{2} \logf{\frac{2 \circconst \RSS_1}{\nobs}}$$ {#eq-nested-lrt-shorthand}
+
+The [expression](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-expression) inside the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in @eq-nested-lrt simplifies:
+
+$$
+\begin{aligned}
+1 + \frac{\RSS_0 - \RSS_1}{\RSS_1}
+&= \frac{\RSS_1}{\RSS_1} + \frac{\RSS_0 - \RSS_1}{\RSS_1}
+&& \text{($1 = a / a$)}\\
+&= \frac{\RSS_1 + (\RSS_0 - \RSS_1)}{\RSS_1}
+&& \text{(add fractions)}\\
+&= \frac{\RSS_1 + \RSS_0 - \RSS_1}{\RSS_1}
+&& \text{(remove parentheses)}\\
+&= \frac{\RSS_0 + \RSS_1 - \RSS_1}{\RSS_1}
+&& \text{(reorder the terms)}\\
+&= \frac{\RSS_0 + (\RSS_1 - \RSS_1)}{\RSS_1}
+&& \text{(group two terms)}\\
+&= \frac{\RSS_0 + 0}{\RSS_1}
+&& \text{($a - a = 0$)}\\
+&= \frac{\RSS_0}{\RSS_1}
+&& \text{($a + 0 = a$)}
+\end{aligned}
+$$ {#eq-nested-rss-ratio}
+
+By @eq-max-gaussian-loglik, the maximized log-likelihoods are $-a_0 - \nobs / 2$ and $-a_1 - \nobs / 2$, so
 
 $$
 \begin{aligned}
 \lrstat
 &= 2 \paren{\llik(\hthml) - \llik(\hparam_0)}
 && \text{(definition of the statistic)}\\
-&= 2 \devof{\paren{-\frac{\nobs}{2} \logf{\frac{2 \circconst \RSS_1}{\nobs}} - \frac{\nobs}{2}}}{\paren{-\frac{\nobs}{2} \logf{\frac{2 \circconst \RSS_0}{\nobs}} - \frac{\nobs}{2}}}
-&& \text{(@eq-max-gaussian-loglik for each model)}\\
+&= 2 \devof{\paren{-a_1 - \frac{\nobs}{2}}}{\paren{-a_0 - \frac{\nobs}{2}}}
+&& \text{(substitute each maximum)}\\
+&= 2 \paren{-a_1 - \frac{\nobs}{2} + a_0 + \frac{\nobs}{2}}
+&& \text{(distribute the minus sign)}\\
+&= 2 \paren{a_0 - a_1 + \frac{\nobs}{2} - \frac{\nobs}{2}}
+&& \text{(reorder the terms)}\\
+&= 2 \paren{a_0 - a_1 + \paren{\frac{\nobs}{2} - \frac{\nobs}{2}}}
+&& \text{(group two terms)}\\
+&= 2 \paren{a_0 - a_1 + 0}
+&& \text{($a - a = 0$)}\\
+&= 2 \devof{a_0}{a_1}
+&& \text{($a + 0 = a$)}\\
+&= 2 \paren{\frac{\nobs}{2} \logf{\frac{2 \circconst \RSS_0}{\nobs}} - \frac{\nobs}{2} \logf{\frac{2 \circconst \RSS_1}{\nobs}}}
+&& \text{(substitute $a_0$ and $a_1$)}\\
+&= 2 \cd \frac{\nobs}{2} \paren{\logf{\frac{2 \circconst \RSS_0}{\nobs}} - \logf{\frac{2 \circconst \RSS_1}{\nobs}}}
+&& \text{(factor out $\nobs / 2$)}\\
 &= \nobs \paren{\logf{\frac{2 \circconst \RSS_0}{\nobs}} - \logf{\frac{2 \circconst \RSS_1}{\nobs}}}
-&& \text{(cancel $\nobs / 2$ and factor out $\nobs / 2$)}\\
-&= \nobs \logf{\frac{\RSS_0}{\RSS_1}}
+&& \text{(multiply $2$ by $\nobs / 2$)}\\
+&= \nobs \logf{\frac{2 \circconst \RSS_0 / \nobs}{2 \circconst \RSS_1 / \nobs}}
 && \text{(difference of logarithms)}\\
+&= \nobs \logf{\frac{\RSS_0}{\RSS_1}}
+&& \text{(divide both by $2 \circconst / \nobs$)}\\
 &= \nobs \logf{1 + \frac{\RSS_0 - \RSS_1}{\RSS_1}}
-&& \text{(write $\RSS_0 = \RSS_1 + (\RSS_0 - \RSS_1)$)}
+&& \text{(the simplification above)}
 \end{aligned}
 $$ {#eq-nested-lrt-proof}
 :::

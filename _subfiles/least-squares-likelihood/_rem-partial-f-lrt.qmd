@@ -10,7 +10,8 @@ where the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.ht
 So by @eq-nested-lrt, $\lrstat$ is close to $\nobs (\RSS_0 - \RSS_1) / \RSS_1$.
 The [statistic](sufficiency.qmd#def-statistic) of the [partial F-test](r-squared-nested-models.qmd#def-partial-f-test), multiplied by $\df$,
 is $(\nobs - \ninputvars - 1) (\RSS_0 - \RSS_1) / \RSS_1$,
-which is close to the same value when $\nobs$ is much larger than $\ninputvars$.
+which is close to the same value
+when $\nobs$ is much larger than $\ninputvars$.
 Under the null hypothesis, both quantities therefore have approximately the $\dchisq_{\df}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
 The partial F-test needs no large-sample approximation when the errors are [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal),
 while the [likelihood ratio test](intro-MLEs.qmd#def-lrt-stat) does.

@@ -13,17 +13,38 @@ What is the [likelihood ratio statistic](intro-MLEs.qmd#def-lrt-stat) of the [nu
 
 ::: {#sol-nested-lrt}
 The [likelihood ratio statistic](intro-MLEs.qmd#def-lrt-stat) is twice the difference of the two maximized [log-likelihood](intro-MLEs.qmd#def-loglik) values,
-which @thm-max-gaussian-loglik gives:
+which @thm-max-gaussian-loglik gives.
+To shorten the lines, let
+
+$$a_0 = 10 \logf{\frac{2 \circconst \cd 30}{20}}, \quad a_1 = 10 \logf{\frac{2 \circconst \cd 20}{20}}$$ {#eq-nested-lrt-exercise-shorthand}
+
+By @eq-max-gaussian-loglik with $\nobs / 2 = 10$, the maximized log-likelihoods are $-a_0 - 10$ and $-a_1 - 10$, so
 
 $$
 \begin{aligned}
 \lrstat
-&= 2 \devof{\paren{-10 \logf{\frac{2 \circconst \cd 20}{20}} - 10}}{\paren{-10 \logf{\frac{2 \circconst \cd 30}{20}} - 10}}
-&& \text{(@eq-max-gaussian-loglik with $\nobs / 2 = 10$)}\\
+&= 2 \devof{\paren{-a_1 - 10}}{\paren{-a_0 - 10}}
+&& \text{(substitute each maximum)}\\
+&= 2 \paren{-a_1 - 10 + a_0 + 10}
+&& \text{(distribute the minus sign)}\\
+&= 2 \paren{a_0 - a_1 + 10 - 10}
+&& \text{(reorder the terms)}\\
+&= 2 \paren{a_0 - a_1 + \paren{10 - 10}}
+&& \text{(group two terms)}\\
+&= 2 \paren{a_0 - a_1 + 0}
+&& \text{($a - a = 0$)}\\
+&= 2 \devof{a_0}{a_1}
+&& \text{($a + 0 = a$)}\\
+&= 2 \paren{10 \logf{\frac{2 \circconst \cd 30}{20}} - 10 \logf{\frac{2 \circconst \cd 20}{20}}}
+&& \text{(substitute $a_0$ and $a_1$)}\\
+&= 2 \cd 10 \paren{\logf{\frac{2 \circconst \cd 30}{20}} - \logf{\frac{2 \circconst \cd 20}{20}}}
+&& \text{(factor out $10$)}\\
 &= 20 \paren{\logf{\frac{2 \circconst \cd 30}{20}} - \logf{\frac{2 \circconst \cd 20}{20}}}
-&& \text{(cancel the 10s and factor out 10)}\\
-&= 20 \logf{\frac{30}{20}}
+&& \text{(multiply)}\\
+&= 20 \logf{\frac{2 \circconst \cd 30 / 20}{2 \circconst \cd 20 / 20}}
 && \text{(difference of logarithms)}\\
+&= 20 \logf{\frac{30}{20}}
+&& \text{(divide both by $2 \circconst / 20$)}\\
 &\approx 8.11
 && \text{(evaluate)}
 \end{aligned}

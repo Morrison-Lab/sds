@@ -9,7 +9,7 @@ Take the larger of the two [nested models for fasting glucose](r-squared-nested-
 #| file: sds/_subfiles/basic-statistical-methods/_hers-nested-fits.R
 ```
 
-@eq-max-gaussian-loglik gives the same value as R's `logLik()`:
+Compute the maximized [log-likelihood](intro-MLEs.qmd#def-loglik) with @eq-max-gaussian-loglik and with R's `logLik()`:
 
 ```{r}
 #| label: max-loglik-by-hand
@@ -25,7 +25,9 @@ c(
 )
 ```
 
-@fig-max-gaussian-loglik shows the [log-likelihood](intro-MLEs.qmd#def-loglik) as a function of the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$,
+The two values are equal.
+
+@fig-max-gaussian-loglik shows the log-likelihood as a function of the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$,
 with the mean parameters at their [least squares](correlation-regression.qmd#def-ols) [estimates](estimation.qmd#def-estimate).
 Its peak is at $\varpar = \RSS(\est{\vparam}) / \nobs = `r signif(mean_square, 4)`$ (mg/dL)^2^.
 

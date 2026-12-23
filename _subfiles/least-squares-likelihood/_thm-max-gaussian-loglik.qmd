@@ -18,13 +18,21 @@ and negative for larger ones.
 So the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) over $\varpar$ is at $\varpar = \RSS(\est{\vparam}) / \nobs$.
 Substitute it into @eq-gaussian-loglik-rss:
 
+$$\llikf{\est{\vparam}, \RSS(\est{\vparam}) / \nobs} = -\frac{\nobs}{2} \logf{\frac{2 \circconst \RSS(\est{\vparam})}{\nobs}} - \frac{\nobs}{2 \RSS(\est{\vparam})} \RSS(\est{\vparam})$$ {#eq-max-gaussian-loglik-proof}
+
+The last term simplifies to $\nobs / 2$, which gives @eq-max-gaussian-loglik:
+
 $$
 \begin{aligned}
-\llikf{\est{\vparam}, \RSS(\est{\vparam}) / \nobs}
-&= -\frac{\nobs}{2} \logf{\frac{2 \circconst \RSS(\est{\vparam})}{\nobs}} - \frac{\nobs}{2 \RSS(\est{\vparam})} \RSS(\est{\vparam})
-&& \text{(substitute $\varpar = \RSS(\est{\vparam}) / \nobs$)}\\
-&= -\frac{\nobs}{2} \logf{\frac{2 \circconst \RSS(\est{\vparam})}{\nobs}} - \frac{\nobs}{2}
-&& \text{(cancel $\RSS(\est{\vparam})$)}
+\frac{\nobs}{2 \RSS(\est{\vparam})} \RSS(\est{\vparam})
+&= \frac{\nobs}{2} \cd \frac{1}{\RSS(\est{\vparam})} \cd \RSS(\est{\vparam})
+&& \text{(multiply by the reciprocal)}\\
+&= \frac{\nobs}{2} \cd \paren{\frac{1}{\RSS(\est{\vparam})} \cd \RSS(\est{\vparam})}
+&& \text{(group two factors)}\\
+&= \frac{\nobs}{2} \cd 1
+&& \text{($\frac{1}{a} \cd a = 1$)}\\
+&= \frac{\nobs}{2}
+&& \text{($b \cd 1 = b$)}
 \end{aligned}
-$$ {#eq-max-gaussian-loglik-proof}
+$$ {#eq-max-gaussian-loglik-last-term}
 :::
