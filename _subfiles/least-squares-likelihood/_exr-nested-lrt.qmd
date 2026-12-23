@@ -14,37 +14,42 @@ What is the [likelihood ratio statistic](intro-MLEs.qmd#def-lrt-stat) of the [nu
 ::: {#sol-nested-lrt}
 The [likelihood ratio statistic](intro-MLEs.qmd#def-lrt-stat) is twice the difference of the two maximized [log-likelihood](intro-MLEs.qmd#def-loglik) values,
 which @thm-max-gaussian-loglik gives.
-To shorten the lines, let
+The smaller model's log-likelihood is largest at the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\evarpar_0 = 30 / 20 = 1.5$,
+and that of the [larger model](r-squared-nested-models.qmd#def-nested-regression-models) is largest at $\evarpar_1 = 20 / 20 = 1$.
+With $\nobs / 2 = 10$, factor $-10$ out of @eq-max-gaussian-loglik for each model:
 
-$$a_0 = 10 \logf{\frac{2 \circconst \cd 30}{20}}, \quad a_1 = 10 \logf{\frac{2 \circconst \cd 20}{20}}$$ {#eq-nested-lrt-exercise-shorthand}
+$$
+\begin{aligned}
+\llik(\hthml) &= -10 \paren{\logf{2 \circconst \cd 1} + 1}\\
+\llik(\hparam_0) &= -10 \paren{\logf{2 \circconst \cd 1.5} + 1}
+\end{aligned}
+$$ {#eq-nested-lrt-exercise-factored}
 
-By @eq-max-gaussian-loglik with $\nobs / 2 = 10$, the maximized log-likelihoods are $-a_0 - 10$ and $-a_1 - 10$, so
+So the [likelihood ratio statistic](intro-MLEs.qmd#def-lrt-stat) is
 
 $$
 \begin{aligned}
 \lrstat
-&= 2 \devof{\paren{-a_1 - 10}}{\paren{-a_0 - 10}}
-&& \text{(substitute each maximum)}\\
-&= 2 \paren{-a_1 - 10 + a_0 + 10}
-&& \text{(distribute the minus sign)}\\
-&= 2 \paren{a_0 - a_1 + 10 - 10}
-&& \text{(reorder the terms)}\\
-&= 2 \paren{a_0 - a_1 + \paren{10 - 10}}
-&& \text{(group two terms)}\\
-&= 2 \paren{a_0 - a_1 + 0}
-&& \text{($a - a = 0$)}\\
-&= 2 \devof{a_0}{a_1}
-&& \text{($a + 0 = a$)}\\
-&= 2 \paren{10 \logf{\frac{2 \circconst \cd 30}{20}} - 10 \logf{\frac{2 \circconst \cd 20}{20}}}
-&& \text{(substitute $a_0$ and $a_1$)}\\
-&= 2 \cd 10 \paren{\logf{\frac{2 \circconst \cd 30}{20}} - \logf{\frac{2 \circconst \cd 20}{20}}}
+&= 2 \paren{\llik(\hthml) - \llik(\hparam_0)}
+&& \text{(definition)}\\
+&= 2 \paren{-10 \paren{\logf{2 \circconst \cd 1} + 1} + 10 \paren{\logf{2 \circconst \cd 1.5} + 1}}
+&& \text{(substitute)}\\
+&= 2 \cd 10 \paren{-\paren{\logf{2 \circconst \cd 1} + 1} + \paren{\logf{2 \circconst \cd 1.5} + 1}}
 && \text{(factor out $10$)}\\
-&= 20 \paren{\logf{\frac{2 \circconst \cd 30}{20}} - \logf{\frac{2 \circconst \cd 20}{20}}}
+&= 20 \paren{-\paren{\logf{2 \circconst \cd 1} + 1} + \paren{\logf{2 \circconst \cd 1.5} + 1}}
 && \text{(multiply)}\\
-&= 20 \logf{\frac{2 \circconst \cd 30 / 20}{2 \circconst \cd 20 / 20}}
-&& \text{(difference of logarithms)}\\
-&= 20 \logf{\frac{30}{20}}
-&& \text{(divide both by $2 \circconst / 20$)}\\
+&= 20 \paren{-\logf{2 \circconst \cd 1} - 1 + \logf{2 \circconst \cd 1.5} + 1}
+&& \text{(distribute $-1$)}\\
+&= 20 \paren{\logf{2 \circconst \cd 1.5} - \logf{2 \circconst \cd 1} + 1 - 1}
+&& \text{(reorder the terms)}\\
+&= 20 \paren{\logf{2 \circconst \cd 1.5} - \logf{2 \circconst \cd 1} + 0}
+&& \text{(subtract)}\\
+&= 20 \paren{\logf{2 \circconst \cd 1.5} - \logf{2 \circconst \cd 1}}
+&& \text{(add $0$)}\\
+&= 20 \logf{\frac{2 \circconst \cd 1.5}{2 \circconst \cd 1}}
+&& \text{(quotient rule)}\\
+&= 20 \logf{1.5}
+&& \text{(divide by $2 \circconst$)}\\
 &\approx 8.11
 && \text{(evaluate)}
 \end{aligned}
