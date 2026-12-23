@@ -22,6 +22,8 @@ orthogonal to the [larger model](#def-nested-regression-models)'s [fitted values
 while $\text{RSS}_0 - \text{RSS}_1$ is the squared length of the part
 in the larger model but orthogonal to the smaller one.
 Dividing each by its degrees of freedom,
-$\varpar$ cancels from the quotient, which is therefore $F_{q,\, n-p-1}$
-by [the definition of the F-distribution](inference.qmd#def-f-dist).
+$\varpar$ cancels from the [quotient](https://morrison-lab.github.io/mds/algebra-basics.html#def-quotient).
+A [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of independent scaled chi-squares
+[has an F-distribution](inference.qmd#thm-f-ratio),
+so the [statistic](sufficiency.qmd#def-statistic) has the stated distribution.
 :::

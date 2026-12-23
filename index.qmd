@@ -51,6 +51,9 @@ Methods:
 - [Comparing proportions](categorical-tests.qmd):
   the chi-square test and Fisher's exact test;
 - [Correlation and simple linear regression](correlation-regression.qmd);
+- [R-squared and nested regression models](r-squared-nested-models.qmd):
+  the [coefficient of determination](r-squared-nested-models.qmd#def-r-squared)
+  and the [partial F-test](r-squared-nested-models.qmd#def-partial-f-test);
 - [The bootstrap](bootstrap.qmd);
 - [Permutation tests](permutation-tests.qmd):
   exchangeability, the permutation distribution,

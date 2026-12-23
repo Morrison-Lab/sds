@@ -88,6 +88,8 @@ website:
             href: categorical-tests.qmd
           - text: "Correlation & Regression"
             href: correlation-regression.qmd
+          - text: "R-Squared & Nested Models"
+            href: r-squared-nested-models.qmd
           - text: "Least Squares and Maximum Likelihood"
             href: least-squares-likelihood.qmd
           - text: "Inference for Linear Regression Coefficients"
@@ -167,6 +169,8 @@ website:
             href: categorical-tests.qmd
           - text: "Correlation & Regression"
             href: correlation-regression.qmd
+          - text: "R-Squared & Nested Models"
+            href: r-squared-nested-models.qmd
           - text: "Least Squares and Maximum Likelihood"
             href: least-squares-likelihood.qmd
           - text: "Inference for Linear Regression Coefficients"

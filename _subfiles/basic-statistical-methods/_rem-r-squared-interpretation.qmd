@@ -1,0 +1,6 @@
+::: {#rem-r-squared-interpretation}
+#### Interpreting the coefficient of determination
+
+$R^2$ is often described as the proportion of the variation in $Y$
+explained by the regression on $X$.
+:::
