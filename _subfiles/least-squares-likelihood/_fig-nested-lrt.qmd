@@ -1,0 +1,30 @@
+::: {#fig-nested-lrt}
+
+```{r}
+#| label: nested-lrt-density
+#| fig-alt: "The density of the chi-squared distribution with 2 degrees of freedom falls steadily from one half at 0. A dashed vertical line marks the observed statistic, and the area under the curve to its right is shaded."
+#| fig-height: 3
+chisq_curve <- dplyr::tibble(
+  `Likelihood ratio statistic` = seq(0, 15, by = 0.05),
+  `Density under the null hypothesis` =
+    dchisq(`Likelihood ratio statistic`, df = 2)
+)
+upper_tail <- chisq_curve |>
+  dplyr::filter(`Likelihood ratio statistic` >= lr_stat)
+
+chisq_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `Likelihood ratio statistic`,
+    y = `Density under the null hypothesis`
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_area(data = upper_tail, alpha = 0.4) +
+  ggplot2::geom_vline(xintercept = lr_stat, linetype = "dashed")
+```
+
+Approximate [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [likelihood ratio statistic](intro-MLEs.qmd#def-lrt-stat) under the [null hypothesis](inference.qmd#def-null-hypothesis), $\dchisq_{2}$.
+The dashed line marks the [statistic](sufficiency.qmd#def-statistic) of the two glucose models,
+and the shaded area to its right is the [p-value](inference.qmd#def-p-value).
+
+:::

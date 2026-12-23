@@ -1,0 +1,44 @@
+::: {#fig-hers-nested-models}
+
+```{r}
+#| label: hers-nested-models-lines
+#| fig-alt: "Three rising lines of mean glucose against BMI, close together. In the larger model, the line for participants who exercise runs about 3 mg/dL below the parallel line for those who do not. The line of the smaller model is slightly steeper and starts between them."
+mean_age <- mean(hers_nested$age)
+nested_grid <- tidyr::expand_grid(
+  BMI = 15:50,
+  age = mean_age,
+  exercise = c("no", "yes")
+)
+nested_lines <- nested_grid |>
+  dplyr::mutate(
+    larger = predict(fit_larger, newdata = nested_grid),
+    smaller = predict(fit_smaller, newdata = nested_grid)
+  ) |>
+  tidyr::pivot_longer(
+    c(larger, smaller),
+    names_to = "model",
+    values_to = "mean_glucose"
+  ) |>
+  dplyr::mutate(
+    Model = dplyr::case_when(
+      model == "smaller" ~ "smaller",
+      exercise == "yes" ~ "larger, exercises",
+      .default = "larger, does not exercise"
+    )
+  )
+
+nested_lines |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = BMI, y = mean_glucose, color = Model, linetype = Model
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::labs(x = "Body mass index (kg/m^2)", y = "Mean glucose (mg/dL)") +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Mean fasting glucose against body mass index in the two models for HERS.
+The [larger model](#def-nested-regression-models) has one line for participants who exercise and one for those who do not,
+both drawn at the mean age.
+
+:::

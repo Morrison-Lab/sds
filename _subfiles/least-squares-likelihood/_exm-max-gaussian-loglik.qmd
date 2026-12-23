@@ -1,0 +1,33 @@
+::: {#exm-max-gaussian-loglik}
+#### Maximized log-likelihood of the larger glucose model
+
+Take the larger of the two [nested models for fasting glucose](r-squared-nested-models.qmd#exm-hers-nested-models) in HERS:
+
+```{r}
+#| label: hers-nested-fits-likelihood
+#| code-fold: show
+#| file: sds/_subfiles/basic-statistical-methods/_hers-nested-fits.R
+```
+
+@eq-max-gaussian-loglik gives the same value as R's `logLik()`:
+
+```{r}
+#| label: max-loglik-by-hand
+#| code-fold: show
+n_nested <- nobs(fit_larger)
+rss_larger <- deviance(fit_larger)
+mean_square <- rss_larger / n_nested
+log_term <- log(2 * pi * mean_square)
+loglik_value <- logLik(fit_larger)
+c(
+  from_formula = -n_nested / 2 * log_term - n_nested / 2,
+  from_loglik = as.numeric(loglik_value)
+)
+```
+
+@fig-max-gaussian-loglik shows the [log-likelihood](intro-MLEs.qmd#def-loglik) as a function of the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$,
+with the mean parameters at their [least squares](correlation-regression.qmd#def-ols) [estimates](estimation.qmd#def-estimate).
+Its peak is at $\varpar = \RSS(\est{\vparam}) / \nobs = `r signif(mean_square, 4)`$ (mg/dL)^2^.
+
+{{< include sds/_subfiles/least-squares-likelihood/_fig-max-gaussian-loglik.qmd >}}
+:::

@@ -1,0 +1,30 @@
+::: {#thm-max-gaussian-loglik}
+#### The maximized Gaussian log-likelihood depends on the data only through the sample size and the residual sum of squares
+
+For [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) from a [homoskedastic](correlation-regression.qmd#def-homoskedastic)
+[conditional Gaussian model](correlation-regression.qmd#def-cond-gaussian),
+let $\est{\vparam}$ minimize the [residual sum of squares](correlation-regression.qmd#def-rss),
+and let $\RSS(\est{\vparam})$ be positive.
+Then the largest value of the [log-likelihood](intro-MLEs.qmd#def-loglik) over all $\vparam$ and all $\varpar > 0$ is
+
+$$\max_{\vparam,\, \varpar} \llikf{\vparam, \varpar} = -\frac{\nobs}{2} \logf{\frac{2 \circconst \RSS(\est{\vparam})}{\nobs}} - \frac{\nobs}{2}$$ {#eq-max-gaussian-loglik}
+:::
+
+::: proof
+For every $\varpar$, the mean parameters $\est{\vparam}$ maximize the [log-likelihood](intro-MLEs.qmd#def-loglik), by @cor-mle-ols.
+Hold the mean parameters at $\est{\vparam}$.
+By @eq-gaussian-loglik-variance-derivative, the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) with respect to $\varpar$ is positive for smaller values of $\varpar$ than $\RSS(\est{\vparam}) / \nobs$,
+and negative for larger ones.
+So the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) over $\varpar$ is at $\varpar = \RSS(\est{\vparam}) / \nobs$.
+Substitute it into @eq-gaussian-loglik-rss:
+
+$$
+\begin{aligned}
+\llikf{\est{\vparam}, \RSS(\est{\vparam}) / \nobs}
+&= -\frac{\nobs}{2} \logf{\frac{2 \circconst \RSS(\est{\vparam})}{\nobs}} - \frac{\nobs}{2 \RSS(\est{\vparam})} \RSS(\est{\vparam})
+&& \text{(substitute $\varpar = \RSS(\est{\vparam}) / \nobs$)}\\
+&= -\frac{\nobs}{2} \logf{\frac{2 \circconst \RSS(\est{\vparam})}{\nobs}} - \frac{\nobs}{2}
+&& \text{(cancel $\RSS(\est{\vparam})$)}
+\end{aligned}
+$$ {#eq-max-gaussian-loglik-proof}
+:::

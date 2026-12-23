@@ -1,0 +1,25 @@
+::: {#fig-max-gaussian-loglik}
+
+```{r}
+#| label: max-loglik-curve
+#| fig-alt: "A curve of the log-likelihood against the variance. It climbs steeply, peaks where a dashed vertical line marks the residual sum of squares divided by the number of participants, and then falls more slowly."
+#| fig-height: 3
+variance_curve <- dplyr::tibble(
+  `Error variance, (mg/dL)^2` = seq(0.7, 1.5, by = 0.005) * mean_square,
+  `Log-likelihood` =
+    -n_nested / 2 * log(2 * pi * `Error variance, (mg/dL)^2`) -
+    rss_larger / (2 * `Error variance, (mg/dL)^2`)
+)
+
+variance_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `Error variance, (mg/dL)^2`, y = `Log-likelihood`) +
+  ggplot2::geom_line() +
+  ggplot2::geom_vline(xintercept = mean_square, linetype = "dashed")
+```
+
+[Log-likelihood](intro-MLEs.qmd#def-loglik) of the larger glucose model against the error [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance),
+with the mean parameters at their [least squares](correlation-regression.qmd#def-ols) [estimates](estimation.qmd#def-estimate).
+The dashed line marks the [residual sum of squares](correlation-regression.qmd#def-rss) divided by the number of participants.
+
+:::

@@ -1,0 +1,33 @@
+::: {#thm-nested-lrt}
+#### The likelihood ratio statistic of nested Gaussian regressions is a function of the ratio of their residual sums of squares
+
+Let two [nested linear regression models](r-squared-nested-models.qmd#def-nested-regression-models)
+have [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) errors with a common [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$,
+and let both use the same $\nobs$ [observations](exploratory-descriptive.qmd#def-observation).
+Let $\RSS_0$ and $\RSS_1 > 0$ be the [residual sums of squares](correlation-regression.qmd#def-rss)
+that [ordinary least squares](correlation-regression.qmd#def-ols) leaves in the smaller and the [larger model](r-squared-nested-models.qmd#def-nested-regression-models).
+Then the [likelihood ratio statistic](intro-MLEs.qmd#def-lrt-stat) of the [null hypothesis](inference.qmd#def-null-hypothesis) that the smaller model holds is
+
+$$\lrstat = \nobs \logf{1 + \frac{\RSS_0 - \RSS_1}{\RSS_1}}$$ {#eq-nested-lrt}
+:::
+
+::: proof
+By @cor-mle-ols, the [ordinary least squares](correlation-regression.qmd#def-ols) [coefficients](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) of each model maximize its [log-likelihood](intro-MLEs.qmd#def-loglik),
+so @thm-max-gaussian-loglik gives the maximized log-likelihood of each model:
+
+$$
+\begin{aligned}
+\lrstat
+&= 2 \paren{\llik(\hthml) - \llik(\hparam_0)}
+&& \text{(definition of the statistic)}\\
+&= 2 \devof{\paren{-\frac{\nobs}{2} \logf{\frac{2 \circconst \RSS_1}{\nobs}} - \frac{\nobs}{2}}}{\paren{-\frac{\nobs}{2} \logf{\frac{2 \circconst \RSS_0}{\nobs}} - \frac{\nobs}{2}}}
+&& \text{(@eq-max-gaussian-loglik for each model)}\\
+&= \nobs \paren{\logf{\frac{2 \circconst \RSS_0}{\nobs}} - \logf{\frac{2 \circconst \RSS_1}{\nobs}}}
+&& \text{(cancel $\nobs / 2$ and factor out $\nobs / 2$)}\\
+&= \nobs \logf{\frac{\RSS_0}{\RSS_1}}
+&& \text{(difference of logarithms)}\\
+&= \nobs \logf{1 + \frac{\RSS_0 - \RSS_1}{\RSS_1}}
+&& \text{(write $\RSS_0 = \RSS_1 + (\RSS_0 - \RSS_1)$)}
+\end{aligned}
+$$ {#eq-nested-lrt-proof}
+:::
