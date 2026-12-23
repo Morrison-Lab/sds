@@ -3,9 +3,11 @@
 
 A **false negative** is the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event)
 that a [diagnostic test](#def-diagnostic-test) is [negative](#def-negative-classification) ($\negclass$)
+<!-- check-literal-math-letters: allow -->
 and the person tested has the disease ($D$)
 [@wiktionary_false_negative; @wikipedia_sensitivity_and_specificity]:
 
+<!-- check-literal-math-letters: allow -->
 $$\text{false negative} \eqdef \negclass \cap D$$ {#eq-false-negative}
 
 A person for whom this event [occurs](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs) is also called a false negative.
