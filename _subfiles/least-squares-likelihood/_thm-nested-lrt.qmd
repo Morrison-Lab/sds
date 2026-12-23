@@ -14,7 +14,8 @@ $$\lrstat = \nobs \logf{1 + \frac{\RSS_0 - \RSS_1}{\RSS_1}}$$ {#eq-nested-lrt}
 ::: proof
 By @cor-mle-ols, the [ordinary least squares](correlation-regression.qmd#def-ols) [coefficients](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) of each model maximize its [log-likelihood](intro-MLEs.qmd#def-loglik),
 so @thm-max-gaussian-loglik gives the maximized log-likelihood of each model.
-The largest log-likelihood of the smaller model is at the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\evarpar_0 = \RSS_0 / \nobs$,
+Let $\hthml$ and $\hparam_0$ be the [maximum likelihood estimates](intro-MLEs.qmd#def-mle) of the parameters of the larger and the smaller model.
+The largest log-likelihood of the smaller model is at the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [estimate](estimation.qmd#def-estimate) $\evarpar_0 = \RSS_0 / \nobs$,
 and that of the [larger model](r-squared-nested-models.qmd#def-nested-regression-models) is at $\evarpar_1 = \RSS_1 / \nobs$.
 Factor $-\nobs / 2$ out of @eq-max-gaussian-loglik for each model:
 
@@ -53,7 +54,7 @@ $$
 \begin{aligned}
 \lrstat
 &= 2 \paren{\llik(\hthml) - \llik(\hparam_0)}
-&& \text{(definition)}\\
+&& \text{(definition of $\lrstat$)}\\
 &= 2 \paren{-\frac{\nobs}{2} \paren{\logf{2 \circconst \evarpar_1} + 1} + \frac{\nobs}{2} \paren{\logf{2 \circconst \evarpar_0} + 1}}
 && \text{(substitute)}\\
 &= 2 \cd \frac{\nobs}{2} \paren{-\paren{\logf{2 \circconst \evarpar_1} + 1} + \paren{\logf{2 \circconst \evarpar_0} + 1}}
@@ -69,13 +70,13 @@ $$
 &= \nobs \paren{\logf{2 \circconst \evarpar_0} - \logf{2 \circconst \evarpar_1}}
 && \text{(add $0$)}\\
 &= \nobs \logf{\frac{2 \circconst \evarpar_0}{2 \circconst \evarpar_1}}
-&& \text{(quotient rule)}\\
+&& \text{(log of a ratio)}\\
 &= \nobs \logf{\frac{\evarpar_0}{\evarpar_1}}
-&& \text{(divide by $2 \circconst$)}\\
+&& \text{(divide both by $2 \circconst$)}\\
 &= \nobs \logf{\frac{\RSS_0 / \nobs}{\RSS_1 / \nobs}}
 && \text{(substitute)}\\
 &= \nobs \logf{\frac{\RSS_0}{\RSS_1}}
-&& \text{(scale both by $\nobs$)}\\
+&& \text{(multiply both by $\nobs$)}\\
 &= \nobs \logf{1 + \frac{\RSS_0 - \RSS_1}{\RSS_1}}
 && \text{(simplified above)}
 \end{aligned}

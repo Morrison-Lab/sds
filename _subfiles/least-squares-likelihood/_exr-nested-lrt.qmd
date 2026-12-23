@@ -14,7 +14,8 @@ What is the [likelihood ratio statistic](intro-MLEs.qmd#def-lrt-stat) of the [nu
 ::: {#sol-nested-lrt}
 The [likelihood ratio statistic](intro-MLEs.qmd#def-lrt-stat) is twice the difference of the two maximized [log-likelihood](intro-MLEs.qmd#def-loglik) values,
 which @thm-max-gaussian-loglik gives.
-The smaller model's log-likelihood is largest at the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\evarpar_0 = 30 / 20 = 1.5$,
+Let $\hthml$ and $\hparam_0$ be the [maximum likelihood estimates](intro-MLEs.qmd#def-mle) of the parameters of the larger and the smaller model.
+The smaller model's log-likelihood is largest at the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [estimate](estimation.qmd#def-estimate) $\evarpar_0 = 30 / 20 = 1.5$,
 and that of the [larger model](r-squared-nested-models.qmd#def-nested-regression-models) is largest at $\evarpar_1 = 20 / 20 = 1$.
 With $\nobs / 2 = 10$, factor $-10$ out of @eq-max-gaussian-loglik for each model:
 
@@ -31,7 +32,7 @@ $$
 \begin{aligned}
 \lrstat
 &= 2 \paren{\llik(\hthml) - \llik(\hparam_0)}
-&& \text{(definition)}\\
+&& \text{(definition of $\lrstat$)}\\
 &= 2 \paren{-10 \paren{\logf{2 \circconst \cd 1} + 1} + 10 \paren{\logf{2 \circconst \cd 1.5} + 1}}
 && \text{(substitute)}\\
 &= 2 \cd 10 \paren{-\paren{\logf{2 \circconst \cd 1} + 1} + \paren{\logf{2 \circconst \cd 1.5} + 1}}
@@ -47,9 +48,9 @@ $$
 &= 20 \paren{\logf{2 \circconst \cd 1.5} - \logf{2 \circconst \cd 1}}
 && \text{(add $0$)}\\
 &= 20 \logf{\frac{2 \circconst \cd 1.5}{2 \circconst \cd 1}}
-&& \text{(quotient rule)}\\
+&& \text{(log of a ratio)}\\
 &= 20 \logf{1.5}
-&& \text{(divide by $2 \circconst$)}\\
+&& \text{(divide both by $2 \circconst$)}\\
 &\approx 8.11
 && \text{(evaluate)}
 \end{aligned}
