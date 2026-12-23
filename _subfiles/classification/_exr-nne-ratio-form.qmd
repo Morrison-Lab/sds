@@ -1,0 +1,27 @@
+:::{#exr-nne-ratio-form}
+#### NNE in terms of two ratios
+
+Suppose a [diagnostic test](#def-diagnostic-test) has nonzero [sensitivity](#def-sensitivity)
+and the disease has nonzero [prevalence](#def-prevalence).
+
+Derive an [expression](@mcs:def-expression) for the [number needed to evaluate](#def-number-needed-to-evaluate) of the [test](#def-diagnostic-test)
+from the expression for its [positive predictive value](#def-ppv) in @thm-ppv-sens-spec-prev.
+:::
+
+{{< slidebreak >}}
+
+:::{#sol-nne-ratio-form}
+
+$$
+\ba
+\text{NNE}
+&= \frac{1}{\text{PPV}}
+&& \text{(definition of NNE)} \\
+&= \frac{1}{\paren{\frac{1}{1 + \frac{1 - \text{spec}}{\text{sens}} \cd \frac{1 - \prev}{\prev}}}}
+&& \text{(PPV in terms of the two ratios)} \\
+&= 1 + \frac{1 - \text{spec}}{\text{sens}} \cd \frac{1 - \prev}{\prev}
+&& \text{(reciprocal of a reciprocal)}
+\ea
+$$ {#eq-nne-ratio-form-sol}
+
+:::

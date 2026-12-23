@@ -1,0 +1,79 @@
+:::{#exm-nne-ratio-form}
+#### NNE of a COVID-19 test as the prevalence falls
+
+Suppose the [prevalence](#def-prevalence) of COVID-19 is 1%,
+and the [test](#def-diagnostic-test) of @exm-sensitivity and @exm-specificity keeps its 99% [sensitivity](#def-sensitivity) and 99% [specificity](#def-specificity).
+@thm-nne-ratio-form gives its [number needed to evaluate](#def-number-needed-to-evaluate):
+
+$$
+\ba
+\text{NNE}
+&= 1 + \frac{1 - 0.99}{0.99} \cd \frac{1 - 0.01}{0.01}
+&& \text{(substitute the given values)} \\
+&= 1 + \frac{0.01}{0.99} \cd \frac{0.99}{0.01}
+&& \text{(subtract in each numerator)} \\
+&= 1 + 1
+&& \text{(multiply reciprocals)} \\
+&= 2
+&& \text{(add)}
+\ea
+$$ {#eq-nne-ratio-form-exm}
+
+Half of the people who test [positive](#def-positive-classification) have COVID-19.
+@fig-nne-prevalence shows the [NNE](#def-number-needed-to-evaluate) at other prevalences,
+and for two more tests, with specificities of 95% and 90%.
+
+```{r}
+#| label: fig-nne-prevalence
+#| code-fold: true
+#| code-summary: "Code: plot the NNE against the prevalence"
+#| fig-cap: "The number needed to evaluate of three tests, each with a sensitivity of 99%, against the prevalence of the disease. Both axes have logarithmic scales. The point marks a prevalence of 1% and a specificity of 99%, where the number needed to evaluate is 2."
+#| fig-alt: >-
+#|   Three falling curves of the number needed to evaluate against prevalence,
+#|   from 0.1% to 50%. At a prevalence of 0.1% the curves start near 11, 51
+#|   and 102, for specificities of 99%, 95% and 90%. All three approach 1 as
+#|   the prevalence rises. A point marks 2 on the lowest curve, at 1%.
+#| fig-width: 7
+#| fig-height: 4.5
+specificities <- c(0.90, 0.95, 0.99)
+test_colors <- c("90%" = "#D55E00", "95%" = "#009E73", "99%" = "#0072B2")
+log10_prevalences <- seq(-3, -0.3, by = 0.01)
+
+nne_curves <-
+  tidyr::expand_grid(
+    Prevalence = 10^log10_prevalences,
+    specificity = specificities
+  ) |>
+  dplyr::mutate(
+    percent = 100 * specificity,
+    Specificity = paste0(percent, "%"),
+    ratio_product = (1 - specificity) / 0.99 * (1 - Prevalence) / Prevalence,
+    `Number needed to evaluate` = 1 + ratio_product
+  )
+
+worked_test <- tibble::tibble(
+  Prevalence = 0.01,
+  `Number needed to evaluate` = 2,
+  Specificity = "99%"
+)
+
+percent_labels <- scales::label_percent(drop0trailing = TRUE)
+
+nne_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = Prevalence,
+    y = `Number needed to evaluate`,
+    color = Specificity,
+    linetype = Specificity
+  ) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_point(data = worked_test, size = 3, show.legend = FALSE) +
+  ggplot2::scale_x_log10(labels = percent_labels) +
+  ggplot2::scale_y_log10() +
+  ggplot2::scale_color_manual(values = test_colors) +
+  ggplot2::theme_bw(base_size = 14) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

@@ -1,0 +1,37 @@
+:::{#thm-nne-ratio-form}
+#### The NNE is one plus the product of two ratios
+
+Take a [diagnostic test](#def-diagnostic-test) with [specificity](#def-specificity) $\text{spec}$
+and nonzero [sensitivity](#def-sensitivity) $\text{sens}$,
+for a disease with nonzero [prevalence](#def-prevalence) $\prev$.
+The [number needed to evaluate](#def-number-needed-to-evaluate) is one plus the product of two [ratios](@mds:def-ratio):
+
+- one minus the specificity, divided by the sensitivity;
+- one minus the prevalence, divided by the prevalence.
+
+$$
+\text{NNE} =
+1 + \frac{1 - \text{spec}}{\text{sens}} \cd \frac{1 - \prev}{\prev}
+$$ {#eq-nne-ratio-form}
+:::
+
+::: proof
+
+By @thm-ppv-sens-spec-prev,
+the [positive predictive value](#def-ppv) is one over a [sum](@mds:def-summation) that is at least 1,
+so it is nonzero, and the [NNE](#def-number-needed-to-evaluate) is defined.
+Then:
+
+$$
+\ba
+\text{NNE}
+&= \frac{1}{\text{PPV}}
+&& \text{(definition of NNE)} \\
+&= \frac{1}{\paren{\frac{1}{1 + \frac{1 - \text{spec}}{\text{sens}} \cd \frac{1 - \prev}{\prev}}}}
+&& \text{(PPV in terms of the two ratios)} \\
+&= 1 + \frac{1 - \text{spec}}{\text{sens}} \cd \frac{1 - \prev}{\prev}
+&& \text{(reciprocal of a reciprocal)}
+\ea
+$$ {#eq-nne-ratio-form-proof}
+
+:::

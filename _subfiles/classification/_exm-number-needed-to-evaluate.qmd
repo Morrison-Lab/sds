@@ -1,0 +1,73 @@
+:::{#exm-number-needed-to-evaluate}
+#### NNE of a COVID-19 test in two populations
+
+@exm-ppv-sens-spec-prev uses one COVID-19 [test](#def-diagnostic-test) in two [populations](exploratory-descriptive.qmd#def-population).
+Where the [prevalence](#def-prevalence) is 7%,
+its [positive predictive value](#def-ppv) is about $1 / 1.134$,
+so its [number needed to evaluate](#def-number-needed-to-evaluate) is:
+
+$$
+\ba
+\text{NNE}
+&= \frac{1}{\text{PPV}}
+&& \text{(definition of NNE)} \\
+&\approx \frac{1}{\paren{1 / 1.134}}
+&& \text{(substitute the PPV)} \\
+&= 1.134
+&& \text{(reciprocal of a reciprocal)}
+\ea
+$$ {#eq-nne-exm}
+
+Where the prevalence is 0.1%,
+the positive predictive value is about $1 / 11.09$,
+and the same steps give:
+
+$$\text{NNE} \approx 11.09$$ {#eq-nne-exm-2}
+
+@fig-number-needed-to-evaluate draws 100 people who test positive in each population.
+The [NNE](#def-number-needed-to-evaluate) is about the number of tiles in a panel for each dark tile.
+
+```{r}
+#| label: fig-number-needed-to-evaluate
+#| code-fold: true
+#| code-summary: "Code: draw 100 people who test positive in each population"
+#| fig-cap: "Of 100 people who test positive for COVID-19, about 88 have it where the prevalence is 7%, and about 9 have it where the prevalence is 0.1%. Each tile is one person who tests positive. The test has a sensitivity and a specificity of 99% in both populations."
+#| fig-alt: >-
+#|   Two grids of 100 tiles, one tile for each person who tests positive.
+#|   With a prevalence of 7%, 88 tiles are dark, for people with COVID-19,
+#|   and 12 are light. With a prevalence of 0.1%, only 9 tiles are dark
+#|   and 91 are light.
+#| fig-width: 7
+#| fig-height: 4.2
+covid_colors <- c("Has COVID-19" = "#08519c", "No COVID-19" = "#fdd0a2")
+two_prevalences <- c(0.07, 0.001)
+
+positive_people <-
+  tidyr::expand_grid(
+    prevalence = two_prevalences,
+    row = 1:10,
+    column = 1:10
+  ) |>
+  dplyr::mutate(
+    person = 10 * (row - 1) + column,
+    false_per_true = (0.01 / 0.99) * (1 - prevalence) / prevalence,
+    has_covid = person <= 100 / (1 + false_per_true),
+    `Person who tests positive` =
+      ifelse(has_covid, "Has COVID-19", "No COVID-19"),
+    percent = 100 * prevalence,
+    population_name = paste0("Prevalence ", percent, "%"),
+    population = forcats::fct_inorder(population_name)
+  )
+
+positive_people |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = column, y = -row, fill = `Person who tests positive`) +
+  ggplot2::geom_tile(color = "white", linewidth = 1) +
+  ggplot2::facet_wrap("population") +
+  ggplot2::scale_fill_manual(values = covid_colors) +
+  ggplot2::coord_equal() +
+  ggplot2::theme_void(base_size = 14) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+:::

@@ -1,0 +1,42 @@
+<!-- check-literal-math-letters: ignore-file: D is this page's symbol for the event that a person has the disease -->
+
+:::{#thm-nne-expected-true-positives}
+#### The expected number of true positives is the number of positive tests divided by the NNE
+
+Draw $\nobs$ people [at random](@pds:def-random-choice) from those in a [population](exploratory-descriptive.qmd#def-population) who [test](#def-diagnostic-test) [positive](#def-positive-classification)
+on a [diagnostic test](#def-diagnostic-test) with a nonzero [positive predictive value](#def-ppv) there.
+Let $D_\iobs$ be the [event](@pds:def-event) that person $\iobs$ has the disease,
+and $\indic{D_\iobs}$ its [indicator](@mds:def-indicator-function).
+The [expected](@pds:def-expectation) number of [true positives](#def-true-positive) among them
+is $\nobs$ divided by the [number needed to evaluate](#def-number-needed-to-evaluate):
+
+$$
+\E{\sumin \indic{D_\iobs}} = \frac{\nobs}{\text{NNE}}
+$$ {#eq-nne-expected-true-positives}
+:::
+
+::: proof
+
+Each person is drawn [at random](@pds:def-random-choice) from those who [test](#def-diagnostic-test) positive,
+so each $\indic{D_\iobs}$ has a [Bernoulli distribution](@pds:def-bernoulli)
+that takes the value 1 with [probability](@pds:def-probability) equal to the [positive predictive value](#def-ppv).
+[Expectation](@pds:def-expectation) is [linear over finite sums](@pds:lem-linearity-finite-sum),
+and the [mean of a Bernoulli variable](@pds:thm-bernoulli-mean) is its probability of being 1, so:
+
+$$
+\ba
+\E{\sumin \indic{D_\iobs}}
+&= \sumin \E{\indic{D_\iobs}}
+&& \text{(linearity of expectation)} \\
+&= \sumin \text{PPV}
+&& \text{(Bernoulli mean)} \\
+&= \nobs \cd \text{PPV}
+&& \text{(add } \nobs \text{ equal terms)} \\
+&= \nobs \cd \frac{1}{\text{NNE}}
+&& \text{(definition of NNE)} \\
+&= \frac{\nobs}{\text{NNE}}
+&& \text{(multiply)}
+\ea
+$$ {#eq-nne-expected-true-positives-proof}
+
+:::

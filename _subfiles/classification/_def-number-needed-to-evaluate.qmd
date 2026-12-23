@@ -1,0 +1,12 @@
+:::{#def-number-needed-to-evaluate}
+#### Number needed to evaluate, NNE, workup to detection ratio
+
+The **number needed to evaluate** (**NNE**, also called the **workup to detection ratio**)
+of a [diagnostic test](#def-diagnostic-test)
+with a nonzero [positive predictive value](#def-ppv)
+is the [reciprocal](@mcs:def-reciprocal) of that positive predictive value:
+
+$$\text{NNE} \eqdef \frac{1}{\text{PPV}}$$ {#eq-nne}
+
+Source: @romerobrufau2015cstatistic.
+:::
