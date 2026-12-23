@@ -9,15 +9,17 @@ format:
     output-file: mle-models-handout.pdf
   docx:
     output-file: mle-models-handout.docx
+resources:
+  - data/birthwt.csv
 ---
-
-<!-- check-heading-siblings: allow: the Bernoulli section moved here unchanged from intro-MLEs (#743); grouping its subheadings is #744 -->
 
 # Maximum likelihood for a Bernoulli model without covariates {#sec-bernoulli-mle}
 
 {{< include sds/_subfiles/shared-config.qmd >}}
 
-## The likelihood
+## Likelihood
+
+### The likelihood
 
 {{< include sds/_subfiles/intro-MLEs/_exr-bernoulli-likelihood-one-group.qmd >}}
 
@@ -27,7 +29,7 @@ format:
 
 {{< slidebreak >}}
 
-## Log-likelihood contributions
+### Log-likelihood contributions
 
 {{< include sds/_subfiles/intro-MLEs/_exr-bernoulli-loglik-contribution.qmd >}}
 
@@ -45,7 +47,7 @@ format:
 
 {{< slidebreak >}}
 
-## The log-likelihood of the sample
+### The log-likelihood of the sample
 
 {{< include sds/_subfiles/intro-MLEs/_exr-bernoulli-loglik-one-group.qmd >}}
 
@@ -55,7 +57,9 @@ format:
 
 {{< slidebreak >}}
 
-## Score contributions
+## Score
+
+### Score contributions
 
 {{< include sds/_subfiles/intro-MLEs/_exm-precision-bernoulli.qmd >}}
 
@@ -109,7 +113,7 @@ format:
 
 {{< slidebreak >}}
 
-## The score function of the sample
+### The score function of the sample
 
 {{< include sds/_subfiles/intro-MLEs/_exr-bernoulli-sample-mean-deviation.qmd >}}
 
@@ -123,7 +127,7 @@ format:
 
 {{< slidebreak >}}
 
-## Solving the score equation
+### Solving the score equation
 
 {{< include sds/_subfiles/intro-MLEs/_exr-bernoulli-score-equation.qmd >}}
 
@@ -137,7 +141,9 @@ format:
 
 {{< slidebreak >}}
 
-## Hessian contributions
+## Hessian
+
+### Hessian contributions
 
 {{< include sds/_subfiles/intro-MLEs/_exr-bernoulli-hessian-contribution.qmd >}}
 
@@ -171,7 +177,7 @@ format:
 
 {{< slidebreak >}}
 
-## The Hessian of the sample
+### The Hessian of the sample
 
 {{< include sds/_subfiles/intro-MLEs/_exr-bernoulli-hessian-sum.qmd >}}
 
@@ -181,7 +187,7 @@ format:
 
 {{< slidebreak >}}
 
-## Checking that the Hessian is negative definite
+### Checking that the Hessian is negative definite
 
 {{< include sds/_subfiles/intro-MLEs/_exr-bernoulli-hessian-nd.qmd >}}
 
@@ -198,6 +204,10 @@ format:
 {{< slidebreak >}}
 
 {{< include sds/_subfiles/intro-MLEs/_thm-bernoulli-mle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/intro-MLEs/_exm-bernoulli-mle.qmd >}}
 
 {{< slidebreak >}}
 
