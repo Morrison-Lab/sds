@@ -302,16 +302,6 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean"
   },
   {
-   "id": "mcs/expressions-algorithms#def-expression",
-   "site": "mcs",
-   "page": "expressions-algorithms",
-   "div": "def-expression",
-   "kind": "def",
-   "title": "expression",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-expression"
-  },
-  {
    "id": "mcs/functions#def-function",
    "site": "mcs",
    "page": "functions",
@@ -360,16 +350,6 @@
    "title": "subset",
    "external": true,
    "url": "https://morrison-lab.github.io/mcs/sets.html#def-subset"
-  },
-  {
-   "id": "mds/algebra-basics#def-maximum",
-   "site": "mds",
-   "page": "algebra-basics",
-   "div": "def-maximum",
-   "kind": "def",
-   "title": "maximum",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum"
   },
   {
    "id": "mds/algebra-basics#def-power",
@@ -8321,18 +8301,6 @@
   ],
   [
    "sds/least-squares-likelihood#thm-max-gaussian-loglik",
-   "mds/algebra-basics#def-maximum"
-  ],
-  [
-   "sds/least-squares-likelihood#thm-max-gaussian-loglik",
-   "mds/calculus-derivatives#def-derivative"
-  ],
-  [
-   "sds/least-squares-likelihood#thm-max-gaussian-loglik",
-   "pds/loss-risk#def-outcome"
-  ],
-  [
-   "sds/least-squares-likelihood#thm-max-gaussian-loglik",
    "sds/correlation-regression#def-cond-gaussian"
   ],
   [
@@ -8350,26 +8318,6 @@
   [
    "sds/least-squares-likelihood#thm-max-gaussian-loglik",
    "sds/least-squares-likelihood#cor-mle-ols"
-  ],
-  [
-   "sds/least-squares-likelihood#thm-nested-lrt",
-   "mcs/expressions-algorithms#def-expression"
-  ],
-  [
-   "sds/least-squares-likelihood#thm-nested-lrt",
-   "mds/algebra-exponentials#def-natural-log"
-  ],
-  [
-   "sds/least-squares-likelihood#thm-nested-lrt",
-   "pds/independence#def-indpt"
-  ],
-  [
-   "sds/least-squares-likelihood#thm-nested-lrt",
-   "pds/random-variables#def-normal"
-  ],
-  [
-   "sds/least-squares-likelihood#thm-nested-lrt",
-   "pds/variance-covariance#def-variance"
   ],
   [
    "sds/least-squares-likelihood#thm-nested-lrt",

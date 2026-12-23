@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 12:07:55 (PST)
+Last modified: 2026-12-23 12:24:08 (PST)
 
 Fitting a regression by [least squares](correlation-regression.llms.md#def-ols), by the smallest [mean squared error](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse), and by [maximum likelihood](intro-MLEs.llms.md#def-mle) under [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) errors all give the same [estimate](estimation.llms.md#def-estimate) of the parameters of the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation).
 
@@ -423,7 +423,7 @@ slope_curve
 
 > **NOTE:**
 >
-> *Proof*. By [Corollary 2](#cor-mle-ols), the [ordinary least squares](correlation-regression.llms.md#def-ols) [coefficients](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) of each model maximize its [log-likelihood](intro-MLEs.llms.md#def-loglik), so [Theorem 2](#thm-max-gaussian-loglik) gives the maximized log-likelihood of each model. Let $\hat\theta_{\text{ML}}$ and $\hat{\theta}_0$ be the [maximum likelihood estimates](intro-MLEs.llms.md#def-mle) of the parameters of the larger and the smaller model. The largest log-likelihood of the smaller model is at the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [estimate](estimation.llms.md#def-estimate) $\hat{\sigma}^2_0 = \operatorname{RSS}_0 / n$, and that of the [larger model](r-squared-nested-models.llms.md#def-nested-regression-models) is at $\hat{\sigma}^2_1 = \operatorname{RSS}_1 / n$. Factor $-n/ 2$ out of [Equation 8](#eq-max-gaussian-loglik) for each model:
+> *Proof*. By [Corollary 2](#cor-mle-ols), the [ordinary least squares](correlation-regression.llms.md#def-ols) [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) of each model maximize its [log-likelihood](intro-MLEs.llms.md#def-loglik), so [Theorem 2](#thm-max-gaussian-loglik) gives the maximized log-likelihood of each model. Let $\hat\theta_{\text{ML}}$ and $\hat{\theta}_0$ be the [maximum likelihood estimates](intro-MLEs.llms.md#def-mle) of the parameters of the larger and the smaller model. The largest log-likelihood of the smaller model is at the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) [estimate](estimation.llms.md#def-estimate) $\hat{\sigma}^2_0 = \operatorname{RSS}_0 / n$, and that of the [larger model](r-squared-nested-models.llms.md#def-nested-regression-models) is at $\hat{\sigma}^2_1 = \operatorname{RSS}_1 / n$. Factor $-n/ 2$ out of [Equation 8](#eq-max-gaussian-loglik) for each model:
 >
 > $$\begin{aligned}
 > \ell(\hat\theta_{\text{ML}}) &= -\frac{n}{2} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{2 \pi\hat{\sigma}^2_1\right\}\mathclose{}} + 1\right)\mathclose{}\\
@@ -431,7 +431,7 @@ slope_curve
 > \end{aligned}
 > \tag{14}$$
 >
-> The [expression](https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-expression) inside the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in [Equation 13](#eq-nested-lrt) simplifies:
+> The [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) inside the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) in [Equation 13](#eq-nested-lrt) simplifies:
 >
 > $$\begin{aligned}
 > 1 + \frac{\operatorname{RSS}_0 - \operatorname{RSS}_1}{\operatorname{RSS}_1}
@@ -507,7 +507,7 @@ slope_curve
 > #> [1] 0.0258284
 > ```
 >
-> The models differ by two [coefficients](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter), so [Wilks’s theorem](intro-MLEs.llms.md#thm-wilks) gives the [statistic](sufficiency.llms.md#def-statistic), for large $n$, approximately the $\chi^{2}_{2}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) under the [null hypothesis](inference.llms.md#def-null-hypothesis) that both are $0$. [Figure 5](#fig-nested-lrt) shades the [p-value](inference.llms.md#def-p-value), 0.026, as an area under that distribution’s curve.
+> The models differ by two [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient), so [Wilks’s theorem](intro-MLEs.llms.md#thm-wilks) gives the [statistic](sufficiency.llms.md#def-statistic), for large $n$, approximately the $\chi^{2}_{2}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) under the [null hypothesis](inference.llms.md#def-null-hypothesis) that both are $0$. [Figure 5](#fig-nested-lrt) shades the [p-value](inference.llms.md#def-p-value), 0.026, as an area under that distribution’s curve.
 >
 > > **NOTE:**
 > >
@@ -541,7 +541,7 @@ slope_curve
 
 > **NOTE:**
 >
-> *Remark 2* (The partial F-test and the likelihood ratio test agree in large samples). Let the [larger model](r-squared-nested-models.llms.md#def-nested-regression-models) of [Theorem 3](#thm-nested-lrt) have $p$ [coefficients](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) besides the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and let the smaller one have $\operatorname{df}$ fewer. For large $n$ under the [null hypothesis](inference.llms.md#def-null-hypothesis) that the smaller model is correct, the relative drop $(\operatorname{RSS}_0 - \operatorname{RSS}_1) / \operatorname{RSS}_1$ is near $0$, where the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of one plus a small number is close to that number. So by [Equation 13](#eq-nested-lrt), $\Lambda$ is close to $n(\operatorname{RSS}_0 - \operatorname{RSS}_1) / \operatorname{RSS}_1$. The [statistic](sufficiency.llms.md#def-statistic) of the [partial F-test](r-squared-nested-models.llms.md#def-partial-f-test), multiplied by $\operatorname{df}$, is $(n- p- 1) (\operatorname{RSS}_0 - \operatorname{RSS}_1) / \operatorname{RSS}_1$, which is close to the same value when $n$ is much larger than $p$. Under the null hypothesis, both quantities therefore have approximately the $\chi^{2}_{\operatorname{df}}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). The partial F-test needs no large-sample approximation when the errors are [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), while the [likelihood ratio test](intro-MLEs.llms.md#def-lrt-stat) does.
+> *Remark 2* (The partial F-test and the likelihood ratio test agree in large samples). Let the [larger model](r-squared-nested-models.llms.md#def-nested-regression-models) of [Theorem 3](#thm-nested-lrt) have $p$ [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) besides the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and let the smaller one have $\operatorname{df}$ fewer. For large $n$ under the [null hypothesis](inference.llms.md#def-null-hypothesis) that the smaller model is correct, the relative drop $(\operatorname{RSS}_0 - \operatorname{RSS}_1) / \operatorname{RSS}_1$ is near $0$, where the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of one plus a small number is close to that number. So by [Equation 13](#eq-nested-lrt), $\Lambda$ is close to $n(\operatorname{RSS}_0 - \operatorname{RSS}_1) / \operatorname{RSS}_1$. The [statistic](sufficiency.llms.md#def-statistic) of the [partial F-test](r-squared-nested-models.llms.md#def-partial-f-test), multiplied by $\operatorname{df}$, is $(n- p- 1) (\operatorname{RSS}_0 - \operatorname{RSS}_1) / \operatorname{RSS}_1$, which is close to the same value when $n$ is much larger than $p$. Under the null hypothesis, both quantities therefore have approximately the $\chi^{2}_{\operatorname{df}}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). The partial F-test needs no large-sample approximation when the errors are [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), while the [likelihood ratio test](intro-MLEs.llms.md#def-lrt-stat) does.
 
 # References
 
