@@ -28,7 +28,7 @@ wf_or_row |>
 ```
 
 [Fitted](model-validation.qmd#def-fitted-model) [odds ratio](categorical-tests.qmd#def-odds-ratio) of recovery for the treatment group against the [control](categorical-tests.qmd#rem-control-in-experiments) group, among six patients,
-with its 95% [confidence interval](inference.qmd#def-confidence-interval), on a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) scale.
-The dashed line marks an odds ratio of $1$, equal [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) in both groups.
+with its 95% [confidence interval](inference.qmd#def-confidence-interval), on a [log](@mds:def-logarithm) scale.
+The dashed line marks an odds ratio of $1$, equal [odds](@pds:def-odds) in both groups.
 
 :::

@@ -2,12 +2,12 @@
 
 #### Exponentiating an interval for a logistic coefficient gives an interval for its odds multiplier
 
-Let $\paren{\cilo, \ciup}$ be the [Wald confidence interval](intro-MLEs.qmd#def-wald-ci) with level $1 - \siglevel$ for a coefficient $\coef{\coordidxalt}$ other than the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\coef{0}$,
+Let $\paren{\cilo, \ciup}$ be the [Wald confidence interval](intro-MLEs.qmd#def-wald-ci) with level $1 - \siglevel$ for a coefficient $\coef{\coordidxalt}$ other than the [intercept term](@mds:def-intercept-term) $\coef{0}$,
 from @cor-logistic-wald.
 The [odds multiplier](#def-odds-multiplier) of a one-unit increase in $\predvar_\coordidxalt$
-that holds the other [predictors](https://morrison-lab.github.io/pds/loss-risk.html#def-input) fixed is $\e{\coef{\coordidxalt}}$.
-The [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $\paren{\e{\cilo}, \e{\ciup}}$ between the [exponentials](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function)
-of the [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval)
+that holds the other [predictors](@pds:def-input) fixed is $\e{\coef{\coordidxalt}}$.
+The [interval](@mcs:def-interval) $\paren{\e{\cilo}, \e{\ciup}}$ between the [exponentials](@mds:def-exponential-function)
+of the [endpoints](@mcs:def-interval)
 is a [confidence interval](inference.qmd#def-confidence-interval) for this multiplier with the same level:
 
 $$
@@ -18,17 +18,17 @@ $$ {#eq-logistic-odds-interval}
 
 ::: proof
 
-Increasing $\predvar_\coordidxalt$ by one unit with the other [predictors](https://morrison-lab.github.io/pds/loss-risk.html#def-input) fixed
-is a change $\diffvpredvar$ in the predictor [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector)
+Increasing $\predvar_\coordidxalt$ by one unit with the other [predictors](@pds:def-input) fixed
+is a change $\diffvpredvar$ in the predictor [vector](@lads:def-column-vector)
 whose entry for $\predvar_\coordidxalt$ is $1$
 and whose other entries are $0$.
-Its [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) with $\vcoef$ is $\coef{\coordidxalt}$,
+Its [dot product](@lads:def-dot-product) with $\vcoef$ is $\coef{\coordidxalt}$,
 so its [odds multiplier](#def-odds-multiplier) is $\e{\coef{\coordidxalt}}$.
 
-The [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) is strictly increasing,
+The [exponential function](@mds:def-exponential-function) is strictly increasing,
 so it keeps the order of $\cilo$, $\coef{\coordidxalt}$, and $\ciup$.
-So $\coef{\coordidxalt}$ is in the first [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) exactly when $\e{\coef{\coordidxalt}}$ is in the second.
-The two [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) are the same,
-so they have the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
+So $\coef{\coordidxalt}$ is in the first [interval](@mcs:def-interval) exactly when $\e{\coef{\coordidxalt}}$ is in the second.
+The two [events](@pds:def-event) are the same,
+so they have the same [probability](@pds:def-probability).
 
 :::
