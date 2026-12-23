@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 06:02:15 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 13:24:02 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -613,7 +613,58 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/variance-covariance.h
 <span id="cb4-5"><a aria-label="5"></a><span class="fu">nrow</span>(hers_nested)</span>
 <span id="cb4-6"><a aria-label="6"></a><span class="co">#&gt; [1] 2758</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The smaller model sets <span class="math inline">\(\beta_{\text{age}} = \beta_{\text{exercise}} = 0\)</span> in the larger one.</p>
+<p>The smaller model sets <span class="math inline">\(\beta_{\text{age}} = \beta_{\text{exercise}} = 0\)</span> in the larger one. <a href="#/fig-hers-nested-models" class="quarto-xref">Figure&nbsp;2</a> draws both fits.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>mean_age <span class="ot">&lt;-</span> <span class="fu">mean</span>(hers_nested<span class="sc">$</span>age)</span>
+<span id="cb5-2"><a aria-label="2"></a>exercise_levels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"no"</span>, <span class="st">"yes"</span>)</span>
+<span id="cb5-3"><a aria-label="3"></a>nested_grid <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb5-4"><a aria-label="4"></a>  <span class="at">BMI =</span> <span class="dv">15</span><span class="sc">:</span><span class="dv">50</span>,</span>
+<span id="cb5-5"><a aria-label="5"></a>  <span class="at">age =</span> mean_age,</span>
+<span id="cb5-6"><a aria-label="6"></a>  <span class="at">exercise =</span> exercise_levels</span>
+<span id="cb5-7"><a aria-label="7"></a>)</span>
+<span id="cb5-8"><a aria-label="8"></a>nested_lines <span class="ot">&lt;-</span> nested_grid <span class="sc">|&gt;</span></span>
+<span id="cb5-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb5-10"><a aria-label="10"></a>    <span class="at">larger =</span> <span class="fu">predict</span>(fit_larger, <span class="at">newdata =</span> nested_grid),</span>
+<span id="cb5-11"><a aria-label="11"></a>    <span class="at">smaller =</span> <span class="fu">predict</span>(fit_smaller, <span class="at">newdata =</span> nested_grid)</span>
+<span id="cb5-12"><a aria-label="12"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-13"><a aria-label="13"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb5-14"><a aria-label="14"></a>    larger<span class="sc">:</span>smaller,</span>
+<span id="cb5-15"><a aria-label="15"></a>    <span class="at">names_to =</span> <span class="st">"model"</span>,</span>
+<span id="cb5-16"><a aria-label="16"></a>    <span class="at">values_to =</span> <span class="st">"Mean glucose (mg/dL)"</span></span>
+<span id="cb5-17"><a aria-label="17"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-18"><a aria-label="18"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb5-19"><a aria-label="19"></a>    <span class="at">Model =</span> dplyr<span class="sc">::</span><span class="fu">case_when</span>(</span>
+<span id="cb5-20"><a aria-label="20"></a>      model <span class="sc">==</span> <span class="st">"smaller"</span> <span class="sc">~</span> <span class="st">"smaller"</span>,</span>
+<span id="cb5-21"><a aria-label="21"></a>      exercise <span class="sc">==</span> <span class="st">"yes"</span> <span class="sc">~</span> <span class="st">"larger, exercises"</span>,</span>
+<span id="cb5-22"><a aria-label="22"></a>      <span class="at">.default =</span> <span class="st">"larger, does not exercise"</span></span>
+<span id="cb5-23"><a aria-label="23"></a>    )</span>
+<span id="cb5-24"><a aria-label="24"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-25"><a aria-label="25"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(<span class="st">`</span><span class="at">Body mass index (kg/m^2)</span><span class="st">`</span> <span class="ot">=</span> BMI)</span>
+<span id="cb5-26"><a aria-label="26"></a></span>
+<span id="cb5-27"><a aria-label="27"></a>nested_lines <span class="sc">|&gt;</span></span>
+<span id="cb5-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb5-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb5-30"><a aria-label="30"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">Body mass index (kg/m^2)</span><span class="st">`</span>,</span>
+<span id="cb5-31"><a aria-label="31"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">Mean glucose (mg/dL)</span><span class="st">`</span>,</span>
+<span id="cb5-32"><a aria-label="32"></a>    <span class="at">color =</span> Model,</span>
+<span id="cb5-33"><a aria-label="33"></a>    <span class="at">linetype =</span> Model</span>
+<span id="cb5-34"><a aria-label="34"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb5-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-hers-nested-models" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-hers-nested-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Mean fasting glucose against body mass index in the two models for HERS. The <a href="#/def-nested-regression-models">larger model</a> has one line for participants who exercise and one for those who do not, both drawn at the mean age.
+</figcaption><div aria-describedby="fig-hers-nested-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="r-squared-nested-models_files/figure-html/hers-nested-models-lines-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Mean fasting glucose against body mass index in the two models for HERS. The larger model has one line for participants who exercise and one for those who do not, both drawn at the mean age."><img data-src="r-squared-nested-models_files/figure-html/hers-nested-models-lines-1.png" alt="Three rising lines of mean glucose against BMI, close together. In the larger model, the line for participants who exercise runs about 3 mg/dL below the parallel line for those who do not. The line of the smaller model is slightly steeper and starts between them." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section class="slide level2"><div id="def-partial-f-test" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Partial F-test)</strong></span> Let a smaller <a href="./correlation-regression.html#def-linear-regression">linear regression model</a> be <a href="#/def-nested-regression-models">nested</a> in a <a href="#/def-nested-regression-models">larger model</a> with <span class="math inline">\(p\)</span> features, so that they differ by <span class="math inline">\(q\)</span> coefficients, and let both be fitted by <a href="./correlation-regression.html#def-ols">ordinary least squares</a> to <span class="math inline">\(n\)</span> observations. Write <span class="math inline">\(\text{RSS}_0\)</span> and <span class="math inline">\(\text{RSS}_1\)</span> for the <a href="./correlation-regression.html#def-rss">residual sums of squares</a> of the smaller and the larger fit. The <strong>partial F-test</strong> of</p>
@@ -639,9 +690,9 @@ F \stackrel{\text{def}}{=}\frac{(\text{RSS}_0 - \text{RSS}_1) / q}{\text{RSS}_1 
 </section><section class="slide level2"><div id="exm-hers-partial-f" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Partial F-test of age and exercise in HERS)</strong></span> For the models of <a href="#/exm-hers-nested-models" class="quarto-xref">Example&nbsp;3</a>, <code><a href="https://rdrr.io/r/stats/anova.html">anova()</a></code> gives the <a href="#/def-partial-f-test">partial F-test</a>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">anova</span>(fit_smaller, fit_larger) <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a aria-label="2"></a>  parameters<span class="sc">::</span><span class="fu">parameters</span>() <span class="sc">|&gt;</span></span>
-<span id="cb5-3"><a aria-label="3"></a>  parameters<span class="sc">::</span><span class="fu">print_md</span>(<span class="at">digits =</span> <span class="dv">3</span>, <span class="at">footer =</span> <span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">anova</span>(fit_smaller, fit_larger) <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a aria-label="2"></a>  parameters<span class="sc">::</span><span class="fu">parameters</span>() <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a aria-label="3"></a>  parameters<span class="sc">::</span><span class="fu">print_md</span>(<span class="at">digits =</span> <span class="dv">3</span>, <span class="at">footer =</span> <span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top">
 <colgroup>
@@ -691,32 +742,20 @@ F \stackrel{\text{def}}{=}\frac{(\text{RSS}_0 - \text{RSS}_1) / q}{\text{RSS}_1 
 </div>
 <p>The definition gives the same <a href="./sufficiency.html#def-statistic">statistic</a>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>rss0 <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">residuals</span>(fit_smaller)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb6-2"><a aria-label="2"></a>rss1 <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">residuals</span>(fit_larger)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb6-3"><a aria-label="3"></a>n <span class="ot">&lt;-</span> <span class="fu">nobs</span>(fit_larger)</span>
-<span id="cb6-4"><a aria-label="4"></a>p <span class="ot">&lt;-</span> <span class="fu">length</span>(<span class="fu">coef</span>(fit_larger)) <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb6-5"><a aria-label="5"></a>q <span class="ot">&lt;-</span> p <span class="sc">-</span> (<span class="fu">length</span>(<span class="fu">coef</span>(fit_smaller)) <span class="sc">-</span> <span class="dv">1</span>)</span>
-<span id="cb6-6"><a aria-label="6"></a>f_stat <span class="ot">&lt;-</span> ((rss0 <span class="sc">-</span> rss1) <span class="sc">/</span> q) <span class="sc">/</span> (rss1 <span class="sc">/</span> (n <span class="sc">-</span> p <span class="sc">-</span> <span class="dv">1</span>))</span>
-<span id="cb6-7"><a aria-label="7"></a><span class="fu">c</span>(</span>
-<span id="cb6-8"><a aria-label="8"></a>  <span class="at">f =</span> f_stat,</span>
-<span id="cb6-9"><a aria-label="9"></a>  <span class="at">p_value =</span> <span class="fu">pf</span>(f_stat, q, n <span class="sc">-</span> p <span class="sc">-</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb6-10"><a aria-label="10"></a>)</span>
-<span id="cb6-11"><a aria-label="11"></a><span class="co">#&gt;         f   p_value </span></span>
-<span id="cb6-12"><a aria-label="12"></a><span class="co">#&gt; 3.6558211 0.0259658</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>rss0 <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">residuals</span>(fit_smaller)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb7-2"><a aria-label="2"></a>rss1 <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">residuals</span>(fit_larger)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb7-3"><a aria-label="3"></a>n <span class="ot">&lt;-</span> <span class="fu">nobs</span>(fit_larger)</span>
+<span id="cb7-4"><a aria-label="4"></a>p <span class="ot">&lt;-</span> <span class="fu">length</span>(<span class="fu">coef</span>(fit_larger)) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb7-5"><a aria-label="5"></a>q <span class="ot">&lt;-</span> p <span class="sc">-</span> (<span class="fu">length</span>(<span class="fu">coef</span>(fit_smaller)) <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb7-6"><a aria-label="6"></a>f_stat <span class="ot">&lt;-</span> ((rss0 <span class="sc">-</span> rss1) <span class="sc">/</span> q) <span class="sc">/</span> (rss1 <span class="sc">/</span> (n <span class="sc">-</span> p <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb7-7"><a aria-label="7"></a><span class="fu">c</span>(</span>
+<span id="cb7-8"><a aria-label="8"></a>  <span class="at">f =</span> f_stat,</span>
+<span id="cb7-9"><a aria-label="9"></a>  <span class="at">p_value =</span> <span class="fu">pf</span>(f_stat, q, n <span class="sc">-</span> p <span class="sc">-</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb7-10"><a aria-label="10"></a>)</span>
+<span id="cb7-11"><a aria-label="11"></a><span class="co">#&gt;         f   p_value </span></span>
+<span id="cb7-12"><a aria-label="12"></a><span class="co">#&gt; 3.6558211 0.0259658</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>With <span class="math inline">\(q = 2\)</span> and <span class="math inline">\(n - p - 1 = 2754\)</span>, <span class="math inline">\(F = 3.66\)</span>, so the data reject <span class="math inline">\(H_0\)</span> at the 5% level.</p>
-</div>
-</section><section class="slide level2"><div id="rem-partial-f-lrt" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (The partial F-test and the likelihood ratio test). </span>Let the errors be Gaussian. The <a href="./intro-MLEs.html#def-mle">maximum likelihood estimate</a> of the error <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a> of a model with <a href="./correlation-regression.html#def-rss">residual sum of squares</a> <span class="math inline">\(\text{RSS}\)</span> is <span class="math inline">\(\text{RSS} / n\)</span>, so its maximized <a href="./intro-MLEs.html#def-loglik">log-likelihood</a> is <span class="math inline">\(-\tfrac{n}{2} \log(2\pi\, \text{RSS} / n) - \tfrac{n}{2}\)</span>. The <a href="./intro-MLEs.html#def-lrt-stat">likelihood ratio statistic</a> of the <a href="./inference.html#def-null-hypothesis">null hypothesis</a> <span class="math inline">\(H_0\)</span> in the <a href="#/def-partial-f-test">partial F-test</a> is then</p>
-<p><span id="eqn-63f64796" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-  \Lambda
-  &amp;= 2\mathopen{}\left(\ell(\hat\theta_{\text{ML}}) - \ell(\hat{\theta}_0)\right)\mathclose{} \\
-  &amp;= n \log \frac{\text{RSS}_0}{\text{RSS}_1} \\
-  &amp;= n \log\mathopen{}\left(1 + \frac{\text{RSS}_0 - \text{RSS}_1}{\text{RSS}_1}\right)\mathclose{}.
-\end{aligned}
-\]</span></span></p>
-<p>For large <span class="math inline">\(n\)</span> under <span class="math inline">\(H_0\)</span>, the quantity <span class="math inline">\((\text{RSS}_0 - \text{RSS}_1) / \text{RSS}_1\)</span> is near <span class="math inline">\(0\)</span>, so <span class="math inline">\(\log(1 + u) \approx u\)</span> gives <span class="math inline">\(\Lambda\approx n (\text{RSS}_0 - \text{RSS}_1) / \text{RSS}_1\)</span>. Also <span class="math inline">\(q F = (n - p - 1) (\text{RSS}_0 - \text{RSS}_1) / \text{RSS}_1\)</span>, which is close to the same value when <span class="math inline">\(n\)</span> is much larger than <span class="math inline">\(p\)</span>. Under <span class="math inline">\(H_0\)</span>, <span class="math inline">\(\Lambda\)</span> and <span class="math inline">\(q F\)</span> therefore have approximately the <span class="math inline">\(\chi^2_q\)</span> distribution, but the F-test is exact for Gaussian errors at every <span class="math inline">\(n\)</span>, while the <a href="./intro-MLEs.html#def-lrt-stat">likelihood ratio test</a> holds only approximately. <!-- check-results-in-remarks: allow --> <!-- sds#759 tracks moving the result to a theorem --></p>
 </div>
 </section><section id="further-reading" class="slide level2" data-number="4"><h2>
 <span class="header-section-number">4</span> Further reading</h2>

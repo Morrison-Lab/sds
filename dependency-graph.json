@@ -3932,6 +3932,26 @@
    "position": 1
   },
   {
+   "id": "sds/least-squares-likelihood#thm-max-gaussian-loglik",
+   "site": "sds",
+   "page": "least-squares-likelihood",
+   "div": "thm-max-gaussian-loglik",
+   "kind": "thm",
+   "title": "The maximized Gaussian log-likelihood depends on the data only through the sample size and the residual sum of squares",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "sds/least-squares-likelihood#thm-nested-lrt",
+   "site": "sds",
+   "page": "least-squares-likelihood",
+   "div": "thm-nested-lrt",
+   "kind": "thm",
+   "title": "The likelihood ratio statistic of nested Gaussian regressions is a function of the ratio of their residual sums of squares",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "sds/linear-regression-inference#def-coef-ci",
    "site": "sds",
    "page": "linear-regression-inference",
@@ -8278,6 +8298,70 @@
   [
    "sds/least-squares-likelihood#thm-gaussian-loglik-rss",
    "sds/model-validation#def-mean-function"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-max-gaussian-loglik",
+   "sds/correlation-regression#def-cond-gaussian"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-max-gaussian-loglik",
+   "sds/correlation-regression#def-homoskedastic"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-max-gaussian-loglik",
+   "sds/correlation-regression#def-rss"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-max-gaussian-loglik",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-max-gaussian-loglik",
+   "sds/least-squares-likelihood#cor-mle-ols"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-nested-lrt",
+   "sds/correlation-regression#def-ols"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-nested-lrt",
+   "sds/correlation-regression#def-rss"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-nested-lrt",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-nested-lrt",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-nested-lrt",
+   "sds/inference#def-null-hypothesis"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-nested-lrt",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-nested-lrt",
+   "sds/intro-MLEs#def-lrt-stat"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-nested-lrt",
+   "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-nested-lrt",
+   "sds/least-squares-likelihood#cor-mle-ols"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-nested-lrt",
+   "sds/least-squares-likelihood#thm-max-gaussian-loglik"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-nested-lrt",
+   "sds/r-squared-nested-models#def-nested-regression-models"
   ],
   [
    "sds/linear-regression-inference#def-coef-ci",

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:02:15 (PST)
+Last modified: 2026-12-23 13:24:02 (PST)
 
 This page continues [Correlation and Simple Linear Regression](correlation-regression.llms.md#sec-simple-linear-regression). It covers how much of the variation in the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) a regression explains, and the [partial F-test](#def-partial-f-test), which compares a regression model with a smaller one [nested](#def-nested-regression-models) in it. This page is adapted from Chapters 3 and 4 of Vittinghoff et al. [\[1\]](#ref-vittinghoff2e).
 
@@ -271,7 +271,54 @@ hers |> head()
 > #> [1] 2758
 > ```
 >
-> The smaller model sets $\beta_{\text{age}} = \beta_{\text{exercise}} = 0$ in the larger one.
+> The smaller model sets $\beta_{\text{age}} = \beta_{\text{exercise}} = 0$ in the larger one. [Figure 2](#fig-hers-nested-models) draws both fits.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > mean_age <- mean(hers_nested$age)
+> > exercise_levels <- c("no", "yes")
+> > nested_grid <- tidyr::expand_grid(
+> >   BMI = 15:50,
+> >   age = mean_age,
+> >   exercise = exercise_levels
+> > )
+> > nested_lines <- nested_grid |>
+> >   dplyr::mutate(
+> >     larger = predict(fit_larger, newdata = nested_grid),
+> >     smaller = predict(fit_smaller, newdata = nested_grid)
+> >   ) |>
+> >   tidyr::pivot_longer(
+> >     larger:smaller,
+> >     names_to = "model",
+> >     values_to = "Mean glucose (mg/dL)"
+> >   ) |>
+> >   dplyr::mutate(
+> >     Model = dplyr::case_when(
+> >       model == "smaller" ~ "smaller",
+> >       exercise == "yes" ~ "larger, exercises",
+> >       .default = "larger, does not exercise"
+> >     )
+> >   ) |>
+> >   dplyr::rename(`Body mass index (kg/m^2)` = BMI)
+> >
+> > nested_lines |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `Body mass index (kg/m^2)`,
+> >     y = `Mean glucose (mg/dL)`,
+> >     color = Model,
+> >     linetype = Model
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Three rising lines of mean glucose against BMI, close together. In the larger model, the line for participants who exercise runs about 3 mg/dL below the parallel line for those who do not. The line of the smaller model is slightly steeper and starts between them.](r-squared-nested-models_files/figure-html/hers-nested-models-lines-1.png)](r-squared-nested-models_files/figure-html/hers-nested-models-lines-1.png "Figure 2: Mean fasting glucose against body mass index in the two models for HERS. The larger model has one line for participants who exercise and one for those who do not, both drawn at the mean age.")
+> >
+> > Figure 2: Mean fasting glucose against body mass index in the two models for HERS. The [larger model](#def-nested-regression-models) has one line for participants who exercise and one for those who do not, both drawn at the mean age.
 
 > **NOTE:**
 >
@@ -332,19 +379,6 @@ hers |> head()
 > ```
 >
 > With $q = 2$ and $n - p - 1 = 2754$, $F = 3.66$, so the data reject $H_0$ at the 5% level.
-
-> **NOTE:**
->
-> *Remark 2* (The partial F-test and the likelihood ratio test). Let the errors be Gaussian. The [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) of the error [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a model with [residual sum of squares](correlation-regression.llms.md#def-rss) $\text{RSS}$ is $\text{RSS} / n$, so its maximized [log-likelihood](intro-MLEs.llms.md#def-loglik) is $-\tfrac{n}{2} \log(2\pi\, \text{RSS} / n) - \tfrac{n}{2}$. The [likelihood ratio statistic](intro-MLEs.llms.md#def-lrt-stat) of the [null hypothesis](inference.llms.md#def-null-hypothesis) $H_0$ in the [partial F-test](#def-partial-f-test) is then
->
-> $$\begin{aligned}
->   \Lambda
->   &= 2\mathopen{}\left(\ell(\hat\theta_{\text{ML}}) - \ell(\hat{\theta}_0)\right)\mathclose{} \\
->   &= n \log \frac{\text{RSS}_0}{\text{RSS}_1} \\
->   &= n \log\mathopen{}\left(1 + \frac{\text{RSS}_0 - \text{RSS}_1}{\text{RSS}_1}\right)\mathclose{}.
-> \end{aligned}$$
->
-> For large $n$ under $H_0$, the quantity $(\text{RSS}_0 - \text{RSS}_1) / \text{RSS}_1$ is near $0$, so $\log(1 + u) \approx u$ gives $\Lambda\approx n (\text{RSS}_0 - \text{RSS}_1) / \text{RSS}_1$. Also $q F = (n - p - 1) (\text{RSS}_0 - \text{RSS}_1) / \text{RSS}_1$, which is close to the same value when $n$ is much larger than $p$. Under $H_0$, $\Lambda$ and $q F$ therefore have approximately the $\chi^2_q$ distribution, but the F-test is exact for Gaussian errors at every $n$, while the [likelihood ratio test](intro-MLEs.llms.md#def-lrt-stat) holds only approximately.
 
 # 4 Further reading
 
