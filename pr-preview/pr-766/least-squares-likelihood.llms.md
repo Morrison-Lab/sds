@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 11:39:58 (PST)
+Last modified: 2026-12-23 12:07:55 (PST)
 
 Fitting a regression by [least squares](correlation-regression.llms.md#def-ols), by the smallest [mean squared error](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse), and by [maximum likelihood](intro-MLEs.llms.md#def-mle) under [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) errors all give the same [estimate](estimation.llms.md#def-estimate) of the parameters of the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation).
 
@@ -311,7 +311,7 @@ slope_curve
 
 > **NOTE:**
 >
-> **Example 4 (Maximized log-likelihood of the larger glucose model)** Take the larger of the two [nested models for fasting glucose](r-squared-nested-models.llms.md#exm-hers-nested-models) in HERS:
+> **Example 4 (Maximized log-likelihood of the larger glucose model)** Take the larger of the two [nested models for fasting glucose](r-squared-nested-models.llms.md#exm-hers-nested-models) in HERS. Fit both models to the participants with all four variables measured, whom the last line of code counts:
 >
 > Show code
 >
@@ -487,7 +487,7 @@ slope_curve
 
 > **NOTE:**
 >
-> **Example 5 (Likelihood ratio test of age and exercise in HERS)** For the [nested models for fasting glucose](r-squared-nested-models.llms.md#exm-hers-nested-models), [Equation 13](#eq-nested-lrt) gives the same [likelihood ratio statistic](intro-MLEs.llms.md#def-lrt-stat) as the two values of [`logLik()`](https://rdrr.io/r/stats/logLik.html):
+> **Example 5 (Likelihood ratio test of age and exercise in HERS)** For the [nested models for fasting glucose](r-squared-nested-models.llms.md#exm-hers-nested-models), [Equation 13](#eq-nested-lrt) gives the same [likelihood ratio statistic](intro-MLEs.llms.md#def-lrt-stat) as twice the difference between the two values of [`logLik()`](https://rdrr.io/r/stats/logLik.html):
 >
 > Show code
 >
@@ -507,14 +507,15 @@ slope_curve
 > #> [1] 0.0258284
 > ```
 >
-> The models differ by two [coefficients](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter), so [Wilks’s theorem](intro-MLEs.llms.md#thm-wilks) gives the [statistic](sufficiency.llms.md#def-statistic), for large $n$, approximately the $\chi^{2}_{2}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) under the [null hypothesis](inference.llms.md#def-null-hypothesis) that both are $0$. [Figure 5](#fig-nested-lrt) marks the [p-value](inference.llms.md#def-p-value), 0.026, on that distribution.
+> The models differ by two [coefficients](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter), so [Wilks’s theorem](intro-MLEs.llms.md#thm-wilks) gives the [statistic](sufficiency.llms.md#def-statistic), for large $n$, approximately the $\chi^{2}_{2}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) under the [null hypothesis](inference.llms.md#def-null-hypothesis) that both are $0$. [Figure 5](#fig-nested-lrt) shades the [p-value](inference.llms.md#def-p-value), 0.026, as an area under that distribution’s curve.
 >
 > > **NOTE:**
 > >
 > > Show code
 > >
 > > ``` downlit
-> > statistic_grid <- seq(0, 15, by = 0.05)
+> > largest_statistic <- max(15, 1.2 * lr_stat)
+> > statistic_grid <- seq(0, largest_statistic, by = 0.05)
 > > density_grid <- dchisq(statistic_grid, df = 2)
 > > chisq_curve <- dplyr::tibble(
 > >   `Likelihood ratio statistic` = statistic_grid,
@@ -540,7 +541,7 @@ slope_curve
 
 > **NOTE:**
 >
-> *Remark 2* (The partial F-test and the likelihood ratio test agree in large samples). Let the [larger model](r-squared-nested-models.llms.md#def-nested-regression-models) of [Theorem 3](#thm-nested-lrt) have $p$ [coefficients](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) besides the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and let the smaller one drop $\operatorname{df}$ of them. For large $n$ under the [null hypothesis](inference.llms.md#def-null-hypothesis) that the smaller model is correct, the relative drop $(\operatorname{RSS}_0 - \operatorname{RSS}_1) / \operatorname{RSS}_1$ is near $0$, where the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of one plus a small number is close to that number. So by [Equation 13](#eq-nested-lrt), $\Lambda$ is close to $n(\operatorname{RSS}_0 - \operatorname{RSS}_1) / \operatorname{RSS}_1$. The [statistic](sufficiency.llms.md#def-statistic) of the [partial F-test](r-squared-nested-models.llms.md#def-partial-f-test), multiplied by $\operatorname{df}$, is $(n- p- 1) (\operatorname{RSS}_0 - \operatorname{RSS}_1) / \operatorname{RSS}_1$, which is close to the same value when $n$ is much larger than $p$. Under the null hypothesis, both quantities therefore have approximately the $\chi^{2}_{\operatorname{df}}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). The partial F-test needs no large-sample approximation when the errors are [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), while the [likelihood ratio test](intro-MLEs.llms.md#def-lrt-stat) does.
+> *Remark 2* (The partial F-test and the likelihood ratio test agree in large samples). Let the [larger model](r-squared-nested-models.llms.md#def-nested-regression-models) of [Theorem 3](#thm-nested-lrt) have $p$ [coefficients](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) besides the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and let the smaller one have $\operatorname{df}$ fewer. For large $n$ under the [null hypothesis](inference.llms.md#def-null-hypothesis) that the smaller model is correct, the relative drop $(\operatorname{RSS}_0 - \operatorname{RSS}_1) / \operatorname{RSS}_1$ is near $0$, where the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of one plus a small number is close to that number. So by [Equation 13](#eq-nested-lrt), $\Lambda$ is close to $n(\operatorname{RSS}_0 - \operatorname{RSS}_1) / \operatorname{RSS}_1$. The [statistic](sufficiency.llms.md#def-statistic) of the [partial F-test](r-squared-nested-models.llms.md#def-partial-f-test), multiplied by $\operatorname{df}$, is $(n- p- 1) (\operatorname{RSS}_0 - \operatorname{RSS}_1) / \operatorname{RSS}_1$, which is close to the same value when $n$ is much larger than $p$. Under the null hypothesis, both quantities therefore have approximately the $\chi^{2}_{\operatorname{df}}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). The partial F-test needs no large-sample approximation when the errors are [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), while the [likelihood ratio test](intro-MLEs.llms.md#def-lrt-stat) does.
 
 # References
 
