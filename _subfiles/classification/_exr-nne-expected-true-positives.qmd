@@ -19,7 +19,7 @@ Let $D_\iobs$ be the [event](@pds:def-event) that person $\iobs$ has the disease
 and $\indic{D_\iobs}$ its [indicator](@mds:def-indicator-function):
 1 if the person has the disease, and 0 if not.
 Each person is drawn [at random](@pds:def-random-choice) from those who [test](#def-diagnostic-test) [positive](#def-positive-classification),
-so $\indic{D_\iobs}$ is 1 with [probability](@pds:def-probability) $\text{PPV}$,
+so $\indic{D_\iobs}$ is 1 with [probability](@pds:def-probability) $\PPV$,
 and the number of [true positives](#def-true-positive) is the [sum](@mds:def-summation) of the $\nobs$ indicators.
 [Expectation](@pds:def-expectation) is [linear over finite sums](@pds:lem-linearity-finite-sum),
 and the [mean of an indicator](@pds:thm-bernoulli-mean) is its probability of being 1, so:
@@ -29,9 +29,9 @@ $$
 \E{\sumin \indic{D_\iobs}}
 &= \sumin \E{\indic{D_\iobs}}
 && \text{(linearity of expectation)} \\
-&= \sumin \text{PPV}
+&= \sumin \PPV
 && \text{(mean of an indicator)} \\
-&= \nobs \cd \text{PPV}
+&= \nobs \cd \PPV
 && \text{(add } \nobs \text{ equal terms)} \\
 &= \frac{\nobs}{\text{NNE}}
 && \text{(definition of NNE)}

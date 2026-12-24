@@ -28,9 +28,9 @@ $$
 \E{\sumin \indic{D_\iobs}}
 &= \sumin \E{\indic{D_\iobs}}
 && \text{(linearity of expectation)} \\
-&= \sumin \text{PPV}
+&= \sumin \PPV
 && \text{(Bernoulli mean)} \\
-&= \nobs \cd \text{PPV}
+&= \nobs \cd \PPV
 && \text{(add } \nobs \text{ equal terms)} \\
 &= \nobs \cd \frac{1}{\text{NNE}}
 && \text{(definition of NNE)} \\

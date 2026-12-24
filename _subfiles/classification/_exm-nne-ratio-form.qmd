@@ -3,7 +3,7 @@
 
 Suppose the [prevalence](#def-prevalence) of COVID-19 is 1%,
 and the [test](#def-diagnostic-test) of @exm-sensitivity and @exm-specificity keeps its 99% [sensitivity](#def-sensitivity) and 99% [specificity](#def-specificity).
-@thm-nne-ratio-form gives its [number needed to evaluate](#def-number-needed-to-evaluate):
+@thm-nne-ratio-form gives the test's [number needed to evaluate](#def-number-needed-to-evaluate):
 
 $$
 \ba
@@ -49,10 +49,12 @@ three_tests <- tibble::tribble(
 # Evenly spaced on the logarithmic axis, from 0.1% to about 50%.
 log10_prevalences <- seq(-3, -0.3, by = 0.01)
 
+sensitivity <- 0.99
 nne_curves <- three_tests |>
   tidyr::expand_grid(prevalence = 10^log10_prevalences) |>
   dplyr::mutate(
-    false_per_true = (1 - specificity) / 0.99 * (1 - prevalence) / prevalence,
+    error_ratio = (1 - specificity) / sensitivity,
+    false_per_true = error_ratio * (1 - prevalence) / prevalence,
     nne = 1 + false_per_true
   ) |>
   labelled::set_variable_labels(

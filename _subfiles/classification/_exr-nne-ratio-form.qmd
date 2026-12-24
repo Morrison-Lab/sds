@@ -15,7 +15,7 @@ from the expression for its [positive predictive value](#def-ppv) in @thm-ppv-se
 $$
 \ba
 \text{NNE}
-&= \frac{1}{\text{PPV}}
+&= \frac{1}{\PPV}
 && \text{(definition of NNE)} \\
 &= \frac{1}{\paren{\frac{1}{1 + \frac{1 - \text{spec}}{\text{sens}} \cd \frac{1 - \prev}{\prev}}}}
 && \text{(PPV in terms of the two ratios)} \\
