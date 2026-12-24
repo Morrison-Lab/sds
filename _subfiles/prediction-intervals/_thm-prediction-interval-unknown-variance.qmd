@@ -1,0 +1,58 @@
+::: {#thm-prediction-interval-unknown-variance}
+#### The interval built from a t quantile is a prediction interval when the variance is estimated
+
+Take $\nobs + \nheld$ [observations](exploratory-descriptive.qmd#def-observation) that are all [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal) with the same [mean](@pds:def-expectation) $\mean$ and [variance](@pds:def-variance) $\varpar$.
+Let $\smean{\Outvar}$ be the [sample mean](exploratory-descriptive.qmd#def-sample-mean) of the first $\nobs$,
+and let $\smean{\newoutvar}$ be the sample mean of the other $\nheld$.
+Suppose the first group has at least two observations, $\nobs \ge 2$.
+Let $\evarpar$ be the [sample variance](exploratory-descriptive.qmd#def-sample-variance) of the first $\nobs$ observations,
+and let $\Qf{1 - \siglevel/2}$ be the $1 - \siglevel/2$ [quantile](@pds:def-quantile-function) of the [t-distribution](inference.qmd#def-t-dist) with $\nobs - 1$ degrees of freedom. <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+Then the [interval](@mcs:def-interval) with center $\smean{\Outvar}$ and [half-width](inference.qmd#def-margin-error) $\Qf{1 - \siglevel/2} \, \esdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}$,
+written as its center plus or minus its half-width,
+contains $\smean{\newoutvar}$ with [probability](@pds:def-probability) $1 - \siglevel$:
+
+$$
+\Prf{\smean{\newoutvar} \in \smean{\Outvar} \pm \Qf{1 - \siglevel/2} \, \esdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}} = 1 - \siglevel
+$$ {#eq-prediction-interval-unknown-variance}
+:::
+
+::: proof
+The proof of @thm-prediction-interval-known-variance shows that this [ratio](@mds:def-ratio) has the [standard Gaussian distribution](@pds:def-std-normal):
+
+$$
+\Stdgauss = \frac{\smean{\newoutvar} - \smean{\Outvar}}{\sdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}}
+$$ {#eq-new-mean-standardized-again}
+
+For a [Gaussian](@pds:def-normal) sample, $\Chisqvar = \devof{\nobs}{1} \evarpar / \varpar$ has the [chi-square distribution](inference.qmd#def-chi-square-dist) with $\nobs - 1$ degrees of freedom <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+and is [independent](@pds:def-indpt) of $\smean{\Outvar}$ [@hoggtanis2015, Section 5.5].
+The other $\nheld$ [observations](exploratory-descriptive.qmd#def-observation) are independent of the first $\nobs$,
+so $\Chisqvar$ is independent of the pair $\paren{\smean{\Outvar}, \smean{\newoutvar}}$, and so of $\Stdgauss$.
+Then [the t-ratio theorem](inference.qmd#thm-t-ratio) gives a ratio with the $\dt_{\nobs - 1}$ [distribution](@pds:def-distribution):
+
+$$
+\ba
+\frac{\Stdgauss}{\sqrt{\Chisqvar / \devof{\nobs}{1}}}
+&= \frac{\Stdgauss}{\sqrt{\evarpar / \varpar}}
+&& \text{(substitute } \Chisqvar \text{)} \\
+&= \frac{\Stdgauss}{\esdpar / \sdpar}
+&& \text{(take the square root)} \\
+&= \frac{\smean{\newoutvar} - \smean{\Outvar}}{\esdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}}
+&& \text{(substitute } \Stdgauss \text{, cancel } \sdpar \text{)}
+\ea
+$$ {#eq-new-mean-t}
+
+The $\dt_{\nobs - 1}$ density is symmetric about $0$, <!-- check-term-links: allow: a symmetric density, not a symmetric matrix -->
+so this ratio is within $\Qf{1 - \siglevel/2}$ of $0$ with [probability](@pds:def-probability) $1 - \siglevel$:
+
+$$
+\ba
+1 - \siglevel
+&= \Prf{\frac{\smean{\newoutvar} - \smean{\Outvar}}{\esdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}} \in 0 \pm \Qf{1 - \siglevel/2}}
+&& \text{(symmetry)} \\
+&= \Prf{\smean{\newoutvar} - \smean{\Outvar} \in 0 \pm \Qf{1 - \siglevel/2} \, \esdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}}
+&& \text{(multiply)} \\
+&= \Prf{\smean{\newoutvar} \in \smean{\Outvar} \pm \Qf{1 - \siglevel/2} \, \esdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}}
+&& \text{(add } \smean{\Outvar} \text{)}
+\ea
+$$ {#eq-prediction-interval-unknown-variance-steps}
+:::

@@ -66,6 +66,8 @@ website:
             href: estimation.qmd
           - text: "Statistical Inference"
             href: inference.qmd
+          - text: "Prediction Intervals"
+            href: prediction-intervals.qmd
           - text: "Maximum Likelihood"
             href: intro-MLEs.qmd
           - text: "Maximum Likelihood for Bernoulli and Gaussian Models"
@@ -147,6 +149,8 @@ website:
             href: estimation.qmd
           - text: "Statistical Inference"
             href: inference.qmd
+          - text: "Prediction Intervals"
+            href: prediction-intervals.qmd
           - text: "Maximum Likelihood"
             href: intro-MLEs.qmd
           - text: "Maximum Likelihood for Bernoulli and Gaussian Models"

@@ -407,20 +407,6 @@ See also [@dobson4e, Section 5.7] and <https://online.stat.psu.edu/stat504/Lesso
 
 {{< include sds/_subfiles/intro-MLEs/_tbl_gaussian_vs_mle_tests.qmd >}}
 
-{{< slidebreak >}}
-
-### Prediction intervals
-
-<!-- No slidebreak here: the heading shares its slide with the def-prediction-interval div. -->
-
-{{< include sds/_subfiles/intro-MLEs/_def-prediction-interval.qmd >}}
-
-{{< include sds/_subfiles/intro-MLEs/_prose-prediction-interval.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/intro-MLEs/_rem-prediction-vs-confidence-interval.qmd >}}
-
 # Worked examples {#sec-intro-mles-worked-examples}
 
 Two more pages work through [maximum likelihood estimation](#def-mle) step by step:

@@ -1,0 +1,37 @@
+::: {#thm-prediction-interval-range}
+#### The interval from the smallest to the largest observation is a prediction interval for the next one
+
+Let $\dsn{\Outvar}$ and $\newoutvar$ be [independent](@pds:def-indpt) [random variables](@pds:def-random-variable) with the same [continuous](@pds:def-continuous-rv) [distribution](@pds:def-distribution).
+Then the [interval](@mcs:def-interval) from the [smallest](@mds:def-minimum) to the [largest](@mds:def-maximum) of the first $\nobs$ [observations](exploratory-descriptive.qmd#def-observation) contains $\newoutvar$ with [probability](@pds:def-probability):
+
+$$
+\Prf{\newoutvar \in \sb{\min_{\iobs} \Outvar_{\iobs}, \, \max_{\iobs} \Outvar_{\iobs}}} = \frac{\nobs - 1}{\nobs + 1}
+$$ {#eq-prediction-interval-range}
+
+Source: @wikipedia_prediction_interval.
+:::
+
+::: proof
+The [distribution](@pds:def-distribution) is [continuous](@pds:def-continuous-rv), so with [probability](@pds:def-probability) one no two of the $\nobs + 1$ variables are equal.
+They are [independent](@pds:def-indpt) with the same distribution,
+so each of them is equally likely to be the smallest, and equally likely to be the largest:
+
+$$
+\Prf{\newoutvar < \min_{\iobs} \Outvar_{\iobs}} = \Prf{\newoutvar > \max_{\iobs} \Outvar_{\iobs}} = \frac{1}{\nobs + 1}
+$$ {#eq-new-observation-extreme}
+
+$\newoutvar$ cannot be both the smallest and the largest,
+so the two probabilities add:
+
+$$
+\ba
+\Prf{\newoutvar \in \sb{\min_{\iobs} \Outvar_{\iobs}, \, \max_{\iobs} \Outvar_{\iobs}}}
+&= 1 - \Prf{\newoutvar < \min_{\iobs} \Outvar_{\iobs}} - \Prf{\newoutvar > \max_{\iobs} \Outvar_{\iobs}}
+&& \text{(complement)} \\
+&= 1 - \frac{1}{\nobs + 1} - \frac{1}{\nobs + 1}
+&& \text{(substitute)} \\
+&= \frac{\nobs - 1}{\nobs + 1}
+&& \text{(subtract)}
+\ea
+$$ {#eq-prediction-interval-range-steps}
+:::

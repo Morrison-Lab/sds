@@ -1,0 +1,50 @@
+::: {#fig-prediction-interval-range}
+
+```{r}
+#| label: prediction-interval-range-plot
+#| code-fold: true
+#| fig-height: 2.5
+#| fig-alt: >-
+#|   One dot for each of 39 men along a cholesterol axis. The dots are
+#|   densest near 230 mg/dL. The lowest and highest dots are red triangles at
+#|   the two ends of a shaded band.
+range_plot <- range_men |>
+  dplyr::mutate(
+    Man = dplyr::if_else(
+      chol %in% range(chol),
+      "Lowest or highest",
+      "In between"
+    )
+  ) |>
+  labelled::set_variable_labels(chol = "Cholesterol (mg/dL)")
+
+dot_spread <- ggplot2::position_jitter(width = 0, height = 0.3, seed = 146)
+dot_colours <- c("grey30", "firebrick")
+strip_limits <- c(-0.5, 0.5)
+
+range_plot |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = chol, y = 0, colour = Man, shape = Man) +
+  ggplot2::annotate(
+    "rect",
+    xmin = range_interval$lower,
+    xmax = range_interval$upper,
+    ymin = -Inf,
+    ymax = Inf,
+    fill = "steelblue",
+    alpha = 0.2
+  ) +
+  ggplot2::geom_point(size = 2.5, position = dot_spread) +
+  ggplot2::scale_colour_manual(values = dot_colours) +
+  ggplot2::scale_y_continuous(
+    name = NULL,
+    breaks = NULL,
+    limits = strip_limits
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Cholesterol of the $39$ sampled men, spread vertically so that the dots do not overlap.
+The band is the 95% [prediction interval](#def-prediction-interval) of @thm-prediction-interval-range.
+
+:::

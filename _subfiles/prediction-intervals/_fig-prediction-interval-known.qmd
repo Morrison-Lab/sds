@@ -1,0 +1,29 @@
+::: {#fig-prediction-interval-known}
+
+```{r}
+#| label: prediction-interval-known-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   A bell curve centered at 226 mg/dL. The area under it between about 142
+#|   and 310 mg/dL is shaded and labeled 95%, which leaves a thin tail on
+#|   each side.
+known_density <- tibble::tibble(chol = 80:372) |>
+  dplyr::mutate(density = dnorm(chol, mean = 226, sd = 43)) |>
+  labelled::set_variable_labels(
+    chol = "Cholesterol (mg/dL)",
+    density = "Density (per mg/dL)"
+  )
+inside_known <- known_density |>
+  dplyr::filter(abs(chol - 226) <= qnorm(0.975) * 43)
+
+known_density |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = chol, y = density) +
+  ggplot2::geom_area(data = inside_known, fill = "steelblue", alpha = 0.3) +
+  ggplot2::geom_line() +
+  ggplot2::annotate("text", x = 226, y = 0.004, label = "95%", size = 6)
+```
+
+A [Gaussian density](@pds:def-normal) for the next man's cholesterol, with the 95% [prediction interval](#def-prediction-interval) shaded.
+
+:::

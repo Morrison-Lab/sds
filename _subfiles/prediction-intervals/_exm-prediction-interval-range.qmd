@@ -1,0 +1,33 @@
+::: {#exm-prediction-interval-range}
+#### The lowest and highest of 39 cholesterol values are the ends of a 95% prediction interval
+
+With $\nobs = 39$ [observations](exploratory-descriptive.qmd#def-observation), @thm-prediction-interval-range gives the [probability](@pds:def-probability) $38/40 = 0.95$.
+So the lowest and highest cholesterol of a [random sample](exploratory-descriptive.qmd#def-random-sample) of $39$ WCGS men are the ends of a 95% [prediction interval](#def-prediction-interval),
+with no assumption that cholesterol is [Gaussian](@pds:def-normal):
+
+```{r}
+#| label: exm-prediction-interval-range-chunk
+#| code-fold: show
+range_men <- cholesterol |>
+  dplyr::slice_sample(n = 39) |>
+  withr::with_seed(seed = 146)
+range_interval <- range_men |>
+  dplyr::summarize(lower = min(chol), upper = max(chol))
+other_range_men <- cholesterol |>
+  dplyr::anti_join(range_men, by = "id") |>
+  dplyr::mutate(
+    caught = dplyr::between(chol, range_interval$lower, range_interval$upper)
+  )
+range_interval
+```
+
+The [interval](@mcs:def-interval) contains `r round(100 * mean(other_range_men$caught), 1)`% of the `r nrow(other_range_men)` other men.
+This share comes from one [sample](exploratory-descriptive.qmd#def-sample), and the $95\%$ is the average over samples.
+
+The price is that each end is one man's value (@fig-prediction-interval-range),
+so a single unusual man in the sample moves it.
+The $95\%$ is also slightly approximate,
+because cholesterol is recorded in whole mg/dL and so is not exactly [continuous](@pds:def-continuous-rv).
+
+{{< include sds/_subfiles/prediction-intervals/_fig-prediction-interval-range.qmd >}}
+:::

@@ -1,0 +1,45 @@
+::: {#fig-interval-half-widths}
+
+```{r}
+#| label: interval-half-widths-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Two falling curves of interval half-width against sample size, on a
+#|   logarithmic horizontal axis from 2 to 1000. The prediction interval's
+#|   curve levels off at a dashed line near 78 mg/dL. The confidence
+#|   interval's curve falls from about 55 toward 0.
+half_widths <- tibble::tibble(n = 2:1000) |>
+  dplyr::mutate(
+    `Prediction interval, one new man` = qnorm(0.975) * 40 * sqrt(1 + 1 / n),
+    `Confidence interval, mean` = qnorm(0.975) * 40 * sqrt(1 / n)
+  ) |>
+  tidyr::pivot_longer(
+    cols = -n,
+    names_to = "Interval",
+    values_to = "half_width"
+  ) |>
+  labelled::set_variable_labels(
+    n = "Sample size (men, log scale)",
+    half_width = "Half-width (mg/dL)"
+  )
+
+half_widths |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = n, y = half_width, colour = Interval, linetype = Interval) +
+  ggplot2::geom_hline(
+    yintercept = qnorm(0.975) * 40,
+    linetype = "dashed",
+    colour = "grey50"
+  ) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::scale_x_log10() +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+[Half-widths](inference.qmd#def-margin-error) of the 95% [prediction interval](#def-prediction-interval) for one new man's cholesterol
+and of the 95% [confidence interval](inference.qmd#def-confidence-interval) for the [mean](@pds:def-expectation),
+by [sample](exploratory-descriptive.qmd#def-sample) size.
+The dashed line is the prediction interval's [limit](@mds:def-limit).
+
+:::

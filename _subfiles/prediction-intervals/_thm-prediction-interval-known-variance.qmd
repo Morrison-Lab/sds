@@ -1,0 +1,58 @@
+<!-- check-literal-math-letters: ignore-file: z is this site's symbol for a standard Gaussian quantile -->
+
+::: {#thm-prediction-interval-known-variance}
+#### The interval built from a Gaussian quantile is a prediction interval when the variance is known
+
+Take $\nobs + \nheld$ [observations](exploratory-descriptive.qmd#def-observation) that are all [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal) with the same [mean](@pds:def-expectation) $\mean$ and [variance](@pds:def-variance) $\varpar$.
+Let $\smean{\Outvar}$ be the [sample mean](exploratory-descriptive.qmd#def-sample-mean) of the first $\nobs$,
+and let $\smean{\newoutvar}$ be the sample mean of the other $\nheld$.
+Suppose the variance $\varpar$ is known,
+and let $z_{1 - \siglevel/2}$ be the $1 - \siglevel/2$ [quantile](@pds:def-quantile-function) of the [standard Gaussian distribution](@pds:def-std-normal).
+Then the [interval](@mcs:def-interval) with center $\smean{\Outvar}$ and [half-width](inference.qmd#def-margin-error) $z_{1 - \siglevel/2} \, \sdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}$,
+written as its center plus or minus its half-width,
+contains $\smean{\newoutvar}$ with [probability](@pds:def-probability) $1 - \siglevel$:
+
+$$
+\Prf{\smean{\newoutvar} \in \smean{\Outvar} \pm z_{1 - \siglevel/2} \, \sdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}} = 1 - \siglevel
+$$ {#eq-prediction-interval-known-variance}
+:::
+
+::: proof
+The [sample mean](exploratory-descriptive.qmd#def-sample-mean) of the first $\nobs$ [observations](exploratory-descriptive.qmd#def-observation) and that of the other $\nheld$ are [independent](@pds:def-indpt),
+so the [variance](@pds:def-variance) of their difference is:
+
+$$
+\ba
+\Var{\smean{\newoutvar} - \smean{\Outvar}}
+&= \Var{\smean{\newoutvar}} + \Var{\smean{\Outvar}}
+&& \text{(independence)} \\
+&= \frac{\varpar}{\nheld} + \frac{\varpar}{\nobs}
+&& \text{(variance of a sample mean)} \\
+&= \varpar \paren{\frac{1}{\nheld} + \frac{1}{\nobs}}
+&& \text{(factor out } \varpar \text{)}
+\ea
+$$ {#eq-new-mean-difference-variance}
+
+Both sample means have [mean](@pds:def-expectation) $\mean$, so their difference has mean $0$.
+The difference is [Gaussian](@pds:def-normal), because it is a [sum](@mds:def-summation) of multiples of independent Gaussian variables.
+Dividing it by its [standard deviation](@pds:def-sd) gives a [standard Gaussian](@pds:def-std-normal) variable:
+
+$$
+\Stdgauss = \frac{\smean{\newoutvar} - \smean{\Outvar}}{\sdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}}
+$$ {#eq-new-mean-standardized}
+
+The standard Gaussian density is symmetric about $0$, <!-- check-term-links: allow: a symmetric density, not a symmetric matrix -->
+so $\Stdgauss$ is within $z_{1 - \siglevel/2}$ of $0$ with [probability](@pds:def-probability) $1 - \siglevel$:
+
+$$
+\ba
+1 - \siglevel
+&= \Prf{\Stdgauss \in 0 \pm z_{1 - \siglevel/2}}
+&& \text{(symmetry)} \\
+&= \Prf{\smean{\newoutvar} - \smean{\Outvar} \in 0 \pm z_{1 - \siglevel/2} \, \sdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}}
+&& \text{(multiply)} \\
+&= \Prf{\smean{\newoutvar} \in \smean{\Outvar} \pm z_{1 - \siglevel/2} \, \sdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}}
+&& \text{(add } \smean{\Outvar} \text{)}
+\ea
+$$ {#eq-prediction-interval-known-variance-steps}
+:::

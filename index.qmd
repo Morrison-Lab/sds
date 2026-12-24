@@ -35,6 +35,9 @@ Inference:
 - [Statistical inference](inference.qmd):
   hypothesis tests, p-values, the $t$, chi-square, and $F$ distributions,
   confidence intervals, and how to interpret negative findings;
+- [Prediction intervals](prediction-intervals.qmd):
+  [intervals](@mcs:def-interval) that contain the next [observation](exploratory-descriptive.qmd#def-observation),
+  with and without a [Gaussian](@pds:def-normal) assumption;
 - [Maximum likelihood inference](intro-MLEs.qmd):
   likelihood, score, information, the asymptotic distribution of MLEs,
   Wald and likelihood ratio tests, and Newton-Raphson,
