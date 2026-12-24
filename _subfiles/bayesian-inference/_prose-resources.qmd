@@ -45,7 +45,7 @@ The following resources cover Bayesian inference in more depth.
   lectures for the Aalto course.
 - [Bayesian statistics: a comprehensive course](https://www.youtube.com/playlist?list=PLFDbGp5YzjqXQ4oE4w9GVWdiokWB9gEpm)
   has short videos that assume little background.
-  They go from [probability](@pds:def-probability) through [Bayes' theorem](@pds:thm-bayes) to conjugate priors and predictive distributions.
+  They go from [probability](@pds:def-probability) through [Bayes' theorem](@pds:thm-bayes) to [conjugate priors](bayesian-inference.qmd#def-conjugate-prior).
 - *Statistical Rethinking*, by Richard McElreath, has a new set of lecture videos most years, listed with his book in the ["Books" section](#sec-bayes-resources-books).
 
 ### Books {#sec-bayes-resources-books}
