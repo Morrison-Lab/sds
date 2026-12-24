@@ -13,7 +13,8 @@ $$
 \eqdef \eoutvar_0 \pm \Qf{0.975} \, \esdpar \sqrt{1 + \tp{\phi_0} (\stprod{\design})^{-1} \phi_0},
 $$ {#eq-regression-prediction-interval}
 
-where $\Qf{0.975}$ is the $0.975$ [quantile](@pds:def-quantile-function) of the [t-distribution](inference.qmd#def-t-dist) with as many degrees of freedom as training observations minus coefficients. <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+where $\Qf{0.975} = t_{n-p^*}(0.975)$ is the $0.975$ [quantile](@pds:def-quantile-function) of the [t-distribution](inference.qmd#def-t-dist)
+with as many degrees of freedom as training observations minus coefficients. <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
 
 If the noise is Gaussian,
 it contains the new response with [probability](@pds:def-probability) $0.95$
