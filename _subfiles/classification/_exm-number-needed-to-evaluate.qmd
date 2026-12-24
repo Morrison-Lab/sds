@@ -31,7 +31,11 @@ The [NNE](#def-number-needed-to-evaluate) is about the number of tiles in a pane
 #| label: fig-number-needed-to-evaluate
 #| code-fold: true
 #| code-summary: "Code: draw 100 people who test positive in each population"
-#| fig-cap: "Of 100 people who test positive for COVID-19, about 88 have it where the prevalence is 7%, and about 9 have it where the prevalence is 0.1%. Each tile is one person who tests positive. The test has a sensitivity and a specificity of 99% in both populations."
+#| fig-cap: >-
+#|   Of 100 people who test positive for COVID-19, about 88 have it where the
+#|   prevalence is 7%, and about 9 have it where the prevalence is 0.1%. Each
+#|   tile is one person who tests positive. The test has a sensitivity and a
+#|   specificity of 99% in both populations.
 #| fig-alt: >-
 #|   Two grids of 100 tiles, one tile for each person who tests positive.
 #|   With a prevalence of 7%, 88 tiles are dark, for people with COVID-19,
@@ -39,32 +43,30 @@ The [NNE](#def-number-needed-to-evaluate) is about the number of tiles in a pane
 #|   and 91 are light.
 #| fig-width: 7
 #| fig-height: 4.2
-covid_colors <- c("Has COVID-19" = "#08519c", "No COVID-19" = "#fdd0a2")
-two_prevalences <- c(0.07, 0.001)
+populations <- tibble::tibble(
+  population = c("Prevalence 7%", "Prevalence 0.1%"),
+  prevalence = c(0.07, 0.001),
+  false_per_true = 0.01 / 0.99 * (1 - prevalence) / prevalence,
+  cases = 100 / (1 + false_per_true)
+)
 
-positive_people <-
-  tidyr::expand_grid(
-    prevalence = two_prevalences,
-    row = 1:10,
-    column = 1:10
-  ) |>
+positive_people <- populations |>
+  tidyr::expand_grid(row = 1:10, column = 1:10) |>
   dplyr::mutate(
+    population = forcats::fct_inorder(population),
     person = 10 * (row - 1) + column,
-    false_per_true = (0.01 / 0.99) * (1 - prevalence) / prevalence,
-    has_covid = person <= 100 / (1 + false_per_true),
-    `Person who tests positive` =
-      ifelse(has_covid, "Has COVID-19", "No COVID-19"),
-    percent = 100 * prevalence,
-    population_name = paste0("Prevalence ", percent, "%"),
-    population = forcats::fct_inorder(population_name)
-  )
+    status = dplyr::if_else(person <= cases, "Has COVID-19", "No COVID-19")
+  ) |>
+  labelled::set_variable_labels(status = "Person who tests positive")
+
+status_colors <- c("Has COVID-19" = "#08519c", "No COVID-19" = "#fdd0a2")
 
 positive_people |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = column, y = -row, fill = `Person who tests positive`) +
+  ggplot2::aes(x = column, y = -row, fill = status) +
   ggplot2::geom_tile(color = "white", linewidth = 1) +
   ggplot2::facet_wrap("population") +
-  ggplot2::scale_fill_manual(values = covid_colors) +
+  ggplot2::scale_fill_manual(values = status_colors) +
   ggplot2::coord_equal() +
   ggplot2::theme_void(base_size = 14) +
   ggplot2::theme(legend.position = "bottom")

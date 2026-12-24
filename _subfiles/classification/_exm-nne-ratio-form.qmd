@@ -27,7 +27,11 @@ and for two more tests, with specificities of 95% and 90%.
 #| label: fig-nne-prevalence
 #| code-fold: true
 #| code-summary: "Code: plot the NNE against the prevalence"
-#| fig-cap: "The number needed to evaluate of three tests, each with a sensitivity of 99%, against the prevalence of the disease. Both axes have logarithmic scales. The point marks a prevalence of 1% and a specificity of 99%, where the number needed to evaluate is 2."
+#| fig-cap: >-
+#|   The number needed to evaluate of three tests, each with a sensitivity of
+#|   99%, against the prevalence of the disease. Both axes have logarithmic
+#|   scales. The point marks a prevalence of 1% and a specificity of 99%, where
+#|   the number needed to evaluate is 2.
 #| fig-alt: >-
 #|   Three falling curves of the number needed to evaluate against prevalence,
 #|   from 0.1% to 50%. At a prevalence of 0.1% the curves start near 11, 51
@@ -35,37 +39,44 @@ and for two more tests, with specificities of 95% and 90%.
 #|   the prevalence rises. A point marks 2 on the lowest curve, at 1%.
 #| fig-width: 7
 #| fig-height: 4.5
-specificities <- c(0.90, 0.95, 0.99)
-test_colors <- c("90%" = "#D55E00", "95%" = "#009E73", "99%" = "#0072B2")
+three_tests <- tibble::tribble(
+  ~specificity, ~specificity_label,
+  0.90,         "90%",
+  0.95,         "95%",
+  0.99,         "99%"
+)
+
+# Evenly spaced on the logarithmic axis, from 0.1% to about 50%.
 log10_prevalences <- seq(-3, -0.3, by = 0.01)
 
-nne_curves <-
-  tidyr::expand_grid(
-    Prevalence = 10^log10_prevalences,
-    specificity = specificities
-  ) |>
+nne_curves <- three_tests |>
+  tidyr::expand_grid(prevalence = 10^log10_prevalences) |>
   dplyr::mutate(
-    percent = 100 * specificity,
-    Specificity = paste0(percent, "%"),
-    ratio_product = (1 - specificity) / 0.99 * (1 - Prevalence) / Prevalence,
-    `Number needed to evaluate` = 1 + ratio_product
+    false_per_true = (1 - specificity) / 0.99 * (1 - prevalence) / prevalence,
+    nne = 1 + false_per_true
+  ) |>
+  labelled::set_variable_labels(
+    prevalence = "Prevalence",
+    nne = "Number needed to evaluate",
+    specificity_label = "Specificity"
   )
 
 worked_test <- tibble::tibble(
-  Prevalence = 0.01,
-  `Number needed to evaluate` = 2,
-  Specificity = "99%"
+  prevalence = 0.01,
+  nne = 2,
+  specificity_label = "99%"
 )
 
+test_colors <- c("90%" = "#D55E00", "95%" = "#009E73", "99%" = "#0072B2")
 percent_labels <- scales::label_percent(drop0trailing = TRUE)
 
 nne_curves |>
   ggplot2::ggplot() +
   ggplot2::aes(
-    x = Prevalence,
-    y = `Number needed to evaluate`,
-    color = Specificity,
-    linetype = Specificity
+    x = prevalence,
+    y = nne,
+    color = specificity_label,
+    linetype = specificity_label
   ) +
   ggplot2::geom_line(linewidth = 1) +
   ggplot2::geom_point(data = worked_test, size = 3, show.legend = FALSE) +
