@@ -1,0 +1,42 @@
+::: {#exm-prediction-interval-wcgs}
+#### Prediction interval for one man's cholesterol in the WCGS
+
+Take a [random sample](exploratory-descriptive.qmd#def-random-sample) of $25$ men with a cholesterol measurement from the WCGS,
+and compute the 95% [interval](@mcs:def-interval) of @thm-prediction-interval-unknown-variance for one new man, with $\nheld = 1$:
+
+```{r}
+#| label: exm-prediction-interval-wcgs-chunk
+#| code-fold: show
+cholesterol <- rmb::wcgs |>
+  dplyr::filter(!is.na(chol)) |>
+  dplyr::select(id, chol)
+sampled_men <- cholesterol |>
+  dplyr::slice_sample(n = 25) |>
+  withr::with_seed(seed = 146)
+chol_interval <- sampled_men |>
+  dplyr::summarize(
+    n = dplyr::n(),
+    mean = mean(chol),
+    sd = sd(chol),
+    half_width = qt(0.975, df = n - 1) * sd * sqrt(1 + 1 / n),
+    lower = mean - half_width,
+    upper = mean + half_width
+  )
+other_men <- cholesterol |>
+  dplyr::anti_join(sampled_men, by = "id") |>
+  dplyr::mutate(
+    caught = dplyr::between(chol, chol_interval$lower, chol_interval$upper)
+  )
+chol_interval
+```
+
+The [prediction interval](#def-prediction-interval) runs from `r round(chol_interval$lower)` to `r round(chol_interval$upper)` mg/dL.
+It contains `r round(100 * mean(other_men$caught), 1)`% of the `r nrow(other_men)` other men (@fig-prediction-interval-wcgs).
+That share varies from one [sample](exploratory-descriptive.qmd#def-sample) of $25$ men to the next,
+and the $95\%$ of @thm-prediction-interval-unknown-variance is its average over samples from a [Gaussian](@pds:def-normal) [population](exploratory-descriptive.qmd#def-population).
+Cholesterol in the WCGS is only approximately Gaussian:
+its right tail is longer,
+and one man's value is `r max(other_men$chol)` mg/dL.
+
+{{< include sds/_subfiles/prediction-intervals/_fig-prediction-interval-wcgs.qmd >}}
+:::

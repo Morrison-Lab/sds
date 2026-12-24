@@ -1,0 +1,19 @@
+::: {#sol-prediction-interval-range-size}
+Set the [probability](@pds:def-probability) in @thm-prediction-interval-range to $0.99$ and solve for $\nobs$:
+
+$$
+\ba
+\frac{\nobs - 1}{\nobs + 1} &= 0.99
+&& \text{(set equal to } 0.99 \text{)} \\
+\nobs - 1 &= 0.99 \nobs + 0.99
+&& \text{(multiply by } \nobs + 1 \text{)} \\
+0.01 \nobs &= 1.99
+&& \text{(collect terms)} \\
+\nobs &= 199
+&& \text{(divide by } 0.01 \text{)}
+\ea
+$$ {#eq-range-sample-size}
+
+The probability rises with $\nobs$,
+so $199$ adults are the fewest that are enough.
+:::

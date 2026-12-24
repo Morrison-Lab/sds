@@ -1,0 +1,63 @@
+---
+title: "Prediction Intervals"
+format:
+  html: default
+  revealjs:
+    output-file: prediction-intervals-slides.html
+    shift-heading-level-by: 1
+  pdf:
+    output-file: prediction-intervals-handout.pdf
+  docx:
+    output-file: prediction-intervals-handout.docx
+---
+
+{{< include sds/_subfiles/shared-config.qmd >}}
+
+# Covering the next observation {#sec-prediction-interval}
+
+{{< include sds/_subfiles/prediction-intervals/_def-prediction-interval.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/prediction-intervals/_exm-prediction-interval-known.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/prediction-intervals/_rem-prediction-vs-confidence-interval.qmd >}}
+
+# Gaussian observations with a known variance {#sec-prediction-interval-known-variance}
+
+{{< include sds/_subfiles/prediction-intervals/_thm-prediction-interval-known-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/prediction-intervals/_exm-interval-half-widths.qmd >}}
+
+# Gaussian observations with an unknown variance {#sec-prediction-interval-unknown-variance}
+
+{{< include sds/_subfiles/prediction-intervals/_thm-prediction-interval-unknown-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/prediction-intervals/_exm-prediction-interval-wcgs.qmd >}}
+
+# Observations from any continuous distribution {#sec-prediction-interval-range}
+
+{{< include sds/_subfiles/prediction-intervals/_thm-prediction-interval-range.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/prediction-intervals/_exm-prediction-interval-range.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/prediction-intervals/_exr-prediction-interval-range-size.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/prediction-intervals/_sol-prediction-interval-range-size.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

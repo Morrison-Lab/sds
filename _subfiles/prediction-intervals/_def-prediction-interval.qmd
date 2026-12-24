@@ -1,0 +1,16 @@
+::: {#def-prediction-interval}
+#### Prediction interval
+
+<!-- local-definition-ok: the general concept, for any random quantity; the regression page defines the linear-regression case -->
+
+A $100(1-\siglevel)\%$ **prediction interval** for a future [random variable](@pds:def-random-variable) $\newoutvar$
+is a pair of [statistics](sufficiency.qmd#def-statistic) $\cilo \le \ciup$ computed from the observed [data](model-validation.qmd#def-data-set), <!-- check-forward-crossrefs: allow: the confidence interval definition links the same later page -->
+such that the [interval](@mcs:def-interval) from $\cilo$ to $\ciup$ contains $\newoutvar$ with [probability](@pds:def-probability) $1 - \siglevel$ [@wikipedia_prediction_interval]:
+
+$$
+\Prf{\newoutvar \in \sb{\cilo, \ciup}} = 1 - \siglevel
+$$ {#eq-prediction-interval}
+
+<!-- check-prose-symbols: allow: the display gives the symbol -->
+The probability is over both the observed data and $\newoutvar$.
+:::

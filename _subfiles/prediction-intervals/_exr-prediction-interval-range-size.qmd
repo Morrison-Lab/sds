@@ -1,0 +1,8 @@
+::: {#exr-prediction-interval-range-size}
+#### Sample size for a 99% prediction interval
+
+A laboratory measures a quantity with a [continuous](@pds:def-continuous-rv) [distribution](@pds:def-distribution).
+It wants the [interval](@mcs:def-interval) from the lowest to the highest value in a [random sample](exploratory-descriptive.qmd#def-random-sample) of healthy adults to be a 99% [prediction interval](#def-prediction-interval) for the next healthy adult.
+
+Find the smallest [sample](exploratory-descriptive.qmd#def-sample) size that is enough.
+:::

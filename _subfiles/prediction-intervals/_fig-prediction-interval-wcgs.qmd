@@ -1,0 +1,41 @@
+::: {#fig-prediction-interval-wcgs}
+
+```{r}
+#| label: prediction-interval-wcgs-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Histogram of cholesterol for the WCGS men who were not sampled, with a
+#|   single peak near 220 mg/dL and a longer right tail. Bars inside the
+#|   shaded prediction interval hold most of the men. A few bars lie outside
+#|   it on each side.
+other_men_plot <- other_men |>
+  dplyr::mutate(bar_center = 10 * floor(chol / 10) + 5) |>
+  dplyr::count(bar_center, name = "men") |>
+  labelled::set_variable_labels(
+    bar_center = "Cholesterol (mg/dL)",
+    men = "Number of men"
+  )
+
+other_men_plot |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = bar_center, y = men) +
+  ggplot2::annotate(
+    "rect",
+    xmin = chol_interval$lower,
+    xmax = chol_interval$upper,
+    ymin = 0,
+    ymax = Inf,
+    fill = "steelblue",
+    alpha = 0.2
+  ) +
+  ggplot2::geom_col(width = 10, fill = "grey40", colour = "white") +
+  ggplot2::geom_vline(xintercept = chol_interval$mean, colour = "steelblue")
+```
+
+Cholesterol of the `r nrow(other_men)` WCGS men who were not sampled.
+The band is the 95% [prediction interval](#def-prediction-interval) computed from the $25$ sampled men,
+and the line is their [mean](exploratory-descriptive.qmd#def-sample-mean).
+The bars are $10$ mg/dL wide, about a quarter of the men's [standard deviation](exploratory-descriptive.qmd#def-sample-sd),
+because that is narrow enough to show the tail and wide enough to give a smooth outline.
+
+:::

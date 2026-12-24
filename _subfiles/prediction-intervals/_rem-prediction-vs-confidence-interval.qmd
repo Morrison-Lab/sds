@@ -1,0 +1,11 @@
+::: {#rem-prediction-vs-confidence-interval}
+#### Prediction intervals versus confidence intervals
+
+A [confidence interval](inference.qmd#def-confidence-interval) covers a fixed parameter, such as the [mean](@pds:def-expectation) $\mean$,
+while a [prediction interval](#def-prediction-interval) covers a random quantity, such as the next [observation](exploratory-descriptive.qmd#def-observation).
+A confidence interval for the mean cholesterol of a [population](exploratory-descriptive.qmd#def-population) says nothing direct about one man's cholesterol,
+because men differ from the mean of their population.
+The same contrast holds in regression,
+between [a confidence interval for the mean response](linear-regression-inference.qmd#def-mean-confidence-interval) <!-- check-forward-crossrefs: allow: points ahead to the regression case -->
+and [a prediction interval for one new response](linear-regression-inference.qmd#def-regression-prediction-interval). <!-- check-forward-crossrefs: allow: points ahead to the regression case -->
+:::

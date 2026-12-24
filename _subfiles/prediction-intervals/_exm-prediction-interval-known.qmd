@@ -1,0 +1,13 @@
+::: {#exm-prediction-interval-known}
+#### Prediction interval when the distribution is known
+
+Suppose $\newoutvar$ is [Gaussian](@pds:def-normal) with a known [mean](@pds:def-expectation) $\mean$ and a known [standard deviation](@pds:def-sd) $\sdpar$.
+Let $\Qf{0.975} \approx 1.96$ be the $0.975$ [quantile](@pds:def-quantile-function) of the [standard Gaussian distribution](@pds:def-std-normal).
+Then $\mean \pm \Qf{0.975} \, \sdpar$ is a 95% [prediction interval](#def-prediction-interval) for $\newoutvar$.
+Its ends need no [data](model-validation.qmd#def-data-set), <!-- check-forward-crossrefs: allow: the everyday sense of data is enough here -->
+because nothing has to be [estimated](estimation.qmd#def-estimate).
+@fig-prediction-interval-known shows one with mean $226$ mg/dL and standard deviation $43$ mg/dL, about the values for cholesterol in the WCGS.
+The rest of this page is about [distributions](@pds:def-distribution) that are not fully known.
+
+{{< include sds/_subfiles/prediction-intervals/_fig-prediction-interval-known.qmd >}}
+:::
