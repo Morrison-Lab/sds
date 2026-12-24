@@ -1,6 +1,8 @@
 :::{#thm-negative-classification-complement}
 #### Negative classification is the complement of positive classification
 
+<!-- check-example-placement: allow: the example of a COVID-19 test, just before this result, shows the two events -->
+
 In a [binary classification problem](#def-binary-classification) with $\scrC = \set{k_1, k_0}$,
 when each observation is assigned a [class](#def-class) $Y \in \scrC$,
 the [negative classification](#def-negative-classification) [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $\negclass$

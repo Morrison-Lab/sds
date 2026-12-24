@@ -19,7 +19,7 @@ p_{\text{pos}}
 $$ {#eq-exm-positive-agreement}
 
 The positive agreement is lower than the overall agreement (@exm-overall-agreement),
-because the 93 false positives are large
-relative to the 693 true positives.
+because the 93 [false positives](#def-false-positive) are large
+relative to the 693 [true positives](#def-true-positive).
 
 :::

@@ -48,6 +48,6 @@ $$
 \ea
 $$ {#eq-ppv-sens-spec-prev-exm-2}
 
-so about 9 in 10 positive results would be false positives.
+so about 9 in 10 positive results would be [false positives](#def-false-positive).
 
 :::

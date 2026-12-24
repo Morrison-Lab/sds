@@ -30,6 +30,7 @@ Imports:
     insight,
     ISLR2,
     knitr,
+    labelled,
     MASS,
     parameters,
     performance,
