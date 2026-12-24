@@ -20,4 +20,62 @@ so $\vphi = \paren{\mean, \sdbetween}$.
 To fit this model by Bayesian inference,
 we add a [hyperprior](#def-hyperprior) for $(\mean, \sdbetween)$
 and a prior for the within-group standard deviation $\sdpar$.
+@fig-two-level-normal shows one simulated data set from this model.
+
+<!-- check-simulated-data: allow: the figure shows how the model generates data, with the group means that real data would hide -->
+
+::: {#fig-two-level-normal}
+
+```{r}
+#| label: two-level-normal-plot
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: >-
+#|   Dot plot with one row for each of eight groups. Each row has ten small
+#|   gray circles, the observations, spread around one large orange diamond,
+#|   the group mean. The diamonds are spread around a dashed vertical line at
+#|   the overall mean of 50.
+set.seed(8)
+n_groups <- 8
+n_per_group <- 10
+group_means <- tibble::tibble(
+  group = factor(seq_len(n_groups)),
+  value = stats::rnorm(n_groups, mean = 50, sd = 10)
+)
+observations <- group_means |>
+  dplyr::reframe(
+    value = stats::rnorm(n_per_group, mean = value, sd = 5),
+    .by = group
+  )
+two_level <- dplyr::bind_rows(
+  Observation = observations,
+  `Group mean` = group_means,
+  .id = "kind"
+) |>
+  labelled::set_variable_labels(
+    value = "Outcome",
+    group = "Group",
+    kind = "Quantity"
+  )
+kind_colors <- c(Observation = "gray50", `Group mean` = "#D55E00")
+kind_shapes <- c(Observation = 1, `Group mean` = 18)
+kind_sizes <- c(Observation = 2, `Group mean` = 5)
+two_level |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = value, y = group, color = kind, shape = kind, size = kind
+  ) +
+  ggplot2::geom_vline(xintercept = 50, linetype = "dashed") +
+  ggplot2::geom_point() +
+  ggplot2::scale_color_manual(values = kind_colors) +
+  ggplot2::scale_shape_manual(values = kind_shapes) +
+  ggplot2::scale_size_manual(values = kind_sizes) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Simulated data from a two-level Gaussian model with eight groups of ten,
+$\mean = 50$ (dashed line), $\sdbetween = 10$, and $\sdpar = 5$
+:::
 :::
