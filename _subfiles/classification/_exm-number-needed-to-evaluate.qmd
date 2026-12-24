@@ -43,12 +43,15 @@ The [NNE](#def-number-needed-to-evaluate) is about the number of tiles in a pane
 #|   and 91 are light.
 #| fig-width: 7
 #| fig-height: 4.2
-populations <- tibble::tibble(
-  population = c("Prevalence 7%", "Prevalence 0.1%"),
-  prevalence = c(0.07, 0.001),
-  false_per_true = 0.01 / 0.99 * (1 - prevalence) / prevalence,
-  cases = 100 / (1 + false_per_true)
-)
+populations <- tibble::tribble(
+  ~population,       ~prevalence,
+  "Prevalence 7%",   0.07,
+  "Prevalence 0.1%", 0.001
+) |>
+  dplyr::mutate(
+    false_per_true = 0.01 / 0.99 * (1 - prevalence) / prevalence,
+    cases = 100 / (1 + false_per_true)
+  )
 
 positive_people <- populations |>
   tidyr::expand_grid(row = 1:10, column = 1:10) |>
