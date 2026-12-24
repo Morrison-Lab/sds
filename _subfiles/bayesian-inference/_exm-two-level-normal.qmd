@@ -34,7 +34,7 @@ and a prior for the within-group standard deviation $\sdpar$.
 #| fig-alt: >-
 #|   Dot plot with one row for each of eight groups. Each row has ten small
 #|   gray circles, the observations, spread around one large orange diamond,
-#|   the group mean. The diamonds are spread around a dashed vertical line at
+#|   the true group mean. The diamonds are spread around a dashed vertical line at
 #|   the overall mean of 50.
 set.seed(8)
 n_groups <- 8
@@ -52,7 +52,7 @@ observations <- group_means |>
   )
 two_level <- dplyr::bind_rows(
   Observation = observations,
-  `Group mean` = group_means,
+  `True group mean` = group_means,
   .id = "kind"
 ) |>
   labelled::set_variable_labels(
@@ -60,9 +60,9 @@ two_level <- dplyr::bind_rows(
     group = "Group",
     kind = "Quantity"
   )
-kind_colors <- c(Observation = "gray50", `Group mean` = "#D55E00")
-kind_shapes <- c(Observation = 1, `Group mean` = 18)
-kind_sizes <- c(Observation = 2, `Group mean` = 5)
+kind_colors <- c(Observation = "gray50", `True group mean` = "#D55E00")
+kind_shapes <- c(Observation = 1, `True group mean` = 18)
+kind_sizes <- c(Observation = 2, `True group mean` = 5)
 two_level |>
   ggplot2::ggplot() +
   ggplot2::aes(

@@ -7,12 +7,9 @@
 In Bayesian inference for a [hierarchical model](#def-hierarchical-model),
 the **hyperprior** is the [prior distribution](#def-prior)
 of the [hyperparameters](#def-hyperparameter) $\vphi$,
-with [density](@pds:def-pdf) $\p(\vphi)$.
-It is a factor of the [joint density](@pds:def-joint-density-mass) of the [data](model-validation.qmd#def-data-set) $\vy$,
-the group-level [parameters](#def-parameter-space) $\vparam$, and the hyperparameters:
+with [density](@pds:def-pdf) $\p(\vphi)$:
 
 $$
-\p(\vy, \vparam, \vphi)
-= \p(\vy \given \vparam) \, \p(\vparam \given \vphi) \, \p(\vphi).
+\vphi \sim \p(\vphi).
 $$ {#eq-hyperprior}
 :::
