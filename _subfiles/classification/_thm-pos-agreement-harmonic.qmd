@@ -1,15 +1,17 @@
 <!-- check-literal-math-letters: ignore-file: a, b, c and d are the four cells of the agreement table of @def-agreement-table, H is the harmonic mean and p_pos the positive agreement -->
 :::{#thm-pos-agreement-harmonic}
-#### Positive agreement is a harmonic mean
+#### Estimated positive agreement is a harmonic mean
 
-For an [agreement table](#def-agreement-table) whose count of positives from both the agent and the reference is positive, $a > 0$,
-the positive agreement (@def-positive-agreement)
-is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean)
+For an [agreement table](#def-agreement-table)
+with a positive number $a$ of [observations](#def-observation)
+that both the agent and the reference classify as [positive](#def-positive-classification),
+the [estimated positive agreement](#def-estimated-positive-agreement)
+is the [harmonic mean](@lads:def-harmonic-mean)
 of the estimated positive predictive value and sensitivity
 (@def-agreement-test-measures):
 
 $$
-p_{\text{pos}} = H\paren{\Est{\PPV}, \Est{\text{sensitivity}}}
+\Est{p}_{\text{pos}} = H\paren{\Est{\PPV}, \Est{\text{sensitivity}}}
 $$ {#eq-pos-agreement-harmonic}
 
 :::
@@ -18,6 +20,6 @@ $$ {#eq-pos-agreement-harmonic}
 
 By @exr-pos-agreement-harmonic,
 the harmonic mean equals $2a / (2a + b + c)$,
-which is $p_{\text{pos}}$ by @def-positive-agreement.
+which is $\Est{p}_{\text{pos}}$ by @def-estimated-positive-agreement.
 
 :::

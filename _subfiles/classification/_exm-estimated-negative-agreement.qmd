@@ -1,0 +1,28 @@
+<!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page -->
+:::{#exm-estimated-negative-agreement}
+#### Estimated negative agreement for the COVID-19 test
+
+<!-- no-figure: the example computes one number from two or three given ones -->
+
+For the agreement table of @exm-agreement-table-covid,
+the [estimated negative agreement](#def-estimated-negative-agreement) is:
+
+$$
+\ba
+\Est{p}_{\text{neg}}
+&= \frac{2 \times 9{,}207}{2 \times 9{,}207 + 93 + 7}
+&& \text{(definition of } \Est{p}_{\text{neg}} \text{, with the table's counts)} \\
+&= \frac{18{,}414}{18{,}414 + 93 + 7}
+&& \text{(multiply)} \\
+&= \frac{18{,}414}{18{,}514}
+&& \text{(add)} \\
+&\approx 0.995
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-estimated-negative-agreement}
+
+The estimated negative agreement is even higher than the [estimated overall agreement](#def-estimated-overall-agreement) (@exm-estimated-overall-agreement),
+because the 100 disagreements are small
+relative to the 9,207 shared negative calls.
+
+:::

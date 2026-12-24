@@ -1,5 +1,6 @@
+<!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page -->
 :::{#exm-pos-agreement-harmonic}
-#### Positive agreement of the COVID-19 test as a harmonic mean
+#### Estimated positive agreement of the COVID-19 test as a harmonic mean
 <!-- no-figure: the example computes one harmonic mean from two numbers in the agreement table -->
 
 For the agreement table of @exm-agreement-table-covid,
@@ -10,7 +11,7 @@ and the estimated sensitivity is $693 / 700$
 
 $$
 \ba
-p_{\text{pos}}
+\Est{p}_{\text{pos}}
 &= \frac{2}{\frac{1}{693 / 786} + \frac{1}{693 / 700}}
 && \text{(harmonic mean of the two estimates)} \\
 &= \frac{2}{\frac{786}{693} + \frac{1}{693 / 700}}
@@ -28,9 +29,9 @@ p_{\text{pos}}
 \ea
 $$ {#eq-exm-pos-agreement-harmonic}
 
-which matches @exm-positive-agreement.
+which matches @exm-estimated-positive-agreement.
 The lower positive predictive value (about 0.88)
-pulls the positive agreement down from the sensitivity (0.99),
+pulls the [estimated positive agreement](#def-estimated-positive-agreement) down from the sensitivity (0.99),
 as in [the harmonic mean of 0.5 and 1](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#exm-harmonic-mean).
 
 :::

@@ -1,25 +1,32 @@
+<!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page -->
 :::{#exm-negative-agreement}
 #### Negative agreement for the COVID-19 test
 
-For the agreement table of @exm-agreement-table-covid,
-the negative agreement (@def-negative-agreement) is:
+<!-- no-figure: the example computes one number from two or three given ones -->
+
+Apply the COVID-19 [test](#def-diagnostic-test) of @exm-overall-agreement to the [population](#def-population) there,
+with the test as the agent ($A = \posclass$) and the disease status as the reference ($R = D$).
+By @exm-overall-agreement, $\Prf{\negclass \cap \neg D} = 0.9207$.
+By @exm-npv, $\Prf{\negclass} = 0.9214$.
+By @exm-prevalence, $\Prf{\neg D} = 0.93$.
+Then the [negative agreement](#def-negative-agreement) is:
 
 $$
 \ba
 p_{\text{neg}}
-&= \frac{2 \times 9{,}207}{2 \times 9{,}207 + 93 + 7}
-&& \text{(definition of } p_{\text{neg}} \text{, with the table's counts)} \\
-&= \frac{18{,}414}{18{,}414 + 93 + 7}
+&= \frac{2 \Prf{\negclass \cap \neg D}}{\Prf{\negclass} + \Prf{\neg D}}
+&& \text{(definition of } p_{\text{neg}} \text{)} \\
+&= \frac{2 \cd 0.9207}{\Prf{\negclass} + \Prf{\neg D}}
+&& \text{(probability of both calls)} \\
+&= \frac{2 \cd 0.9207}{0.9214 + 0.93}
+&& \text{(probabilities of each call)} \\
+&= \frac{1.8414}{0.9214 + 0.93}
 && \text{(multiply)} \\
-&= \frac{18{,}414}{18{,}514}
+&= \frac{1.8414}{1.8514}
 && \text{(add)} \\
 &\approx 0.995
 && \text{(divide)}
 \ea
 $$ {#eq-exm-negative-agreement}
-
-The negative agreement is even higher than the overall agreement (@exm-overall-agreement),
-because the 100 disagreements are small
-relative to the 9,207 shared negative calls.
 
 :::

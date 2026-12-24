@@ -1,11 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page -->
 :::{#def-agent-only-rate}
 #### Agent-only rate
 
-The **agent-only rate** of an agreement table (@def-agreement-table)
-is the proportion of observations
-that the agent assigns a [positive classification](#def-positive-classification)
-and the reference assigns a [negative classification](#def-negative-classification):
+<!-- wiktionary-link: allow: a term of the agreement literature, with the source cited or the parts linked in this definition -->
 
-$$p_{\text{agent}} \eqdef \frac{b}{n}$$ {#eq-agent-only-rate}
+Let:
+
+- $A$ be the [event](@pds:def-event) that the agent makes a [positive classification](#def-positive-classification)
+  for an observation drawn from a [population](#def-population),
+  with [complement](@pds:def-complement) $\neg A$.
+- $R$ be the event that the reference makes a positive classification for the same observation, with complement $\neg R$.
+
+The **agent-only rate** of the agent and the reference on that population
+is the [probability](@pds:def-probability) $\Prf{A \cap \neg R}$ that the agent makes a positive classification
+and the reference makes a [negative classification](#def-negative-classification):
+
+$$p_{\text{agent}} \eqdef \Prf{A \cap \neg R}$$ {#eq-agent-only-rate}
 
 :::

@@ -1,5 +1,8 @@
+<!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page -->
 :::{#exm-kappa-paradox}
 #### High agreement but low kappa
+
+<!-- no-figure: the example works out four cell counts and prints four proportions from them -->
 
 Now apply the same test to $n = 100{,}000$ people
 in a [population](exploratory-descriptive.qmd#def-population) where the [prevalence](#def-prevalence) is only 0.5%.
@@ -29,11 +32,11 @@ round(rare_metrics, 4)
 
 The [estimated overall agreement](#def-estimated-overall-agreement) is still `r round(rare_metrics[["overall"]], 2)`,
 but the [estimated Cohen's kappa](#def-estimated-cohen-kappa) drops to about `r round(rare_metrics[["kappa"]], 2)`
-and the [positive agreement](#def-positive-agreement) to about
+and the [estimated positive agreement](#def-estimated-positive-agreement) to about
 `r format(round(rare_metrics[["positive"]], 2), nsmall = 2)`,
-while the [negative agreement](#def-negative-agreement) stays at about
+while the [estimated negative agreement](#def-estimated-negative-agreement) stays at about
 `r format(round(rare_metrics[["negative"]], 3), nsmall = 3)`.
-The positive and negative agreements show where the classifiers disagree:
+Comparing the last two [estimates](#def-estimate) shows where the classifiers disagree:
 the test and the reference agree on negatives
 and disagree on about half of the positive calls.
 

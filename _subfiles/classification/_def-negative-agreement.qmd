@@ -1,15 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page -->
 :::{#def-negative-agreement}
 #### Negative agreement
 
+<!-- wiktionary-link: allow: a term of the agreement literature, with the source cited or the parts linked in this definition -->
+
+Let:
+
+- $A$ be the [event](@pds:def-event) that the agent makes a [positive classification](#def-positive-classification)
+  for an observation drawn from a [population](#def-population),
+  with [complement](@pds:def-complement) $\neg A$.
+- $R$ be the event that the reference makes a positive classification for the same observation, with complement $\neg R$.
+
+Suppose $\Prf{\neg A} + \Prf{\neg R} > 0$.
 The **negative agreement**
 (also called the *average negative agreement*)
-of an agreement table (@def-agreement-table)
-with $2d + b + c > 0$
-is the number of [negative classifications](#def-negative-classification) the agent and the reference share,
-counted once for each classifier,
-as a proportion of all their negative classifications:
+of the agent and the reference on that population
+is twice the [probability](@pds:def-probability) $\Prf{\neg A \cap \neg R}$ that both of them make a [negative classification](#def-negative-classification),
+divided by the [sum](@mds:def-summation) of the probabilities $\Prf{\neg A}$ and $\Prf{\neg R}$ that each of them makes one:
 
-$$p_{\text{neg}} \eqdef \frac{2d}{2d + b + c}$$ {#eq-negative-agreement}
+$$p_{\text{neg}} \eqdef \frac{2 \Prf{\neg A \cap \neg R}}{\Prf{\neg A} + \Prf{\neg R}}$$ {#eq-negative-agreement}
 
 Source: @cicchetti1990high.
 
