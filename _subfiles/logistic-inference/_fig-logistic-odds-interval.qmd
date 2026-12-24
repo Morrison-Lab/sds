@@ -1,0 +1,34 @@
+::: {#fig-logistic-odds-interval}
+
+```{r}
+#| label: logistic-odds-interval-plot
+#| fig-height: 2
+#| fig-alt: >-
+#|   A point at an odds ratio of 4 with a horizontal bar for its 95%
+#|   confidence interval, on a log scale. The bar starts well below 1,
+#|   crosses the dashed vertical line at 1, and ends above 100.
+wf_or_row <- dplyr::tibble(
+  Comparison = "Treatment against control",
+  `Odds ratio of recovery` = wf_group_or_hat,
+  lower = wf_group_or[1],
+  upper = wf_group_or[2]
+)
+
+wf_or_row |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `Odds ratio of recovery`, y = Comparison) +
+  ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
+  ggplot2::geom_errorbar(
+    ggplot2::aes(xmin = lower, xmax = upper),
+    orientation = "y",
+    width = 0.2
+  ) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::scale_x_log10()
+```
+
+[Fitted](model-validation.qmd#def-fitted-model) [odds ratio](categorical-tests.qmd#def-odds-ratio) of recovery for the treatment group against the [control](categorical-tests.qmd#rem-control-in-experiments) group, among six patients,
+with its 95% [confidence interval](inference.qmd#def-confidence-interval), on a [log](@mds:def-logarithm) scale.
+The dashed line marks an odds ratio of $1$, equal [odds](@pds:def-odds) in both groups.
+
+:::

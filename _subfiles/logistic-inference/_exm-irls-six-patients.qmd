@@ -30,6 +30,6 @@ The first step moves the [slope](correlation-regression.qmd#def-slr-slope) to $`
 After six steps the slope is $`r round(irls_path$slope[7], 6)`$,
 and `glm()` reports $`r round(coef(glm(irls_y ~ irls_x[, 2], family = binomial))[[2]], 6)`$.
 The slope settles at $\ln 2 = `r round(log(2), 6)`$,
-half the natural logarithm of the [odds ratio](basic-statistical-methods.qmd#def-odds-ratio) between the treatment group (recovery [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) $2$) and the other group (recovery odds $1/2$), since the groups are coded $\pm 1$.
+half the natural logarithm of the [odds ratio](categorical-tests.qmd#def-odds-ratio) between the treatment group (recovery [odds](@pds:def-odds) $2$) and the other group (recovery odds $1/2$), since the groups are coded $\pm 1$.
 
 :::
