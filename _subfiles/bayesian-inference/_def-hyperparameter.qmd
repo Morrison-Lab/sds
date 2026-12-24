@@ -2,6 +2,7 @@
 ::: {#def-hyperparameter}
 #### Hyperparameter
 
+<!-- no-graph: the term names a parameter of a general model, not one function that could be drawn -->
 <!-- wiktionary-link: allow: the source cited in this definition covers the term -->
 <!-- check-prose-symbols: allow: every symbol is named -->
 
