@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:24:02 (PST)
+Last modified: 2026-12-23 16:40:20 (PST)
 
 This page introduces the Bayesian approach to statistical inference: it contrasts the frequentist and Bayesian paradigms, states Bayes’ theorem as a rule for updating beliefs about parameters, discusses how to choose a prior, and outlines hierarchical models [\[1, Ch. 12\]](#ref-dobson4e). For a video introduction, see Richard McElreath’s lecture [*Introduction to Bayesian Workflow*](https://www.youtube.com/watch?v=ztbYkBPDOgU) (Statistical Rethinking 2026, Lecture A01).
 
@@ -1577,14 +1577,15 @@ The following resources cover Bayesian inference in more depth.
 ### 6.0.3 Books
 
 - Ross [\[21\]](#ref-rossbayes), a free online textbook
-- Aragon [\[22\]](#ref-aragon2018population), on population health thinking with Bayesian networks
+- Hoff [\[22\]](#ref-hoff2009first), a first course with R code
+- Aragon [\[23\]](#ref-aragon2018population), on population health thinking with Bayesian networks
 - McElreath [\[17\]](#ref-statrethink2e), which [ECL 234](https://catalog.ucdavis.edu/search/?q=ECL+234) uses; its author was formerly a UC Davis professor, and has published [video lectures](https://www.youtube.com/@rmcelreath/playlists), most recently the [2026 course](https://www.youtube.com/playlist?list=PLDcUM9US4XdNOlqSyhe38US8mFgmqzI14), and [course materials](https://github.com/rmcelreath/stat_rethinking_2024); the Data Science Learning Community’s [book club](https://www.youtube.com/playlist?list=PL3x6DOfs2NGhiIU3mxd_gUyqzmbLesmjh) recorded its discussion of the first twelve chapters
-- Korner-Nievergelt and Korner-Nievergelt [\[23\]](#ref-korner.bayes.ecology)
-- Cowles [\[24\]](#ref-CowlesMaryKathryn2013ABSW)
-- Kéry et al. [\[25\]](#ref-kery-bayes-pop)
-- Hobbs and Hooten [\[26\]](#ref-HobbsN.Thompson2015Bmas), which has been used in [PLS 207](https://catalog.ucdavis.edu/search/?q=PLS+207)
-- Evans and Rosenthal [\[27\]](#ref-evans2010probability), whose Chapter 7 covers Bayesian inference
-- Silver [\[28\]](#ref-silver2012signal), a book for a general audience, which argues for updating forecasts with [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes) as new evidence arrives
+- Korner-Nievergelt and Korner-Nievergelt [\[24\]](#ref-korner.bayes.ecology)
+- Cowles [\[25\]](#ref-CowlesMaryKathryn2013ABSW)
+- Kéry et al. [\[26\]](#ref-kery-bayes-pop)
+- Hobbs and Hooten [\[27\]](#ref-HobbsN.Thompson2015Bmas), which has been used in [PLS 207](https://catalog.ucdavis.edu/search/?q=PLS+207)
+- Evans and Rosenthal [\[28\]](#ref-evans2010probability), whose Chapter 7 covers Bayesian inference
+- Silver [\[29\]](#ref-silver2012signal), a book for a general audience, which argues for updating forecasts with [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes) as new evidence arrives
 
 # Definitions on this page
 
@@ -1701,29 +1702,33 @@ K. Ross, *An introduction to bayesian reasoning and methods*. Online, 2022. Avai
 
 \[22\]
 
-T. J. Aragon, “Population health thinking with Bayesian networks,” 2018, Available: <https://escholarship.org/uc/item/8000r5m5>
+P. D. Hoff, *A first course in Bayesian statistical methods*. in Springer texts in statistics. New York, NY: Springer, 2009. doi: [10.1007/978-0-387-92407-6](https://doi.org/10.1007/978-0-387-92407-6).
 
 \[23\]
 
-F. Korner-Nievergelt and F. Korner-Nievergelt, *Bayesian data analysis in ecology using linear models with R, BUGS, and Stan*, 1st ed. Amsterdam, \[Netherlands: Academic Press, 2015.
+T. J. Aragon, “Population health thinking with Bayesian networks,” 2018, Available: <https://escholarship.org/uc/item/8000r5m5>
 
 \[24\]
 
-M. K. Cowles, *Applied bayesian statistics: With R and OpenBUGS examples*, vol. 98. in Springer texts in statistics, vol. 98. New York, NY: Springer Nature, 2013. doi: [10.1007/978-1-4614-5696-4](https://doi.org/10.1007/978-1-4614-5696-4).
+F. Korner-Nievergelt and F. Korner-Nievergelt, *Bayesian data analysis in ecology using linear models with R, BUGS, and Stan*, 1st ed. Amsterdam, \[Netherlands: Academic Press, 2015.
 
 \[25\]
 
-Marc. Kéry, Michael. Schaub, and S. R. Beissinger, *Bayesian population analysis using WinBUGS : A hierarchical perspective*, 1st ed. Boston: Academic Press, 2012. Available: <https://shop.elsevier.com/books/bayesian-population-analysis-using-winbugs/kery/978-0-12-387020-9>
+M. K. Cowles, *Applied bayesian statistics: With R and OpenBUGS examples*, vol. 98. in Springer texts in statistics, vol. 98. New York, NY: Springer Nature, 2013. doi: [10.1007/978-1-4614-5696-4](https://doi.org/10.1007/978-1-4614-5696-4).
 
 \[26\]
 
-N. T. Hobbs and M. B. Hooten, *Bayesian models: A statistical primer for ecologists*, STU - Student edition. Princeton: Princeton University Press, 2015.
+Marc. Kéry, Michael. Schaub, and S. R. Beissinger, *Bayesian population analysis using WinBUGS : A hierarchical perspective*, 1st ed. Boston: Academic Press, 2012. Available: <https://shop.elsevier.com/books/bayesian-population-analysis-using-winbugs/kery/978-0-12-387020-9>
 
 \[27\]
 
-M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
+N. T. Hobbs and M. B. Hooten, *Bayesian models: A statistical primer for ecologists*, STU - Student edition. Princeton: Princeton University Press, 2015.
 
 \[28\]
+
+M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
+
+\[29\]
 
 N. Silver, *The signal and the noise: Why so many predictions fail—but some don’t*. Penguin Press, 2012. Available: <https://www.penguinrandomhouse.com/books/305826/the-signal-and-the-noise-by-nate-silver/>
 

@@ -9,7 +9,10 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Statistics for Data Science – Inference for Logistic Regression</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -354,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 13:24:02 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 16:40:20 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -723,7 +726,7 @@ text-align: center;
 <span id="cb9-3"><a aria-label="3"></a><span class="co">#&gt; (Intercept) irls_x[, 2] </span></span>
 <span id="cb9-4"><a aria-label="4"></a><span class="co">#&gt; 9.69253e-17 6.93147e-01</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The first step moves the <a href="./correlation-regression.html#def-slr-slope">slope</a> to <span class="math inline">\(0.6667\)</span>, which is <span class="math inline">\(2/3\)</span> (<a href="#/exr-irls-step">the hand computation</a>). After six steps the slope is <span class="math inline">\(0.693147\)</span>, and <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> reports <span class="math inline">\(0.693147\)</span>. The slope settles at <span class="math inline">\(\ln 2 = 0.693147\)</span>, half the natural logarithm of the <a href="./basic-statistical-methods.html#def-odds-ratio">odds ratio</a> between the treatment group (recovery <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-odds">odds</a> <span class="math inline">\(2\)</span>) and the other group (recovery odds <span class="math inline">\(1/2\)</span>), since the groups are coded <span class="math inline">\(\pm 1\)</span>.</p>
+<p>The first step moves the <a href="./correlation-regression.html#def-slr-slope">slope</a> to <span class="math inline">\(0.6667\)</span>, which is <span class="math inline">\(2/3\)</span> (<a href="#/exr-irls-step">the hand computation</a>). After six steps the slope is <span class="math inline">\(0.693147\)</span>, and <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> reports <span class="math inline">\(0.693147\)</span>. The slope settles at <span class="math inline">\(\ln 2 = 0.693147\)</span>, half the natural logarithm of the <a href="./categorical-tests.html#def-odds-ratio">odds ratio</a> between the treatment group (recovery <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-odds" class="cross-site-xref">odds</a> <span class="math inline">\(2\)</span>) and the other group (recovery odds <span class="math inline">\(1/2\)</span>), since the groups are coded <span class="math inline">\(\pm 1\)</span>.</p>
 </div>
 </section><section id="deviance" class="slide level2" data-number="4"><h2>
 <span class="header-section-number">4</span> Deviance</h2>
@@ -1049,10 +1052,14 @@ s_k = \sum_{i:\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$
 <p>The interval for <span class="math inline">\(\beta_{1}\)</span> is <span class="math inline">\((-1, 2.39)\)</span>. It contains <span class="math inline">\(0\)</span>, consistent with the test of <a href="#/exm-deviance-drop-distribution" class="quarto-xref">Example&nbsp;11</a>.</p>
 </div>
 </section><section class="slide level2"><div id="cor-logistic-odds-interval" class="theorem corollary">
-<p><span class="theorem-title"><strong>Corollary 5 (Interval for the odds factor of a logistic coefficient)</strong></span> If <span class="math inline">\(\mathopen{}\left(L, U\right)\mathclose{}\)</span> is a confidence interval for <span class="math inline">\(\beta_{j}\)</span> from <a href="#/cor-logistic-wald" class="quarto-xref">Corollary&nbsp;4</a>, then <span class="math inline">\(\mathopen{}\left(e^{L}, e^{U}\right)\mathclose{}\)</span> is a confidence interval with the same level for <span class="math inline">\(e^{\beta_{j}}\)</span>, the factor by which a one-unit increase in <span class="math inline">\(x_j\)</span>, holding the other predictors fixed, multiplies the odds of <span class="math inline">\(y= 1\)</span>.</p>
+<p><span class="theorem-title"><strong>Corollary 5 (Exponentiating an interval for a logistic coefficient gives an interval for its odds multiplier)</strong></span> Let <span class="math inline">\(\mathopen{}\left(L, U\right)\mathclose{}\)</span> be the <a href="./intro-MLEs.html#def-wald-ci">Wald confidence interval</a> with level <span class="math inline">\(1 - \alpha\)</span> for a coefficient <span class="math inline">\(\beta_{j}\)</span> other than the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a> <span class="math inline">\(\beta_{0}\)</span>, from <a href="#/cor-logistic-wald" class="quarto-xref">Corollary&nbsp;4</a>. The <a href="#/def-odds-multiplier">odds multiplier</a> of a one-unit increase in <span class="math inline">\(x_j\)</span> that holds the other <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input" class="cross-site-xref">predictors</a> fixed is <span class="math inline">\(\text{e}^{\beta_{j}}\)</span>. The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> <span class="math inline">\(\mathopen{}\left(\text{e}^{L}, \text{e}^{U}\right)\mathclose{}\)</span> between the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponentials</a> of the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">endpoints</a> is a <a href="./inference.html#def-confidence-interval">confidence interval</a> for this multiplier with the same level:</p>
+<p><span id="eq-logistic-odds-interval"><span class="math display">\[
+{\Pr\mathopen{}\left(\text{e}^{\beta_{j}} \in \mathopen{}\left(\text{e}^{L}, \text{e}^{U}\right)\mathclose{}\right)\mathclose{}} = {\Pr\mathopen{}\left(\beta_{j} \in \mathopen{}\left(L, U\right)\mathclose{}\right)\mathclose{}}.
+\tag{9}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The exponential function is increasing, so <span class="math inline">\(L \le \beta_{j} \le U\)</span> holds exactly when <span class="math inline">\(e^{L} \le e^{\beta_{j}} \le e^{U}\)</span>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Increasing <span class="math inline">\(x_j\)</span> by one unit with the other <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input" class="cross-site-xref">predictors</a> fixed is a change <span class="math inline">\(\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> in the predictor <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> whose entry for <span class="math inline">\(x_j\)</span> is <span class="math inline">\(1\)</span> and whose other entries are <span class="math inline">\(0\)</span>. Its <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product" class="cross-site-xref">dot product</a> with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\)</span> is <span class="math inline">\(\beta_{j}\)</span>, so its <a href="#/def-odds-multiplier">odds multiplier</a> is <span class="math inline">\(\text{e}^{\beta_{j}}\)</span>.</p>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential function</a> is strictly increasing, so it keeps the order of <span class="math inline">\(L\)</span>, <span class="math inline">\(\beta_{j}\)</span>, and <span class="math inline">\(U\)</span>. So <span class="math inline">\(\beta_{j}\)</span> is in the first <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> exactly when <span class="math inline">\(\text{e}^{\beta_{j}}\)</span> is in the second. The two <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">events</a> are the same, so they have the same <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-logistic-odds-interval" class="theorem example">
 <p><span class="theorem-title"><strong>Example 16 (How little six patients tell us)</strong></span> The two groups of <a href="#/exm-logistic-regression" class="quarto-xref">Example&nbsp;1</a> sit two units apart on the <span class="math inline">\(x\)</span> scale, so the odds ratio between them is <span class="math inline">\(e^{2 \beta_{1}}\)</span>.</p>
@@ -1064,7 +1071,40 @@ s_k = \sum_{i:\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$
 <span id="cb18-5"><a aria-label="5"></a><span class="co">#&gt;   estimate      lower      upper </span></span>
 <span id="cb18-6"><a aria-label="6"></a><span class="co">#&gt;   4.000000   0.134195 119.229587</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The fitted odds of recovery in the treatment group are <span class="math inline">\(4\)</span> times those in the control group, with interval <span class="math inline">\((0.13, 119.2)\)</span>. The interval runs from a strong harm to a large benefit. Its width shows how little information six observations carry about the slope.</p>
+<p>The fitted odds of recovery in the treatment group are <span class="math inline">\(4\)</span> times those in the control group, with interval <span class="math inline">\((0.13, 119.2)\)</span>. The interval runs from a strong harm to a large benefit. Its width shows how little information six observations carry about the slope. <a href="#/fig-logistic-odds-interval" class="quarto-xref">Figure&nbsp;1</a> draws it.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>wf_or_row <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb19-2"><a aria-label="2"></a>  <span class="at">Comparison =</span> <span class="st">"Treatment against control"</span>,</span>
+<span id="cb19-3"><a aria-label="3"></a>  <span class="st">`</span><span class="at">Odds ratio of recovery</span><span class="st">`</span> <span class="ot">=</span> wf_group_or_hat,</span>
+<span id="cb19-4"><a aria-label="4"></a>  <span class="at">lower =</span> wf_group_or[<span class="dv">1</span>],</span>
+<span id="cb19-5"><a aria-label="5"></a>  <span class="at">upper =</span> wf_group_or[<span class="dv">2</span>]</span>
+<span id="cb19-6"><a aria-label="6"></a>)</span>
+<span id="cb19-7"><a aria-label="7"></a></span>
+<span id="cb19-8"><a aria-label="8"></a>wf_or_row <span class="sc">|&gt;</span></span>
+<span id="cb19-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb19-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">Odds ratio of recovery</span><span class="st">`</span>, <span class="at">y =</span> Comparison) <span class="sc">+</span></span>
+<span id="cb19-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb19-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_errorbar</span>(</span>
+<span id="cb19-13"><a aria-label="13"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xmin =</span> lower, <span class="at">xmax =</span> upper),</span>
+<span id="cb19-14"><a aria-label="14"></a>    <span class="at">orientation =</span> <span class="st">"y"</span>,</span>
+<span id="cb19-15"><a aria-label="15"></a>    <span class="at">width =</span> <span class="fl">0.2</span></span>
+<span id="cb19-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb19-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_log10</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-logistic-odds-interval" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-logistic-odds-interval-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: <a href="./model-validation.html#def-fitted-model">Fitted</a> <a href="./categorical-tests.html#def-odds-ratio">odds ratio</a> of recovery for the treatment group against the <a href="./categorical-tests.html#rem-control-in-experiments">control</a> group, among six patients, with its 95% <a href="./inference.html#def-confidence-interval">confidence interval</a>, on a <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">log</a> scale. The dashed line marks an odds ratio of <span class="math inline">\(1\)</span>, equal <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-odds" class="cross-site-xref">odds</a> in both groups.
+</figcaption><div aria-describedby="fig-logistic-odds-interval-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="logistic-inference_files/figure-html/logistic-odds-interval-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Fitted odds ratio of recovery for the treatment group against the control group, among six patients, with its 95% confidence interval, on a log scale. The dashed line marks an odds ratio of 1, equal odds in both groups."><img data-src="logistic-inference_files/figure-html/logistic-odds-interval-plot-1.png" alt="A point at an odds ratio of 4 with a horizontal bar for its 95% confidence interval, on a log scale. The bar starts well below 1, crosses the dashed vertical line at 1, and ends above 100." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section id="sec-logistic-inference-reading" class="slide level2" data-number="7"><h2>
 <span class="header-section-number">7</span> Further reading</h2>
@@ -2008,7 +2048,38 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
 
 
 </body></html>

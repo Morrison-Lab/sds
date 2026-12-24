@@ -4107,7 +4107,7 @@
    "page": "logistic-inference",
    "div": "cor-logistic-odds-interval",
    "kind": "cor",
-   "title": "Interval for the odds factor of a logistic coefficient",
+   "title": "Exponentiating an interval for a logistic coefficient gives an interval for its odds multiplier",
    "external": false,
    "position": 21
   },
@@ -8525,7 +8525,19 @@
   ],
   [
    "sds/logistic-inference#cor-logistic-odds-interval",
+   "sds/inference#def-confidence-interval"
+  ],
+  [
+   "sds/logistic-inference#cor-logistic-odds-interval",
+   "sds/intro-MLEs#def-wald-ci"
+  ],
+  [
+   "sds/logistic-inference#cor-logistic-odds-interval",
    "sds/logistic-inference#cor-logistic-wald"
+  ],
+  [
+   "sds/logistic-inference#cor-logistic-odds-interval",
+   "sds/logistic-inference#def-odds-multiplier"
   ],
   [
    "sds/logistic-inference#cor-logistic-odds-ratio",

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:24:02 (PST)
+Last modified: 2026-12-23 16:40:20 (PST)
 
 # 1 Introduction
 
@@ -389,7 +389,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 > #> 9.69253e-17 6.93147e-01
 > ```
 >
-> The first step moves the [slope](correlation-regression.llms.md#def-slr-slope) to $0.6667$, which is $2/3$ ([the hand computation](#exr-irls-step)). After six steps the slope is $0.693147$, and [`glm()`](https://rdrr.io/r/stats/glm.html) reports $0.693147$. The slope settles at $\ln 2 = 0.693147$, half the natural logarithm of the [odds ratio](basic-statistical-methods.llms.md#def-odds-ratio) between the treatment group (recovery [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) $2$) and the other group (recovery odds $1/2$), since the groups are coded $\pm 1$.
+> The first step moves the [slope](correlation-regression.llms.md#def-slr-slope) to $0.6667$, which is $2/3$ ([the hand computation](#exr-irls-step)). After six steps the slope is $0.693147$, and [`glm()`](https://rdrr.io/r/stats/glm.html) reports $0.693147$. The slope settles at $\ln 2 = 0.693147$, half the natural logarithm of the [odds ratio](categorical-tests.llms.md#def-odds-ratio) between the treatment group (recovery [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) $2$) and the other group (recovery odds $1/2$), since the groups are coded $\pm 1$.
 
 # 4 Deviance
 
@@ -723,11 +723,16 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> **Corollary 5 (Interval for the odds factor of a logistic coefficient)** If $\mathopen{}\left(L, U\right)\mathclose{}$ is a confidence interval for $\beta_{j}$ from [Corollary 4](#cor-logistic-wald), then $\mathopen{}\left(e^{L}, e^{U}\right)\mathclose{}$ is a confidence interval with the same level for $e^{\beta_{j}}$, the factor by which a one-unit increase in $x_j$, holding the other predictors fixed, multiplies the odds of $y= 1$.
+> **Corollary 5 (Exponentiating an interval for a logistic coefficient gives an interval for its odds multiplier)** Let $\mathopen{}\left(L, U\right)\mathclose{}$ be the [Wald confidence interval](intro-MLEs.llms.md#def-wald-ci) with level $1 - \alpha$ for a coefficient $\beta_{j}$ other than the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\beta_{0}$, from [Corollary 4](#cor-logistic-wald). The [odds multiplier](#def-odds-multiplier) of a one-unit increase in $x_j$ that holds the other [predictors](https://morrison-lab.github.io/pds/loss-risk.html#def-input) fixed is $\text{e}^{\beta_{j}}$. The [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) $\mathopen{}\left(\text{e}^{L}, \text{e}^{U}\right)\mathclose{}$ between the [exponentials](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of the [endpoints](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is a [confidence interval](inference.llms.md#def-confidence-interval) for this multiplier with the same level:
+>
+> $${\Pr\mathopen{}\left(\text{e}^{\beta_{j}} \in \mathopen{}\left(\text{e}^{L}, \text{e}^{U}\right)\mathclose{}\right)\mathclose{}} = {\Pr\mathopen{}\left(\beta_{j} \in \mathopen{}\left(L, U\right)\mathclose{}\right)\mathclose{}}.
+> \tag{9}$$
 
 > **NOTE:**
 >
-> *Proof*. The exponential function is increasing, so $L \le \beta_{j} \le U$ holds exactly when $e^{L} \le e^{\beta_{j}} \le e^{U}$.
+> *Proof*. Increasing $x_j$ by one unit with the other [predictors](https://morrison-lab.github.io/pds/loss-risk.html#def-input) fixed is a change $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in the predictor [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) whose entry for $x_j$ is $1$ and whose other entries are $0$. Its [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is $\beta_{j}$, so its [odds multiplier](#def-odds-multiplier) is $\text{e}^{\beta_{j}}$.
+>
+> The [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) is strictly increasing, so it keeps the order of $L$, $\beta_{j}$, and $U$. So $\beta_{j}$ is in the first [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) exactly when $\text{e}^{\beta_{j}}$ is in the second. The two [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) are the same, so they have the same [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability).
 
 > **NOTE:**
 >
@@ -742,7 +747,36 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 > #>   4.000000   0.134195 119.229587
 > ```
 >
-> The fitted odds of recovery in the treatment group are $4$ times those in the control group, with interval $(0.13, 119.2)$. The interval runs from a strong harm to a large benefit. Its width shows how little information six observations carry about the slope.
+> The fitted odds of recovery in the treatment group are $4$ times those in the control group, with interval $(0.13, 119.2)$. The interval runs from a strong harm to a large benefit. Its width shows how little information six observations carry about the slope. [Figure 1](#fig-logistic-odds-interval) draws it.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > wf_or_row <- dplyr::tibble(
+> >   Comparison = "Treatment against control",
+> >   `Odds ratio of recovery` = wf_group_or_hat,
+> >   lower = wf_group_or[1],
+> >   upper = wf_group_or[2]
+> > )
+> >
+> > wf_or_row |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `Odds ratio of recovery`, y = Comparison) +
+> >   ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
+> >   ggplot2::geom_errorbar(
+> >     ggplot2::aes(xmin = lower, xmax = upper),
+> >     orientation = "y",
+> >     width = 0.2
+> >   ) +
+> >   ggplot2::geom_point(size = 3) +
+> >   ggplot2::scale_x_log10()
+> > ```
+> >
+> > [![A point at an odds ratio of 4 with a horizontal bar for its 95% confidence interval, on a log scale. The bar starts well below 1, crosses the dashed vertical line at 1, and ends above 100.](logistic-inference_files/figure-html/logistic-odds-interval-plot-1.png)](logistic-inference_files/figure-html/logistic-odds-interval-plot-1.png "Figure 1: Fitted odds ratio of recovery for the treatment group against the control group, among six patients, with its 95% confidence interval, on a log scale. The dashed line marks an odds ratio of 1, equal odds in both groups.")
+> >
+> > Figure 1: [Fitted](model-validation.llms.md#def-fitted-model) [odds ratio](categorical-tests.llms.md#def-odds-ratio) of recovery for the treatment group against the [control](categorical-tests.llms.md#rem-control-in-experiments) group, among six patients, with its 95% [confidence interval](inference.llms.md#def-confidence-interval), on a [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) scale. The dashed line marks an odds ratio of $1$, equal [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) in both groups.
 
 # 7 Further reading
 
