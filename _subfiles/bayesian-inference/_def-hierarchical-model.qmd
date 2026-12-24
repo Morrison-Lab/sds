@@ -7,15 +7,13 @@ is a model in which the [data](model-validation.qmd#def-data-set) $\vy$ depend o
 and the group-level parameters are themselves random,
 with a [distribution](@pds:def-distribution) that depends on further unknown parameters $\vphi$
 [@dobson4e, Chapter 12, p. 281].
-The data depend on $\vphi$ only through $\vparam$:
+The data depend on $\vphi$ only through $\vparam$,
+with any other parameters of the data's distribution held fixed:
 
 $$
 \p(\vy, \vparam \given \vphi)
 = \p(\vy \given \vparam) \, \p(\vparam \given \vphi).
 $$ {#eq-hierarchical-model}
-
-Each [density](@pds:def-pdf) here is also [conditional on](@pds:def-cond-distribution) any other parameters of the data's distribution,
-such as a [variance](@pds:def-variance) within groups.
 
 Source: @wikipedia_bayesian_hierarchical_modeling.
 :::
