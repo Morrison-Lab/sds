@@ -128,7 +128,7 @@ UCLA's biostatistics department posts the materials of several graduate courses 
   studies of patients that use insurance claims and electronic health records.
 - [Biostat 270, *Stochastic Processes*](https://ucla-biostats-270.github.io/syllabus/syllabus.html)
   (Andrew Holbrook, Spring 2024):
-  computing with models of random processes, such as Brownian motion.
+  simulation methods for Brownian motion and other processes that change over time.
 - [Biostat 285](https://ucla-biostats-285.github.io/syllabus/syllabus.html)
   (Andrew Holbrook):
   recent [Markov chain Monte Carlo](mcmc.qmd) methods for large data sets and high-dimensional models.
