@@ -33,8 +33,10 @@ $$
 \ea
 $$ {#eq-new-mean-difference-variance}
 
-Both sample means have [mean](@pds:def-expectation) $\mean$, so their difference has mean $0$.
-The difference is [Gaussian](@pds:def-normal), because it is a [sum](@mds:def-summation) of multiples of independent Gaussian variables.
+Both sample means have [mean](@pds:def-expectation) $\mean$,
+so their difference has mean $0$.
+The difference is [Gaussian](@pds:def-normal),
+because it is a [sum](@mds:def-summation) of multiples of independent Gaussian variables.
 Dividing it by its [standard deviation](@pds:def-sd) gives a [standard Gaussian](@pds:def-std-normal) variable:
 
 $$

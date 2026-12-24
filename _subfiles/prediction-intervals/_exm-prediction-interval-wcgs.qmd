@@ -34,7 +34,9 @@ The [prediction interval](#def-prediction-interval) runs from `r round(chol_inte
 It contains `r round(100 * mean(other_men$caught), 1)`% of the `r nrow(other_men)` other men (@fig-prediction-interval-wcgs).
 That share varies from one [sample](exploratory-descriptive.qmd#def-sample) of $25$ men to the next,
 and the $95\%$ of @thm-prediction-interval-unknown-variance is its average over samples from a [Gaussian](@pds:def-normal) [population](exploratory-descriptive.qmd#def-population).
-Cholesterol in the WCGS is only approximately Gaussian: its right tail is longer, and one man's value is `r max(other_men$chol)` mg/dL.
+Cholesterol in the WCGS is only approximately Gaussian:
+its right tail is longer,
+and one man's value is `r max(other_men$chol)` mg/dL.
 
 {{< include sds/_subfiles/prediction-intervals/_fig-prediction-interval-wcgs.qmd >}}
 :::

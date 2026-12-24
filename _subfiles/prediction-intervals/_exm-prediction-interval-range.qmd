@@ -8,6 +8,9 @@ with no assumption that cholesterol is [Gaussian](@pds:def-normal):
 ```{r}
 #| label: exm-prediction-interval-range-chunk
 #| code-fold: show
+cholesterol <- rmb::wcgs |>
+  dplyr::filter(!is.na(chol)) |>
+  dplyr::select(id, chol)
 range_men <- cholesterol |>
   dplyr::slice_sample(n = 39) |>
   withr::with_seed(seed = 146)
@@ -22,12 +25,14 @@ range_interval
 ```
 
 The [interval](@mcs:def-interval) contains `r round(100 * mean(other_range_men$caught), 1)`% of the `r nrow(other_range_men)` other men.
-This share comes from one [sample](exploratory-descriptive.qmd#def-sample), and the $95\%$ is the average over samples.
+This share comes from one [sample](exploratory-descriptive.qmd#def-sample),
+and the $95\%$ is the average over samples.
 
-The price is that each end is one man's value (@fig-prediction-interval-range),
+Each end is one man's value (@fig-prediction-interval-range),
 so a single unusual man in the sample moves it.
 The $95\%$ is also slightly approximate,
-because cholesterol is recorded in whole mg/dL and so is not exactly [continuous](@pds:def-continuous-rv).
+because cholesterol is recorded in whole mg/dL,
+and so is not exactly [continuous](@pds:def-continuous-rv).
 
 {{< include sds/_subfiles/prediction-intervals/_fig-prediction-interval-range.qmd >}}
 :::

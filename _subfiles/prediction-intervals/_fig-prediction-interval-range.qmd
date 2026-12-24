@@ -44,7 +44,8 @@ range_plot |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Cholesterol of the $39$ sampled men, spread vertically so that the dots do not overlap.
+Cholesterol of the $39$ sampled men, spread vertically
+so that the dots do not overlap.
 The band is the 95% [prediction interval](#def-prediction-interval) of @thm-prediction-interval-range.
 
 :::

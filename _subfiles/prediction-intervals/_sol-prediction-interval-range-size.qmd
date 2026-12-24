@@ -14,5 +14,6 @@ $$
 \ea
 $$ {#eq-range-sample-size}
 
-The probability rises with $\nobs$, so $199$ adults are the fewest that are enough.
+The probability rises with $\nobs$,
+so $199$ adults are the fewest that are enough.
 :::

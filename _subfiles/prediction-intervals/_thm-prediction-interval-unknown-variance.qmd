@@ -17,7 +17,7 @@ $$ {#eq-prediction-interval-unknown-variance}
 :::
 
 ::: proof
-The proof of @thm-prediction-interval-known-variance shows that this [ratio](@mds:def-ratio) has the [standard Gaussian distribution](@pds:def-std-normal):
+The proof of @thm-prediction-interval-known-variance shows that the [ratio](@mds:def-ratio) $\Stdgauss$ defined next has the [standard Gaussian distribution](@pds:def-std-normal):
 
 $$
 \Stdgauss = \frac{\smean{\newoutvar} - \smean{\Outvar}}{\sdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}}
@@ -26,7 +26,8 @@ $$ {#eq-new-mean-standardized-again}
 For a [Gaussian](@pds:def-normal) sample, $\Chisqvar = \devof{\nobs}{1} \evarpar / \varpar$ has the [chi-square distribution](inference.qmd#def-chi-square-dist) with $\nobs - 1$ degrees of freedom <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
 and is [independent](@pds:def-indpt) of $\smean{\Outvar}$ [@hoggtanis2015, Section 5.5].
 The other $\nheld$ [observations](exploratory-descriptive.qmd#def-observation) are independent of the first $\nobs$,
-so $\Chisqvar$ is independent of the pair $\paren{\smean{\Outvar}, \smean{\newoutvar}}$, and so of $\Stdgauss$.
+so $\Chisqvar$ is independent of the pair $\paren{\smean{\Outvar}, \smean{\newoutvar}}$,
+and so of $\Stdgauss$.
 Then [the t-ratio theorem](inference.qmd#thm-t-ratio) gives a ratio with the $\dt_{\nobs - 1}$ [distribution](@pds:def-distribution):
 
 $$
@@ -36,8 +37,10 @@ $$
 && \text{(substitute } \Chisqvar \text{)} \\
 &= \frac{\Stdgauss}{\esdpar / \sdpar}
 && \text{(take the square root)} \\
+&= \frac{\paren{\smean{\newoutvar} - \smean{\Outvar}} / \paren{\sdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}}}{\esdpar / \sdpar}
+&& \text{(substitute } \Stdgauss \text{)} \\
 &= \frac{\smean{\newoutvar} - \smean{\Outvar}}{\esdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}}
-&& \text{(substitute } \Stdgauss \text{, cancel } \sdpar \text{)}
+&& \text{(multiply top and bottom by } \sdpar \text{)}
 \ea
 $$ {#eq-new-mean-t}
 
