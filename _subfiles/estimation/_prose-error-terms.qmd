@@ -1,4 +1,6 @@
-An [estimation error](#def-estimation-error), a [residual](@lds:def-residual), and a [prediction error](@pds:def-prediction-error) are each a [deviation](@pds:def-deviation):
+[Noise](@pds:rem-conditional-marginal-noise), an [estimation error](#def-estimation-error), a [residual](@lds:def-residual), and a [prediction error](@pds:def-prediction-error) are each a [deviation](@pds:def-deviation):
 the difference between a value and a reference value.
 @tbl-error-terms compares them for one [observation](exploratory-descriptive.qmd#def-observation) $\iobs$,
 with [outcome](@pds:def-outcome) $\outvar_\iobs$, [expected value](@pds:def-expectation) $\mean_\iobs$, and [fitted value](@lds:def-fitted-value) $\fitted_\iobs$.
+When the outcome has covariates, $\mean_\iobs$ is its [expected value given those covariates](@pds:def-cond-expectation).
+The prediction error of a fitted value is [the negative of its residual](@lds:thm-prediction-error-residual).

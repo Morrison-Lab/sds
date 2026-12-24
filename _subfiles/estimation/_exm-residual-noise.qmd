@@ -3,7 +3,7 @@
 
 Three students from the school in @exm-estimation-error, whose [population mean](@pds:def-expectation) height is $\mean = 172$ cm,
 are $170$, $176$, and $179$ cm tall. <!-- check-serial-comma: allow -->
-The [fitted value](@lds:def-fitted-value) of each height is the [sample mean](exploratory-descriptive.qmd#def-sample-mean), $175$ cm,
+The [fitted value](@lds:def-fitted-value) of each height is the [sample mean](exploratory-descriptive.qmd#def-sample-mean) of these three heights, which is also $175$ cm,
 so each fitted value has the same [estimation error](#def-estimation-error), $175 - 172 = 3$ cm.
 
 {{< include /sds/_subfiles/estimation/_tbl-residual-noise.qmd >}}
