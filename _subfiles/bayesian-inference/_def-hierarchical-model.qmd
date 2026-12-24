@@ -14,7 +14,7 @@ $$
 = \p(\vy \given \vparam) \, \p(\vparam \given \vphi).
 $$ {#eq-hierarchical-model}
 
-Each density here is also conditional on any other parameters of the data's distribution,
+Each [density](@pds:def-pdf) here is also [conditional on](@pds:def-cond-distribution) any other parameters of the data's distribution,
 such as a [variance](@pds:def-variance) within groups.
 
 Source: @wikipedia_bayesian_hierarchical_modeling.
