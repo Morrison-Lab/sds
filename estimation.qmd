@@ -132,8 +132,6 @@ format:
 
 {{< slidebreak >}}
 
-## Comparing noise, residuals, and errors
-
 {{< include sds/_subfiles/estimation/_prose-error-terms.qmd >}}
 
 {{< slidebreak >}}

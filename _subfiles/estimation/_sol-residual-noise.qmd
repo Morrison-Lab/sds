@@ -1,22 +1,20 @@
 :::{#sol-residual-noise}
 
+Solving the definitions of the [noise](@pds:rem-conditional-marginal-noise) and of the [estimation error](#def-estimation-error) for their first terms gives
+$\outvar_\iobs = \mean_\iobs + \noise_\iobs$ and $\fitted_\iobs = \mean_\iobs + \erf{\fitted_\iobs}$.
+So
+
 $$
 \ba
 \resid_\iobs
 &= \outvar_\iobs - \fitted_\iobs
 && \text{(definition of the residual)}
 \\
-&= \outvar_\iobs - \mean_\iobs + \mean_\iobs - \fitted_\iobs
-&& \text{(subtract and add } \mean_\iobs \text{)}
-\\
-&= \paren{\outvar_\iobs - \mean_\iobs} - \paren{\fitted_\iobs - \mean_\iobs}
-&& \text{(group the terms)}
-\\
-&= \noise_\iobs - \paren{\fitted_\iobs - \mean_\iobs}
-&& \text{(definition of the noise)}
+&= \paren{\mean_\iobs + \noise_\iobs} - \paren{\mean_\iobs + \erf{\fitted_\iobs}}
+&& \text{(substitute both)}
 \\
 &= \noise_\iobs - \erf{\fitted_\iobs}
-&& \text{(definition of the estimation error)}
+&& \text{(cancel } \mean_\iobs \text{)}
 \ea
 $$ {#eq-residual-noise-steps}
 

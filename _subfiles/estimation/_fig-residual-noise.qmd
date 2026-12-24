@@ -9,9 +9,11 @@
 #|   population mean, 172, to the points. In the right panel, segments run
 #|   from a vertical line at the sample mean, 175, to the same points.
 #| fig-height: 3
-heights <- tibble::tibble(
-  student = c("A", "B", "C"),
-  height = c(170, 176, 179)
+heights <- tibble::tribble(
+  ~student, ~height,
+  "A", 170,
+  "B", 176,
+  "C", 179
 )
 references <- tibble::tribble(
   ~deviation, ~reference,
