@@ -1789,7 +1789,7 @@
    "kind": "def",
    "title": "Agent-only rate",
    "external": false,
-   "position": 21
+   "position": 26
   },
   {
    "id": "sds/classification#def-agreement-table",
@@ -1799,7 +1799,7 @@
    "kind": "def",
    "title": "Agreement table",
    "external": false,
-   "position": 16
+   "position": 21
   },
   {
    "id": "sds/classification#def-agreement-test-measures",
@@ -1809,7 +1809,7 @@
    "kind": "def",
    "title": "Test measures estimated from an agreement table",
    "external": false,
-   "position": 22
+   "position": 27
   },
   {
    "id": "sds/classification#def-binary-classification",
@@ -1829,7 +1829,7 @@
    "kind": "def",
    "title": "Chance agreement",
    "external": false,
-   "position": 25
+   "position": 30
   },
   {
    "id": "sds/classification#def-class",
@@ -1869,7 +1869,17 @@
    "kind": "def",
    "title": "Cohen's kappa",
    "external": false,
-   "position": 27
+   "position": 32
+  },
+  {
+   "id": "sds/classification#def-diagnostic-test",
+   "site": "sds",
+   "page": "classification",
+   "div": "def-diagnostic-test",
+   "kind": "def",
+   "title": "Diagnostic test",
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/classification#def-estimated-chance-agreement",
@@ -1879,7 +1889,7 @@
    "kind": "def",
    "title": "Estimated chance agreement",
    "external": false,
-   "position": 26
+   "position": 31
   },
   {
    "id": "sds/classification#def-estimated-cohen-kappa",
@@ -1889,7 +1899,7 @@
    "kind": "def",
    "title": "Estimated Cohen's kappa",
    "external": false,
-   "position": 28
+   "position": 33
   },
   {
    "id": "sds/classification#def-estimated-overall-agreement",
@@ -1899,7 +1909,27 @@
    "kind": "def",
    "title": "Estimated overall agreement",
    "external": false,
-   "position": 18
+   "position": 23
+  },
+  {
+   "id": "sds/classification#def-false-negative",
+   "site": "sds",
+   "page": "classification",
+   "div": "def-false-negative",
+   "kind": "def",
+   "title": "False negative",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "sds/classification#def-false-positive",
+   "site": "sds",
+   "page": "classification",
+   "div": "def-false-positive",
+   "kind": "def",
+   "title": "False positive",
+   "external": false,
+   "position": 10
   },
   {
    "id": "sds/classification#def-negative-agreement",
@@ -1909,7 +1939,7 @@
    "kind": "def",
    "title": "Negative agreement",
    "external": false,
-   "position": 20
+   "position": 25
   },
   {
    "id": "sds/classification#def-negative-classification",
@@ -1919,7 +1949,7 @@
    "kind": "def",
    "title": "Negative classification",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "sds/classification#def-npv",
@@ -1929,7 +1959,7 @@
    "kind": "def",
    "title": "Negative predictive value (NPV)",
    "external": false,
-   "position": 12
+   "position": 17
   },
   {
    "id": "sds/classification#def-overall-agreement",
@@ -1939,7 +1969,7 @@
    "kind": "def",
    "title": "Overall agreement",
    "external": false,
-   "position": 17
+   "position": 22
   },
   {
    "id": "sds/classification#def-positive-agreement",
@@ -1949,7 +1979,7 @@
    "kind": "def",
    "title": "Positive agreement",
    "external": false,
-   "position": 19
+   "position": 24
   },
   {
    "id": "sds/classification#def-positive-classification",
@@ -1959,7 +1989,7 @@
    "kind": "def",
    "title": "Positive classification",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "sds/classification#def-ppv",
@@ -1969,7 +1999,7 @@
    "kind": "def",
    "title": "Positive predictive value (PPV)",
    "external": false,
-   "position": 11
+   "position": 16
   },
   {
    "id": "sds/classification#def-predicted-probability",
@@ -1989,7 +2019,7 @@
    "kind": "def",
    "title": "Prevalence",
    "external": false,
-   "position": 10
+   "position": 15
   },
   {
    "id": "sds/classification#def-sensitivity",
@@ -1999,7 +2029,7 @@
    "kind": "def",
    "title": "Sensitivity",
    "external": false,
-   "position": 8
+   "position": 13
   },
   {
    "id": "sds/classification#def-specificity",
@@ -2008,6 +2038,26 @@
    "div": "def-specificity",
    "kind": "def",
    "title": "Specificity",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "sds/classification#def-true-negative",
+   "site": "sds",
+   "page": "classification",
+   "div": "def-true-negative",
+   "kind": "def",
+   "title": "True negative",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "sds/classification#def-true-positive",
+   "site": "sds",
+   "page": "classification",
+   "div": "def-true-positive",
+   "kind": "def",
+   "title": "True positive",
    "external": false,
    "position": 9
   },
@@ -2019,7 +2069,7 @@
    "kind": "thm",
    "title": "Negative agreement is a harmonic mean",
    "external": false,
-   "position": 24
+   "position": 29
   },
   {
    "id": "sds/classification#thm-negative-classification-complement",
@@ -2029,7 +2079,7 @@
    "kind": "thm",
    "title": "Negative classification is the complement of positive classification",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "sds/classification#thm-pos-agreement-harmonic",
@@ -2039,7 +2089,7 @@
    "kind": "thm",
    "title": "Positive agreement is a harmonic mean",
    "external": false,
-   "position": 23
+   "position": 28
   },
   {
    "id": "sds/classification#thm-ppv-bayes",
@@ -2049,7 +2099,7 @@
    "kind": "thm",
    "title": "PPV from Bayes' theorem",
    "external": false,
-   "position": 14
+   "position": 19
   },
   {
    "id": "sds/classification#thm-ppv-sens-spec-prev",
@@ -2059,7 +2109,7 @@
    "kind": "thm",
    "title": "PPV in terms of sensitivity, specificity, and prevalence",
    "external": false,
-   "position": 15
+   "position": 20
   },
   {
    "id": "sds/classification#thm-prob-positive",
@@ -2069,7 +2119,7 @@
    "kind": "thm",
    "title": "Probability of a positive test",
    "external": false,
-   "position": 13
+   "position": 18
   },
   {
    "id": "sds/correlation-regression#cor-homoskedastic-deviations",
@@ -6612,6 +6662,14 @@
    "sds/classification#def-overall-agreement"
   ],
   [
+   "sds/classification#def-diagnostic-test",
+   "sds/classification#def-binary-classification"
+  ],
+  [
+   "sds/classification#def-diagnostic-test",
+   "sds/classification#def-classification-rule"
+  ],
+  [
    "sds/classification#def-estimated-chance-agreement",
    "pds/probability-basics#def-probability"
   ],
@@ -6672,6 +6730,22 @@
    "sds/exploratory-descriptive#def-sample-proportion"
   ],
   [
+   "sds/classification#def-false-negative",
+   "sds/classification#def-diagnostic-test"
+  ],
+  [
+   "sds/classification#def-false-negative",
+   "sds/classification#def-negative-classification"
+  ],
+  [
+   "sds/classification#def-false-positive",
+   "sds/classification#def-diagnostic-test"
+  ],
+  [
+   "sds/classification#def-false-positive",
+   "sds/classification#def-positive-classification"
+  ],
+  [
    "sds/classification#def-negative-agreement",
    "sds/classification#def-agreement-table"
   ],
@@ -6701,7 +6775,7 @@
   ],
   [
    "sds/classification#def-npv",
-   "pds/probability-basics#def-probability"
+   "sds/classification#def-diagnostic-test"
   ],
   [
    "sds/classification#def-npv",
@@ -6757,7 +6831,7 @@
   ],
   [
    "sds/classification#def-ppv",
-   "pds/probability-basics#def-probability"
+   "sds/classification#def-diagnostic-test"
   ],
   [
    "sds/classification#def-ppv",
@@ -6789,7 +6863,7 @@
   ],
   [
    "sds/classification#def-sensitivity",
-   "pds/probability-basics#def-probability"
+   "sds/classification#def-diagnostic-test"
   ],
   [
    "sds/classification#def-sensitivity",
@@ -6797,11 +6871,27 @@
   ],
   [
    "sds/classification#def-specificity",
-   "pds/probability-basics#def-probability"
+   "sds/classification#def-diagnostic-test"
   ],
   [
    "sds/classification#def-specificity",
    "sds/classification#def-negative-classification"
+  ],
+  [
+   "sds/classification#def-true-negative",
+   "sds/classification#def-diagnostic-test"
+  ],
+  [
+   "sds/classification#def-true-negative",
+   "sds/classification#def-negative-classification"
+  ],
+  [
+   "sds/classification#def-true-positive",
+   "sds/classification#def-diagnostic-test"
+  ],
+  [
+   "sds/classification#def-true-positive",
+   "sds/classification#def-positive-classification"
   ],
   [
    "sds/classification#thm-neg-agreement-harmonic",

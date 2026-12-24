@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 16:40:20 (PST)
+Last modified: 2026-12-23 19:27:05 (PST)
 
 # 1 Introduction
 
@@ -60,19 +60,38 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 
 > **NOTE:**
 >
-> **Definition 6 (Positive classification)** In a [binary classification problem](#def-binary-classification) with $\mathcal{C}= {\mathopen{}\left\{k_1, k_0\right\}\mathclose{}}$, for an observation drawn from a [population](exploratory-descriptive.llms.md#def-population) and assigned [class](#def-class) $Y \in \mathcal{C}$ (for example, $Y = c(X)$ when a [classification rule](#def-classification-rule) $c$ classifies the observation from its feature $X$), a **positive classification** (also called **positive**, and written ${+}$) is the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that the observation is assigned to $k_1$:
+> **Definition 6 (Diagnostic test)** A **diagnostic test** for a disease (also called a **test**) is a [classification rule](#def-classification-rule) $c$ for the [binary classification problem](#def-binary-classification) in which $k_1$ is “has the disease” and $k_0$ is “does not have the disease” [\[3\]](#ref-wikipedia_diagnostic_test), [\[4\]](#ref-wikipedia_sensitivity_and_specificity):
 >
-> $${+}\stackrel{\text{def}}{=}{\mathopen{}\left\{Y = k_1\right\}\mathclose{}} \tag{4}$$
->
-> Source: Wikipedia contributors [\[2\]](#ref-wikipedia_statistical_classification); Wikipedia contributors [\[3\]](#ref-wikipedia_sensitivity_and_specificity).
+> $$c: x\mapsto {c\mathopen{}\left(x\right)\mathclose{}} \in {\mathopen{}\left\{k_1, k_0\right\}\mathclose{}} \tag{4}$$
 
 > **NOTE:**
 >
-> **Definition 7 (Negative classification)** In a [binary classification problem](#def-binary-classification) with $\mathcal{C}= {\mathopen{}\left\{k_1, k_0\right\}\mathclose{}}$, for an observation drawn from a [population](exploratory-descriptive.llms.md#def-population) and assigned [class](#def-class) $Y \in \mathcal{C}$ (for example, $Y = c(X)$ when a [classification rule](#def-classification-rule) $c$ classifies the observation from its feature $X$), a **negative classification** (also called **negative**, and written ${-}$) is the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that the observation is assigned to $k_0$:
+> **Definition 7 (Positive classification)** In a [binary classification problem](#def-binary-classification) with $\mathcal{C}= {\mathopen{}\left\{k_1, k_0\right\}\mathclose{}}$, for an observation drawn from a [population](exploratory-descriptive.llms.md#def-population) and assigned [class](#def-class) $Y \in \mathcal{C}$ (for example, $Y = c(X)$ when a [classification rule](#def-classification-rule) $c$ classifies the observation from its feature $X$), a **positive classification** (also called **positive**, and written ${+}$) is the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that the observation is assigned to $k_1$:
 >
-> $${-}\stackrel{\text{def}}{=}{\mathopen{}\left\{Y = k_0\right\}\mathclose{}} \tag{5}$$
+> $${+}\stackrel{\text{def}}{=}{\mathopen{}\left\{Y = k_1\right\}\mathclose{}} \tag{5}$$
 >
-> Source: Wikipedia contributors [\[2\]](#ref-wikipedia_statistical_classification); Wikipedia contributors [\[3\]](#ref-wikipedia_sensitivity_and_specificity).
+> Source: Wikipedia contributors [\[2\]](#ref-wikipedia_statistical_classification); Wikipedia contributors [\[4\]](#ref-wikipedia_sensitivity_and_specificity).
+
+> **NOTE:**
+>
+> **Definition 8 (Negative classification)** In a [binary classification problem](#def-binary-classification) with $\mathcal{C}= {\mathopen{}\left\{k_1, k_0\right\}\mathclose{}}$, for an observation drawn from a [population](exploratory-descriptive.llms.md#def-population) and assigned [class](#def-class) $Y \in \mathcal{C}$ (for example, $Y = c(X)$ when a [classification rule](#def-classification-rule) $c$ classifies the observation from its feature $X$), a **negative classification** (also called **negative**, and written ${-}$) is the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that the observation is assigned to $k_0$:
+>
+> $${-}\stackrel{\text{def}}{=}{\mathopen{}\left\{Y = k_0\right\}\mathclose{}} \tag{6}$$
+>
+> Source: Wikipedia contributors [\[2\]](#ref-wikipedia_statistical_classification); Wikipedia contributors [\[4\]](#ref-wikipedia_sensitivity_and_specificity).
+
+> **NOTE:**
+>
+> **Example 1 (A diagnostic test as a classification rule)** In a [binary classification problem](#def-binary-classification), a COVID-19 [test](#def-diagnostic-test) assigns each person tested to one of $K = 2$ [classes](#def-class), “has COVID-19” ($k_1$) or “does not have COVID-19” ($k_0$), based on a single feature $x$: whether the test’s result is “[positive](#def-positive-classification)” or “[negative](#def-negative-classification)”. The test is the [classification rule](#def-classification-rule) that assigns a positive result to $k_1$ and a negative result to $k_0$:
+>
+> $$c(x) \stackrel{\text{def}}{=}
+> \begin{cases}
+> \text{has COVID-19} & \text{if } x = \text{positive} \\
+> \text{does not have COVID-19} & \text{if } x = \text{negative}
+> \end{cases}
+> \tag{7}$$
+>
+> For a person drawn from a [population](exploratory-descriptive.llms.md#def-population) with test result $X$, the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that the test is positive is ${+}= {\mathopen{}\left\{c(X) = \text{has COVID-19}\right\}\mathclose{}}$, and the event that the test is negative is ${-}= {\mathopen{}\left\{c(X) = \text{does not have COVID-19}\right\}\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -93,13 +112,15 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > &= \neg {+}
 > && \text{(definition of positive classification)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{8}$$
 
 > **NOTE:**
 >
-> **Theorem 1 (Negative classification is the complement of positive classification)** In a [binary classification problem](#def-binary-classification) with $\mathcal{C}= {\mathopen{}\left\{k_1, k_0\right\}\mathclose{}}$, when each observation is assigned a [class](#def-class) $Y \in \mathcal{C}$, the [negative classification](#def-negative-classification) [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) ${-}$ is the [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement) of the [positive classification](#def-positive-classification) event ${+}$:
+> **Theorem 1 (Negative classification is the complement of positive classification)**  
 >
-> $${-}= \neg {+} \tag{7}$$
+> In a [binary classification problem](#def-binary-classification) with $\mathcal{C}= {\mathopen{}\left\{k_1, k_0\right\}\mathclose{}}$, when each observation is assigned a [class](#def-class) $Y \in \mathcal{C}$, the [negative classification](#def-negative-classification) [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) ${-}$ is the [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement) of the [positive classification](#def-positive-classification) event ${+}$:
+>
+> $${-}= \neg {+} \tag{9}$$
 
 > **NOTE:**
 >
@@ -107,50 +128,243 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 
 > **NOTE:**
 >
-> **Example 1 (A diagnostic test as a classification rule)** In a [binary classification problem](#def-binary-classification), a COVID-19 test assigns each person tested to one of $K = 2$ [classes](#def-class), “has COVID-19” ($k_1$) or “does not have COVID-19” ($k_0$), based on a single feature $x$: whether the test’s result is “[positive](#def-positive-classification)” or “[negative](#def-negative-classification)”. The test is the [classification rule](#def-classification-rule) that assigns a positive result to $k_1$ and a negative result to $k_0$:
->
-> $$c(x) \stackrel{\text{def}}{=}
-> \begin{cases}
-> \text{has COVID-19} & \text{if } x = \text{positive} \\
-> \text{does not have COVID-19} & \text{if } x = \text{negative}
-> \end{cases}
-> \tag{8}$$
->
-> For a person drawn from a [population](exploratory-descriptive.llms.md#def-population) with test result $X$, the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that the test is positive is ${+}= {\mathopen{}\left\{c(X) = \text{has COVID-19}\right\}\mathclose{}}$, and the event that the test is negative is ${-}= {\mathopen{}\left\{c(X) = \text{does not have COVID-19}\right\}\mathclose{}}$.
-
-> **NOTE:**
->
 > *Remark 1* (Labels in binary classification). In a [binary classification problem](#def-binary-classification), the two [classes](#def-class) $k_1$ and $k_0$ are often labeled “[positive](#def-positive-classification)” and “[negative](#def-negative-classification)”, or, in medical diagnostic testing, “has the disease” and “does not have the disease”.
 
-# 2 Diagnostic test characteristics
+# 2 Diagnostic tests
+
+## 2.1 The four outcomes of a test
 
 > **NOTE:**
 >
-> **Definition 8 (Sensitivity)** The **sensitivity** of a diagnostic test is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the test is [positive](#def-positive-classification) (${+}$), given that the person tested has the disease ($D$):
+> **Exercise 2 (Outcomes of a diagnostic test)** A [diagnostic test](#def-diagnostic-test) is either [positive](#def-positive-classification) or [negative](#def-negative-classification), and the person tested either has the disease or does not have it.
 >
-> $$\text{sensitivity} \stackrel{\text{def}}{=}\Pr({+}\mid D) \tag{9}$$
->
-> Source: Wikipedia contributors [\[3\]](#ref-wikipedia_sensitivity_and_specificity).
+> State every combination of its result and the person’s disease status.
 
 > **NOTE:**
 >
-> **Example 2 (Sensitivity of a COVID-19 test)** Suppose a COVID-19 test is [positive](#def-positive-classification) for 99% of the people who have COVID-19. Let $D$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) “the person has COVID-19” and ${+}$ the event “the test is positive”. Then the test’s sensitivity ([Definition 8](#def-sensitivity)) is:
+> *Solution 2*. There are $2 \times 2 = 4$ combinations. The [test](#def-diagnostic-test) is right in two of them:
 >
-> $$\Pr({+}\mid D) = 0.99 \tag{10}$$
+> - it is [positive](#def-positive-classification) and the person has the disease;
+> - it is [negative](#def-negative-classification) and the person does not have the disease.
+>
+> The test is wrong in the other two:
+>
+> - it is positive and the person does not have the disease;
+> - it is negative and the person has the disease.
 
 > **NOTE:**
 >
-> **Definition 9 (Specificity)** The **specificity** of a diagnostic test is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the test is [negative](#def-negative-classification) (${-}$), given that the person tested does not have the disease ($\neg D$):
+> **Definition 9 (True positive)** A **true positive** is the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that a [diagnostic test](#def-diagnostic-test) is [positive](#def-positive-classification) (${+}$) and the person tested has the disease ($D$) [\[4\]](#ref-wikipedia_sensitivity_and_specificity), [\[5\]](#ref-wikipedia_true_positive):
 >
-> $$\text{specificity} \stackrel{\text{def}}{=}\Pr({-}\mid \neg D) \tag{11}$$
+> $$\text{true positive} \stackrel{\text{def}}{=}{+}\cap D \tag{10}$$
 >
-> Source: Wikipedia contributors [\[3\]](#ref-wikipedia_sensitivity_and_specificity).
+> A person for whom this event [occurs](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs) is also called a true positive.
 
 > **NOTE:**
 >
-> **Example 3 (Specificity of a COVID-19 test)** Suppose the COVID-19 test of [Example 2](#exm-sensitivity) is [negative](#def-negative-classification) for 99% of the people who do not have COVID-19. Then its specificity ([Definition 9](#def-specificity)) is:
+> **Example 2 (True positives of a COVID-19 test)** Suppose 10,000 people take a COVID-19 [test](#def-diagnostic-test), and 700 of them have COVID-19. The test is [positive](#def-positive-classification) for 693 of these 700. Each of the 693 has COVID-19 and tested positive, so the test gives 693 [true positives](#def-true-positive). [Figure 1](#fig-true-positive) puts them in a grid of disease status and test result.
 >
-> $$\Pr({-}\mid \neg D) = 0.99 \tag{12}$$
+> Code: draw the true positives of the test
+>
+> ``` downlit
+> outcome_counts <- tibble::tribble(
+>   ~step, ~disease,       ~result,    ~verdict, ~cell_text,
+>   1,     "Has COVID-19", "Positive", "Right",  "693 true positives",
+>   2,     "No COVID-19",  "Positive", "Wrong",  "93 false positives",
+>   3,     "Has COVID-19", "Negative", "Wrong",  "7 false negatives",
+>   4,     "No COVID-19",  "Negative", "Right",  "9,207 true negatives"
+> ) |>
+>   labelled::set_variable_labels(
+>     disease = "True disease status",
+>     result = "Test result",
+>     verdict = "The test is"
+>   )
+>
+> verdicts <- c("Right", "Wrong")
+> tile_colors <- c(Right = "#08519c", Wrong = "#fdd0a2")
+> text_colors <- c(Right = "white", Wrong = "black")
+> no_lines <- ggplot2::element_blank()
+>
+> # The empty grid: four gray cells, which each example fills one at a time.
+> outcome_grid <- outcome_counts |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = disease, y = result) +
+>   ggplot2::geom_tile(fill = "grey90", color = "white", linewidth = 2) +
+>   ggplot2::scale_x_discrete(position = "top") +
+>   ggplot2::scale_fill_manual(values = tile_colors, limits = verdicts) +
+>   ggplot2::scale_color_manual(values = text_colors, guide = "none") +
+>   ggplot2::theme_minimal(base_size = 14) +
+>   ggplot2::theme(panel.grid = no_lines, legend.position = "bottom")
+>
+> outcomes_so_far <- outcome_counts |>
+>   dplyr::filter(step <= 1)
+>
+> outcome_grid +
+>   ggplot2::geom_tile(
+>     data = outcomes_so_far,
+>     mapping = ggplot2::aes(fill = verdict),
+>     color = "white",
+>     linewidth = 2,
+>     show.legend = TRUE
+>   ) +
+>   ggplot2::geom_text(
+>     data = outcomes_so_far,
+>     mapping = ggplot2::aes(label = cell_text, color = verdict),
+>     size = 5
+>   )
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A grid with two columns, for people with and without COVID-19, and two rows, for positive and negative tests. Three cells are gray and empty. The cell for people with COVID-19 who test positive reads 693 true positives, in the dark color for a test that is right.](classification_files/figure-html/fig-true-positive-1.png)](classification_files/figure-html/fig-true-positive-1.png "Figure 1: The 693 true positives among 10,000 people who take a COVID-19 test. The three gray cells are still to be counted.")
+> >
+> > Figure 1: The 693 true positives among 10,000 people who take a COVID-19 test. The three gray cells are still to be counted.
+
+> **NOTE:**
+>
+> **Definition 10 (False positive)** A **false positive** is the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that a [diagnostic test](#def-diagnostic-test) is [positive](#def-positive-classification) (${+}$) and the person tested does not have the disease ($\neg D$, the [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement) of having it, $D$) [\[4\]](#ref-wikipedia_sensitivity_and_specificity), [\[6\]](#ref-wiktionary_false_positive):
+>
+> $$\text{false positive} \stackrel{\text{def}}{=}{+}\cap \neg D \tag{11}$$
+>
+> A person for whom this event [occurs](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs) is also called a false positive.
+
+> **NOTE:**
+>
+> **Example 3 (False positives of a COVID-19 test)** Of the 10,000 people in [Example 2](#exm-true-positive), $10{,}000 - 700 = 9{,}300$ do not have COVID-19. The [test](#def-diagnostic-test) is [positive](#def-positive-classification) for 93 of these 9,300. Each of the 93 tested positive without having COVID-19, so the test gives 93 [false positives](#def-false-positive). [Figure 2](#fig-false-positive) adds them to the grid.
+>
+> Code: draw the true and false positives of the test
+>
+> ``` downlit
+> outcomes_so_far <- outcome_counts |>
+>   dplyr::filter(step <= 2)
+>
+> outcome_grid +
+>   ggplot2::geom_tile(
+>     data = outcomes_so_far,
+>     mapping = ggplot2::aes(fill = verdict),
+>     color = "white",
+>     linewidth = 2,
+>     show.legend = TRUE
+>   ) +
+>   ggplot2::geom_text(
+>     data = outcomes_so_far,
+>     mapping = ggplot2::aes(label = cell_text, color = verdict),
+>     size = 5
+>   )
+> ```
+>
+> > **NOTE:**
+> >
+> > [![The same grid with the row for positive tests filled and the row for negative tests gray. People with COVID-19: 693 true positives, in the dark color for a test that is right. People without COVID-19: 93 false positives, in the light color for a test that is wrong.](classification_files/figure-html/fig-false-positive-1.png)](classification_files/figure-html/fig-false-positive-1.png "Figure 2: The 693 true positives and the 93 false positives among 10,000 people who take a COVID-19 test. The two gray cells, for negative tests, are still to be counted.")
+> >
+> > Figure 2: The 693 true positives and the 93 false positives among 10,000 people who take a COVID-19 test. The two gray cells, for negative tests, are still to be counted.
+
+> **NOTE:**
+>
+> **Definition 11 (False negative)** A **false negative** is the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that a [diagnostic test](#def-diagnostic-test) is [negative](#def-negative-classification) (${-}$) and the person tested has the disease ($D$) [\[4\]](#ref-wikipedia_sensitivity_and_specificity), [\[7\]](#ref-wiktionary_false_negative):
+>
+> $$\text{false negative} \stackrel{\text{def}}{=}{-}\cap D \tag{12}$$
+>
+> A person for whom this event [occurs](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs) is also called a false negative.
+
+> **NOTE:**
+>
+> **Example 4 (False negatives of a COVID-19 test)** In [Example 2](#exm-true-positive), 700 people have COVID-19, and the [test](#def-diagnostic-test) is [positive](#def-positive-classification) for 693 of them. It is [negative](#def-negative-classification) for the other $700 - 693 = 7$. Each of the 7 has COVID-19 and tested negative, so the test gives 7 [false negatives](#def-false-negative). [Figure 3](#fig-false-negative) adds them to the grid.
+>
+> Code: draw the true positives, false positives, and false negatives of the test
+>
+> ``` downlit
+> outcomes_so_far <- outcome_counts |>
+>   dplyr::filter(step <= 3)
+>
+> outcome_grid +
+>   ggplot2::geom_tile(
+>     data = outcomes_so_far,
+>     mapping = ggplot2::aes(fill = verdict),
+>     color = "white",
+>     linewidth = 2,
+>     show.legend = TRUE
+>   ) +
+>   ggplot2::geom_text(
+>     data = outcomes_so_far,
+>     mapping = ggplot2::aes(label = cell_text, color = verdict),
+>     size = 5
+>   )
+> ```
+>
+> > **NOTE:**
+> >
+> > [![The same grid with three cells filled. Top row, positive tests: 693 true positives in the dark color and 93 false positives in the light color. Under the true positives is a light cell of 7 false negatives, the people with COVID-19 who test negative. The cell for people without COVID-19 who test negative is gray and empty.](classification_files/figure-html/fig-false-negative-1.png)](classification_files/figure-html/fig-false-negative-1.png "Figure 3: The 693 true positives, 93 false positives, and 7 false negatives among 10,000 people who take a COVID-19 test. The gray cell, for people without COVID-19 who test negative, is still to be counted.")
+> >
+> > Figure 3: The 693 true positives, 93 false positives, and 7 false negatives among 10,000 people who take a COVID-19 test. The gray cell, for people without COVID-19 who test negative, is still to be counted.
+
+> **NOTE:**
+>
+> **Definition 12 (True negative)** A **true negative** is the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that a [diagnostic test](#def-diagnostic-test) is [negative](#def-negative-classification) (${-}$) and the person tested does not have the disease ($\neg D$, the [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement) of having it, $D$) [\[4\]](#ref-wikipedia_sensitivity_and_specificity), [\[8\]](#ref-wikipedia_true_negative):
+>
+> $$\text{true negative} \stackrel{\text{def}}{=}{-}\cap \neg D \tag{13}$$
+>
+> A person for whom this event [occurs](https://morrison-lab.github.io/pds/probability-basics.html#def-occurs) is also called a true negative.
+
+> **NOTE:**
+>
+> **Example 5 (True negatives of a COVID-19 test)** In [Example 3](#exm-false-positive), 9,300 people do not have COVID-19, and the [test](#def-diagnostic-test) is [positive](#def-positive-classification) for 93 of them. It is [negative](#def-negative-classification) for the other $9{,}300 - 93 = 9{,}207$. Each of the 9,207 tested negative and does not have COVID-19, so the test gives 9,207 [true negatives](#def-true-negative). [Figure 4](#fig-true-negative) completes the grid. Each of the 10,000 people is in exactly one cell:
+>
+> $$693 + 93 + 7 + 9{,}207 = 10{,}000 \tag{14}$$
+>
+> Code: draw the four outcomes of the test
+>
+> ``` downlit
+> outcome_grid +
+>   ggplot2::geom_tile(
+>     data = outcome_counts,
+>     mapping = ggplot2::aes(fill = verdict),
+>     color = "white",
+>     linewidth = 2,
+>     show.legend = TRUE
+>   ) +
+>   ggplot2::geom_text(
+>     data = outcome_counts,
+>     mapping = ggplot2::aes(label = cell_text, color = verdict),
+>     size = 5
+>   )
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A grid with all four cells filled. Top row, positive tests: 693 true positives and 93 false positives. Bottom row, negative tests: 7 false negatives and 9,207 true negatives. The true positive and true negative cells are dark, and the other two are light.](classification_files/figure-html/fig-true-negative-1.png)](classification_files/figure-html/fig-true-negative-1.png "Figure 4: The 10,000 people who take the COVID-19 test, counted by true disease status (columns) and test result (rows). Dark cells are the people whose test is right, and light cells are the people whose test is wrong.")
+> >
+> > Figure 4: The 10,000 people who take the COVID-19 test, counted by true disease status (columns) and test result (rows). Dark cells are the people whose test is right, and light cells are the people whose test is wrong.
+
+## 2.2 Diagnostic test characteristics
+
+> **NOTE:**
+>
+> **Definition 13 (Sensitivity)** The **sensitivity** of a [diagnostic test](#def-diagnostic-test) is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the test is [positive](#def-positive-classification) (${+}$), given that the person tested has the disease ($D$):
+>
+> $$\text{sensitivity} \stackrel{\text{def}}{=}\Pr({+}\mid D) \tag{15}$$
+>
+> Source: Wikipedia contributors [\[4\]](#ref-wikipedia_sensitivity_and_specificity).
+
+> **NOTE:**
+>
+> **Example 6 (Sensitivity of a COVID-19 test)** Suppose a COVID-19 test is [positive](#def-positive-classification) for 99% of the people who have COVID-19. Let $D$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) “the person has COVID-19” and ${+}$ the event “the test is positive”. Then the test’s sensitivity ([Definition 13](#def-sensitivity)) is:
+>
+> $$\Pr({+}\mid D) = 0.99 \tag{16}$$
+
+> **NOTE:**
+>
+> **Definition 14 (Specificity)** The **specificity** of a [diagnostic test](#def-diagnostic-test) is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the test is [negative](#def-negative-classification) (${-}$), given that the person tested does not have the disease ($\neg D$):
+>
+> $$\text{specificity} \stackrel{\text{def}}{=}\Pr({-}\mid \neg D) \tag{17}$$
+>
+> Source: Wikipedia contributors [\[4\]](#ref-wikipedia_sensitivity_and_specificity).
+
+> **NOTE:**
+>
+> **Example 7 (Specificity of a COVID-19 test)** Suppose the COVID-19 test of [Example 6](#exm-sensitivity) is [negative](#def-negative-classification) for 99% of the people who do not have COVID-19. Then its specificity ([Definition 14](#def-specificity)) is:
+>
+> $$\Pr({-}\mid \neg D) = 0.99 \tag{18}$$
 >
 > By the [complement rule](https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg0) and [Theorem 1](#thm-negative-classification-complement), its false positive rate is:
 >
@@ -165,21 +379,21 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > &= 0.01
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{13}$$
+> \tag{19}$$
 
 > **NOTE:**
 >
-> **Definition 10 (Prevalence)** The **prevalence** of a disease in a population is the probability that a person drawn from that population has the disease ($D$):
+> **Definition 15 (Prevalence)** The **prevalence** of a disease in a population is the probability that a person drawn from that population has the disease ($D$):
 >
-> $$\text{prevalence} \stackrel{\text{def}}{=}\Pr(D) \tag{14}$$
+> $$\text{prevalence} \stackrel{\text{def}}{=}\Pr(D) \tag{20}$$
 >
-> Source: Wikipedia contributors [\[4\]](#ref-wikipedia_prevalence).
+> Source: Wikipedia contributors [\[9\]](#ref-wikipedia_prevalence).
 
 > **NOTE:**
 >
-> **Example 4 (Prevalence of COVID-19)** Suppose 7% of the population being tested with the COVID-19 test of [Example 2](#exm-sensitivity) has COVID-19. Then the prevalence ([Definition 10](#def-prevalence)) is:
+> **Example 8 (Prevalence of COVID-19)** Suppose 7% of the population being tested with the COVID-19 test of [Example 6](#exm-sensitivity) has COVID-19. Then the prevalence ([Definition 15](#def-prevalence)) is:
 >
-> $$\Pr(D) = 0.07 \tag{15}$$
+> $$\Pr(D) = 0.07 \tag{21}$$
 >
 > and, by the [complement rule](https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg0), the probability that a person drawn from that population does not have COVID-19 is:
 >
@@ -192,45 +406,45 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > &= 0.93
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{16}$$
+> \tag{22}$$
 
-# 3 Predictive values
-
-> **NOTE:**
->
-> **Definition 11 (Positive predictive value (PPV))** The **positive predictive value** of a diagnostic test is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the person tested has the disease ($D$), given that the test is [positive](#def-positive-classification) (${+}$):
->
-> $$\text{PPV} \stackrel{\text{def}}{=}\Pr(D \mid {+}) \tag{17}$$
->
-> Source: Wikipedia contributors [\[5\]](#ref-wikipedia_positive_and_negative_predictive_values).
+## 2.3 Predictive values
 
 > **NOTE:**
 >
-> **Example 5 (PPV of a COVID-19 test)** For the COVID-19 test of [Example 2](#exm-sensitivity) and [Example 3](#exm-specificity), used in the [population](exploratory-descriptive.llms.md#def-population) of [Example 4](#exm-prevalence), [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#exm-bayes) gives the positive predictive value ([Definition 11](#def-ppv)):
+> **Definition 16 (Positive predictive value (PPV))** The **positive predictive value** of a [diagnostic test](#def-diagnostic-test) is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the person tested has the disease ($D$), given that the test is [positive](#def-positive-classification) (${+}$):
 >
-> $$\Pr(D \mid {+}) \approx 0.88 \tag{18}$$
+> $$\text{PPV} \stackrel{\text{def}}{=}\Pr(D \mid {+}) \tag{23}$$
 >
-> Even with a highly accurate test (99% sensitive and 99% specific), only about 88% of the people who test [positive](#def-positive-classification) have COVID-19, because the [prevalence](#def-prevalence) (7%) is low enough that false positives make up a meaningful fraction of all positive tests.
+> Source: Wikipedia contributors [\[10\]](#ref-wikipedia_positive_and_negative_predictive_values).
 
 > **NOTE:**
 >
-> **Example 6 (Predicted probability of COVID-19 after a positive test)** Consider the model that gives every person with a [positive](#def-positive-classification) test ($x= {+}$) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of having COVID-19 that [Example 5](#exm-ppv) computes. That probability is the [positive predictive value](#def-ppv), which is the predicted probability ([Definition 4](#def-predicted-probability)) of the [class](#def-class) “has COVID-19” ($k = 1$):
+> **Example 9 (PPV of a COVID-19 test)** For the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity), used in the [population](exploratory-descriptive.llms.md#def-population) of [Example 8](#exm-prevalence), [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#exm-bayes) gives the positive predictive value ([Definition 16](#def-ppv)):
 >
-> $$\mathop{\hat{\mathbb{p}}}\nolimits_1({+}) \approx 0.88 \tag{19}$$
+> $$\Pr(D \mid {+}) \approx 0.88 \tag{24}$$
+>
+> Even with a highly accurate test (99% sensitive and 99% specific), only about 88% of the people who test [positive](#def-positive-classification) have COVID-19, because the [prevalence](#def-prevalence) (7%) is low enough that [false positives](#def-false-positive) make up a meaningful fraction of all positive tests.
+
+> **NOTE:**
+>
+> **Example 10 (Predicted probability of COVID-19 after a positive test)** Consider the model that gives every person with a [positive](#def-positive-classification) test ($x= {+}$) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of having COVID-19 that [Example 9](#exm-ppv) computes. That probability is the [positive predictive value](#def-ppv), which is the predicted probability ([Definition 4](#def-predicted-probability)) of the [class](#def-class) “has COVID-19” ($k = 1$):
+>
+> $$\mathop{\hat{\mathbb{p}}}\nolimits_1({+}) \approx 0.88 \tag{25}$$
 >
 > The [classification rule](#def-classification-rule) of [Example 1](#exm-classification) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) “has COVID-19” for this person, and the predicted probability says how sure that [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) is: about 88%, not 100%.
 
 > **NOTE:**
 >
-> **Definition 12 (Negative predictive value (NPV))** The **negative predictive value** of a diagnostic test is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the person tested does not have the disease ($\neg D$), given that the test is [negative](#def-negative-classification) (${-}$):
+> **Definition 17 (Negative predictive value (NPV))** The **negative predictive value** of a [diagnostic test](#def-diagnostic-test) is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the person tested does not have the disease ($\neg D$), given that the test is [negative](#def-negative-classification) (${-}$):
 >
-> $$\text{NPV} \stackrel{\text{def}}{=}\Pr(\neg D \mid {-}) \tag{20}$$
+> $$\text{NPV} \stackrel{\text{def}}{=}\Pr(\neg D \mid {-}) \tag{26}$$
 >
-> Source: Wikipedia contributors [\[5\]](#ref-wikipedia_positive_and_negative_predictive_values).
+> Source: Wikipedia contributors [\[10\]](#ref-wikipedia_positive_and_negative_predictive_values).
 
 > **NOTE:**
 >
-> **Example 7 (NPV of a COVID-19 test)** For the COVID-19 test of [Example 2](#exm-sensitivity) and [Example 3](#exm-specificity), used in the [population](exploratory-descriptive.llms.md#def-population) of [Example 4](#exm-prevalence), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [negative](#def-negative-classification) test for a person with COVID-19 is, by the [complement rule](https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg0) and [Theorem 1](#thm-negative-classification-complement):
+> **Example 11 (NPV of a COVID-19 test)** For the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity), used in the [population](exploratory-descriptive.llms.md#def-population) of [Example 8](#exm-prevalence), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [negative](#def-negative-classification) test for a person with COVID-19 is, by the [complement rule](https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg0) and [Theorem 1](#thm-negative-classification-complement):
 >
 > $$\begin{aligned}
 > \Pr({-}\mid D)
@@ -243,9 +457,9 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > &= 0.01
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{21}$$
+> \tag{27}$$
 >
-> By [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes), with the denominator expanded by the [law of total probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob) over the partition ${\mathopen{}\left\{D, \neg D\right\}\mathclose{}}$, the negative predictive value ([Definition 12](#def-npv)) is:
+> By [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes), with the denominator expanded by the [law of total probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob) over the partition ${\mathopen{}\left\{D, \neg D\right\}\mathclose{}}$, the negative predictive value ([Definition 17](#def-npv)) is:
 >
 > $$\begin{aligned}
 > \Pr(\neg D \mid {-})
@@ -262,15 +476,15 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > &\approx 0.9992
 > && \text{(divide)}
 > \end{aligned}
-> \tag{22}$$
+> \tag{28}$$
 >
 > A negative result from this test is very reliable: only about 8 in 10,000 people who test negative have COVID-19.
 
-# 4 PPV in terms of sensitivity, specificity, and prevalence
+## 2.4 PPV in terms of sensitivity, specificity, and prevalence
 
 > **NOTE:**
 >
-> **Exercise 2 (Probability of a positive test)** Derive an expression for the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\Pr({+})$ that a diagnostic test is [positive](#def-positive-classification) in terms of:
+> **Exercise 3 (Probability of a positive test)** Derive an expression for the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\Pr({+})$ that a diagnostic test is [positive](#def-positive-classification) in terms of:
 >
 > - the test’s [sensitivity](#def-sensitivity);
 > - the test’s [specificity](#def-specificity);
@@ -278,7 +492,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 
 > **NOTE:**
 >
-> *Solution 2*. By the [law of total probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob) over the partition ${\mathopen{}\left\{D, \neg D\right\}\mathclose{}}$, the [complement rule](https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg0), and [Theorem 1](#thm-negative-classification-complement):
+> *Solution 3*. By the [law of total probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob) over the partition ${\mathopen{}\left\{D, \neg D\right\}\mathclose{}}$, the [complement rule](https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg0), and [Theorem 1](#thm-negative-classification-complement):
 >
 > $$\begin{aligned}
 > \Pr({+})
@@ -299,7 +513,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > &= \text{sensitivity} \cdot\text{prevalence} + \mathopen{}\left(1 - \text{specificity}\right)\mathclose{} \cdot\mathopen{}\left(1 - \text{prevalence}\right)\mathclose{}
 > && \text{(definition of prevalence)}
 > \end{aligned}
-> \tag{23}$$
+> \tag{29}$$
 
 > **NOTE:**
 >
@@ -308,15 +522,15 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > $$\Pr({+}) =
 > \text{sens} \cdot\pi
 > + \mathopen{}\left(1 - \text{spec}\right)\mathclose{} \cdot\mathopen{}\left(1 - \pi\right)\mathclose{}
-> \tag{24}$$
+> \tag{30}$$
 
 > **NOTE:**
 >
-> *Proof*. This is the solution to [Exercise 2](#exr-prob-positive), worked in [Solution 2](#sol-prob-positive).
+> *Proof*. This is the solution to [Exercise 3](#exr-prob-positive), worked in [Solution 3](#sol-prob-positive).
 
 > **NOTE:**
 >
-> **Exercise 3 (PPV from Bayes’ theorem)** Derive an expression for the [positive predictive value](#def-ppv) of a diagnostic test in terms of:
+> **Exercise 4 (PPV from Bayes’ theorem)** Derive an expression for the [positive predictive value](#def-ppv) of a diagnostic test in terms of:
 >
 > - its [sensitivity](#def-sensitivity);
 > - its [specificity](#def-specificity);
@@ -324,7 +538,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 
 > **NOTE:**
 >
-> *Solution 3*. Abbreviate the [sensitivity](#def-sensitivity) as $\text{sens}$, the [specificity](#def-specificity) as $\text{spec}$, and the [prevalence](#def-prevalence) as $\pi$. By [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes), with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [positive](#def-positive-classification) test from [Exercise 2](#exr-prob-positive):
+> *Solution 4*. Abbreviate the [sensitivity](#def-sensitivity) as $\text{sens}$, the [specificity](#def-specificity) as $\text{spec}$, and the [prevalence](#def-prevalence) as $\pi$. By [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes), with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [positive](#def-positive-classification) test from [Exercise 3](#exr-prob-positive):
 >
 > $$\begin{aligned}
 > \text{PPV}
@@ -339,7 +553,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > &= \frac{\text{sens} \cdot\pi}{\text{sens} \cdot\pi+ \mathopen{}\left(1 - \text{spec}\right)\mathclose{} \cdot\mathopen{}\left(1 - \pi\right)\mathclose{}}
 > && \text{(probability of a positive test)}
 > \end{aligned}
-> \tag{25}$$
+> \tag{31}$$
 
 > **NOTE:**
 >
@@ -348,21 +562,21 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > $$\text{PPV} =
 > \frac{\text{sens} \cdot\pi}
 > {\text{sens} \cdot\pi+ \mathopen{}\left(1 - \text{spec}\right)\mathclose{} \cdot\mathopen{}\left(1 - \pi\right)\mathclose{}}
-> \tag{26}$$
+> \tag{32}$$
 >
 > Source: Wikipedia contributors [\[1\]](#ref-wikipedia_bayes_theorem).
 
 > **NOTE:**
 >
-> *Proof*. This is the solution to [Exercise 3](#exr-ppv-bayes), worked in [Solution 3](#sol-ppv-bayes), which builds on [Theorem 2](#thm-prob-positive).
+> *Proof*. This is the solution to [Exercise 4](#exr-ppv-bayes), worked in [Solution 4](#sol-ppv-bayes), which builds on [Theorem 2](#thm-prob-positive).
 
 > **NOTE:**
 >
-> **Exercise 4 (PPV in terms of two ratios)** Rewrite the expression for the positive predictive value from [Theorem 3](#thm-ppv-bayes) so that the sensitivity, specificity, and prevalence appear only through the ratio $\frac{1 - \text{spec}}{\text{sens}}$ of the false positive rate to the sensitivity and the ratio $\frac{1 - \pi}{\pi}$ of non-diseased to diseased people in the population.
+> **Exercise 5 (PPV in terms of two ratios)** Rewrite the expression for the positive predictive value from [Theorem 3](#thm-ppv-bayes) so that the sensitivity, specificity, and prevalence appear only through the ratio $\frac{1 - \text{spec}}{\text{sens}}$ of the false positive rate to the sensitivity and the ratio $\frac{1 - \pi}{\pi}$ of non-diseased to diseased people in the population.
 
 > **NOTE:**
 >
-> *Solution 4*. Write $a \stackrel{\text{def}}{=}\text{sens} \cdot\pi$ and $b \stackrel{\text{def}}{=}\mathopen{}\left(1 - \text{spec}\right)\mathclose{} \cdot\mathopen{}\left(1 - \pi\right)\mathclose{}$, so that [Theorem 3](#thm-ppv-bayes) reads $\text{PPV} = \frac{a}{a + b}$, with $a > 0$ whenever the sensitivity and prevalence are positive. Then:
+> *Solution 5*. Write $a \stackrel{\text{def}}{=}\text{sens} \cdot\pi$ and $b \stackrel{\text{def}}{=}\mathopen{}\left(1 - \text{spec}\right)\mathclose{} \cdot\mathopen{}\left(1 - \pi\right)\mathclose{}$, so that [Theorem 3](#thm-ppv-bayes) reads $\text{PPV} = \frac{a}{a + b}$, with $a > 0$ whenever the sensitivity and prevalence are positive. Then:
 >
 > $$\begin{aligned}
 > \text{PPV}
@@ -379,7 +593,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > &= \frac{1}{1 + \frac{1 - \text{spec}}{\text{sens}} \cdot\frac{1 - \pi}{\pi}}
 > && \text{(a quotient of products is the product of the quotients)}
 > \end{aligned}
-> \tag{27}$$
+> \tag{33}$$
 
 > **NOTE:**
 >
@@ -392,15 +606,15 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 >
 > $$\text{PPV} =
 > \frac{1}{1 + \frac{1 - \text{spec}}{\text{sens}} \cdot\frac{1 - \pi}{\pi}}
-> \tag{28}$$
+> \tag{34}$$
 
 > **NOTE:**
 >
-> *Proof*. This result is the solution to [Exercise 4](#exr-ppv-ratio-form), worked in [Solution 4](#sol-ppv-ratio-form), which builds on [Theorem 3](#thm-ppv-bayes) and [Theorem 2](#thm-prob-positive).
+> *Proof*. This result is the solution to [Exercise 5](#exr-ppv-ratio-form), worked in [Solution 5](#sol-ppv-ratio-form), which builds on [Theorem 3](#thm-ppv-bayes) and [Theorem 2](#thm-prob-positive).
 
 > **NOTE:**
 >
-> **Example 8 (PPV of a COVID-19 test, from the two ratios)** For the COVID-19 test of [Example 2](#exm-sensitivity) and [Example 3](#exm-specificity), used in the population of [Example 4](#exm-prevalence), [Theorem 4](#thm-ppv-sens-spec-prev) gives:
+> **Example 12 (PPV of a COVID-19 test, from the two ratios)** For the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity), used in the population of [Example 8](#exm-prevalence), [Theorem 4](#thm-ppv-sens-spec-prev) gives:
 >
 > $$\begin{aligned}
 > \text{PPV}
@@ -419,9 +633,9 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > &\approx 0.88
 > && \text{(divide)}
 > \end{aligned}
-> \tag{29}$$
+> \tag{35}$$
 >
-> This value matches [Example 5](#exm-ppv).
+> This value matches [Example 9](#exm-ppv).
 >
 > If the same test were used in a population with prevalence 0.1% instead, and its sensitivity and specificity were still 99% in that population, the ratio of non-diseased to diseased people would be $0.999 / 0.001 = 999$, and the PPV would fall to
 >
@@ -438,21 +652,21 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > &\approx 0.09
 > && \text{(divide)}
 > \end{aligned}
-> \tag{30}$$
+> \tag{36}$$
 >
-> so about 9 in 10 positive results would be false positives.
+> so about 9 in 10 positive results would be [false positives](#def-false-positive).
 
 > **NOTE:**
 >
-> *Remark 2* (The PPV depends on the population, not only on the test). The sensitivity and specificity describe the test’s performance in a specified setting, and may differ across settings (for example, with the case mix of the people tested or the threshold used to assign a [positive classification](#def-positive-classification)), but the ratio $\frac{1 - \pi}{\pi}$ in [Theorem 4](#thm-ppv-sens-spec-prev) describes the population being tested. When the disease is rare, that ratio is large, so even a small false positive rate can make the PPV low, as [Example 8](#exm-ppv-sens-spec-prev) shows.
+> *Remark 2* (The PPV depends on the population, not only on the test). The sensitivity and specificity describe the test’s performance in a specified setting, and may differ across settings (for example, with the case mix of the people tested or the threshold used to assign a [positive classification](#def-positive-classification)), but the ratio $\frac{1 - \pi}{\pi}$ in [Theorem 4](#thm-ppv-sens-spec-prev) describes the population being tested. When the disease is rare, that ratio is large, so even a small false positive rate can make the PPV low, as [Example 12](#exm-ppv-sens-spec-prev) shows.
 
-# 5 Agreement between two classifiers
+# 3 Agreement between two classifiers
 
 So far, we have compared a test with the true disease status. The same tools apply whenever we compare two classifiers that label the same observations: for example, a new diagnostic test against a reference test, or an automated grader (an “agent”) against a human grader. We call the classifier being evaluated the **agent** and the one we compare it with the **reference**.
 
 > **NOTE:**
 >
-> **Definition 13 (Agreement table)** For $n$ observations that an agent and a reference each classify as [positive](#def-positive-classification) or [negative](#def-negative-classification), the **agreement table** counts the four combinations:
+> **Definition 18 (Agreement table)** For $n$ observations that an agent and a reference each classify as [positive](#def-positive-classification) or [negative](#def-negative-classification), the **agreement table** counts the four combinations:
 >
 > |                    | Reference positive | Reference negative |   Total |
 > |--------------------|-------------------:|-------------------:|--------:|
@@ -462,13 +676,13 @@ So far, we have compared a test with the true disease status. The same tools app
 >
 > The cells $a$ and $d$ count agreements, the cells $b$ and $c$ count disagreements, and the four cells together count every observation:
 >
-> $$n \stackrel{\text{def}}{=}a + b + c + d \tag{31}$$
+> $$n \stackrel{\text{def}}{=}a + b + c + d \tag{37}$$
 >
-> Source: Wikipedia contributors [\[6\]](#ref-wikipedia_confusion_matrix).
+> Source: Wikipedia contributors [\[11\]](#ref-wikipedia_confusion_matrix).
 
 > **NOTE:**
 >
-> **Example 9 (Agreement table for a COVID-19 test)** Apply the COVID-19 test of [Example 2](#exm-sensitivity) and [Example 3](#exm-specificity) to $n = 10{,}000$ people from the population of [Example 4](#exm-prevalence), with the true disease status as the reference. With 7% prevalence, $0.07 \times 10{,}000 = 700$ people have COVID-19 and $10{,}000 - 700 = 9{,}300$ do not. With 99% sensitivity, the test is positive for $0.99 \times 700 = 693$ of the 700; with 99% specificity, it is negative for $0.99 \times 9{,}300 = 9{,}207$ of the 9,300. So the test is positive for $9{,}300 - 9{,}207 = 93$ people without COVID-19 and negative for $700 - 693 = 7$ people with it. The agreement table ([Definition 13](#def-agreement-table)) is:
+> **Example 13 (Agreement table for a COVID-19 test)** Apply the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity) to $n = 10{,}000$ people from the population of [Example 8](#exm-prevalence), with the true disease status as the reference. With 7% prevalence, $0.07 \times 10{,}000 = 700$ people have COVID-19 and $10{,}000 - 700 = 9{,}300$ do not. With 99% sensitivity, the test is positive for $0.99 \times 700 = 693$ of the 700; with 99% specificity, it is negative for $0.99 \times 9{,}300 = 9{,}207$ of the 9,300. So the test is positive for $9{,}300 - 9{,}207 = 93$ people without COVID-19 and negative for $700 - 693 = 7$ people with it. The agreement table ([Definition 18](#def-agreement-table)) is:
 >
 > |                   |  COVID-19 |   No COVID-19 |      Total |
 > |-------------------|----------:|--------------:|-----------:|
@@ -485,24 +699,24 @@ So far, we have compared a test with the true disease status. The same tools app
 > #>  693   93    7 9207
 > ```
 
-# 6 Agreement proportions
+## 3.1 Agreement proportions
 
 > **NOTE:**
 >
-> **Definition 14 (Overall agreement)** Let:
+> **Definition 19 (Overall agreement)** Let:
 >
 > - $A$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that the agent makes a [positive classification](#def-positive-classification) for an observation drawn from a [population](exploratory-descriptive.llms.md#def-population), with [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement) $\neg A$.
 > - $R$ be the event that the reference makes a positive classification for the same observation, with complement $\neg R$.
 >
 > The **overall agreement** of the agent and the reference on that population is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that they assign the same class to the observation:
 >
-> $$p_o \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(A \cap R\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg A \cap \neg R\right)\mathclose{}} \tag{32}$$
+> $$p_o \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(A \cap R\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg A \cap \neg R\right)\mathclose{}} \tag{38}$$
 >
-> Source: Cohen [\[7\]](#ref-cohen1960coefficient).
+> Source: Cohen [\[12\]](#ref-cohen1960coefficient).
 
 > **NOTE:**
 >
-> **Example 10 (Overall agreement for the COVID-19 test)** Apply the COVID-19 test of [Example 2](#exm-sensitivity) and [Example 3](#exm-specificity) to the [population](exploratory-descriptive.llms.md#def-population) of [Example 4](#exm-prevalence), with the test as the agent ($A = {+}$) and the disease status as the reference ($R = D$). By the [multiplication rule for conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-law-conditional-prob), with [sensitivity](#def-sensitivity) ${\Pr\mathopen{}\left({+}\mid D\right)\mathclose{}} = 0.99$, [specificity](#def-specificity) ${\Pr\mathopen{}\left({-}\mid \neg D\right)\mathclose{}} = 0.99$, [prevalence](#def-prevalence) ${\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07$, and ${\Pr\mathopen{}\left(\neg D\right)\mathclose{}} = 0.93$ ([Example 4](#exm-prevalence)), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a person has COVID-19 and tests [positive](#def-positive-classification) is:
+> **Example 14 (Overall agreement for the COVID-19 test)** Apply the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity) to the [population](exploratory-descriptive.llms.md#def-population) of [Example 8](#exm-prevalence), with the test as the agent ($A = {+}$) and the disease status as the reference ($R = D$). By the [multiplication rule for conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-law-conditional-prob), with [sensitivity](#def-sensitivity) ${\Pr\mathopen{}\left({+}\mid D\right)\mathclose{}} = 0.99$, [specificity](#def-specificity) ${\Pr\mathopen{}\left({-}\mid \neg D\right)\mathclose{}} = 0.99$, [prevalence](#def-prevalence) ${\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07$, and ${\Pr\mathopen{}\left(\neg D\right)\mathclose{}} = 0.93$ ([Example 8](#exm-prevalence)), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a person has COVID-19 and tests [positive](#def-positive-classification) is:
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left({+}\cap D\right)\mathclose{}}
@@ -513,7 +727,7 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.0693
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{33}$$
+> \tag{39}$$
 >
 > and the probability that a person does not have COVID-19 and tests [negative](#def-negative-classification) is:
 >
@@ -526,7 +740,7 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.9207
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{34}$$
+> \tag{40}$$
 >
 > Then the [overall agreement](#def-overall-agreement) is:
 >
@@ -539,19 +753,19 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.99
 > && \text{(add)}
 > \end{aligned}
-> \tag{35}$$
+> \tag{41}$$
 
 > **NOTE:**
 >
-> **Definition 15 (Estimated overall agreement)** The **estimated overall agreement** of an [agreement table](#def-agreement-table) is the [sample proportion](exploratory-descriptive.llms.md#def-sample-proportion) of observations on which the agent and the reference assign the same [class](#def-class), which [estimates](estimation.llms.md#def-estimate) the [overall agreement](#def-overall-agreement) $p_o$:
+> **Definition 20 (Estimated overall agreement)** The **estimated overall agreement** of an [agreement table](#def-agreement-table) is the [sample proportion](exploratory-descriptive.llms.md#def-sample-proportion) of observations on which the agent and the reference assign the same [class](#def-class), which [estimates](estimation.llms.md#def-estimate) the [overall agreement](#def-overall-agreement) $p_o$:
 >
-> $$\widehat{p}_o \stackrel{\text{def}}{=}\frac{a + d}{n} \tag{36}$$
+> $$\widehat{p}_o \stackrel{\text{def}}{=}\frac{a + d}{n} \tag{42}$$
 >
-> Source: Cohen [\[7\]](#ref-cohen1960coefficient).
+> Source: Cohen [\[12\]](#ref-cohen1960coefficient).
 
 > **NOTE:**
 >
-> **Example 11 (Estimated overall agreement for the COVID-19 test)** For the [agreement table](#def-agreement-table) of [Example 9](#exm-agreement-table-covid), the [estimated overall agreement](#def-estimated-overall-agreement) is:
+> **Example 15 (Estimated overall agreement for the COVID-19 test)** For the [agreement table](#def-agreement-table) of [Example 13](#exm-agreement-table-covid), the [estimated overall agreement](#def-estimated-overall-agreement) is:
 >
 > $$\begin{aligned}
 > \widehat{p}_o
@@ -562,21 +776,21 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.99
 > && \text{(divide)}
 > \end{aligned}
-> \tag{37}$$
+> \tag{43}$$
 >
-> This [estimate](estimation.llms.md#def-estimate) equals the [overall agreement](#def-overall-agreement) $p_o = 0.99$ of [Example 10](#exm-overall-agreement), because the table’s cell [sample proportions](exploratory-descriptive.llms.md#def-sample-proportion) $a / n = 0.0693$ and $d / n = 0.9207$ equal the joint [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left({+}\cap D\right)\mathclose{}}$ and ${\Pr\mathopen{}\left({-}\cap \neg D\right)\mathclose{}}$.
+> This [estimate](estimation.llms.md#def-estimate) equals the [overall agreement](#def-overall-agreement) $p_o = 0.99$ of [Example 14](#exm-overall-agreement), because the table’s cell [sample proportions](exploratory-descriptive.llms.md#def-sample-proportion) $a / n = 0.0693$ and $d / n = 0.9207$ equal the joint [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left({+}\cap D\right)\mathclose{}}$ and ${\Pr\mathopen{}\left({-}\cap \neg D\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Definition 16 (Positive agreement)** The **positive agreement** (also called the *average positive agreement*) of an agreement table ([Definition 13](#def-agreement-table)) with $2a + b + c > 0$ is the number of [positive classifications](#def-positive-classification) the agent and the reference share, counted once for each classifier, as a proportion of all their positive classifications:
+> **Definition 21 (Positive agreement)** The **positive agreement** (also called the *average positive agreement*) of an agreement table ([Definition 18](#def-agreement-table)) with $2a + b + c > 0$ is the number of [positive classifications](#def-positive-classification) the agent and the reference share, counted once for each classifier, as a proportion of all their positive classifications:
 >
-> $$p_{\text{pos}} \stackrel{\text{def}}{=}\frac{2a}{2a + b + c} \tag{38}$$
+> $$p_{\text{pos}} \stackrel{\text{def}}{=}\frac{2a}{2a + b + c} \tag{44}$$
 >
-> Source: Cicchetti and Feinstein [\[8\]](#ref-cicchetti1990high).
+> Source: Cicchetti and Feinstein [\[13\]](#ref-cicchetti1990high).
 
 > **NOTE:**
 >
-> **Example 12 (Positive agreement for the COVID-19 test)** For the agreement table of [Example 9](#exm-agreement-table-covid), the positive agreement ([Definition 16](#def-positive-agreement)) is:
+> **Example 16 (Positive agreement for the COVID-19 test)** For the agreement table of [Example 13](#exm-agreement-table-covid), the positive agreement ([Definition 21](#def-positive-agreement)) is:
 >
 > $$\begin{aligned}
 > p_{\text{pos}}
@@ -589,21 +803,21 @@ So far, we have compared a test with the true disease status. The same tools app
 > &\approx 0.933
 > && \text{(divide)}
 > \end{aligned}
-> \tag{39}$$
+> \tag{45}$$
 >
-> The positive agreement is lower than the overall agreement ([Example 10](#exm-overall-agreement)), because the 93 false positives are large relative to the 693 true positives.
+> The positive agreement is lower than the overall agreement ([Example 14](#exm-overall-agreement)), because the 93 [false positives](#def-false-positive) are large relative to the 693 [true positives](#def-true-positive).
 
 > **NOTE:**
 >
-> **Definition 17 (Negative agreement)** The **negative agreement** (also called the *average negative agreement*) of an agreement table ([Definition 13](#def-agreement-table)) with $2d + b + c > 0$ is the number of [negative classifications](#def-negative-classification) the agent and the reference share, counted once for each classifier, as a proportion of all their negative classifications:
+> **Definition 22 (Negative agreement)** The **negative agreement** (also called the *average negative agreement*) of an agreement table ([Definition 18](#def-agreement-table)) with $2d + b + c > 0$ is the number of [negative classifications](#def-negative-classification) the agent and the reference share, counted once for each classifier, as a proportion of all their negative classifications:
 >
-> $$p_{\text{neg}} \stackrel{\text{def}}{=}\frac{2d}{2d + b + c} \tag{40}$$
+> $$p_{\text{neg}} \stackrel{\text{def}}{=}\frac{2d}{2d + b + c} \tag{46}$$
 >
-> Source: Cicchetti and Feinstein [\[8\]](#ref-cicchetti1990high).
+> Source: Cicchetti and Feinstein [\[13\]](#ref-cicchetti1990high).
 
 > **NOTE:**
 >
-> **Example 13 (Negative agreement for the COVID-19 test)** For the agreement table of [Example 9](#exm-agreement-table-covid), the negative agreement ([Definition 17](#def-negative-agreement)) is:
+> **Example 17 (Negative agreement for the COVID-19 test)** For the agreement table of [Example 13](#exm-agreement-table-covid), the negative agreement ([Definition 22](#def-negative-agreement)) is:
 >
 > $$\begin{aligned}
 > p_{\text{neg}}
@@ -616,19 +830,19 @@ So far, we have compared a test with the true disease status. The same tools app
 > &\approx 0.995
 > && \text{(divide)}
 > \end{aligned}
-> \tag{41}$$
+> \tag{47}$$
 >
-> The negative agreement is even higher than the overall agreement ([Example 10](#exm-overall-agreement)), because the 100 disagreements are small relative to the 9,207 shared negative calls.
+> The negative agreement is even higher than the overall agreement ([Example 14](#exm-overall-agreement)), because the 100 disagreements are small relative to the 9,207 shared negative calls.
 
 > **NOTE:**
 >
-> **Definition 18 (Agent-only rate)** The **agent-only rate** of an agreement table ([Definition 13](#def-agreement-table)) is the proportion of observations that the agent assigns a [positive classification](#def-positive-classification) and the reference assigns a [negative classification](#def-negative-classification):
+> **Definition 23 (Agent-only rate)** The **agent-only rate** of an agreement table ([Definition 18](#def-agreement-table)) is the proportion of observations that the agent assigns a [positive classification](#def-positive-classification) and the reference assigns a [negative classification](#def-negative-classification):
 >
-> $$p_{\text{agent}} \stackrel{\text{def}}{=}\frac{b}{n} \tag{42}$$
+> $$p_{\text{agent}} \stackrel{\text{def}}{=}\frac{b}{n} \tag{48}$$
 
 > **NOTE:**
 >
-> **Example 14 (Agent-only rate for the COVID-19 test)** For the agreement table of [Example 9](#exm-agreement-table-covid), the agent-only rate ([Definition 18](#def-agent-only-rate)) is:
+> **Example 18 (Agent-only rate for the COVID-19 test)** For the agreement table of [Example 13](#exm-agreement-table-covid), the agent-only rate ([Definition 23](#def-agent-only-rate)) is:
 >
 > $$\begin{aligned}
 > p_{\text{agent}}
@@ -637,13 +851,13 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.0093
 > && \text{(divide)}
 > \end{aligned}
-> \tag{43}$$
+> \tag{49}$$
 >
 > so about 9 of every 1,000 people tested are called positive by the test and negative by the reference.
 
 > **NOTE:**
 >
-> **Definition 19 (Test measures estimated from an agreement table)** Treating the reference as the truth, an agreement table ([Definition 13](#def-agreement-table)) estimates four measures of the agent:
+> **Definition 24 (Test measures estimated from an agreement table)** Treating the reference as the truth, an agreement table ([Definition 18](#def-agreement-table)) estimates four measures of the agent:
 >
 > - its [sensitivity](#def-sensitivity);
 > - its [specificity](#def-specificity);
@@ -661,11 +875,11 @@ So far, we have compared a test with the true disease status. The same tools app
 > \\
 > \widehat{\text{NPV}} &\stackrel{\text{def}}{=}\frac{d}{c + d}.
 > \end{aligned}
-> \tag{44}$$
+> \tag{50}$$
 
 > **NOTE:**
 >
-> **Example 15 (Test measures for the COVID-19 test)** For the agreement table of [Example 9](#exm-agreement-table-covid), [Definition 19](#def-agreement-test-measures) gives:
+> **Example 19 (Test measures for the COVID-19 test)** For the agreement table of [Example 13](#exm-agreement-table-covid), [Definition 24](#def-agreement-test-measures) gives:
 >
 > ``` downlit
 > test_measures <- with(as.list(agree_covid), c(
@@ -679,17 +893,17 @@ So far, we have compared a test with the true disease status. The same tools app
 > #>      0.9900      0.9900      0.8817      0.9992
 > ```
 >
-> These estimates match the test’s sensitivity (0.99) and specificity (0.99), its positive predictive value (about 0.88, [Example 5](#exm-ppv)), and its negative predictive value (about 0.999, [Example 7](#exm-npv)), because the table’s counts are the expected counts for those values.
+> These estimates match the test’s sensitivity (0.99) and specificity (0.99), its positive predictive value (about 0.88, [Example 9](#exm-ppv)), and its negative predictive value (about 0.999, [Example 11](#exm-npv)), because the table’s counts are the expected counts for those values.
 
-# 7 Positive and negative agreement as harmonic means
-
-> **NOTE:**
->
-> **Exercise 5 (Positive agreement from PPV and sensitivity)** For an agreement table ([Definition 13](#def-agreement-table)) with $a > 0$, write the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated positive predictive value and sensitivity ([Definition 19](#def-agreement-test-measures)) in terms of the table’s cells.
+## 3.2 Positive and negative agreement as harmonic means
 
 > **NOTE:**
 >
-> *Solution 5*. Because $a > 0$, both $a + b$ and $a + c$ are positive, so both estimates are defined and positive:
+> **Exercise 6 (Positive agreement from PPV and sensitivity)** For an agreement table ([Definition 18](#def-agreement-table)) with $a > 0$, write the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated positive predictive value and sensitivity ([Definition 24](#def-agreement-test-measures)) in terms of the table’s cells.
+
+> **NOTE:**
+>
+> *Solution 6*. Because $a > 0$, both $a + b$ and $a + c$ are positive, so both estimates are defined and positive:
 >
 > $$\begin{aligned}
 > H\mathopen{}\left(\widehat{\text{PPV}}, \widehat{\text{sensitivity}}\right)\mathclose{}
@@ -716,24 +930,24 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= \frac{2a}{2a + b + c}
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{45}$$
+> \tag{51}$$
 
 > **NOTE:**
 >
-> **Theorem 5 (Positive agreement is a harmonic mean)** For an agreement table with $a > 0$, the positive agreement ([Definition 16](#def-positive-agreement)) is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated positive predictive value and sensitivity ([Definition 19](#def-agreement-test-measures)):
+> **Theorem 5 (Positive agreement is a harmonic mean)** For an agreement table with $a > 0$, the positive agreement ([Definition 21](#def-positive-agreement)) is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated positive predictive value and sensitivity ([Definition 24](#def-agreement-test-measures)):
 >
 > $$p_{\text{pos}} = H\mathopen{}\left(\widehat{\text{PPV}}, \widehat{\text{sensitivity}}\right)\mathclose{}
-> \tag{46}$$
+> \tag{52}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Exercise 5](#exr-pos-agreement-harmonic), the harmonic mean equals $2a / (2a + b + c)$, which is $p_{\text{pos}}$ by [Definition 16](#def-positive-agreement).
+> *Proof*. By [Exercise 6](#exr-pos-agreement-harmonic), the harmonic mean equals $2a / (2a + b + c)$, which is $p_{\text{pos}}$ by [Definition 21](#def-positive-agreement).
 
 > **NOTE:**
 >
-> **Example 16 (Positive agreement of the COVID-19 test as a harmonic mean)**  
+> **Example 20 (Positive agreement of the COVID-19 test as a harmonic mean)**  
 >
-> For the agreement table of [Example 9](#exm-agreement-table-covid), the estimated positive predictive value is $693 / 786$ and the estimated sensitivity is $693 / 700$ ([Example 15](#exm-agreement-test-measures)). [Theorem 5](#thm-pos-agreement-harmonic) gives:
+> For the agreement table of [Example 13](#exm-agreement-table-covid), the estimated positive predictive value is $693 / 786$ and the estimated sensitivity is $693 / 700$ ([Example 19](#exm-agreement-test-measures)). [Theorem 5](#thm-pos-agreement-harmonic) gives:
 >
 > $$\begin{aligned}
 > p_{\text{pos}}
@@ -752,17 +966,17 @@ So far, we have compared a test with the true disease status. The same tools app
 > &\approx 0.933
 > && \text{(divide)}
 > \end{aligned}
-> \tag{47}$$
+> \tag{53}$$
 >
-> which matches [Example 12](#exm-positive-agreement). The lower positive predictive value (about 0.88) pulls the positive agreement down from the sensitivity (0.99), as in [the harmonic mean of 0.5 and 1](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#exm-harmonic-mean).
+> which matches [Example 16](#exm-positive-agreement). The lower positive predictive value (about 0.88) pulls the positive agreement down from the sensitivity (0.99), as in [the harmonic mean of 0.5 and 1](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#exm-harmonic-mean).
 
 > **NOTE:**
 >
-> **Exercise 6 (Negative agreement from NPV and specificity)** For an agreement table ([Definition 13](#def-agreement-table)) with $d > 0$, write the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated negative predictive value and specificity ([Definition 19](#def-agreement-test-measures)) in terms of the table’s cells.
+> **Exercise 7 (Negative agreement from NPV and specificity)** For an agreement table ([Definition 18](#def-agreement-table)) with $d > 0$, write the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated negative predictive value and specificity ([Definition 24](#def-agreement-test-measures)) in terms of the table’s cells.
 
 > **NOTE:**
 >
-> *Solution 6*. Because $d > 0$, both $c + d$ and $b + d$ are positive, so both estimates are defined and positive:
+> *Solution 7*. Because $d > 0$, both $c + d$ and $b + d$ are positive, so both estimates are defined and positive:
 >
 > $$\begin{aligned}
 > H\mathopen{}\left(\widehat{\text{NPV}}, \widehat{\text{specificity}}\right)\mathclose{}
@@ -789,22 +1003,22 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= \frac{2d}{2d + b + c}
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{48}$$
+> \tag{54}$$
 
 > **NOTE:**
 >
-> **Theorem 6 (Negative agreement is a harmonic mean)** For an agreement table with $d > 0$, the negative agreement ([Definition 17](#def-negative-agreement)) is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated negative predictive value and specificity ([Definition 19](#def-agreement-test-measures)):
+> **Theorem 6 (Negative agreement is a harmonic mean)** For an agreement table with $d > 0$, the negative agreement ([Definition 22](#def-negative-agreement)) is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated negative predictive value and specificity ([Definition 24](#def-agreement-test-measures)):
 >
 > $$p_{\text{neg}} = H\mathopen{}\left(\widehat{\text{NPV}}, \widehat{\text{specificity}}\right)\mathclose{}
-> \tag{49}$$
+> \tag{55}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Exercise 6](#exr-neg-agreement-harmonic), the harmonic mean equals $2d / (2d + b + c)$, which is $p_{\text{neg}}$ by [Definition 17](#def-negative-agreement).
+> *Proof*. By [Exercise 7](#exr-neg-agreement-harmonic), the harmonic mean equals $2d / (2d + b + c)$, which is $p_{\text{neg}}$ by [Definition 22](#def-negative-agreement).
 
 > **NOTE:**
 >
-> **Example 17 (Negative agreement of the COVID-19 test as a harmonic mean)** For the agreement table of [Example 9](#exm-agreement-table-covid), the estimated negative predictive value is $9{,}207 / 9{,}214$ and the estimated specificity is $9{,}207 / 9{,}300$ ([Example 15](#exm-agreement-test-measures)). [Theorem 6](#thm-neg-agreement-harmonic) gives:
+> **Example 21 (Negative agreement of the COVID-19 test as a harmonic mean)** For the agreement table of [Example 13](#exm-agreement-table-covid), the estimated negative predictive value is $9{,}207 / 9{,}214$ and the estimated specificity is $9{,}207 / 9{,}300$ ([Example 19](#exm-agreement-test-measures)). [Theorem 6](#thm-neg-agreement-harmonic) gives:
 >
 > $$\begin{aligned}
 > p_{\text{neg}}
@@ -823,28 +1037,28 @@ So far, we have compared a test with the true disease status. The same tools app
 > &\approx 0.995
 > && \text{(divide)}
 > \end{aligned}
-> \tag{50}$$
+> \tag{56}$$
 >
-> which matches [Example 13](#exm-negative-agreement).
+> which matches [Example 17](#exm-negative-agreement).
 
-# 8 Cohen’s kappa
+## 3.3 Cohen’s kappa
 
 > **NOTE:**
 >
-> **Definition 20 (Chance agreement)** Let:
+> **Definition 25 (Chance agreement)** Let:
 >
 > - $A$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that the agent makes a [positive classification](#def-positive-classification) for an observation drawn from a [population](exploratory-descriptive.llms.md#def-population), with [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement) $\neg A$.
 > - $R$ be the event that the reference makes a positive classification for the same observation, with complement $\neg R$.
 >
 > The **chance agreement** of the agent and the reference on that population is the [overall agreement](#def-overall-agreement) they would have if $A$ and $R$ were [statistically independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with their marginal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(A\right)\mathclose{}}$ and ${\Pr\mathopen{}\left(R\right)\mathclose{}}$:
 >
-> $$p_e \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(A\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(R\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg A\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(\neg R\right)\mathclose{}} \tag{51}$$
+> $$p_e \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(A\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(R\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg A\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(\neg R\right)\mathclose{}} \tag{57}$$
 >
-> Source: Cohen [\[7\]](#ref-cohen1960coefficient).
+> Source: Cohen [\[12\]](#ref-cohen1960coefficient).
 
 > **NOTE:**
 >
-> **Example 18 (Chance agreement for the COVID-19 test)** Apply the COVID-19 test of [Example 2](#exm-sensitivity) and [Example 3](#exm-specificity) to the [population](exploratory-descriptive.llms.md#def-population) of [Example 4](#exm-prevalence), with the test as the agent ($A = {+}$) and the disease status as the reference ($R = D$). By [Theorem 2](#thm-prob-positive), with [sensitivity](#def-sensitivity) $\text{sens} = 0.99$, [specificity](#def-specificity) $\text{spec} = 0.99$, and [prevalence](#def-prevalence) $\pi= {\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07$, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [positive](#def-positive-classification) test is:
+> **Example 22 (Chance agreement for the COVID-19 test)** Apply the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity) to the [population](exploratory-descriptive.llms.md#def-population) of [Example 8](#exm-prevalence), with the test as the agent ($A = {+}$) and the disease status as the reference ($R = D$). By [Theorem 2](#thm-prob-positive), with [sensitivity](#def-sensitivity) $\text{sens} = 0.99$, [specificity](#def-specificity) $\text{spec} = 0.99$, and [prevalence](#def-prevalence) $\pi= {\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07$, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [positive](#def-positive-classification) test is:
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left({+}\right)\mathclose{}}
@@ -859,7 +1073,7 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.0786
 > && \text{(add)}
 > \end{aligned}
-> \tag{52}$$
+> \tag{58}$$
 >
 > By the [complement rule](https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg0) and [Theorem 1](#thm-negative-classification-complement), the probability of a [negative](#def-negative-classification) test is:
 >
@@ -874,9 +1088,9 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.9214
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{53}$$
+> \tag{59}$$
 >
-> With ${\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07$ and ${\Pr\mathopen{}\left(\neg D\right)\mathclose{}} = 0.93$ ([Example 4](#exm-prevalence)), the [chance agreement](#def-chance-agreement) is:
+> With ${\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07$ and ${\Pr\mathopen{}\left(\neg D\right)\mathclose{}} = 0.93$ ([Example 8](#exm-prevalence)), the [chance agreement](#def-chance-agreement) is:
 >
 > $$\begin{aligned}
 > p_e
@@ -889,21 +1103,21 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.862404
 > && \text{(add)}
 > \end{aligned}
-> \tag{54}$$
+> \tag{60}$$
 >
 > Because nearly everyone tests negative and does not have COVID-19, two [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) classifiers with ${\Pr\mathopen{}\left({+}\right)\mathclose{}} = 0.0786$ and ${\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07$ would agree on about 86% of people by chance alone.
 
 > **NOTE:**
 >
-> **Definition 21 (Estimated chance agreement)** The **estimated chance agreement** of an [agreement table](#def-agreement-table) [estimates](estimation.llms.md#def-estimate) the [chance agreement](#def-chance-agreement) $p_e$ by replacing the marginal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(A\right)\mathclose{}}$, ${\Pr\mathopen{}\left(R\right)\mathclose{}}$, ${\Pr\mathopen{}\left(\neg A\right)\mathclose{}}$, and ${\Pr\mathopen{}\left(\neg R\right)\mathclose{}}$ with the table’s marginal [sample proportions](exploratory-descriptive.llms.md#def-sample-proportion) $(a + b) / n$, $(a + c) / n$, $(c + d) / n$, and $(b + d) / n$:
+> **Definition 26 (Estimated chance agreement)** The **estimated chance agreement** of an [agreement table](#def-agreement-table) [estimates](estimation.llms.md#def-estimate) the [chance agreement](#def-chance-agreement) $p_e$ by replacing the marginal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(A\right)\mathclose{}}$, ${\Pr\mathopen{}\left(R\right)\mathclose{}}$, ${\Pr\mathopen{}\left(\neg A\right)\mathclose{}}$, and ${\Pr\mathopen{}\left(\neg R\right)\mathclose{}}$ with the table’s marginal [sample proportions](exploratory-descriptive.llms.md#def-sample-proportion) $(a + b) / n$, $(a + c) / n$, $(c + d) / n$, and $(b + d) / n$:
 >
-> $$\widehat{p}_e \stackrel{\text{def}}{=}\frac{(a + b)(a + c) + (c + d)(b + d)}{n^2} \tag{55}$$
+> $$\widehat{p}_e \stackrel{\text{def}}{=}\frac{(a + b)(a + c) + (c + d)(b + d)}{n^2} \tag{61}$$
 >
-> Source: Cohen [\[7\]](#ref-cohen1960coefficient).
+> Source: Cohen [\[12\]](#ref-cohen1960coefficient).
 
 > **NOTE:**
 >
-> **Example 19 (Estimated chance agreement for the COVID-19 test)** For the [agreement table](#def-agreement-table) of [Example 9](#exm-agreement-table-covid), the [estimated chance agreement](#def-estimated-chance-agreement) is:
+> **Example 23 (Estimated chance agreement for the COVID-19 test)** For the [agreement table](#def-agreement-table) of [Example 13](#exm-agreement-table-covid), the [estimated chance agreement](#def-estimated-chance-agreement) is:
 >
 > $$\begin{aligned}
 > \widehat{p}_e
@@ -918,21 +1132,21 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.862404
 > && \text{(divide)}
 > \end{aligned}
-> \tag{56}$$
+> \tag{62}$$
 >
-> This [estimate](estimation.llms.md#def-estimate) equals the [chance agreement](#def-chance-agreement) $p_e = 0.862404$ of [Example 18](#exm-chance-agreement), because the table’s marginal [sample proportions](exploratory-descriptive.llms.md#def-sample-proportion) equal the marginal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left({+}\right)\mathclose{}}$, ${\Pr\mathopen{}\left(D\right)\mathclose{}}$, ${\Pr\mathopen{}\left({-}\right)\mathclose{}}$, and ${\Pr\mathopen{}\left(\neg D\right)\mathclose{}}$.
+> This [estimate](estimation.llms.md#def-estimate) equals the [chance agreement](#def-chance-agreement) $p_e = 0.862404$ of [Example 22](#exm-chance-agreement), because the table’s marginal [sample proportions](exploratory-descriptive.llms.md#def-sample-proportion) equal the marginal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left({+}\right)\mathclose{}}$, ${\Pr\mathopen{}\left(D\right)\mathclose{}}$, ${\Pr\mathopen{}\left({-}\right)\mathclose{}}$, and ${\Pr\mathopen{}\left(\neg D\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Definition 22 (Cohen’s kappa)** For an agent and a reference with [chance agreement](#def-chance-agreement) $p_e < 1$, **Cohen’s kappa** is the agreement beyond chance, as a fraction of the largest possible agreement beyond chance, built from the [overall agreement](#def-overall-agreement) $p_o$ and the chance agreement $p_e$:
+> **Definition 27 (Cohen’s kappa)** For an agent and a reference with [chance agreement](#def-chance-agreement) $p_e < 1$, **Cohen’s kappa** is the agreement beyond chance, as a fraction of the largest possible agreement beyond chance, built from the [overall agreement](#def-overall-agreement) $p_o$ and the chance agreement $p_e$:
 >
-> $$\kappa \stackrel{\text{def}}{=}\frac{p_o - p_e}{1 - p_e} \tag{57}$$
+> $$\kappa \stackrel{\text{def}}{=}\frac{p_o - p_e}{1 - p_e} \tag{63}$$
 >
-> Source: Cohen [\[7\]](#ref-cohen1960coefficient); Wikipedia contributors [\[9\]](#ref-wikipedia_cohens_kappa).
+> Source: Cohen [\[12\]](#ref-cohen1960coefficient); Wikipedia contributors [\[14\]](#ref-wikipedia_cohens_kappa).
 
 > **NOTE:**
 >
-> **Example 20 (Cohen’s kappa for the COVID-19 test)** For the COVID-19 test of [Example 2](#exm-sensitivity) and [Example 3](#exm-specificity) in the [population](exploratory-descriptive.llms.md#def-population) of [Example 4](#exm-prevalence), the [overall agreement](#def-overall-agreement) is $p_o = 0.99$ ([Example 10](#exm-overall-agreement)) and the [chance agreement](#def-chance-agreement) is $p_e = 0.862404$ ([Example 18](#exm-chance-agreement)), so [Cohen’s kappa](#def-cohen-kappa) is:
+> **Example 24 (Cohen’s kappa for the COVID-19 test)** For the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity) in the [population](exploratory-descriptive.llms.md#def-population) of [Example 8](#exm-prevalence), the [overall agreement](#def-overall-agreement) is $p_o = 0.99$ ([Example 14](#exm-overall-agreement)) and the [chance agreement](#def-chance-agreement) is $p_e = 0.862404$ ([Example 22](#exm-chance-agreement)), so [Cohen’s kappa](#def-cohen-kappa) is:
 >
 > $$\begin{aligned}
 > \kappa
@@ -945,19 +1159,19 @@ So far, we have compared a test with the true disease status. The same tools app
 > &\approx 0.927
 > && \text{(divide)}
 > \end{aligned}
-> \tag{58}$$
+> \tag{64}$$
 
 > **NOTE:**
 >
-> **Definition 23 (Estimated Cohen’s kappa)** For an [agreement table](#def-agreement-table) with [estimated chance agreement](#def-estimated-chance-agreement) $\widehat{p}_e < 1$, the **estimated Cohen’s kappa** [estimates](estimation.llms.md#def-estimate) [Cohen’s kappa](#def-cohen-kappa) $\kappa$ from the [estimated overall agreement](#def-estimated-overall-agreement) $\widehat{p}_o$ and the estimated chance agreement $\widehat{p}_e$:
+> **Definition 28 (Estimated Cohen’s kappa)** For an [agreement table](#def-agreement-table) with [estimated chance agreement](#def-estimated-chance-agreement) $\widehat{p}_e < 1$, the **estimated Cohen’s kappa** [estimates](estimation.llms.md#def-estimate) [Cohen’s kappa](#def-cohen-kappa) $\kappa$ from the [estimated overall agreement](#def-estimated-overall-agreement) $\widehat{p}_o$ and the estimated chance agreement $\widehat{p}_e$:
 >
-> $$\hat{\kappa}\stackrel{\text{def}}{=}\frac{\widehat{p}_o - \widehat{p}_e}{1 - \widehat{p}_e} \tag{59}$$
+> $$\hat{\kappa}\stackrel{\text{def}}{=}\frac{\widehat{p}_o - \widehat{p}_e}{1 - \widehat{p}_e} \tag{65}$$
 >
-> Source: Cohen [\[7\]](#ref-cohen1960coefficient); Wikipedia contributors [\[9\]](#ref-wikipedia_cohens_kappa).
+> Source: Cohen [\[12\]](#ref-cohen1960coefficient); Wikipedia contributors [\[14\]](#ref-wikipedia_cohens_kappa).
 
 > **NOTE:**
 >
-> **Example 21 (Estimated Cohen’s kappa for the COVID-19 test)** For the [agreement table](#def-agreement-table) of [Example 9](#exm-agreement-table-covid), the [estimated overall agreement](#def-estimated-overall-agreement) is $\widehat{p}_o = 0.99$ ([Example 11](#exm-estimated-overall-agreement)) and the [estimated chance agreement](#def-estimated-chance-agreement) is $\widehat{p}_e = 0.862404$ ([Example 19](#exm-estimated-chance-agreement)), so the [estimated Cohen’s kappa](#def-estimated-cohen-kappa) is:
+> **Example 25 (Estimated Cohen’s kappa for the COVID-19 test)** For the [agreement table](#def-agreement-table) of [Example 13](#exm-agreement-table-covid), the [estimated overall agreement](#def-estimated-overall-agreement) is $\widehat{p}_o = 0.99$ ([Example 15](#exm-estimated-overall-agreement)) and the [estimated chance agreement](#def-estimated-chance-agreement) is $\widehat{p}_e = 0.862404$ ([Example 23](#exm-estimated-chance-agreement)), so the [estimated Cohen’s kappa](#def-estimated-cohen-kappa) is:
 >
 > $$\begin{aligned}
 > \hat{\kappa}
@@ -970,7 +1184,7 @@ So far, we have compared a test with the true disease status. The same tools app
 > &\approx 0.927
 > && \text{(divide)}
 > \end{aligned}
-> \tag{60}$$
+> \tag{66}$$
 >
 > ``` downlit
 > kappa_from_table <- function(a, b, c, d) {
@@ -983,11 +1197,11 @@ So far, we have compared a test with the true disease status. The same tools app
 > #> [1] 0.927323
 > ```
 >
-> This [estimate](estimation.llms.md#def-estimate) equals [Cohen’s kappa](#def-cohen-kappa) $\kappa \approx 0.927$ of [Example 20](#exm-cohen-kappa-covid), because $\widehat{p}_o = p_o$ and $\widehat{p}_e = p_e$.
+> This [estimate](estimation.llms.md#def-estimate) equals [Cohen’s kappa](#def-cohen-kappa) $\kappa \approx 0.927$ of [Example 24](#exm-cohen-kappa-covid), because $\widehat{p}_o = p_o$ and $\widehat{p}_e = p_e$.
 
 > **NOTE:**
 >
-> **Example 22 (High agreement but low kappa)** Now apply the same test to $n = 100{,}000$ people in a [population](exploratory-descriptive.llms.md#def-population) where the [prevalence](#def-prevalence) is only 0.5%. Then:
+> **Example 26 (High agreement but low kappa)** Now apply the same test to $n = 100{,}000$ people in a [population](exploratory-descriptive.llms.md#def-population) where the [prevalence](#def-prevalence) is only 0.5%. Then:
 >
 > - $0.005 \times 100{,}000 = 500$ people have COVID-19 and $100{,}000 - 500 = 99{,}500$ do not;
 > - with 99% [sensitivity](#def-sensitivity), the test is positive for $a = 0.99 \times 500 = 495$ people with COVID-19 and negative for $c = 500 - 495 = 5$;
@@ -1008,13 +1222,13 @@ So far, we have compared a test with the true disease status. The same tools app
 >
 > The [estimated overall agreement](#def-estimated-overall-agreement) is still 0.99, but the [estimated Cohen’s kappa](#def-estimated-cohen-kappa) drops to about 0.49 and the [positive agreement](#def-positive-agreement) to about 0.50, while the [negative agreement](#def-negative-agreement) stays at about 0.995. The positive and negative agreements show where the classifiers disagree: the test and the reference agree on negatives and disagree on about half of the positive calls.
 >
-> Source: Feinstein and Cicchetti [\[10\]](#ref-feinstein1990high) (the first paradox).
+> Source: Feinstein and Cicchetti [\[15\]](#ref-feinstein1990high) (the first paradox).
 
 > **NOTE:**
 >
-> *Remark 3* (Kappa depends on prevalence). When both classifiers call one [class](#def-class) rarely, the [chance agreement](#def-chance-agreement) $p_e$ is close to 1, so the same [overall agreement](#def-overall-agreement) leaves little room for agreement beyond chance, and [Cohen’s kappa](#def-cohen-kappa) can be low even when the overall agreement is high, as [Example 22](#exm-kappa-paradox) shows. Cicchetti and Feinstein [\[8\]](#ref-cicchetti1990high) recommend reporting the [positive agreement](#def-positive-agreement) and [negative agreement](#def-negative-agreement) alongside Cohen’s kappa, so that poor agreement on the rarer class is not hidden.
+> *Remark 3* (Kappa depends on prevalence). When both classifiers call one [class](#def-class) rarely, the [chance agreement](#def-chance-agreement) $p_e$ is close to 1, so the same [overall agreement](#def-overall-agreement) leaves little room for agreement beyond chance, and [Cohen’s kappa](#def-cohen-kappa) can be low even when the overall agreement is high, as [Example 26](#exm-kappa-paradox) shows. Cicchetti and Feinstein [\[13\]](#ref-cicchetti1990high) recommend reporting the [positive agreement](#def-positive-agreement) and [negative agreement](#def-negative-agreement) alongside Cohen’s kappa, so that poor agreement on the rarer class is not hidden.
 >
-> Source: Feinstein and Cicchetti [\[10\]](#ref-feinstein1990high); Cicchetti and Feinstein [\[8\]](#ref-cicchetti1990high).
+> Source: Feinstein and Cicchetti [\[15\]](#ref-feinstein1990high); Cicchetti and Feinstein [\[13\]](#ref-cicchetti1990high).
 
 # Definitions on this page
 
@@ -1023,24 +1237,29 @@ So far, we have compared a test with the true disease status. The same tools app
 - [Definition 3 (Classification rule)](#def-classification-rule)
 - [Definition 4 (Predicted probability)](#def-predicted-probability)
 - [Definition 5 (Binary classification)](#def-binary-classification)
-- [Definition 6 (Positive classification)](#def-positive-classification)
-- [Definition 7 (Negative classification)](#def-negative-classification)
-- [Definition 8 (Sensitivity)](#def-sensitivity)
-- [Definition 9 (Specificity)](#def-specificity)
-- [Definition 10 (Prevalence)](#def-prevalence)
-- [Definition 11 (Positive predictive value (PPV))](#def-ppv)
-- [Definition 12 (Negative predictive value (NPV))](#def-npv)
-- [Definition 13 (Agreement table)](#def-agreement-table)
-- [Definition 14 (Overall agreement)](#def-overall-agreement)
-- [Definition 15 (Estimated overall agreement)](#def-estimated-overall-agreement)
-- [Definition 16 (Positive agreement)](#def-positive-agreement)
-- [Definition 17 (Negative agreement)](#def-negative-agreement)
-- [Definition 18 (Agent-only rate)](#def-agent-only-rate)
-- [Definition 19 (Test measures estimated from an agreement table)](#def-agreement-test-measures)
-- [Definition 20 (Chance agreement)](#def-chance-agreement)
-- [Definition 21 (Estimated chance agreement)](#def-estimated-chance-agreement)
-- [Definition 22 (Cohen’s kappa)](#def-cohen-kappa)
-- [Definition 23 (Estimated Cohen’s kappa)](#def-estimated-cohen-kappa)
+- [Definition 6 (Diagnostic test)](#def-diagnostic-test)
+- [Definition 7 (Positive classification)](#def-positive-classification)
+- [Definition 8 (Negative classification)](#def-negative-classification)
+- [Definition 9 (True positive)](#def-true-positive)
+- [Definition 10 (False positive)](#def-false-positive)
+- [Definition 11 (False negative)](#def-false-negative)
+- [Definition 12 (True negative)](#def-true-negative)
+- [Definition 13 (Sensitivity)](#def-sensitivity)
+- [Definition 14 (Specificity)](#def-specificity)
+- [Definition 15 (Prevalence)](#def-prevalence)
+- [Definition 16 (Positive predictive value (PPV))](#def-ppv)
+- [Definition 17 (Negative predictive value (NPV))](#def-npv)
+- [Definition 18 (Agreement table)](#def-agreement-table)
+- [Definition 19 (Overall agreement)](#def-overall-agreement)
+- [Definition 20 (Estimated overall agreement)](#def-estimated-overall-agreement)
+- [Definition 21 (Positive agreement)](#def-positive-agreement)
+- [Definition 22 (Negative agreement)](#def-negative-agreement)
+- [Definition 23 (Agent-only rate)](#def-agent-only-rate)
+- [Definition 24 (Test measures estimated from an agreement table)](#def-agreement-test-measures)
+- [Definition 25 (Chance agreement)](#def-chance-agreement)
+- [Definition 26 (Estimated chance agreement)](#def-estimated-chance-agreement)
+- [Definition 27 (Cohen’s kappa)](#def-cohen-kappa)
+- [Definition 28 (Estimated Cohen’s kappa)](#def-estimated-cohen-kappa)
 
 # References
 
@@ -1054,33 +1273,53 @@ Wikipedia contributors, “Statistical classification — Wikipedia, the free en
 
 \[3\]
 
-Wikipedia contributors, “Sensitivity and specificity — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Sensitivity_and_specificity>
+Wikipedia contributors, “Medical test — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Diagnostic_test>
 
 \[4\]
 
-Wikipedia contributors, “Prevalence — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prevalence>
+Wikipedia contributors, “Sensitivity and specificity — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Sensitivity_and_specificity>
 
 \[5\]
 
-Wikipedia contributors, “Positive and negative predictive values — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Positive_and_negative_predictive_values>
+Wikipedia contributors, “True positive (redirects to ‘false positives and false negatives’) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/True_positive>
 
 \[6\]
 
-Wikipedia contributors, “Confusion matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Confusion_matrix>
+Wiktionary contributors, “False positive — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/false_positive>
 
 \[7\]
 
-J. Cohen, “A coefficient of agreement for nominal scales,” *Educational and Psychological Measurement*, vol. 20, no. 1, pp. 37–46, 1960, doi: [10.1177/001316446002000104](https://doi.org/10.1177/001316446002000104).
+Wiktionary contributors, “False negative — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/false_negative>
 
 \[8\]
 
-D. V. Cicchetti and A. R. Feinstein, “High agreement but low kappa: II. Resolving the paradoxes,” *Journal of Clinical Epidemiology*, vol. 43, no. 6, pp. 551–558, 1990, doi: [10.1016/0895-4356(90)90159-M](https://doi.org/10.1016/0895-4356(90)90159-M).
+Wikipedia contributors, “True negative (redirects to ‘false positives and false negatives’) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/True_negative>
 
 \[9\]
 
-Wikipedia contributors, “Cohen’s kappa — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Cohen%27s_kappa>
+Wikipedia contributors, “Prevalence — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prevalence>
 
 \[10\]
+
+Wikipedia contributors, “Positive and negative predictive values — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Positive_and_negative_predictive_values>
+
+\[11\]
+
+Wikipedia contributors, “Confusion matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Confusion_matrix>
+
+\[12\]
+
+J. Cohen, “A coefficient of agreement for nominal scales,” *Educational and Psychological Measurement*, vol. 20, no. 1, pp. 37–46, 1960, doi: [10.1177/001316446002000104](https://doi.org/10.1177/001316446002000104).
+
+\[13\]
+
+D. V. Cicchetti and A. R. Feinstein, “High agreement but low kappa: II. Resolving the paradoxes,” *Journal of Clinical Epidemiology*, vol. 43, no. 6, pp. 551–558, 1990, doi: [10.1016/0895-4356(90)90159-M](https://doi.org/10.1016/0895-4356(90)90159-M).
+
+\[14\]
+
+Wikipedia contributors, “Cohen’s kappa — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Cohen%27s_kappa>
+
+\[15\]
 
 A. R. Feinstein and D. V. Cicchetti, “High agreement but low kappa: I. The problems of two paradoxes,” *Journal of Clinical Epidemiology*, vol. 43, no. 6, pp. 543–549, 1990, doi: [10.1016/0895-4356(90)90158-L](https://doi.org/10.1016/0895-4356(90)90158-L).
 
