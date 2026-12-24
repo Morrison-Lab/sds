@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: phi is the vector of hyperparameters, defined in these definitions; no macro prints it -->
+<!-- check-literal-math-letters: ignore-file: phi_1 to phi_m are the hyperparameters, the components of the vector that vphi prints -->
 ::: {#def-hyperparameter}
 #### Hyperparameter
 
@@ -7,11 +7,11 @@
 <!-- check-prose-symbols: allow: every symbol is named -->
 
 In a [hierarchical model](#def-hierarchical-model),
-a **hyperparameter** is one of the [parameters](exploratory-descriptive.qmd#def-population-parameter) $\phi_1, \ldots, \phi_m$
-of the [distribution](@pds:def-distribution) $\p(\vparam \given \vecf{\phi})$ of the group-level parameters $\vparam$:
+a **hyperparameter** is one of the $m$ [parameters](#def-parameter-space) $\phi_1, \ldots, \phi_m$
+of the [distribution](@pds:def-distribution) $\p(\vparam \given \vphi)$ of the group-level parameters $\vparam$:
 
 $$
-\vecf{\phi} = \paren{\phi_1, \ldots, \phi_m}.
+\vphi = \paren{\phi_1, \ldots, \phi_m}.
 $$ {#eq-hyperparameter}
 
 Source: @wikipedia_hyperparameter.

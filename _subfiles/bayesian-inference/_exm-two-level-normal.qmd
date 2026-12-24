@@ -15,7 +15,8 @@ Y_{ij} \mid \param_j &\sim \ndist{\param_j,\, \sdpar^2}
 $$
 
 The group means $\param_j$ are the group-level parameters,
-and $\mean$ and $\sdbetween$ are the [hyperparameters](#def-hyperparameter).
+and $\mean$ and $\sdbetween$ are the [hyperparameters](#def-hyperparameter),
+so $\vphi = \paren{\mean, \sdbetween}$.
 To fit this model by Bayesian inference,
 we add a [hyperprior](#def-hyperprior) for $(\mean, \sdbetween)$
 and a prior for the within-group standard deviation $\sdpar$.
