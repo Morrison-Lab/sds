@@ -114,8 +114,8 @@ UCLA's biostatistics department posts the materials of several graduate courses 
   (Andrew Holbrook):
   notes and slides on [conjugate priors](bayesian-inference.qmd#def-conjugate-prior), variational inference,
   and [Markov chain Monte Carlo](mcmc.qmd).
-- [Biostat 203B, *Introduction to Data Science*](https://ucla-biostat-203b.github.io/2026winter/syllabus/syllabus.html)
-  (Hua Zhou, Winter 2026):
+- [Biostat 203B, *Introduction to Data Science*](https://ucla-biostat-203b.github.io/2027winter/syllabus/syllabus.html)
+  (Hua Zhou, Winter 2027):
   computing skills and software for large medical and public health [data sets](model-validation.qmd#def-data-set).
 - [Biostat 212A, *Statistical Learning A*](https://ucla-biostat-212a.github.io/2026winter/schedule/schedule.html)
   (Jin Zhou, Winter 2026):
@@ -126,6 +126,12 @@ UCLA's biostatistics department posts the materials of several graduate courses 
 - [Biostat 218, *Observational Health Data Science and Informatics*](https://ucla-biostat-218.github.io/syllabus/syllabus.html) <!-- check-serial-comma: allow -->
   (Marc Suchard):
   studies of patients that use insurance claims and electronic health records.
+- [Biostat 270, *Stochastic Processes*](https://ucla-biostats-270.github.io/syllabus/syllabus.html)
+  (Andrew Holbrook, Spring 2024):
+  Markov chains, Brownian motion, Gaussian processes, and point processes, each with its simulation and computation.
+- [Biostat 285](https://ucla-biostats-285.github.io/syllabus/syllabus.html)
+  (Andrew Holbrook):
+  recent [Markov chain Monte Carlo](mcmc.qmd) methods for large data sets and high-dimensional models.
 - [Biostat M257, *Statistical Computing*](https://ucla-biostat-257.github.io/2026spring/syllabus/syllabus.html)
   (Hua Zhou, Spring 2026):
   numerical linear algebra and numerical optimization in Julia.
