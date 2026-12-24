@@ -107,27 +107,26 @@ that cover the same inference topics at a more mathematical level:
 
 UCLA's biostatistics department posts the materials of several graduate courses on GitHub:
 
-- **Biostat 200C**, [*Methods in Biostatistics C*](https://ucla-biostat-200c.github.io/2026spring/syllabus/syllabus.html)
+- [Biostat 200C, *Methods in Biostatistics C*](https://ucla-biostat-200c.github.io/2026spring/syllabus/syllabus.html)
   (Jin Zhou, Spring 2026):
   [logistic regression](logistic-inference.qmd#def-logistic-regression), [Poisson regression](poisson-regression.qmd#def-poisson-regression), [generalized linear models](exponential-families.qmd#def-glm), regression trees, and mixed effects models in R.
-- **Biostat 202C**, [*Bayesian Theory*](https://ucla-biostats-202c.github.io/schedule/schedule.html)
+- [Biostat 202C, *Bayesian Theory*](https://ucla-biostats-202c.github.io/schedule/schedule.html)
   (Andrew Holbrook):
   notes and slides on [conjugate priors](bayesian-inference.qmd#def-conjugate-prior), variational inference,
   and [Markov chain Monte Carlo](mcmc.qmd).
-- **Biostat 203B**, [*Introduction to Data Science*](https://ucla-biostat-203b.github.io/2026winter/syllabus/syllabus.html)
+- [Biostat 203B, *Introduction to Data Science*](https://ucla-biostat-203b.github.io/2026winter/syllabus/syllabus.html)
   (Hua Zhou, Winter 2026):
-  computing skills and software for large medical and public health data sets.
-- **Biostat 212A**, [*Statistical Learning A*](https://ucla-biostat-212a.github.io/2026winter/schedule/schedule.html)
+  computing skills and software for large medical and public health [data sets](model-validation.qmd#def-data-set).
+- [Biostat 212A, *Statistical Learning A*](https://ucla-biostat-212a.github.io/2026winter/schedule/schedule.html)
   (Jin Zhou, Winter 2026):
   slides in R that follow *An Introduction to Statistical Learning* chapter by chapter.
-- **Biostat 216**, [*Mathematical Methods for Biostatistics*](https://ucla-biostat-216.github.io/2024fall/syllabus/syllabus.html)
+- [Biostat 216, *Mathematical Methods for Biostatistics*](https://ucla-biostat-216.github.io/2024fall/syllabus/syllabus.html)
   (Hua Zhou, Fall 2024):
-  linear algebra and multivariate calculus, with applications in optimization, clustering, and image compression.
-- **Biostat 218**, [*Observational Health Data Science and Informatics*](https://ucla-biostat-218.github.io/syllabus/syllabus.html)
+  linear algebra and multivariate calculus, with applications such as optimization and clustering.
+- [Biostat 218, *Observational Health Data Science and Informatics*](https://ucla-biostat-218.github.io/syllabus/syllabus.html)
   (Marc Suchard):
-  describing groups of patients, predicting for one patient, and estimating effects in a population,
-  from insurance claims and electronic health records.
-- **Biostat M257**, [*Statistical Computing*](https://ucla-biostat-257.github.io/2026spring/syllabus/syllabus.html)
+  studies of patients that use insurance claims and electronic health records.
+- [Biostat M257, *Statistical Computing*](https://ucla-biostat-257.github.io/2026spring/syllabus/syllabus.html)
   (Hua Zhou, Spring 2026):
   numerical linear algebra and numerical optimization in Julia.
 

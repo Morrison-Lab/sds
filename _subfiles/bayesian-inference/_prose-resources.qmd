@@ -34,7 +34,7 @@ The following resources cover Bayesian inference in more depth.
   has notes, slides, and code on [conjugate priors](bayesian-inference.qmd#def-conjugate-prior), variational inference,
   and [Markov chain Monte Carlo](mcmc.qmd), including Hamiltonian Monte Carlo.
 - [Bayesian Data Analysis](https://avehtari.github.io/BDA_course_Aalto/) at Aalto University, by Aki Vehtari,
-  follows @gelman2013bda, which its site links to as a free PDF.
+  follows @gelman2013bda, which its site links to as a free download.
   It has slides, assignments, and code demonstrations in R and Python.
 
 ### Video courses
@@ -42,9 +42,9 @@ The following resources cover Bayesian inference in more depth.
 - [Bayesian Data Analysis](https://www.youtube.com/playlist?list=PLBqnAso5Dy7O0IVoVn2b-WtetXQk5CDk6), by Aki Vehtari:
   lectures for the Aalto course.
 - [Bayesian statistics: a comprehensive course](https://www.youtube.com/playlist?list=PLFDbGp5YzjqXQ4oE4w9GVWdiokWB9gEpm)
-  is a series of short videos that assumes little prior knowledge.
-  It starts with what probability means and works up to [Bayes' theorem](@pds:thm-bayes).
-- *Statistical Rethinking*, by Richard McElreath, has a new set of lecture videos most years, listed with his book under [Books](#sec-bayes-resources-books).
+  has short videos that assume little background.
+  They start with [probability](@pds:def-probability) and work up to [Bayes' theorem](@pds:thm-bayes).
+- *Statistical Rethinking*, by Richard McElreath, has a new set of lecture videos most years, listed with his book in the ["Books" section](#sec-bayes-resources-books).
 
 ### Books {#sec-bayes-resources-books}
 
