@@ -12,8 +12,14 @@ so the test gives 693 [true positives](#def-true-positive).
 #| label: fig-true-positive
 #| code-fold: true
 #| code-summary: "Code: draw the true positives of the test"
-#| fig-cap: "The 693 true positives among 10,000 people who take a COVID-19 test. The three gray cells are still to be counted."
-#| fig-alt: "A grid with two columns, for people with and without COVID-19, and two rows, for positive and negative tests. Three cells are gray and empty. The cell for people with COVID-19 who test positive reads 693 true positives, in the dark color for a test that is right."
+#| fig-cap: >-
+#|   The 693 true positives among 10,000 people who take a COVID-19 test. The
+#|   three gray cells are still to be counted.
+#| fig-alt: >-
+#|   A grid with two columns, for people with and without COVID-19, and two
+#|   rows, for positive and negative tests. Three cells are gray and empty. The
+#|   cell for people with COVID-19 who test positive reads 693 true positives,
+#|   in the dark color for a test that is right.
 #| fig-width: 6
 #| fig-height: 3.6
 outcome_counts <- data.frame(
