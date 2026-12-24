@@ -1,5 +1,3 @@
-<!-- check-literal-math-letters: ignore-file: z is this site's symbol for a standard Gaussian quantile -->
-
 ::: {#thm-prediction-interval-known-variance}
 #### The interval built from a Gaussian quantile is a prediction interval when the variance is known
 
@@ -7,13 +5,13 @@ Take $\nobs + \nheld$ [observations](exploratory-descriptive.qmd#def-observation
 Let $\smean{\Outvar}$ be the [sample mean](exploratory-descriptive.qmd#def-sample-mean) of the first $\nobs$,
 and let $\smean{\newoutvar}$ be the sample mean of the other $\nheld$.
 Suppose the variance $\varpar$ is known,
-and let $z_{1 - \siglevel/2}$ be the $1 - \siglevel/2$ [quantile](@pds:def-quantile-function) of the [standard Gaussian distribution](@pds:def-std-normal).
-Then the [interval](@mcs:def-interval) with center $\smean{\Outvar}$ and [half-width](inference.qmd#def-margin-error) $z_{1 - \siglevel/2} \, \sdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}$,
+and let $\Qf{1 - \siglevel/2}$ be the $1 - \siglevel/2$ [quantile](@pds:def-quantile-function) of the [standard Gaussian distribution](@pds:def-std-normal).
+Then the [interval](@mcs:def-interval) with center $\smean{\Outvar}$ and [half-width](inference.qmd#def-margin-error) $\Qf{1 - \siglevel/2} \, \sdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}$,
 written as its center plus or minus its half-width,
 contains $\smean{\newoutvar}$ with [probability](@pds:def-probability) $1 - \siglevel$:
 
 $$
-\Prf{\smean{\newoutvar} \in \smean{\Outvar} \pm z_{1 - \siglevel/2} \, \sdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}} = 1 - \siglevel
+\Prf{\smean{\newoutvar} \in \smean{\Outvar} \pm \Qf{1 - \siglevel/2} \, \sdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}} = 1 - \siglevel
 $$ {#eq-prediction-interval-known-variance}
 :::
 
@@ -44,16 +42,16 @@ $$
 $$ {#eq-new-mean-standardized}
 
 The standard Gaussian density is symmetric about $0$, <!-- check-term-links: allow: a symmetric density, not a symmetric matrix -->
-so $\Stdgauss$ is within $z_{1 - \siglevel/2}$ of $0$ with [probability](@pds:def-probability) $1 - \siglevel$:
+so $\Stdgauss$ is within $\Qf{1 - \siglevel/2}$ of $0$ with [probability](@pds:def-probability) $1 - \siglevel$:
 
 $$
 \ba
 1 - \siglevel
-&= \Prf{\Stdgauss \in 0 \pm z_{1 - \siglevel/2}}
+&= \Prf{\Stdgauss \in 0 \pm \Qf{1 - \siglevel/2}}
 && \text{(symmetry)} \\
-&= \Prf{\smean{\newoutvar} - \smean{\Outvar} \in 0 \pm z_{1 - \siglevel/2} \, \sdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}}
+&= \Prf{\smean{\newoutvar} - \smean{\Outvar} \in 0 \pm \Qf{1 - \siglevel/2} \, \sdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}}
 && \text{(multiply)} \\
-&= \Prf{\smean{\newoutvar} \in \smean{\Outvar} \pm z_{1 - \siglevel/2} \, \sdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}}
+&= \Prf{\smean{\newoutvar} \in \smean{\Outvar} \pm \Qf{1 - \siglevel/2} \, \sdpar \sqrt{\frac{1}{\nheld} + \frac{1}{\nobs}}}
 && \text{(add } \smean{\Outvar} \text{)}
 \ea
 $$ {#eq-prediction-interval-known-variance-steps}

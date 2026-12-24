@@ -1,5 +1,3 @@
-<!-- check-literal-math-letters: ignore-file: z is this site's symbol for a standard Gaussian quantile -->
-
 ::: {#exm-interval-half-widths}
 #### More data cannot shrink a prediction interval to zero
 
@@ -7,14 +5,15 @@ Suppose cholesterol in a [population](exploratory-descriptive.qmd#def-population
 and [predict](@pds:def-prediction) one new man,
 so $\nheld = 1$.
 @fig-interval-half-widths compares the [half-width](inference.qmd#def-margin-error) of the 95% [prediction interval](#def-prediction-interval) in @thm-prediction-interval-known-variance
-with the half-width of the 95% [confidence interval](inference.qmd#def-confidence-interval) for the [mean](@pds:def-expectation), $z_{0.975} \, \sdpar / \sqrt{\nobs}$.
+with the half-width of the 95% [confidence interval](inference.qmd#def-confidence-interval) for the [mean](@pds:def-expectation), $\Qf{0.975} \, \sdpar / \sqrt{\nobs}$,
+where $\Qf{0.975}$ is the $0.975$ [quantile](@pds:def-quantile-function) of the [standard Gaussian distribution](@pds:def-std-normal).
 The prediction interval is the wider of the two at every $\nobs$,
 because the [variance](@pds:def-variance) behind it has the extra term $\varpar / \nheld$, the variance of the new [sample mean](exploratory-descriptive.qmd#def-sample-mean).
-As $\nobs$ grows, the half-width of the prediction interval falls toward $z_{0.975} \, \sdpar \approx `r round(qnorm(0.975) * 40, 1)`$ mg/dL,
+As $\nobs$ grows, the half-width of the prediction interval falls toward $\Qf{0.975} \, \sdpar \approx `r round(qnorm(0.975) * 40, 1)`$ mg/dL,
 and that of the confidence interval falls toward $0$.
 More men narrow the confidence interval for the mean,
 but they do not make one new man's cholesterol any less variable.
-For the sample mean of $\nheld$ new men, the half-width of the prediction interval falls toward $z_{0.975} \, \sdpar / \sqrt{\nheld}$ instead.
+For the sample mean of $\nheld$ new men, the half-width of the prediction interval falls toward $\Qf{0.975} \, \sdpar / \sqrt{\nheld}$ instead.
 
 {{< include sds/_subfiles/prediction-intervals/_fig-interval-half-widths.qmd >}}
 :::
