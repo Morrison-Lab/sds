@@ -8,7 +8,7 @@ so each fitted value has the same [estimation error](#def-estimation-error), $17
 
 {{< include /sds/_subfiles/estimation/_tbl-residual-noise.qmd >}}
 
-In each row of @tbl-residual-noise, the residual equals the noise minus the estimation error, as @thm-residual-noise says.
+For each height in @tbl-residual-noise, the [residual](@lds:def-residual) equals the [noise](@pds:rem-conditional-marginal-noise) minus the estimation error, as @thm-residual-noise says.
 The residuals add up to $0$,
 but the noise terms add up to $9$.
 @fig-residual-noise draws both sets of [deviations](@pds:def-deviation).
