@@ -8,7 +8,7 @@ so its [number needed to evaluate](#def-number-needed-to-evaluate) is:
 
 $$
 \ba
-\text{NNE}
+\NNE
 &= \frac{1}{\PPV}
 && \text{(definition of NNE)} \\
 &\approx \frac{1}{\paren{1 / 1.134}}
@@ -22,7 +22,7 @@ Where the prevalence is 0.1%,
 the positive predictive value is about $1 / 11.09$,
 and the same steps give:
 
-$$\text{NNE} \approx 11.09$$ {#eq-nne-exm-2}
+$$\NNE \approx 11.09$$ {#eq-nne-exm-2}
 
 @fig-number-needed-to-evaluate draws 100 people who test positive in each population.
 The [NNE](#def-number-needed-to-evaluate) is about the number of tiles in a panel for each dark tile.

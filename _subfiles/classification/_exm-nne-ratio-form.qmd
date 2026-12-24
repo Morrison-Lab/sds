@@ -7,7 +7,7 @@ and the [test](#def-diagnostic-test) of @exm-sensitivity and @exm-specificity ke
 
 $$
 \ba
-\text{NNE}
+\NNE
 &= 1 + \frac{1 - 0.99}{0.99} \cd \frac{1 - 0.01}{0.01}
 && \text{(substitute the given values)} \\
 &= 1 + \frac{0.01}{0.99} \cd \frac{0.99}{0.01}

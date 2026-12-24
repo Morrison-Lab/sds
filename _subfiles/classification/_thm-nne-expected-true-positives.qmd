@@ -11,7 +11,7 @@ The [expected](@pds:def-expectation) number of [true positives](#def-true-positi
 is $\nobs$ divided by the [number needed to evaluate](#def-number-needed-to-evaluate):
 
 $$
-\E{\sumin \indic{D_\iobs}} = \frac{\nobs}{\text{NNE}}
+\E{\sumin \indic{D_\iobs}} = \frac{\nobs}{\NNE}
 $$ {#eq-nne-expected-true-positives}
 :::
 
@@ -32,9 +32,9 @@ $$
 && \text{(Bernoulli mean)} \\
 &= \nobs \cd \PPV
 && \text{(add } \nobs \text{ equal terms)} \\
-&= \nobs \cd \frac{1}{\text{NNE}}
+&= \nobs \cd \frac{1}{\NNE}
 && \text{(definition of NNE)} \\
-&= \frac{\nobs}{\text{NNE}}
+&= \frac{\nobs}{\NNE}
 && \text{(multiply)}
 \ea
 $$ {#eq-nne-expected-true-positives-proof}

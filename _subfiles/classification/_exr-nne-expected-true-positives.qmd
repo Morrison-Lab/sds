@@ -33,7 +33,7 @@ $$
 && \text{(mean of an indicator)} \\
 &= \nobs \cd \PPV
 && \text{(add } \nobs \text{ equal terms)} \\
-&= \frac{\nobs}{\text{NNE}}
+&= \frac{\nobs}{\NNE}
 && \text{(definition of NNE)}
 \ea
 $$ {#eq-nne-expected-true-positives-sol}

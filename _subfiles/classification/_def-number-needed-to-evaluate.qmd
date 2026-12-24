@@ -8,7 +8,7 @@ of a [diagnostic test](#def-diagnostic-test)
 with a nonzero [positive predictive value](#def-ppv)
 is the [reciprocal](@mcs:def-reciprocal) of that positive predictive value:
 
-$$\text{NNE} \eqdef \frac{1}{\PPV}$$ {#eq-nne}
+$$\NNE \eqdef \frac{1}{\PPV}$$ {#eq-nne}
 
 Source: @romerobrufau2015cstatistic.
 :::
