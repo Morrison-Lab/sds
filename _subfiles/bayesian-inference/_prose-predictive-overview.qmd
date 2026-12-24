@@ -1,4 +1,4 @@
-A Bayesian model makes predictions about data,
+A [prior](#def-prior) and a model for the data together make predictions about data,
 both before and after the data are seen.
 Comparing those predictions with the data we actually have
 is a way to check the model.

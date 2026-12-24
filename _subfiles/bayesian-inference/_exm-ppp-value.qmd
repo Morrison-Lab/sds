@@ -48,6 +48,6 @@ For the simulated data, $p_B$ is `r round(ppp_values[["simulated"]], 3)`,
 For the real data, $p_B$ is `r round(ppp_values[["real (birthwt)"]], 3)`,
 `r ppp_verdict(ppp_values[["real (birthwt)"]])`.
 The next step would be a model that lets the smoking probability depend on race,
-such as the [Bayesian logistic regression](bayesian-examples.qmd#exm-bayes-logistic)
-fitted on the companion page.
+such as the [logistic regression fitted by Bayesian inference](bayesian-examples.qmd#exm-bayes-logistic)
+on the companion page.
 :::
