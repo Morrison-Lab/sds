@@ -2,10 +2,15 @@
 #### Hierarchical model (multilevel model)
 
 A **hierarchical model**, also called a **multilevel model**,
-is a model in which the data depend on group-level parameters,
+is a model in which the [data](model-validation.qmd#def-data-set) $\vy$ depend on group-level [parameters](exploratory-descriptive.qmd#def-population-parameter) $\vparam$,
 and the group-level parameters are themselves random,
-with a distribution that depends on further unknown parameters
-[@dobson4e, Chapter 12, p. 281].
+with a [distribution](@pds:def-distribution) that depends on further unknown parameters $\phi$
+[@dobson4e, Chapter 12, p. 281]:
+
+$$
+\p(\vy, \vparam \given \phi)
+= \p(\vy \given \vparam) \, \p(\vparam \given \phi).
+$$ {#eq-hierarchical-model}
 
 Source: @wikipedia_bayesian_hierarchical_modeling.
 :::

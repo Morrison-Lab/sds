@@ -2,6 +2,14 @@
 #### Hyperprior
 
 In Bayesian inference for a [hierarchical model](#def-hierarchical-model),
-the **hyperprior** is the prior distribution
-of the [hyperparameters](#def-hyperparameter).
+the **hyperprior** is the [prior distribution](#def-prior)
+of the [hyperparameters](#def-hyperparameter) $\phi$,
+with [density](@pds:def-pdf) $\p(\phi)$.
+It is the last factor of the joint density of the data $\vy$,
+the group-level parameters $\vparam$, and the hyperparameters:
+
+$$
+\p(\vy, \vparam, \phi)
+= \p(\vy \given \vparam) \, \p(\vparam \given \phi) \, \p(\phi).
+$$ {#eq-hyperprior}
 :::

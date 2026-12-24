@@ -2,8 +2,13 @@
 #### Hyperparameter
 
 In a [hierarchical model](#def-hierarchical-model),
-a **hyperparameter** is a parameter
-of the distribution of the group-level parameters.
+a **hyperparameter** is a [parameter](exploratory-descriptive.qmd#def-population-parameter)
+of the [distribution](@pds:def-distribution) of the group-level parameters $\vparam$,
+that is, a component of $\phi$ in the [density](@pds:def-pdf)
+
+$$
+\p(\vparam \given \phi).
+$$ {#eq-hyperparameter}
 
 Source: @wikipedia_hyperparameter.
 :::
