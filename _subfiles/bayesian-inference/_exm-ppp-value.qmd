@@ -41,7 +41,7 @@ ppp_verdict <- function(p) {
 ```
 
 R and Python draw different random numbers,
-so their p-values differ a little.
+so their [p-values](#def-ppp-value) differ a little.
 The text uses the R results.
 For the simulated data, $p_B$ is `r round(ppp_values[["simulated"]], 3)`,
 `r ppp_verdict(ppp_values[["simulated"]])`.
