@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: D is this page's symbol for the event that a person has the disease -->
+
+:::{#exm-nne-expected-true-positives}
+#### Expected true positives among 100 positive COVID-19 tests
+
+For the COVID-19 [test](#def-diagnostic-test) of @exm-number-needed-to-evaluate,
+@thm-nne-expected-true-positives gives the [expected](@pds:def-expectation) number of [true positives](#def-true-positive)
+among $\nobs = 100$ people who test [positive](#def-positive-classification).
+
+Where the [prevalence](#def-prevalence) is 7%, the [NNE](#def-number-needed-to-evaluate) is about 1.134:
+
+$$\E{\sumin \indic{D_\iobs}} \approx \frac{100}{1.134} \approx 88$$ {#eq-nne-expected-true-positives-exm}
+
+Where the prevalence is 0.1%, the NNE is about 11.09:
+
+$$\E{\sumin \indic{D_\iobs}} \approx \frac{100}{11.09} \approx 9$$ {#eq-nne-expected-true-positives-exm-2}
+
+@fig-number-needed-to-evaluate shows the same counts, as 88 and 9 dark tiles.
+:::

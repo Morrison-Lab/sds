@@ -185,6 +185,46 @@ format:
 
 {{< include sds/_subfiles/classification/_rem-ppv-prevalence.qmd >}}
 
+{{< slidebreak >}}
+
+## Number needed to evaluate {#sec-number-needed-to-evaluate}
+
+<!-- No slidebreak here: the heading shares its slide with the exr-positives-per-case div. -->
+
+{{< include sds/_subfiles/classification/_exr-positives-per-case.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_def-number-needed-to-evaluate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_exm-number-needed-to-evaluate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_exr-nne-expected-true-positives.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_thm-nne-expected-true-positives.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_exm-nne-expected-true-positives.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_exr-nne-ratio-form.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_thm-nne-ratio-form.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_exm-nne-ratio-form.qmd >}}
+
 # Agreement between two classifiers
 
 {{< include sds/_subfiles/classification/_prose-agreement-intro.qmd >}}

@@ -24,6 +24,7 @@ Imports:
     coda,
     dplyr,
     flextable,
+    forcats,
     ggplot2,
     gtsummary,
     haven,

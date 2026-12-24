@@ -1,0 +1,29 @@
+:::{#exr-positives-per-case}
+#### Positive tests per person with the disease
+
+In @fig-false-positive,
+$693 + 93 = 786$ people [test](#def-diagnostic-test) [positive](#def-positive-classification) for COVID-19,
+and 693 of them have it.
+A clinic examines everyone who tests positive.
+
+Compute how many people the clinic examines for each person it finds to have COVID-19.
+:::
+
+{{< slidebreak >}}
+
+:::{#sol-positives-per-case}
+
+Divide the number of people examined by the number of them who have COVID-19:
+
+$$
+\ba
+\frac{693 + 93}{693}
+&= \frac{786}{693}
+&& \text{(add)} \\
+&\approx 1.13
+&& \text{(divide)}
+\ea
+$$ {#eq-positives-per-case-sol}
+
+The clinic examines about 113 people for every 100 it finds to have COVID-19.
+:::

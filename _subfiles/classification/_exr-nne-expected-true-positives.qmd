@@ -1,0 +1,43 @@
+<!-- check-literal-math-letters: ignore-file: D is this page's symbol for the event that a person has the disease -->
+
+:::{#exr-nne-expected-true-positives}
+#### Expected true positives among people who test positive
+
+A hospital examines $\nobs$ people,
+drawn [at random](@pds:def-random-choice) from those in a [population](exploratory-descriptive.qmd#def-population) who [test](#def-diagnostic-test) [positive](#def-positive-classification).
+The [diagnostic test](#def-diagnostic-test) has a nonzero [positive predictive value](#def-ppv) in that population.
+
+Derive the [expected](@pds:def-expectation) number of [true positives](#def-true-positive) among them,
+in terms of the [number needed to evaluate](#def-number-needed-to-evaluate).
+:::
+
+{{< slidebreak >}}
+
+:::{#sol-nne-expected-true-positives}
+
+Let $D_\iobs$ be the [event](@pds:def-event) that person $\iobs$ has the disease,
+and $\indic{D_\iobs}$ its [indicator](@mds:def-indicator-function):
+1 if the person has the disease, and 0 if not.
+Each person is drawn [at random](@pds:def-random-choice) from those who [test](#def-diagnostic-test) [positive](#def-positive-classification),
+so $\indic{D_\iobs}$ is 1 with [probability](@pds:def-probability) $\PPV$,
+and the number of [true positives](#def-true-positive) is the [sum](@mds:def-summation) of the $\nobs$ indicators.
+[Expectation](@pds:def-expectation) is [linear over finite sums](@pds:lem-linearity-finite-sum),
+and the [mean of an indicator](@pds:thm-bernoulli-mean) is its probability of being 1, so:
+
+$$
+\ba
+\E{\sumin \indic{D_\iobs}}
+&= \sumin \E{\indic{D_\iobs}}
+&& \text{(linearity of expectation)} \\
+&= \sumin \PPV
+&& \text{(mean of an indicator)} \\
+&= \nobs \cd \PPV
+&& \text{(add } \nobs \text{ equal terms)} \\
+&= \frac{\nobs}{\NNE}
+&& \text{(definition of NNE)}
+\ea
+$$ {#eq-nne-expected-true-positives-sol}
+
+The [expected](@pds:def-expectation) number of true positives is the number of people examined,
+divided by the [NNE](#def-number-needed-to-evaluate).
+:::
