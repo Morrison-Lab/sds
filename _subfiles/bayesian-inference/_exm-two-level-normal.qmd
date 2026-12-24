@@ -20,7 +20,7 @@ so $\vphi = \paren{\mean, \sdbetween}$.
 To fit this model by Bayesian inference,
 we add a [hyperprior](#def-hyperprior) for $(\mean, \sdbetween)$
 and a prior for the within-group standard deviation $\sdpar$.
-@fig-two-level-normal shows one simulated data set from this model.
+@fig-two-level-normal shows one simulated [data set](model-validation.qmd#def-data-set) from this model.
 
 <!-- check-simulated-data: allow: the figure shows how the model generates data, with the group means that real data would hide -->
 
@@ -39,9 +39,11 @@ and a prior for the within-group standard deviation $\sdpar$.
 set.seed(8)
 n_groups <- 8
 n_per_group <- 10
+group_numbers <- seq_len(n_groups)
+simulated_means <- stats::rnorm(n_groups, mean = 50, sd = 10)
 group_means <- tibble::tibble(
-  group = factor(seq_len(n_groups)),
-  value = stats::rnorm(n_groups, mean = 50, sd = 10)
+  group = factor(group_numbers),
+  value = simulated_means
 )
 observations <- group_means |>
   dplyr::reframe(
@@ -75,7 +77,7 @@ two_level |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Simulated data from a two-level Gaussian model with eight groups of ten,
+Simulated [data](model-validation.qmd#def-data-set) from a two-level [Gaussian](@pds:def-gaussian) model with eight groups of ten,
 $\mean = 50$ (dashed line), $\sdbetween = 10$, and $\sdpar = 5$
 :::
 :::
