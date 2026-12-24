@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 20:06:13 (PST)
+Last modified: 2026-12-23 21:53:24 (PST)
 
 # 1 Introduction
 
@@ -689,7 +689,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 >
 > The **number needed to evaluate** (**NNE**, also called the **workup to detection ratio**) of a [diagnostic test](#def-diagnostic-test) with a nonzero [positive predictive value](#def-ppv) is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of that positive predictive value:
 >
-> $$\text{NNE} \stackrel{\text{def}}{=}\frac{1}{\mathrm{PPV}} \tag{38}$$
+> $$\mathrm{NNE}\stackrel{\text{def}}{=}\frac{1}{\mathrm{PPV}} \tag{38}$$
 >
 > Source: Romero-Brufau et al. [\[11\]](#ref-romerobrufau2015cstatistic).
 
@@ -698,7 +698,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > **Example 13 (NNE of a COVID-19 test in two populations)** [Example 12](#exm-ppv-sens-spec-prev) uses one COVID-19 [test](#def-diagnostic-test) in two [populations](exploratory-descriptive.llms.md#def-population). Where the [prevalence](#def-prevalence) is 7%, its [positive predictive value](#def-ppv) is about $1 / 1.134$, so its [number needed to evaluate](#def-number-needed-to-evaluate) is:
 >
 > $$\begin{aligned}
-> \text{NNE}
+> \mathrm{NNE}
 > &= \frac{1}{\mathrm{PPV}}
 > && \text{(definition of NNE)} \\
 > &\approx \frac{1}{\mathopen{}\left(1 / 1.134\right)\mathclose{}}
@@ -710,7 +710,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 >
 > Where the prevalence is 0.1%, the positive predictive value is about $1 / 11.09$, and the same steps give:
 >
-> $$\text{NNE} \approx 11.09 \tag{40}$$
+> $$\mathrm{NNE}\approx 11.09 \tag{40}$$
 >
 > [Figure 5](#fig-number-needed-to-evaluate) draws 100 people who test positive in each population. The [NNE](#def-number-needed-to-evaluate) is about the number of tiles in a panel for each dark tile.
 >
@@ -773,7 +773,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > && \text{(mean of an indicator)} \\
 > &= n\cdot\mathrm{PPV}
 > && \text{(add } n\text{ equal terms)} \\
-> &= \frac{n}{\text{NNE}}
+> &= \frac{n}{\mathrm{NNE}}
 > && \text{(definition of NNE)}
 > \end{aligned}
 > \tag{41}$$
@@ -784,7 +784,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 >
 > **Theorem 5 (The expected number of true positives is the number of positive tests divided by the NNE)** Draw $n$ people [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from those in a [population](exploratory-descriptive.llms.md#def-population) who [test](#def-diagnostic-test) [positive](#def-positive-classification) on a [diagnostic test](#def-diagnostic-test) with a nonzero [positive predictive value](#def-ppv) there. Let $D_i$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that person $i$ has the disease, and $\mathbb{1}_{D_i}$ its [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function). The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of [true positives](#def-true-positive) among them is $n$ divided by the [number needed to evaluate](#def-number-needed-to-evaluate):
 >
-> $${\mathbb{E}\mathopen{}\left[\sum_{i=1}^n\mathbb{1}_{D_i}\right]\mathclose{}} = \frac{n}{\text{NNE}}
+> $${\mathbb{E}\mathopen{}\left[\sum_{i=1}^n\mathbb{1}_{D_i}\right]\mathclose{}} = \frac{n}{\mathrm{NNE}}
 > \tag{42}$$
 
 > **NOTE:**
@@ -799,9 +799,9 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > && \text{(Bernoulli mean)} \\
 > &= n\cdot\mathrm{PPV}
 > && \text{(add } n\text{ equal terms)} \\
-> &= n\cdot\frac{1}{\text{NNE}}
+> &= n\cdot\frac{1}{\mathrm{NNE}}
 > && \text{(definition of NNE)} \\
-> &= \frac{n}{\text{NNE}}
+> &= \frac{n}{\mathrm{NNE}}
 > && \text{(multiply)}
 > \end{aligned}
 > \tag{43}$$
@@ -829,25 +829,25 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > **NOTE:**
 >
 > *Solution 8*. $$\begin{aligned}
-> \text{NNE}
+> \mathrm{NNE}
 > &= \frac{1}{\mathrm{PPV}}
 > && \text{(definition of NNE)} \\
-> &= \frac{1}{\mathopen{}\left(\frac{1}{1 + \frac{1 - \text{spec}}{\text{sens}} \cdot\frac{1 - \pi}{\pi}}\right)\mathclose{}}
+> &= \frac{1}{\mathopen{}\left(\frac{1}{1 + \frac{1 - \mathrm{spec}}{\mathrm{sens}} \cdot\frac{1 - \pi}{\pi}}\right)\mathclose{}}
 > && \text{(PPV in terms of the two ratios)} \\
-> &= 1 + \frac{1 - \text{spec}}{\text{sens}} \cdot\frac{1 - \pi}{\pi}
+> &= 1 + \frac{1 - \mathrm{spec}}{\mathrm{sens}} \cdot\frac{1 - \pi}{\pi}
 > && \text{(reciprocal of a reciprocal)}
 > \end{aligned}
 > \tag{46}$$
 
 > **NOTE:**
 >
-> **Theorem 6 (The NNE is one plus the product of two ratios)** Take a [diagnostic test](#def-diagnostic-test) with [specificity](#def-specificity) $\text{spec}$ and nonzero [sensitivity](#def-sensitivity) $\text{sens}$, for a disease with nonzero [prevalence](#def-prevalence) $\pi$. The [number needed to evaluate](#def-number-needed-to-evaluate) is one plus the product of two [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio):
+> **Theorem 6 (The NNE is one plus the product of two ratios)** Take a [diagnostic test](#def-diagnostic-test) with [specificity](#def-specificity) $\mathrm{spec}$ and nonzero [sensitivity](#def-sensitivity) $\mathrm{sens}$, for a disease with nonzero [prevalence](#def-prevalence) $\pi$. The [number needed to evaluate](#def-number-needed-to-evaluate) is one plus the product of two [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio):
 >
 > - one minus the specificity, divided by the sensitivity;
 > - one minus the prevalence, divided by the prevalence.
 >
-> $$\text{NNE} =
-> 1 + \frac{1 - \text{spec}}{\text{sens}} \cdot\frac{1 - \pi}{\pi}
+> $$\mathrm{NNE}=
+> 1 + \frac{1 - \mathrm{spec}}{\mathrm{sens}} \cdot\frac{1 - \pi}{\pi}
 > \tag{47}$$
 
 > **NOTE:**
@@ -855,12 +855,12 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > *Proof*. By [Theorem 4](#thm-ppv-sens-spec-prev), the [positive predictive value](#def-ppv) is one over a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) that is at least 1, so it is nonzero, and the [NNE](#def-number-needed-to-evaluate) is defined. Then:
 >
 > $$\begin{aligned}
-> \text{NNE}
+> \mathrm{NNE}
 > &= \frac{1}{\mathrm{PPV}}
 > && \text{(definition of NNE)} \\
-> &= \frac{1}{\mathopen{}\left(\frac{1}{1 + \frac{1 - \text{spec}}{\text{sens}} \cdot\frac{1 - \pi}{\pi}}\right)\mathclose{}}
+> &= \frac{1}{\mathopen{}\left(\frac{1}{1 + \frac{1 - \mathrm{spec}}{\mathrm{sens}} \cdot\frac{1 - \pi}{\pi}}\right)\mathclose{}}
 > && \text{(PPV in terms of the two ratios)} \\
-> &= 1 + \frac{1 - \text{spec}}{\text{sens}} \cdot\frac{1 - \pi}{\pi}
+> &= 1 + \frac{1 - \mathrm{spec}}{\mathrm{sens}} \cdot\frac{1 - \pi}{\pi}
 > && \text{(reciprocal of a reciprocal)}
 > \end{aligned}
 > \tag{48}$$
@@ -870,7 +870,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > **Example 15 (NNE of a COVID-19 test as the prevalence falls)** Suppose the [prevalence](#def-prevalence) of COVID-19 is 1%, and the [test](#def-diagnostic-test) of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity) keeps its 99% [sensitivity](#def-sensitivity) and 99% [specificity](#def-specificity). [Theorem 6](#thm-nne-ratio-form) gives the test’s [number needed to evaluate](#def-number-needed-to-evaluate):
 >
 > $$\begin{aligned}
-> \text{NNE}
+> \mathrm{NNE}
 > &= 1 + \frac{1 - 0.99}{0.99} \cdot\frac{1 - 0.01}{0.01}
 > && \text{(substitute the given values)} \\
 > &= 1 + \frac{0.01}{0.99} \cdot\frac{0.99}{0.01}

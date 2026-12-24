@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 20:06:13 (PST)
+Last modified: 2026-12-23 21:53:24 (PST)
 
 # 1 The model
 
@@ -50,12 +50,12 @@ A count [outcome](model-validation.llms.md#def-outcome-vector), such as the numb
 >
 > $$\begin{aligned}
 > {\ln\mathopen{}\left(\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} - {\ln\mathopen{}\left(\lambda(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right)\mathclose{}}
-> &= \mathopen{}\left(\beta_0 + \beta_1 x_1 + \ldots+ {\color{red}{\beta_j a}} + \ldots+ \beta_p x_p\right)\mathclose{} \\
-> &\phantom{={}} - \mathopen{}\left(\beta_0 + \beta_1 x_1 + \ldots+ {\color{red}{\beta_j b}} + \ldots+ \beta_p x_p\right)\mathclose{}
+> &= \mathopen{}\left(\beta_0 + \beta_1 x_1 + \ldots+ {{\color{red}{\beta_j a}}} + \ldots+ \beta_p x_p\right)\mathclose{} \\
+> &\phantom{={}} - \mathopen{}\left(\beta_0 + \beta_1 x_1 + \ldots+ {{\color{red}{\beta_j b}}} + \ldots+ \beta_p x_p\right)\mathclose{}
 > && \text{(substitute the linear function)} \\
-> &= {\color{red}{\beta_j a}} - {\color{red}{\beta_j b}}
+> &= {{\color{red}{\beta_j a}}} - {{\color{red}{\beta_j b}}}
 > && \text{(cancel the shared terms)} \\
-> &= {\color{red}{\beta_j (a - b)}}
+> &= {{\color{red}{\beta_j (a - b)}}}
 > && \text{(factor out } \beta_j \text{)}
 > \end{aligned}$$
 >

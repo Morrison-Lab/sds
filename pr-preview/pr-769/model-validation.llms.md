@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 20:06:13 (PST)
+Last modified: 2026-12-23 21:53:24 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -729,7 +729,7 @@ Last modified: 2026-12-23 20:06:13 (PST)
 >
 > **Definition 37 (Expected prediction)** Let $g$ be a [fitting procedure](#def-fitting-procedure), and let $\mathcal{T}$ be a random [training set](#def-training-set). The **expected prediction** of $g$ at a covariate value $x$ is the value ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ of the [fitted model](#def-fitted-model) $\hat{y}$ at $x$, averaged over the population distribution of all training sets that might have been collected:
 >
-> $${\mu_{\hat{y}}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[{\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right]\mathclose{}}}.
+> $${\mu_{\hat{y}}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[{\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right]\mathclose{}}}.
 > \tag{34}$$
 
 > **NOTE:**
@@ -945,7 +945,7 @@ Last modified: 2026-12-23 20:06:13 (PST)
 > **Theorem 3 (The bias as the expected prediction minus the mean function)** The [bias](#def-prediction-bias) of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) at $x$ is the [expected prediction](#def-average-fit) minus the [mean function](#def-mean-function) value:
 >
 > $${\operatorname{Bias}\mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
-> = {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}}.
+> = {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}}.
 > \tag{38}$$
 
 > **NOTE:**
@@ -956,8 +956,8 @@ Last modified: 2026-12-23 20:06:13 (PST)
 > {\operatorname{Bias}\mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
 > &= {\mathbb{E}\mathopen{}\left[{\mathbb{e}_{*}\mathopen{}\left({\hat{y}_{\mathcal{T}}}\right)\mathclose{}} \mid X_{*}= x\right]\mathclose{}} && \text{(definition of bias)} \\
 > &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}} - Y_{*}\right)\mathclose{}}\right]\mathclose{}} && \text{(definition of prediction error)} \\
-> &= {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mathbb{E}\mathopen{}\left[Y_{*}\right]\mathclose{}} && \text{(linearity of expectation)} \\
-> &= {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}} && \text{(the noise has mean zero)} .
+> &= {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mathbb{E}\mathopen{}\left[Y_{*}\right]\mathclose{}} && \text{(linearity of expectation)} \\
+> &= {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}} && \text{(the noise has mean zero)} .
 > \end{aligned}
 > \tag{39}$$
 
@@ -971,7 +971,7 @@ Last modified: 2026-12-23 20:06:13 (PST)
 >
 > $$\begin{aligned}
 > {\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}
-> &= {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}} && \text{(@thm-prediction-bias-average-fit)} \\
+> &= {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}} && \text{(@thm-prediction-bias-average-fit)} \\
 > &= 11 - 10 \\
 > &= 1.
 > \end{aligned}$$
@@ -1227,9 +1227,9 @@ Last modified: 2026-12-23 20:06:13 (PST)
 >
 > $$\begin{aligned}
 > Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}
-> &= \mathopen{}\left(Y_{*}- {\mu\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{} + \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}}\right)\mathclose{}
+> &= \mathopen{}\left(Y_{*}- {\mu\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{} + \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}
 > && \text{(add and subtract } {\mu\mathopen{}\left(x\right)\mathclose{}} \text{)} \\
-> &= \varepsilon+ \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}}\right)\mathclose{}
+> &= \varepsilon+ \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}
 > && \text{(definition of } Y_{*}\text{)}
 > \end{aligned}$$
 >
@@ -1238,8 +1238,8 @@ Last modified: 2026-12-23 20:06:13 (PST)
 > $$\begin{aligned}
 > {\mathopen{}\left(Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}^{2}
 > &= \varepsilon^2
-> + 2 \varepsilon\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}}\right)\mathclose{}
-> + {\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}}\right)\mathclose{}}^{2}
+> + 2 \varepsilon\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}
+> + {\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}^{2}
 > && \text{(expand the square of a sum)}
 > \end{aligned}$$
 >
@@ -1257,15 +1257,15 @@ Last modified: 2026-12-23 20:06:13 (PST)
 > && \text{(} 0^2 = 0 \text{, and } \sigma^2+ 0 = \sigma^2\text{)}
 > \end{aligned}$$
 >
-> For the cross term, $\varepsilon= Y_{*}- {\mu\mathopen{}\left(x\right)\mathclose{}}$ shifts $Y_{*}$ by a constant, and $Y_{*}$ is independent of $\mathcal{T}$, so $\varepsilon$ is independent of $\mathcal{T}$, and hence of ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ and of ${\mu\mathopen{}\left(x\right)\mathclose{}} - {{\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}}$. The expectation of a product of independent random variables is the product of their expectations:
+> For the cross term, $\varepsilon= Y_{*}- {\mu\mathopen{}\left(x\right)\mathclose{}}$ shifts $Y_{*}$ by a constant, and $Y_{*}$ is independent of $\mathcal{T}$, so $\varepsilon$ is independent of $\mathcal{T}$, and hence of ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ and of ${\mu\mathopen{}\left(x\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}$. The expectation of a product of independent random variables is the product of their expectations:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[2 \varepsilon\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}}\right)\mathclose{}\right]\mathclose{}}
-> &= 2 {\mathbb{E}\mathopen{}\left[\varepsilon\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}}\right)\mathclose{}\right]\mathclose{}}
+> {\mathbb{E}\mathopen{}\left[2 \varepsilon\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}\right]\mathclose{}}
+> &= 2 {\mathbb{E}\mathopen{}\left[\varepsilon\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}\right]\mathclose{}}
 > && \text{(constant factor 2)} \\
-> &= 2 {\mathbb{E}\mathopen{}\left[\varepsilon\right]\mathclose{}} {\mathbb{E}\mathopen{}\left[{\mu\mathopen{}\left(x\right)\mathclose{}} - {{\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}}\right]\mathclose{}}
+> &= 2 {\mathbb{E}\mathopen{}\left[\varepsilon\right]\mathclose{}} {\mathbb{E}\mathopen{}\left[{\mu\mathopen{}\left(x\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}\right]\mathclose{}}
 > && \text{(independence)} \\
-> &= 2 \cdot 0 \cdot {\mathbb{E}\mathopen{}\left[{\mu\mathopen{}\left(x\right)\mathclose{}} - {{\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}}\right]\mathclose{}}
+> &= 2 \cdot 0 \cdot {\mathbb{E}\mathopen{}\left[{\mu\mathopen{}\left(x\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}\right]\mathclose{}}
 > && \text{(the noise has population mean } 0 \text{)} \\
 > &= 0
 > && \text{(zero times a number)}
@@ -1274,7 +1274,7 @@ Last modified: 2026-12-23 20:06:13 (PST)
 > Adding the three expectations,
 >
 > $${\mathbb{E}\mathopen{}\left[{\mathopen{}\left(Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> = \sigma^2+ {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}.
+> = \sigma^2+ {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}.
 > \tag{43}$$
 >
 > The noise has [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ by [Theorem 1](#thm-noise-mean-zero), so the algebra used only one hypothesis about the [new observation](#def-new-observation): it is independent of the [training set](#def-training-set). Independence holds for a fresh observation, and it fails for an observation the procedure was trained on, whose noise helped determine the prediction. It also fails when the new observation depends on the training data (for example, a later time in the same series), or when the same [test set](#def-test-set) was used to choose the procedure.
@@ -1297,7 +1297,7 @@ Last modified: 2026-12-23 20:06:13 (PST)
 > Then, given $X_{*}= x$, the [expected squared prediction error](#def-epe) (ESPE) of ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ is the sum of two terms. The first is the [residual variance](#def-irreducible-error) $\sigma^2$. The second is the [expected squared estimation error](estimation.llms.md#def-mse) (ESEE) of ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ as an [estimator](estimation.llms.md#def-estimator) of ${\mu\mathopen{}\left(x\right)\mathclose{}}$:
 >
 > $${\operatorname{ESPE}\mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
-> = \sigma^2+ {\operatorname{ESEE}\mathopen{}\left({{\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}}\right)\mathclose{}}.
+> = \sigma^2+ {\operatorname{ESEE}\mathopen{}\left({\hat{\mu}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}.
 > \tag{44}$$
 
 > **NOTE:**
@@ -1343,7 +1343,7 @@ Last modified: 2026-12-23 20:06:13 (PST)
 >
 > A prediction can miss ${\mu\mathopen{}\left(x\right)\mathclose{}}$ because its [expected prediction](#def-average-fit) is off, or because it gives a different result for every training set. These are different failures with different fixes, so the term should split into one piece for each.
 >
-> Split it with the same technique as before: add and subtract the expected prediction ${{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}$ ([Equation 34](#eq-average-fit)), expand, and take the expectation term by term.
+> Split it with the same technique as before: add and subtract the expected prediction ${{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}$ ([Equation 34](#eq-average-fit)), expand, and take the expectation term by term.
 >
 > Which of the three terms is not random at all, and what makes the cross term zero this time?
 
@@ -1353,47 +1353,47 @@ Last modified: 2026-12-23 20:06:13 (PST)
 >
 > $$\begin{aligned}
 > {\mu\mathopen{}\left(x\right)\mathclose{}} - \hat{y}
-> &= \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} + \mathopen{}\left({{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right)\mathclose{}
-> && \text{(add and subtract } {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\text{)}
+> &= \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} + \mathopen{}\left({{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right)\mathclose{}
+> && \text{(add and subtract } {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\text{)}
 > \end{aligned}$$
 >
 > Square it:
 >
 > $$\begin{aligned}
 > {\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - \hat{y}\right)\mathclose{}}^{2}
-> &= {\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{}}^{2}
-> + 2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} \mathopen{}\left({{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right)\mathclose{}
-> + {\mathopen{}\left({{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right)\mathclose{}}^{2}
+> &= {\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{}}^{2}
+> + 2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} \mathopen{}\left({{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right)\mathclose{}
+> + {\mathopen{}\left({{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right)\mathclose{}}^{2}
 > && \text{(expand the square of a sum)}
 > \end{aligned}$$
 >
 > Take the expectation of each term in turn.
 >
-> The first term does not depend on $\mathcal{T}$: ${\mu\mathopen{}\left(x\right)\mathclose{}}$ is a constant, and ${{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}$ has already been averaged over training sets. The expectation of a constant is that constant:
+> The first term does not depend on $\mathcal{T}$: ${\mu\mathopen{}\left(x\right)\mathclose{}}$ is a constant, and ${{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}$ has already been averaged over training sets. The expectation of a constant is that constant:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> &= {\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{}}^{2}
+> {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> &= {\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{}}^{2}
 > && \text{(expectation of a constant)} \\
-> &= {\mathopen{}\left({{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}^{2}
+> &= {\mathopen{}\left({{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}^{2}
 > && \text{(a number and its negative have the same square)} \\
 > &= {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}\right)\mathclose{}}^{2}
-> && \text{(} {\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}} = {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}} \text{, @thm-prediction-bias-average-fit)}
+> && \text{(} {\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}} = {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}} \text{, @thm-prediction-bias-average-fit)}
 > \end{aligned}$$
 >
 > The cross term vanishes, and this time not by independence but because the expected prediction is the expectation of the prediction. The first factor is a constant, so it comes out of the expectation:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} \mathopen{}\left({{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right)\mathclose{}\right]\mathclose{}}
-> &= 2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} {\mathbb{E}\mathopen{}\left[{{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right]\mathclose{}}
+> {\mathbb{E}\mathopen{}\left[2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} \mathopen{}\left({{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right)\mathclose{}\right]\mathclose{}}
+> &= 2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} {\mathbb{E}\mathopen{}\left[{{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right]\mathclose{}}
 > && \text{(constant factors)} \\
-> &= 2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} \mathopen{}\left({\mathbb{E}\mathopen{}\left[{{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[\hat{y}\right]\mathclose{}}\right)\mathclose{}
+> &= 2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} \mathopen{}\left({\mathbb{E}\mathopen{}\left[{{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[\hat{y}\right]\mathclose{}}\right)\mathclose{}
 > && \text{(linearity)} \\
-> &= 2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} \mathopen{}\left({{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mathbb{E}\mathopen{}\left[\hat{y}\right]\mathclose{}}\right)\mathclose{}
+> &= 2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} \mathopen{}\left({{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mathbb{E}\mathopen{}\left[\hat{y}\right]\mathclose{}}\right)\mathclose{}
 > && \text{(expectation of a constant)} \\
-> &= 2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} \mathopen{}\left({{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{}
+> &= 2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} \mathopen{}\left({{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{}
 > && \text{(definition of the expected prediction)} \\
-> &= 2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} \cdot 0
+> &= 2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} \cdot 0
 > && \text{(} a - a = 0 \text{)} \\
 > &= 0
 > && \text{(a number times zero)}
@@ -1402,8 +1402,8 @@ Last modified: 2026-12-23 20:06:13 (PST)
 > The third term is the expectation of the squared deviation of the prediction from its mean, which is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the prediction:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(\hat{y}- {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(\hat{y}- {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 > && \text{(a number and its negative have the same square)} \\
 > &= {\operatorname{Var}\mathopen{}\left(\hat{y}\right)\mathclose{}}
 > && \text{(definition of variance)}
@@ -1440,29 +1440,29 @@ Last modified: 2026-12-23 20:06:13 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Every [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) below is taken given $X_{*}= x$. By [Theorem 5](#thm-epe-split-noise), the [expected squared prediction error](#def-epe) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [noise](#def-noise) plus the [pMSE](estimation.llms.md#def-mse) of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value), used as an [estimator](estimation.llms.md#def-estimator) of ${\mu\mathopen{}\left(x\right)\mathclose{}}$. That pMSE is the squared [bias](#def-prediction-bias) plus the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). To see this, add and subtract the [expected prediction](#def-average-fit) ${{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}$ inside the square and expand it:
+> *Proof*. Every [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) below is taken given $X_{*}= x$. By [Theorem 5](#thm-epe-split-noise), the [expected squared prediction error](#def-epe) is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the [noise](#def-noise) plus the [pMSE](estimation.llms.md#def-mse) of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value), used as an [estimator](estimation.llms.md#def-estimator) of ${\mu\mathopen{}\left(x\right)\mathclose{}}$. That pMSE is the squared [bias](#def-prediction-bias) plus the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). To see this, add and subtract the [expected prediction](#def-average-fit) ${{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}$ inside the square and expand it:
 >
 > $$\begin{aligned}
 > {\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - \hat{y}\right)\mathclose{}}^{2}
-> &= {\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{}}^{2}
-> + 2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} \mathopen{}\left({{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right)\mathclose{}
-> + {\mathopen{}\left({{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right)\mathclose{}}^{2}.
+> &= {\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{}}^{2}
+> + 2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} \mathopen{}\left({{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right)\mathclose{}
+> + {\mathopen{}\left({{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right)\mathclose{}}^{2}.
 > \end{aligned}$$
 >
-> This choice splits the error about ${{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}$, the center of the prediction’s distribution, so the pieces are the bias and the variance. Take the expectation of the three terms, one at a time:
+> This choice splits the error about ${{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}$, the center of the prediction’s distribution, so the pieces are the bias and the variance. Take the expectation of the three terms, one at a time:
 >
 > $$\begin{aligned}
-> {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}
-> &= {\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{}}^{2}
+> {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> &= {\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{}}^{2}
 > && \text{(a constant is its own expectation)} \\
-> &= {\mathopen{}\left({{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}^{2} = {\mathopen{}\left({\mathbb{B}\mathopen{}\left[\hat{y}\right]\mathclose{}}\right)\mathclose{}}^{2}
-> && \text{(squaring ignores the sign; the bias is ${{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}}$)} \\
-> {\mathbb{E}\mathopen{}\left[2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} \mathopen{}\left({{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right)\mathclose{}\right]\mathclose{}}
-> &= 2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} \mathopen{}\left({{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mathbb{E}\mathopen{}\left[\hat{y}\right]\mathclose{}}\right)\mathclose{}
+> &= {\mathopen{}\left({{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}^{2} = {\mathopen{}\left({\mathbb{B}\mathopen{}\left[\hat{y}\right]\mathclose{}}\right)\mathclose{}}^{2}
+> && \text{(squaring ignores the sign; the bias is ${{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}}$)} \\
+> {\mathbb{E}\mathopen{}\left[2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} \mathopen{}\left({{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right)\mathclose{}\right]\mathclose{}}
+> &= 2 \mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{} \mathopen{}\left({{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mathbb{E}\mathopen{}\left[\hat{y}\right]\mathclose{}}\right)\mathclose{}
 > && \text{(constants come out of the expectation)} \\
 > &= 0
-> && \text{(${{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}$ is the expectation of $\hat{y}$)} \\
-> {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}_{\mathcal{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(${{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}$ is the expectation of $\hat{y}$)} \\
+> {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- \hat{y}\right)\mathclose{}}^{2}\right]\mathclose{}}
 > &= {\mathbb{V}\mathopen{}\left[\hat{y}\right]\mathclose{}}
 > && \text{(definition of the variance)}
 > \end{aligned}$$
