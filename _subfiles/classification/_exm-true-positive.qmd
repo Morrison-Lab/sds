@@ -22,62 +22,50 @@ so the test gives 693 [true positives](#def-true-positive).
 #|   in the dark color for a test that is right.
 #| fig-width: 6
 #| fig-height: 3.6
-outcome_counts <- data.frame(
-  step = 1:4,
-  disease = c("Has COVID-19", "No COVID-19", "Has COVID-19", "No COVID-19"),
-  result = c("Positive", "Positive", "Negative", "Negative"),
-  outcome = c(
-    "true positives", "false positives", "false negatives", "true negatives"
-  ),
-  people = c(693, 93, 7, 9207),
-  verdict = c("Right", "Wrong", "Wrong", "Right")
-)
+outcome_counts <- tibble::tribble(
+  ~step, ~disease,       ~result,    ~verdict, ~cell_text,
+  1,     "Has COVID-19", "Positive", "Right",  "693 true positives",
+  2,     "No COVID-19",  "Positive", "Wrong",  "93 false positives",
+  3,     "Has COVID-19", "Negative", "Wrong",  "7 false negatives",
+  4,     "No COVID-19",  "Negative", "Right",  "9,207 true negatives"
+) |>
+  labelled::set_variable_labels(
+    disease = "True disease status",
+    result = "Test result",
+    verdict = "The test is"
+  )
 
-outcome_layers <- list(
-  ggplot2::aes(
-    x = disease,
-    y = result,
-    fill = verdict,
-    color = verdict,
-    label = paste(format(people, big.mark = ",", trim = TRUE), outcome)
-  ),
+verdicts <- c("Right", "Wrong")
+tile_colors <- c(Right = "#08519c", Wrong = "#fdd0a2")
+text_colors <- c(Right = "white", Wrong = "black")
+
+# The empty grid: four gray cells, which each example fills one at a time.
+outcome_grid <- outcome_counts |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = disease, y = result) +
+  ggplot2::geom_tile(fill = "grey90", color = "white", linewidth = 2) +
+  ggplot2::scale_x_discrete(position = "top") +
+  ggplot2::scale_fill_manual(values = tile_colors, limits = verdicts) +
+  ggplot2::scale_color_manual(values = text_colors, guide = "none") +
+  ggplot2::theme_minimal(base_size = 14) +
+  ggplot2::theme(panel.grid = NULL, legend.position = "bottom")
+
+outcomes_so_far <- outcome_counts |>
+  dplyr::filter(step <= 1)
+
+outcome_grid +
   ggplot2::geom_tile(
-    data = outcome_counts,
-    fill = "grey90",
+    data = outcomes_so_far,
+    mapping = ggplot2::aes(fill = verdict),
     color = "white",
     linewidth = 2,
-    show.legend = FALSE
-  ),
-  ggplot2::geom_tile(color = "white", linewidth = 2, show.legend = TRUE),
-  ggplot2::geom_text(size = 5, show.legend = FALSE),
-  ggplot2::scale_fill_manual(
-    values = c(Right = "#08519c", Wrong = "#fdd0a2"),
-    limits = c("Right", "Wrong")
-  ),
-  ggplot2::scale_color_manual(
-    values = c(Right = "white", Wrong = "black"),
-    guide = "none"
-  ),
-  ggplot2::scale_x_discrete(
-    limits = c("Has COVID-19", "No COVID-19"),
-    position = "top"
-  ),
-  ggplot2::scale_y_discrete(limits = c("Negative", "Positive")),
-  ggplot2::labs(
-    x = "True disease status",
-    y = "Test result",
-    fill = "The test is"
-  ),
-  ggplot2::theme_minimal(base_size = 14),
-  ggplot2::theme(
-    panel.grid = ggplot2::element_blank(),
-    legend.position = "bottom"
+    show.legend = TRUE
+  ) +
+  ggplot2::geom_text(
+    data = outcomes_so_far,
+    mapping = ggplot2::aes(label = cell_text, color = verdict),
+    size = 5
   )
-)
-
-subset(outcome_counts, step <= 1) |>
-  ggplot2::ggplot() +
-  outcome_layers
 ```
 
 :::

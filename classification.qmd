@@ -43,15 +43,15 @@ format:
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/classification/_exm-classification.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/classification/_exr-negative-classification-complement.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include sds/_subfiles/classification/_thm-negative-classification-complement.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/classification/_exm-classification.qmd >}}
 
 {{< slidebreak >}}
 

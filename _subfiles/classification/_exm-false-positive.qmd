@@ -23,9 +23,22 @@ so the test gives 93 [false positives](#def-false-positive).
 #|   positives, in the light color for a test that is wrong.
 #| fig-width: 6
 #| fig-height: 3.6
-subset(outcome_counts, step <= 2) |>
-  ggplot2::ggplot() +
-  outcome_layers
+outcomes_so_far <- outcome_counts |>
+  dplyr::filter(step <= 2)
+
+outcome_grid +
+  ggplot2::geom_tile(
+    data = outcomes_so_far,
+    mapping = ggplot2::aes(fill = verdict),
+    color = "white",
+    linewidth = 2,
+    show.legend = TRUE
+  ) +
+  ggplot2::geom_text(
+    data = outcomes_so_far,
+    mapping = ggplot2::aes(label = cell_text, color = verdict),
+    size = 5
+  )
 ```
 
 :::
