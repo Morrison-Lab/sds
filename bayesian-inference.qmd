@@ -329,6 +329,10 @@ reticulate::py_require(c("numpy", "pandas", "scipy", "matplotlib"))
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/bayesian-inference/_rem-hierarchical-model-structure.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/bayesian-inference/_def-hyperparameter.qmd >}}
 
 {{< slidebreak >}}

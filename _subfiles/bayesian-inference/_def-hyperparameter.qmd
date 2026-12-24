@@ -1,13 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: phi is the vector of hyperparameters, defined in these definitions; no macro prints it -->
 ::: {#def-hyperparameter}
 #### Hyperparameter
 
+<!-- wiktionary-link: allow: the source cited in this definition covers the term -->
+<!-- check-prose-symbols: allow: every symbol is named -->
+
 In a [hierarchical model](#def-hierarchical-model),
-a **hyperparameter** is a [parameter](exploratory-descriptive.qmd#def-population-parameter)
-of the [distribution](@pds:def-distribution) of the group-level parameters $\vparam$,
-that is, a component of $\phi$ in the [density](@pds:def-pdf)
+a **hyperparameter** is one of the [parameters](exploratory-descriptive.qmd#def-population-parameter) $\phi_1, \ldots, \phi_m$
+of the [distribution](@pds:def-distribution) $\p(\vparam \given \vecf{\phi})$ of the group-level parameters $\vparam$:
 
 $$
-\p(\vparam \given \phi).
+\vecf{\phi} = \paren{\phi_1, \ldots, \phi_m}.
 $$ {#eq-hyperparameter}
 
 Source: @wikipedia_hyperparameter.

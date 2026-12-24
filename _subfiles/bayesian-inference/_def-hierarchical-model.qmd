@@ -1,28 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: phi is the vector of hyperparameters, defined in these definitions; no macro prints it -->
 ::: {#def-hierarchical-model}
 #### Hierarchical model (multilevel model)
 
 A **hierarchical model**, also called a **multilevel model**,
 is a model in which the [data](model-validation.qmd#def-data-set) $\vy$ depend on group-level [parameters](exploratory-descriptive.qmd#def-population-parameter) $\vparam$,
 and the group-level parameters are themselves random,
-with a [distribution](@pds:def-distribution) that depends on further unknown parameters $\phi$
+with a [distribution](@pds:def-distribution) that depends on further unknown parameters $\vecf{\phi}$
 [@dobson4e, Chapter 12, p. 281]:
 
 $$
-\p(\vy, \vparam \given \phi)
-= \p(\vy \given \vparam) \, \p(\vparam \given \phi).
+\p(\vy, \vparam \given \vecf{\phi})
+= \p(\vy \given \vparam) \, \p(\vparam \given \vecf{\phi}).
 $$ {#eq-hierarchical-model}
 
 Source: @wikipedia_bayesian_hierarchical_modeling.
-:::
-
-{{< slidebreak >}}
-
-::: {#rem-hierarchical-model-structure}
-#### A hierarchical model is a model structure
-
-A hierarchical model is a model structure,
-not an inference method:
-it can be fit by maximum likelihood or by Bayesian inference.
-Bayesian inference also gives the further unknown parameters a prior
-(a *hyperprior*).
 :::

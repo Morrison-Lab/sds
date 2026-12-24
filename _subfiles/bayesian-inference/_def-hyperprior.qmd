@@ -1,15 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: phi is the vector of hyperparameters, defined in these definitions; no macro prints it -->
 ::: {#def-hyperprior}
 #### Hyperprior
 
+<!-- wiktionary-link: allow: the term is a prior on the hyperparameters, and both are linked here -->
+
 In Bayesian inference for a [hierarchical model](#def-hierarchical-model),
 the **hyperprior** is the [prior distribution](#def-prior)
-of the [hyperparameters](#def-hyperparameter) $\phi$,
-with [density](@pds:def-pdf) $\p(\phi)$.
-It is the last factor of the joint density of the data $\vy$,
-the group-level parameters $\vparam$, and the hyperparameters:
+of the [hyperparameters](#def-hyperparameter) $\vecf{\phi}$,
+with [density](@pds:def-pdf) $\p(\vecf{\phi})$.
+It is the last factor of the [joint density](@pds:def-joint-density-mass) of the [data](model-validation.qmd#def-data-set) $\vy$,
+the group-level [parameters](exploratory-descriptive.qmd#def-population-parameter) $\vparam$, and the hyperparameters:
 
 $$
-\p(\vy, \vparam, \phi)
-= \p(\vy \given \vparam) \, \p(\vparam \given \phi) \, \p(\phi).
+\p(\vy, \vparam, \vecf{\phi})
+= \p(\vy \given \vparam) \, \p(\vparam \given \vecf{\phi}) \, \p(\vecf{\phi}).
 $$ {#eq-hyperprior}
 :::
