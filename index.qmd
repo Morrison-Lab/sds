@@ -123,7 +123,7 @@ UCLA's biostatistics department posts the materials of several graduate courses 
 - [Biostat 216, *Mathematical Methods for Biostatistics*](https://ucla-biostat-216.github.io/2024fall/syllabus/syllabus.html)
   (Hua Zhou, Fall 2024):
   linear algebra and multivariate calculus, with applications such as optimization and clustering.
-- [Biostat 218, *Observational Health Data Science and Informatics*](https://ucla-biostat-218.github.io/syllabus/syllabus.html)
+- [Biostat 218, *Observational Health Data Science and Informatics*](https://ucla-biostat-218.github.io/syllabus/syllabus.html) <!-- check-serial-comma: allow -->
   (Marc Suchard):
   studies of patients that use insurance claims and electronic health records.
 - [Biostat M257, *Statistical Computing*](https://ucla-biostat-257.github.io/2026spring/syllabus/syllabus.html)
