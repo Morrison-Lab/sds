@@ -1,0 +1,16 @@
+:::{#thm-residual-noise}
+#### A residual is the noise minus the estimation error of the fitted value
+
+Let [observation](exploratory-descriptive.qmd#def-observation) $i$ have [outcome](@pds:def-outcome) $\outvar_\iobs$ with [expected value](@pds:def-expectation) $\mean_\iobs$,
+and let the [fitted value](@lds:def-fitted-value) $\fitted_\iobs$ be an [estimate](#def-estimate) of $\mean_\iobs$.
+Then the [residual](@lds:def-residual) equals the [noise](@pds:rem-conditional-marginal-noise) minus the [estimation error](#def-estimation-error) of the fitted value:
+
+$$\resid_\iobs = \noise_\iobs - \erf{\fitted_\iobs}$$ {#eq-residual-noise}
+
+:::
+
+::: proof
+
+This is the solution to @exr-residual-noise.
+
+:::

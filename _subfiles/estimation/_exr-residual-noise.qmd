@@ -1,0 +1,8 @@
+:::{#exr-residual-noise}
+#### The residual in terms of the noise
+
+Derive an expression for the [residual](@lds:def-residual) $\resid_\iobs$ of [observation](exploratory-descriptive.qmd#def-observation) $i$
+in terms of its [noise](@pds:rem-conditional-marginal-noise) $\noise_\iobs$
+and the [estimation error](#def-estimation-error) $\erf{\fitted_\iobs}$ of its [fitted value](@lds:def-fitted-value).
+
+:::

@@ -1,0 +1,8 @@
+:::{#rem-error-names}
+#### "Error" alone is ambiguous
+
+Many texts call the [noise](@pds:rem-conditional-marginal-noise) the "error", the "statistical error" or the "disturbance" [@wikipedia_errors_and_residuals],
+but the "mean squared error" of a [regression](correlation-regression.qmd#def-linear-regression) is computed from the [residuals](@lds:def-residual),
+so these notes say which error they mean, such as [estimation error](#def-estimation-error) or [prediction error](@pds:def-prediction-error).
+
+:::

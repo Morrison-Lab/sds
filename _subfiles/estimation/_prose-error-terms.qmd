@@ -1,0 +1,4 @@
+An [estimation error](#def-estimation-error), a residual and a prediction error are each a [deviation](@pds:def-deviation):
+the difference between a value and a reference value.
+@tbl-error-terms compares them for one [observation](exploratory-descriptive.qmd#def-observation) $i$,
+with [outcome](@pds:def-outcome) $\outvar_\iobs$, [expected value](@pds:def-expectation) $\mean_\iobs$, and [fitted value](@lds:def-fitted-value) $\fitted_\iobs$.

@@ -1,0 +1,22 @@
+::: {#exm-residual-noise}
+#### Residuals and noise of three heights
+
+Three students from the school in @exm-estimation-error, whose population mean height is $\mean = 172$ cm,
+are $170$, $176$ and $179$ cm tall.
+The [fitted value](@lds:def-fitted-value) of each height is the [sample mean](exploratory-descriptive.qmd#def-sample-mean), $175$ cm,
+so each fitted value has the same [estimation error](#def-estimation-error), $175 - 172 = 3$ cm.
+
+| Height | [Noise](@pds:rem-conditional-marginal-noise) | [Residual](@lds:def-residual) | Noise minus estimation error |
+|-----------:|---------------:|---------------:|---------------:|
+| $170$ | $170 - 172 = -2$ | $170 - 175 = -5$ | $-2 - 3 = -5$ |
+| $176$ | $176 - 172 = 4$ | $176 - 175 = 1$ | $4 - 3 = 1$ |
+| $179$ | $179 - 172 = 7$ | $179 - 175 = 4$ | $7 - 3 = 4$ |
+
+The last two columns agree, as @thm-residual-noise says.
+The residuals add up to $0$, as [deviations from a sample mean always do](correlation-regression.qmd#lem-sum-deviations-zero),
+but the noise terms add up to $9$.
+@fig-residual-noise draws both sets of [deviations](@pds:def-deviation).
+
+{{< include /sds/_subfiles/estimation/_fig-residual-noise.qmd >}}
+
+:::

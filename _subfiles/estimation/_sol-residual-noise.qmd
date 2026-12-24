@@ -1,0 +1,23 @@
+:::{#sol-residual-noise}
+
+$$
+\ba
+\resid_\iobs
+&= \outvar_\iobs - \fitted_\iobs
+&& \text{(definition of the residual)}
+\\
+&= \outvar_\iobs - \mean_\iobs + \mean_\iobs - \fitted_\iobs
+&& \text{(subtract and add } \mean_\iobs \text{)}
+\\
+&= \paren{\outvar_\iobs - \mean_\iobs} - \paren{\fitted_\iobs - \mean_\iobs}
+&& \text{(group the terms)}
+\\
+&= \noise_\iobs - \paren{\fitted_\iobs - \mean_\iobs}
+&& \text{(definition of the noise)}
+\\
+&= \noise_\iobs - \erf{\fitted_\iobs}
+&& \text{(definition of the estimation error)}
+\ea
+$$ {#eq-residual-noise-steps}
+
+:::
