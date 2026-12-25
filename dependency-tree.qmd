@@ -1,7 +1,5 @@
 ---
 title: "Dependency Tree"
-# publish.yml renders the site once for each format; build this page in html only.
-html-only: true
 format:
   html: default
 ---
