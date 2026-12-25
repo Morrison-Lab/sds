@@ -7,7 +7,7 @@ used in the population of @exm-prevalence,
 
 $$
 \ba
-\text{PPV}
+\PPV
 &= \frac{1}{1 + \frac{1 - 0.99}{0.99} \cd \frac{1 - 0.07}{0.07}}
 && \text{(PPV in terms of the two ratios, with the given values)} \\
 &= \frac{1}{1 + \frac{0.01}{0.99} \cd \frac{0.93}{0.07}}
@@ -34,7 +34,7 @@ and the PPV would fall to
 
 $$
 \ba
-\text{PPV}
+\PPV
 &= \frac{1}{1 + \frac{0.01}{0.99} \cd 999}
 && \text{(PPV in terms of the two ratios, with the new prevalence)} \\
 &\approx \frac{1}{1 + 0.0101 \cd 999}
@@ -49,5 +49,68 @@ $$
 $$ {#eq-ppv-sens-spec-prev-exm-2}
 
 so about 9 in 10 positive results would be [false positives](#def-false-positive).
+
+@fig-ppv-prevalence shows the PPV of this test at every prevalence,
+with the two prevalences above marked.
+
+```{r}
+#| label: fig-ppv-prevalence
+#| fig-cap: >
+#|   PPV of a test with 99% sensitivity and 99% specificity,
+#|   against the prevalence of the disease, on a log scale,
+#|   with the prevalences 7% and 0.1% marked
+#| fig-alt: >
+#|   An S-shaped curve on a logarithmic prevalence axis from 0.0001 to 1.
+#|   The PPV is near 0 at prevalence 0.0001,
+#|   about 0.09 at the marked prevalence 0.001,
+#|   about 0.88 at the marked prevalence 0.07,
+#|   and approaches 1 as the prevalence approaches 1.
+#| code-fold: true
+
+# false positive rate over sensitivity, at 99% sensitivity and specificity
+test_ratio <- 0.01 / 0.99
+
+log10_prevalences <- seq(-4, 0, length.out = 400)
+
+ppv_curve <-
+  tibble::tibble(log10_prevalence = log10_prevalences) |>
+  dplyr::mutate(
+    prevalence = 10^log10_prevalence,
+    odds_against = (1 - prevalence) / prevalence,
+    ppv = 1 / (1 + test_ratio * odds_against)
+  ) |>
+  dplyr::select(
+    `prevalence of the disease` = prevalence,
+    `positive predictive value` = ppv
+  )
+
+ppv_marks <-
+  dplyr::tribble(
+    ~prevalence,
+    0.07,
+    0.001
+  ) |>
+  dplyr::mutate(
+    odds_against = (1 - prevalence) / prevalence,
+    ppv = 1 / (1 + test_ratio * odds_against)
+  ) |>
+  dplyr::select(
+    `prevalence of the disease` = prevalence,
+    `positive predictive value` = ppv
+  )
+
+ppv_plot <-
+  ppv_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `prevalence of the disease`,
+    y = `positive predictive value`
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(data = ppv_marks, size = 3) +
+  ggplot2::scale_x_log10()
+
+ppv_plot
+```
 
 :::

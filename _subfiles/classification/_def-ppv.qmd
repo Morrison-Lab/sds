@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: D is the event that the person tested has the disease, as on the rest of this page -->
 :::{#def-ppv}
 #### Positive predictive value (PPV)
 
@@ -5,7 +6,7 @@ The **positive predictive value** of a [diagnostic test](#def-diagnostic-test) i
 that the person tested has the disease ($D$),
 given that the test is [positive](#def-positive-classification) ($\posclass$):
 
-$$\text{PPV} \eqdef \Pr(D \mid \posclass)$$ {#eq-ppv}
+$$\PPV \eqdef \condPr{D}{\posclass}$$ {#eq-ppv}
 
 Source: @wikipedia_positive_and_negative_predictive_values.
 :::

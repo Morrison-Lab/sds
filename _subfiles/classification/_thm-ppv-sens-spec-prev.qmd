@@ -1,9 +1,9 @@
 :::{#thm-ppv-sens-spec-prev}
 #### PPV in terms of sensitivity, specificity, and prevalence
 
-The positive predictive value of a diagnostic test with positive sensitivity,
-used in a population with positive prevalence,
-depends on its sensitivity, its specificity, and the prevalence of the disease
+The [positive predictive value](#def-ppv) of a [diagnostic test](#def-diagnostic-test) with positive [sensitivity](#def-sensitivity),
+used in a population with positive [prevalence](#def-prevalence),
+depends on its sensitivity, its [specificity](#def-specificity), and the prevalence of the disease
 only through two ratios:
 
 - the ratio of the false positive rate to the sensitivity;
@@ -12,8 +12,8 @@ only through two ratios:
 Specifically:
 
 $$
-\text{PPV} =
-\frac{1}{1 + \frac{1 - \text{spec}}{\text{sens}} \cd \frac{1 - \prev}{\prev}}
+\PPV =
+\frac{1}{1 + \frac{1 - \spec}{\sens} \cd \frac{1 - \prev}{\prev}}
 $$ {#eq-ppv-sens-spec-prev}
 
 :::

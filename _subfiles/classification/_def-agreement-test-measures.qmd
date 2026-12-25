@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: a, b, c and d are the four cells of the agreement table of @def-agreement-table -->
 :::{#def-agreement-test-measures}
 #### Test measures estimated from an agreement table
 
@@ -19,9 +20,9 @@ $$
 \\
 \Est{\text{specificity}} &\eqdef \frac{d}{b + d},
 \\
-\Est{\text{PPV}} &\eqdef \frac{a}{a + b},
+\Est{\PPV} &\eqdef \frac{a}{a + b},
 \\
-\Est{\text{NPV}} &\eqdef \frac{d}{c + d}.
+\Est{\NPV} &\eqdef \frac{d}{c + d}.
 \ea
 $$ {#eq-agreement-test-measures}
 
