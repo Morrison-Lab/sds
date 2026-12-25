@@ -23,6 +23,7 @@ The [density](@pds:def-pdf) of $T_j$ takes equal values at $-u$ and $u$ for ever
 so $T_j < -\Qf{0.975}$ also has probability $0.025$,
 and $T_j \in \sb{-\Qf{0.975}, \Qf{0.975}}$ has probability $0.95$.
 Because $\ese{\ecoef{j}} > 0$,
-$T_j \in \sb{-\Qf{0.975}, \Qf{0.975}}$ exactly when $\ecoef{j} - \coef{j}$ is within $\Qf{0.975} \, \ese{\ecoef{j}}$ of $0$,
+$T_j \in \sb{-\Qf{0.975}, \Qf{0.975}}$
+exactly when $\ecoef{j} - \coef{j}$ is within $\Qf{0.975} \, \ese{\ecoef{j}}$ of $0$,
 which is exactly when $\coef{j}$ is between $\ecoef{j} - \Qf{0.975} \, \ese{\ecoef{j}}$ and $\ecoef{j} + \Qf{0.975} \, \ese{\ecoef{j}}$.
 :::
