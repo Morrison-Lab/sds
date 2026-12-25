@@ -2,7 +2,7 @@
 :::{#thm-neg-agreement-harmonic}
 #### Negative agreement is a harmonic mean
 
-For an agreement table whose count of negatives from both the agent and the reference is positive, $d > 0$,
+For an [agreement table](#def-agreement-table) whose count of negatives from both the agent and the reference is positive, $d > 0$,
 the negative agreement (@def-negative-agreement)
 is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean)
 of the estimated negative predictive value and specificity
