@@ -24,13 +24,13 @@ with the [probability](https://morrison-lab.github.io/pds/probability-basics.htm
 $$
 \ba
 \PPV
-&\eqdef \Pr(D \mid \posclass)
+&\eqdef \condPr{D}{\posclass}
 && \text{(definition of PPV)} \\
-&= \frac{\Pr(\posclass \mid D) \cd \Pr(D)}{\Pr(\posclass)}
+&= \frac{\condPr{\posclass}{D} \cd \Prf{D}}{\Prf{\posclass}}
 && \text{(Bayes' theorem)} \\
-&= \frac{\sens \cd \Pr(D)}{\Pr(\posclass)}
+&= \frac{\sens \cd \Prf{D}}{\Prf{\posclass}}
 && \text{(definition of sensitivity)} \\
-&= \frac{\sens \cd \prev}{\Pr(\posclass)}
+&= \frac{\sens \cd \prev}{\Prf{\posclass}}
 && \text{(definition of prevalence)} \\
 &= \frac{\sens \cd \prev}{\sens \cd \prev + \devof{1}{\spec} \cd \devof{1}{\prev}}
 && \text{(probability of a positive test)}
