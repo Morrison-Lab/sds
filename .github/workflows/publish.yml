@@ -39,8 +39,8 @@ jobs:
       apt-packages: 'jags'
       # One Quarto process for each format. One process for all four ran out
       # of its 12 GB heap (sds#779).
-      # Keep html last: the last pass writes sitemap.xml and llms.txt, and any
-      # other format writes them with no pages listed.
+      # Keep html last: each pass rewrites sitemap.xml and llms.txt from its own
+      # output, so after a pdf or docx pass neither file lists a page.
       formats: 'pdf docx revealjs html'
       timezone: America/Los_Angeles
       freeze-cache: true
