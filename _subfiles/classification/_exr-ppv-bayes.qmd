@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: D is the event that the person tested has the disease, as on the rest of this page -->
 :::{#exr-ppv-bayes}
 #### PPV from Bayes' theorem
 
@@ -31,7 +32,7 @@ $$
 && \text{(definition of sensitivity)} \\
 &= \frac{\sens \cd \prev}{\Pr(\posclass)}
 && \text{(definition of prevalence)} \\
-&= \frac{\sens \cd \prev}{\sens \cd \prev + \paren{1 - \spec} \cd \paren{1 - \prev}}
+&= \frac{\sens \cd \prev}{\sens \cd \prev + \devof{1}{\spec} \cd \devof{1}{\prev}}
 && \text{(probability of a positive test)}
 \ea
 $$ {#eq-ppv-bayes-exr}

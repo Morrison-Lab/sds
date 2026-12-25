@@ -1,7 +1,8 @@
+<!-- check-literal-math-letters: ignore-file: a, b, c and d are the four cells of the agreement table of @def-agreement-table, H is the harmonic mean and p_pos the positive agreement -->
 :::{#thm-pos-agreement-harmonic}
 #### Positive agreement is a harmonic mean
 
-For an agreement table with $a > 0$,
+For an agreement table whose count of positives from both the agent and the reference is positive, $a > 0$,
 the positive agreement (@def-positive-agreement)
 is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean)
 of the estimated positive predictive value and sensitivity

@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: a, b, c and d are the four cells of the agreement table of @def-agreement-table, H is the harmonic mean and p_neg the negative agreement -->
 :::{#exr-neg-agreement-harmonic}
 #### Negative agreement from NPV and specificity
 

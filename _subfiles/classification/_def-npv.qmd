@@ -1,3 +1,4 @@
+<!-- check-literal-math-letters: ignore-file: D is the event that the person tested has the disease, as on the rest of this page -->
 :::{#def-npv}
 #### Negative predictive value (NPV)
 
@@ -5,7 +6,7 @@ The **negative predictive value** of a [diagnostic test](#def-diagnostic-test) i
 that the person tested does not have the disease ($\neg D$),
 given that the test is [negative](#def-negative-classification) ($\negclass$):
 
-$$\NPV \eqdef \Pr(\neg D \mid \negclass)$$ {#eq-npv}
+$$\NPV \eqdef \condPr{\neg D}{\negclass}$$ {#eq-npv}
 
 Source: @wikipedia_positive_and_negative_predictive_values.
 :::

@@ -1,7 +1,7 @@
 :::{#thm-prob-positive}
 #### Probability of a positive test
 
-Let $\sens$ be the [sensitivity](#def-sensitivity) of a diagnostic test,
+Let $\sens$ be the [sensitivity](#def-sensitivity) of a [diagnostic test](#def-diagnostic-test),
 $\spec$ its [specificity](#def-specificity),
 and $\prev$ the [prevalence](#def-prevalence) of the disease.
 Then the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\Pr(\posclass)$ that the test is [positive](#def-positive-classification) is:
@@ -9,7 +9,7 @@ Then the [probability](https://morrison-lab.github.io/pds/probability-basics.htm
 $$
 \Pr(\posclass) =
 \sens \cd \prev
-+ \paren{1 - \spec} \cd \paren{1 - \prev}
++ \devof{1}{\spec} \cd \devof{1}{\prev}
 $$ {#eq-prob-positive}
 
 :::

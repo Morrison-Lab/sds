@@ -1,9 +1,10 @@
+<!-- check-literal-math-letters: ignore-file: a and b are names the solution gives to the two terms of the denominator -->
 :::{#exr-ppv-ratio-form}
 #### PPV in terms of two ratios
 
 Rewrite the expression for the positive predictive value from @thm-ppv-bayes
 so that the sensitivity, specificity, and prevalence appear only through
-the ratio $\frac{1 - \spec}{\sens}$
+the [ratio](@mds:def-ratio) $\frac{1 - \spec}{\sens}$
 of the false positive rate to the sensitivity
 and the ratio $\frac{1 - \prev}{\prev}$
 of non-diseased to diseased people in the population.
@@ -14,7 +15,7 @@ of non-diseased to diseased people in the population.
 :::{#sol-ppv-ratio-form}
 
 Write $a \eqdef \sens \cd \prev$
-and $b \eqdef \paren{1 - \spec} \cd \paren{1 - \prev}$,
+and $b \eqdef \devof{1}{\spec} \cd \devof{1}{\prev}$,
 so that @thm-ppv-bayes reads $\PPV = \frac{a}{a + b}$,
 with $a > 0$ whenever the sensitivity and prevalence are positive.
 Then:
@@ -30,7 +31,7 @@ $$
 && \text{(distribute the division over the sum in the numerator)} \\
 &= \frac{1}{1 + \frac{b}{a}}
 && \text{(} \tfrac{a}{a} = 1 \text{)} \\
-&= \frac{1}{1 + \frac{\paren{1 - \spec} \cd \paren{1 - \prev}}{\sens \cd \prev}}
+&= \frac{1}{1 + \frac{\devof{1}{\spec} \cd \devof{1}{\prev}}{\sens \cd \prev}}
 && \text{(substitute the definitions of } a \text{ and } b \text{)} \\
 &= \frac{1}{1 + \frac{1 - \spec}{\sens} \cd \frac{1 - \prev}{\prev}}
 && \text{(a quotient of products is the product of the quotients)}
