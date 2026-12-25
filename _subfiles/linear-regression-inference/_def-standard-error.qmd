@@ -1,15 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
 ::: {#def-standard-error}
 
 #### Standard error of a coefficient
 
 <!-- local-definition-ok: the standard error of one least squares coefficient, the regression case of the general standard error of an estimator in estimation.qmd -->
 
-The **[standard error](estimation.qmd#def-SE)** of $\hcoef{j}$ is its standard deviation over repeated samples,
+The **[standard error](estimation.qmd#def-SE)** of the [least squares](correlation-regression.qmd#def-ols) [estimate](estimation.qmd#def-estimate) $\hcoef{j}$
+is its [standard deviation](@pds:def-sd) over repeated [samples](exploratory-descriptive.qmd#def-sample):
 
 $$
-\SE{\hcoef{j}} = \sigma \sqrt{\sb{(\stprod{\design})^{-1}}_{jj}},
-$$
-
-by @thm-coef-covariance.
+\SE{\hcoef{j}} \eqdef \SD{\hcoef{j}}.
+$$ {#eq-coef-standard-error}
 
 :::

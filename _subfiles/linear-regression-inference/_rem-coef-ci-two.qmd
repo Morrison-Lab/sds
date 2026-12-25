@@ -1,0 +1,11 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
+::: {#rem-coef-ci-two}
+
+#### With many observations, the interval is about two standard errors on each side
+
+For large $n$, the [quantile](@pds:def-quantile-function) $t_{n - p^*}(0.975)$ is close to $1.96$,
+so @james2023introduction [Section 3.1.2, p. 75] writes the [confidence interval](#def-coef-ci) as
+$\hcoef{j} \pm 2 \, \hse{\hcoef{j}}$.
+
+:::

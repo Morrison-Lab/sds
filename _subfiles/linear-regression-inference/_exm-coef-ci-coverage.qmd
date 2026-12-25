@@ -1,28 +1,88 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
 ::: {#exm-coef-ci-coverage}
 
 #### Coverage of the coefficient interval in simulation
 
-<!-- no-figure: the example's result is one coverage proportion, printed by the chunk -->
-
-Simulate $5000$ [data sets](model-validation.qmd#def-data-set) of $n = 30$ [points](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-real-coordinate-space) from $y = 1 + 2x + \noise$ with $\noise \sim \ndist{0, 1}$.
-For each, build the $95\%$ interval for the slope of @def-coef-ci and check whether it contains the true slope $2$.
+Simulate $5000$ [data sets](model-validation.qmd#def-data-set) of $30$ [observations](exploratory-descriptive.qmd#def-observation) from the model $y = 1 + 2x + \noise$. <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
+Draw each $x$ uniformly between $0$ and $1$,
+and draw each [noise](model-validation.qmd#def-noise) term $\noise$ from $\ndist{0, 1}$. <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
+For each of them, compute the [confidence interval](inference.qmd#def-confidence-interval) of @thm-coef-ci-coverage for the [slope](correlation-regression.qmd#def-slr-slope)
+and check whether it contains the true slope, $2$:
 
 ```{r}
 #| label: exm-coef-ci-coverage-chunk
+#| code-fold: show
+n_datasets <- 5000
+n_points <- 30
+n_draws <- n_datasets * n_points
+t_quantile <- qt(0.975, df = n_points - 2)
 # with_seed() restores the random seed afterwards,
 # so this example does not change later random output.
-ci_covered <- 5000 |>
-  replicate(expr = {
-    x <- runif(30)
-    y <- 1 + 2 * x + rnorm(30)
-    fit <- lm(y ~ x)
-    ci <- confint(fit, "x")
-    ci[1] <= 2 && 2 <= ci[2]
-  }) |>
+coverage_draws <- tidyr::expand_grid(
+  dataset = 1:n_datasets,
+  point = 1:n_points
+) |>
+  dplyr::mutate(x = runif(n_draws), y = 1 + 2 * x + rnorm(n_draws)) |>
   withr::with_seed(seed = 571)
+# Fit every line at once, from the sums of squares and products.
+coverage_intervals <- coverage_draws |>
+  dplyr::mutate(
+    .by = dataset,
+    x_centered = x - mean(x),
+    y_centered = y - mean(y)
+  ) |>
+  dplyr::summarize(
+    .by = dataset,
+    s_xx = sum(x_centered^2),
+    s_xy = sum(x_centered * y_centered),
+    s_yy = sum(y_centered^2)
+  ) |>
+  dplyr::mutate(
+    slope = s_xy / s_xx,
+    rss = s_yy - slope * s_xy,
+    se = sqrt(rss / (n_points - 2) / s_xx),
+    lower = slope - t_quantile * se,
+    upper = slope + t_quantile * se,
+    covers = lower <= 2 & upper >= 2
+  )
+ci_covered <- coverage_intervals$covers
 mean(ci_covered)
 ```
 
-The intervals contain the true slope in `r round(100 * mean(ci_covered), 1)`% of the data sets, close to the stated $95\%$.
+The [intervals](inference.qmd#def-confidence-interval) contain the true slope in `r round(100 * mean(ci_covered), 1)`% of the simulations, close to $95\%$.
+@fig-coef-ci-coverage draws the first $100$ of them.
+
+```{r}
+#| label: fig-coef-ci-coverage
+#| fig-cap: >-
+#|   The 95% intervals for the slope from the first 100 simulated data sets.
+#|   The vertical line marks the true slope, 2.
+#| fig-alt: >-
+#|   One hundred horizontal intervals, stacked by data set, around a vertical
+#|   line at the true slope of 2. Most intervals cross the line. The few that
+#|   miss it are drawn thicker, in a second color.
+coverage_first <- coverage_intervals |>
+  dplyr::filter(dataset <= 100) |>
+  dplyr::mutate(covers = dplyr::if_else(covers, "yes", "no")) |>
+  labelled::set_variable_labels(
+    dataset = "Simulated data set",
+    slope = "Slope",
+    covers = "Contains the true slope"
+  )
+cover_colours <- c(no = "#D55E00", yes = "#0072B2")
+cover_widths <- c(no = 1.2, yes = 0.4)
+coverage_first |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = slope, y = dataset, colour = covers) +
+  ggplot2::geom_vline(xintercept = 2) +
+  ggplot2::geom_linerange(
+    ggplot2::aes(xmin = lower, xmax = upper, linewidth = covers)
+  ) +
+  ggplot2::geom_point(size = 0.6) +
+  ggplot2::scale_colour_manual(values = cover_colours) +
+  ggplot2::scale_linewidth_manual(values = cover_widths) +
+  ggplot2::theme(legend.position = "bottom")
+```
 
 :::

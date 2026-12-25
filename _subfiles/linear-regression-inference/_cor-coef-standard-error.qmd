@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
+::: {#cor-coef-standard-error}
+
+#### The standard error of a coefficient is the noise level times a function of the design matrix
+
+Under the assumptions of @thm-coef-covariance,
+the [standard error](#def-standard-error) of $\hcoef{j}$ is
+
+$$
+\SE{\hcoef{j}} = \sigma \sqrt{\sb{(\stprod{\design})^{-1}}_{jj}}.
+$$ {#eq-coef-standard-error-formula}
+
+:::
+
+::: proof
+By @thm-coef-covariance,
+the [variance](@pds:def-variance) of $\hcoef{j}$ is $\sigma^2 \sb{(\stprod{\design})^{-1}}_{jj}$.
+Its [standard deviation](@pds:def-sd) is the [square root](@mds:def-square-root) of that variance.
+:::

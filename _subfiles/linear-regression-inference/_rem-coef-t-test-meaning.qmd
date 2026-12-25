@@ -1,0 +1,11 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
+::: {#rem-coef-t-test-meaning}
+
+#### The null hypothesis is about a feature given the others
+
+Under $H_0: \coef{j} = 0$,
+[feature](model-validation.qmd#def-feature) $j$ adds nothing to the [model](correlation-regression.qmd#def-linear-regression) that already contains the other features. <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
+The [$t$-statistic](#def-coef-t-test) therefore depends on which other features the model has.
+
+:::

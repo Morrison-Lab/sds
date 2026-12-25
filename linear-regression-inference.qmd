@@ -98,6 +98,14 @@ Each section of this page follows [@james2023introduction, Chapter 3].
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/linear-regression-inference/_exm-standard-error-spread.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_cor-coef-standard-error.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/linear-regression-inference/_exm-standard-error.qmd >}}
 
 {{< slidebreak >}}
@@ -110,6 +118,10 @@ Each section of this page follows [@james2023introduction, Chapter 3].
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/linear-regression-inference/_rem-estimated-standard-error.qmd >}}
+
+{{< slidebreak >}}
+
 ## The $t$ distribution of a coefficient
 
 <!-- heading shares the slide; do not re-flag -->
@@ -119,6 +131,10 @@ Each section of this page follows [@james2023introduction, Chapter 3].
 {{< slidebreak >}}
 
 {{< include sds/_subfiles/linear-regression-inference/_exm-coef-t-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_rem-coef-t-distribution-proof.qmd >}}
 
 {{< slidebreak >}}
 
@@ -150,6 +166,10 @@ Each section of this page follows [@james2023introduction, Chapter 3].
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/linear-regression-inference/_rem-coef-ci-two.qmd >}}
+
+{{< slidebreak >}}
+
 ## Testing whether a coefficient is zero
 
 <!-- heading shares the slide; do not re-flag -->
@@ -158,7 +178,23 @@ Each section of this page follows [@james2023introduction, Chapter 3].
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/linear-regression-inference/_exm-coef-t-statistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_rem-coef-t-test-meaning.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_thm-coef-t-test-p-value.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/linear-regression-inference/_exm-coef-t-test.qmd >}}
+
+{{< slidebreak >}}
+
+# Tests of several coefficients {#sec-several-coefficients}
 
 {{< slidebreak >}}
 
@@ -190,6 +226,18 @@ Each section of this page follows [@james2023introduction, Chapter 3].
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/linear-regression-inference/_rem-f-statistic-near-one.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_thm-f-statistic-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-f-test.qmd >}}
+
+{{< slidebreak >}}
+
 ## Testing a group of features
 
 <!-- heading shares the slide; do not re-flag -->
@@ -206,7 +254,11 @@ Each section of this page follows [@james2023introduction, Chapter 3].
 
 {{< slidebreak >}}
 
-## Confidence and prediction intervals
+# Confidence and prediction intervals {#confidence-and-prediction-intervals}
+
+{{< slidebreak >}}
+
+## Sources of uncertainty in a prediction
 
 <!-- heading shares the slide; do not re-flag -->
 
@@ -233,6 +285,10 @@ Each section of this page follows [@james2023introduction, Chapter 3].
 {{< include sds/_subfiles/linear-regression-inference/_sol-prediction-uncertainty-part3.qmd >}}
 
 {{< slidebreak >}}
+
+## The variance of a prediction
+
+<!-- heading shares the slide; do not re-flag -->
 
 {{< include sds/_subfiles/linear-regression-inference/_exr-prediction-variance.qmd >}}
 
@@ -266,6 +322,10 @@ Each section of this page follows [@james2023introduction, Chapter 3].
 
 {{< slidebreak >}}
 
+## Intervals for the mean response and for a new response
+
+<!-- heading shares the slide; do not re-flag -->
+
 {{< include sds/_subfiles/linear-regression-inference/_def-mean-confidence-interval.qmd >}}
 
 {{< slidebreak >}}
@@ -279,6 +339,10 @@ Each section of this page follows [@james2023introduction, Chapter 3].
 {{< slidebreak >}}
 
 {{< include sds/_subfiles/linear-regression-inference/_exm-prediction-interval.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_thm-prediction-interval-coverage.qmd >}}
 
 {{< slidebreak >}}
 

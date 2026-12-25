@@ -1,22 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
 ::: {#sol-coef-ci}
 
-Write $c = t_{n-p^*}(0.975)$ for the $97.5$th percentile of $t_{n-p^*}$.
-By @thm-coef-t-distribution, $T_j \sim t_{n-p^*}$,
-and the $t$ distribution is symmetric about $0$, so
+Let $c = t_{n-p^*}(0.975)$ be the $0.975$ [quantile](@pds:def-quantile-function) of the [$t$ distribution](inference.qmd#def-t-dist) with $n - p^*$ degrees of freedom. <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+By @thm-coef-t-distribution, $T_j$ has that distribution, whose [density](@pds:def-pdf) takes equal values at $-u$ and $u$,
+so $T_j$ is below $-c$ with [probability](@pds:def-probability) $0.025$ and above $c$ with probability $0.025$: <!-- hybrid-ok: the display is the derivation the sentence introduces -->
 
 $$
 \begin{aligned}
 0.95
-&= \Pf{-c \le T_j \le c}
-&& \text{(definition of } c \text{; symmetry)} \\
-&= \Pf{-c \le \frac{\hcoef{j} - \coef{j}}{\hse{\hcoef{j}}} \le c}
+&= \Pf{T_j \in \sb{-c, c}}
+&& \text{(} 0.025 \text{ lies on each side)} \\
+&= \Pf{\frac{\hcoef{j} - \coef{j}}{\hse{\hcoef{j}}} \in \sb{-c, c}}
 && \text{(definition of } T_j \text{)} \\
-&= \Pf{-c \, \hse{\hcoef{j}} \le \hcoef{j} - \coef{j} \le c \, \hse{\hcoef{j}}}
+&= \Pf{\hcoef{j} - \coef{j} \in \sb{-c \, \hse{\hcoef{j}}, c \, \hse{\hcoef{j}}}}
 && \text{(multiply by } \hse{\hcoef{j}} > 0 \text{)} \\
-&= \Pf{\hcoef{j} - c \, \hse{\hcoef{j}} \le \coef{j} \le \hcoef{j} + c \, \hse{\hcoef{j}}}
+&= \Pf{\coef{j} \in \sb{\hcoef{j} - c \, \hse{\hcoef{j}}, \hcoef{j} + c \, \hse{\hcoef{j}}}}
 && \text{(rearrange for } \coef{j} \text{)}
 \end{aligned}
-$$
+$$ {#eq-coef-ci-steps}
 
 So the interval $\hcoef{j} \pm c \, \hse{\hcoef{j}}$ contains $\coef{j}$ with probability $0.95$.
 The interval is random, and $\coef{j}$ is fixed.

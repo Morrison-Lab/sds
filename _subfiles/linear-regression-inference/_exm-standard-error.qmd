@@ -2,8 +2,10 @@
 
 #### Standard errors when $\sigma$ is known
 
+<!-- no-figure: the example computes one number for each of two coefficients, so there is nothing to plot -->
+
 In the simulation of @exm-coef-covariance, the noise level $\sigma$ is known,
-so we can compute the standard errors of @def-standard-error exactly:
+so we can compute the [standard errors](#def-standard-error) of @cor-coef-standard-error exactly:
 
 ::: {.panel-tabset}
 

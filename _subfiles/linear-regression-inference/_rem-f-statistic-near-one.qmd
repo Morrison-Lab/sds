@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
+::: {#rem-f-statistic-near-one}
+
+#### The $F$-statistic compares two estimates of the noise variance
+
+Work under the assumptions of @thm-coef-covariance.
+The [$F$-statistic](#def-f-statistic) divides the drop in the [residual sum of squares](correlation-regression.qmd#def-rss) per [feature](model-validation.qmd#def-feature) by $\hvarpar$, the squared [residual standard error](@lds:def-residual-standard-error). <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
+The [expected value](@pds:def-expectation) of $\hvarpar$ is $\sigma^2$.
+If no feature is useful, the expected value of the drop per feature is $\sigma^2$ too,
+so the top and the bottom of $F$ have the same expected value.
+If some feature is useful, the expected value of the drop per feature is larger than $\sigma^2$,
+so $F$ tends to be larger than it would be with no useful feature
+[@james2023introduction, Section 3.2.2, p. 84].
+
+:::

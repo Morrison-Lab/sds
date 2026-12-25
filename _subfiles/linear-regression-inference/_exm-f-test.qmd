@@ -1,0 +1,64 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
+::: {#exm-f-test}
+
+#### The $F$-test for horsepower and weight
+
+Work under the assumptions of @thm-coef-t-distribution,
+suppose that neither `horsepower` nor `weight` is related to `mpg`,
+and take the $F$-statistic of @exm-f-statistic as the [test statistic](inference.qmd#def-test-statistic).
+Its [$p$-value](inference.qmd#def-p-value) is the [probability](@pds:def-probability) that a [random variable](@pds:def-random-variable) $F^*$ with the [distribution](@pds:def-distribution) of @thm-f-statistic-distribution is at least as large:
+
+::: {.panel-tabset}
+
+### Python
+
+```{python}
+#| code-fold: show
+p_f_multiple = stats.f.sf(f_multiple, p_features, n - p_features - 1)
+print(p_f_multiple)
+```
+
+### R
+
+```{r}
+#| code-fold: show
+pf(py$f_multiple, df1 = 2, df2 = nrow(auto) - 3, lower.tail = FALSE)
+```
+
+:::
+
+$F =$ `r round(py$f_multiple, 1)` on $2$ and `r nrow(py$Auto) - 3` degrees of freedom, <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+and its $p$-value is $`r sci(py$p_f_multiple)`$,
+so a [statistic](sufficiency.qmd#def-statistic) this large would almost never happen if neither [feature](model-validation.qmd#def-feature) were related to `mpg`. <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
+We conclude that at least one of them is.
+In @fig-f-test-density, the value of $F$ would sit far off the right edge.
+
+```{r}
+#| label: fig-f-test-density
+#| fig-cap: >-
+#|   The density of the F distribution with 2 and 389 degrees of freedom.
+#|   The shaded tail, to the right of 3.02, has probability 0.05.
+#| fig-alt: >-
+#|   A density curve that starts at 1 where F is 0 and falls steadily toward 0
+#|   by F equal to 6. The tail to the right of a dashed vertical line at 3.02
+#|   is shaded.
+f_df2 <- nrow(auto) - 3
+f_cutoff <- qf(0.95, df1 = 2, df2 = f_df2)
+f_grid <- seq(0, 6, length.out = 301)
+f_heights <- df(f_grid, df1 = 2, df2 = f_df2)
+f_density <- tibble::tibble(f = f_grid, density = f_heights) |>
+  labelled::set_variable_labels(
+    f = "F-statistic when no feature is useful",
+    density = "Density"
+  )
+f_tail <- f_density |> dplyr::filter(f >= f_cutoff)
+f_density |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = f, y = density) +
+  ggplot2::geom_area(data = f_tail, fill = "#D55E00", alpha = 0.5) +
+  ggplot2::geom_line() +
+  ggplot2::geom_vline(xintercept = f_cutoff, linetype = "dashed")
+```
+
+:::

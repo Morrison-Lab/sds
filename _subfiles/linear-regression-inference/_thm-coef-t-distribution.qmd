@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
 ::: {#thm-coef-t-distribution}
 
 #### The standardized coefficient has a $t$ distribution
@@ -14,13 +16,4 @@ the [$t$ distribution](inference.qmd#def-t-dist)
 with $n - p^*$ degrees of freedom
 [@james2023introduction, Section 3.1.2, p. 77].
 
-:::
-
-::: notes
-The proof needs the distribution of $\hat\sigma^2$
-and its independence from $\hvcoef$,
-which these notes do not cover.
-@james2023introduction [Section 3.1.2] states the result for simple linear regression,
-and [the rme notes](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#wald-tests-and-confidence-intervals)
-state it for multiple regression.
 :::

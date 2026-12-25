@@ -37,7 +37,12 @@ at every horsepower from the smallest to the largest in the data:
 ### Python
 
 ```{python}
-#| fig-alt: "Scatter plot of miles per gallon against horsepower for 392 cars with a downward fitted line. A narrow shaded band hugs the line; it is the confidence band. Two dashed curves sit about 10 miles per gallon above and below the line; they form the prediction band, and most of the points fall between them."
+#| fig-alt: >-
+#|   Scatter plot of miles per gallon against horsepower for 392 cars with a
+#|   downward fitted line. A narrow shaded band hugs the line; it is the
+#|   confidence band. Two dashed curves sit about 10 miles per gallon above and
+#|   below the line; they form the prediction band, and most of the points fall
+#|   between them.
 #| code-summary: "Code: plot the confidence and prediction bands"
 # A function, so the plotting calls' return values are not printed.
 def plot_prediction_bands():
@@ -72,8 +77,6 @@ plot_prediction_bands()
 #|   a narrow shaded confidence band around it,
 #|   and wider dashed prediction-band curves that contain most of the points.
 #| code-summary: "Code: plot the confidence and prediction bands"
-library(ggplot2)
-
 hp_min <- min(auto$horsepower)
 hp_max <- max(auto$horsepower)
 hp_grid <- seq(hp_min, hp_max, length.out = 100)
@@ -92,14 +95,37 @@ bands <- tibble::tibble(
   pred_lwr = band_pred$lwr,
   pred_upr = band_pred$upr
 )
-ggplot(bands, aes(horsepower)) +
-  geom_point(data = auto, aes(y = mpg), colour = "grey50", alpha = 0.6) +
-  geom_ribbon(aes(ymin = mean_lwr, ymax = mean_upr),
-              fill = "firebrick", alpha = 0.3) +
-  geom_line(aes(y = fit), colour = "firebrick") +
-  geom_line(aes(y = pred_lwr), colour = "steelblue", linetype = "dashed") +
-  geom_line(aes(y = pred_upr), colour = "steelblue", linetype = "dashed") +
-  labs(x = "Horsepower", y = "Miles per gallon")
+auto |>
+  labelled::set_variable_labels(
+    horsepower = "Horsepower",
+    mpg = "Miles per gallon"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = horsepower, y = mpg) +
+  ggplot2::geom_point(colour = "grey50", alpha = 0.6) +
+  ggplot2::geom_ribbon(
+    ggplot2::aes(y = fit, ymin = mean_lwr, ymax = mean_upr),
+    data = bands,
+    fill = "firebrick",
+    alpha = 0.3
+  ) +
+  ggplot2::geom_line(
+    ggplot2::aes(y = fit),
+    data = bands,
+    colour = "firebrick"
+  ) +
+  ggplot2::geom_line(
+    ggplot2::aes(y = pred_lwr),
+    data = bands,
+    colour = "steelblue",
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_line(
+    ggplot2::aes(y = pred_upr),
+    data = bands,
+    colour = "steelblue",
+    linetype = "dashed"
+  )
 ```
 
 :::

@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
 ::: {#exm-prediction-interval-wider}
 
 #### Both intervals at every car
@@ -24,22 +26,56 @@ print(np.all(width_pred > width_mean), ratio_cars.min(), ratio_cars.max())
 ### R
 
 ```{r}
-#| code-fold: false
-conf_cars <- predict(fit_simple, auto, interval = "confidence")
-pred_cars <- predict(fit_simple, auto, interval = "prediction")
-width_conf <- conf_cars[, "upr"] - conf_cars[, "lwr"]
-width_pred <- pred_cars[, "upr"] - pred_cars[, "lwr"]
-c(all_wider = all(width_pred > width_conf),
-  min_ratio = min(width_pred / width_conf),
-  max_ratio = max(width_pred / width_conf))
+#| code-fold: show
+conf_cars <- fit_simple |>
+  predict(auto, interval = "confidence") |>
+  tibble::as_tibble()
+pred_cars <- fit_simple |>
+  predict(auto, interval = "prediction") |>
+  tibble::as_tibble()
+interval_widths <- tibble::tibble(
+  horsepower = auto$horsepower,
+  width_conf = conf_cars$upr - conf_cars$lwr,
+  width_pred = pred_cars$upr - pred_cars$lwr,
+  ratio = width_pred / width_conf
+) |>
+  labelled::set_variable_labels(
+    horsepower = "Horsepower",
+    ratio = "Prediction width / confidence width"
+  )
+interval_widths |>
+  dplyr::summarize(
+    all_wider = all(width_pred > width_conf),
+    min_ratio = min(ratio),
+    max_ratio = max(ratio)
+  )
 ```
 
 :::
 
 The prediction interval is wider than the confidence interval at `r sum(py$width_pred > py$width_mean)` of the `r length(py$width_pred)` cars.
 The ratio of widths runs from `r round(min(py$ratio_cars), 1)` to `r round(max(py$ratio_cars), 1)`.
-It is smallest where $\leverage{0}$ is largest, at the extreme horsepower values,
-where the fitted line is least certain.
+It is smallest where $\leverage{0}$ is largest, at the largest horsepower,
+where the [fitted](model-validation.qmd#def-fitted-model) line is least certain (@fig-interval-width-ratio). <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
 Even there, the new car's own noise makes the prediction interval wider.
+
+```{r}
+#| label: fig-interval-width-ratio
+#| fig-cap: >-
+#|   The width of the prediction interval divided by the width of the
+#|   confidence interval, for each of the 392 cars.
+#|   The vertical line marks the mean horsepower.
+#| fig-alt: >-
+#|   Points of the width ratio against horsepower. The ratio peaks near 20 at
+#|   the mean horsepower, about 104, and falls on both sides, to about 6 at the
+#|   largest horsepower, 230.
+mean_horsepower <- mean(auto$horsepower)
+interval_widths |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = horsepower, y = ratio) +
+  ggplot2::geom_vline(xintercept = mean_horsepower, linetype = "dotted") +
+  ggplot2::geom_point(alpha = 0.4) +
+  ggplot2::expand_limits(y = 0)
+```
 
 :::

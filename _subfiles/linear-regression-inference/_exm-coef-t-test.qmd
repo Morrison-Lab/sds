@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
 ::: {#exm-coef-t-test}
 
 #### Does horsepower matter once weight is in the model?
@@ -5,7 +7,7 @@
 <!-- no-figure: the example computes one t-statistic and its p-value -->
 
 For the [two-feature fit](#sec-auto-fits),
-compute the $t$-statistic and $p$-value for `horsepower` from @def-coef-t-test,
+compute the $t$-statistic for `horsepower` and its $p$-value from @thm-coef-t-test-p-value,
 and compare them with the table from R's parameters package:
 
 ::: {.panel-tabset}

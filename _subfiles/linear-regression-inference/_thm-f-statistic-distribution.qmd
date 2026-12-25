@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
+::: {#thm-f-statistic-distribution}
+
+#### The $F$-statistic has an $F$ distribution if no feature is useful
+
+Under the assumptions of @thm-coef-t-distribution,
+if $\coef{j} = 0$ for every $j \in \{1, \ldots, p\}$,
+then the [$F$-statistic](#def-f-statistic) has the [$F$ distribution](inference.qmd#def-f-dist) with $p$ and $n - p - 1$ degrees of freedom: <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+
+$$
+F \sim F_{p, \, n - p - 1}
+$$ {#eq-f-statistic-distribution}
+
+The [$p$-value](inference.qmd#def-p-value) of an observed $F$ is $\Pf{F^* \ge F}$,
+where $F^*$ is a [random variable](@pds:def-random-variable) with that distribution.
+
+Source: [@james2023introduction, Section 3.2.2, p. 85], which states the result without a proof.
+
+:::

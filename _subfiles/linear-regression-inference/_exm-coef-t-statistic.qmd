@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
+::: {#exm-coef-t-statistic}
+
+#### The $t$-statistic of the horsepower slope
+
+<!-- no-figure: the example divides one number by another -->
+
+In the [one-feature fit](#sec-auto-fits),
+the [slope](@mds:def-slope) is `r round(py$beta_simple[2], 3)`
+and its [estimated standard error](#def-estimated-standard-error) is `r signif(py$se_simple[2], 3)`,
+so its [$t$-statistic](#def-coef-t-test) is $t_1 =$ `r round(py$beta_simple[2] / py$se_simple[2], 1)`.
+
+:::

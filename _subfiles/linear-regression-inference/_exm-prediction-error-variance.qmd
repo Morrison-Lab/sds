@@ -15,7 +15,8 @@ c(var_prediction = pe_sigma2 * pe_h0, var_error = pe_sigma2 * (1 + pe_h0))
 ```
 
 By @thm-prediction-error-variance, $\Var{y_0 - \hat{y}_0} = 4 \times (1 + `r round(pe_h0, 3)`) = `r round(pe_sigma2 * (1 + pe_h0), 3)`$.
-Of this, $4$ is the new response's own noise, which no amount of training data removes.
+Of that [variance](@pds:def-variance), $4$ comes from the new [response's](@pds:def-outcome) own [noise](model-validation.qmd#def-noise), <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
+which no amount of [training](model-validation.qmd#def-fitting-procedure) [data](model-validation.qmd#def-data-set) removes. <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
 
 ```{r}
 #| label: fig-prediction-error-variance

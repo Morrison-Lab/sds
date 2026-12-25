@@ -1,0 +1,10 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
+::: {#rem-estimated-standard-error}
+
+#### Software calls the estimate the standard error
+
+Software output, and most books, call the [estimated standard error](#def-estimated-standard-error) $\hse{\hcoef{j}}$ "the [standard error](#def-standard-error)" too
+[@james2023introduction, Section 3.1.2, p. 75].
+
+:::

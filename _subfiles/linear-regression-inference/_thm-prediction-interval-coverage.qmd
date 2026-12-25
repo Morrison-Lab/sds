@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
+::: {#thm-prediction-interval-coverage}
+
+#### Each interval contains its target with probability $0.95$
+
+<!-- check-example-placement: allow: the example just before this theorem computes both intervals for one car -->
+
+Work under the assumptions of @thm-coef-t-distribution,
+and let the new [noise](model-validation.qmd#def-noise) term $\noise_0$ be [independent](@pds:def-indpt) of the [training](model-validation.qmd#def-fitting-procedure) noise, with $\noise_0 \sim \ndist{0, \sigma^2}$, <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
+and let the new [response](@pds:def-outcome) be $y_0 = \dprod{\phi_0}{\vcoef} + \noise_0$.
+The [confidence interval](#def-mean-confidence-interval) $I_{\text{conf}}$ contains the mean response with [probability](@pds:def-probability) $0.95$,
+and the [prediction interval](#def-regression-prediction-interval) $I_{\text{pred}}$ contains $y_0$ with probability $0.95$:
+
+$$
+\begin{aligned}
+\Pf{\dprod{\phi_0}{\vcoef} \in I_{\text{conf}}} &= 0.95 \\
+\Pf{y_0 \in I_{\text{pred}}} &= 0.95
+\end{aligned}
+$$ {#eq-prediction-interval-coverage}
+
+Source: [@james2023introduction, Section 3.2.2, p. 90] for the mean response and [@wikipedia_prediction_interval] for the new response, both without a proof.
+
+:::

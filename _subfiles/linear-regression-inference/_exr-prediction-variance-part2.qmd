@@ -1,9 +1,11 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
 ::: {#exr-prediction-variance-part2}
 
 #### The variance of a prediction (part 2)
 
-Use the setup of @exr-prediction-variance.
+Continue from @exr-prediction-variance.
 
-$\Var{\outvar_0 - \eoutvar_0}$.
+Find the [variance](@pds:def-variance) $\Var{\outvar_0 - \eoutvar_0}$ of the difference between the new [response](@pds:def-outcome) and its [prediction](@lds:def-predicted-value).
 
 :::

@@ -1,17 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
 ::: {#def-estimated-standard-error}
 
 #### Estimated standard error
 
-In practice the noise level $\sigma$ in @def-standard-error is unknown.
-Replacing it by the [residual standard error](https://morrison-lab.github.io/lds/chapters/linear-regression.html#def-residual-standard-error),
-$\hat\sigma = \text{RSE}$,
-gives the **estimated standard error**
+Let $\hat\sigma$ be the [residual standard error](@lds:def-residual-standard-error)
+of a [linear regression model](correlation-regression.qmd#def-linear-regression) [fitted](model-validation.qmd#def-fitted-model) by [least squares](correlation-regression.qmd#def-ols). <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
+The **estimated standard error** of $\hcoef{j}$ puts $\hat\sigma$ in place of the unknown [noise](model-validation.qmd#def-noise) level $\sigma$ of @cor-coef-standard-error: <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
 
 $$
-\hse{\hcoef{j}} = \hat\sigma \sqrt{\sb{(\stprod{\design})^{-1}}_{jj}}.
-$$
+\hse{\hcoef{j}} \eqdef \hat\sigma \sqrt{\sb{(\stprod{\design})^{-1}}_{jj}}.
+$$ {#eq-coef-estimated-standard-error}
 
-Software output, and most books, call $\hse{\hcoef{j}}$ "the standard error" too
-[@james2023introduction, Section 3.1.2, p. 75].
+Source: @wikipedia_standard_error.
+<!-- wiktionary-link: allow: the Wiktionary entry for standard error describes only the mean, so the Wikipedia article is cited -->
 
 :::
