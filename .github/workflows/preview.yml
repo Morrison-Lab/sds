@@ -25,6 +25,8 @@ jobs:
       use-renv: false
       # rjags 5-5 (CRAN, 2026-11-21) needs JAGS 5, but Ubuntu's jags package
       # is 4.3.2, so pin the last 4.x release (rjags@4-18) until it is not.
+      # DESCRIPTION lists BH and RcppEigen because rstan compiles each model
+      # against their headers, and a prebuilt rstan does not install them.
       r-packages: |
         deps::.
         any::knitr
