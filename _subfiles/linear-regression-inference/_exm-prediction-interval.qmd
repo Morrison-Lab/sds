@@ -144,7 +144,7 @@ about `r round(diff(py$pred_int) / diff(py$mean_ci))` times as wide as the confi
 of @exm-mean-confidence-interval.
 The number of cars controls the width of the confidence band,
 which would shrink toward the line with more data.
-The prediction band would not shrink below about $\pm 2\hat\sigma$,
+The [prediction](@lds:def-predicted-value) band would not shrink below about $\pm 2 \esdpar$,
 because no amount of data removes a new car's own noise.
 
 :::

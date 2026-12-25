@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+<!-- check-literal-math-letters: ignore-file: t is Student's t distribution or its test statistic; the macros file has no macro for it -->
 
 ::: {#exm-coef-t-statistic}
 

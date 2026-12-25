@@ -1,11 +1,11 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+<!-- check-literal-math-letters: ignore-file: p is the p-value; t is Student's t distribution or its test statistic; T is the test statistic as a random variable; j indexes the coefficients; H_0 and H_A are the hypotheses; u is a running value of the statistic; the macros file has no macro for these -->
 
 ::: {#thm-coef-t-test-p-value}
 
 #### The $p$-value of the $t$-test is twice a tail probability of the $t$ distribution
 
 Under the assumptions of @thm-coef-t-distribution,
-let $T$ have the [$t$ distribution](inference.qmd#def-t-dist) with $n - p^*$ degrees of freedom. <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+let $T$ have the [$t$ distribution](inference.qmd#def-t-dist) with $\nobs - \nparams$ degrees of freedom. <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
 With the size $\abs{t_j}$ of the [$t$-statistic](#def-coef-t-test) as the [test statistic](inference.qmd#def-test-statistic) for $H_0: \coef{j} = 0$,
 the [$p$-value](inference.qmd#def-p-value) is
 
@@ -25,6 +25,7 @@ The $p$-value is therefore the [probability](@pds:def-probability) that $\abs{T}
 The [density](@pds:def-pdf) of $T$ takes equal values at $-u$ and $u$ for every $u$,
 so the [event](@pds:def-event) $T \le -\abs{t_j}$ is as likely as the event $T \ge \abs{t_j}$.
 Their [union](@mcs:def-union) is the event $\abs{T} \ge \abs{t_j}$.
-They overlap at most in the single value $0$, which has probability $0$.
+They overlap at most in the single value $0$,
+which has probability $0$.
 Their probabilities therefore add to $2 \, \Pf{T \ge \abs{t_j}}$. <!-- hybrid-ok: each sentence says which event a formula names -->
 :::

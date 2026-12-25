@@ -16,16 +16,18 @@ $$
 :::
 
 ::: proof
-Both intervals have the center $\hat{y}_0$ and use the same $t_{n-p^*}(0.975)$ and $\hat\sigma$.
+Both [intervals](inference.qmd#def-confidence-interval) have the center $\eoutvar_0$,
+and both use $\esdpar$ and the [quantile](@pds:def-quantile-function) $\Qf{0.975}$ in @def-coef-ci.
 Their [half-width](inference.qmd#def-margin-error)s are
 
 $$
-t_{n-p^*}(0.975) \, \hat\sigma \sqrt{\leverage{0}}
+\Qf{0.975} \, \esdpar \sqrt{\leverage{0}}
 \quad \text{and} \quad
-t_{n-p^*}(0.975) \, \hat\sigma \sqrt{1 + \leverage{0}}.
-$$
+\Qf{0.975} \, \esdpar \sqrt{1 + \leverage{0}}.
+$$ {#eq-interval-half-widths}
 
-Because $1 + \leverage{0} > \leverage{0}$, the second is larger.
+Because $1 + \leverage{0} > \leverage{0}$,
+the second is larger.
 The ratio of the two is $\sqrt{(1 + \leverage{0}) / \leverage{0}}$.
 The extra $1$ is the variance of the new response's own noise.
 :::

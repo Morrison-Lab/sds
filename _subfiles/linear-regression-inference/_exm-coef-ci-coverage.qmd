@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+<!-- check-literal-math-letters: ignore-file: x is the column name in the simulated data; the macros file has no macro for it -->
 
 ::: {#exm-coef-ci-coverage}
 

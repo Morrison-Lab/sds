@@ -1,11 +1,10 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
-
 ::: {#exm-standard-error-spread}
 
 #### The standard error is the spread of the simulated slopes
 
 @fig-simulated-slopes shows the $2000$ [slopes](@mds:def-slope) that @exm-coef-covariance simulated.
-We chose 40 bars because they are narrow enough to show the bell shape
+We chose 40 bars
+because they are narrow enough to show the bell shape
 and wide enough to hold 50 slopes each on average.
 The slopes' [standard deviation](@pds:def-sd), `r signif(sd(py$sim_slopes), 3)`,
 approximates the slope's [standard error](#def-standard-error).
@@ -19,8 +18,8 @@ approximates the slope's [standard error](#def-standard-error).
 #|   on each side of it.
 #| fig-alt: >-
 #|   Histogram of 2000 simulated slopes, bell-shaped and centered on a solid
-#|   vertical line at the true slope of about -0.158. Two dashed vertical
-#|   lines, about 0.006 on each side, enclose roughly the middle two thirds of
+#|   vertical line at the true slope, which is negative. Two dashed vertical
+#|   lines, one on each side, enclose roughly the middle two thirds of
 #|   the slopes.
 simulated_slopes <- as.vector(py$sim_slopes)
 true_slope <- fit_simple$coefficients[["horsepower"]]

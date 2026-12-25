@@ -1,18 +1,18 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+<!-- check-literal-math-letters: ignore-file: phi_0 is the feature vector of the new input; I is the interval being defined; the macros file has no macro for these -->
 
 ::: {#def-mean-confidence-interval}
 
 #### Confidence interval for the mean response
 
 Let $\phi_0 = \phi(\vx_0)$ be the [feature vector](model-validation.qmd#def-feature) of a new [input](@pds:def-input) $\vx_0$, <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
-and let $\hat{y}_0 = \dprod{\phi_0}{\hvcoef}$ be its [prediction](@lds:def-predicted-value).
-Let $\hat\sigma$ be the [residual standard error](@lds:def-residual-standard-error), <!-- check-prose-symbols: allow: the symbol comes before the name -->
+and let $\eoutvar_0 = \dprod{\phi_0}{\evcoef}$ be its [prediction](@lds:def-predicted-value).
+Let $\esdpar$ be the [residual standard error](@lds:def-residual-standard-error), <!-- check-prose-symbols: allow: the symbol comes before the name -->
 and let $\leverage{0} = \tp{\phi_0} (\stprod{\design})^{-1} \phi_0$.
-Let $c = t_{n-p^*}(0.975)$, as in @def-coef-ci.
+Let $\Qf{0.975}$ be the [quantile](@pds:def-quantile-function) in @def-coef-ci.
 The $95\%$ **[confidence interval](inference.qmd#def-confidence-interval) for the mean [response](@pds:def-outcome)** $\dprod{\phi_0}{\vcoef}$ is
 
 $$
-I_{\text{conf}} \eqdef \sb{\hat{y}_0 - c \, \hat\sigma \sqrt{\leverage{0}}, \hat{y}_0 + c \, \hat\sigma \sqrt{\leverage{0}}}.
+I_{\text{conf}} \eqdef \sb{\eoutvar_0 - \Qf{0.975} \, \esdpar \sqrt{\leverage{0}}, \eoutvar_0 + \Qf{0.975} \, \esdpar \sqrt{\leverage{0}}}.
 $$ {#eq-mean-confidence-interval}
 
 Source: [@james2023introduction, Section 3.2.2, p. 90].

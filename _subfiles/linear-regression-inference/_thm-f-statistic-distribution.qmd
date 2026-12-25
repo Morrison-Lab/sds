@@ -1,15 +1,15 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+<!-- check-literal-math-letters: ignore-file: F is the F distribution or its test statistic; j indexes the coefficients; p is the p-value; the macros file has no macro for these -->
 
 ::: {#thm-f-statistic-distribution}
 
 #### The $F$-statistic has an $F$ distribution if no feature is useful
 
 Under the assumptions of @thm-coef-t-distribution,
-if $\coef{j} = 0$ for every $j \in \{1, \ldots, p\}$,
-then the [$F$-statistic](#def-f-statistic) has the [$F$ distribution](inference.qmd#def-f-dist) with $p$ and $n - p - 1$ degrees of freedom: <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+if $\coef{j} = 0$ for every $j \in \{1, \ldots, \ninputvars\}$,
+then the [$F$-statistic](#def-f-statistic) has the [$F$ distribution](inference.qmd#def-f-dist) with $\ninputvars$ and $\nobs - \ninputvars - 1$ degrees of freedom: <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
 
 $$
-F \sim F_{p, \, n - p - 1}
+F \sim F_{\ninputvars, \, \nobs - \ninputvars - 1}
 $$ {#eq-f-statistic-distribution}
 
 The [$p$-value](inference.qmd#def-p-value) of an observed $F$ is $\Pf{F^* \ge F}$,

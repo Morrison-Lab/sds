@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+<!-- check-literal-math-letters: ignore-file: phi_0 is the feature vector of the new input; the macros file has no macro for it -->
 
 ::: {#exr-prediction-variance}
 
@@ -6,9 +6,9 @@
 
 Under the assumptions of @thm-coef-covariance,
 let $\phi_0 = \phi(\vx_0)$ be the feature vector of a new input,
-let $\hat{y}_0 = \dprod{\phi_0}{\hvcoef}$,
-and let $y_0 = \dprod{\phi_0}{\vcoef} + \noise_0$,
-where $\noise_0$ has [mean](@pds:def-expectation) $0$ and [variance](@pds:def-variance) $\sigma^2$
+let $\eoutvar_0 = \dprod{\phi_0}{\evcoef}$,
+and let $\outvar_0 = \dprod{\phi_0}{\vcoef} + \noise_0$,
+where $\noise_0$ has [mean](@pds:def-expectation) $0$ and [variance](@pds:def-variance) $\varpar$
 and is [independent](@pds:def-indpt) of the [training](model-validation.qmd#def-fitting-procedure) [noise](model-validation.qmd#def-noise) $\vnoise$. <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
 
 Find the variance $\Var{\eoutvar_0}$ of the [prediction](@lds:def-predicted-value).

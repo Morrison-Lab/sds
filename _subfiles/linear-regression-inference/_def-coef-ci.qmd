@@ -1,14 +1,14 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+<!-- check-literal-math-letters: ignore-file: t is Student's t distribution or its test statistic; j indexes the coefficients; I is the interval being defined; the macros file has no macro for these -->
 
 ::: {#def-coef-ci}
 
 #### Confidence interval for a coefficient
 
-Let $c = t_{n-p^*}(0.975)$ be the $0.975$ [quantile](@pds:def-quantile-function) of the [$t$ distribution](inference.qmd#def-t-dist) with $n - p^*$ degrees of freedom. <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+Let $\Qf{0.975}$ be the $0.975$ [quantile](@pds:def-quantile-function) of the [$t$ distribution](inference.qmd#def-t-dist) with $\nobs - \nparams$ degrees of freedom. <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
 The $95\%$ **[confidence interval](inference.qmd#def-confidence-interval) for the [coefficient](@lads:def-lincom-coefficient)** $\coef{j}$ is <!-- check-prose-symbols: allow: the symbol follows the name -->
 
 $$
-I_j \eqdef \sb{\hcoef{j} - c \, \hse{\hcoef{j}}, \hcoef{j} + c \, \hse{\hcoef{j}}}.
+I_j \eqdef \sb{\ecoef{j} - \Qf{0.975} \, \ese{\ecoef{j}}, \ecoef{j} + \Qf{0.975} \, \ese{\ecoef{j}}}.
 $$ {#eq-coef-ci}
 
 Source: [@james2023introduction, Section 3.1.2, p. 75].

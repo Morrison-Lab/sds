@@ -1,5 +1,3 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
-
 ::: {#exr-prediction-uncertainty-part2}
 
 #### Two questions about a $98$-horsepower car (part 2)

@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+<!-- check-literal-math-letters: ignore-file: F is the F distribution or its test statistic; p is the p-value; the macros file has no macro for these -->
 
 ::: {#exm-f-test}
 
@@ -37,12 +37,13 @@ In @fig-f-test-density, the value of $F$ would sit far off the right edge.
 ```{r}
 #| label: fig-f-test-density
 #| fig-cap: >-
-#|   The density of the F distribution with 2 and 389 degrees of freedom.
-#|   The shaded tail, to the right of 3.02, has probability 0.05.
+#|   The density of the F distribution that the F-statistic has when no
+#|   feature is useful.
+#|   The shaded tail, to the right of the dashed line, has probability 0.05.
 #| fig-alt: >-
 #|   A density curve that starts at 1 where F is 0 and falls steadily toward 0
-#|   by F equal to 6. The tail to the right of a dashed vertical line at 3.02
-#|   is shaded.
+#|   by F equal to 6. The tail to the right of a dashed vertical line is
+#|   shaded.
 f_df2 <- nrow(auto) - 3
 f_cutoff <- qf(0.95, df1 = 2, df2 = f_df2)
 f_grid <- seq(0, 6, length.out = 301)

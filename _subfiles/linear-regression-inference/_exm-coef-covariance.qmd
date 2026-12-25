@@ -2,7 +2,7 @@
 
 #### Checking the slope's variance by simulation
 
-<!-- no-figure: the example compares two numbers, so there is nothing to plot -->
+<!-- no-figure: the example compares two standard deviations; a histogram of the simulated slopes is tracked in lds#2953 -->
 
 Take the [design matrix](correlation-regression.qmd#def-design-matrix) of the [one-feature fit](#sec-auto-fits)
 (an intercept and `horsepower` for the $392$ Auto cars),

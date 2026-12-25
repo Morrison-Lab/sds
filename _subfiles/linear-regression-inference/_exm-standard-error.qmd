@@ -1,10 +1,10 @@
 ::: {#exm-standard-error}
 
-#### Standard errors when $\sigma$ is known
+#### Standard errors when $\sdpar$ is known
 
 <!-- no-figure: the example computes one number for each of two coefficients, so there is nothing to plot -->
 
-In the simulation of @exm-coef-covariance, the noise level $\sigma$ is known,
+In the simulation of @exm-coef-covariance, the [noise](model-validation.qmd#def-noise) level $\sdpar$ is known, <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
 so we can compute the [standard errors](#def-standard-error) of @cor-coef-standard-error exactly:
 
 ::: {.panel-tabset}

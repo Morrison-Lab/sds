@@ -1,5 +1,3 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
-
 ::: {#exm-prediction-interval-wider}
 
 #### Both intervals at every car
@@ -63,12 +61,12 @@ Even there, the new car's own noise makes the prediction interval wider.
 #| label: fig-interval-width-ratio
 #| fig-cap: >-
 #|   The width of the prediction interval divided by the width of the
-#|   confidence interval, for each of the 392 cars.
+#|   confidence interval, for each car.
 #|   The vertical line marks the mean horsepower.
 #| fig-alt: >-
-#|   Points of the width ratio against horsepower. The ratio peaks near 20 at
-#|   the mean horsepower, about 104, and falls on both sides, to about 6 at the
-#|   largest horsepower, 230.
+#|   Points of the width ratio against horsepower. The ratio peaks at the mean
+#|   horsepower and falls on both sides. It is smallest at the largest
+#|   horsepower.
 mean_horsepower <- mean(auto$horsepower)
 interval_widths |>
   ggplot2::ggplot() +

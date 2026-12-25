@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+<!-- check-literal-math-letters: ignore-file: H_0 and H_A are the hypotheses; j indexes the coefficients; t is Student's t distribution or its test statistic; the macros file has no macro for these -->
 
 ::: {#rem-coef-t-test-meaning}
 

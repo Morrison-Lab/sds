@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+<!-- check-literal-math-letters: ignore-file: I is the interval being defined; the macros file has no macro for it -->
 
 ::: {#def-regression-prediction-interval}
 
@@ -7,10 +7,10 @@
 <!-- local-definition-ok: the 95% prediction interval of a linear regression fitted by least squares, the regression case of the general prediction interval in prediction-intervals.qmd -->
 
 With the notation of @def-mean-confidence-interval,
-the $95\%$ **[prediction interval](prediction-intervals.qmd#def-prediction-interval)** for a single new [response](@pds:def-outcome) $y_0$ at the [input](@pds:def-input) $\vx_0$ is
+the $95\%$ **[prediction interval](prediction-intervals.qmd#def-prediction-interval)** for a single new [response](@pds:def-outcome) $\outvar_0$ at the [input](@pds:def-input) $\vx_0$ is
 
 $$
-I_{\text{pred}} \eqdef \sb{\hat{y}_0 - c \, \hat\sigma \sqrt{1 + \leverage{0}}, \hat{y}_0 + c \, \hat\sigma \sqrt{1 + \leverage{0}}}.
+I_{\text{pred}} \eqdef \sb{\eoutvar_0 - \Qf{0.975} \, \esdpar \sqrt{1 + \leverage{0}}, \eoutvar_0 + \Qf{0.975} \, \esdpar \sqrt{1 + \leverage{0}}}.
 $$ {#eq-regression-prediction-interval}
 
 Source: [@wikipedia_prediction_interval].

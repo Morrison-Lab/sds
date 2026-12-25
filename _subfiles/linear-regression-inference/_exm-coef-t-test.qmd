@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+<!-- check-literal-math-letters: ignore-file: t is Student's t distribution or its test statistic; p is the p-value; the macros file has no macro for these -->
 
 ::: {#exm-coef-t-test}
 
@@ -40,7 +40,7 @@ parameters::parameters(fit_multiple) |>
 :::
 
 For `horsepower`, $t =$ `r round(py$t_multiple[2], 2)`
-with $n - p^* =$ `r nrow(py$Auto) - 3` degrees of freedom,
+with $\nobs - \nparams =$ `r nrow(py$Auto) - 3` degrees of freedom, <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
 so $p = `r sci(py$p_multiple[2])`$.
 Even with `weight` held fixed, the data are unlikely under $H_0: \coef{\text{hp}} = 0$.
 The $t$-statistic for `horsepower` is much smaller in size than in the one-feature fit,

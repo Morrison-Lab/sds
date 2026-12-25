@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+<!-- check-literal-math-letters: ignore-file: t is Student's t distribution or its test statistic; H_0 and H_A are the hypotheses; j indexes the coefficients; p is the p-value; the macros file has no macro for these -->
 
 ::: {#def-coef-t-test}
 
@@ -7,13 +7,14 @@
 The **$t$-test** of the [null hypothesis](inference.qmd#def-null-hypothesis) $H_0: \coef{j} = 0$
 against the [alternative](inference.qmd#def-alternative-hypothesis) $H_A: \coef{j} \neq 0$
 has the [test statistic](inference.qmd#def-test-statistic) $\abs{t_j}$,
-where the $t$-statistic $t_j$ is the [estimated coefficient](correlation-regression.qmd#def-ols) $\hcoef{j}$ divided by its [estimated standard error](#def-estimated-standard-error) $\hse{\hcoef{j}}$:
+where the $t$-statistic $t_j$ is the [estimated coefficient](correlation-regression.qmd#def-ols) $\ecoef{j}$ divided by its [estimated standard error](#def-estimated-standard-error) $\ese{\ecoef{j}}$:
 
 $$
-t_j \eqdef \frac{\hcoef{j}}{\hse{\hcoef{j}}}.
+t_j \eqdef \frac{\ecoef{j}}{\ese{\ecoef{j}}}.
 $$ {#eq-coef-t-statistic}
 
-The $t$-test rejects $H_0$ at [significance level](inference.qmd#def-significance-level) $\siglevel$ if its [$p$-value](inference.qmd#def-p-value) is at most $\siglevel$.
+The $t$-test rejects $H_0$ at [significance level](inference.qmd#def-significance-level) $\siglevel$
+if its [$p$-value](inference.qmd#def-p-value) is at most $\siglevel$.
 
 Source: [@james2023introduction, Section 3.1.2, p. 77].
 

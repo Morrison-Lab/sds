@@ -1,15 +1,15 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+<!-- check-literal-math-letters: ignore-file: j indexes the coefficients; the macros file has no macro for it -->
 
 ::: {#def-estimated-standard-error}
 
 #### Estimated standard error
 
-Let $\hat\sigma$ be the [residual standard error](@lds:def-residual-standard-error)
+Let $\esdpar$ be the [residual standard error](@lds:def-residual-standard-error)
 of a [linear regression model](correlation-regression.qmd#def-linear-regression) [fitted](model-validation.qmd#def-fitted-model) by [least squares](correlation-regression.qmd#def-ols). <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
-The **estimated standard error** of $\hcoef{j}$ puts $\hat\sigma$ in place of the unknown [noise](model-validation.qmd#def-noise) level $\sigma$ of @cor-coef-standard-error: <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
+The **estimated standard error** of $\ecoef{j}$ puts $\esdpar$ in place of the unknown [noise](model-validation.qmd#def-noise) level $\sdpar$ of @cor-coef-standard-error: <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
 
 $$
-\hse{\hcoef{j}} \eqdef \hat\sigma \sqrt{\sb{(\stprod{\design})^{-1}}_{jj}}.
+\ese{\ecoef{j}} \eqdef \esdpar \sqrt{\sb{(\stprod{\design})^{-1}}_{jj}}.
 $$ {#eq-coef-estimated-standard-error}
 
 Source: @wikipedia_standard_error.
