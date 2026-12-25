@@ -25,6 +25,8 @@ jobs:
       setup-r: true
       # rjags 5-5 (CRAN, 2026-11-21) needs JAGS 5, but Ubuntu's jags package
       # is 4.3.2, so pin the last 4.x release (rjags@4-18) until it is not.
+      # DESCRIPTION lists BH and RcppEigen because rstan compiles each model
+      # against their headers, and a prebuilt rstan does not install them.
       r-packages: |
         deps::.
         any::knitr
@@ -35,8 +37,11 @@ jobs:
       # rjags (a DESCRIPTION import) links against the JAGS system library,
       # which the Bayesian inference page's MCMC examples run.
       apt-packages: 'jags'
-      # One bare `quarto render` of every declared format, as before.
-      formats: ''
+      # One Quarto process for each format. One process for all four ran out
+      # of its 12 GB heap (sds#779).
+      # Keep html last: each pass rewrites sitemap.xml and llms.txt from its own
+      # output, so after a pdf or docx pass neither file lists a page.
+      formats: 'pdf docx revealjs html'
       timezone: America/Los_Angeles
       freeze-cache: true
       # A render that times out still saves the pages it executed, so a re-run

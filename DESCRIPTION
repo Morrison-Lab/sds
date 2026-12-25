@@ -19,6 +19,7 @@ Suggests:
     usethis,
     devtools
 Imports: 
+    BH,
     boot,
     broom,
     coda,
@@ -37,6 +38,7 @@ Imports:
     performance,
     plotly,
     purrr,
+    RcppEigen,
     readr,
     reticulate,
     rjags,
