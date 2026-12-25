@@ -7,7 +7,7 @@ used in the population of @exm-prevalence,
 
 $$
 \ba
-\text{PPV}
+\PPV
 &= \frac{1}{1 + \frac{1 - 0.99}{0.99} \cd \frac{1 - 0.07}{0.07}}
 && \text{(PPV in terms of the two ratios, with the given values)} \\
 &= \frac{1}{1 + \frac{0.01}{0.99} \cd \frac{0.93}{0.07}}
@@ -34,7 +34,7 @@ and the PPV would fall to
 
 $$
 \ba
-\text{PPV}
+\PPV
 &= \frac{1}{1 + \frac{0.01}{0.99} \cd 999}
 && \text{(PPV in terms of the two ratios, with the new prevalence)} \\
 &\approx \frac{1}{1 + 0.0101 \cd 999}

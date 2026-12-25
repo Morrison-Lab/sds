@@ -8,7 +8,7 @@ of the estimated negative predictive value and specificity
 (@def-agreement-test-measures):
 
 $$
-p_{\text{neg}} = H\paren{\Est{\text{NPV}}, \Est{\text{specificity}}}
+p_{\text{neg}} = H\paren{\Est{\NPV}, \Est{\text{specificity}}}
 $$ {#eq-neg-agreement-harmonic}
 
 :::

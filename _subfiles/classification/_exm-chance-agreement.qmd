@@ -5,15 +5,15 @@ Apply the COVID-19 test of @exm-sensitivity and @exm-specificity
 to the [population](exploratory-descriptive.qmd#def-population) of @exm-prevalence,
 with the test as the agent ($A = \posclass$) and the disease status as the reference ($R = D$).
 By @thm-prob-positive,
-with [sensitivity](#def-sensitivity) $\text{sens} = 0.99$,
-[specificity](#def-specificity) $\text{spec} = 0.99$,
+with [sensitivity](#def-sensitivity) $\sens = 0.99$,
+[specificity](#def-specificity) $\spec = 0.99$,
 and [prevalence](#def-prevalence) $\prev = \Prf{D} = 0.07$,
 the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [positive](#def-positive-classification) test is:
 
 $$
 \ba
 \Prf{\posclass}
-&= \text{sens} \cd \prev + \paren{1 - \text{spec}} \cd \paren{1 - \prev}
+&= \sens \cd \prev + \paren{1 - \spec} \cd \paren{1 - \prev}
 && \text{(probability of a positive test)} \\
 &= 0.99 \cd 0.07 + \paren{1 - 0.99} \cd \paren{1 - 0.07}
 && \text{(substitute the given values)} \\

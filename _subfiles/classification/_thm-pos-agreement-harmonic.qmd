@@ -8,7 +8,7 @@ of the estimated positive predictive value and sensitivity
 (@def-agreement-test-measures):
 
 $$
-p_{\text{pos}} = H\paren{\Est{\text{PPV}}, \Est{\text{sensitivity}}}
+p_{\text{pos}} = H\paren{\Est{\PPV}, \Est{\text{sensitivity}}}
 $$ {#eq-pos-agreement-harmonic}
 
 :::

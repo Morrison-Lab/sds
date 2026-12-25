@@ -19,9 +19,9 @@ $$
 \\
 \Est{\text{specificity}} &\eqdef \frac{d}{b + d},
 \\
-\Est{\text{PPV}} &\eqdef \frac{a}{a + b},
+\Est{\PPV} &\eqdef \frac{a}{a + b},
 \\
-\Est{\text{NPV}} &\eqdef \frac{d}{c + d}.
+\Est{\NPV} &\eqdef \frac{d}{c + d}.
 \ea
 $$ {#eq-agreement-test-measures}
 

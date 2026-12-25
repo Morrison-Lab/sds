@@ -18,11 +18,11 @@ so both estimates are defined and positive:
 
 $$
 \ba
-H\paren{\Est{\text{PPV}}, \Est{\text{sensitivity}}}
-&= \frac{2}{\frac{1}{\Est{\text{PPV}}} + \frac{1}{\Est{\text{sensitivity}}}}
+H\paren{\Est{\PPV}, \Est{\text{sensitivity}}}
+&= \frac{2}{\frac{1}{\Est{\PPV}} + \frac{1}{\Est{\text{sensitivity}}}}
 && \text{(definition of } H \text{)} \\
 &= \frac{2}{\frac{1}{a / (a + b)} + \frac{1}{\Est{\text{sensitivity}}}}
-&& \text{(definition of } \Est{\text{PPV}} \text{)} \\
+&& \text{(definition of } \Est{\PPV} \text{)} \\
 &= \frac{2}{\frac{1}{a / (a + b)} + \frac{1}{a / (a + c)}}
 && \text{(definition of } \Est{\text{sensitivity}} \text{)} \\
 &= \frac{2}{\frac{a + b}{a} + \frac{1}{a / (a + c)}}

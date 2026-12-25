@@ -12,8 +12,8 @@ only through two ratios:
 Specifically:
 
 $$
-\text{PPV} =
-\frac{1}{1 + \frac{1 - \text{spec}}{\text{sens}} \cd \frac{1 - \prev}{\prev}}
+\PPV =
+\frac{1}{1 + \frac{1 - \spec}{\sens} \cd \frac{1 - \prev}{\prev}}
 $$ {#eq-ppv-sens-spec-prev}
 
 :::

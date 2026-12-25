@@ -13,8 +13,8 @@ in terms of:
 
 :::{#sol-ppv-bayes}
 
-Abbreviate the [sensitivity](#def-sensitivity) as $\text{sens}$,
-the [specificity](#def-specificity) as $\text{spec}$,
+Abbreviate the [sensitivity](#def-sensitivity) as $\sens$,
+the [specificity](#def-specificity) as $\spec$,
 and the [prevalence](#def-prevalence) as $\prev$.
 By
 [Bayes' theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes),
@@ -22,16 +22,16 @@ with the [probability](https://morrison-lab.github.io/pds/probability-basics.htm
 
 $$
 \ba
-\text{PPV}
+\PPV
 &\eqdef \Pr(D \mid \posclass)
 && \text{(definition of PPV)} \\
 &= \frac{\Pr(\posclass \mid D) \cd \Pr(D)}{\Pr(\posclass)}
 && \text{(Bayes' theorem)} \\
-&= \frac{\text{sens} \cd \Pr(D)}{\Pr(\posclass)}
+&= \frac{\sens \cd \Pr(D)}{\Pr(\posclass)}
 && \text{(definition of sensitivity)} \\
-&= \frac{\text{sens} \cd \prev}{\Pr(\posclass)}
+&= \frac{\sens \cd \prev}{\Pr(\posclass)}
 && \text{(definition of prevalence)} \\
-&= \frac{\text{sens} \cd \prev}{\text{sens} \cd \prev + \paren{1 - \text{spec}} \cd \paren{1 - \prev}}
+&= \frac{\sens \cd \prev}{\sens \cd \prev + \paren{1 - \spec} \cd \paren{1 - \prev}}
 && \text{(probability of a positive test)}
 \ea
 $$ {#eq-ppv-bayes-exr}
