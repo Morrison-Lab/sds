@@ -308,7 +308,8 @@ format:
     filters:
       - Morrison-Lab/callouty-theorem
       # Folds and anchors each Watch and Read callout; must precede custom-callout.
-      - filters/watch-callouts.lua
+      # From the qwx extension.
+      - _extensions/Morrison-Lab/qwx/watch-callouts.lua
       - coatless-quarto/custom-callout
     theme:
       light: [cosmo, offwhite.scss]
