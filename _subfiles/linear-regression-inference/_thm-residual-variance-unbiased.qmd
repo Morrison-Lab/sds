@@ -17,7 +17,7 @@ $$ {#eq-residual-variance-unbiased}
 ::: proof
 Let $\hatmat = \hatmatof{\design}$ be the [hat matrix](correlation-regression.qmd#def-hat-matrix),
 and let $\mathbf{M} = \mathbf{I}_\nobs - \hatmat$, with entries $M_{ij}$.
-Let $H_{ii}$ be the $i$th diagonal entry of $\hatmat$.
+Let $H_{ii}$ be the $i$th [diagonal entry](@lads:def-diagonal-entry) of $\hatmat$.
 Since $\hatmat$ is an [orthogonal projection matrix](correlation-regression.qmd#thm-hat-matrix),
 [so is its complement](@lads:thm-projection-complement) $\mathbf{M}$:
 it has $\tp{\mathbf{M}} = \mathbf{M}$ and $\mathbf{M}\mathbf{M} = \mathbf{M}$.
