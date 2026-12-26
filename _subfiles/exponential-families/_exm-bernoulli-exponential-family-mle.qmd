@@ -36,7 +36,7 @@ $$
 \end{aligned}
 $$ {#eq-bernoulli-exponential-family-mle-value}
 
-By @cor-exponential-family-mle-unique, it is the only one.
+By @cor-exponential-family-mle-unique, $\logf{59 / 130}$ is the only maximum likelihood estimate.
 
 @fig-bernoulli-exponential-family-mle shows how the [mean](@pds:def-expectation) curve and the sample mean fix the [estimate](#def-estimate).
 

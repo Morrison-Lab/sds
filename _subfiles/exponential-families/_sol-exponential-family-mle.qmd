@@ -20,7 +20,7 @@ So $\est{\natparam}$ satisfies the equation in the statement [if and only if](@m
 **A [maximum likelihood estimate](#def-mle) has a score of zero.**
 The [log-likelihood](#def-loglik) has a [derivative](@mds:def-derivative), the score, at every allowed value.
 The set $\Paramspace$ is an [open interval](@mcs:def-open-interval),
-so the log-likelihood can have a [maximum](@mds:def-maximum) only at a [critical point](#def-critical-point),
+so the log-likelihood can have a [maximum](@mds:def-maximum) only at a [critical point](@vcods:def-critical-point),
 where the score is zero.
 
 **A value with a score of zero is a maximum likelihood estimate.**
