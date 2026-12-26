@@ -1,35 +1,25 @@
+<!-- check-literal-math-letters: ignore-file: F is the F distribution or its test statistic; H_0 and H_A are the hypotheses; j indexes the coefficients; p is the p-value; the macros file has no macro for these -->
+
 ::: {#def-f-statistic}
 
 #### The $F$-test that any feature is useful
 
-To test
+Fit a [linear regression model](correlation-regression.qmd#def-linear-regression) with an [intercept term](correlation-regression.qmd#def-slr-intercept) and $\ninputvars$ [features](model-validation.qmd#def-feature) to $\nobs$ [observations](exploratory-descriptive.qmd#def-observation) by [least squares](correlation-regression.qmd#def-ols). <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
+Let $\TSS$ be its [total sum of squares](r-squared-nested-models.qmd#def-tss),
+and let $\RSS$ be its [residual sum of squares](correlation-regression.qmd#def-rss).
+The **$F$-test** of
+the [null hypothesis](inference.qmd#def-null-hypothesis) $H_0$ that $\coef{j} = 0$ for every $j \in \{1, \ldots, \ninputvars\}$
+against the [alternative](inference.qmd#def-alternative-hypothesis) $H_A$ that at least one $\coef{j} \neq 0$
+has the [test statistic](inference.qmd#def-test-statistic)
 
 $$
-H_0: \coef{j} = 0 \text{ for every } j \in \{1, \ldots, p\}
-\quad
-\text{against}
-\quad
-H_A: \text{at least one } \coef{j} \neq 0,
-$$
+F \eqdef \frac{(\TSS - \RSS) / \ninputvars}{\RSS / (\nobs - \ninputvars - 1)}
+$$ {#eq-f-statistic}
 
-compute the **$F$-statistic**
+called the $F$-statistic.
+The $F$-test rejects $H_0$ at [significance level](inference.qmd#def-significance-level) $\siglevel$
+if its [$p$-value](inference.qmd#def-p-value) is at most $\siglevel$.
 
-$$
-F = \frac{(\text{TSS} - \text{RSS}) / p}{\text{RSS} / (n - p - 1)},
-$$
-
-where $\text{TSS} = \sum_i (y_i - \bar{y})^2$ is the total sum of squares
-and $\text{RSS} = \sum_i (y_i - \hat{y}_i)^2$ is the residual sum of squares
-[@james2023introduction, Section 3.2.2, p. 84].
-If $H_0$ holds and the noise is Gaussian,
-$F$ has the [$F$ distribution](inference.qmd#def-f-dist)
-with $p$ and $n - p - 1$ degrees of freedom
-[@james2023introduction, Section 3.2.2, p. 85].
-The $p$-value is $\Pf{F_{p, n-p-1} \ge F}$.
-
-The numerator is the drop in squared error per feature,
-and the denominator is $\hat\sigma^2$, the squared residual standard error.
-Under $H_0$, both estimate $\sigma^2$, so $F$ is near $1$;
-when some feature is useful, the numerator is larger, and so is $F$.
+Source: [@james2023introduction, Section 3.2.2, p. 84].
 
 :::

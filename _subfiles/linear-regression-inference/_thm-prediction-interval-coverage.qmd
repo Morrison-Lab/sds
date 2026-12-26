@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: phi_0 is the feature vector of the new input; I is the interval being defined; the macros file has no macro for these -->
+
+::: {#thm-prediction-interval-coverage}
+
+#### The prediction interval contains the new response with probability $0.95$
+
+<!-- check-example-placement: allow: the example just before this theorem computes the interval for one car -->
+
+Under the assumptions of @thm-coef-t-distribution,
+let the new [response](@pds:def-outcome) be $\outvar_0 = \dprod{\phi_0}{\vcoef} + \noise_0$,
+where the [noise](model-validation.qmd#def-noise) term $\noise_0 \sim \ndist{0, \varpar}$ is [independent](@pds:def-indpt) of the [training](model-validation.qmd#def-fitting-procedure) noise. <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
+Then the [prediction interval](#def-regression-prediction-interval) has [probability](@pds:def-probability) $0.95$ of containing $\outvar_0$:
+
+$$
+\Pf{\outvar_0 \in I_{\text{pred}}} = 0.95
+$$ {#eq-prediction-interval-coverage}
+
+Source: [@wikipedia_prediction_interval], which states the result without a proof.
+
+:::

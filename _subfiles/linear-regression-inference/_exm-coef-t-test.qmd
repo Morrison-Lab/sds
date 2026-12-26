@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: t is Student's t distribution or its test statistic; p is the p-value; the macros file has no macro for these -->
+
 ::: {#exm-coef-t-test}
 
 #### Does horsepower matter once weight is in the model?
@@ -5,7 +7,7 @@
 <!-- no-figure: the example computes one t-statistic and its p-value -->
 
 For the [two-feature fit](#sec-auto-fits),
-compute the $t$-statistic and $p$-value for `horsepower` from @def-coef-t-test,
+compute the $t$-statistic for `horsepower` and its $p$-value from @thm-coef-t-test-p-value,
 and compare them with the table from R's parameters package:
 
 ::: {.panel-tabset}
@@ -38,7 +40,7 @@ parameters::parameters(fit_multiple) |>
 :::
 
 For `horsepower`, $t =$ `r round(py$t_multiple[2], 2)`
-with $n - p^* =$ `r nrow(py$Auto) - 3` degrees of freedom,
+with $\nobs - \nparams =$ `r nrow(py$Auto) - 3` degrees of freedom, <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
 so $p = `r sci(py$p_multiple[2])`$.
 Even with `weight` held fixed, the data are unlikely under $H_0: \coef{\text{hp}} = 0$.
 The $t$-statistic for `horsepower` is much smaller in size than in the one-feature fit,

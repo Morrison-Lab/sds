@@ -1,10 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: p is the p-value; t is Student's t distribution or its test statistic; the macros file has no macro for these -->
+
 ::: {#exr-many-t-tests-part2}
 
 #### Why not just check each $t$-test? (part 2)
 
-Use the setup of @exr-many-t-tests.
+Continue from @exr-many-t-tests.
 
-What does that say about using the separate $t$-tests
-to decide whether any [feature](model-validation.qmd#def-feature) is related to the [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome)?
+What does the number of small $p$-values say about using the separate $t$-tests
+to decide whether any [feature](model-validation.qmd#def-feature) is related to the [response](@pds:def-outcome)? <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
 
 :::

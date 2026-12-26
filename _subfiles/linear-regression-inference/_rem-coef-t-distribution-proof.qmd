@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: t is Student's t distribution or its test statistic; the macros file has no macro for it -->
+
+::: {#rem-coef-t-distribution-proof}
+
+#### These notes do not prove the $t$ distribution of a coefficient
+
+A proof of @thm-coef-t-distribution needs the [distribution](@pds:def-distribution) of $\evarpar$
+and its [independence](@pds:def-indpt) from $\evcoef$,
+which these notes do not cover.
+@james2023introduction [Section 3.1.2] states the result for simple linear regression,
+and [the rme notes](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#wald-tests-and-confidence-intervals)
+state it for multiple regression.
+
+:::

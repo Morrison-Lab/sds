@@ -1,18 +1,29 @@
+<!-- check-literal-math-letters: ignore-file: t is Student's t distribution or its test statistic; j indexes the coefficients; T is the test statistic as a random variable; u is a running value of the statistic; the macros file has no macro for these -->
+
 ::: {#thm-coef-ci-coverage}
 
 #### The coefficient interval has probability $0.95$ of containing the coefficient
 
-Let $c = t_{n-p^*}(0.975)$.
+Let $\Qf{0.975}$ be the $0.975$ [quantile](@pds:def-quantile-function) of the [$t$ distribution](inference.qmd#def-t-dist) with $\nobs - \nparams$ degrees of freedom. <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
 Under the assumptions of @thm-coef-t-distribution,
 
 $$
-\Pf{\hcoef{j} - c \, \hse{\hcoef{j}} \le \coef{j} \le \hcoef{j} + c \, \hse{\hcoef{j}}} = 0.95.
-$$
+\Pf{\coef{j} \in \sb{\ecoef{j} - \Qf{0.975} \, \ese{\ecoef{j}}, \ecoef{j} + \Qf{0.975} \, \ese{\ecoef{j}}}} = 0.95.
+$$ {#eq-coef-ci-coverage}
 
 The interval is random, and $\coef{j}$ is fixed.
 
 :::
 
 ::: proof
-This is the solution to @exr-coef-ci: see @sol-coef-ci.
+By @thm-coef-t-distribution, $T_j = (\ecoef{j} - \coef{j}) / \ese{\ecoef{j}}$ has the $t$ distribution with $\nobs - \nparams$ degrees of freedom. <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+Because $\Qf{0.975}$ is its $0.975$ [quantile](@pds:def-quantile-function),
+$T_j > \Qf{0.975}$ has [probability](@pds:def-probability) $0.025$.
+The [density](@pds:def-pdf) of $T_j$ takes equal values at $-u$ and $u$ for every $u$,
+so $T_j < -\Qf{0.975}$ also has probability $0.025$,
+and $T_j \in \sb{-\Qf{0.975}, \Qf{0.975}}$ has probability $0.95$.
+Because $\ese{\ecoef{j}} > 0$,
+$T_j \in \sb{-\Qf{0.975}, \Qf{0.975}}$
+exactly when $\ecoef{j} - \coef{j}$ is within $\Qf{0.975} \, \ese{\ecoef{j}}$ of $0$,
+which is exactly when $\coef{j}$ is between $\ecoef{j} - \Qf{0.975} \, \ese{\ecoef{j}}$ and $\ecoef{j} + \Qf{0.975} \, \ese{\ecoef{j}}$.
 :::

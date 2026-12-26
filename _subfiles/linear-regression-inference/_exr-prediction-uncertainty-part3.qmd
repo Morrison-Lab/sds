@@ -2,7 +2,9 @@
 
 #### Two questions about a $98$-horsepower car (part 3)
 
-Use the setup of @exr-prediction-uncertainty.
-Which of the two should we be less sure about?
+Continue from @exr-prediction-uncertainty.
+
+Should we be less sure about the average `mpg` of all $98$-horsepower cars,
+or about the `mpg` of one particular car?
 
 :::

@@ -1,16 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: phi_0 is the feature vector of the new input; the macros file has no macro for it -->
+
 ::: {#thm-prediction-variance}
 
 #### The variance of a least squares prediction at a new input $\phi_0$ is the noise variance times $\tp{\phi_0} (\stprod{\design})^{-1} \phi_0$
 
-Under the assumptions of @thm-coef-covariance, let $\phi_0 = \phi(\vx_0)$ be the feature vector of a new input and $\hat{y}_0 = \dprod{\phi_0}{\hvcoef}$.
-Then the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value)'s [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is
+Under the assumptions of @thm-coef-covariance,
+let $\phi_0 = \phi(\vx_0)$ be the [feature vector](model-validation.qmd#def-feature) of a new [input](@pds:def-input), <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
+and let $\eoutvar_0 = \dprod{\phi_0}{\evcoef}$.
+Then the [prediction](@lds:def-predicted-value)'s [variance](@pds:def-variance) is
 
 $$
-\Var{\hat{y}_0} = \sigma^2 \, \tp{\phi_0} (\stprod{\design})^{-1} \phi_0.
-$$
+\Var{\eoutvar_0} = \varpar \, \tp{\phi_0} (\stprod{\design})^{-1} \phi_0.
+$$ {#eq-prediction-variance}
 
 :::
 
 ::: proof
-This is the solution to @exr-prediction-variance: see @sol-prediction-variance.
+By @thm-coef-covariance, $\Cov{\evcoef} = \varpar (\stprod{\design})^{-1}$.
+The [prediction](@lds:def-predicted-value) $\dprod{\phi_0}{\evcoef}$ is a [linear combination](@lads:def-linear-combination) of the entries of $\evcoef$ with the fixed weights $\phi_0$,
+so its [variance](@pds:def-variance) is $\tp{\phi_0} \, \Cov{\evcoef} \, \phi_0$,
+by the [variance of a linear combination](@pds:thm-var-lincom). <!-- check-title-references: allow: the link text states the fact used -->
+Substituting $\Cov{\evcoef}$ gives $\varpar \, \tp{\phi_0} (\stprod{\design})^{-1} \phi_0$.
 :::

@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: j indexes the coefficients; the macros file has no macro for it -->
+
+::: {#rem-coef-ci-two}
+
+#### With many observations, the interval is about two standard errors on each side
+
+For large $\nobs$,
+the [quantile](@pds:def-quantile-function) $\Qf{0.975}$ in @def-coef-ci is close to $1.96$,
+so @james2023introduction [Section 3.1.2, p. 75] uses this [confidence interval](#def-coef-ci):
+$\ecoef{j} \pm 2 \, \ese{\ecoef{j}}$.
+
+:::

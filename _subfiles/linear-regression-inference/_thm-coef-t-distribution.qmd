@@ -1,26 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: I is the identity matrix; T is the test statistic as a random variable; j indexes the coefficients; t is Student's t distribution or its test statistic; the macros file has no macro for these -->
+
 ::: {#thm-coef-t-distribution}
 
 #### The standardized coefficient has a $t$ distribution
 
 Under the assumptions of @thm-coef-covariance,
-suppose also that the noise is Gaussian, $\veps \sim \Normal(\mathbf{0}, \sigma^2 \mathbf{I}_n)$.
+suppose also that the [noise](model-validation.qmd#def-noise) is [Gaussian](@pds:def-normal), $\vnoise \sim \Normal(\mathbf{0}, \varpar \matr{I}_{\nobs})$. <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
 Then for each coefficient,
 
 $$
-T_j = \frac{\hcoef{j} - \coef{j}}{\hse{\hcoef{j}}} \sim t_{n - p^*},
-$$
+T_j = \frac{\ecoef{j} - \coef{j}}{\ese{\ecoef{j}}} \sim t_{\nobs - \nparams},
+$$ {#eq-coef-t-distribution}
 
 the [$t$ distribution](inference.qmd#def-t-dist)
-with $n - p^*$ degrees of freedom
+with $\nobs - \nparams$ degrees of freedom <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
 [@james2023introduction, Section 3.1.2, p. 77].
 
-:::
-
-::: notes
-The proof needs the distribution of $\hat\sigma^2$
-and its independence from $\hvcoef$,
-which these notes do not cover.
-@james2023introduction [Section 3.1.2] states the result for simple linear regression,
-and [the rme notes](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#wald-tests-and-confidence-intervals)
-state it for multiple regression.
 :::
