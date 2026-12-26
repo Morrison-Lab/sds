@@ -221,19 +221,43 @@ and checks the form for the [Poisson distribution](https://morrison-lab.github.i
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/exponential-families/_exr-exponential-family-mle-unique.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_sol-exponential-family-mle-unique.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_cor-exponential-family-mle-unique.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/exponential-families/_exm-bernoulli-exponential-family-mle.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include sds/_subfiles/exponential-families/_exr-exponential-family-information.qmd >}}
+{{< include sds/_subfiles/exponential-families/_exr-exponential-family-observed-information.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include sds/_subfiles/exponential-families/_sol-exponential-family-information.qmd >}}
+{{< include sds/_subfiles/exponential-families/_sol-exponential-family-observed-information.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include sds/_subfiles/exponential-families/_thm-exponential-family-information.qmd >}}
+{{< include sds/_subfiles/exponential-families/_thm-exponential-family-observed-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_exr-exponential-family-expected-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_sol-exponential-family-expected-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_cor-exponential-family-expected-information.qmd >}}
 
 {{< slidebreak >}}
 

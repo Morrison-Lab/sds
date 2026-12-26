@@ -1,0 +1,21 @@
+:::{#sol-exponential-family-expected-information}
+
+The [variance](@pds:def-variance) $\Var{\statf{\Rvar}}$ depends on $\natparam$,
+but not on the [observations](#def-observation).
+So by @thm-exponential-family-observed-information,
+the [observed information](#def-oinf) is not random,
+and it equals its own [mean](@pds:def-expectation), the [expected information](#def-einf):
+
+$$
+\begin{aligned}
+\einff{\natparam}
+&= \E{\oinff{\natparam}}
+&& \text{(definition of the expected information)}\\
+&= \E{\nobs \, \Var{\statf{\Rvar}}}
+&& \text{(@thm-exponential-family-observed-information)}\\
+&= \nobs \, \Var{\statf{\Rvar}}
+&& \text{(the mean of a constant is the constant)}
+\end{aligned}
+$$ {#eq-exponential-family-expected-information-sol}
+
+:::

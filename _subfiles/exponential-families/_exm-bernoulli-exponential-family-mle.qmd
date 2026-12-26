@@ -14,17 +14,17 @@ so @thm-exponential-family-mle applies.
 so @eq-exponential-family-mle becomes
 
 $$
-\frac{\expf{\hat{\natparam}}}{1 + \expf{\hat{\natparam}}}
+\frac{\expf{\est{\natparam}}}{1 + \expf{\est{\natparam}}}
 = \frac{1}{\nobs} \sumin \rvar_\iobs
 = \frac{59}{189}.
 $$ {#eq-bernoulli-exponential-family-mle}
 
-The left side is the success [probability](@pds:def-probability) at log odds $\hat{\natparam}$.
+The left side is the success [probability](@pds:def-probability) at log odds $\est{\natparam}$.
 So the [maximum likelihood estimate](#def-mle) is the log odds of the [sample mean](#def-sample-mean):
 
 $$
 \begin{aligned}
-\hat{\natparam}
+\est{\natparam}
 &= \logf{\frac{59 / 189}{1 - 59 / 189}}
 && \text{(log odds of the sample mean)}\\
 &= \logf{\frac{59 / 189}{130 / 189}}
@@ -35,6 +35,8 @@ $$
 && \text{(take the logarithm)}
 \end{aligned}
 $$ {#eq-bernoulli-exponential-family-mle-value}
+
+By @cor-exponential-family-mle-unique, it is the only one.
 
 @fig-bernoulli-exponential-family-mle shows how the [mean](@pds:def-expectation) curve and the sample mean fix the [estimate](#def-estimate).
 

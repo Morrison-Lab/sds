@@ -4,13 +4,12 @@
 In the setting of @lem-exponential-family-score-derivative,
 let the [variance](@pds:def-variance) $\Var{\statf{\Rvar}}$ be positive at every value of $\natparam$ in the set $\Paramspace$ of allowed values.
 
-Consider this equation in $\hat{\natparam} \in \Paramspace$:
+Consider this equation in $\est{\natparam} \in \Paramspace$:
 
 $$
-\dif{\logpartitionf{\hat{\natparam}}}{\natparam} = \frac{1}{\nobs} \sumin \statf{\rvar_\iobs}.
+\dif{\logpartitionf{\est{\natparam}}}{\natparam} = \frac{1}{\nobs} \sumin \statf{\rvar_\iobs}.
 $$ {#eq-exponential-family-mle-exr}
 
-Show that the [solutions](@mds:def-equation-solution) of @eq-exponential-family-mle-exr are the [maximum likelihood estimates](#def-mle) of $\natparam$,
-and that there is no more than one.
+Show that the [solutions](@mds:def-equation-solution) of @eq-exponential-family-mle-exr are the [maximum likelihood estimates](#def-mle) of $\natparam$.
 
 :::

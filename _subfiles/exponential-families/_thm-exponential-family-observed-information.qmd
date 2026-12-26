@@ -1,5 +1,5 @@
-:::{#thm-exponential-family-information}
-#### The information about a natural parameter is the sample size times the variance of the statistic
+:::{#thm-exponential-family-observed-information}
+#### The observed information about a natural parameter is the sample size times the variance of the statistic
 
 Let $\dsn{\Rvar}$ be [independent and identically distributed](@pds:def-iid),
 each with the [distribution](@pds:def-random-variable) of a [random variable](@pds:def-random-variable) $\Rvar$.
@@ -8,18 +8,13 @@ with [natural parameter](#def-natural-parameter) $\natparam$,
 [statistic](#def-statistic) $\stat$,
 and log-partition function $\logpartition$.
 Let the set $\Paramspace$ of allowed values of $\natparam$ be an [open interval](@mcs:def-open-interval).
-Then the [observed information](#def-oinf) $\oinff{\natparam}$ equals the [expected information](#def-einf) $\einff{\natparam}$,
-and both are the number of [observations](#def-observation), $\nobs$,
+Then the [observed information](#def-oinf) $\oinff{\natparam}$ is the number of [observations](#def-observation), $\nobs$,
 times the [variance](@pds:def-variance) $\Var{\statf{\Rvar}}$ of the statistic:
 
 $$
-\oinff{\natparam}
-= \einff{\natparam}
-= \nobs \, \Var{\statf{\Rvar}}
+\oinff{\natparam} = \nobs \, \Var{\statf{\Rvar}}
 \quad \all \natparam \in \Paramspace.
-$$ {#eq-exponential-family-information}
-
-Source: @dobson4e [Section 3.3], for the expected information of one observation.
+$$ {#eq-exponential-family-observed-information}
 
 :::
 
@@ -41,22 +36,5 @@ $$
 && \text{(two negatives make a positive)}
 \end{aligned}
 $$ {#eq-exponential-family-observed-information-proof}
-
-The [variance](@pds:def-variance) $\Var{\statf{\Rvar}}$ depends on $\natparam$,
-but not on the [observations](#def-observation).
-So the observed information is not random,
-and it equals its own [mean](@pds:def-expectation), the [expected information](#def-einf):
-
-$$
-\begin{aligned}
-\einff{\natparam}
-&= \E{\oinff{\natparam}}
-&& \text{(definition of the expected information)}\\
-&= \E{\nobs \, \Var{\statf{\Rvar}}}
-&& \text{(substitute the observed information)}\\
-&= \nobs \, \Var{\statf{\Rvar}}
-&& \text{(the mean of a constant is the constant)}
-\end{aligned}
-$$ {#eq-exponential-family-expected-information-proof}
 
 :::
