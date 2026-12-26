@@ -31,7 +31,10 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
   `lint-project.yaml` and `lint-changed-files.yaml` instead `rm -f sds` right
   after checkout, before invoking lintr, so its directory walk never sees the
   symlink at all.
-- `_extensions/` --- vendored Quarto extensions
+- `_extensions/` --- vendored Quarto extensions.
+  `_extensions/Morrison-Lab/qwx/` holds the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;
+  fix them in qwx and run `quarto update Morrison-Lab/qwx`).
+  The PDF format uses its `breakable-code-figures.lua`, which [lets a figure that shows its code break across pages](https://github.com/Morrison-Lab/sds/issues/764).
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
 - `references.bib` --- BibTeX bibliography
@@ -110,12 +113,26 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **Spell check**: words go in `inst/WORDLIST` (see `.github/workflows/check-spelling.yaml`). Update the wordlist instead of disabling the check.
 - **Link check**: tuned in `lychee.toml`; prefer fixing broken links over adding exceptions.
 - **Other CI checks**: workflows also verify bibliography DOIs (`check-bibliography-dois.yml`) and flag non-standard characters (`check-non-standard-chars.yaml`). Fix the flagged source rather than relaxing the check.
+- **Running the CI checks locally**: before each push, run every gha content check this repository's workflows call, with their own settings, in one command (about 30 seconds):
+
+  ```bash
+  python3 ../gha/content-checks/run-caller-checks.py --input "terms-dirs=../mds ../pds"
+  ```
+
+  It needs clones of [`Morrison-Lab/gha`](https://github.com/Morrison-Lab/gha) (pull it first) and `Morrison-Lab/mds` and `Morrison-Lab/pds` (for `check-term-links`) beside this one,
+  and the submodule checked out (`git submodule update --init latex-macros`).
+  It checks the merge of `origin/main` and your branch, uncommitted changes included.
+  Stage a new file to include it.
+  At the end it lists the checks that run only in CI, such as `check-links`.
+- **Cross-page references**: cite an id on any page of sds as `@id` or `[text](#id)`, without its page,
+  so that a div can move to another page without a change to the text that cites it.
+  `cross-page-refs.lua` in the qwx extension turns each one into a link to the page that holds the id,
+  and gha's `check-page-prefixed-links` refuses `[text](page.qmd#id)` in a new line.
+  Cite an id on another lab site as `[text](@pds:def-variance)`.
 - **Term links**: `check-term-links.yml` judges every line a PR edits, including words that were already there.
   Wrapping old words in a link on sds#661 (2026-11-29) failed it on the verb "maps",
   which mcs defines as an alias of "function".
-  Before the first push of any line edit, commit, clone [`Morrison-Lab/gha`](https://github.com/Morrison-Lab/gha), `Morrison-Lab/mds` and `Morrison-Lab/pds` (the terms CI loads for sds), and run
-  `TERM_LINKS_BASE_REF=<base sha> TERM_LINKS_GLOBS='*.qmd' TERM_LINKS_PATHS_IGNORE='_extensions/**' TERM_LINKS_ALLOW_FILE=.github/term-links-allow.txt TERM_LINKS_TERMS_DIRS="<mds> <pds>" TERM_LINKS_FAIL=true python3 <gha>/check-term-links/check-term-links.py`.
-  In a shallow clone, fetch with `--depth=200` first, or the check skips, having found no base.
+  So run the CI checks locally (the previous item) before the first push of any line edit.
   When the flagged word is not the defined term, such as a verb, add `<!-- check-term-links: allow: <reason> -->` to the line rather than deleting the word.
 - **Dependencies**: Dependabot auto-updates the `latex-macros` submodule and GitHub Actions (see `.github/dependabot.yml`); don't bump those by hand unless a PR needs it.
 

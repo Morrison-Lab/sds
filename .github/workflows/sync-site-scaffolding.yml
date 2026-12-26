@@ -25,7 +25,6 @@ jobs:
         anchor-index.py=anchor-index.py
         revealjs-html-links.lua=revealjs-html-links.lua
         qwt-reveal-toggle.html=qwt-reveal-toggle.html
-        cross-site-xrefs.lua=cross-site-xrefs.lua
       manifest-path: .github/site-scaffolding.json
       pr-branch: automated/sync-site-scaffolding
     secrets:

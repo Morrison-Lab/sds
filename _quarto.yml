@@ -18,9 +18,13 @@ execute:
   freeze: auto
 
 filters:
-  # Turns @mcs:def-function, a label on another lab notes site, into a link
-  # to it (qwt#230); first, so later filters see links, not citations.
-  - cross-site-xrefs.lua
+  # The qwx extension (Morrison-Lab/qwx) runs the lab's shared filters.
+  # cross-site-xrefs.lua turns @mcs:def-function, a label on another lab notes
+  # site, into a link to it.
+  # cross-page-refs.lua does the same for an id on another page of this site.
+  # a11y.lua adds the lab's accessibility fixes to the web pages.
+  # First, so later filters see links, not citations.
+  - Morrison-Lab/qwx
   - div-anchors
   - slidebreak
   - equation-anchors
@@ -28,6 +32,11 @@ filters:
   - revealjs-level1-slide-breaks.lua
   - revealjs-html-links.lua
   - latex-macros/citations/numeric-citations.lua
+
+# No fallback sites: an id on another lab site is cited as @site:id, which
+# cross-site-xrefs.lua links from that site's published anchor-index.json.
+cross-page-refs:
+  fallbacks: []
 
 # A dataset is described once in a `::: {#dat-name}` div whose last
 # paragraph is its caption, as lds does (lds#1689), so the multiple
@@ -46,11 +55,29 @@ format:
     filters:
       - Morrison-Lab/callouty-theorem
       - coatless-quarto/custom-callout
+      # Lets a figure that shows its code break across pages (#764).
+      # At post-render, after Quarto has written each figure as raw LaTeX.
+      - path: _extensions/Morrison-Lab/qwx/breakable-code-figures.lua
+        at: post-render
+    # As in the html format; without numbers, a reference such as
+    # "Section 2.1" printed as "Section" alone (#765).
+    number-sections: true
+    number-depth: 4
     include-in-header:
       text: |
         \usepackage{needspace}
         \usepackage{etoolbox}
         \AtBeginEnvironment{longtable}{\Needspace{8\baselineskip}}
+        % Number theorems, examples, exercises and the like 1, 2, 3, ...
+        % through the whole page, as the html format does, not afresh
+        % in each section (#765). A page declares only the types it uses.
+        \makeatletter
+        \AtBeginDocument{%
+          \@for\sds@type:=theorem,lemma,corollary,proposition,conjecture,%
+            definition,example,exercise,algorithm,refremark,refsolution\do{%
+            \@ifundefined{c@\sds@type}{}{%
+              \expandafter\counterwithout\expandafter{\sds@type}{section}}}}
+        \makeatother
 
 knitr:
   opts_chunk:
