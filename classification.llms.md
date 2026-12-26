@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 19:27:05 (PST)
+Last modified: 2026-12-25 15:55:46 (PST)
 
 # 1 Introduction
 
@@ -414,7 +414,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 >
 > **Definition 16 (Positive predictive value (PPV))** The **positive predictive value** of a [diagnostic test](#def-diagnostic-test) is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the person tested has the disease ($D$), given that the test is [positive](#def-positive-classification) (${+}$):
 >
-> $$\text{PPV} \stackrel{\text{def}}{=}\Pr(D \mid {+}) \tag{23}$$
+> $$\mathrm{PPV}\stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(D \mid{+}\right)\mathclose{}}} \tag{23}$$
 >
 > Source: Wikipedia contributors [\[10\]](#ref-wikipedia_positive_and_negative_predictive_values).
 
@@ -438,7 +438,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 >
 > **Definition 17 (Negative predictive value (NPV))** The **negative predictive value** of a [diagnostic test](#def-diagnostic-test) is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that the person tested does not have the disease ($\neg D$), given that the test is [negative](#def-negative-classification) (${-}$):
 >
-> $$\text{NPV} \stackrel{\text{def}}{=}\Pr(\neg D \mid {-}) \tag{26}$$
+> $$\mathrm{NPV}\stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(\neg D \mid{-}\right)\mathclose{}}} \tag{26}$$
 >
 > Source: Wikipedia contributors [\[10\]](#ref-wikipedia_positive_and_negative_predictive_values).
 
@@ -517,11 +517,11 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 
 > **NOTE:**
 >
-> **Theorem 2 (Probability of a positive test)** Let $\text{sens}$ be the [sensitivity](#def-sensitivity) of a diagnostic test, $\text{spec}$ its [specificity](#def-specificity), and $\pi$ the [prevalence](#def-prevalence) of the disease. Then the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\Pr({+})$ that the test is [positive](#def-positive-classification) is:
+> **Theorem 2 (Probability of a positive test)** Let $\mathrm{sens}$ be the [sensitivity](#def-sensitivity) of a [diagnostic test](#def-diagnostic-test), $\mathrm{spec}$ its [specificity](#def-specificity), and $\pi$ the [prevalence](#def-prevalence) of the disease. Then the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\Pr({+})$ that the test is [positive](#def-positive-classification) is:
 >
 > $$\Pr({+}) =
-> \text{sens} \cdot\pi
-> + \mathopen{}\left(1 - \text{spec}\right)\mathclose{} \cdot\mathopen{}\left(1 - \pi\right)\mathclose{}
+> \mathrm{sens}\cdot\pi
+> + {\mathopen{}\left(1 - \mathrm{spec}\right)\mathclose{}} \cdot{\mathopen{}\left(1 - \pi\right)\mathclose{}}
 > \tag{30}$$
 
 > **NOTE:**
@@ -538,30 +538,30 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 
 > **NOTE:**
 >
-> *Solution 4*. Abbreviate the [sensitivity](#def-sensitivity) as $\text{sens}$, the [specificity](#def-specificity) as $\text{spec}$, and the [prevalence](#def-prevalence) as $\pi$. By [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes), with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [positive](#def-positive-classification) test from [Exercise 3](#exr-prob-positive):
+> *Solution 4*. Abbreviate the [sensitivity](#def-sensitivity) as $\mathrm{sens}$, the [specificity](#def-specificity) as $\mathrm{spec}$, and the [prevalence](#def-prevalence) as $\pi$. By [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes), with the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [positive](#def-positive-classification) test from [Exercise 3](#exr-prob-positive):
 >
 > $$\begin{aligned}
-> \text{PPV}
-> &\stackrel{\text{def}}{=}\Pr(D \mid {+})
+> \mathrm{PPV}
+> &\stackrel{\text{def}}{=}{{\Pr\mathopen{}\left(D \mid{+}\right)\mathclose{}}}
 > && \text{(definition of PPV)} \\
-> &= \frac{\Pr({+}\mid D) \cdot\Pr(D)}{\Pr({+})}
+> &= \frac{{{\Pr\mathopen{}\left({+} \mid D\right)\mathclose{}}} \cdot{\Pr\mathopen{}\left(D\right)\mathclose{}}}{{\Pr\mathopen{}\left({+}\right)\mathclose{}}}
 > && \text{(Bayes' theorem)} \\
-> &= \frac{\text{sens} \cdot\Pr(D)}{\Pr({+})}
+> &= \frac{\mathrm{sens}\cdot{\Pr\mathopen{}\left(D\right)\mathclose{}}}{{\Pr\mathopen{}\left({+}\right)\mathclose{}}}
 > && \text{(definition of sensitivity)} \\
-> &= \frac{\text{sens} \cdot\pi}{\Pr({+})}
+> &= \frac{\mathrm{sens}\cdot\pi}{{\Pr\mathopen{}\left({+}\right)\mathclose{}}}
 > && \text{(definition of prevalence)} \\
-> &= \frac{\text{sens} \cdot\pi}{\text{sens} \cdot\pi+ \mathopen{}\left(1 - \text{spec}\right)\mathclose{} \cdot\mathopen{}\left(1 - \pi\right)\mathclose{}}
+> &= \frac{\mathrm{sens}\cdot\pi}{\mathrm{sens}\cdot\pi+ {\mathopen{}\left(1 - \mathrm{spec}\right)\mathclose{}} \cdot{\mathopen{}\left(1 - \pi\right)\mathclose{}}}
 > && \text{(probability of a positive test)}
 > \end{aligned}
 > \tag{31}$$
 
 > **NOTE:**
 >
-> **Theorem 3 (PPV from Bayes’ theorem)** Let $\text{sens}$ be the [sensitivity](#def-sensitivity) of a diagnostic test, $\text{spec}$ its [specificity](#def-specificity), and $\pi$ the [prevalence](#def-prevalence) of the disease. If the probability of a positive test is positive, $\text{sens} \cdot\pi+ \mathopen{}\left(1 - \text{spec}\right)\mathclose{} \cdot\mathopen{}\left(1 - \pi\right)\mathclose{} > 0$, then the [positive predictive value](#def-ppv) of the test is:
+> **Theorem 3 (PPV from Bayes’ theorem)** Let $\mathrm{sens}$ be the [sensitivity](#def-sensitivity) of a [diagnostic test](#def-diagnostic-test), $\mathrm{spec}$ its [specificity](#def-specificity), and $\pi$ the [prevalence](#def-prevalence) of the disease. If the probability of a positive test is positive, $\mathrm{sens}\cdot\pi+ {\mathopen{}\left(1 - \mathrm{spec}\right)\mathclose{}} \cdot{\mathopen{}\left(1 - \pi\right)\mathclose{}} > 0$, then the [positive predictive value](#def-ppv) of the test is:
 >
-> $$\text{PPV} =
-> \frac{\text{sens} \cdot\pi}
-> {\text{sens} \cdot\pi+ \mathopen{}\left(1 - \text{spec}\right)\mathclose{} \cdot\mathopen{}\left(1 - \pi\right)\mathclose{}}
+> $$\mathrm{PPV}=
+> \frac{\mathrm{sens}\cdot\pi}
+> {\mathrm{sens}\cdot\pi+ {\mathopen{}\left(1 - \mathrm{spec}\right)\mathclose{}} \cdot{\mathopen{}\left(1 - \pi\right)\mathclose{}}}
 > \tag{32}$$
 >
 > Source: Wikipedia contributors [\[1\]](#ref-wikipedia_bayes_theorem).
@@ -572,14 +572,14 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 
 > **NOTE:**
 >
-> **Exercise 5 (PPV in terms of two ratios)** Rewrite the expression for the positive predictive value from [Theorem 3](#thm-ppv-bayes) so that the sensitivity, specificity, and prevalence appear only through the ratio $\frac{1 - \text{spec}}{\text{sens}}$ of the false positive rate to the sensitivity and the ratio $\frac{1 - \pi}{\pi}$ of non-diseased to diseased people in the population.
+> **Exercise 5 (PPV in terms of two ratios)** Rewrite the expression for the positive predictive value from [Theorem 3](#thm-ppv-bayes) so that the sensitivity, specificity, and prevalence appear only through the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $\frac{1 - \mathrm{spec}}{\mathrm{sens}}$ of the false positive rate to the sensitivity and the ratio $\frac{1 - \pi}{\pi}$ of non-diseased to diseased people in the population.
 
 > **NOTE:**
 >
-> *Solution 5*. Write $a \stackrel{\text{def}}{=}\text{sens} \cdot\pi$ and $b \stackrel{\text{def}}{=}\mathopen{}\left(1 - \text{spec}\right)\mathclose{} \cdot\mathopen{}\left(1 - \pi\right)\mathclose{}$, so that [Theorem 3](#thm-ppv-bayes) reads $\text{PPV} = \frac{a}{a + b}$, with $a > 0$ whenever the sensitivity and prevalence are positive. Then:
+> *Solution 5*. Write $a \stackrel{\text{def}}{=}\mathrm{sens}\cdot\pi$ and $b \stackrel{\text{def}}{=}{\mathopen{}\left(1 - \mathrm{spec}\right)\mathclose{}} \cdot{\mathopen{}\left(1 - \pi\right)\mathclose{}}$, so that [Theorem 3](#thm-ppv-bayes) reads $\mathrm{PPV}= \frac{a}{a + b}$, with $a > 0$ whenever the sensitivity and prevalence are positive. Then:
 >
 > $$\begin{aligned}
-> \text{PPV}
+> \mathrm{PPV}
 > &= \frac{a}{a + b}
 > && \text{(PPV from Bayes' theorem)} \\
 > &= \frac{1}{\mathopen{}\left(\frac{a + b}{a}\right)\mathclose{}}
@@ -588,24 +588,24 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > && \text{(distribute the division over the sum in the numerator)} \\
 > &= \frac{1}{1 + \frac{b}{a}}
 > && \text{(} \tfrac{a}{a} = 1 \text{)} \\
-> &= \frac{1}{1 + \frac{\mathopen{}\left(1 - \text{spec}\right)\mathclose{} \cdot\mathopen{}\left(1 - \pi\right)\mathclose{}}{\text{sens} \cdot\pi}}
+> &= \frac{1}{1 + \frac{{\mathopen{}\left(1 - \mathrm{spec}\right)\mathclose{}} \cdot{\mathopen{}\left(1 - \pi\right)\mathclose{}}}{\mathrm{sens}\cdot\pi}}
 > && \text{(substitute the definitions of } a \text{ and } b \text{)} \\
-> &= \frac{1}{1 + \frac{1 - \text{spec}}{\text{sens}} \cdot\frac{1 - \pi}{\pi}}
+> &= \frac{1}{1 + \frac{1 - \mathrm{spec}}{\mathrm{sens}} \cdot\frac{1 - \pi}{\pi}}
 > && \text{(a quotient of products is the product of the quotients)}
 > \end{aligned}
 > \tag{33}$$
 
 > **NOTE:**
 >
-> **Theorem 4 (PPV in terms of sensitivity, specificity, and prevalence)** The positive predictive value of a diagnostic test with positive sensitivity, used in a population with positive prevalence, depends on its sensitivity, its specificity, and the prevalence of the disease only through two ratios:
+> **Theorem 4 (PPV in terms of sensitivity, specificity, and prevalence)** The [positive predictive value](#def-ppv) of a [diagnostic test](#def-diagnostic-test) with positive [sensitivity](#def-sensitivity), used in a population with positive [prevalence](#def-prevalence), depends on its sensitivity, its [specificity](#def-specificity), and the prevalence of the disease only through two ratios:
 >
 > - the ratio of the false positive rate to the sensitivity;
 > - the ratio of non-diseased to diseased people in the population.
 >
 > Specifically:
 >
-> $$\text{PPV} =
-> \frac{1}{1 + \frac{1 - \text{spec}}{\text{sens}} \cdot\frac{1 - \pi}{\pi}}
+> $$\mathrm{PPV}=
+> \frac{1}{1 + \frac{1 - \mathrm{spec}}{\mathrm{sens}} \cdot\frac{1 - \pi}{\pi}}
 > \tag{34}$$
 
 > **NOTE:**
@@ -617,7 +617,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > **Example 12 (PPV of a COVID-19 test, from the two ratios)** For the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity), used in the population of [Example 8](#exm-prevalence), [Theorem 4](#thm-ppv-sens-spec-prev) gives:
 >
 > $$\begin{aligned}
-> \text{PPV}
+> \mathrm{PPV}
 > &= \frac{1}{1 + \frac{1 - 0.99}{0.99} \cdot\frac{1 - 0.07}{0.07}}
 > && \text{(PPV in terms of the two ratios, with the given values)} \\
 > &= \frac{1}{1 + \frac{0.01}{0.99} \cdot\frac{0.93}{0.07}}
@@ -640,7 +640,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > If the same test were used in a population with prevalence 0.1% instead, and its sensitivity and specificity were still 99% in that population, the ratio of non-diseased to diseased people would be $0.999 / 0.001 = 999$, and the PPV would fall to
 >
 > $$\begin{aligned}
-> \text{PPV}
+> \mathrm{PPV}
 > &= \frac{1}{1 + \frac{0.01}{0.99} \cdot 999}
 > && \text{(PPV in terms of the two ratios, with the new prevalence)} \\
 > &\approx \frac{1}{1 + 0.0101 \cdot 999}
@@ -655,10 +655,349 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > \tag{36}$$
 >
 > so about 9 in 10 positive results would be [false positives](#def-false-positive).
+>
+> [Figure 5](#fig-ppv-prevalence) shows the PPV of this test at every prevalence, with the two prevalences above marked.
+>
+> Show code
+>
+> ``` downlit
+> # false positive rate over sensitivity, at 99% sensitivity and specificity
+> test_ratio <- 0.01 / 0.99
+>
+> log10_prevalences <- seq(-4, 0, length.out = 400)
+>
+> ppv_curve <-
+>   tibble::tibble(log10_prevalence = log10_prevalences) |>
+>   dplyr::mutate(
+>     prevalence = 10^log10_prevalence,
+>     odds_against = (1 - prevalence) / prevalence,
+>     ppv = 1 / (1 + test_ratio * odds_against)
+>   ) |>
+>   dplyr::select(
+>     `prevalence of the disease` = prevalence,
+>     `positive predictive value` = ppv
+>   )
+>
+> ppv_marks <-
+>   dplyr::tribble(
+>     ~prevalence,
+>     0.07,
+>     0.001
+>   ) |>
+>   dplyr::mutate(
+>     odds_against = (1 - prevalence) / prevalence,
+>     ppv = 1 / (1 + test_ratio * odds_against)
+>   ) |>
+>   dplyr::select(
+>     `prevalence of the disease` = prevalence,
+>     `positive predictive value` = ppv
+>   )
+>
+> ppv_plot <-
+>   ppv_curve |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(
+>     x = `prevalence of the disease`,
+>     y = `positive predictive value`
+>   ) +
+>   ggplot2::geom_line() +
+>   ggplot2::geom_point(data = ppv_marks, size = 3) +
+>   ggplot2::scale_x_log10()
+>
+> ppv_plot
+> ```
+>
+> > **NOTE:**
+> >
+> > [![An S-shaped curve on a logarithmic prevalence axis from 0.0001 to 1. The PPV is near 0 at prevalence 0.0001, about 0.09 at the marked prevalence 0.001, about 0.88 at the marked prevalence 0.07, and approaches 1 as the prevalence approaches 1. ](classification_files/figure-html/fig-ppv-prevalence-1.png)](classification_files/figure-html/fig-ppv-prevalence-1.png "Figure 5: PPV of a test with 99% sensitivity and 99% specificity, against the prevalence of the disease, on a log scale, with the prevalences 7% and 0.1% marked")
+> >
+> > Figure 5: PPV of a test with 99% sensitivity and 99% specificity, against the prevalence of the disease, on a log scale, with the prevalences 7% and 0.1% marked
 
 > **NOTE:**
 >
 > *Remark 2* (The PPV depends on the population, not only on the test). The sensitivity and specificity describe the test’s performance in a specified setting, and may differ across settings (for example, with the case mix of the people tested or the threshold used to assign a [positive classification](#def-positive-classification)), but the ratio $\frac{1 - \pi}{\pi}$ in [Theorem 4](#thm-ppv-sens-spec-prev) describes the population being tested. When the disease is rare, that ratio is large, so even a small false positive rate can make the PPV low, as [Example 12](#exm-ppv-sens-spec-prev) shows.
+
+## 2.5 Number needed to evaluate
+
+> **NOTE:**
+>
+> **Exercise 6 (Positive tests per person with the disease)** In [Figure 2](#fig-false-positive), $693 + 93 = 786$ people [test](#def-diagnostic-test) [positive](#def-positive-classification) for COVID-19, and 693 of them have it. A clinic examines everyone who tests positive.
+>
+> Compute how many people the clinic examines for each person it finds to have COVID-19.
+
+> **NOTE:**
+>
+> *Solution 6*. Divide the number of people examined by the number of them who have COVID-19:
+>
+> $$\begin{aligned}
+> \frac{693 + 93}{693}
+> &= \frac{786}{693}
+> && \text{(add)} \\
+> &\approx 1.13
+> && \text{(divide)}
+> \end{aligned}
+> \tag{37}$$
+>
+> The clinic examines about 113 people for every 100 it finds to have COVID-19.
+
+> **NOTE:**
+>
+> **Definition 18 (Number needed to evaluate, NNE, workup to detection ratio)**  
+>
+> The **number needed to evaluate** (**NNE**, also called the **workup to detection ratio**) of a [diagnostic test](#def-diagnostic-test) with a nonzero [positive predictive value](#def-ppv) is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of that positive predictive value:
+>
+> $$\mathrm{NNE}\stackrel{\text{def}}{=}\frac{1}{\mathrm{PPV}} \tag{38}$$
+>
+> Source: Romero-Brufau et al. [\[11\]](#ref-romerobrufau2015cstatistic).
+
+> **NOTE:**
+>
+> **Example 13 (NNE of a COVID-19 test in two populations)** [Example 12](#exm-ppv-sens-spec-prev) uses one COVID-19 [test](#def-diagnostic-test) in two [populations](exploratory-descriptive.llms.md#def-population). Where the [prevalence](#def-prevalence) is 7%, its [positive predictive value](#def-ppv) is about $1 / 1.134$, so its [number needed to evaluate](#def-number-needed-to-evaluate) is:
+>
+> $$\begin{aligned}
+> \mathrm{NNE}
+> &= \frac{1}{\mathrm{PPV}}
+> && \text{(definition of NNE)} \\
+> &\approx \frac{1}{\mathopen{}\left(1 / 1.134\right)\mathclose{}}
+> && \text{(substitute the PPV)} \\
+> &= 1.134
+> && \text{(reciprocal of a reciprocal)}
+> \end{aligned}
+> \tag{39}$$
+>
+> Where the prevalence is 0.1%, the positive predictive value is about $1 / 11.09$, and the same steps give:
+>
+> $$\mathrm{NNE}\approx 11.09 \tag{40}$$
+>
+> [Figure 6](#fig-number-needed-to-evaluate) draws 100 people who test positive in each population. The [NNE](#def-number-needed-to-evaluate) is about the number of tiles in a panel for each dark tile.
+>
+> Code: draw 100 people who test positive in each population
+>
+> ``` downlit
+> populations <- tibble::tribble(
+>   ~population,       ~prevalence,
+>   "Prevalence 7%",   0.07,
+>   "Prevalence 0.1%", 0.001
+> ) |>
+>   dplyr::mutate(
+>     false_per_true = 0.01 / 0.99 * (1 - prevalence) / prevalence,
+>     cases = 100 / (1 + false_per_true)
+>   )
+>
+> positive_people <- populations |>
+>   tidyr::expand_grid(row = 1:10, column = 1:10) |>
+>   dplyr::mutate(
+>     population = forcats::fct_inorder(population),
+>     person = 10 * (row - 1) + column,
+>     status = dplyr::if_else(person <= cases, "Has COVID-19", "No COVID-19")
+>   ) |>
+>   labelled::set_variable_labels(status = "Person who tests positive")
+>
+> status_colors <- c("Has COVID-19" = "#08519c", "No COVID-19" = "#fdd0a2")
+>
+> positive_people |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = column, y = -row, fill = status) +
+>   ggplot2::geom_tile(color = "white", linewidth = 1) +
+>   ggplot2::facet_wrap("population") +
+>   ggplot2::scale_fill_manual(values = status_colors) +
+>   ggplot2::coord_equal() +
+>   ggplot2::theme_void(base_size = 14) +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Two grids of 100 tiles, one tile for each person who tests positive. With a prevalence of 7%, 88 tiles are dark, for people with COVID-19, and 12 are light. With a prevalence of 0.1%, only 9 tiles are dark and 91 are light.](classification_files/figure-html/fig-number-needed-to-evaluate-1.png)](classification_files/figure-html/fig-number-needed-to-evaluate-1.png "Figure 6: Of 100 people who test positive for COVID-19, about 88 have it where the prevalence is 7%, and about 9 have it where the prevalence is 0.1%. Each tile is one person who tests positive. The test has a sensitivity and a specificity of 99% in both populations.")
+> >
+> > Figure 6: Of 100 people who test positive for COVID-19, about 88 have it where the prevalence is 7%, and about 9 have it where the prevalence is 0.1%. Each tile is one person who tests positive. The test has a sensitivity and a specificity of 99% in both populations.
+
+> **NOTE:**
+>
+> **Exercise 7 (Expected true positives among people who test positive)** A hospital examines $n$ people, drawn [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from those in a [population](exploratory-descriptive.llms.md#def-population) who [test](#def-diagnostic-test) [positive](#def-positive-classification). The [diagnostic test](#def-diagnostic-test) has a nonzero [positive predictive value](#def-ppv) in that population.
+>
+> Derive the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of [true positives](#def-true-positive) among them, in terms of the [number needed to evaluate](#def-number-needed-to-evaluate).
+
+> **NOTE:**
+>
+> *Solution 7*. Let $D_i$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that person $i$ has the disease, and $\mathbb{1}_{D_i}$ its [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function): 1 if the person has the disease, and 0 if not. Each person is drawn [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from those who [test](#def-diagnostic-test) [positive](#def-positive-classification), so $\mathbb{1}_{D_i}$ is 1 with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\mathrm{PPV}$, and the number of [true positives](#def-true-positive) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the $n$ indicators. [Expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is [linear over finite sums](https://morrison-lab.github.io/pds/expectation.html#lem-linearity-finite-sum), and the [mean of an indicator](https://morrison-lab.github.io/pds/expectation.html#thm-bernoulli-mean) is its probability of being 1, so:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\sum_{i=1}^n\mathbb{1}_{D_i}\right]\mathclose{}}
+> &= \sum_{i=1}^n{\mathbb{E}\mathopen{}\left[\mathbb{1}_{D_i}\right]\mathclose{}}
+> && \text{(linearity of expectation)} \\
+> &= \sum_{i=1}^n\mathrm{PPV}
+> && \text{(mean of an indicator)} \\
+> &= n\cdot\mathrm{PPV}
+> && \text{(add } n\text{ equal terms)} \\
+> &= \frac{n}{\mathrm{NNE}}
+> && \text{(definition of NNE)}
+> \end{aligned}
+> \tag{41}$$
+>
+> The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of true positives is the number of people examined, divided by the [NNE](#def-number-needed-to-evaluate).
+
+> **NOTE:**
+>
+> **Theorem 5 (The expected number of true positives is the number of positive tests divided by the NNE)** Draw $n$ people [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from those in a [population](exploratory-descriptive.llms.md#def-population) who [test](#def-diagnostic-test) [positive](#def-positive-classification) on a [diagnostic test](#def-diagnostic-test) with a nonzero [positive predictive value](#def-ppv) there. Let $D_i$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that person $i$ has the disease, and $\mathbb{1}_{D_i}$ its [indicator](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function). The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of [true positives](#def-true-positive) among them is $n$ divided by the [number needed to evaluate](#def-number-needed-to-evaluate):
+>
+> $${\mathbb{E}\mathopen{}\left[\sum_{i=1}^n\mathbb{1}_{D_i}\right]\mathclose{}} = \frac{n}{\mathrm{NNE}}
+> \tag{42}$$
+
+> **NOTE:**
+>
+> *Proof*. Each person is drawn [at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from those who [test](#def-diagnostic-test) positive, so each $\mathbb{1}_{D_i}$ has a [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) that takes the value 1 with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) equal to the [positive predictive value](#def-ppv). [Expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is [linear over finite sums](https://morrison-lab.github.io/pds/expectation.html#lem-linearity-finite-sum), and the [mean of a Bernoulli variable](https://morrison-lab.github.io/pds/expectation.html#thm-bernoulli-mean) is its probability of being 1, so:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\sum_{i=1}^n\mathbb{1}_{D_i}\right]\mathclose{}}
+> &= \sum_{i=1}^n{\mathbb{E}\mathopen{}\left[\mathbb{1}_{D_i}\right]\mathclose{}}
+> && \text{(linearity of expectation)} \\
+> &= \sum_{i=1}^n\mathrm{PPV}
+> && \text{(Bernoulli mean)} \\
+> &= n\cdot\mathrm{PPV}
+> && \text{(add } n\text{ equal terms)} \\
+> &= n\cdot\frac{1}{\mathrm{NNE}}
+> && \text{(definition of NNE)} \\
+> &= \frac{n}{\mathrm{NNE}}
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{43}$$
+
+> **NOTE:**
+>
+> **Example 14 (Expected true positives among 100 positive COVID-19 tests)** For the COVID-19 [test](#def-diagnostic-test) of [Example 13](#exm-number-needed-to-evaluate), [Theorem 5](#thm-nne-expected-true-positives) gives the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) number of [true positives](#def-true-positive) among $n= 100$ people who test [positive](#def-positive-classification).
+>
+> Where the [prevalence](#def-prevalence) is 7%, the [NNE](#def-number-needed-to-evaluate) is about 1.134:
+>
+> $${\mathbb{E}\mathopen{}\left[\sum_{i=1}^n\mathbb{1}_{D_i}\right]\mathclose{}} \approx \frac{100}{1.134} \approx 88 \tag{44}$$
+>
+> Where the prevalence is 0.1%, the NNE is about 11.09:
+>
+> $${\mathbb{E}\mathopen{}\left[\sum_{i=1}^n\mathbb{1}_{D_i}\right]\mathclose{}} \approx \frac{100}{11.09} \approx 9 \tag{45}$$
+>
+> [Figure 6](#fig-number-needed-to-evaluate) shows the same counts, as 88 and 9 dark tiles.
+
+> **NOTE:**
+>
+> **Exercise 8 (NNE in terms of two ratios)** Suppose a [diagnostic test](#def-diagnostic-test) has nonzero [sensitivity](#def-sensitivity) and the disease has nonzero [prevalence](#def-prevalence).
+>
+> Derive an [expression](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) for the [number needed to evaluate](#def-number-needed-to-evaluate) of the [test](#def-diagnostic-test) from the expression for its [positive predictive value](#def-ppv) in [Theorem 4](#thm-ppv-sens-spec-prev).
+
+> **NOTE:**
+>
+> *Solution 8*. $$\begin{aligned}
+> \mathrm{NNE}
+> &= \frac{1}{\mathrm{PPV}}
+> && \text{(definition of NNE)} \\
+> &= \frac{1}{\mathopen{}\left(\frac{1}{1 + \frac{1 - \mathrm{spec}}{\mathrm{sens}} \cdot\frac{1 - \pi}{\pi}}\right)\mathclose{}}
+> && \text{(PPV in terms of the two ratios)} \\
+> &= 1 + \frac{1 - \mathrm{spec}}{\mathrm{sens}} \cdot\frac{1 - \pi}{\pi}
+> && \text{(reciprocal of a reciprocal)}
+> \end{aligned}
+> \tag{46}$$
+
+> **NOTE:**
+>
+> **Theorem 6 (The NNE is one plus the product of two ratios)** Take a [diagnostic test](#def-diagnostic-test) with [specificity](#def-specificity) $\mathrm{spec}$ and nonzero [sensitivity](#def-sensitivity) $\mathrm{sens}$, for a disease with nonzero [prevalence](#def-prevalence) $\pi$. The [number needed to evaluate](#def-number-needed-to-evaluate) is one plus the product of two [ratios](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio):
+>
+> - one minus the specificity, divided by the sensitivity;
+> - one minus the prevalence, divided by the prevalence.
+>
+> $$\mathrm{NNE}=
+> 1 + \frac{1 - \mathrm{spec}}{\mathrm{sens}} \cdot\frac{1 - \pi}{\pi}
+> \tag{47}$$
+
+> **NOTE:**
+>
+> *Proof*. By [Theorem 4](#thm-ppv-sens-spec-prev), the [positive predictive value](#def-ppv) is one over a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) that is at least 1, so it is nonzero, and the [NNE](#def-number-needed-to-evaluate) is defined. Then:
+>
+> $$\begin{aligned}
+> \mathrm{NNE}
+> &= \frac{1}{\mathrm{PPV}}
+> && \text{(definition of NNE)} \\
+> &= \frac{1}{\mathopen{}\left(\frac{1}{1 + \frac{1 - \mathrm{spec}}{\mathrm{sens}} \cdot\frac{1 - \pi}{\pi}}\right)\mathclose{}}
+> && \text{(PPV in terms of the two ratios)} \\
+> &= 1 + \frac{1 - \mathrm{spec}}{\mathrm{sens}} \cdot\frac{1 - \pi}{\pi}
+> && \text{(reciprocal of a reciprocal)}
+> \end{aligned}
+> \tag{48}$$
+
+> **NOTE:**
+>
+> **Example 15 (NNE of a COVID-19 test as the prevalence falls)** Suppose the [prevalence](#def-prevalence) of COVID-19 is 1%, and the [test](#def-diagnostic-test) of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity) keeps its 99% [sensitivity](#def-sensitivity) and 99% [specificity](#def-specificity). [Theorem 6](#thm-nne-ratio-form) gives the test’s [number needed to evaluate](#def-number-needed-to-evaluate):
+>
+> $$\begin{aligned}
+> \mathrm{NNE}
+> &= 1 + \frac{1 - 0.99}{0.99} \cdot\frac{1 - 0.01}{0.01}
+> && \text{(substitute the given values)} \\
+> &= 1 + \frac{0.01}{0.99} \cdot\frac{0.99}{0.01}
+> && \text{(subtract in each numerator)} \\
+> &= 1 + 1
+> && \text{(multiply reciprocals)} \\
+> &= 2
+> && \text{(add)}
+> \end{aligned}
+> \tag{49}$$
+>
+> Half of the people who test [positive](#def-positive-classification) have COVID-19. [Figure 7](#fig-nne-prevalence) shows the [NNE](#def-number-needed-to-evaluate) at other prevalences, and for two more tests, with specificities of 95% and 90%.
+>
+> Code: plot the NNE against the prevalence
+>
+> ``` downlit
+> three_tests <- tibble::tribble(
+>   ~specificity, ~specificity_label,
+>   0.90,         "90%",
+>   0.95,         "95%",
+>   0.99,         "99%"
+> )
+>
+> # Evenly spaced on the logarithmic axis, from 0.1% to about 50%.
+> log10_prevalences <- seq(-3, -0.3, by = 0.01)
+>
+> nne_curves <- three_tests |>
+>   tidyr::expand_grid(prevalence = 10^log10_prevalences) |>
+>   dplyr::mutate(
+>     error_ratio = (1 - specificity) / 0.99,
+>     false_per_true = error_ratio * (1 - prevalence) / prevalence,
+>     nne = 1 + false_per_true
+>   ) |>
+>   labelled::set_variable_labels(
+>     prevalence = "Prevalence",
+>     nne = "Number needed to evaluate",
+>     specificity_label = "Specificity"
+>   )
+>
+> worked_test <- tibble::tibble(
+>   prevalence = 0.01,
+>   nne = 2,
+>   specificity_label = "99%"
+> )
+>
+> test_colors <- c("90%" = "#D55E00", "95%" = "#009E73", "99%" = "#0072B2")
+> percent_labels <- scales::label_percent(drop0trailing = TRUE)
+>
+> nne_curves |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(
+>     x = prevalence,
+>     y = nne,
+>     color = specificity_label,
+>     linetype = specificity_label
+>   ) +
+>   ggplot2::geom_line(linewidth = 1) +
+>   ggplot2::geom_point(data = worked_test, size = 3, show.legend = FALSE) +
+>   ggplot2::scale_x_log10(labels = percent_labels) +
+>   ggplot2::scale_y_log10() +
+>   ggplot2::scale_color_manual(values = test_colors) +
+>   ggplot2::theme_bw(base_size = 14) +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Three falling curves of the number needed to evaluate against prevalence, from 0.1% to 50%. At a prevalence of 0.1% the curves start near 11, 51 and 102, for specificities of 99%, 95% and 90%. All three approach 1 as the prevalence rises. A point marks 2 on the lowest curve, at 1%.](classification_files/figure-html/fig-nne-prevalence-1.png)](classification_files/figure-html/fig-nne-prevalence-1.png "Figure 7: The number needed to evaluate of three tests, each with a sensitivity of 99%, against the prevalence of the disease. Both axes have logarithmic scales. The point marks a prevalence of 1% and a specificity of 99%, where the number needed to evaluate is 2.")
+> >
+> > Figure 7: The number needed to evaluate of three tests, each with a sensitivity of 99%, against the prevalence of the disease. Both axes have logarithmic scales. The point marks a prevalence of 1% and a specificity of 99%, where the number needed to evaluate is 2.
 
 # 3 Agreement between two classifiers
 
@@ -666,7 +1005,7 @@ So far, we have compared a test with the true disease status. The same tools app
 
 > **NOTE:**
 >
-> **Definition 18 (Agreement table)** For $n$ observations that an agent and a reference each classify as [positive](#def-positive-classification) or [negative](#def-negative-classification), the **agreement table** counts the four combinations:
+> **Definition 19 (Agreement table)** For $n$ observations that an agent and a reference each classify as [positive](#def-positive-classification) or [negative](#def-negative-classification), the **agreement table** counts the four combinations:
 >
 > |                    | Reference positive | Reference negative |   Total |
 > |--------------------|-------------------:|-------------------:|--------:|
@@ -676,13 +1015,13 @@ So far, we have compared a test with the true disease status. The same tools app
 >
 > The cells $a$ and $d$ count agreements, the cells $b$ and $c$ count disagreements, and the four cells together count every observation:
 >
-> $$n \stackrel{\text{def}}{=}a + b + c + d \tag{37}$$
+> $$n \stackrel{\text{def}}{=}a + b + c + d \tag{50}$$
 >
-> Source: Wikipedia contributors [\[11\]](#ref-wikipedia_confusion_matrix).
+> Source: Wikipedia contributors [\[12\]](#ref-wikipedia_confusion_matrix).
 
 > **NOTE:**
 >
-> **Example 13 (Agreement table for a COVID-19 test)** Apply the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity) to $n = 10{,}000$ people from the population of [Example 8](#exm-prevalence), with the true disease status as the reference. With 7% prevalence, $0.07 \times 10{,}000 = 700$ people have COVID-19 and $10{,}000 - 700 = 9{,}300$ do not. With 99% sensitivity, the test is positive for $0.99 \times 700 = 693$ of the 700; with 99% specificity, it is negative for $0.99 \times 9{,}300 = 9{,}207$ of the 9,300. So the test is positive for $9{,}300 - 9{,}207 = 93$ people without COVID-19 and negative for $700 - 693 = 7$ people with it. The agreement table ([Definition 18](#def-agreement-table)) is:
+> **Example 16 (Agreement table for a COVID-19 test)** Apply the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity) to $n = 10{,}000$ people from the population of [Example 8](#exm-prevalence), with the true disease status as the reference. With 7% prevalence, $0.07 \times 10{,}000 = 700$ people have COVID-19 and $10{,}000 - 700 = 9{,}300$ do not. With 99% sensitivity, the test is positive for $0.99 \times 700 = 693$ of the 700; with 99% specificity, it is negative for $0.99 \times 9{,}300 = 9{,}207$ of the 9,300. So the test is positive for $9{,}300 - 9{,}207 = 93$ people without COVID-19 and negative for $700 - 693 = 7$ people with it. The agreement table ([Definition 19](#def-agreement-table)) is:
 >
 > |                   |  COVID-19 |   No COVID-19 |      Total |
 > |-------------------|----------:|--------------:|-----------:|
@@ -703,20 +1042,20 @@ So far, we have compared a test with the true disease status. The same tools app
 
 > **NOTE:**
 >
-> **Definition 19 (Overall agreement)** Let:
+> **Definition 20 (Overall agreement)** Let:
 >
 > - $A$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that the agent makes a [positive classification](#def-positive-classification) for an observation drawn from a [population](exploratory-descriptive.llms.md#def-population), with [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement) $\neg A$.
 > - $R$ be the event that the reference makes a positive classification for the same observation, with complement $\neg R$.
 >
 > The **overall agreement** of the agent and the reference on that population is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that they assign the same class to the observation:
 >
-> $$p_o \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(A \cap R\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg A \cap \neg R\right)\mathclose{}} \tag{38}$$
+> $$p_o \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(A \cap R\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg A \cap \neg R\right)\mathclose{}} \tag{51}$$
 >
-> Source: Cohen [\[12\]](#ref-cohen1960coefficient).
+> Source: Cohen [\[13\]](#ref-cohen1960coefficient).
 
 > **NOTE:**
 >
-> **Example 14 (Overall agreement for the COVID-19 test)** Apply the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity) to the [population](exploratory-descriptive.llms.md#def-population) of [Example 8](#exm-prevalence), with the test as the agent ($A = {+}$) and the disease status as the reference ($R = D$). By the [multiplication rule for conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-law-conditional-prob), with [sensitivity](#def-sensitivity) ${\Pr\mathopen{}\left({+}\mid D\right)\mathclose{}} = 0.99$, [specificity](#def-specificity) ${\Pr\mathopen{}\left({-}\mid \neg D\right)\mathclose{}} = 0.99$, [prevalence](#def-prevalence) ${\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07$, and ${\Pr\mathopen{}\left(\neg D\right)\mathclose{}} = 0.93$ ([Example 8](#exm-prevalence)), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a person has COVID-19 and tests [positive](#def-positive-classification) is:
+> **Example 17 (Overall agreement for the COVID-19 test)** Apply the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity) to the [population](exploratory-descriptive.llms.md#def-population) of [Example 8](#exm-prevalence), with the test as the agent ($A = {+}$) and the disease status as the reference ($R = D$). By the [multiplication rule for conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-law-conditional-prob), with [sensitivity](#def-sensitivity) ${\Pr\mathopen{}\left({+}\mid D\right)\mathclose{}} = 0.99$, [specificity](#def-specificity) ${\Pr\mathopen{}\left({-}\mid \neg D\right)\mathclose{}} = 0.99$, [prevalence](#def-prevalence) ${\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07$, and ${\Pr\mathopen{}\left(\neg D\right)\mathclose{}} = 0.93$ ([Example 8](#exm-prevalence)), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a person has COVID-19 and tests [positive](#def-positive-classification) is:
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left({+}\cap D\right)\mathclose{}}
@@ -727,7 +1066,7 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.0693
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{39}$$
+> \tag{52}$$
 >
 > and the probability that a person does not have COVID-19 and tests [negative](#def-negative-classification) is:
 >
@@ -740,7 +1079,7 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.9207
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{40}$$
+> \tag{53}$$
 >
 > Then the [overall agreement](#def-overall-agreement) is:
 >
@@ -753,19 +1092,19 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.99
 > && \text{(add)}
 > \end{aligned}
-> \tag{41}$$
+> \tag{54}$$
 
 > **NOTE:**
 >
-> **Definition 20 (Estimated overall agreement)** The **estimated overall agreement** of an [agreement table](#def-agreement-table) is the [sample proportion](exploratory-descriptive.llms.md#def-sample-proportion) of observations on which the agent and the reference assign the same [class](#def-class), which [estimates](estimation.llms.md#def-estimate) the [overall agreement](#def-overall-agreement) $p_o$:
+> **Definition 21 (Estimated overall agreement)** The **estimated overall agreement** of an [agreement table](#def-agreement-table) is the [sample proportion](exploratory-descriptive.llms.md#def-sample-proportion) of observations on which the agent and the reference assign the same [class](#def-class), which [estimates](estimation.llms.md#def-estimate) the [overall agreement](#def-overall-agreement) $p_o$:
 >
-> $$\widehat{p}_o \stackrel{\text{def}}{=}\frac{a + d}{n} \tag{42}$$
+> $$\widehat{p}_o \stackrel{\text{def}}{=}\frac{a + d}{n} \tag{55}$$
 >
-> Source: Cohen [\[12\]](#ref-cohen1960coefficient).
+> Source: Cohen [\[13\]](#ref-cohen1960coefficient).
 
 > **NOTE:**
 >
-> **Example 15 (Estimated overall agreement for the COVID-19 test)** For the [agreement table](#def-agreement-table) of [Example 13](#exm-agreement-table-covid), the [estimated overall agreement](#def-estimated-overall-agreement) is:
+> **Example 18 (Estimated overall agreement for the COVID-19 test)** For the [agreement table](#def-agreement-table) of [Example 16](#exm-agreement-table-covid), the [estimated overall agreement](#def-estimated-overall-agreement) is:
 >
 > $$\begin{aligned}
 > \widehat{p}_o
@@ -776,21 +1115,21 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.99
 > && \text{(divide)}
 > \end{aligned}
-> \tag{43}$$
+> \tag{56}$$
 >
-> This [estimate](estimation.llms.md#def-estimate) equals the [overall agreement](#def-overall-agreement) $p_o = 0.99$ of [Example 14](#exm-overall-agreement), because the table’s cell [sample proportions](exploratory-descriptive.llms.md#def-sample-proportion) $a / n = 0.0693$ and $d / n = 0.9207$ equal the joint [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left({+}\cap D\right)\mathclose{}}$ and ${\Pr\mathopen{}\left({-}\cap \neg D\right)\mathclose{}}$.
+> This [estimate](estimation.llms.md#def-estimate) equals the [overall agreement](#def-overall-agreement) $p_o = 0.99$ of [Example 17](#exm-overall-agreement), because the table’s cell [sample proportions](exploratory-descriptive.llms.md#def-sample-proportion) $a / n = 0.0693$ and $d / n = 0.9207$ equal the joint [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left({+}\cap D\right)\mathclose{}}$ and ${\Pr\mathopen{}\left({-}\cap \neg D\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Definition 21 (Positive agreement)** The **positive agreement** (also called the *average positive agreement*) of an agreement table ([Definition 18](#def-agreement-table)) with $2a + b + c > 0$ is the number of [positive classifications](#def-positive-classification) the agent and the reference share, counted once for each classifier, as a proportion of all their positive classifications:
+> **Definition 22 (Positive agreement)** The **positive agreement** (also called the *average positive agreement*) of an agreement table ([Definition 19](#def-agreement-table)) with $2a + b + c > 0$ is the number of [positive classifications](#def-positive-classification) the agent and the reference share, counted once for each classifier, as a proportion of all their positive classifications:
 >
-> $$p_{\text{pos}} \stackrel{\text{def}}{=}\frac{2a}{2a + b + c} \tag{44}$$
+> $$p_{\text{pos}} \stackrel{\text{def}}{=}\frac{2a}{2a + b + c} \tag{57}$$
 >
-> Source: Cicchetti and Feinstein [\[13\]](#ref-cicchetti1990high).
+> Source: Cicchetti and Feinstein [\[14\]](#ref-cicchetti1990high).
 
 > **NOTE:**
 >
-> **Example 16 (Positive agreement for the COVID-19 test)** For the agreement table of [Example 13](#exm-agreement-table-covid), the positive agreement ([Definition 21](#def-positive-agreement)) is:
+> **Example 19 (Positive agreement for the COVID-19 test)** For the agreement table of [Example 16](#exm-agreement-table-covid), the positive agreement ([Definition 22](#def-positive-agreement)) is:
 >
 > $$\begin{aligned}
 > p_{\text{pos}}
@@ -803,21 +1142,21 @@ So far, we have compared a test with the true disease status. The same tools app
 > &\approx 0.933
 > && \text{(divide)}
 > \end{aligned}
-> \tag{45}$$
+> \tag{58}$$
 >
-> The positive agreement is lower than the overall agreement ([Example 14](#exm-overall-agreement)), because the 93 [false positives](#def-false-positive) are large relative to the 693 [true positives](#def-true-positive).
+> The positive agreement is lower than the overall agreement ([Example 17](#exm-overall-agreement)), because the 93 [false positives](#def-false-positive) are large relative to the 693 [true positives](#def-true-positive).
 
 > **NOTE:**
 >
-> **Definition 22 (Negative agreement)** The **negative agreement** (also called the *average negative agreement*) of an agreement table ([Definition 18](#def-agreement-table)) with $2d + b + c > 0$ is the number of [negative classifications](#def-negative-classification) the agent and the reference share, counted once for each classifier, as a proportion of all their negative classifications:
+> **Definition 23 (Negative agreement)** The **negative agreement** (also called the *average negative agreement*) of an agreement table ([Definition 19](#def-agreement-table)) with $2d + b + c > 0$ is the number of [negative classifications](#def-negative-classification) the agent and the reference share, counted once for each classifier, as a proportion of all their negative classifications:
 >
-> $$p_{\text{neg}} \stackrel{\text{def}}{=}\frac{2d}{2d + b + c} \tag{46}$$
+> $$p_{\text{neg}} \stackrel{\text{def}}{=}\frac{2d}{2d + b + c} \tag{59}$$
 >
-> Source: Cicchetti and Feinstein [\[13\]](#ref-cicchetti1990high).
+> Source: Cicchetti and Feinstein [\[14\]](#ref-cicchetti1990high).
 
 > **NOTE:**
 >
-> **Example 17 (Negative agreement for the COVID-19 test)** For the agreement table of [Example 13](#exm-agreement-table-covid), the negative agreement ([Definition 22](#def-negative-agreement)) is:
+> **Example 20 (Negative agreement for the COVID-19 test)** For the agreement table of [Example 16](#exm-agreement-table-covid), the negative agreement ([Definition 23](#def-negative-agreement)) is:
 >
 > $$\begin{aligned}
 > p_{\text{neg}}
@@ -830,19 +1169,19 @@ So far, we have compared a test with the true disease status. The same tools app
 > &\approx 0.995
 > && \text{(divide)}
 > \end{aligned}
-> \tag{47}$$
+> \tag{60}$$
 >
-> The negative agreement is even higher than the overall agreement ([Example 14](#exm-overall-agreement)), because the 100 disagreements are small relative to the 9,207 shared negative calls.
+> The negative agreement is even higher than the overall agreement ([Example 17](#exm-overall-agreement)), because the 100 disagreements are small relative to the 9,207 shared negative calls.
 
 > **NOTE:**
 >
-> **Definition 23 (Agent-only rate)** The **agent-only rate** of an agreement table ([Definition 18](#def-agreement-table)) is the proportion of observations that the agent assigns a [positive classification](#def-positive-classification) and the reference assigns a [negative classification](#def-negative-classification):
+> **Definition 24 (Agent-only rate)** The **agent-only rate** of an agreement table ([Definition 19](#def-agreement-table)) is the proportion of observations that the agent assigns a [positive classification](#def-positive-classification) and the reference assigns a [negative classification](#def-negative-classification):
 >
-> $$p_{\text{agent}} \stackrel{\text{def}}{=}\frac{b}{n} \tag{48}$$
+> $$p_{\text{agent}} \stackrel{\text{def}}{=}\frac{b}{n} \tag{61}$$
 
 > **NOTE:**
 >
-> **Example 18 (Agent-only rate for the COVID-19 test)** For the agreement table of [Example 13](#exm-agreement-table-covid), the agent-only rate ([Definition 23](#def-agent-only-rate)) is:
+> **Example 21 (Agent-only rate for the COVID-19 test)** For the agreement table of [Example 16](#exm-agreement-table-covid), the agent-only rate ([Definition 24](#def-agent-only-rate)) is:
 >
 > $$\begin{aligned}
 > p_{\text{agent}}
@@ -851,13 +1190,13 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.0093
 > && \text{(divide)}
 > \end{aligned}
-> \tag{49}$$
+> \tag{62}$$
 >
 > so about 9 of every 1,000 people tested are called positive by the test and negative by the reference.
 
 > **NOTE:**
 >
-> **Definition 24 (Test measures estimated from an agreement table)** Treating the reference as the truth, an agreement table ([Definition 18](#def-agreement-table)) estimates four measures of the agent:
+> **Definition 25 (Test measures estimated from an agreement table)** Treating the reference as the truth, an agreement table ([Definition 19](#def-agreement-table)) estimates four measures of the agent:
 >
 > - its [sensitivity](#def-sensitivity);
 > - its [specificity](#def-specificity);
@@ -871,15 +1210,15 @@ So far, we have compared a test with the true disease status. The same tools app
 > \\
 > \widehat{\text{specificity}} &\stackrel{\text{def}}{=}\frac{d}{b + d},
 > \\
-> \widehat{\text{PPV}} &\stackrel{\text{def}}{=}\frac{a}{a + b},
+> \widehat{\mathrm{PPV}} &\stackrel{\text{def}}{=}\frac{a}{a + b},
 > \\
-> \widehat{\text{NPV}} &\stackrel{\text{def}}{=}\frac{d}{c + d}.
+> \widehat{\mathrm{NPV}} &\stackrel{\text{def}}{=}\frac{d}{c + d}.
 > \end{aligned}
-> \tag{50}$$
+> \tag{63}$$
 
 > **NOTE:**
 >
-> **Example 19 (Test measures for the COVID-19 test)** For the agreement table of [Example 13](#exm-agreement-table-covid), [Definition 24](#def-agreement-test-measures) gives:
+> **Example 22 (Test measures for the COVID-19 test)** For the agreement table of [Example 16](#exm-agreement-table-covid), [Definition 25](#def-agreement-test-measures) gives:
 >
 > ``` downlit
 > test_measures <- with(as.list(agree_covid), c(
@@ -899,18 +1238,18 @@ So far, we have compared a test with the true disease status. The same tools app
 
 > **NOTE:**
 >
-> **Exercise 6 (Positive agreement from PPV and sensitivity)** For an agreement table ([Definition 18](#def-agreement-table)) with $a > 0$, write the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated positive predictive value and sensitivity ([Definition 24](#def-agreement-test-measures)) in terms of the table’s cells.
+> **Exercise 9 (Positive agreement from PPV and sensitivity)** For an agreement table ([Definition 19](#def-agreement-table)) with $a > 0$, write the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated positive predictive value and sensitivity ([Definition 25](#def-agreement-test-measures)) in terms of the table’s cells.
 
 > **NOTE:**
 >
-> *Solution 6*. Because $a > 0$, both $a + b$ and $a + c$ are positive, so both estimates are defined and positive:
+> *Solution 9*. Because $a > 0$, both $a + b$ and $a + c$ are positive, so both estimates are defined and positive:
 >
 > $$\begin{aligned}
-> H\mathopen{}\left(\widehat{\text{PPV}}, \widehat{\text{sensitivity}}\right)\mathclose{}
-> &= \frac{2}{\frac{1}{\widehat{\text{PPV}}} + \frac{1}{\widehat{\text{sensitivity}}}}
+> H\mathopen{}\left(\widehat{\mathrm{PPV}}, \widehat{\text{sensitivity}}\right)\mathclose{}
+> &= \frac{2}{\frac{1}{\widehat{\mathrm{PPV}}} + \frac{1}{\widehat{\text{sensitivity}}}}
 > && \text{(definition of } H \text{)} \\
 > &= \frac{2}{\frac{1}{a / (a + b)} + \frac{1}{\widehat{\text{sensitivity}}}}
-> && \text{(definition of } \widehat{\text{PPV}} \text{)} \\
+> && \text{(definition of } \widehat{\mathrm{PPV}} \text{)} \\
 > &= \frac{2}{\frac{1}{a / (a + b)} + \frac{1}{a / (a + c)}}
 > && \text{(definition of } \widehat{\text{sensitivity}} \text{)} \\
 > &= \frac{2}{\frac{a + b}{a} + \frac{1}{a / (a + c)}}
@@ -930,24 +1269,24 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= \frac{2a}{2a + b + c}
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{51}$$
+> \tag{64}$$
 
 > **NOTE:**
 >
-> **Theorem 5 (Positive agreement is a harmonic mean)** For an agreement table with $a > 0$, the positive agreement ([Definition 21](#def-positive-agreement)) is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated positive predictive value and sensitivity ([Definition 24](#def-agreement-test-measures)):
+> **Theorem 7 (Positive agreement is a harmonic mean)** For an [agreement table](#def-agreement-table) whose count of positives from both the agent and the reference is positive, $a > 0$, the positive agreement ([Definition 22](#def-positive-agreement)) is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated positive predictive value and sensitivity ([Definition 25](#def-agreement-test-measures)):
 >
-> $$p_{\text{pos}} = H\mathopen{}\left(\widehat{\text{PPV}}, \widehat{\text{sensitivity}}\right)\mathclose{}
-> \tag{52}$$
+> $$p_{\text{pos}} = H\mathopen{}\left(\widehat{\mathrm{PPV}}, \widehat{\text{sensitivity}}\right)\mathclose{}
+> \tag{65}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Exercise 6](#exr-pos-agreement-harmonic), the harmonic mean equals $2a / (2a + b + c)$, which is $p_{\text{pos}}$ by [Definition 21](#def-positive-agreement).
+> *Proof*. By [Exercise 9](#exr-pos-agreement-harmonic), the harmonic mean equals $2a / (2a + b + c)$, which is $p_{\text{pos}}$ by [Definition 22](#def-positive-agreement).
 
 > **NOTE:**
 >
-> **Example 20 (Positive agreement of the COVID-19 test as a harmonic mean)**  
+> **Example 23 (Positive agreement of the COVID-19 test as a harmonic mean)**  
 >
-> For the agreement table of [Example 13](#exm-agreement-table-covid), the estimated positive predictive value is $693 / 786$ and the estimated sensitivity is $693 / 700$ ([Example 19](#exm-agreement-test-measures)). [Theorem 5](#thm-pos-agreement-harmonic) gives:
+> For the agreement table of [Example 16](#exm-agreement-table-covid), the estimated positive predictive value is $693 / 786$ and the estimated sensitivity is $693 / 700$ ([Example 22](#exm-agreement-test-measures)). [Theorem 7](#thm-pos-agreement-harmonic) gives:
 >
 > $$\begin{aligned}
 > p_{\text{pos}}
@@ -966,24 +1305,24 @@ So far, we have compared a test with the true disease status. The same tools app
 > &\approx 0.933
 > && \text{(divide)}
 > \end{aligned}
-> \tag{53}$$
+> \tag{66}$$
 >
-> which matches [Example 16](#exm-positive-agreement). The lower positive predictive value (about 0.88) pulls the positive agreement down from the sensitivity (0.99), as in [the harmonic mean of 0.5 and 1](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#exm-harmonic-mean).
+> which matches [Example 19](#exm-positive-agreement). The lower positive predictive value (about 0.88) pulls the positive agreement down from the sensitivity (0.99), as in [the harmonic mean of 0.5 and 1](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#exm-harmonic-mean).
 
 > **NOTE:**
 >
-> **Exercise 7 (Negative agreement from NPV and specificity)** For an agreement table ([Definition 18](#def-agreement-table)) with $d > 0$, write the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated negative predictive value and specificity ([Definition 24](#def-agreement-test-measures)) in terms of the table’s cells.
+> **Exercise 10 (Negative agreement from NPV and specificity)** For an agreement table ([Definition 19](#def-agreement-table)) with $d > 0$, write the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated negative predictive value and specificity ([Definition 25](#def-agreement-test-measures)) in terms of the table’s cells.
 
 > **NOTE:**
 >
-> *Solution 7*. Because $d > 0$, both $c + d$ and $b + d$ are positive, so both estimates are defined and positive:
+> *Solution 10*. Because $d > 0$, both $c + d$ and $b + d$ are positive, so both estimates are defined and positive:
 >
 > $$\begin{aligned}
-> H\mathopen{}\left(\widehat{\text{NPV}}, \widehat{\text{specificity}}\right)\mathclose{}
-> &= \frac{2}{\frac{1}{\widehat{\text{NPV}}} + \frac{1}{\widehat{\text{specificity}}}}
+> H\mathopen{}\left(\widehat{\mathrm{NPV}}, \widehat{\text{specificity}}\right)\mathclose{}
+> &= \frac{2}{\frac{1}{\widehat{\mathrm{NPV}}} + \frac{1}{\widehat{\text{specificity}}}}
 > && \text{(definition of } H \text{)} \\
 > &= \frac{2}{\frac{1}{d / (c + d)} + \frac{1}{\widehat{\text{specificity}}}}
-> && \text{(definition of } \widehat{\text{NPV}} \text{)} \\
+> && \text{(definition of } \widehat{\mathrm{NPV}} \text{)} \\
 > &= \frac{2}{\frac{1}{d / (c + d)} + \frac{1}{d / (b + d)}}
 > && \text{(definition of } \widehat{\text{specificity}} \text{)} \\
 > &= \frac{2}{\frac{c + d}{d} + \frac{1}{d / (b + d)}}
@@ -1003,22 +1342,22 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= \frac{2d}{2d + b + c}
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{54}$$
+> \tag{67}$$
 
 > **NOTE:**
 >
-> **Theorem 6 (Negative agreement is a harmonic mean)** For an agreement table with $d > 0$, the negative agreement ([Definition 22](#def-negative-agreement)) is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated negative predictive value and specificity ([Definition 24](#def-agreement-test-measures)):
+> **Theorem 8 (Negative agreement is a harmonic mean)** For an [agreement table](#def-agreement-table) whose count of negatives from both the agent and the reference is positive, $d > 0$, the negative agreement ([Definition 23](#def-negative-agreement)) is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated negative predictive value and specificity ([Definition 25](#def-agreement-test-measures)):
 >
-> $$p_{\text{neg}} = H\mathopen{}\left(\widehat{\text{NPV}}, \widehat{\text{specificity}}\right)\mathclose{}
-> \tag{55}$$
+> $$p_{\text{neg}} = H\mathopen{}\left(\widehat{\mathrm{NPV}}, \widehat{\text{specificity}}\right)\mathclose{}
+> \tag{68}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Exercise 7](#exr-neg-agreement-harmonic), the harmonic mean equals $2d / (2d + b + c)$, which is $p_{\text{neg}}$ by [Definition 22](#def-negative-agreement).
+> *Proof*. By [Exercise 10](#exr-neg-agreement-harmonic), the harmonic mean equals $2d / (2d + b + c)$, which is $p_{\text{neg}}$ by [Definition 23](#def-negative-agreement).
 
 > **NOTE:**
 >
-> **Example 21 (Negative agreement of the COVID-19 test as a harmonic mean)** For the agreement table of [Example 13](#exm-agreement-table-covid), the estimated negative predictive value is $9{,}207 / 9{,}214$ and the estimated specificity is $9{,}207 / 9{,}300$ ([Example 19](#exm-agreement-test-measures)). [Theorem 6](#thm-neg-agreement-harmonic) gives:
+> **Example 24 (Negative agreement of the COVID-19 test as a harmonic mean)** For the agreement table of [Example 16](#exm-agreement-table-covid), the estimated negative predictive value is $9{,}207 / 9{,}214$ and the estimated specificity is $9{,}207 / 9{,}300$ ([Example 22](#exm-agreement-test-measures)). [Theorem 8](#thm-neg-agreement-harmonic) gives:
 >
 > $$\begin{aligned}
 > p_{\text{neg}}
@@ -1037,32 +1376,34 @@ So far, we have compared a test with the true disease status. The same tools app
 > &\approx 0.995
 > && \text{(divide)}
 > \end{aligned}
-> \tag{56}$$
+> \tag{69}$$
 >
-> which matches [Example 17](#exm-negative-agreement).
+> which matches [Example 20](#exm-negative-agreement).
 
 ## 3.3 Cohen’s kappa
 
 > **NOTE:**
 >
-> **Definition 25 (Chance agreement)** Let:
+> **Definition 26 (Chance agreement)** Let:
 >
 > - $A$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that the agent makes a [positive classification](#def-positive-classification) for an observation drawn from a [population](exploratory-descriptive.llms.md#def-population), with [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement) $\neg A$.
 > - $R$ be the event that the reference makes a positive classification for the same observation, with complement $\neg R$.
 >
 > The **chance agreement** of the agent and the reference on that population is the [overall agreement](#def-overall-agreement) they would have if $A$ and $R$ were [statistically independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with their marginal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(A\right)\mathclose{}}$ and ${\Pr\mathopen{}\left(R\right)\mathclose{}}$:
 >
-> $$p_e \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(A\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(R\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg A\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(\neg R\right)\mathclose{}} \tag{57}$$
+> $$p_e \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(A\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(R\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg A\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(\neg R\right)\mathclose{}} \tag{70}$$
 >
-> Source: Cohen [\[12\]](#ref-cohen1960coefficient).
+> Source: Cohen [\[13\]](#ref-cohen1960coefficient).
 
 > **NOTE:**
 >
-> **Example 22 (Chance agreement for the COVID-19 test)** Apply the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity) to the [population](exploratory-descriptive.llms.md#def-population) of [Example 8](#exm-prevalence), with the test as the agent ($A = {+}$) and the disease status as the reference ($R = D$). By [Theorem 2](#thm-prob-positive), with [sensitivity](#def-sensitivity) $\text{sens} = 0.99$, [specificity](#def-specificity) $\text{spec} = 0.99$, and [prevalence](#def-prevalence) $\pi= {\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07$, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [positive](#def-positive-classification) test is:
+> **Example 25 (Chance agreement for the COVID-19 test)**  
+>
+> Apply the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity) to the [population](exploratory-descriptive.llms.md#def-population) of [Example 8](#exm-prevalence), with the test as the agent ($A = {+}$) and the disease status as the reference ($R = D$). By [Theorem 2](#thm-prob-positive), with [sensitivity](#def-sensitivity) $\mathrm{sens}= 0.99$, [specificity](#def-specificity) $\mathrm{spec}= 0.99$, and [prevalence](#def-prevalence) $\pi= {\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07$, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [positive](#def-positive-classification) test is:
 >
 > $$\begin{aligned}
 > {\Pr\mathopen{}\left({+}\right)\mathclose{}}
-> &= \text{sens} \cdot\pi+ \mathopen{}\left(1 - \text{spec}\right)\mathclose{} \cdot\mathopen{}\left(1 - \pi\right)\mathclose{}
+> &= \mathrm{sens}\cdot\pi+ {\mathopen{}\left(1 - \mathrm{spec}\right)\mathclose{}} \cdot{\mathopen{}\left(1 - \pi\right)\mathclose{}}
 > && \text{(probability of a positive test)} \\
 > &= 0.99 \cdot 0.07 + \mathopen{}\left(1 - 0.99\right)\mathclose{} \cdot\mathopen{}\left(1 - 0.07\right)\mathclose{}
 > && \text{(substitute the given values)} \\
@@ -1073,7 +1414,7 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.0786
 > && \text{(add)}
 > \end{aligned}
-> \tag{58}$$
+> \tag{71}$$
 >
 > By the [complement rule](https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg0) and [Theorem 1](#thm-negative-classification-complement), the probability of a [negative](#def-negative-classification) test is:
 >
@@ -1088,7 +1429,7 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.9214
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{59}$$
+> \tag{72}$$
 >
 > With ${\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07$ and ${\Pr\mathopen{}\left(\neg D\right)\mathclose{}} = 0.93$ ([Example 8](#exm-prevalence)), the [chance agreement](#def-chance-agreement) is:
 >
@@ -1103,21 +1444,21 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.862404
 > && \text{(add)}
 > \end{aligned}
-> \tag{60}$$
+> \tag{73}$$
 >
 > Because nearly everyone tests negative and does not have COVID-19, two [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) classifiers with ${\Pr\mathopen{}\left({+}\right)\mathclose{}} = 0.0786$ and ${\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07$ would agree on about 86% of people by chance alone.
 
 > **NOTE:**
 >
-> **Definition 26 (Estimated chance agreement)** The **estimated chance agreement** of an [agreement table](#def-agreement-table) [estimates](estimation.llms.md#def-estimate) the [chance agreement](#def-chance-agreement) $p_e$ by replacing the marginal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(A\right)\mathclose{}}$, ${\Pr\mathopen{}\left(R\right)\mathclose{}}$, ${\Pr\mathopen{}\left(\neg A\right)\mathclose{}}$, and ${\Pr\mathopen{}\left(\neg R\right)\mathclose{}}$ with the table’s marginal [sample proportions](exploratory-descriptive.llms.md#def-sample-proportion) $(a + b) / n$, $(a + c) / n$, $(c + d) / n$, and $(b + d) / n$:
+> **Definition 27 (Estimated chance agreement)** The **estimated chance agreement** of an [agreement table](#def-agreement-table) [estimates](estimation.llms.md#def-estimate) the [chance agreement](#def-chance-agreement) $p_e$ by replacing the marginal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(A\right)\mathclose{}}$, ${\Pr\mathopen{}\left(R\right)\mathclose{}}$, ${\Pr\mathopen{}\left(\neg A\right)\mathclose{}}$, and ${\Pr\mathopen{}\left(\neg R\right)\mathclose{}}$ with the table’s marginal [sample proportions](exploratory-descriptive.llms.md#def-sample-proportion) $(a + b) / n$, $(a + c) / n$, $(c + d) / n$, and $(b + d) / n$:
 >
-> $$\widehat{p}_e \stackrel{\text{def}}{=}\frac{(a + b)(a + c) + (c + d)(b + d)}{n^2} \tag{61}$$
+> $$\widehat{p}_e \stackrel{\text{def}}{=}\frac{(a + b)(a + c) + (c + d)(b + d)}{n^2} \tag{74}$$
 >
-> Source: Cohen [\[12\]](#ref-cohen1960coefficient).
+> Source: Cohen [\[13\]](#ref-cohen1960coefficient).
 
 > **NOTE:**
 >
-> **Example 23 (Estimated chance agreement for the COVID-19 test)** For the [agreement table](#def-agreement-table) of [Example 13](#exm-agreement-table-covid), the [estimated chance agreement](#def-estimated-chance-agreement) is:
+> **Example 26 (Estimated chance agreement for the COVID-19 test)** For the [agreement table](#def-agreement-table) of [Example 16](#exm-agreement-table-covid), the [estimated chance agreement](#def-estimated-chance-agreement) is:
 >
 > $$\begin{aligned}
 > \widehat{p}_e
@@ -1132,21 +1473,21 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.862404
 > && \text{(divide)}
 > \end{aligned}
-> \tag{62}$$
+> \tag{75}$$
 >
-> This [estimate](estimation.llms.md#def-estimate) equals the [chance agreement](#def-chance-agreement) $p_e = 0.862404$ of [Example 22](#exm-chance-agreement), because the table’s marginal [sample proportions](exploratory-descriptive.llms.md#def-sample-proportion) equal the marginal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left({+}\right)\mathclose{}}$, ${\Pr\mathopen{}\left(D\right)\mathclose{}}$, ${\Pr\mathopen{}\left({-}\right)\mathclose{}}$, and ${\Pr\mathopen{}\left(\neg D\right)\mathclose{}}$.
+> This [estimate](estimation.llms.md#def-estimate) equals the [chance agreement](#def-chance-agreement) $p_e = 0.862404$ of [Example 25](#exm-chance-agreement), because the table’s marginal [sample proportions](exploratory-descriptive.llms.md#def-sample-proportion) equal the marginal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left({+}\right)\mathclose{}}$, ${\Pr\mathopen{}\left(D\right)\mathclose{}}$, ${\Pr\mathopen{}\left({-}\right)\mathclose{}}$, and ${\Pr\mathopen{}\left(\neg D\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Definition 27 (Cohen’s kappa)** For an agent and a reference with [chance agreement](#def-chance-agreement) $p_e < 1$, **Cohen’s kappa** is the agreement beyond chance, as a fraction of the largest possible agreement beyond chance, built from the [overall agreement](#def-overall-agreement) $p_o$ and the chance agreement $p_e$:
+> **Definition 28 (Cohen’s kappa)** For an agent and a reference with [chance agreement](#def-chance-agreement) $p_e < 1$, **Cohen’s kappa** is the agreement beyond chance, as a fraction of the largest possible agreement beyond chance, built from the [overall agreement](#def-overall-agreement) $p_o$ and the chance agreement $p_e$:
 >
-> $$\kappa \stackrel{\text{def}}{=}\frac{p_o - p_e}{1 - p_e} \tag{63}$$
+> $$\kappa \stackrel{\text{def}}{=}\frac{p_o - p_e}{1 - p_e} \tag{76}$$
 >
-> Source: Cohen [\[12\]](#ref-cohen1960coefficient); Wikipedia contributors [\[14\]](#ref-wikipedia_cohens_kappa).
+> Source: Cohen [\[13\]](#ref-cohen1960coefficient); Wikipedia contributors [\[15\]](#ref-wikipedia_cohens_kappa).
 
 > **NOTE:**
 >
-> **Example 24 (Cohen’s kappa for the COVID-19 test)** For the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity) in the [population](exploratory-descriptive.llms.md#def-population) of [Example 8](#exm-prevalence), the [overall agreement](#def-overall-agreement) is $p_o = 0.99$ ([Example 14](#exm-overall-agreement)) and the [chance agreement](#def-chance-agreement) is $p_e = 0.862404$ ([Example 22](#exm-chance-agreement)), so [Cohen’s kappa](#def-cohen-kappa) is:
+> **Example 27 (Cohen’s kappa for the COVID-19 test)** For the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity) in the [population](exploratory-descriptive.llms.md#def-population) of [Example 8](#exm-prevalence), the [overall agreement](#def-overall-agreement) is $p_o = 0.99$ ([Example 17](#exm-overall-agreement)) and the [chance agreement](#def-chance-agreement) is $p_e = 0.862404$ ([Example 25](#exm-chance-agreement)), so [Cohen’s kappa](#def-cohen-kappa) is:
 >
 > $$\begin{aligned}
 > \kappa
@@ -1159,19 +1500,19 @@ So far, we have compared a test with the true disease status. The same tools app
 > &\approx 0.927
 > && \text{(divide)}
 > \end{aligned}
-> \tag{64}$$
+> \tag{77}$$
 
 > **NOTE:**
 >
-> **Definition 28 (Estimated Cohen’s kappa)** For an [agreement table](#def-agreement-table) with [estimated chance agreement](#def-estimated-chance-agreement) $\widehat{p}_e < 1$, the **estimated Cohen’s kappa** [estimates](estimation.llms.md#def-estimate) [Cohen’s kappa](#def-cohen-kappa) $\kappa$ from the [estimated overall agreement](#def-estimated-overall-agreement) $\widehat{p}_o$ and the estimated chance agreement $\widehat{p}_e$:
+> **Definition 29 (Estimated Cohen’s kappa)** For an [agreement table](#def-agreement-table) with [estimated chance agreement](#def-estimated-chance-agreement) $\widehat{p}_e < 1$, the **estimated Cohen’s kappa** [estimates](estimation.llms.md#def-estimate) [Cohen’s kappa](#def-cohen-kappa) $\kappa$ from the [estimated overall agreement](#def-estimated-overall-agreement) $\widehat{p}_o$ and the estimated chance agreement $\widehat{p}_e$:
 >
-> $$\hat{\kappa}\stackrel{\text{def}}{=}\frac{\widehat{p}_o - \widehat{p}_e}{1 - \widehat{p}_e} \tag{65}$$
+> $$\hat{\kappa}\stackrel{\text{def}}{=}\frac{\widehat{p}_o - \widehat{p}_e}{1 - \widehat{p}_e} \tag{78}$$
 >
-> Source: Cohen [\[12\]](#ref-cohen1960coefficient); Wikipedia contributors [\[14\]](#ref-wikipedia_cohens_kappa).
+> Source: Cohen [\[13\]](#ref-cohen1960coefficient); Wikipedia contributors [\[15\]](#ref-wikipedia_cohens_kappa).
 
 > **NOTE:**
 >
-> **Example 25 (Estimated Cohen’s kappa for the COVID-19 test)** For the [agreement table](#def-agreement-table) of [Example 13](#exm-agreement-table-covid), the [estimated overall agreement](#def-estimated-overall-agreement) is $\widehat{p}_o = 0.99$ ([Example 15](#exm-estimated-overall-agreement)) and the [estimated chance agreement](#def-estimated-chance-agreement) is $\widehat{p}_e = 0.862404$ ([Example 23](#exm-estimated-chance-agreement)), so the [estimated Cohen’s kappa](#def-estimated-cohen-kappa) is:
+> **Example 28 (Estimated Cohen’s kappa for the COVID-19 test)** For the [agreement table](#def-agreement-table) of [Example 16](#exm-agreement-table-covid), the [estimated overall agreement](#def-estimated-overall-agreement) is $\widehat{p}_o = 0.99$ ([Example 18](#exm-estimated-overall-agreement)) and the [estimated chance agreement](#def-estimated-chance-agreement) is $\widehat{p}_e = 0.862404$ ([Example 26](#exm-estimated-chance-agreement)), so the [estimated Cohen’s kappa](#def-estimated-cohen-kappa) is:
 >
 > $$\begin{aligned}
 > \hat{\kappa}
@@ -1184,7 +1525,7 @@ So far, we have compared a test with the true disease status. The same tools app
 > &\approx 0.927
 > && \text{(divide)}
 > \end{aligned}
-> \tag{66}$$
+> \tag{79}$$
 >
 > ``` downlit
 > kappa_from_table <- function(a, b, c, d) {
@@ -1197,11 +1538,11 @@ So far, we have compared a test with the true disease status. The same tools app
 > #> [1] 0.927323
 > ```
 >
-> This [estimate](estimation.llms.md#def-estimate) equals [Cohen’s kappa](#def-cohen-kappa) $\kappa \approx 0.927$ of [Example 24](#exm-cohen-kappa-covid), because $\widehat{p}_o = p_o$ and $\widehat{p}_e = p_e$.
+> This [estimate](estimation.llms.md#def-estimate) equals [Cohen’s kappa](#def-cohen-kappa) $\kappa \approx 0.927$ of [Example 27](#exm-cohen-kappa-covid), because $\widehat{p}_o = p_o$ and $\widehat{p}_e = p_e$.
 
 > **NOTE:**
 >
-> **Example 26 (High agreement but low kappa)** Now apply the same test to $n = 100{,}000$ people in a [population](exploratory-descriptive.llms.md#def-population) where the [prevalence](#def-prevalence) is only 0.5%. Then:
+> **Example 29 (High agreement but low kappa)** Now apply the same test to $n = 100{,}000$ people in a [population](exploratory-descriptive.llms.md#def-population) where the [prevalence](#def-prevalence) is only 0.5%. Then:
 >
 > - $0.005 \times 100{,}000 = 500$ people have COVID-19 and $100{,}000 - 500 = 99{,}500$ do not;
 > - with 99% [sensitivity](#def-sensitivity), the test is positive for $a = 0.99 \times 500 = 495$ people with COVID-19 and negative for $c = 500 - 495 = 5$;
@@ -1222,13 +1563,13 @@ So far, we have compared a test with the true disease status. The same tools app
 >
 > The [estimated overall agreement](#def-estimated-overall-agreement) is still 0.99, but the [estimated Cohen’s kappa](#def-estimated-cohen-kappa) drops to about 0.49 and the [positive agreement](#def-positive-agreement) to about 0.50, while the [negative agreement](#def-negative-agreement) stays at about 0.995. The positive and negative agreements show where the classifiers disagree: the test and the reference agree on negatives and disagree on about half of the positive calls.
 >
-> Source: Feinstein and Cicchetti [\[15\]](#ref-feinstein1990high) (the first paradox).
+> Source: Feinstein and Cicchetti [\[16\]](#ref-feinstein1990high) (the first paradox).
 
 > **NOTE:**
 >
-> *Remark 3* (Kappa depends on prevalence). When both classifiers call one [class](#def-class) rarely, the [chance agreement](#def-chance-agreement) $p_e$ is close to 1, so the same [overall agreement](#def-overall-agreement) leaves little room for agreement beyond chance, and [Cohen’s kappa](#def-cohen-kappa) can be low even when the overall agreement is high, as [Example 26](#exm-kappa-paradox) shows. Cicchetti and Feinstein [\[13\]](#ref-cicchetti1990high) recommend reporting the [positive agreement](#def-positive-agreement) and [negative agreement](#def-negative-agreement) alongside Cohen’s kappa, so that poor agreement on the rarer class is not hidden.
+> *Remark 3* (Kappa depends on prevalence). When both classifiers call one [class](#def-class) rarely, the [chance agreement](#def-chance-agreement) $p_e$ is close to 1, so the same [overall agreement](#def-overall-agreement) leaves little room for agreement beyond chance, and [Cohen’s kappa](#def-cohen-kappa) can be low even when the overall agreement is high, as [Example 29](#exm-kappa-paradox) shows. Cicchetti and Feinstein [\[14\]](#ref-cicchetti1990high) recommend reporting the [positive agreement](#def-positive-agreement) and [negative agreement](#def-negative-agreement) alongside Cohen’s kappa, so that poor agreement on the rarer class is not hidden.
 >
-> Source: Feinstein and Cicchetti [\[15\]](#ref-feinstein1990high); Cicchetti and Feinstein [\[13\]](#ref-cicchetti1990high).
+> Source: Feinstein and Cicchetti [\[16\]](#ref-feinstein1990high); Cicchetti and Feinstein [\[14\]](#ref-cicchetti1990high).
 
 # Definitions on this page
 
@@ -1249,17 +1590,18 @@ So far, we have compared a test with the true disease status. The same tools app
 - [Definition 15 (Prevalence)](#def-prevalence)
 - [Definition 16 (Positive predictive value (PPV))](#def-ppv)
 - [Definition 17 (Negative predictive value (NPV))](#def-npv)
-- [Definition 18 (Agreement table)](#def-agreement-table)
-- [Definition 19 (Overall agreement)](#def-overall-agreement)
-- [Definition 20 (Estimated overall agreement)](#def-estimated-overall-agreement)
-- [Definition 21 (Positive agreement)](#def-positive-agreement)
-- [Definition 22 (Negative agreement)](#def-negative-agreement)
-- [Definition 23 (Agent-only rate)](#def-agent-only-rate)
-- [Definition 24 (Test measures estimated from an agreement table)](#def-agreement-test-measures)
-- [Definition 25 (Chance agreement)](#def-chance-agreement)
-- [Definition 26 (Estimated chance agreement)](#def-estimated-chance-agreement)
-- [Definition 27 (Cohen’s kappa)](#def-cohen-kappa)
-- [Definition 28 (Estimated Cohen’s kappa)](#def-estimated-cohen-kappa)
+- [Definition 18 (Number needed to evaluate, NNE, workup to detection ratio)](#def-number-needed-to-evaluate)
+- [Definition 19 (Agreement table)](#def-agreement-table)
+- [Definition 20 (Overall agreement)](#def-overall-agreement)
+- [Definition 21 (Estimated overall agreement)](#def-estimated-overall-agreement)
+- [Definition 22 (Positive agreement)](#def-positive-agreement)
+- [Definition 23 (Negative agreement)](#def-negative-agreement)
+- [Definition 24 (Agent-only rate)](#def-agent-only-rate)
+- [Definition 25 (Test measures estimated from an agreement table)](#def-agreement-test-measures)
+- [Definition 26 (Chance agreement)](#def-chance-agreement)
+- [Definition 27 (Estimated chance agreement)](#def-estimated-chance-agreement)
+- [Definition 28 (Cohen’s kappa)](#def-cohen-kappa)
+- [Definition 29 (Estimated Cohen’s kappa)](#def-estimated-cohen-kappa)
 
 # References
 
@@ -1305,21 +1647,25 @@ Wikipedia contributors, “Positive and negative predictive values — Wikipedia
 
 \[11\]
 
-Wikipedia contributors, “Confusion matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Confusion_matrix>
+S. Romero-Brufau, J. M. Huddleston, G. J. Escobar, and M. Liebow, “Why the C-statistic is not informative to evaluate early warning scores and what metrics to use,” *Critical Care*, vol. 19, p. 285, 2015, doi: [10.1186/s13054-015-0999-1](https://doi.org/10.1186/s13054-015-0999-1).
 
 \[12\]
 
-J. Cohen, “A coefficient of agreement for nominal scales,” *Educational and Psychological Measurement*, vol. 20, no. 1, pp. 37–46, 1960, doi: [10.1177/001316446002000104](https://doi.org/10.1177/001316446002000104).
+Wikipedia contributors, “Confusion matrix — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Confusion_matrix>
 
 \[13\]
 
-D. V. Cicchetti and A. R. Feinstein, “High agreement but low kappa: II. Resolving the paradoxes,” *Journal of Clinical Epidemiology*, vol. 43, no. 6, pp. 551–558, 1990, doi: [10.1016/0895-4356(90)90159-M](https://doi.org/10.1016/0895-4356(90)90159-M).
+J. Cohen, “A coefficient of agreement for nominal scales,” *Educational and Psychological Measurement*, vol. 20, no. 1, pp. 37–46, 1960, doi: [10.1177/001316446002000104](https://doi.org/10.1177/001316446002000104).
 
 \[14\]
 
-Wikipedia contributors, “Cohen’s kappa — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Cohen%27s_kappa>
+D. V. Cicchetti and A. R. Feinstein, “High agreement but low kappa: II. Resolving the paradoxes,” *Journal of Clinical Epidemiology*, vol. 43, no. 6, pp. 551–558, 1990, doi: [10.1016/0895-4356(90)90159-M](https://doi.org/10.1016/0895-4356(90)90159-M).
 
 \[15\]
+
+Wikipedia contributors, “Cohen’s kappa — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Cohen%27s_kappa>
+
+\[16\]
 
 A. R. Feinstein and D. V. Cicchetti, “High agreement but low kappa: I. The problems of two paradoxes,” *Journal of Clinical Epidemiology*, vol. 43, no. 6, pp. 543–549, 1990, doi: [10.1016/0895-4356(90)90158-L](https://doi.org/10.1016/0895-4356(90)90158-L).
 

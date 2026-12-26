@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 19:27:05 (PST)
+Last modified: 2026-12-25 15:55:46 (PST)
 
 # 1 Overview of maximum likelihood estimation
 
@@ -1196,47 +1196,6 @@ See also [\[1, Sec. 5.7\]](#ref-dobson4e) and <https://online.stat.psu.edu/stat5
 >
 > *Remark 11* (Exact and approximate tests). The $t$ and $F$ distributions are defined in [Statistical Inference](inference.llms.md#sec-reference-distributions). The exact tests assume $Y_i\ \sim_{\perp\!\!\!\perp}\ N(\mu_i, \sigma^2)$, with a common variance. The approximate tests hold asymptotically, for any model that is correctly specified and satisfies the regularity conditions of [Theorem 15](#thm-dist-mle), Gaussian or not.
 
-### 1.9.5 Prediction intervals
-
-> **NOTE:**
->
-> **Definition 16 (Prediction interval)** A $100(1-\alpha)\%$ **prediction interval** for a future random quantity $Y^*$ is a pair of statistics $L$ and $U$, computed from the observed data, such that the interval from $L$ to $U$ contains $Y^*$ with probability $1 - \alpha$, where the probability accounts for the randomness of both the observed data and $Y^*$:
->
-> $${\Pr\mathopen{}\left(L \le Y^* \le U\right)\mathclose{}} = 1 - \alpha$$
->
-> Source: Wikipedia contributors [\[22\]](#ref-wikipedia_prediction_interval).
-
-Suppose $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ with $\sigma^2$ known, and we want to predict the sample mean $\bar X^*$ of $m$ new observations from the same distribution, independent of the first $n$. The MLE of $\mu$ is the sample mean $\hat{\mu}= \bar X$. The difference $\bar X^* - \hat{\mu}$ (the negative of the [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error)) is a difference of independent Gaussian variables, so:
-
-$$\begin{aligned}
-{\operatorname{Var}\mathopen{}\left(\bar X^* - \hat{\mu}\right)\mathclose{}}
-&= {\operatorname{Var}\mathopen{}\left(\bar X^*\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(\hat{\mu}\right)\mathclose{}}
-&& \text{(variance of a difference of independent variables)}\\
-&= \frac{\sigma^2}{m} + \frac{\sigma^2}{n}
-&& \text{(variance of a sample mean)}
-\end{aligned}$$
-
-and $\bar X^* - \hat{\mu}\sim {\operatorname{N}\mathopen{}\left(0, \sigma^2\mathopen{}\left(\frac{1}{m} + \frac{1}{n}\right)\mathclose{}\right)\mathclose{}}$. So a $100(1 - \alpha)\%$ prediction interval for $\bar X^*$ is:
-
-$$\hat{\mu}\pm z_{1 - \alpha/2} \, \sigma\sqrt{\frac{1}{m} + \frac{1}{n}}$$
-
-Usually $m = 1$. The term $1/n$ accounts for the uncertainty in $\hat{\mu}$, and becomes negligible when $n$ is much larger than $m$.
-
-> **NOTE:**
->
-> *Remark 12* (Prediction intervals versus confidence intervals). A [confidence interval](inference.llms.md#def-confidence-interval) covers a fixed parameter, such as the population mean $\mu$. A prediction interval ([Definition 16](#def-prediction-interval)) covers a random quantity, such as a new outcome, or, in the example above, the sample mean $\bar X^*$ of $m$ new observations. Its probability accounts for the randomness of the new observations, not only of the observed data.
->
-> In the Gaussian example above, the standard error of $\hat{\mu}= \bar X$ is $\sigma/ \sqrt{n}$, so the two intervals, the [Wald confidence interval](#def-wald-ci) for $\mu$ and the prediction interval for $\bar X^*$, are
->
-> $$\begin{aligned}
-> &\hat{\mu}\pm z_{1 - \alpha/2} \, \sigma\sqrt{\frac{1}{n}}
-> && \text{(confidence interval for $\mu$)}\\
-> &\hat{\mu}\pm z_{1 - \alpha/2} \, \sigma\sqrt{\frac{1}{m} + \frac{1}{n}}
-> && \text{(prediction interval for $\bar X^*$)}
-> \end{aligned}$$
->
-> The prediction interval is always the wider of the two, because its variance has the extra term $\sigma^2/ m$, the variance of the new observations’ sample mean. As $n$ grows, the width of the confidence interval shrinks to 0, but the width of the prediction interval shrinks only to $2 z_{1 - \alpha/2} \, \sigma/ \sqrt{m}$: more data pins down $\mu$, but cannot remove the randomness of the new observations. The same contrast holds in regression, between a confidence interval for the conditional mean ${\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}$ and a prediction interval for a new outcome $Y$ at $X = x$.
-
 # 2 Worked examples
 
 Two more pages work through [maximum likelihood estimation](#def-mle) step by step:
@@ -1246,7 +1205,7 @@ Two more pages work through [maximum likelihood estimation](#def-mle) step by st
 
 # 3 Further reading
 
-- Josh Starmer’s StatQuest video [*Maximum Likelihood, clearly explained!!!*](https://www.youtube.com/watch?v=XepXtl9YKwc) introduces the idea of [maximum likelihood estimation](#def-mle) [\[23\]](#ref-starmer2017mle).
+- Josh Starmer’s StatQuest video [*Maximum Likelihood, clearly explained!!!*](https://www.youtube.com/watch?v=XepXtl9YKwc) introduces the idea of [maximum likelihood estimation](#def-mle) [\[22\]](#ref-starmer2017mle).
 
 # Definitions on this page
 
@@ -1265,7 +1224,6 @@ Two more pages work through [maximum likelihood estimation](#def-mle) step by st
 - [Definition 13 (Wald test)](#def-wald-test)
 - [Definition 14 (Wald statistic for several constraints)](#def-wald-statistic-q)
 - [Definition 15 (Likelihood ratio statistic)](#def-lrt-stat)
-- [Definition 16 (Prediction interval)](#def-prediction-interval)
 
 # References
 
@@ -1354,10 +1312,6 @@ Wikipedia contributors, “Wilks’ theorem — Wikipedia, the free encyclopedia
 S. S. Wilks, “The large-sample distribution of the likelihood ratio for testing composite hypotheses,” *The Annals of Mathematical Statistics*, vol. 9, no. 1, pp. 60–62, 1938, doi: [10.1214/aoms/1177732360](https://doi.org/10.1214/aoms/1177732360).
 
 \[22\]
-
-Wikipedia contributors, “Prediction interval — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prediction_interval>
-
-\[23\]
 
 J. Starmer, “Maximum likelihood, clearly explained.” StatQuest, video on YouTube, 2017. Available: <https://www.youtube.com/watch?v=XepXtl9YKwc>
 

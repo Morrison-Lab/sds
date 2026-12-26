@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 19:27:05 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 15:55:46 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -1522,14 +1522,16 @@ Figure&nbsp;2: The variance of the prediction (solid) and of the prediction erro
 </div>
 <p>The interval runs from 23.97 to 24.96 miles per gallon. It is narrow, because <span class="math inline">\(392\)</span> cars pin down the line well near <span class="math inline">\(98\)</span> horsepower.</p>
 </div>
-</section><section class="slide level2"><div id="def-regression-prediction-interval" class="theorem definition">
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: phi_0 is this page's symbol for a new row of the design matrix --><div id="def-regression-prediction-interval" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Prediction interval for a new response of a linear regression)</strong></span> &nbsp;</p>
-<!-- local-definition-ok: the 95% prediction interval of a linear regression fitted by least squares, the regression case of the general prediction interval in intro-MLEs.qmd -->
-<p>The <span class="math inline">\(95\%\)</span> <strong><a href="./intro-MLEs.html#def-prediction-interval">prediction interval</a></strong> for a single new response <span class="math inline">\(y_0\)</span> at input <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0\)</span> is</p>
-<p><span id="eqn-117a5439" class="equation-anchor-auto"><span class="math display">\[
-\hat{y}_0 \pm t_{n-p^*}(0.975) \, \hat\sigma \sqrt{1 + {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0}.
-\]</span></span></p>
-<p>If the noise is Gaussian, it contains the new response <span class="math inline">\(y_0\)</span> with probability <span class="math inline">\(0.95\)</span> <span class="citation" data-cites="wikipedia_prediction_interval"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+<!-- local-definition-ok: the 95% prediction interval of a linear regression fitted by least squares, the regression case of the general prediction interval in prediction-intervals.qmd -->
+<p>The <span class="math inline">\(95\%\)</span> <strong><a href="./prediction-intervals.html#def-prediction-interval">prediction interval</a></strong> for a single new <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">response</a> <span class="math inline">\(y_0\)</span> at <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input" class="cross-site-xref">input</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0\)</span> is</p>
+<p><span id="eq-regression-prediction-interval"><span class="math display">\[
+\text{prediction interval}
+\stackrel{\text{def}}{=}\hat{y}_0 \pm {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, \hat{\sigma}\sqrt{1 + {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0},
+\tag{5}\]</span></span></p>
+<p>where <span class="math inline">\({\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} = t_{n-p^*}(0.975)\)</span> is the <span class="math inline">\(0.975\)</span> <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function" class="cross-site-xref">quantile</a> of the <a href="./inference.html#def-t-dist">t-distribution</a> with as many degrees of freedom as training observations minus coefficients. <!-- check-term-links: allow: degrees of freedom here, not angle degrees --></p>
+<p>If the noise is Gaussian, it contains the new response with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(0.95\)</span> <span class="citation" data-cites="wikipedia_prediction_interval"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-prediction-interval" class="theorem example">
 <p><span class="theorem-title"><strong>Example 13 (One car at <span class="math inline">\(98\)</span> horsepower)</strong></span> Compute the prediction interval of <a href="#/def-regression-prediction-interval" class="quarto-xref">Definition&nbsp;7</a> at <span class="math inline">\(98\)</span> horsepower, compare it with R’s <code>predict(..., interval = "prediction")</code>, and draw both intervals across the range of horsepower:</p>

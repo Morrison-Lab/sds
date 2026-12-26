@@ -357,7 +357,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 19:27:05 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 15:55:46 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -385,15 +385,15 @@ text-align: center;
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Because <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> agree on every <a href="./model-validation.html#def-covariate">covariate</a> except <span class="math inline">\(x_j\)</span>, every <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-term">term</a> of <span class="math inline">\({\ln\mathopen{}\left(\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}\)</span> except <span class="math inline">\(\beta_j x_j\)</span> is shared with <span class="math inline">\({\ln\mathopen{}\left(\lambda(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right)\mathclose{}}\)</span>:</p>
-<p><span id="eqn-1fa1eae7" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eqn-2d6bc944" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\ln\mathopen{}\left(\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}} - {\ln\mathopen{}\left(\lambda(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\right)\mathclose{}}
-&amp;= \mathopen{}\left(\beta_0 + \beta_1 x_1 + \ldots+ {\color{red}{\beta_j a}} + \ldots+ \beta_p x_p\right)\mathclose{} \\
-&amp;\phantom{={}} - \mathopen{}\left(\beta_0 + \beta_1 x_1 + \ldots+ {\color{red}{\beta_j b}} + \ldots+ \beta_p x_p\right)\mathclose{}
+&amp;= \mathopen{}\left(\beta_0 + \beta_1 x_1 + \ldots+ {{\color{red}{\beta_j a}}} + \ldots+ \beta_p x_p\right)\mathclose{} \\
+&amp;\phantom{={}} - \mathopen{}\left(\beta_0 + \beta_1 x_1 + \ldots+ {{\color{red}{\beta_j b}}} + \ldots+ \beta_p x_p\right)\mathclose{}
 &amp;&amp; \text{(substitute the linear function)} \\
-&amp;= {\color{red}{\beta_j a}} - {\color{red}{\beta_j b}}
+&amp;= {{\color{red}{\beta_j a}}} - {{\color{red}{\beta_j b}}}
 &amp;&amp; \text{(cancel the shared terms)} \\
-&amp;= {\color{red}{\beta_j (a - b)}}
+&amp;= {{\color{red}{\beta_j (a - b)}}}
 &amp;&amp; \text{(factor out } \beta_j \text{)}
 \end{aligned}
 \]</span></span></p>

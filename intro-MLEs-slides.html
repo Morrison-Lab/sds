@@ -354,7 +354,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 19:27:05 (PST)</p>
+  <p class="date">Last modified: 2026-12-25 15:55:46 (PST)</p>
 </section><section id="sec-intro-MLEs" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Overview of maximum likelihood estimation</h2>
 </section><section class="slide level2"><style>
@@ -1536,42 +1536,6 @@ Table&nbsp;1: Exact tests that assume Gaussian outcomes, and their approximate, 
 </section><section class="slide level2"><div id="rem-exact-vs-approximate-tests" class="proof remark">
 <p><span class="proof-title"><em>Remark 11</em> (Exact and approximate tests). </span>The <span class="math inline">\(t\)</span> and <span class="math inline">\(F\)</span> distributions are defined in <a href="./inference.html#sec-reference-distributions">Statistical Inference</a>. The exact tests assume <span class="math inline">\(Y_i\ \sim_{\perp\!\!\!\perp}\ N(\mu_i, \sigma^2)\)</span>, with a common variance. The approximate tests hold asymptotically, for any model that is correctly specified and satisfies the regularity conditions of <a href="#/thm-dist-mle" class="quarto-xref">Theorem&nbsp;15</a>, Gaussian or not.</p>
 </div>
-</section><section class="slide level2"><h4 data-number="1.9.5" id="prediction-intervals">
-<span class="header-section-number">1.9.5</span> Prediction intervals</h4>
-<!-- No slidebreak here: the heading shares its slide with the def-prediction-interval div. -->
-<div id="def-prediction-interval" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 16 (Prediction interval)</strong></span> A <span class="math inline">\(100(1-\alpha)\%\)</span> <strong>prediction interval</strong> for a future random quantity <span class="math inline">\(Y^*\)</span> is a pair of statistics <span class="math inline">\(L\)</span> and <span class="math inline">\(U\)</span>, computed from the observed data, such that the interval from <span class="math inline">\(L\)</span> to <span class="math inline">\(U\)</span> contains <span class="math inline">\(Y^*\)</span> with probability <span class="math inline">\(1 - \alpha\)</span>, where the probability accounts for the randomness of both the observed data and <span class="math inline">\(Y^*\)</span>:</p>
-<p><span id="eqn-c7e2ad83" class="equation-anchor-auto"><span class="math display">\[
-{\Pr\mathopen{}\left(L \le Y^* \le U\right)\mathclose{}} = 1 - \alpha
-\]</span></span></p>
-<p>Source: <span class="citation" data-cites="wikipedia_prediction_interval">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>.</p>
-</div>
-<p>Suppose <span class="math inline">\(X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span> with <span class="math inline">\(\sigma^2\)</span> known, and we want to predict the sample mean <span class="math inline">\(\bar X^*\)</span> of <span class="math inline">\(m\)</span> new observations from the same distribution, independent of the first <span class="math inline">\(n\)</span>. <!-- check-literal-math-letters: allow --> The MLE of <span class="math inline">\(\mu\)</span> is the sample mean <span class="math inline">\(\hat{\mu}= \bar X\)</span>. <!-- check-literal-math-letters: allow --> The difference <span class="math inline">\(\bar X^* - \hat{\mu}\)</span> (the negative of the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error">prediction error</a>) is a difference of independent Gaussian variables, so:</p>
-<p><span id="eqn-777c0010" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-{\operatorname{Var}\mathopen{}\left(\bar X^* - \hat{\mu}\right)\mathclose{}}
-&amp;= {\operatorname{Var}\mathopen{}\left(\bar X^*\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(\hat{\mu}\right)\mathclose{}}
-&amp;&amp; \text{(variance of a difference of independent variables)}\\
-&amp;= \frac{\sigma^2}{m} + \frac{\sigma^2}{n}
-&amp;&amp; \text{(variance of a sample mean)}
-\end{aligned}
-\]</span></span></p>
-<p>and <span class="math inline">\(\bar X^* - \hat{\mu}\sim {\operatorname{N}\mathopen{}\left(0, \sigma^2\mathopen{}\left(\frac{1}{m} + \frac{1}{n}\right)\mathclose{}\right)\mathclose{}}\)</span>. So a <span class="math inline">\(100(1 - \alpha)\%\)</span> prediction interval for <span class="math inline">\(\bar X^*\)</span> is:</p>
-<p><span id="eqn-bb3bd6e0" class="equation-anchor-auto"><span class="math display">\[\hat{\mu}\pm z_{1 - \alpha/2} \, \sigma\sqrt{\frac{1}{m} + \frac{1}{n}}\]</span></span></p>
-<p>Usually <span class="math inline">\(m = 1\)</span>. The term <span class="math inline">\(1/n\)</span> accounts for the uncertainty in <span class="math inline">\(\hat{\mu}\)</span>, and becomes negligible when <span class="math inline">\(n\)</span> is much larger than <span class="math inline">\(m\)</span>.</p>
-</section><section class="slide level2"><div id="rem-prediction-vs-confidence-interval" class="proof remark">
-<p><span class="proof-title"><em>Remark 12</em> (Prediction intervals versus confidence intervals). </span>A <a href="./inference.html#def-confidence-interval">confidence interval</a> covers a fixed parameter, such as the population mean <span class="math inline">\(\mu\)</span>. A prediction interval (<a href="#/def-prediction-interval" class="quarto-xref">Definition&nbsp;16</a>) covers a random quantity, such as a new outcome, or, in the example above, the sample mean <span class="math inline">\(\bar X^*\)</span> of <span class="math inline">\(m\)</span> new observations. Its probability accounts for the randomness of the new observations, not only of the observed data.</p>
-<p>In the Gaussian example above, the standard error of <span class="math inline">\(\hat{\mu}= \bar X\)</span> is <span class="math inline">\(\sigma/ \sqrt{n}\)</span>, so the two intervals, the <a href="#/def-wald-ci">Wald confidence interval</a> for <span class="math inline">\(\mu\)</span> and the prediction interval for <span class="math inline">\(\bar X^*\)</span>, are</p>
-<p><span id="eqn-82961e69" class="equation-anchor-auto"><span class="math display">\[
-\begin{aligned}
-&amp;\hat{\mu}\pm z_{1 - \alpha/2} \, \sigma\sqrt{\frac{1}{n}}
-&amp;&amp; \text{(confidence interval for $\mu$)}\\
-&amp;\hat{\mu}\pm z_{1 - \alpha/2} \, \sigma\sqrt{\frac{1}{m} + \frac{1}{n}}
-&amp;&amp; \text{(prediction interval for $\bar X^*$)}
-\end{aligned}
-\]</span></span></p>
-<p>The prediction interval is always the wider of the two, because its variance has the extra term <span class="math inline">\(\sigma^2/ m\)</span>, the variance of the new observations’ sample mean. As <span class="math inline">\(n\)</span> grows, the width of the confidence interval shrinks to 0, but the width of the prediction interval shrinks only to <span class="math inline">\(2 z_{1 - \alpha/2} \, \sigma/ \sqrt{m}\)</span>: more data pins down <span class="math inline">\(\mu\)</span>, but cannot remove the randomness of the new observations. The same contrast holds in regression, between a confidence interval for the conditional mean <span class="math inline">\({\mathbb{E}\mathopen{}\left[Y \mid X = x\right]\mathclose{}}\)</span> and a prediction interval for a new outcome <span class="math inline">\(Y\)</span> at <span class="math inline">\(X = x\)</span>.</p>
-</div>
 </section><section id="sec-intro-mles-worked-examples" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> Worked examples</h2>
 </section><section class="slide level2"><p>Two more pages work through <a href="#/def-mle">maximum likelihood estimation</a> step by step:</p>
@@ -1581,7 +1545,7 @@ Table&nbsp;1: Exact tests that assume Gaussian outcomes, and their approximate, 
 </ul></section><section id="sec-intro-MLEs-reading" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Further reading</h2>
 </section><section class="slide level2"><ul>
-<li>Josh Starmer’s StatQuest video <a href="https://www.youtube.com/watch?v=XepXtl9YKwc"><em>Maximum Likelihood, clearly explained!!!</em></a> introduces the idea of <a href="#/def-mle">maximum likelihood estimation</a> <span class="citation" data-cites="starmer2017mle"><a href="#/references" role="doc-biblioref" onclick="">[23]</a></span>.</li>
+<li>Josh Starmer’s StatQuest video <a href="https://www.youtube.com/watch?v=XepXtl9YKwc"><em>Maximum Likelihood, clearly explained!!!</em></a> introduces the idea of <a href="#/def-mle">maximum likelihood estimation</a> <span class="citation" data-cites="starmer2017mle"><a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>.</li>
 </ul></section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-dobson4e" class="csl-entry" role="listitem">
@@ -1678,13 +1642,8 @@ Table&nbsp;1: Exact tests that assume Gaussian outcomes, and their approximate, 
 <div class="csl-left-margin">[21] </div>
 <div class="csl-right-inline">S. S. Wilks, <span>“The large-sample distribution of the likelihood ratio for testing composite hypotheses,”</span> <em>The Annals of Mathematical Statistics</em>, vol. 9, no. 1, pp. 60–62, 1938, doi: <a href="https://doi.org/10.1214/aoms/1177732360">10.1214/aoms/1177732360</a>.</div>
 </div>
-<div id="ref-wikipedia_prediction_interval" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[22] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Prediction interval — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Prediction_interval">https://en.wikipedia.org/wiki/Prediction_interval</a>
-</div>
-</div>
 <div id="ref-starmer2017mle" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[23] </div>
+<div class="csl-left-margin">[22] </div>
 <div class="csl-right-inline">J. Starmer, <span>“Maximum likelihood, clearly explained.”</span> StatQuest, video on YouTube, 2017. Available: <a href="https://www.youtube.com/watch?v=XepXtl9YKwc">https://www.youtube.com/watch?v=XepXtl9YKwc</a>
 </div>
 </div>

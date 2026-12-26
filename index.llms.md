@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 19:27:05 (PST)
+Last modified: 2026-12-25 15:55:46 (PST)
 
 These notes collect the statistics that data science courses assume.
 
@@ -22,6 +22,7 @@ Inference:
 
 - [Estimation](estimation.llms.md): estimands, estimators, bias, mean squared error, and standard error;
 - [Statistical inference](inference.llms.md): hypothesis tests, p-values, the $t$, chi-square, and $F$ distributions, confidence intervals, and how to interpret negative findings;
+- [Prediction intervals](prediction-intervals.llms.md): [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) that contain the next [observation](exploratory-descriptive.llms.md#def-observation), with and without a [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) assumption;
 - [Maximum likelihood inference](intro-MLEs.llms.md): likelihood, score, information, the asymptotic distribution of MLEs, Wald and likelihood ratio tests, and Newton-Raphson, with worked examples;
 - [Properties of estimators](estimator-properties.llms.md): consistency, relative efficiency, and the Cramér–Rao lower bound.
 - [Sufficiency and the Rao–Blackwell theorem](sufficiency.llms.md): sufficient statistics, the factorization theorem, and improving an unbiased estimator.

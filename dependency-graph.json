@@ -32,6 +32,10 @@
      "title": "Statistical Inference"
     },
     {
+     "page": "prediction-intervals",
+     "title": "Prediction Intervals"
+    },
+    {
      "page": "intro-MLEs",
      "title": "Introduction to Maximum Likelihood Inference"
     },
@@ -1789,7 +1793,7 @@
    "kind": "def",
    "title": "Agent-only rate",
    "external": false,
-   "position": 26
+   "position": 29
   },
   {
    "id": "sds/classification#def-agreement-table",
@@ -1799,7 +1803,7 @@
    "kind": "def",
    "title": "Agreement table",
    "external": false,
-   "position": 21
+   "position": 24
   },
   {
    "id": "sds/classification#def-agreement-test-measures",
@@ -1809,7 +1813,7 @@
    "kind": "def",
    "title": "Test measures estimated from an agreement table",
    "external": false,
-   "position": 27
+   "position": 30
   },
   {
    "id": "sds/classification#def-binary-classification",
@@ -1829,7 +1833,7 @@
    "kind": "def",
    "title": "Chance agreement",
    "external": false,
-   "position": 30
+   "position": 33
   },
   {
    "id": "sds/classification#def-class",
@@ -1869,7 +1873,7 @@
    "kind": "def",
    "title": "Cohen's kappa",
    "external": false,
-   "position": 32
+   "position": 35
   },
   {
    "id": "sds/classification#def-diagnostic-test",
@@ -1889,7 +1893,7 @@
    "kind": "def",
    "title": "Estimated chance agreement",
    "external": false,
-   "position": 31
+   "position": 34
   },
   {
    "id": "sds/classification#def-estimated-cohen-kappa",
@@ -1899,7 +1903,7 @@
    "kind": "def",
    "title": "Estimated Cohen's kappa",
    "external": false,
-   "position": 33
+   "position": 36
   },
   {
    "id": "sds/classification#def-estimated-overall-agreement",
@@ -1909,7 +1913,7 @@
    "kind": "def",
    "title": "Estimated overall agreement",
    "external": false,
-   "position": 23
+   "position": 26
   },
   {
    "id": "sds/classification#def-false-negative",
@@ -1939,7 +1943,7 @@
    "kind": "def",
    "title": "Negative agreement",
    "external": false,
-   "position": 25
+   "position": 28
   },
   {
    "id": "sds/classification#def-negative-classification",
@@ -1962,6 +1966,16 @@
    "position": 17
   },
   {
+   "id": "sds/classification#def-number-needed-to-evaluate",
+   "site": "sds",
+   "page": "classification",
+   "div": "def-number-needed-to-evaluate",
+   "kind": "def",
+   "title": "Number needed to evaluate, NNE, workup to detection ratio",
+   "external": false,
+   "position": 21
+  },
+  {
    "id": "sds/classification#def-overall-agreement",
    "site": "sds",
    "page": "classification",
@@ -1969,7 +1983,7 @@
    "kind": "def",
    "title": "Overall agreement",
    "external": false,
-   "position": 22
+   "position": 25
   },
   {
    "id": "sds/classification#def-positive-agreement",
@@ -1979,7 +1993,7 @@
    "kind": "def",
    "title": "Positive agreement",
    "external": false,
-   "position": 24
+   "position": 27
   },
   {
    "id": "sds/classification#def-positive-classification",
@@ -2069,7 +2083,7 @@
    "kind": "thm",
    "title": "Negative agreement is a harmonic mean",
    "external": false,
-   "position": 29
+   "position": 32
   },
   {
    "id": "sds/classification#thm-negative-classification-complement",
@@ -2082,6 +2096,26 @@
    "position": 8
   },
   {
+   "id": "sds/classification#thm-nne-expected-true-positives",
+   "site": "sds",
+   "page": "classification",
+   "div": "thm-nne-expected-true-positives",
+   "kind": "thm",
+   "title": "The expected number of true positives is the number of positive tests divided by the NNE",
+   "external": false,
+   "position": 22
+  },
+  {
+   "id": "sds/classification#thm-nne-ratio-form",
+   "site": "sds",
+   "page": "classification",
+   "div": "thm-nne-ratio-form",
+   "kind": "thm",
+   "title": "The NNE is one plus the product of two ratios",
+   "external": false,
+   "position": 23
+  },
+  {
    "id": "sds/classification#thm-pos-agreement-harmonic",
    "site": "sds",
    "page": "classification",
@@ -2089,7 +2123,7 @@
    "kind": "thm",
    "title": "Positive agreement is a harmonic mean",
    "external": false,
-   "position": 28
+   "position": 31
   },
   {
    "id": "sds/classification#thm-ppv-bayes",
@@ -3690,16 +3724,6 @@
    "title": "Observed information matrix",
    "external": false,
    "position": 19
-  },
-  {
-   "id": "sds/intro-MLEs#def-prediction-interval",
-   "site": "sds",
-   "page": "intro-MLEs",
-   "div": "def-prediction-interval",
-   "kind": "def",
-   "title": "Prediction interval",
-   "external": false,
-   "position": 35
   },
   {
    "id": "sds/intro-MLEs#def-score",
@@ -5852,6 +5876,46 @@
    "position": 2
   },
   {
+   "id": "sds/prediction-intervals#def-prediction-interval",
+   "site": "sds",
+   "page": "prediction-intervals",
+   "div": "def-prediction-interval",
+   "kind": "def",
+   "title": "Prediction interval",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "sds/prediction-intervals#thm-prediction-interval-known-variance",
+   "site": "sds",
+   "page": "prediction-intervals",
+   "div": "thm-prediction-interval-known-variance",
+   "kind": "thm",
+   "title": "The interval built from a Gaussian quantile is a prediction interval when the variance is known",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "sds/prediction-intervals#thm-prediction-interval-range",
+   "site": "sds",
+   "page": "prediction-intervals",
+   "div": "thm-prediction-interval-range",
+   "kind": "thm",
+   "title": "The interval from the smallest to the largest observation is a prediction interval for the next one",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "site": "sds",
+   "page": "prediction-intervals",
+   "div": "thm-prediction-interval-unknown-variance",
+   "kind": "thm",
+   "title": "The interval built from a t quantile is a prediction interval when the variance is estimated",
+   "external": false,
+   "position": 2
+  },
+  {
    "id": "sds/r-squared-nested-models#def-nested-regression-models",
    "site": "sds",
    "page": "r-squared-nested-models",
@@ -6782,6 +6846,14 @@
    "sds/classification#def-negative-classification"
   ],
   [
+   "sds/classification#def-number-needed-to-evaluate",
+   "sds/classification#def-diagnostic-test"
+  ],
+  [
+   "sds/classification#def-number-needed-to-evaluate",
+   "sds/classification#def-ppv"
+  ],
+  [
    "sds/classification#def-overall-agreement",
    "pds/probability-basics#def-complement"
   ],
@@ -6899,6 +6971,10 @@
   ],
   [
    "sds/classification#thm-neg-agreement-harmonic",
+   "sds/classification#def-agreement-table"
+  ],
+  [
+   "sds/classification#thm-neg-agreement-harmonic",
    "sds/classification#def-agreement-test-measures"
   ],
   [
@@ -6930,8 +7006,64 @@
    "sds/classification#def-positive-classification"
   ],
   [
+   "sds/classification#thm-nne-expected-true-positives",
+   "sds/classification#def-diagnostic-test"
+  ],
+  [
+   "sds/classification#thm-nne-expected-true-positives",
+   "sds/classification#def-number-needed-to-evaluate"
+  ],
+  [
+   "sds/classification#thm-nne-expected-true-positives",
+   "sds/classification#def-positive-classification"
+  ],
+  [
+   "sds/classification#thm-nne-expected-true-positives",
+   "sds/classification#def-ppv"
+  ],
+  [
+   "sds/classification#thm-nne-expected-true-positives",
+   "sds/classification#def-true-positive"
+  ],
+  [
+   "sds/classification#thm-nne-expected-true-positives",
+   "sds/exploratory-descriptive#def-population"
+  ],
+  [
+   "sds/classification#thm-nne-ratio-form",
+   "sds/classification#def-diagnostic-test"
+  ],
+  [
+   "sds/classification#thm-nne-ratio-form",
+   "sds/classification#def-number-needed-to-evaluate"
+  ],
+  [
+   "sds/classification#thm-nne-ratio-form",
+   "sds/classification#def-ppv"
+  ],
+  [
+   "sds/classification#thm-nne-ratio-form",
+   "sds/classification#def-prevalence"
+  ],
+  [
+   "sds/classification#thm-nne-ratio-form",
+   "sds/classification#def-sensitivity"
+  ],
+  [
+   "sds/classification#thm-nne-ratio-form",
+   "sds/classification#def-specificity"
+  ],
+  [
+   "sds/classification#thm-nne-ratio-form",
+   "sds/classification#thm-ppv-sens-spec-prev"
+  ],
+  [
    "sds/classification#thm-pos-agreement-harmonic",
    "lads/linear-algebra-vectors#def-harmonic-mean"
+  ],
+  [
+   "sds/classification#thm-pos-agreement-harmonic",
+   "sds/classification#def-agreement-table"
   ],
   [
    "sds/classification#thm-pos-agreement-harmonic",
@@ -6940,6 +7072,10 @@
   [
    "sds/classification#thm-pos-agreement-harmonic",
    "sds/classification#def-positive-agreement"
+  ],
+  [
+   "sds/classification#thm-ppv-bayes",
+   "sds/classification#def-diagnostic-test"
   ],
   [
    "sds/classification#thm-ppv-bayes",
@@ -6963,6 +7099,26 @@
   ],
   [
    "sds/classification#thm-ppv-sens-spec-prev",
+   "sds/classification#def-diagnostic-test"
+  ],
+  [
+   "sds/classification#thm-ppv-sens-spec-prev",
+   "sds/classification#def-ppv"
+  ],
+  [
+   "sds/classification#thm-ppv-sens-spec-prev",
+   "sds/classification#def-prevalence"
+  ],
+  [
+   "sds/classification#thm-ppv-sens-spec-prev",
+   "sds/classification#def-sensitivity"
+  ],
+  [
+   "sds/classification#thm-ppv-sens-spec-prev",
+   "sds/classification#def-specificity"
+  ],
+  [
+   "sds/classification#thm-ppv-sens-spec-prev",
    "sds/classification#thm-ppv-bayes"
   ],
   [
@@ -6972,6 +7128,10 @@
   [
    "sds/classification#thm-prob-positive",
    "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/classification#thm-prob-positive",
+   "sds/classification#def-diagnostic-test"
   ],
   [
    "sds/classification#thm-prob-positive",
@@ -8491,7 +8651,11 @@
   ],
   [
    "sds/linear-regression-inference#def-regression-prediction-interval",
-   "sds/intro-MLEs#def-prediction-interval"
+   "sds/inference#def-t-dist"
+  ],
+  [
+   "sds/linear-regression-inference#def-regression-prediction-interval",
+   "sds/prediction-intervals#def-prediction-interval"
   ],
   [
    "sds/linear-regression-inference#def-standard-error",
@@ -10388,6 +10552,62 @@
   [
    "sds/poisson-regression#thm-poisson-rate-ratio",
    "sds/poisson-regression#def-rate-ratio"
+  ],
+  [
+   "sds/prediction-intervals#def-prediction-interval",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "sds/prediction-intervals#def-prediction-interval",
+   "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-known-variance",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-known-variance",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-known-variance",
+   "sds/inference#def-margin-error"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-range",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "sds/exploratory-descriptive#def-sample-variance"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "sds/inference#def-chi-square-dist"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "sds/inference#def-margin-error"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "sds/inference#def-t-dist"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "sds/inference#thm-t-ratio"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "sds/prediction-intervals#thm-prediction-interval-known-variance"
   ],
   [
    "sds/r-squared-nested-models#def-nested-regression-models",

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 19:27:05 (PST)
+Last modified: 2026-12-25 15:55:46 (PST)
 
 Show code
 
@@ -999,11 +999,15 @@ The next example, [Example 9](#exm-partial-f-test), uses the [partial](r-square
 >
 > **Definition 7 (Prediction interval for a new response of a linear regression)**  
 >
-> The $95\%$ **[prediction interval](intro-MLEs.llms.md#def-prediction-interval)** for a single new response $y_0$ at input $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ is
+> The $95\%$ **[prediction interval](prediction-intervals.llms.md#def-prediction-interval)** for a single new [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y_0$ at [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ is
 >
-> $$\hat{y}_0 \pm t_{n-p^*}(0.975) \, \hat\sigma \sqrt{1 + {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0}.$$
+> $$\text{prediction interval}
+> \stackrel{\text{def}}{=}\hat{y}_0 \pm {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, \hat{\sigma}\sqrt{1 + {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0},
+> \tag{5}$$
 >
-> If the noise is Gaussian, it contains the new response $y_0$ with probability $0.95$ [\[3\]](#ref-wikipedia_prediction_interval).
+> where ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} = t_{n-p^*}(0.975)$ is the $0.975$ [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of the [t-distribution](inference.llms.md#def-t-dist) with as many degrees of freedom as training observations minus coefficients.
+>
+> If the noise is Gaussian, it contains the new response with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.95$ [\[3\]](#ref-wikipedia_prediction_interval).
 
 > **NOTE:**
 >
