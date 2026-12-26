@@ -16,7 +16,8 @@ format:
 ```{r}
 #| label: python-packages
 #| include: false
-reticulate::py_require(c("numpy", "pandas", "scipy", "statsmodels"))
+py_packages <- c("numpy", "pandas", "scipy", "statsmodels")
+reticulate::py_require(py_packages)
 ```
 
 Many of the distributions in this course,
