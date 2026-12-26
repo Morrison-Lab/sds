@@ -51,10 +51,12 @@ The values of $\RSS / \nobs$ average only `r round(average_by_name[["RSS / n"]],
 near $\frac{\nobs - \nparams}{\nobs} \varpar =$ `r round((n_small - 2) / n_small * sigma_simple^2, 1)`.
 
 @fig-residual-variance-unbiased shows both sets of values.
-We chose bars 2 units wide because the two [averages](exploratory-descriptive.qmd#def-sample-mean) are only about 4 units apart,
+We chose bars 2 units wide
+because the two [averages](exploratory-descriptive.qmd#def-sample-mean) are only about 4 units apart,
 and much wider bars would not show that the two sets of values are centered in different places.
 Much narrower ones would hold too few of the $2000$ values to show a smooth shape.
-The bar edges are multiples of 2, counted from 0, the smallest value that either [estimate](estimation.qmd#def-estimate) can take.
+The bar edges are multiples of 2, counted from 0,
+the smallest value that either [estimate](estimation.qmd#def-estimate) can take.
 
 ```{r}
 #| label: fig-residual-variance-unbiased

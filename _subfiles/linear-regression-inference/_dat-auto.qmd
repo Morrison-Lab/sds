@@ -16,5 +16,7 @@ The examples on this page use four of its variables:
 The other variables are `cylinders`, `displacement`, `acceleration`, `year`, and `name`.
 :::
 
+<!-- The last paragraph of this div is its caption: Quarto prints it below, after "Dataset 1:". -->
+
 The Auto [data](model-validation.qmd#def-data-set) <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
 :::
