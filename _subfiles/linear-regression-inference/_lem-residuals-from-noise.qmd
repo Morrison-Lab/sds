@@ -46,8 +46,14 @@ $$
 && \text{(distribute)} \\
 &= \design\vcoef + \vnoise - \design\vcoef - \hatmat\vnoise
 && \text{(} \hatmat\design = \design \text{)} \\
+&= \design\vcoef - \design\vcoef + \vnoise - \hatmat\vnoise
+&& \text{(reorder the terms)} \\
+&= \paren{\design\vcoef - \design\vcoef} + \paren{\vnoise - \hatmat\vnoise}
+&& \text{(group the terms)} \\
+&= \mathbf{0}_{\nobs \times 1} + \paren{\vnoise - \hatmat\vnoise}
+&& \text{(a vector minus itself is } \mathbf{0} \text{)} \\
 &= \vnoise - \hatmat\vnoise
-&& \text{(cancel } \design\vcoef \text{)} \\
+&& \text{(adding } \mathbf{0} \text{ changes nothing)} \\
 &= \paren{\mathbf{I}_\nobs - \hatmat} \vnoise.
 && \text{(factor out } \vnoise \text{)}
 \end{aligned}

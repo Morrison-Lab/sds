@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: I is the identity matrix; M is the identity minus the hat matrix; i and j index entries; the macros file has no macro for these -->
+<!-- check-literal-math-letters: ignore-file: I is the identity matrix; H and M are the entries of the hat matrix and of the identity minus it; i and j index entries; the macros file has no macro for these -->
 
 ::: {#thm-residual-variance-unbiased}
 
@@ -17,6 +17,7 @@ $$ {#eq-residual-variance-unbiased}
 ::: proof
 Let $\hatmat = \hatmatof{\design}$ be the [hat matrix](correlation-regression.qmd#def-hat-matrix),
 and let $\mathbf{M} = \mathbf{I}_\nobs - \hatmat$, with entries $M_{ij}$.
+Let $H_{ii}$ be the $i$th diagonal entry of $\hatmat$.
 Since $\hatmat$ is an [orthogonal projection matrix](correlation-regression.qmd#thm-hat-matrix),
 [so is its complement](@lads:thm-projection-complement) $\mathbf{M}$:
 it has $\tp{\mathbf{M}} = \mathbf{M}$ and $\mathbf{M}\mathbf{M} = \mathbf{M}$.
@@ -82,8 +83,12 @@ $$
 && \text{(linearity of expectation)} \\
 &= \frac{\varpar \devof{\nobs}{\nparams}}{\nobs - \nparams}
 && \text{(substitute } \E{\RSS} \text{)} \\
+&= \varpar \cd \frac{\nobs - \nparams}{\nobs - \nparams}
+&& \text{(group the factors)} \\
+&= \varpar \cd 1
+&& \text{(a nonzero number divided by itself is } 1 \text{)} \\
 &= \varpar.
-&& \text{(cancel } \nobs - \nparams \text{)}
+&& \text{(multiplying by } 1 \text{ changes nothing)}
 \end{aligned}
 $$ {#eq-residual-variance-unbiased-steps}
 :::
