@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: I is the identity matrix; H and M are the hat matrix and the matrix I - H; i and j index entries; the macros file has no macro for these -->
+<!-- check-literal-math-letters: ignore-file: I is the identity matrix; M is the identity minus the hat matrix; i and j index entries; the macros file has no macro for these -->
 
 ::: {#thm-residual-variance-unbiased}
 

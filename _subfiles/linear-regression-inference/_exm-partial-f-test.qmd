@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: F is the F distribution or its test statistic; f is its observed value; q and r are degrees of freedom; p is the p-value; the macros file has no macro for these -->
+<!-- check-literal-math-letters: ignore-file: F is the F distribution or its test statistic; p is the p-value; the macros file has no macro for these -->
 
 ::: {#exm-partial-f-test}
 
