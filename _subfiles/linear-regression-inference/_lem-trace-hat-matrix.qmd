@@ -1,0 +1,34 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
+::: {#lem-trace-hat-matrix}
+
+#### The trace of the hat matrix is the number of coefficients
+
+Let $\hatmat = \hatmatof{\design}$ be the [hat matrix](correlation-regression.qmd#def-hat-matrix) of an $\nobs \times \nparams$ [design matrix](correlation-regression.qmd#def-design-matrix) $\design$ with [full column rank](@lads:def-full-column-rank).
+Then its [trace](@lads:def-trace) is
+
+$$
+\trf{\hatmat} = \nparams.
+$$ {#eq-trace-hat-matrix}
+
+:::
+
+::: proof
+This solves @exr-trace-hat-matrix.
+
+$$
+\begin{aligned}
+\trf{\hatmat}
+&= \trf{\design \inv{\stprod{\design}} \tp{\design}}
+&& \text{(definition of } \hatmat \text{)} \\
+&= \trf{\inv{\stprod{\design}} \stprod{\design}}
+&& \text{(move } \design \text{ to the end)} \\
+&= \trf{\mathbf{I}_{\nparams}}
+&& \text{(a matrix times its inverse)} \\
+&= \nparams
+&& \text{(add } \nparams \text{ ones)}
+\end{aligned}
+$$ {#eq-trace-hat-matrix-steps}
+
+The second step uses the fact that [the trace of a product does not change when its two factors trade places](@lads:thm-trace-cyclic).
+:::

@@ -1,0 +1,89 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
+::: {#thm-residual-variance-unbiased}
+
+#### The squared residual standard error is an unbiased estimator of the noise variance
+
+Under the assumptions of @thm-coef-covariance,
+suppose also that $\nobs > \nparams$.
+Then the [square](@mds:def-square) $\evarpar$ of the [residual standard error](#def-residual-standard-error) $\esdpar$ is [unbiased](estimation.qmd#def-unbiased) for the [noise](model-validation.qmd#def-noise) [variance](@pds:def-variance) $\varpar$: <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
+
+$$
+\E{\evarpar} = \varpar.
+$$ {#eq-residual-variance-unbiased}
+
+:::
+
+::: proof
+Let $\hatmat = \hatmatof{\design}$ be the [hat matrix](correlation-regression.qmd#def-hat-matrix),
+and let $\mathbf{M} = \mathbf{I}_\nobs - \hatmat$, with entries $M_{ij}$.
+Since $\hatmat$ is an [orthogonal projection matrix](correlation-regression.qmd#thm-hat-matrix),
+[so is its complement](@lads:thm-projection-complement) $\mathbf{M}$:
+it has $\tp{\mathbf{M}} = \mathbf{M}$ and $\mathbf{M}\mathbf{M} = \mathbf{M}$.
+
+By @lem-residuals-from-noise, the [residuals](correlation-regression.qmd#def-rss) are $\vy - \design\evcoef = \mathbf{M}\vnoise$,
+so the [residual sum of squares](correlation-regression.qmd#def-rss) is
+
+$$
+\begin{aligned}
+\RSS
+&= \pt{\vy - \design\evcoef}\devof{\vy}{\design\evcoef}
+&& \text{(sum of the squared residuals)} \\
+&= \pt{\mathbf{M}\vnoise}\paren{\mathbf{M}\vnoise}
+&& \text{(the residuals are } \mathbf{M}\vnoise \text{)} \\
+&= \qform{\stprod{\mathbf{M}}}{\vnoise}
+&& \text{(transpose of a product)} \\
+&= \qform{\mathbf{M}\mathbf{M}}{\vnoise}
+&& \text{(} \mathbf{M} \text{ is symmetric)} \\
+&= \qform{\mathbf{M}}{\vnoise}
+&& \text{(} \mathbf{M}\mathbf{M} = \mathbf{M} \text{)} \\
+&= \sumin \sumjn M_{ij} \noise_i \noise_j.
+&& \text{(write out the matrix products)}
+\end{aligned}
+$$ {#eq-rss-in-noise}
+
+Since $\E{\vnoise} = \mathbf{0}_{\nobs \times 1}$ and $\Cov{\vnoise} = \varpar \mathbf{I}_\nobs$,
+$\E{\noise_i \noise_j}$ is $\varpar$ when $i = j$ and $0$ when $i \neq j$. <!-- inline-ok -->
+By @lem-trace-hat-matrix, the trace of $\hatmat$ is $\nparams$.
+So
+
+$$
+\begin{aligned}
+\E{\RSS}
+&= \sumin \sumjn M_{ij} \E{\noise_i \noise_j}
+&& \text{(linearity of expectation)} \\
+&= \sumin M_{ii} \E{\noise_i \noise_i}
+&& \text{(the terms with } i \neq j \text{ are zero)} \\
+&= \sumin M_{ii} \varpar
+&& \text{(} \E{\noise_i \noise_i} = \varpar \text{)} \\
+&= \varpar \sumin M_{ii}
+&& \text{(factor out } \varpar \text{)} \\
+&= \varpar \sumin \devof{1}{H_{ii}}
+&& \text{(diagonal entries of } \mathbf{I}_\nobs - \hatmat \text{)} \\
+&= \varpar \devof{\sumin 1}{\sumin H_{ii}}
+&& \text{(split the sum)} \\
+&= \varpar \devof{\nobs}{\sumin H_{ii}}
+&& \text{(add } \nobs \text{ ones)} \\
+&= \varpar \devof{\nobs}{\trf{\hatmat}}
+&& \text{(definition of the trace)} \\
+&= \varpar \devof{\nobs}{\nparams}.
+&& \text{(} \trf{\hatmat} = \nparams \text{)}
+\end{aligned}
+$$ {#eq-expected-rss}
+
+Finally,
+
+$$
+\begin{aligned}
+\E{\evarpar}
+&= \E{\frac{\RSS}{\nobs - \nparams}}
+&& \text{(definition of } \esdpar \text{)} \\
+&= \frac{\E{\RSS}}{\nobs - \nparams}
+&& \text{(linearity of expectation)} \\
+&= \frac{\varpar \devof{\nobs}{\nparams}}{\nobs - \nparams}
+&& \text{(substitute } \E{\RSS} \text{)} \\
+&= \varpar.
+&& \text{(cancel } \nobs - \nparams \text{)}
+\end{aligned}
+$$ {#eq-residual-variance-unbiased-steps}
+:::

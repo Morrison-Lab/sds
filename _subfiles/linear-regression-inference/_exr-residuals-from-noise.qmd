@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
+::: {#exr-residuals-from-noise}
+
+#### The residuals as a function of the noise
+
+Under the assumptions of @thm-coef-covariance,
+let $\hatmat = \hatmatof{\design}$ be the [hat matrix](correlation-regression.qmd#def-hat-matrix) of the [design matrix](correlation-regression.qmd#def-design-matrix),
+and let $\evcoef = \inv{\stprod{\design}}\ccprod{\design}{\vy}$ be the [least squares](correlation-regression.qmd#def-ols) [estimate](estimation.qmd#def-estimate).
+
+Express the [vector](@lads:def-column-vector) of [residuals](correlation-regression.qmd#def-rss) $\vy - \design\evcoef$ in terms of $\hatmat$ and $\vnoise$ alone.
+
+:::

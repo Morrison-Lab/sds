@@ -7,7 +7,7 @@
 Take the [design matrix](correlation-regression.qmd#def-design-matrix) of the [one-feature fit](#sec-auto-fits)
 (an intercept and `horsepower` for the $392$ Auto cars),
 treat its fitted coefficients as the true $\vcoef$,
-and take $\sigma$ to be its residual standard error.
+and take $\sigma$ to be its [residual standard error](#def-residual-standard-error).
 Simulate $2000$ new [response vectors](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $\vy = \design\vcoef + \vnoise$
 with $\vnoise \sim \Normal(\mathbf{0}, \sigma^2 \mathbf{I}_n)$,
 refit each one,
@@ -20,8 +20,6 @@ with $\sqrt{\sigma^2 [(\stprod{\design})^{-1}]_{11}}$ from @thm-coef-covariance:
 
 ```{python}
 #| code-fold: false
-residuals_simple = y - Phi_simple @ beta_simple
-sigma_simple = np.sqrt(np.sum(residuals_simple ** 2) / (n - 2))
 PtP_inv = np.linalg.inv(Phi_simple.T @ Phi_simple)
 sd_theory = sigma_simple * np.sqrt(PtP_inv[1, 1])
 
@@ -51,7 +49,6 @@ print(sd_theory, sd_sim, sd_sim_ci)
 ```{r}
 #| code-fold: false
 design <- model.matrix(fit_simple)
-sigma_simple <- summary(fit_simple)$sigma
 xtx_inv <- solve(crossprod(design))
 sd_theory <- sigma_simple * sqrt(xtx_inv[2, 2])
 

@@ -1,0 +1,11 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
+::: {#exr-trace-hat-matrix}
+
+#### The trace of the hat matrix
+
+Let $\hatmat = \hatmatof{\design}$ be the [hat matrix](correlation-regression.qmd#def-hat-matrix) of an $\nobs \times \nparams$ [design matrix](correlation-regression.qmd#def-design-matrix) $\design$ with [full column rank](@lads:def-full-column-rank).
+
+Find its [trace](@lads:def-trace) $\trf{\hatmat}$.
+
+:::

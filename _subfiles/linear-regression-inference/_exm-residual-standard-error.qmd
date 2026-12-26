@@ -1,0 +1,81 @@
+::: {#exm-residual-standard-error}
+
+#### The residual standard error of the horsepower line
+
+The [one-feature fit](#sec-auto-fits) has two [coefficients](correlation-regression.qmd#def-linear-regression), so $\nparams = 2$.
+Compute its [residual standard error](#def-residual-standard-error) from the [residuals](correlation-regression.qmd#def-rss):
+
+::: {.panel-tabset}
+
+### Python
+
+```{python}
+#| code-fold: show
+#| code-summary: "Code: the residual standard error by hand"
+residuals_simple = y - Phi_simple @ beta_simple
+rss_simple = np.sum(residuals_simple ** 2)
+sigma_simple = np.sqrt(rss_simple / (n - 2))
+print(rss_simple, n - 2, sigma_simple)
+```
+
+### R
+
+```{r}
+#| code-fold: show
+#| code-summary: "Code: the residual standard error by hand and from summary()"
+residuals_simple <- fit_simple$residuals
+squared_residuals <- residuals_simple^2
+rss_simple <- squared_residuals |> sum()
+sigma_simple <- sqrt(rss_simple / fit_simple$df.residual)
+sigma_simple
+summary(fit_simple)$sigma
+```
+
+:::
+
+The residual standard error is $\esdpar =$ `r round(sigma_simple, 2)` miles per gallon.
+@fig-residual-standard-error draws a dashed line that far above the [least squares](correlation-regression.qmd#def-ols) line and another that far below it:
+`r round(100 * mean(abs(residuals_simple) <= sigma_simple))`% of the cars lie between them.
+
+```{r}
+#| label: fig-residual-standard-error
+#| fig-cap: >-
+#|   Fuel economy against horsepower for the 392 Auto cars,
+#|   with the least squares line (solid)
+#|   and the lines one residual standard error from it on each side (dashed).
+#| fig-alt: >-
+#|   Scatter plot of miles per gallon against horsepower with a downward solid
+#|   line. Two dashed lines parallel to it lie about 5 miles per gallon on each
+#|   side, and most of the points fall between them.
+#| code-summary: "Code: draw the line and its residual standard error"
+simple_line <- fit_simple$coefficients
+line_intercept <- simple_line[["(Intercept)"]]
+line_slope <- simple_line[["horsepower"]]
+auto |>
+  labelled::set_variable_labels(
+    horsepower = "Horsepower",
+    mpg = "Miles per gallon"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = horsepower, y = mpg) +
+  ggplot2::geom_point(colour = "grey50", alpha = 0.6) +
+  ggplot2::geom_abline(
+    intercept = line_intercept,
+    slope = line_slope,
+    colour = "firebrick"
+  ) +
+  ggplot2::geom_abline(
+    intercept = line_intercept - sigma_simple,
+    slope = line_slope,
+    colour = "firebrick",
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_abline(
+    intercept = line_intercept + sigma_simple,
+    slope = line_slope,
+    colour = "firebrick",
+    linetype = "dashed"
+  )
+```
+
+:::

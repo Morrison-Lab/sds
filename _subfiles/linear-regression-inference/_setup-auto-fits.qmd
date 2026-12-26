@@ -1,4 +1,4 @@
-The examples on this page use four [least squares](correlation-regression.qmd#def-ols) fits to the [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto) [@james2021islr2e],
+The examples on this page use four [least squares](correlation-regression.qmd#def-ols) fits to the [Auto data](#dat-auto),
 each of a car's miles per gallon (`mpg`) on some of its [features](model-validation.qmd#def-feature):
 
 - the one-feature fit, on `horsepower`;
@@ -6,7 +6,7 @@ each of a car's miles per gallon (`mpg`) on some of its [features](model-validat
 - the [quadratic](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-quadratic-cubic) fit, on `horsepower` and its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square);
 - the origin fit, on `weight` and [indicators](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) for European and Japanese cars.
 
-[The Auto lab](https://morrison-lab.github.io/lds/chapters/linear-regression-auto.html#sec-auto-lab) makes the same fits step by step.
+For more practice, [the Auto lab](@lds:sec-auto-lab) in the Machine Learning notes makes the same fits step by step.
 
 ::: {.panel-tabset group="language"}
 

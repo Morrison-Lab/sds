@@ -6,7 +6,7 @@
 
 Let $\phi_0 = \phi(\vx_0)$ be the [feature vector](model-validation.qmd#def-feature) of a new [input](@pds:def-input) $\vx_0$, <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
 and let $\eoutvar_0 = \dprod{\phi_0}{\evcoef}$ be its [prediction](@lds:def-predicted-value).
-Let $\esdpar$ be the [residual standard error](@lds:def-residual-standard-error), <!-- check-prose-symbols: allow: the symbol comes before the name -->
+Let $\esdpar$ be the [residual standard error](#def-residual-standard-error), <!-- check-prose-symbols: allow: the symbol comes before the name -->
 and let $\leverage{0} = \tp{\phi_0} (\stprod{\design})^{-1} \phi_0$.
 Let $\Qf{0.975}$ be the [quantile](@pds:def-quantile-function) in @def-coef-ci.
 The $95\%$ **[confidence interval](inference.qmd#def-confidence-interval) for the mean [response](@pds:def-outcome)** $\dprod{\phi_0}{\vcoef}$ is

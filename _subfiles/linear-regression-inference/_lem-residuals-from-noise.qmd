@@ -1,0 +1,55 @@
+<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+
+::: {#lem-residuals-from-noise}
+
+#### The residuals are the noise minus its projection onto the column space of the design matrix
+
+Under the assumptions of @thm-coef-covariance,
+let $\hatmat = \hatmatof{\design}$ be the [hat matrix](correlation-regression.qmd#def-hat-matrix) of the [design matrix](correlation-regression.qmd#def-design-matrix),
+and let $\evcoef = \inv{\stprod{\design}}\ccprod{\design}{\vy}$ be the [least squares](correlation-regression.qmd#def-ols) [estimate](estimation.qmd#def-estimate).
+Then
+
+$$
+\vy - \design\evcoef = \paren{\mathbf{I}_\nobs - \hatmat} \vnoise.
+$$ {#eq-residuals-from-noise}
+
+:::
+
+::: proof
+This solves @exr-residuals-from-noise.
+The [product](@lads:def-matrix-mult) $\hatmat\design$ is $\design$:
+
+$$
+\begin{aligned}
+\hatmat \design
+&= \design \inv{\stprod{\design}} \stprod{\design}
+&& \text{(definition of } \hatmat \text{)} \\
+&= \design \mathbf{I}_{\nparams}
+&& \text{(a matrix times its inverse)} \\
+&= \design.
+&& \text{(multiply by the identity matrix)}
+\end{aligned}
+$$ {#eq-hat-matrix-times-design}
+
+Therefore
+
+$$
+\begin{aligned}
+\vy - \design\evcoef
+&= \vy - \design \inv{\stprod{\design}} \ccprod{\design}{\vy}
+&& \text{(definition of } \evcoef \text{)} \\
+&= \vy - \hatmat \vy
+&& \text{(definition of } \hatmat \text{)} \\
+&= \paren{\design\vcoef + \vnoise} - \hatmat \paren{\design\vcoef + \vnoise}
+&& \text{(substitute } \vy = \design\vcoef + \vnoise \text{)} \\
+&= \design\vcoef + \vnoise - \hatmat\design\vcoef - \hatmat\vnoise
+&& \text{(distribute)} \\
+&= \design\vcoef + \vnoise - \design\vcoef - \hatmat\vnoise
+&& \text{(} \hatmat\design = \design \text{)} \\
+&= \vnoise - \hatmat\vnoise
+&& \text{(cancel } \design\vcoef \text{)} \\
+&= \paren{\mathbf{I}_\nobs - \hatmat} \vnoise.
+&& \text{(factor out } \vnoise \text{)}
+\end{aligned}
+$$ {#eq-residuals-from-noise-steps}
+:::
