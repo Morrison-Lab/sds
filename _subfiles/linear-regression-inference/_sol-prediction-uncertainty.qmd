@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: phi is the feature map and x_0 the new input, as on the model validation page -->
+
 ::: {#sol-prediction-uncertainty}
 
 In @exr-prediction-uncertainty, the average `mpg` at $98$ horsepower is $\dprod{\phi(\vx_0)}{\vcoef}$,

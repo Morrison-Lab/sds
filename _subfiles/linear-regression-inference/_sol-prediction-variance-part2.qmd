@@ -1,10 +1,14 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+<!-- check-literal-math-letters: ignore-file: phi is the feature map and x_0 the new input, as on the model validation page -->
 
 ::: {#sol-prediction-variance-part2}
 
-$\Outvar_0 - \est{\Outvar}_0 = \dprod{\phi_0}{\vcoef} + \noise_0 - \est{\Outvar}_0$,
-and $\dprod{\phi_0}{\vcoef}$ is a [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function).
-The new [noise](model-validation.qmd#def-noise) $\noise_0$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\evcoef$,
+Subtract the predicted value from the model for the new car's outcome:
+
+$$\Outvar_0 - \est{\Outvar}_0 = \dprod{\phi_0}{\vcoef} + \noise_0 - \est{\Outvar}_0$$ {#eq-prediction-variance-part2-error}
+
+The mean $\dprod{\phi_0}{\vcoef}$ is a [constant](@mds:def-constant-function).
+<!-- check-forward-crossrefs: allow: noise is defined only on the later model validation page, which sds#710 is moving to lds -->
+The new [noise](model-validation.qmd#def-noise) $\noise_0$ is [independent](@pds:def-indpt) of $\evcoef$,
 which depends only on the [training](model-validation.qmd#def-fitting-procedure) noise, so
 
 $$
