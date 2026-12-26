@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+<!-- check-literal-math-letters: ignore-file: phi is the feature map; the macros file has no macro for it -->
 
 ::: {#sol-prediction-uncertainty-part2}
 

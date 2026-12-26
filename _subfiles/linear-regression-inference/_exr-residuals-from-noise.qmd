@@ -1,5 +1,3 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
-
 ::: {#exr-residuals-from-noise}
 
 #### The residuals as a function of the noise

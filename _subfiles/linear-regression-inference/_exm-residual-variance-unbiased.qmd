@@ -1,5 +1,3 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
-
 ::: {#exm-residual-variance-unbiased}
 
 #### Dividing by $\nobs$ instead gives an estimate that is too small on average

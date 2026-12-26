@@ -2,13 +2,12 @@
 
 ::: {#sol-prediction-variance-part2}
 
-Subtract the predicted value from the model for the new car's outcome:
+Subtract the predicted value from the model for the new car's [outcome](@pds:def-outcome):
 
 $$\Outvar_0 - \est{\Outvar}_0 = \dprod{\phi_0}{\vcoef} + \noise_0 - \est{\Outvar}_0$$ {#eq-prediction-variance-part2-error}
 
 The mean $\dprod{\phi_0}{\vcoef}$ is a [constant](@mds:def-constant-function).
-<!-- check-forward-crossrefs: allow: noise is defined only on the later model validation page, which sds#710 is moving to lds -->
-The new [noise](model-validation.qmd#def-noise) $\noise_0$ is [independent](@pds:def-indpt) of $\evcoef$,
+The new [noise](model-validation.qmd#def-noise) $\noise_0$ is [independent](@pds:def-indpt) of $\evcoef$, <!-- check-forward-crossrefs: allow: noise is defined only on the later model-validation page, which sds#710 is moving to lds -->
 which depends only on the [training](model-validation.qmd#def-fitting-procedure) noise, so
 
 $$

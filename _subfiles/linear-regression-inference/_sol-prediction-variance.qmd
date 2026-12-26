@@ -4,7 +4,7 @@
 
 Here $\vx_0$ is the new [input](@pds:def-input) of @exr-prediction-variance,
 $\phi_0$ is its [feature vector](model-validation.qmd#def-feature),
-$\noise_0$ is the [noise](model-validation.qmd#def-noise) in the new [outcome](@pds:def-outcome) $\Outvar_0$ at $\vx_0$,
+$\noise_0$ is the [noise](model-validation.qmd#def-noise) in the new [outcome](@pds:def-outcome) $\Outvar_0$ at $\vx_0$, <!-- check-forward-crossrefs: allow: noise is defined only on the later model-validation page, which sds#710 is moving to lds -->
 and $\varpar$ is the noise [variance](@pds:def-variance) of @thm-coef-covariance.
 
 $\est{\Outvar}_0 = \dprod{\phi_0}{\evcoef}$ is a [linear combination](@lads:def-linear-combination) of the entries of $\evcoef$ with the fixed weights $\phi_0$,

@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: the letters are the notation this page shares with its source -->
+<!-- check-literal-math-letters: ignore-file: I is the identity matrix; the macros file has no macro for it -->
 
 ::: {#lem-residuals-from-noise}
 
