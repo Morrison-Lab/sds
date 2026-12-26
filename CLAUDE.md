@@ -128,7 +128,10 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   so that a div can move to another page without a change to the text that cites it.
   `cross-page-refs.lua` in the qwx extension turns each one into a link to the page that holds the id,
   and gha's `check-page-prefixed-links` refuses `[text](page.qmd#id)` in a new line.
+  An `@id` inside a formula, such as `\text{(@thm-mle-use-log)}`, becomes a link too (`math-xrefs.lua`).
   Cite an id on another lab site as `[text](@pds:def-variance)`.
+  A misspelled id in `[text](#id)` stays as written with no warning, and a misspelled `@id` prints as `?@id`,
+  so follow each new link in the rendered page.
 - **Term links**: `check-term-links.yml` judges every line a PR edits, including words that were already there.
   Wrapping old words in a link on sds#661 (2026-11-29) failed it on the verb "maps",
   which mcs defines as an alias of "function".

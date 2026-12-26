@@ -22,7 +22,10 @@ filters:
   # cross-site-xrefs.lua turns @mcs:def-function, a label on another lab notes
   # site, into a link to it.
   # cross-page-refs.lua does the same for an id on another page of this site.
+  # math-xrefs.lua links an id cited inside a formula; its header says which ids.
   # a11y.lua adds the lab's accessibility fixes to the web pages.
+  # fit-equations.lua keeps wide display equations on the page in PDF output.
+  # apostrophes.lua fixes the apostrophe after a link, as in [Name](url)'s.
   # First, so later filters see links, not citations.
   - Morrison-Lab/qwx
   - div-anchors
