@@ -1,0 +1,89 @@
+:::{#exm-bernoulli-exponential-family-mle}
+#### The maximum likelihood estimate of the log odds of low birth weight
+
+In the births of @exm-bernoulli-exponential-family,
+59 of the 189 babies had low birth weight.
+For the [Bernoulli distribution](@pds:def-bernoulli),
+the [natural parameter](#def-natural-parameter) is the [log odds](@pds:def-log-odds),
+the [statistic](#def-statistic) is $\statf{\rvar} = \rvar$,
+and the log-partition function is $\logpartitionf{\natparam} = \logf{1 + \expf{\natparam}}$.
+The log odds can be any [real number](@mcs:def-real-numbers),
+and the [variance](@pds:def-variance) of the statistic, $\Var{\Rvar} = \prob \paren{1 - \prob}$, is positive at each one, <!-- check-macro-expansions: allow: one minus a probability, not a deviation -->
+so @thm-exponential-family-mle applies.
+@exm-canonical-links finds the [derivative](@mds:def-derivative) of the log-partition function,
+so @eq-exponential-family-mle becomes
+
+$$
+\frac{\expf{\hat{\natparam}}}{1 + \expf{\hat{\natparam}}}
+= \frac{1}{\nobs} \sumin \rvar_\iobs
+= \frac{59}{189}.
+$$ {#eq-bernoulli-exponential-family-mle}
+
+The left side is the success [probability](@pds:def-probability) at log odds $\hat{\natparam}$.
+So the [maximum likelihood estimate](#def-mle) is the log odds of the [sample mean](#def-sample-mean):
+
+$$
+\begin{aligned}
+\hat{\natparam}
+&= \logf{\frac{59 / 189}{1 - 59 / 189}}
+&& \text{(log odds of the sample mean)}\\
+&= \logf{\frac{59 / 189}{130 / 189}}
+&& \text{(subtract)}\\
+&= \logf{\frac{59}{130}}
+&& \text{(multiply numerator and denominator by 189)}\\
+&\approx -0.79
+&& \text{(take the logarithm)}
+\end{aligned}
+$$ {#eq-bernoulli-exponential-family-mle-value}
+
+@fig-bernoulli-exponential-family-mle shows how the [mean](@pds:def-expectation) curve and the sample mean fix the [estimate](#def-estimate).
+
+```{r}
+#| label: fig-bernoulli-exponential-family-mle
+#| code-fold: true
+#| code-summary: "Code: plot the mean against the natural parameter"
+#| fig-cap: >-
+#|   The mean of a Bernoulli distribution against its natural parameter,
+#|   the log odds.
+#|   The dashed horizontal line is the sample mean of the low birth weight
+#|   indicator, 59/189.
+#|   The curve reaches that height at the maximum likelihood estimate,
+#|   marked by the point and the dotted vertical line.
+#| fig-alt: >-
+#|   A rising S-shaped curve of the mean against the natural parameter, from
+#|   near 0 at -5 to near 1 at 5. A dashed horizontal line at 0.31 meets the
+#|   curve at a point, and a dotted vertical line drops from there to -0.79
+#|   on the horizontal axis.
+#| fig-width: 7
+#| fig-height: 4
+low <- MASS::birthwt$low
+sample_mean <- mean(low)
+sample_log_odds <- qlogis(sample_mean)
+log_odds_grid <- seq(-5, 5, by = 0.05)
+model_means <- plogis(log_odds_grid)
+
+mean_curve <- tibble::tibble(
+  `Natural parameter` = log_odds_grid,
+  Mean = model_means
+)
+estimate <- tibble::tibble(
+  `Natural parameter` = sample_log_odds,
+  Mean = sample_mean
+)
+
+mean_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `Natural parameter`, y = Mean) +
+  ggplot2::geom_hline(yintercept = sample_mean, linetype = "dashed") +
+  ggplot2::geom_segment(
+    data = estimate,
+    ggplot2::aes(xend = `Natural parameter`),
+    yend = 0,
+    linetype = "dotted"
+  ) +
+  ggplot2::geom_line(linewidth = 1, color = "#0072B2") +
+  ggplot2::geom_point(data = estimate, size = 3) +
+  ggplot2::theme_bw(base_size = 14)
+```
+
+:::

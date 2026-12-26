@@ -1,0 +1,84 @@
+:::{#thm-exponential-family-score}
+#### The score of an exponential family sample is the sum of the statistic minus its mean
+
+Let $\dsn{\Rvar}$ be [independent and identically distributed](@pds:def-iid),
+each with the [distribution](@pds:def-random-variable) of a [random variable](@pds:def-random-variable) $\Rvar$.
+Let that distribution be in an [exponential family](#def-exponential-family)
+with [natural parameter](#def-natural-parameter) $\natparam$,
+[statistic](#def-statistic) $\stat$,
+and log-partition function $\logpartition$.
+Let the set $\Paramspace$ of allowed values of $\natparam$ be an [open interval](@mcs:def-open-interval).
+Then the [score function](#def-score) $\scoref{\natparam}$ of the [sample](#def-sample)
+is the [sum](@mds:def-summation) of the statistic over the [observations](#def-observation), $\sumin \statf{\rvar_\iobs}$,
+minus the [mean](@pds:def-expectation) $\nobs \, \E{\statf{\Rvar}}$ of that sum:
+
+$$
+\scoref{\natparam}
+= \sumin \statf{\rvar_\iobs} - \nobs \, \dif{\logpartitionf{\natparam}}{\natparam}
+= \sumin \statf{\rvar_\iobs} - \nobs \, \E{\statf{\Rvar}}
+\quad \all \natparam \in \Paramspace.
+$$ {#eq-exponential-family-score}
+
+Source: @dobson4e [Section 3.3], for one observation.
+The same score can also be written [with the mean as the parameter](#rem-score-natural-exponential-family).
+
+:::
+
+::: proof
+
+The [log-likelihood](#def-loglik) of [independent](@pds:def-indpt) [observations](#def-observation)
+is the [sum of their log-likelihoods](#thm-loglik-iid).
+We substitute @eq-exponential-family:
+
+$$
+\begin{aligned}
+\llikf{\natparam}
+&= \sumin \logf{\pdf\paren{\rvar_\iobs ; \natparam}}
+&& \text{(independence)}\\
+&= \sumin \logf{\basemeasuref{\rvar_\iobs} \, \expf{\natparam \, \statf{\rvar_\iobs} - \logpartitionf{\natparam}}}
+&& \text{(@eq-exponential-family)}\\
+&= \sumin \paren{\logf{\basemeasuref{\rvar_\iobs}} + \logf{\expf{\natparam \, \statf{\rvar_\iobs} - \logpartitionf{\natparam}}}}
+&& \text{(log of a product)}\\
+&= \sumin \paren{\logf{\basemeasuref{\rvar_\iobs}} + \natparam \, \statf{\rvar_\iobs} - \logpartitionf{\natparam}}
+&& \text{(log of an exponential)}
+\end{aligned}
+$$ {#eq-exponential-family-loglik-proof}
+
+We [differentiate](@mds:def-derivative) one summand with respect to $\natparam$:
+
+$$
+\begin{aligned}
+&\dif{}{\natparam} \paren{\logf{\basemeasuref{\rvar_\iobs}} + \natparam \, \statf{\rvar_\iobs} - \logpartitionf{\natparam}}
+&& \text{(one summand)}\\
+&= \dif{\logf{\basemeasuref{\rvar_\iobs}}}{\natparam} + \dif{\natparam \, \statf{\rvar_\iobs}}{\natparam} - \dif{\logpartitionf{\natparam}}{\natparam}
+&& \text{(derivative of a sum)}\\
+&= 0 + \dif{\natparam \, \statf{\rvar_\iobs}}{\natparam} - \dif{\logpartitionf{\natparam}}{\natparam}
+&& \text{(free of } \natparam \text{)}\\
+&= 0 + \statf{\rvar_\iobs} - \dif{\logpartitionf{\natparam}}{\natparam}
+&& \text{(derivative of a line)}\\
+&= \statf{\rvar_\iobs} - \dif{\logpartitionf{\natparam}}{\natparam}
+&& \text{(add 0)}
+\end{aligned}
+$$ {#eq-exponential-family-summand-proof}
+
+The [score function](#def-score) adds these terms:
+
+$$
+\begin{aligned}
+\scoref{\natparam}
+&= \dif{\llikf{\natparam}}{\natparam}
+&& \text{(@def-score)}\\
+&= \sumin \paren{\statf{\rvar_\iobs} - \dif{\logpartitionf{\natparam}}{\natparam}}
+&& \text{(derivative of a sum)}\\
+&= \sumin \statf{\rvar_\iobs} - \sumin \dif{\logpartitionf{\natparam}}{\natparam}
+&& \text{(sum of a difference)}\\
+&= \sumin \statf{\rvar_\iobs} - \nobs \, \dif{\logpartitionf{\natparam}}{\natparam}
+&& \text{(add } \nobs \text{ equal terms)}
+\end{aligned}
+$$ {#eq-exponential-family-score-proof}
+
+By @thm-log-partition-mean,
+the [derivative](@mds:def-derivative) of the log-partition function is the [mean](@pds:def-expectation) of the [statistic](#def-statistic),
+which gives the second equality of @eq-exponential-family-score.
+
+:::

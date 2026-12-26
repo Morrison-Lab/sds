@@ -1,0 +1,66 @@
+:::{#exm-poisson-exponential-family-score}
+#### The score function of the cyclone counts
+
+The [Poisson distribution](@pds:def-poisson) of @exm-poisson-exponential-family has
+[natural parameter](#def-natural-parameter) $\natparam = \logf{\rate}$,
+[statistic](#def-statistic) $\statf{\rvar} = \rvar$,
+and log-partition function $\logpartitionf{\natparam} = \expf{\natparam}$.
+The natural parameter can be any [real number](@mcs:def-real-numbers).
+The $\nobs = 13$ seasons had $\sumin \rvar_\iobs = 72$ cyclones.
+By @thm-exponential-family-score,
+the [score function](#def-score) is
+
+$$
+\scoref{\natparam}
+= \sumin \rvar_\iobs - \nobs \, \expf{\natparam}
+= 72 - 13 \, \expf{\natparam}
+\quad \all \natparam \in \reals.
+$$ {#eq-poisson-exponential-family-score}
+
+@fig-poisson-exponential-family-score shows this function.
+Where the score is positive,
+the model expects fewer than the 72 cyclones observed,
+and increasing $\natparam$ increases the [likelihood](#def-lik).
+
+```{r}
+#| label: fig-poisson-exponential-family-score
+#| code-fold: true
+#| code-summary: "Code: plot the score function of the cyclone counts"
+#| fig-cap: >-
+#|   The score function of the 13 cyclone counts,
+#|   against the natural parameter of the Poisson distribution.
+#|   The score is the 72 cyclones observed minus the number that the model
+#|   expects at each value of the natural parameter.
+#|   The point marks where the score is zero.
+#| fig-alt: >-
+#|   A falling curve of the score against the natural parameter, from 1 to
+#|   2.4. The score is about 37 at 1 and about -71 at 2.4. A point on the
+#|   horizontal zero line marks where the curve crosses it, near 1.71.
+#| fig-width: 7
+#| fig-height: 4
+cyclones <- c(6, 5, 4, 6, 6, 3, 12, 7, 4, 2, 6, 7, 4)
+n_seasons <- length(cyclones)
+total <- sum(cyclones)
+sample_mean <- total / n_seasons
+log_sample_mean <- log(sample_mean)
+natural_parameters <- seq(1, 2.4, by = 0.01)
+
+score_curve <- tibble::tibble(
+  `Natural parameter` = natural_parameters,
+  Score = total - n_seasons * exp(natural_parameters)
+)
+zero_score <- tibble::tibble(
+  `Natural parameter` = log_sample_mean,
+  Score = 0
+)
+
+score_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `Natural parameter`, y = Score) +
+  ggplot2::geom_hline(yintercept = 0, linetype = "dashed") +
+  ggplot2::geom_line(linewidth = 1, color = "#0072B2") +
+  ggplot2::geom_point(data = zero_score, size = 3) +
+  ggplot2::theme_bw(base_size = 14)
+```
+
+:::

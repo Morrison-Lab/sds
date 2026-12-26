@@ -1,0 +1,9 @@
+:::{#exr-exponential-family-score-derivative}
+#### The derivative of the score of an exponential family sample
+
+In the setting of @thm-exponential-family-score,
+let $\nobs$ be the number of [observations](#def-observation).
+
+Express the [derivative](@mds:def-derivative) of the [score function](#def-score) $\scoref{\natparam}$ in terms of $\nobs$ and the [variance](@pds:def-variance) $\Var{\statf{\Rvar}}$ of the [statistic](#def-statistic).
+
+:::

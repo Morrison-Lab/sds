@@ -1,0 +1,15 @@
+:::{#exr-exponential-family-score}
+#### The score function of an exponential family sample
+
+Let $\dsn{\Rvar}$ be [independent and identically distributed](@pds:def-iid),
+each with the [distribution](@pds:def-random-variable) of a [random variable](@pds:def-random-variable) $\Rvar$.
+Let that distribution be in an [exponential family](#def-exponential-family)
+with [natural parameter](#def-natural-parameter) $\natparam$,
+[statistic](#def-statistic) $\stat$,
+and log-partition function $\logpartition$.
+Let the set $\Paramspace$ of allowed values of $\natparam$ be an [open interval](@mcs:def-open-interval).
+
+Derive the [score function](#def-score) of the [sample](#def-sample) with respect to $\natparam$,
+in terms of $\stat$ and $\logpartition$.
+
+:::

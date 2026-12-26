@@ -1,0 +1,84 @@
+:::{#exm-poisson-exponential-family-information}
+#### The information about the natural parameter in the cyclone counts
+
+<!-- no-figure: the example compares two numbers computed from the same counts -->
+
+For the [Poisson distribution](@pds:def-poisson),
+the [statistic](#def-statistic) is the count itself, $\statf{\Rvar} = \Rvar$.
+By @exm-poisson-log-partition-variance, its [variance](@pds:def-variance) is $\Var{\Rvar} = \expf{\natparam}$,
+which is positive at every [real number](@mcs:def-real-numbers) $\natparam$.
+By @thm-exponential-family-mle,
+the [maximum likelihood estimate](#def-mle) from the 13 cyclone counts satisfies $\expf{\hat{\natparam}} = 72 / 13$.
+At $\hat{\natparam}$, @thm-exponential-family-information gives:
+
+$$
+\begin{aligned}
+\einff{\hat{\natparam}}
+&= \nobs \, \Var{\statf{\Rvar}}
+&& \text{(@thm-exponential-family-information)}\\
+&= \nobs \, \expf{\hat{\natparam}}
+&& \text{(@exm-poisson-log-partition-variance)}\\
+&= 13 \cd \frac{72}{13}
+&& \text{(substitute the counts)}\\
+&= 72
+&& \text{(multiply)}
+\end{aligned}
+$$ {#eq-poisson-exponential-family-information}
+
+By the [central limit theorem for maximum likelihood estimates](#thm-dist-mle),
+the [estimator](#def-estimator) has a variance of about $1 / \einff{\natparam}$ when the number of [observations](#def-observation) is large,
+and an [estimate](#def-estimate) of that variance is $1 / 72$.
+Software for [generalized linear models](#def-glm) finds the same number.
+We fit a [generalized linear model](#def-glm) that has only an [intercept term](@mds:def-intercept-term), which is $\natparam$,
+and take the [reciprocal](@mcs:def-reciprocal) of the estimated variance that the software reports.
+
+::: {.panel-tabset group="language"}
+
+##### R
+
+```{r}
+#| label: poisson-exponential-family-information-r
+#| code-fold: show
+cyclones <- c(6, 5, 4, 6, 6, 3, 12, 7, 4, 2, 6, 7, 4)
+fit <- glm(cyclones ~ 1, family = poisson)
+
+coefficients <- coef(fit)
+estimate <- unname(coefficients)
+covariance <- vcov(fit)
+estimated_variance <- covariance[1, 1]
+information <- 1 / estimated_variance
+
+tibble::tibble(estimate, information)
+```
+
+##### Python
+
+```{python}
+#| label: poisson-exponential-family-information-py
+#| code-fold: show
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+
+cyclones = np.array([6, 5, 4, 6, 6, 3, 12, 7, 4, 2, 6, 7, 4])
+intercept_column = np.ones_like(cyclones)
+family = sm.families.Poisson()
+fit = sm.GLM(cyclones, intercept_column, family=family).fit()
+
+covariance = fit.cov_params()
+estimated_variance = np.diag(covariance)
+
+pd.DataFrame(
+    {
+        "estimate": fit.params,
+        "information": 1 / estimated_variance,
+    }
+)
+```
+
+:::
+
+The estimate is `r round(estimate, 3)`,
+which is the [logarithm](@mds:def-logarithm) of 72/13,
+and the information is `r round(information, 3)`.
+:::
