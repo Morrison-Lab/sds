@@ -1,0 +1,96 @@
+::: {#exm-residual-variance-unbiased}
+
+#### Dividing by $\nobs$ instead gives an estimate that is too small on average
+
+Dividing by $\nobs$ instead of $\nobs - \nparams$ matters most when $\nobs$ is small,
+so take every 33rd car of the [Auto data](#dat-auto), which leaves $\nobs = 12$. <!-- check-hardcoded-values: allow: the sentence states the choice that the code makes -->
+Keep the model of @exm-coef-covariance, whose [noise](model-validation.qmd#def-noise) level $\sdpar$ is known. <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
+Simulate $2000$ noise [vectors](@lads:def-column-vector),
+find the [residuals](correlation-regression.qmd#def-rss) that each gives by @lem-residuals-from-noise,
+and divide the [residual sum of squares](correlation-regression.qmd#def-rss)
+by $\nobs - \nparams$ and by $\nobs$:
+
+```{r}
+#| code-fold: show
+#| code-summary: "Code: simulate the two estimates of the noise variance"
+set.seed(708)
+n_small <- 12
+n_draws <- 2000
+small_rows <- seq(from = 1, by = 33, length.out = n_small)
+small_design <- design[small_rows, ] # nolint: base_subset_linter.
+small_xtx_inv <- small_design |> crossprod() |> solve()
+small_hat <- small_design %*% small_xtx_inv %*% t(small_design)
+residual_maker <- diag(n_small) - small_hat
+all_noise <- rnorm(n_small * n_draws, mean = 0, sd = sigma_simple)
+noise_vectors <- matrix(all_noise, nrow = n_small)
+simulated_residuals <- residual_maker %*% noise_vectors
+rss_draws <- colSums(simulated_residuals^2)
+variance_draws <- tibble::tibble(
+  `RSS / (n - p*)` = rss_draws / (n_small - 2),
+  `RSS / n` = rss_draws / n_small
+) |>
+  tidyr::pivot_longer(
+    cols = dplyr::everything(),
+    names_to = "estimator",
+    values_to = "estimate"
+  )
+average_estimates <- variance_draws |>
+  dplyr::summarise(estimate = mean(estimate), .by = estimator)
+average_estimates
+```
+
+```{r}
+#| include: false
+average_by_name <- average_estimates |> tibble::deframe()
+```
+
+The true noise [variance](@pds:def-variance) is $\varpar =$ `r round(sigma_simple^2, 1)`.
+The $2000$ values of $\RSS / (\nobs - \nparams)$ average `r round(average_by_name[["RSS / (n - p*)"]], 1)`,
+as @thm-residual-variance-unbiased leads us to expect.
+The values of $\RSS / \nobs$ average only `r round(average_by_name[["RSS / n"]], 1)`,
+near $\frac{\nobs - \nparams}{\nobs} \varpar =$ `r round((n_small - 2) / n_small * sigma_simple^2, 1)`.
+
+@fig-residual-variance-unbiased shows both sets of values.
+We chose bars 2 units wide
+because the two [averages](exploratory-descriptive.qmd#def-sample-mean) are only about 4 units apart,
+and much wider bars would not show that the two sets of values are centered in different places.
+Much narrower ones would hold too few of the $2000$ values to show a smooth shape.
+The bar edges are multiples of 2, counted from 0,
+the smallest value that either [estimate](estimation.qmd#def-estimate) can take.
+
+```{r}
+#| label: fig-residual-variance-unbiased
+#| fig-cap: >-
+#|   The 2000 simulated values of each estimate of the noise variance.
+#|   The solid line marks the true noise variance,
+#|   and the dashed line marks the average of the simulated values.
+#| fig-alt: >-
+#|   Two stacked right-skewed histograms on one horizontal axis. For the
+#|   residual sum of squares divided by n minus p star, the dashed average line
+#|   lies on the solid true-variance line near 24. For the sum divided by n,
+#|   the dashed line lies to the left of the solid line, near 20.
+#| code-summary: "Code: draw the two sets of simulated estimates"
+variance_draws |>
+  labelled::set_variable_labels(
+    estimate = "Estimated noise variance (squared miles per gallon)"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = estimate) +
+  ggplot2::geom_histogram(
+    binwidth = 2,
+    boundary = 0,
+    fill = "grey75",
+    colour = "white"
+  ) +
+  ggplot2::geom_vline(xintercept = sigma_simple^2) +
+  ggplot2::geom_vline(
+    ggplot2::aes(xintercept = estimate),
+    data = average_estimates,
+    linetype = "dashed"
+  ) +
+  ggplot2::facet_wrap(ggplot2::vars(estimator), ncol = 1) +
+  # The histogram layer computes the counts, so no column holds this label.
+  ggplot2::ylab("Number of simulations") # nolint: hardcoded_label_linter.
+```
+
+:::

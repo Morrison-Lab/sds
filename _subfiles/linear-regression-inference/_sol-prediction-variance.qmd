@@ -1,25 +1,27 @@
+<!-- check-literal-math-letters: ignore-file: phi is the feature map and x_0 the new input, as on the model validation page -->
+
 ::: {#sol-prediction-variance}
 
-Here $\vx_0$ is the new [input](https://morrison-lab.github.io/pds/expectation.html#def-input) of @exr-prediction-variance,
+Here $\vx_0$ is the new [input](@pds:def-input) of @exr-prediction-variance,
 $\phi_0$ is its [feature vector](model-validation.qmd#def-feature),
-$\noise_0$ is the [noise](model-validation.qmd#def-noise) in the new [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $\Outvar_0$ at $\vx_0$,
-and $\sigma^2$ is the noise [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of @thm-coef-covariance.
+$\noise_0$ is the [noise](model-validation.qmd#def-noise) in the new [outcome](@pds:def-outcome) $\Outvar_0$ at $\vx_0$, <!-- check-forward-crossrefs: allow: noise is defined only on the later model-validation page, which sds#710 is moving to lds -->
+and $\varpar$ is the noise [variance](@pds:def-variance) of @thm-coef-covariance.
 
-$\est{\Outvar}_0 = \dprod{\phi_0}{\hvcoef}$ is a [linear combination](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of the entries of $\hvcoef$ with fixed [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $\phi_0$,
+$\est{\Outvar}_0 = \dprod{\phi_0}{\evcoef}$ is a [linear combination](@lads:def-linear-combination) of the entries of $\evcoef$ with the fixed weights $\phi_0$,
 and @thm-coef-covariance gives its covariance, so
 
 $$
 \begin{aligned}
 \Var{\est{\Outvar}_0}
-&= \tp{\phi_0} \, \Cov{\hvcoef} \, \phi_0
+&= \tp{\phi_0} \, \Cov{\evcoef} \, \phi_0
 && \text{(variance of a fixed linear combination)} \\
-&= \tp{\phi_0} \, \sigma^2 (\stprod{\design})^{-1} \, \phi_0
-&& \text{(covariance of } \hvcoef \text{)} \\
-&= \sigma^2 \, \tp{\phi_0} (\stprod{\design})^{-1} \phi_0
-&& \text{(move the noise variance } \sigma^2 \text{ out)} \\
-&= \sigma^2 \leverage{0}
+&= \tp{\phi_0} \, \varpar (\stprod{\design})^{-1} \, \phi_0
+&& \text{(covariance of } \evcoef \text{)} \\
+&= \varpar \, \tp{\phi_0} (\stprod{\design})^{-1} \phi_0
+&& \text{(move the noise variance } \varpar \text{ out)} \\
+&= \varpar \leverage{0}
 && \text{(let } \leverage{0} \text{ be the leverage of the new input, } \tp{\phi_0} (\stprod{\design})^{-1} \phi_0 \text{)}
 \end{aligned}
-$$
+$$ {#eq-prediction-variance-steps}
 
 :::

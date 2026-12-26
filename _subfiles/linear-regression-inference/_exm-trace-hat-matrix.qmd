@@ -1,0 +1,33 @@
+::: {#exm-trace-hat-matrix}
+
+#### The trace of the hat matrix of the horsepower line
+
+<!-- no-figure: the example computes one number -->
+
+The [one-feature fit](#sec-auto-fits) has two [coefficients](correlation-regression.qmd#def-linear-regression),
+so by @lem-trace-hat-matrix its [hat matrix](correlation-regression.qmd#def-hat-matrix) has [trace](@lads:def-trace) $2$.
+Compute the entries on the hat matrix's [main diagonal](@lads:def-main-diagonal) and add them.
+In R, `hatvalues()` returns those entries:
+
+::: {.panel-tabset}
+
+### Python
+
+```{python}
+#| code-fold: show
+#| code-summary: "Code: the trace of the hat matrix"
+hat_simple = Phi_simple @ PtP_inv @ Phi_simple.T
+print(np.trace(hat_simple))
+```
+
+### R
+
+```{r}
+#| code-fold: show
+#| code-summary: "Code: the trace of the hat matrix"
+fit_simple |> hatvalues() |> sum()
+```
+
+:::
+
+:::

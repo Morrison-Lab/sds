@@ -1,7 +1,10 @@
+<!-- check-literal-math-letters: ignore-file: phi is the feature map; the macros file has no macro for it -->
+
 ::: {#sol-prediction-uncertainty-part2}
 
 One car's `mpg` is $\outvar_0 = \dprod{\phi(\vx_0)}{\vcoef} + \noise_0$.
-The guess has the same error from $\hvcoef$,
-plus the car's own [noise](model-validation.qmd#def-noise) $\noise_0$, whose [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance). <!-- check-forward-crossrefs: allow: this PR only repoints the residual-variance link, and def-noise leaves model-validation with a later sds#710 batch -->
+The guess has the same error from $\evcoef$,
+plus the car's own [noise](model-validation.qmd#def-noise) $\noise_0$, <!-- check-forward-crossrefs: allow: this term is defined only on the later model-validation page, which sds#710 is moving to lds -->
+whose [variance](@pds:def-variance) is the $\varpar$ of @thm-coef-covariance.
 
 :::

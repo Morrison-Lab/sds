@@ -1,0 +1,19 @@
+::: {#def-residual-standard-error}
+
+#### Residual standard error, standard error of the regression
+
+Fit a [linear regression model](correlation-regression.qmd#def-linear-regression) to $\nobs$ [observations](exploratory-descriptive.qmd#def-observation) by [least squares](correlation-regression.qmd#def-ols).
+Let $\nparams$ be its number of [coefficients](correlation-regression.qmd#def-linear-regression), counting the [intercept term](@mds:def-intercept-term),
+and suppose that $\nparams$ is less than $\nobs$.
+Let $\RSS$ be its [residual sum of squares](correlation-regression.qmd#def-rss).
+The **residual standard error** (or **standard error of the regression**)
+is the [square root](@mds:def-square-root) of the residual sum of squares divided by the number of observations minus the number of coefficients:
+
+$$
+\esdpar \eqdef \sqrt{\frac{\RSS}{\nobs - \nparams}}.
+$$ {#eq-residual-standard-error}
+
+Source: [@james2023introduction, Section 3.2.2].
+<!-- wiktionary-link: allow: Wiktionary has no entry for residual standard error, so the textbook is cited -->
+
+:::

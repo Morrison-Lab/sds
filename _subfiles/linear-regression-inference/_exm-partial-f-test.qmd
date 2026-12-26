@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: F is the F distribution or its test statistic; p is the p-value; the macros file has no macro for these -->
+
 ::: {#exm-partial-f-test}
 
 #### Does origin matter once weight is known?
@@ -36,7 +38,6 @@ anova(fit_weight, fit_origin_weight) |>
 
 $F =$ `r round(py$f_origin, 2)` on $2$ and `r nrow(py$Auto) - 4` degrees of freedom,
 with $p =$ `r signif(stats::pf(py$f_origin, 2, nrow(py$Auto) - 4, lower.tail = FALSE), 2)`.
-The data are unlikely if origin adds nothing once weight is known,
-even though [the Auto lab](https://morrison-lab.github.io/lds/chapters/linear-regression-auto.html#sol-lab-origin) found that weight explains much of the raw gap between origins.
+An $F$-statistic this large or larger would be unlikely if origin added nothing once weight is known.
 
 :::

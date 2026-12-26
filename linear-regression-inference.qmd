@@ -42,7 +42,21 @@ Each section of this page follows [@james2023introduction, Chapter 3].
 
 # Fitted models on the Auto data {#sec-auto-fits}
 
+{{< include sds/_subfiles/linear-regression-inference/_dat-auto.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/linear-regression-inference/_setup-auto-fits.qmd >}}
+
+{{< slidebreak >}}
+
+# The residual standard error {#sec-residual-standard-error}
+
+{{< include sds/_subfiles/linear-regression-inference/_def-residual-standard-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-residual-standard-error.qmd >}}
 
 {{< slidebreak >}}
 
@@ -119,6 +133,38 @@ Each section of this page follows [@james2023introduction, Chapter 3].
 {{< slidebreak >}}
 
 {{< include sds/_subfiles/linear-regression-inference/_rem-estimated-standard-error.qmd >}}
+
+{{< slidebreak >}}
+
+## The expected value of the squared residual standard error
+
+<!-- heading shares the slide; do not re-flag -->
+
+{{< include sds/_subfiles/linear-regression-inference/_exr-residuals-from-noise.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_lem-residuals-from-noise.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exr-trace-hat-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_lem-trace-hat-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-trace-hat-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_thm-residual-variance-unbiased.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/linear-regression-inference/_exm-residual-variance-unbiased.qmd >}}
 
 {{< slidebreak >}}
 
