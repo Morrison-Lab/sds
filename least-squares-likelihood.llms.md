@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 20:07:12 (PST)
+Last modified: 2026-12-26 06:45:13 (PST)
 
 Fitting a regression by [least squares](correlation-regression.llms.md#def-ols), by the smallest [mean squared error](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse), and by [maximum likelihood](intro-MLEs.llms.md#def-mle) under [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) errors all give the same [estimate](estimation.llms.md#def-estimate) of the parameters of the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation).
 

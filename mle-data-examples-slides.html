@@ -9,6 +9,8 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/quarto-contrib/qwx-a11y-0.6.0/a11y.js"></script>
+<link href="site_libs/quarto-contrib/qwx-a11y-0.6.0/a11y.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
@@ -360,7 +362,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 20:07:12 (PST)</p>
+  <p class="date">Last modified: 2026-12-26 06:45:13 (PST)</p>
 </section><section id="example-maximum-likelihood-for-tropical-cyclones-in-australia" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Example: maximum likelihood for tropical cyclones in Australia</h2>
 </section><section class="slide level2"><style>
@@ -1537,7 +1539,7 @@ Figure&nbsp;16: Fasting glucose among 100 HERS participants without diabetes who
 <p>The histogram is irregular, as histograms of 100 observations often are, with a somewhat longer right tail than left tail. A Gaussian model is a rough but usable starting point.</p>
 </section><section class="slide level2"><h4 data-number="2.0.2" id="maximum-likelihood-estimates">
 <span class="header-section-number">2.0.2</span> Maximum likelihood estimates</h4>
-<p>By the <a href="#/sec-gaussian-mle">Gaussian MLEs</a>, <span class="math inline">\(\hat{\mu}_{\text{ML}} = \bar x\)</span> and <span class="math inline">\(\hat{\sigma}^2_{\text{ML}} = \frac{1}{n}\sum_{i=1}^n(x_i- \bar x)^2\)</span>:</p>
+<p>By the <a href="mle-models.html#sec-gaussian-mle">Gaussian MLEs</a>, <span class="math inline">\(\hat{\mu}_{\text{ML}} = \bar x\)</span> and <span class="math inline">\(\hat{\sigma}^2_{\text{ML}} = \frac{1}{n}\sum_{i=1}^n(x_i- \bar x)^2\)</span>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>mu_hat <span class="ot">&lt;-</span> <span class="fu">mean</span>(glucose_data)</span>
 <span id="cb26-2"><a aria-label="2"></a>sigma_sq_hat <span class="ot">&lt;-</span> <span class="fu">mean</span>((glucose_data <span class="sc">-</span> mu_hat)<span class="sc">^</span><span class="dv">2</span>)</span>
@@ -1749,7 +1751,7 @@ Figure&nbsp;20: Log-likelihood of the HERS glucose data as a function of <span c
 </div>
 </section><section class="slide level2"><h4 data-number="2.0.5" id="standard-errors-by-sample-size">
 <span class="header-section-number">2.0.5</span> Standard errors by sample size</h4>
-<p>By the <a href="#/sec-covariance-matrix">covariance matrix of the Gaussian MLEs</a>, the estimated standard error of <span class="math inline">\(\hat{\mu}_{\text{ML}}\)</span> is</p>
+<p>By the <a href="mle-models.html#sec-covariance-matrix">covariance matrix of the Gaussian MLEs</a>, the estimated standard error of <span class="math inline">\(\hat{\mu}_{\text{ML}}\)</span> is</p>
 <p><span id="eqn-8ddd7c58" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}\right)\mathclose{}}

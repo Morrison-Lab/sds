@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 20:07:12 (PST)
+Last modified: 2026-12-26 06:45:13 (PST)
 
 This page explains why most posterior distributions must be simulated, introduces Monte Carlo integration and Markov chains, describes the Metropolis–Hastings and Gibbs samplers, shows how to check a sampler’s output, and presents a criterion for comparing models [\[1, Ch. 13\]](#ref-dobson4e). It builds on the priors and posteriors defined on the [Bayesian Inference](bayesian-inference.llms.md) page. For a video introduction, see Richard McElreath’s lecture [*MCMC and Item Response Models*](https://www.youtube.com/watch?v=N_LRQUrdHag) (Statistical Rethinking 2026, Lecture A08).
 
@@ -34,7 +34,7 @@ an integral over every dimension of $\mathord{\smash[b]{\underset{\raise.3ex\hbo
 
 > **NOTE:**
 >
-> **Definition 2 (Monte Carlo estimate)** Given draws $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(1)}, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(M)} \ \sim_{\operatorname{iid}}\ \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ and a function $g$, the **Monte Carlo estimate** of the [posterior](#def-posterior) expectation ${\mathbb{E}\mathopen{}\left[g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right]\mathclose{}}$ is
+> **Definition 2 (Monte Carlo estimate)** Given draws $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(1)}, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(M)} \ \sim_{\operatorname{iid}}\ \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ and a function $g$, the **Monte Carlo estimate** of the [posterior](bayesian-inference.llms.md#def-posterior) expectation ${\mathbb{E}\mathopen{}\left[g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right]\mathclose{}}$ is
 >
 > $$\frac{1}{M} \sum_{m=1}^{M} g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(m)}\right)\mathclose{}.$$
 >
@@ -530,13 +530,13 @@ To compare models fit to the same data by Bayesian inference, we need a measure 
 
 > **NOTE:**
 >
-> **Definition 15 (Posterior mean deviance)** The **posterior mean deviance** $\overline{\operatorname{dev}_{\mathrm{DIC}}}$ is the [posterior](#def-posterior) mean of the [deviance](#def-bayes-deviance) of a parameter value:
+> **Definition 15 (Posterior mean deviance)** The **posterior mean deviance** $\overline{\operatorname{dev}_{\mathrm{DIC}}}$ is the [posterior](bayesian-inference.llms.md#def-posterior) mean of the [deviance](#def-bayes-deviance) of a parameter value:
 >
 > $$\overline{\operatorname{dev}_{\mathrm{DIC}}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\operatorname{dev}_{\mathrm{DIC}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\right)\mathclose{}} \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right]\mathclose{}}.$$
 
 > **NOTE:**
 >
-> **Definition 16 (Effective number of parameters)** Let $\overline{\operatorname{dev}_{\mathrm{DIC}}}$ be the [posterior mean deviance](#def-mean-bayes-deviance), and let $\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right]\mathclose{}}$ be the [posterior](#def-posterior) mean of the parameters. The **effective number of parameters** is
+> **Definition 16 (Effective number of parameters)** Let $\overline{\operatorname{dev}_{\mathrm{DIC}}}$ be the [posterior mean deviance](#def-mean-bayes-deviance), and let $\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right]\mathclose{}}$ be the [posterior](bayesian-inference.llms.md#def-posterior) mean of the parameters. The **effective number of parameters** is
 >
 > $$p_D \stackrel{\text{def}}{=}\overline{\operatorname{dev}_{\mathrm{DIC}}} - {\operatorname{dev}_{\mathrm{DIC}}\mathopen{}\left(\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}.$$
 

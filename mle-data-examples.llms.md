@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 20:07:12 (PST)
+Last modified: 2026-12-26 06:45:13 (PST)
 
 # 1 Example: maximum likelihood for tropical cyclones in Australia
 
@@ -1051,7 +1051,7 @@ The histogram is irregular, as histograms of 100 observations often are, with a 
 
 ### 2.0.2 Maximum likelihood estimates
 
-By the [Gaussian MLEs](#sec-gaussian-mle), $\hat{\mu}_{\text{ML}} = \bar x$ and $\hat{\sigma}^2_{\text{ML}} = \frac{1}{n}\sum_{i=1}^n(x_i- \bar x)^2$:
+By the [Gaussian MLEs](mle-models.llms.md#sec-gaussian-mle), $\hat{\mu}_{\text{ML}} = \bar x$ and $\hat{\sigma}^2_{\text{ML}} = \frac{1}{n}\sum_{i=1}^n(x_i- \bar x)^2$:
 
 ``` downlit
 mu_hat <- mean(glucose_data)
@@ -1222,7 +1222,7 @@ loglik(mu = mu_hat, sigma = sigma_hat, x = glucose_data)
 
 ### 2.0.5 Standard errors by sample size
 
-By the [covariance matrix of the Gaussian MLEs](#sec-covariance-matrix), the estimated standard error of $\hat{\mu}_{\text{ML}}$ is
+By the [covariance matrix of the Gaussian MLEs](mle-models.llms.md#sec-covariance-matrix), the estimated standard error of $\hat{\mu}_{\text{ML}}$ is
 
 $$\begin{aligned}
 {\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}\right)\mathclose{}}

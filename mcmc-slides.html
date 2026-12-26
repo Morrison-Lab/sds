@@ -9,6 +9,8 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/quarto-contrib/qwx-a11y-0.6.0/a11y.js"></script>
+<link href="site_libs/quarto-contrib/qwx-a11y-0.6.0/a11y.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
@@ -357,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-25 20:07:12 (PST)</p>
+  <p class="date">Last modified: 2026-12-26 06:45:13 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -383,7 +385,7 @@ text-align: center;
 <span class="header-section-number">1.2</span> Monte Carlo integration</h3>
 <!-- No slidebreak here: the heading shares its slide with the def-monte-carlo-estimate div. -->
 <div id="def-monte-carlo-estimate" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Monte Carlo estimate)</strong></span> Given draws <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(1)}, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(M)} \ \sim_{\operatorname{iid}}\ \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\)</span> and a function <span class="math inline">\(g\)</span>, the <strong>Monte Carlo estimate</strong> of the <a href="#/def-posterior">posterior</a> expectation <span class="math inline">\({\mathbb{E}\mathopen{}\left[g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right]\mathclose{}}\)</span> is</p>
+<p><span class="theorem-title"><strong>Definition 2 (Monte Carlo estimate)</strong></span> Given draws <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(1)}, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(M)} \ \sim_{\operatorname{iid}}\ \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\)</span> and a function <span class="math inline">\(g\)</span>, the <strong>Monte Carlo estimate</strong> of the <a href="bayesian-inference.html#def-posterior">posterior</a> expectation <span class="math inline">\({\mathbb{E}\mathopen{}\left[g(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right]\mathclose{}}\)</span> is</p>
 <p><span id="eqn-18608573" class="equation-anchor-auto"><span class="math display">\[
 \frac{1}{M} \sum_{m=1}^{M} g\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(m)}\right)\mathclose{}.
 \]</span></span></p>
@@ -838,13 +840,13 @@ B &amp;\stackrel{\text{def}}{=}\frac{n}{m - 1} \sum_{j=1}^{m} \mathopen{}\left(\
 <p><span class="proof-title"><em>Remark 1</em> (Bayesian deviance and the generalized linear model deviance). </span>This deviance is minus twice the log-likelihood. A generalized linear model’s deviance subtracts the same quantity for the saturated model, which does not depend on <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\)</span>, so the two differ by a constant that cancels in comparisons between models of the same data.</p>
 </div>
 </section><section class="slide level2"><div id="def-mean-bayes-deviance" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 15 (Posterior mean deviance)</strong></span> The <strong>posterior mean deviance</strong> <span class="math inline">\(\overline{\operatorname{dev}_{\mathrm{DIC}}}\)</span> is the <a href="#/def-posterior">posterior</a> mean of the <a href="#/def-bayes-deviance">deviance</a> of a parameter value:</p>
+<p><span class="theorem-title"><strong>Definition 15 (Posterior mean deviance)</strong></span> The <strong>posterior mean deviance</strong> <span class="math inline">\(\overline{\operatorname{dev}_{\mathrm{DIC}}}\)</span> is the <a href="bayesian-inference.html#def-posterior">posterior</a> mean of the <a href="#/def-bayes-deviance">deviance</a> of a parameter value:</p>
 <p><span id="eqn-b4659271" class="equation-anchor-auto"><span class="math display">\[
 \overline{\operatorname{dev}_{\mathrm{DIC}}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\operatorname{dev}_{\mathrm{DIC}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\right)\mathclose{}} \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right]\mathclose{}}.
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-effective-parameters" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 16 (Effective number of parameters)</strong></span> Let <span class="math inline">\(\overline{\operatorname{dev}_{\mathrm{DIC}}}\)</span> be the <a href="#/def-mean-bayes-deviance">posterior mean deviance</a>, and let <span class="math inline">\(\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right]\mathclose{}}\)</span> be the <a href="#/def-posterior">posterior</a> mean of the parameters. The <strong>effective number of parameters</strong> is</p>
+<p><span class="theorem-title"><strong>Definition 16 (Effective number of parameters)</strong></span> Let <span class="math inline">\(\overline{\operatorname{dev}_{\mathrm{DIC}}}\)</span> be the <a href="#/def-mean-bayes-deviance">posterior mean deviance</a>, and let <span class="math inline">\(\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right]\mathclose{}}\)</span> be the <a href="bayesian-inference.html#def-posterior">posterior</a> mean of the parameters. The <strong>effective number of parameters</strong> is</p>
 <p><span id="eqn-b5ab0e19" class="equation-anchor-auto"><span class="math display">\[
 p_D \stackrel{\text{def}}{=}\overline{\operatorname{dev}_{\mathrm{DIC}}} - {\operatorname{dev}_{\mathrm{DIC}}\mathopen{}\left(\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}.
 \]</span></span></p>
