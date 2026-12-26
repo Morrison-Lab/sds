@@ -9,9 +9,8 @@ $\vpredvar_\iobs = (\predvar_{\iobs 1}, \ldots, \predvar_{\iobs p})$:
 
 $$\mean(x_1, \ldots, x_p) \eqdef \intcoef + \sumjp \coef{x_j} x_j.$$
 
-<!-- check-literal-math-letters: allow: j is the index this definition already uses -->
 The [intercept term](@mds:def-intercept-term) $\intcoef$
-and the number $\coef{\predvar_j}$ that multiplies each covariate
+and the number $\coef{\predvar_j}$ that multiplies each covariate <!-- check-literal-math-letters: allow: j is the index this definition already uses -->
 are the model's [coefficients](@lads:def-lincom-coefficient). <!-- check-prose-symbols: allow: the sentence gives the symbols first -->
 
 Source: @wikipedia_linear_regression.
