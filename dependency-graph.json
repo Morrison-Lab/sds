@@ -4033,7 +4033,7 @@
    "kind": "cor",
    "title": "The standard error of a coefficient is the noise level times a function of the design matrix",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "sds/linear-regression-inference#def-coef-ci",
@@ -4043,7 +4043,7 @@
    "kind": "def",
    "title": "Confidence interval for a coefficient",
    "external": false,
-   "position": 6
+   "position": 10
   },
   {
    "id": "sds/linear-regression-inference#def-coef-t-test",
@@ -4053,7 +4053,7 @@
    "kind": "def",
    "title": "The $t$-test for a coefficient",
    "external": false,
-   "position": 7
+   "position": 11
   },
   {
    "id": "sds/linear-regression-inference#def-estimated-standard-error",
@@ -4063,7 +4063,7 @@
    "kind": "def",
    "title": "Estimated standard error",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "sds/linear-regression-inference#def-f-statistic",
@@ -4073,7 +4073,7 @@
    "kind": "def",
    "title": "The $F$-test that any feature is useful",
    "external": false,
-   "position": 9
+   "position": 13
   },
   {
    "id": "sds/linear-regression-inference#def-mean-confidence-interval",
@@ -4083,7 +4083,7 @@
    "kind": "def",
    "title": "Confidence interval for the mean response",
    "external": false,
-   "position": 13
+   "position": 17
   },
   {
    "id": "sds/linear-regression-inference#def-regression-prediction-interval",
@@ -4093,7 +4093,17 @@
    "kind": "def",
    "title": "Prediction interval for a new response of a linear regression",
    "external": false,
-   "position": 15
+   "position": 19
+  },
+  {
+   "id": "sds/linear-regression-inference#def-residual-standard-error",
+   "site": "sds",
+   "page": "linear-regression-inference",
+   "div": "def-residual-standard-error",
+   "kind": "def",
+   "title": "Residual standard error, standard error of the regression",
+   "external": false,
+   "position": 0
   },
   {
    "id": "sds/linear-regression-inference#def-standard-error",
@@ -4103,7 +4113,27 @@
    "kind": "def",
    "title": "Standard error of a coefficient",
    "external": false,
-   "position": 1
+   "position": 2
+  },
+  {
+   "id": "sds/linear-regression-inference#lem-residuals-from-noise",
+   "site": "sds",
+   "page": "linear-regression-inference",
+   "div": "lem-residuals-from-noise",
+   "kind": "lem",
+   "title": "The residuals are the noise minus its projection onto the column space of the design matrix",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "sds/linear-regression-inference#lem-trace-hat-matrix",
+   "site": "sds",
+   "page": "linear-regression-inference",
+   "div": "lem-trace-hat-matrix",
+   "kind": "lem",
+   "title": "The trace of the hat matrix is the number of coefficients",
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/linear-regression-inference#thm-coef-ci-coverage",
@@ -4113,7 +4143,7 @@
    "kind": "thm",
    "title": "The coefficient interval has probability $0.95$ of containing the coefficient",
    "external": false,
-   "position": 5
+   "position": 9
   },
   {
    "id": "sds/linear-regression-inference#thm-coef-covariance",
@@ -4123,7 +4153,7 @@
    "kind": "thm",
    "title": "The least squares estimate is unbiased, with covariance the noise variance times $(\\stprod{\\design})^{-1}$",
    "external": false,
-   "position": 0
+   "position": 1
   },
   {
    "id": "sds/linear-regression-inference#thm-coef-t-distribution",
@@ -4133,7 +4163,7 @@
    "kind": "thm",
    "title": "The standardized coefficient has a $t$ distribution",
    "external": false,
-   "position": 4
+   "position": 8
   },
   {
    "id": "sds/linear-regression-inference#thm-coef-t-test-p-value",
@@ -4143,7 +4173,7 @@
    "kind": "thm",
    "title": "The $p$-value of the $t$-test is twice a tail probability of the $t$ distribution",
    "external": false,
-   "position": 8
+   "position": 12
   },
   {
    "id": "sds/linear-regression-inference#thm-f-statistic-distribution",
@@ -4153,7 +4183,7 @@
    "kind": "thm",
    "title": "The $F$-statistic has an $F$ distribution if no feature is useful",
    "external": false,
-   "position": 10
+   "position": 14
   },
   {
    "id": "sds/linear-regression-inference#thm-mean-interval-coverage",
@@ -4163,7 +4193,7 @@
    "kind": "thm",
    "title": "The confidence interval contains the mean response with probability $0.95$",
    "external": false,
-   "position": 14
+   "position": 18
   },
   {
    "id": "sds/linear-regression-inference#thm-prediction-error-variance",
@@ -4173,7 +4203,7 @@
    "kind": "thm",
    "title": "The variance of a least squares prediction error at a new input is the noise variance plus the variance of the prediction",
    "external": false,
-   "position": 12
+   "position": 16
   },
   {
    "id": "sds/linear-regression-inference#thm-prediction-interval-coverage",
@@ -4183,7 +4213,7 @@
    "kind": "thm",
    "title": "The prediction interval contains the new response with probability $0.95$",
    "external": false,
-   "position": 16
+   "position": 20
   },
   {
    "id": "sds/linear-regression-inference#thm-prediction-interval-wider",
@@ -4193,7 +4223,7 @@
    "kind": "thm",
    "title": "The prediction interval is wider than the confidence interval",
    "external": false,
-   "position": 17
+   "position": 21
   },
   {
    "id": "sds/linear-regression-inference#thm-prediction-variance",
@@ -4203,7 +4233,17 @@
    "kind": "thm",
    "title": "The variance of a least squares prediction at a new input $\\phi_0$ is the noise variance times $\\tp{\\phi_0} (\\stprod{\\design})^{-1} \\phi_0$",
    "external": false,
-   "position": 11
+   "position": 15
+  },
+  {
+   "id": "sds/linear-regression-inference#thm-residual-variance-unbiased",
+   "site": "sds",
+   "page": "linear-regression-inference",
+   "div": "thm-residual-variance-unbiased",
+   "kind": "thm",
+   "title": "The squared residual standard error is an unbiased estimator of the noise variance",
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/logistic-inference#cor-deviance-drop-distribution",
@@ -8721,6 +8761,10 @@
   ],
   [
    "sds/linear-regression-inference#def-estimated-standard-error",
+   "sds/linear-regression-inference#def-residual-standard-error"
+  ],
+  [
+   "sds/linear-regression-inference#def-estimated-standard-error",
    "sds/model-validation#def-fitted-model"
   ],
   [
@@ -8785,6 +8829,10 @@
   ],
   [
    "sds/linear-regression-inference#def-mean-confidence-interval",
+   "sds/linear-regression-inference#def-residual-standard-error"
+  ],
+  [
+   "sds/linear-regression-inference#def-mean-confidence-interval",
    "sds/model-validation#def-feature"
   ],
   [
@@ -8794,6 +8842,22 @@
   [
    "sds/linear-regression-inference#def-regression-prediction-interval",
    "sds/prediction-intervals#def-prediction-interval"
+  ],
+  [
+   "sds/linear-regression-inference#def-residual-standard-error",
+   "sds/correlation-regression#def-linear-regression"
+  ],
+  [
+   "sds/linear-regression-inference#def-residual-standard-error",
+   "sds/correlation-regression#def-ols"
+  ],
+  [
+   "sds/linear-regression-inference#def-residual-standard-error",
+   "sds/correlation-regression#def-rss"
+  ],
+  [
+   "sds/linear-regression-inference#def-residual-standard-error",
+   "sds/exploratory-descriptive#def-observation"
   ],
   [
    "sds/linear-regression-inference#def-standard-error",
@@ -8810,6 +8874,34 @@
   [
    "sds/linear-regression-inference#def-standard-error",
    "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "sds/linear-regression-inference#lem-residuals-from-noise",
+   "sds/correlation-regression#def-design-matrix"
+  ],
+  [
+   "sds/linear-regression-inference#lem-residuals-from-noise",
+   "sds/correlation-regression#def-hat-matrix"
+  ],
+  [
+   "sds/linear-regression-inference#lem-residuals-from-noise",
+   "sds/correlation-regression#def-ols"
+  ],
+  [
+   "sds/linear-regression-inference#lem-residuals-from-noise",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/linear-regression-inference#lem-residuals-from-noise",
+   "sds/linear-regression-inference#thm-coef-covariance"
+  ],
+  [
+   "sds/linear-regression-inference#lem-trace-hat-matrix",
+   "sds/correlation-regression#def-design-matrix"
+  ],
+  [
+   "sds/linear-regression-inference#lem-trace-hat-matrix",
+   "sds/correlation-regression#def-hat-matrix"
   ],
   [
    "sds/linear-regression-inference#thm-coef-ci-coverage",
@@ -8966,6 +9058,42 @@
   [
    "sds/linear-regression-inference#thm-prediction-variance",
    "sds/model-validation#def-feature"
+  ],
+  [
+   "sds/linear-regression-inference#thm-residual-variance-unbiased",
+   "sds/correlation-regression#def-hat-matrix"
+  ],
+  [
+   "sds/linear-regression-inference#thm-residual-variance-unbiased",
+   "sds/correlation-regression#def-rss"
+  ],
+  [
+   "sds/linear-regression-inference#thm-residual-variance-unbiased",
+   "sds/correlation-regression#thm-hat-matrix"
+  ],
+  [
+   "sds/linear-regression-inference#thm-residual-variance-unbiased",
+   "sds/estimation#def-unbiased"
+  ],
+  [
+   "sds/linear-regression-inference#thm-residual-variance-unbiased",
+   "sds/linear-regression-inference#def-residual-standard-error"
+  ],
+  [
+   "sds/linear-regression-inference#thm-residual-variance-unbiased",
+   "sds/linear-regression-inference#lem-residuals-from-noise"
+  ],
+  [
+   "sds/linear-regression-inference#thm-residual-variance-unbiased",
+   "sds/linear-regression-inference#lem-trace-hat-matrix"
+  ],
+  [
+   "sds/linear-regression-inference#thm-residual-variance-unbiased",
+   "sds/linear-regression-inference#thm-coef-covariance"
+  ],
+  [
+   "sds/linear-regression-inference#thm-residual-variance-unbiased",
+   "sds/model-validation#def-noise"
   ],
   [
    "sds/logistic-inference#cor-deviance-drop-distribution",

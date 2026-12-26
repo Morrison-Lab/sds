@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 17:58:58 (PST)
+Last modified: 2026-12-25 20:07:12 (PST)
 
 Show code
 
@@ -43,14 +43,25 @@ sci <- function(v) { # nolint: function_location_linter
 
 # 1 Fitted models on the Auto data
 
-The examples on this page use four [least squares](correlation-regression.llms.md#def-ols) fits to the [Auto data](https://morrison-lab.github.io/lds/chapters/course-overview.html#dat-auto) [\[2\]](#ref-james2021islr2e), each of a car’s miles per gallon (`mpg`) on some of its [features](model-validation.llms.md#def-feature):
+The Auto [data](model-validation.llms.md#def-data-set) describe 392 cars and come from the Auto MPG dataset [\[2\]](#ref-quinlan1993auto). *An Introduction to Statistical Learning* uses these 392 cars [\[1\]](#ref-james2023introduction), [\[3\]](#ref-james2021islr2e). The file [`data/auto.csv`](data/auto.csv) has one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per car. The examples on this page use four of its variables:
+
+- `mpg`: fuel economy, in miles per gallon;
+- `horsepower`: the engine’s [power](https://en.wikipedia.org/wiki/Horsepower), in horsepower;
+- `weight`: the weight of the car, in pounds;
+- `origin`: where the car was made, coded 1 for American, 2 for European, and 3 for Japanese.
+
+The other variables are `cylinders`, `displacement`, `acceleration`, `year`, and `name`.
+
+Dataset 1: The Auto [data](model-validation.llms.md#def-data-set)
+
+The examples on this page use four [least squares](correlation-regression.llms.md#def-ols) fits to the [Auto data](#dat-auto), each of a car’s miles per gallon (`mpg`) on some of its [features](model-validation.llms.md#def-feature):
 
 - the one-feature fit, on `horsepower`;
 - the two-feature fit, on `horsepower` and `weight`;
 - the [quadratic](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-quadratic-cubic) fit, on `horsepower` and its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square);
 - the origin fit, on `weight` and [indicators](https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function) for European and Japanese cars.
 
-[The Auto lab](https://morrison-lab.github.io/lds/chapters/linear-regression-auto.html#sec-auto-lab) makes the same fits step by step.
+For more practice, [the Auto lab](https://morrison-lab.github.io/lds/chapters/linear-regression-auto.html#sec-auto-lab) in the Machine Learning notes makes the same fits step by step.
 
 ## Python
 
@@ -193,9 +204,92 @@ fits |> map(coef)
 #>     43.73223615     -0.00702708      0.97090559      2.32714990
 ```
 
-# 2 Inference for the coefficients
+# 2 The residual standard error
 
-## 2.1 How precise is a coefficient?
+> **NOTE:**
+>
+> **Definition 1 (Residual standard error, standard error of the regression)** Fit a [linear regression model](correlation-regression.llms.md#def-linear-regression) to $n$ [observations](exploratory-descriptive.llms.md#def-observation) by [least squares](correlation-regression.llms.md#def-ols). Let $p^{*}$ be its number of [coefficients](correlation-regression.llms.md#def-linear-regression), counting the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and suppose that $p^{*}$ is less than $n$. Let $\operatorname{RSS}$ be its [residual sum of squares](correlation-regression.llms.md#def-rss). The **residual standard error** (or **standard error of the regression**) is the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the residual sum of squares divided by the number of observations minus the number of coefficients:
+>
+> $$\hat{\sigma}\stackrel{\text{def}}{=}\sqrt{\frac{\operatorname{RSS}}{n- p^{*}}}.
+> \tag{1}$$
+>
+> Source: [\[1, Sec. 3.2.2\]](#ref-james2023introduction).
+
+> **NOTE:**
+>
+> **Example 1 (The residual standard error of the horsepower line)** The [one-feature fit](#sec-auto-fits) has two [coefficients](correlation-regression.llms.md#def-linear-regression), so $p^{*}= 2$. Compute its [residual standard error](#def-residual-standard-error) from the [residuals](correlation-regression.llms.md#def-rss):
+>
+> ## Python
+>
+> Code: the residual standard error by hand
+>
+> ``` python
+> residuals_simple = y - Phi_simple @ beta_simple
+> rss_simple = np.sum(residuals_simple ** 2)
+> sigma_simple = np.sqrt(rss_simple / (n - 2))
+> print(rss_simple, n - 2, sigma_simple)
+> #> 9385.915871932417 390 4.905756919545939
+> ```
+>
+> ## R
+>
+> Code: the residual standard error by hand and from summary()
+>
+> ``` downlit
+> residuals_simple <- fit_simple$residuals
+> squared_residuals <- residuals_simple^2
+> rss_simple <- squared_residuals |> sum()
+> sigma_simple <- sqrt(rss_simple / fit_simple$df.residual)
+> sigma_simple
+> #> [1] 4.90576
+> summary(fit_simple)$sigma
+> #> [1] 4.90576
+> ```
+>
+> The residual standard error is $\hat{\sigma}=$ 4.91 miles per gallon. [Figure 1](#fig-residual-standard-error) draws a dashed line that far above the [least squares](correlation-regression.llms.md#def-ols) line and another that far below it: 68% of the cars lie between them.
+>
+> Code: draw the line and its residual standard error
+>
+> ``` downlit
+> simple_line <- fit_simple$coefficients
+> line_intercept <- simple_line[["(Intercept)"]]
+> line_slope <- simple_line[["horsepower"]]
+> auto |>
+>   labelled::set_variable_labels(
+>     horsepower = "Horsepower",
+>     mpg = "Miles per gallon"
+>   ) |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = horsepower, y = mpg) +
+>   ggplot2::geom_point(colour = "grey50", alpha = 0.6) +
+>   ggplot2::geom_abline(
+>     intercept = line_intercept,
+>     slope = line_slope,
+>     colour = "firebrick"
+>   ) +
+>   ggplot2::geom_abline(
+>     intercept = line_intercept - sigma_simple,
+>     slope = line_slope,
+>     colour = "firebrick",
+>     linetype = "dashed"
+>   ) +
+>   ggplot2::geom_abline(
+>     intercept = line_intercept + sigma_simple,
+>     slope = line_slope,
+>     colour = "firebrick",
+>     linetype = "dashed"
+>   )
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Scatter plot of miles per gallon against horsepower with a downward solid line. Two dashed lines parallel to it lie about 5 miles per gallon on each side, and most of the points fall between them.](linear-regression-inference_files/figure-html/fig-residual-standard-error-1.png)](linear-regression-inference_files/figure-html/fig-residual-standard-error-1.png "Figure 1: Fuel economy against horsepower for the 392 Auto cars, with the least squares line (solid) and the lines one residual standard error from it on each side (dashed).")
+> >
+> > Figure 1: Fuel economy against horsepower for the 392 Auto cars, with the least squares line (solid) and the lines one residual standard error from it on each side (dashed).
+
+# 3 Inference for the coefficients
+
+## 3.1 How precise is a coefficient?
 
 > **NOTE:**
 >
@@ -215,7 +309,7 @@ fits |> map(coef)
 >
 > *Solution 2*. The [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of $\hat{\beta}_{1}$ over repeated [samples](exploratory-descriptive.llms.md#def-sample) describes how much the [slope](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-slope) changes. A small standard deviation shows that one sample pins the slope down well.
 
-## 2.2 The covariance of the least squares estimate
+## 3.2 The covariance of the least squares estimate
 
 > **NOTE:**
 >
@@ -238,7 +332,7 @@ fits |> map(coef)
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \mathbf{A} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
 > && \text{(} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} {\mathbf{D}}^{\top} \mathbf{D} = \mathbf{I}_{p^*} \text{)}
 > \end{aligned}
-> \tag{1}$$
+> \tag{2}$$
 >
 > The mean follows from linearity of expectation:
 >
@@ -249,7 +343,7 @@ fits |> map(coef)
 > &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}
 > && \text{(} {\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\right]\mathclose{}} = \mathbf{0} \text{)}
 > \end{aligned}
-> \tag{2}$$
+> \tag{3}$$
 >
 > So $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is unbiased. For the [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov), $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- {\mathbb{E}\mathopen{}\left[\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right]\mathclose{}} = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$:
 >
@@ -278,7 +372,7 @@ fits |> map(coef)
 > &= \sigma^2 ({\mathbf{D}}^{\top} \mathbf{D})^{-1}
 > && \text{(} \mathbf{I}_{p^*} \text{ times a matrix is that matrix)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{4}$$
 
 > **NOTE:**
 >
@@ -296,15 +390,13 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> **Example 1 (Checking the slope’s variance by simulation)**  
+> **Example 2 (Checking the slope’s variance by simulation)**  
 >
-> Take the [design matrix](correlation-regression.llms.md#def-design-matrix) of the [one-feature fit](#sec-auto-fits) (an intercept and `horsepower` for the $392$ Auto cars), treat its fitted coefficients as the true $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and take $\sigma$ to be its residual standard error. Simulate $2000$ new [response vectors](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\sim \operatorname{N}(\mathbf{0}, \sigma^2 \mathbf{I}_n)$, refit each one, and compare the standard deviation of the $2000$ slopes with $\sqrt{\sigma^2 [({\mathbf{D}}^{\top} \mathbf{D})^{-1}]_{11}}$ from [Theorem 1](#thm-coef-covariance):
+> Take the [design matrix](correlation-regression.llms.md#def-design-matrix) of the [one-feature fit](#sec-auto-fits) (an intercept and `horsepower` for the $392$ Auto cars), treat its fitted coefficients as the true $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and take $\sigma$ to be its [residual standard error](#def-residual-standard-error). Simulate $2000$ new [response vectors](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\sim \operatorname{N}(\mathbf{0}, \sigma^2 \mathbf{I}_n)$, refit each one, and compare the standard deviation of the $2000$ slopes with $\sqrt{\sigma^2 [({\mathbf{D}}^{\top} \mathbf{D})^{-1}]_{11}}$ from [Theorem 1](#thm-coef-covariance):
 >
 > ## Python
 >
 > ``` python
-> residuals_simple = y - Phi_simple @ beta_simple
-> sigma_simple = np.sqrt(np.sum(residuals_simple ** 2) / (n - 2))
 > PtP_inv = np.linalg.inv(Phi_simple.T @ Phi_simple)
 > sd_theory = sigma_simple * np.sqrt(PtP_inv[1, 1])
 >
@@ -334,7 +426,6 @@ fits |> map(coef)
 >
 > ``` downlit
 > design <- model.matrix(fit_simple)
-> sigma_simple <- summary(fit_simple)$sigma
 > xtx_inv <- solve(crossprod(design))
 > sd_theory <- sigma_simple * sqrt(xtx_inv[2, 2])
 >
@@ -358,20 +449,20 @@ fits |> map(coef)
 >
 > The formula gives 0.00645, and the $2000$ simulated slopes have standard deviation 0.00648, with a $95\%$ confidence interval from 0.00629 to 0.00669. The interval measures only the simulation error of using $2000$ draws, and it uses the exact chi-squared distribution of a Gaussian sample’s variance. The formula’s value lies inside it, so the two agree to within simulation error.
 
-## 2.3 Standard errors
+## 3.3 Standard errors
 
 > **NOTE:**
 >
-> **Definition 1 (Standard error of a coefficient)**  
+> **Definition 2 (Standard error of a coefficient)**  
 >
 > The **[standard error](estimation.llms.md#def-SE)** of the [least squares](correlation-regression.llms.md#def-ols) [estimate](estimation.llms.md#def-estimate) $\hat{\beta}_{j}$ is its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) over repeated [samples](exploratory-descriptive.llms.md#def-sample):
 >
 > $${\operatorname{SE}\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{SD}\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}.
-> \tag{4}$$
+> \tag{5}$$
 
 > **NOTE:**
 >
-> **Example 2 (The standard error is the spread of the simulated slopes)** [Figure 1](#fig-simulated-slopes) shows the $2000$ [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) that [Example 1](#exm-coef-covariance) simulated. We chose 40 bars because they are narrow enough to show the bell shape and wide enough to hold 50 slopes each on average. The slopes’ [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd), 0.00648, approximates the slope’s [standard error](#def-standard-error).
+> **Example 3 (The standard error is the spread of the simulated slopes)** [Figure 2](#fig-simulated-slopes) shows the $2000$ [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) that [Example 2](#exm-coef-covariance) simulated. We chose 40 bars because they are narrow enough to show the bell shape and wide enough to hold 50 slopes each on average. The slopes’ [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd), 0.00648, approximates the slope’s [standard error](#def-standard-error).
 >
 > Show code
 >
@@ -395,16 +486,16 @@ fits |> map(coef)
 >
 > > **NOTE:**
 > >
-> > [![Histogram of 2000 simulated slopes, bell-shaped and centered on a solid vertical line at the true slope, which is negative. Two dashed vertical lines, one on each side, enclose roughly the middle two thirds of the slopes.](linear-regression-inference_files/figure-html/fig-simulated-slopes-1.png)](linear-regression-inference_files/figure-html/fig-simulated-slopes-1.png "Figure 1: The 2000 simulated slopes. The solid line marks the true slope, and the dashed lines mark one standard deviation of the slopes on each side of it.")
+> > [![Histogram of 2000 simulated slopes, bell-shaped and centered on a solid vertical line at the true slope, which is negative. Two dashed vertical lines, one on each side, enclose roughly the middle two thirds of the slopes.](linear-regression-inference_files/figure-html/fig-simulated-slopes-1.png)](linear-regression-inference_files/figure-html/fig-simulated-slopes-1.png "Figure 2: The 2000 simulated slopes. The solid line marks the true slope, and the dashed lines mark one standard deviation of the slopes on each side of it.")
 > >
-> > Figure 1: The 2000 simulated slopes. The solid line marks the true slope, and the dashed lines mark one standard deviation of the slopes on each side of it.
+> > Figure 2: The 2000 simulated slopes. The solid line marks the true slope, and the dashed lines mark one standard deviation of the slopes on each side of it.
 
 > **NOTE:**
 >
 > **Corollary 1 (The standard error of a coefficient is the noise level times a function of the design matrix)** Under the assumptions of [Theorem 1](#thm-coef-covariance), the [standard error](#def-standard-error) of $\hat{\beta}_{j}$ is
 >
 > $${\operatorname{SE}\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}} = \sigma\sqrt{\mathopen{}\left[({\mathbf{D}}^{\top} \mathbf{D})^{-1}\right]\mathclose{}_{jj}}.
-> \tag{5}$$
+> \tag{6}$$
 
 > **NOTE:**
 >
@@ -412,9 +503,9 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> **Example 3 (Standard errors when** $\sigma$ is known)  
+> **Example 4 (Standard errors when** $\sigma$ is known)  
 >
-> In the simulation of [Example 1](#exm-coef-covariance), the [noise](model-validation.llms.md#def-noise) level $\sigma$ is known, so we can compute the [standard errors](#def-standard-error) of [Corollary 1](#cor-coef-standard-error) exactly:
+> In the simulation of [Example 2](#exm-coef-covariance), the [noise](model-validation.llms.md#def-noise) level $\sigma$ is known, so we can compute the [standard errors](#def-standard-error) of [Corollary 1](#cor-coef-standard-error) exactly:
 >
 > ## Python
 >
@@ -437,18 +528,18 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> **Definition 2 (Estimated standard error)** Let $\hat{\sigma}$ be the [residual standard error](https://morrison-lab.github.io/lds/chapters/linear-regression-error.html#def-residual-standard-error) of a [linear regression model](correlation-regression.llms.md#def-linear-regression) [fitted](model-validation.llms.md#def-fitted-model) by [least squares](correlation-regression.llms.md#def-ols). The **estimated standard error** of $\hat{\beta}_{j}$ puts $\hat{\sigma}$ in place of the unknown [noise](model-validation.llms.md#def-noise) level $\sigma$ of [Corollary 1](#cor-coef-standard-error):
+> **Definition 3 (Estimated standard error)** Let $\hat{\sigma}$ be the [residual standard error](#def-residual-standard-error) of a [linear regression model](correlation-regression.llms.md#def-linear-regression) [fitted](model-validation.llms.md#def-fitted-model) by [least squares](correlation-regression.llms.md#def-ols). The **estimated standard error** of $\hat{\beta}_{j}$ puts $\hat{\sigma}$ in place of the unknown [noise](model-validation.llms.md#def-noise) level $\sigma$ of [Corollary 1](#cor-coef-standard-error):
 >
 > $${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}} \stackrel{\text{def}}{=}\hat{\sigma}\sqrt{\mathopen{}\left[({\mathbf{D}}^{\top} \mathbf{D})^{-1}\right]\mathclose{}_{jj}}.
-> \tag{6}$$
+> \tag{7}$$
 >
-> Source: Wikipedia contributors [\[3\]](#ref-wikipedia_standard_error).
+> Source: Wikipedia contributors [\[4\]](#ref-wikipedia_standard_error).
 
 > **NOTE:**
 >
-> **Example 4 (The slope’s estimated standard error for the Auto data)**  
+> **Example 5 (The slope’s estimated standard error for the Auto data)**  
 >
-> For the [one-feature fit](#sec-auto-fits), compute ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{1}\right)\mathclose{}}$ from [Definition 2](#def-estimated-standard-error), and compare it with the standard error in the table from R’s parameters package:
+> For the [one-feature fit](#sec-auto-fits), compute ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{1}\right)\mathclose{}}$ from [Definition 3](#def-estimated-standard-error), and compare it with the standard error in the table from R’s parameters package:
 >
 > ## Python
 >
@@ -474,28 +565,285 @@ fits |> map(coef)
 > | (Intercept) |   39.9359   | 0.7175 | (38.5252, 41.3465) | 55.6598  | \< .001 |
 > | horsepower  |   -0.1578   | 0.0064 | (-0.1705, -0.1452) | -24.4891 | \< .001 |
 >
-> The residual standard error is $\hat\sigma =$ 4.91, and ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{1}\right)\mathclose{}} =$ 0.00645, the same value as the standard error column of the parameters table. It also equals the standard error of [Example 3](#exm-standard-error), because that simulation set $\sigma$ to this same $\hat\sigma$. The slope $\hat{\beta}_{1} =$ -0.158 is about 24 standard errors away from $0$.
+> The residual standard error is $\hat\sigma =$ 4.91, and ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{1}\right)\mathclose{}} =$ 0.00645, the same value as the standard error column of the parameters table. It also equals the standard error of [Example 4](#exm-standard-error), because that simulation set $\sigma$ to this same $\hat\sigma$. The slope $\hat{\beta}_{1} =$ -0.158 is about 24 standard errors away from $0$.
 >
-> Unlike the standard error, the estimate changes from one data set to the next. Across the $2000$ simulated data sets of [Example 1](#exm-coef-covariance), ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{1}\right)\mathclose{}}$ ranges from 0.0057 to 0.00727, around the standard error 0.00645 of [Example 3](#exm-standard-error).
+> Unlike the standard error, the estimate changes from one data set to the next. Across the $2000$ simulated data sets of [Example 2](#exm-coef-covariance), ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{1}\right)\mathclose{}}$ ranges from 0.0057 to 0.00727, around the standard error 0.00645 of [Example 4](#exm-standard-error).
 
 > **NOTE:**
 >
 > *Remark 1* (Software calls the estimate the standard error). Software output, and most books, call the [estimated standard error](#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}$ “the [standard error](#def-standard-error)” too [\[1, Sec. 3.1.2\]](#ref-james2023introduction), p. 75.
 
-## 2.4 The $t$ distribution of a coefficient
+## 3.4 The expected value of the squared residual standard error
 
 > **NOTE:**
 >
-> **Theorem 2 (The standardized coefficient has a** $t$ distribution) Under the assumptions of [Theorem 1](#thm-coef-covariance), suppose also that the [noise](model-validation.llms.md#def-noise) is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\sim \operatorname{N}(\mathbf{0}, \sigma^2\mathbf{I}_{n})$. Then for each coefficient,
+> **Exercise 4 (The residuals as a function of the noise)** Under the assumptions of [Theorem 1](#thm-coef-covariance), let $\mathbf{H}= {\mathbf{H}}_{\mathbf{D}}$ be the [hat matrix](correlation-regression.llms.md#def-hat-matrix) of the [design matrix](correlation-regression.llms.md#def-design-matrix), and let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {\mathopen{}\left({\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}}^{-1}{\mathbf{D}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ be the [least squares](correlation-regression.llms.md#def-ols) [estimate](estimation.llms.md#def-estimate).
+>
+> Express the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of [residuals](correlation-regression.llms.md#def-rss) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{D}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ in terms of $\mathbf{H}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$ alone.
+
+> **NOTE:**
+>
+> **Lemma 1 (The residuals are the noise minus its projection onto the column space of the design matrix)** Under the assumptions of [Theorem 1](#thm-coef-covariance), let $\mathbf{H}= {\mathbf{H}}_{\mathbf{D}}$ be the [hat matrix](correlation-regression.llms.md#def-hat-matrix) of the [design matrix](correlation-regression.llms.md#def-design-matrix), and let $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {\mathopen{}\left({\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}}^{-1}{\mathbf{D}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ be the [least squares](correlation-regression.llms.md#def-ols) [estimate](estimation.llms.md#def-estimate). Then
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{D}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= \mathopen{}\left(\mathbf{I}_n- \mathbf{H}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}.
+> \tag{8}$$
+
+> **NOTE:**
+>
+> *Proof*. This solves [Exercise 4](#exr-residuals-from-noise). The [product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) $\mathbf{H}\mathbf{D}$ is $\mathbf{D}$:
+>
+> $$\begin{aligned}
+> \mathbf{H}\mathbf{D}
+> &= \mathbf{D}{\mathopen{}\left({\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}}^{-1} {\mathbf{D}}^{\top} \mathbf{D}
+> && \text{(definition of } \mathbf{H}\text{)} \\
+> &= \mathbf{D}\mathbf{I}_{p^{*}}
+> && \text{(a matrix times its inverse)} \\
+> &= \mathbf{D}.
+> && \text{(multiply by the identity matrix)}
+> \end{aligned}
+> \tag{9}$$
+>
+> Therefore
+>
+> $$\begin{aligned}
+> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{D}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{D}{\mathopen{}\left({\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}}^{-1} {\mathbf{D}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> && \text{(definition of } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{)} \\
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> && \text{(definition of } \mathbf{H}\text{)} \\
+> &= \mathopen{}\left(\mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\right)\mathclose{} - \mathbf{H}\mathopen{}\left(\mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\right)\mathclose{}
+> && \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\text{)} \\
+> &= \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}- \mathbf{H}\mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}- \mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
+> && \text{(distribute)} \\
+> &= \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}- \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}- \mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
+> && \text{(} \mathbf{H}\mathbf{D}= \mathbf{D}\text{)} \\
+> &= \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}- \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}- \mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
+> && \text{(reorder the terms)} \\
+> &= \mathopen{}\left(\mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}- \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{} + {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}} - \mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\right)\mathclose{}}
+> && \text{(group the terms)} \\
+> &= \mathbf{0}_{n\times 1} + {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}} - \mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\right)\mathclose{}}
+> && \text{(a vector minus itself is } \mathbf{0} \text{)} \\
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}- \mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
+> && \text{(adding } \mathbf{0} \text{ changes nothing)} \\
+> &= \mathopen{}\left(\mathbf{I}_n- \mathbf{H}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}.
+> && \text{(factor out } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\text{)}
+> \end{aligned}
+> \tag{10}$$
+
+> **NOTE:**
+>
+> **Exercise 5 (The trace of the hat matrix)** Let $\mathbf{H}= {\mathbf{H}}_{\mathbf{D}}$ be the [hat matrix](correlation-regression.llms.md#def-hat-matrix) of an $n\times p^{*}$ [design matrix](correlation-regression.llms.md#def-design-matrix) $\mathbf{D}$ with [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank).
+>
+> Find its [trace](https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace) ${\operatorname{tr}\mathopen{}\left(\mathbf{H}\right)\mathclose{}}$.
+
+> **NOTE:**
+>
+> **Lemma 2 (The trace of the hat matrix is the number of coefficients)** Let $\mathbf{H}= {\mathbf{H}}_{\mathbf{D}}$ be the [hat matrix](correlation-regression.llms.md#def-hat-matrix) of an $n\times p^{*}$ [design matrix](correlation-regression.llms.md#def-design-matrix) $\mathbf{D}$ with [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank). Then its [trace](https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace) is
+>
+> $${\operatorname{tr}\mathopen{}\left(\mathbf{H}\right)\mathclose{}} = p^{*}.
+> \tag{11}$$
+
+> **NOTE:**
+>
+> *Proof*. This solves [Exercise 5](#exr-trace-hat-matrix).
+>
+> $$\begin{aligned}
+> {\operatorname{tr}\mathopen{}\left(\mathbf{H}\right)\mathclose{}}
+> &= {\operatorname{tr}\mathopen{}\left(\mathbf{D}{\mathopen{}\left({\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}}^{-1} {\mathbf{D}}^{\top}\right)\mathclose{}}
+> && \text{(definition of } \mathbf{H}\text{)} \\
+> &= {\operatorname{tr}\mathopen{}\left({\mathopen{}\left({\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}}^{-1} {\mathbf{D}}^{\top} \mathbf{D}\right)\mathclose{}}
+> && \text{(move } \mathbf{D}\text{ to the end)} \\
+> &= {\operatorname{tr}\mathopen{}\left(\mathbf{I}_{p^{*}}\right)\mathclose{}}
+> && \text{(a matrix times its inverse)} \\
+> &= p^{*}
+> && \text{(add } p^{*}\text{ ones)}
+> \end{aligned}
+> \tag{12}$$
+>
+> The second step uses the fact that [the trace of a product does not change when its two factors trade places](https://morrison-lab.github.io/lads/linear-algebra-trace.html#thm-trace-cyclic).
+
+> **NOTE:**
+>
+> **Example 6 (The trace of the hat matrix of the horsepower line)**  
+>
+> The [one-feature fit](#sec-auto-fits) has two [coefficients](correlation-regression.llms.md#def-linear-regression), so by [Lemma 2](#lem-trace-hat-matrix) its [hat matrix](correlation-regression.llms.md#def-hat-matrix) has [trace](https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace) $2$. Compute the entries on the hat matrix’s [main diagonal](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-main-diagonal) and add them. In R, [`hatvalues()`](https://rdrr.io/r/stats/influence.measures.html) returns those entries:
+>
+> ## Python
+>
+> Code: the trace of the hat matrix
+>
+> ``` python
+> hat_simple = Phi_simple @ PtP_inv @ Phi_simple.T
+> print(np.trace(hat_simple))
+> #> 2.000000000000001
+> ```
+>
+> ## R
+>
+> Code: the trace of the hat matrix
+>
+> ``` downlit
+> fit_simple |> hatvalues() |> sum()
+> #> [1] 2
+> ```
+
+> **NOTE:**
+>
+> **Theorem 2 (The squared residual standard error is an unbiased estimator of the noise variance)** Under the assumptions of [Theorem 1](#thm-coef-covariance), suppose also that $n> p^{*}$. Then the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) $\hat{\sigma}^2$ of the [residual standard error](#def-residual-standard-error) $\hat{\sigma}$ is [unbiased](estimation.llms.md#def-unbiased) for the [noise](model-validation.llms.md#def-noise) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$:
+>
+> $${\mathbb{E}\mathopen{}\left[\hat{\sigma}^2\right]\mathclose{}} = \sigma^2.
+> \tag{13}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\mathbf{H}= {\mathbf{H}}_{\mathbf{D}}$ be the [hat matrix](correlation-regression.llms.md#def-hat-matrix), and let $\mathbf{M} = \mathbf{I}_n- \mathbf{H}$, with entries $M_{ij}$. Let $H_{ii}$ be the $i$th [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of $\mathbf{H}$. Since $\mathbf{H}$ is an [orthogonal projection matrix](correlation-regression.llms.md#thm-hat-matrix), [so is its complement](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#thm-projection-complement) $\mathbf{M}$: it has ${\mathbf{M}}^{\top} = \mathbf{M}$ and $\mathbf{M}\mathbf{M} = \mathbf{M}$.
+>
+> By [Lemma 1](#lem-residuals-from-noise), the [residuals](correlation-regression.llms.md#def-rss) are $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{D}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= \mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$, so the [residual sum of squares](correlation-regression.llms.md#def-rss) is
+>
+> $$\begin{aligned}
+> \operatorname{RSS}
+> &= {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{D}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}^{\top}{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} - \mathbf{D}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}
+> && \text{(sum of the squared residuals)} \\
+> &= {\mathopen{}\left(\mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\right)\mathclose{}}^{\top}\mathopen{}\left(\mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\right)\mathclose{}
+> && \text{(the residuals are } \mathbf{M}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\text{)} \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}^{\top} {\mathbf{M}}^{\top} \mathbf{M} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
+> && \text{(transpose of a product)} \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}^{\top} \mathbf{M}\mathbf{M} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
+> && \text{(} \mathbf{M} \text{ is symmetric)} \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}}^{\top} \mathbf{M} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}
+> && \text{(} \mathbf{M}\mathbf{M} = \mathbf{M} \text{)} \\
+> &= \sum_{i=1}^n\sum_{j=1}^nM_{ij} \varepsilon_i \varepsilon_j.
+> && \text{(write out the matrix products)}
+> \end{aligned}
+> \tag{14}$$
+>
+> Since ${\mathbb{E}\mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\right]\mathclose{}} = \mathbf{0}_{n\times 1}$ and ${\operatorname{Cov}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\right)\mathclose{}} = \sigma^2\mathbf{I}_n$, ${\mathbb{E}\mathopen{}\left[\varepsilon_i \varepsilon_j\right]\mathclose{}}$ is $\sigma^2$ when $i = j$ and $0$ when $i \neq j$. By [Lemma 2](#lem-trace-hat-matrix), the trace of $\mathbf{H}$ is $p^{*}$. So
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\operatorname{RSS}\right]\mathclose{}}
+> &= \sum_{i=1}^n\sum_{j=1}^nM_{ij} {\mathbb{E}\mathopen{}\left[\varepsilon_i \varepsilon_j\right]\mathclose{}}
+> && \text{(linearity of expectation)} \\
+> &= \sum_{i=1}^nM_{ii} {\mathbb{E}\mathopen{}\left[\varepsilon_i \varepsilon_i\right]\mathclose{}}
+> && \text{(the terms with } i \neq j \text{ are zero)} \\
+> &= \sum_{i=1}^nM_{ii} \sigma^2
+> && \text{(} {\mathbb{E}\mathopen{}\left[\varepsilon_i \varepsilon_i\right]\mathclose{}} = \sigma^2\text{)} \\
+> &= \sigma^2\sum_{i=1}^nM_{ii}
+> && \text{(factor out } \sigma^2\text{)} \\
+> &= \sigma^2\sum_{i=1}^n{\mathopen{}\left(1 - H_{ii}\right)\mathclose{}}
+> && \text{(diagonal entries of } \mathbf{I}_n- \mathbf{H}\text{)} \\
+> &= \sigma^2{\mathopen{}\left(\sum_{i=1}^n1 - \sum_{i=1}^nH_{ii}\right)\mathclose{}}
+> && \text{(split the sum)} \\
+> &= \sigma^2{\mathopen{}\left(n - \sum_{i=1}^nH_{ii}\right)\mathclose{}}
+> && \text{(add } n\text{ ones)} \\
+> &= \sigma^2{\mathopen{}\left(n - {\operatorname{tr}\mathopen{}\left(\mathbf{H}\right)\mathclose{}}\right)\mathclose{}}
+> && \text{(definition of the trace)} \\
+> &= \sigma^2{\mathopen{}\left(n - p^{*}\right)\mathclose{}}.
+> && \text{(} {\operatorname{tr}\mathopen{}\left(\mathbf{H}\right)\mathclose{}} = p^{*}\text{)}
+> \end{aligned}
+> \tag{15}$$
+>
+> Finally,
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\hat{\sigma}^2\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[\frac{\operatorname{RSS}}{n- p^{*}}\right]\mathclose{}}
+> && \text{(definition of } \hat{\sigma}\text{)} \\
+> &= \frac{{\mathbb{E}\mathopen{}\left[\operatorname{RSS}\right]\mathclose{}}}{n- p^{*}}
+> && \text{(linearity of expectation)} \\
+> &= \frac{\sigma^2{\mathopen{}\left(n - p^{*}\right)\mathclose{}}}{n- p^{*}}
+> && \text{(substitute } {\mathbb{E}\mathopen{}\left[\operatorname{RSS}\right]\mathclose{}} \text{)} \\
+> &= \sigma^2\cdot\frac{n- p^{*}}{n- p^{*}}
+> && \text{(group the factors)} \\
+> &= \sigma^2\cdot 1
+> && \text{(a nonzero number divided by itself is } 1 \text{)} \\
+> &= \sigma^2.
+> && \text{(multiplying by } 1 \text{ changes nothing)}
+> \end{aligned}
+> \tag{16}$$
+
+> **NOTE:**
+>
+> **Example 7 (Dividing by** $n$ instead gives an estimate that is too small on average) Dividing by $n$ instead of $n- p^{*}$ matters most when $n$ is small, so take every 33rd car of the [Auto data](#dat-auto), which leaves $n= 12$. Keep the model of [Example 2](#exm-coef-covariance), whose [noise](model-validation.llms.md#def-noise) level $\sigma$ is known. Simulate $2000$ noise [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector), find the [residuals](correlation-regression.llms.md#def-rss) that each gives by [Lemma 1](#lem-residuals-from-noise), and divide the [residual sum of squares](correlation-regression.llms.md#def-rss) by $n- p^{*}$ and by $n$:
+>
+> Code: simulate the two estimates of the noise variance
+>
+> ``` downlit
+> set.seed(708)
+> n_small <- 12
+> n_draws <- 2000
+> small_rows <- seq(from = 1, by = 33, length.out = n_small)
+> small_design <- design[small_rows, ] # nolint: base_subset_linter.
+> small_xtx_inv <- small_design |> crossprod() |> solve()
+> small_hat <- small_design %*% small_xtx_inv %*% t(small_design)
+> residual_maker <- diag(n_small) - small_hat
+> all_noise <- rnorm(n_small * n_draws, mean = 0, sd = sigma_simple)
+> noise_vectors <- matrix(all_noise, nrow = n_small)
+> simulated_residuals <- residual_maker %*% noise_vectors
+> rss_draws <- colSums(simulated_residuals^2)
+> variance_draws <- tibble::tibble(
+>   `RSS / (n - p*)` = rss_draws / (n_small - 2),
+>   `RSS / n` = rss_draws / n_small
+> ) |>
+>   tidyr::pivot_longer(
+>     cols = dplyr::everything(),
+>     names_to = "estimator",
+>     values_to = "estimate"
+>   )
+> average_estimates <- variance_draws |>
+>   dplyr::summarise(estimate = mean(estimate), .by = estimator)
+> average_estimates
+> ```
+>
+> The true noise [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is $\sigma^2=$ 24.1. The $2000$ values of $\operatorname{RSS}/ (n- p^{*})$ average 23.9, as [Theorem 2](#thm-residual-variance-unbiased) leads us to expect. The values of $\operatorname{RSS}/ n$ average only 19.9, near $\frac{n- p^{*}}{n} \sigma^2=$ 20.1.
+>
+> [Figure 3](#fig-residual-variance-unbiased) shows both sets of values. We chose bars 2 units wide because the two [averages](exploratory-descriptive.llms.md#def-sample-mean) are only about 4 units apart, and much wider bars would not show that the two sets of values are centered in different places. Much narrower ones would hold too few of the $2000$ values to show a smooth shape. The bar edges are multiples of 2, counted from 0, the smallest value that either [estimate](estimation.llms.md#def-estimate) can take.
+>
+> Code: draw the two sets of simulated estimates
+>
+> ``` downlit
+> variance_draws |>
+>   labelled::set_variable_labels(
+>     estimate = "Estimated noise variance (squared miles per gallon)"
+>   ) |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = estimate) +
+>   ggplot2::geom_histogram(
+>     binwidth = 2,
+>     boundary = 0,
+>     fill = "grey75",
+>     colour = "white"
+>   ) +
+>   ggplot2::geom_vline(xintercept = sigma_simple^2) +
+>   ggplot2::geom_vline(
+>     ggplot2::aes(xintercept = estimate),
+>     data = average_estimates,
+>     linetype = "dashed"
+>   ) +
+>   ggplot2::facet_wrap(ggplot2::vars(estimator), ncol = 1) +
+>   # The histogram layer computes the counts, so no column holds this label.
+>   ggplot2::ylab("Number of simulations") # nolint: hardcoded_label_linter.
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Two stacked right-skewed histograms on one horizontal axis. For the residual sum of squares divided by n minus p star, the dashed average line lies on the solid true-variance line near 24. For the sum divided by n, the dashed line lies to the left of the solid line, near 20.](linear-regression-inference_files/figure-html/fig-residual-variance-unbiased-1.png)](linear-regression-inference_files/figure-html/fig-residual-variance-unbiased-1.png "Figure 3: The 2000 simulated values of each estimate of the noise variance. The solid line marks the true noise variance, and the dashed line marks the average of the simulated values.")
+> >
+> > Figure 3: The 2000 simulated values of each estimate of the noise variance. The solid line marks the true noise variance, and the dashed line marks the average of the simulated values.
+
+## 3.5 The $t$ distribution of a coefficient
+
+> **NOTE:**
+>
+> **Theorem 3 (The standardized coefficient has a** $t$ distribution) Under the assumptions of [Theorem 1](#thm-coef-covariance), suppose also that the [noise](model-validation.llms.md#def-noise) is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\sim \operatorname{N}(\mathbf{0}, \sigma^2\mathbf{I}_{n})$. Then for each coefficient,
 >
 > $$T_j = \frac{\hat{\beta}_{j} - \beta_{j}}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}} \sim t_{n- p^{*}},
-> \tag{7}$$
+> \tag{17}$$
 >
 > the $t$ distribution with $n- p^{*}$ degrees of freedom [\[1, Sec. 3.1.2\]](#ref-james2023introduction), p. 77.
 
 > **NOTE:**
 >
-> **Example 5 (Checking the** $t$ distribution by simulation) For each of the $2000$ simulated samples of [Example 1](#exm-coef-covariance), compute $T_1 = (\hat{\beta}_{1} - \beta_{1}) / {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{1}\right)\mathclose{}}$. By [Theorem 2](#thm-coef-t-distribution), about $5\%$ of them should land outside $\pm t_{n-2}(0.975)$, the $97.5$th percentile of $t_{n-2}$:
+> **Example 8 (Checking the** $t$ distribution by simulation) For each of the $2000$ simulated samples of [Example 2](#exm-coef-covariance), compute $T_1 = (\hat{\beta}_{1} - \beta_{1}) / {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{1}\right)\mathclose{}}$. By [Theorem 3](#thm-coef-t-distribution), about $5\%$ of them should land outside $\pm t_{n-2}(0.975)$, the $97.5$th percentile of $t_{n-2}$:
 >
 > ## Python
 >
@@ -533,17 +881,17 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> *Remark 2* (These notes do not prove the $t$ distribution of a coefficient). A proof of [Theorem 2](#thm-coef-t-distribution) needs the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $\hat{\sigma}^2$ and its [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) from $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, which these notes do not cover. James et al. [\[1, Sec. 3.1.2\]](#ref-james2023introduction) states the result for simple linear regression, and [the rme notes](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#wald-tests-and-confidence-intervals) state it for multiple regression.
+> *Remark 2* (These notes do not prove the $t$ distribution of a coefficient). A proof of [Theorem 3](#thm-coef-t-distribution) needs the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of $\hat{\sigma}^2$ and its [independence](https://morrison-lab.github.io/pds/independence.html#def-indpt) from $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, which these notes do not cover. James et al. [\[1, Sec. 3.1.2\]](#ref-james2023introduction) states the result for simple linear regression, and [the rme notes](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#wald-tests-and-confidence-intervals) state it for multiple regression.
 
-## 2.5 Confidence intervals
-
-> **NOTE:**
->
-> **Exercise 4 (An interval that catches the true coefficient)** Use [Theorem 2](#thm-coef-t-distribution) to find an interval, computed from the data, that contains the true $\beta_{j}$ with probability $0.95$.
+## 3.6 Confidence intervals
 
 > **NOTE:**
 >
-> *Solution 4*. Let ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ be the $0.975$ [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of the $t$ distribution with $n- p^{*}$ degrees of freedom. By [Theorem 2](#thm-coef-t-distribution), $T_j$ has that distribution, whose [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) takes equal values at $-u$ and $u$, so $T_j$ is below $-{\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.025$ and above ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ with probability $0.025$:
+> **Exercise 6 (An interval that catches the true coefficient)** Use [Theorem 3](#thm-coef-t-distribution) to find an interval, computed from the data, that contains the true $\beta_{j}$ with probability $0.95$.
+
+> **NOTE:**
+>
+> *Solution 4*. Let ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ be the $0.975$ [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of the $t$ distribution with $n- p^{*}$ degrees of freedom. By [Theorem 3](#thm-coef-t-distribution), $T_j$ has that distribution, whose [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) takes equal values at $-u$ and $u$, so $T_j$ is below $-{\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.025$ and above ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ with probability $0.025$:
 >
 > $$\begin{aligned}
 > 0.95
@@ -556,26 +904,26 @@ fits |> map(coef)
 > &= {\mathbb{P}\mathopen{}\left(\beta_{j} \in \mathopen{}\left[\hat{\beta}_{j} - {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}, \hat{\beta}_{j} + {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}\right]\mathclose{}\right)\mathclose{}}
 > && \text{(rearrange for } \beta_{j} \text{)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{18}$$
 >
 > So the [interval](inference.llms.md#def-confidence-interval) $\hat{\beta}_{j} \pm {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}$ contains $\beta_{j}$ with probability $0.95$. The interval is random, and $\beta_{j}$ is fixed.
 
 > **NOTE:**
 >
-> **Theorem 3 (The coefficient interval has probability** $0.95$ of containing the coefficient) Let ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ be the $0.975$ [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of the $t$ distribution with $n- p^{*}$ degrees of freedom. Under the assumptions of [Theorem 2](#thm-coef-t-distribution),
+> **Theorem 4 (The coefficient interval has probability** $0.95$ of containing the coefficient) Let ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ be the $0.975$ [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of the $t$ distribution with $n- p^{*}$ degrees of freedom. Under the assumptions of [Theorem 3](#thm-coef-t-distribution),
 >
 > $${\mathbb{P}\mathopen{}\left(\beta_{j} \in \mathopen{}\left[\hat{\beta}_{j} - {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}, \hat{\beta}_{j} + {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}\right]\mathclose{}\right)\mathclose{}} = 0.95.
-> \tag{9}$$
+> \tag{19}$$
 >
 > The interval is random, and $\beta_{j}$ is fixed.
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 2](#thm-coef-t-distribution), $T_j = (\hat{\beta}_{j} - \beta_{j}) / {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}$ has the $t$ distribution with $n- p^{*}$ degrees of freedom. Because ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ is its $0.975$ [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function), $T_j > {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.025$. The [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T_j$ takes equal values at $-u$ and $u$ for every $u$, so $T_j < -{\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ also has probability $0.025$, and $T_j \in \mathopen{}\left[-{\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}, {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}\right]\mathclose{}$ has probability $0.95$. Because ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}} > 0$, $T_j \in \mathopen{}\left[-{\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}, {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}\right]\mathclose{}$ exactly when $\hat{\beta}_{j} - \beta_{j}$ is within ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}$ of $0$, which is exactly when $\beta_{j}$ is between $\hat{\beta}_{j} - {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}$ and $\hat{\beta}_{j} + {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}$.
+> *Proof*. By [Theorem 3](#thm-coef-t-distribution), $T_j = (\hat{\beta}_{j} - \beta_{j}) / {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}$ has the $t$ distribution with $n- p^{*}$ degrees of freedom. Because ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ is its $0.975$ [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function), $T_j > {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.025$. The [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T_j$ takes equal values at $-u$ and $u$ for every $u$, so $T_j < -{\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ also has probability $0.025$, and $T_j \in \mathopen{}\left[-{\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}, {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}\right]\mathclose{}$ has probability $0.95$. Because ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}} > 0$, $T_j \in \mathopen{}\left[-{\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}, {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}\right]\mathclose{}$ exactly when $\hat{\beta}_{j} - \beta_{j}$ is within ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}$ of $0$, which is exactly when $\beta_{j}$ is between $\hat{\beta}_{j} - {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}$ and $\hat{\beta}_{j} + {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Example 6 (Coverage of the coefficient interval in simulation)** Simulate $5000$ [data sets](model-validation.llms.md#def-data-set) of $30$ [observations](exploratory-descriptive.llms.md#def-observation) from the model $y = 1 + 2x + \varepsilon$. Draw each $x$ uniformly between $0$ and $1$, and draw each [noise](model-validation.llms.md#def-noise) term $\varepsilon$ from ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$. For each of them, compute the [confidence interval](inference.llms.md#def-confidence-interval) of [Theorem 3](#thm-coef-ci-coverage) for the [slope](correlation-regression.llms.md#def-slr-slope) and check whether it contains the true slope, $2$:
+> **Example 9 (Coverage of the coefficient interval in simulation)** Simulate $5000$ [data sets](model-validation.llms.md#def-data-set) of $30$ [observations](exploratory-descriptive.llms.md#def-observation) from the model $y = 1 + 2x + \varepsilon$. Draw each $x$ uniformly between $0$ and $1$, and draw each [noise](model-validation.llms.md#def-noise) term $\varepsilon$ from ${\operatorname{N}\mathopen{}\left(0, 1\right)\mathclose{}}$. For each of them, compute the [confidence interval](inference.llms.md#def-confidence-interval) of [Theorem 4](#thm-coef-ci-coverage) for the [slope](correlation-regression.llms.md#def-slr-slope) and check whether it contains the true slope, $2$:
 >
 > Show code
 >
@@ -618,7 +966,7 @@ fits |> map(coef)
 > #> [1] 0.9544
 > ```
 >
-> The [intervals](inference.llms.md#def-confidence-interval) contain the true slope in 95.4% of the simulations, close to $95\%$. [Figure 2](#fig-coef-ci-coverage) draws the first $100$ of them.
+> The [intervals](inference.llms.md#def-confidence-interval) contain the true slope in 95.4% of the simulations, close to $95\%$. [Figure 4](#fig-coef-ci-coverage) draws the first $100$ of them.
 >
 > Show code
 >
@@ -648,24 +996,24 @@ fits |> map(coef)
 >
 > > **NOTE:**
 > >
-> > [![One hundred horizontal intervals, stacked by data set, around a vertical line at the true slope of 2. Most intervals cross the line. The few that miss it are drawn thicker, in a second color.](linear-regression-inference_files/figure-html/fig-coef-ci-coverage-1.png)](linear-regression-inference_files/figure-html/fig-coef-ci-coverage-1.png "Figure 2: The 95% intervals for the slope from the first 100 simulated data sets. The vertical line marks the true slope, 2.")
+> > [![One hundred horizontal intervals, stacked by data set, around a vertical line at the true slope of 2. Most intervals cross the line. The few that miss it are drawn thicker, in a second color.](linear-regression-inference_files/figure-html/fig-coef-ci-coverage-1.png)](linear-regression-inference_files/figure-html/fig-coef-ci-coverage-1.png "Figure 4: The 95% intervals for the slope from the first 100 simulated data sets. The vertical line marks the true slope, 2.")
 > >
-> > Figure 2: The 95% intervals for the slope from the first 100 simulated data sets. The vertical line marks the true slope, 2.
+> > Figure 4: The 95% intervals for the slope from the first 100 simulated data sets. The vertical line marks the true slope, 2.
 
 > **NOTE:**
 >
-> **Definition 3 (Confidence interval for a coefficient)** Let ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ be the $0.975$ [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of the $t$ distribution with $n- p^{*}$ degrees of freedom. The $95\%$ **[confidence interval](inference.llms.md#def-confidence-interval) for the [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient)** $\beta_{j}$ is
+> **Definition 4 (Confidence interval for a coefficient)** Let ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ be the $0.975$ [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of the $t$ distribution with $n- p^{*}$ degrees of freedom. The $95\%$ **[confidence interval](inference.llms.md#def-confidence-interval) for the [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient)** $\beta_{j}$ is
 >
 > $$I_j \stackrel{\text{def}}{=}\mathopen{}\left[\hat{\beta}_{j} - {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}, \hat{\beta}_{j} + {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}\right]\mathclose{}.
-> \tag{10}$$
+> \tag{20}$$
 >
 > Source: [\[1, Sec. 3.1.2\]](#ref-james2023introduction), p. 75.
 
 > **NOTE:**
 >
-> **Example 7 (A confidence interval for the horsepower slope)**  
+> **Example 10 (A confidence interval for the horsepower slope)**  
 >
-> Compute the $95\%$ [confidence interval](inference.llms.md#def-confidence-interval) for the [slope](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-slope) of the [one-feature fit](#sec-auto-fits) from [Definition 3](#def-coef-ci), and compare it with the 95% confidence interval columns of the table from R’s parameters package:
+> Compute the $95\%$ [confidence interval](inference.llms.md#def-confidence-interval) for the [slope](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-slope) of the [one-feature fit](#sec-auto-fits) from [Definition 4](#def-coef-ci), and compare it with the 95% confidence interval columns of the table from R’s parameters package:
 >
 > ## Python
 >
@@ -693,16 +1041,16 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> *Remark 3* (With many observations, the interval is about two standard errors on each side). For large $n$, the [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ in [Definition 3](#def-coef-ci) is close to $1.96$, so James et al. [\[1, Sec. 3.1.2\]](#ref-james2023introduction), p. 75 uses this [confidence interval](#def-coef-ci): $\hat{\beta}_{j} \pm 2 \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}$.
+> *Remark 3* (With many observations, the interval is about two standard errors on each side). For large $n$, the [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ in [Definition 4](#def-coef-ci) is close to $1.96$, so James et al. [\[1, Sec. 3.1.2\]](#ref-james2023introduction), p. 75 uses this [confidence interval](#def-coef-ci): $\hat{\beta}_{j} \pm 2 \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}$.
 
-## 2.6 Testing whether a coefficient is zero
+## 3.7 Testing whether a coefficient is zero
 
 > **NOTE:**
 >
-> **Definition 4 (The** $t$-test for a coefficient) The $t$-test of the [null hypothesis](inference.llms.md#def-null-hypothesis) $H_0: \beta_{j} = 0$ against the [alternative](inference.llms.md#def-alternative-hypothesis) $H_A: \beta_{j} \neq 0$ has the [test statistic](inference.llms.md#def-test-statistic) $\mathopen{}\left|t_j\right|\mathclose{}$, where the $t$-statistic $t_j$ is the [estimated coefficient](correlation-regression.llms.md#def-ols) $\hat{\beta}_{j}$ divided by its [estimated standard error](#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}$:
+> **Definition 5 (The** $t$-test for a coefficient) The $t$-test of the [null hypothesis](inference.llms.md#def-null-hypothesis) $H_0: \beta_{j} = 0$ against the [alternative](inference.llms.md#def-alternative-hypothesis) $H_A: \beta_{j} \neq 0$ has the [test statistic](inference.llms.md#def-test-statistic) $\mathopen{}\left|t_j\right|\mathclose{}$, where the $t$-statistic $t_j$ is the [estimated coefficient](correlation-regression.llms.md#def-ols) $\hat{\beta}_{j}$ divided by its [estimated standard error](#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}$:
 >
 > $$t_j \stackrel{\text{def}}{=}\frac{\hat{\beta}_{j}}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}}.
-> \tag{11}$$
+> \tag{21}$$
 >
 > The $t$-test rejects $H_0$ at [significance level](inference.llms.md#def-significance-level) $\alpha$ if its $p$-value is at most $\alpha$.
 >
@@ -710,7 +1058,7 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> **Example 8 (The** $t$-statistic of the horsepower slope)  
+> **Example 11 (The** $t$-statistic of the horsepower slope)  
 >
 > In the [one-feature fit](#sec-auto-fits), the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is -0.158 and its [estimated standard error](#def-estimated-standard-error) is 0.00645, so its $t$-statistic is $t_1 =$ -24.5.
 
@@ -720,22 +1068,22 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> **Theorem 4 (The** $p$-value of the $t$-test is twice a tail probability of the $t$ distribution) Under the assumptions of [Theorem 2](#thm-coef-t-distribution), let $T$ have the $t$ distribution with $n- p^{*}$ degrees of freedom. With the size $\mathopen{}\left|t_j\right|\mathclose{}$ of the $t$-statistic as the [test statistic](inference.llms.md#def-test-statistic) for $H_0: \beta_{j} = 0$, the $p$-value is
+> **Theorem 5 (The** $p$-value of the $t$-test is twice a tail probability of the $t$ distribution) Under the assumptions of [Theorem 3](#thm-coef-t-distribution), let $T$ have the $t$ distribution with $n- p^{*}$ degrees of freedom. With the size $\mathopen{}\left|t_j\right|\mathclose{}$ of the $t$-statistic as the [test statistic](inference.llms.md#def-test-statistic) for $H_0: \beta_{j} = 0$, the $p$-value is
 >
 > $${\mathbb{P}\mathopen{}\left(\mathopen{}\left|T\right|\mathclose{} \ge \mathopen{}\left|t_j\right|\mathclose{}\right)\mathclose{}} = 2 \, {\mathbb{P}\mathopen{}\left(T \ge \mathopen{}\left|t_j\right|\mathclose{}\right)\mathclose{}}
-> \tag{12}$$
+> \tag{22}$$
 >
 > Source: [\[1, Sec. 3.1.2\]](#ref-james2023introduction), p. 77.
 
 > **NOTE:**
 >
-> *Proof*. Under $H_0$, $\beta_{j} = 0$, so the $t$-statistic is the standardized [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) of [Theorem 2](#thm-coef-t-distribution) and has the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) as $T$. The $p$-value is therefore the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $\mathopen{}\left|T\right|\mathclose{}$ is at least $\mathopen{}\left|t_j\right|\mathclose{}$. The [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ takes equal values at $-u$ and $u$ for every $u$, so the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $T \le -\mathopen{}\left|t_j\right|\mathclose{}$ is as likely as the event $T \ge \mathopen{}\left|t_j\right|\mathclose{}$. Their [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) is the event $\mathopen{}\left|T\right|\mathclose{} \ge \mathopen{}\left|t_j\right|\mathclose{}$. They overlap at most in the single value $0$, which has probability $0$. Their probabilities therefore add to $2 \, {\mathbb{P}\mathopen{}\left(T \ge \mathopen{}\left|t_j\right|\mathclose{}\right)\mathclose{}}$.
+> *Proof*. Under $H_0$, $\beta_{j} = 0$, so the $t$-statistic is the standardized [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) of [Theorem 3](#thm-coef-t-distribution) and has the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) as $T$. The $p$-value is therefore the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $\mathopen{}\left|T\right|\mathclose{}$ is at least $\mathopen{}\left|t_j\right|\mathclose{}$. The [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) of $T$ takes equal values at $-u$ and $u$ for every $u$, so the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) $T \le -\mathopen{}\left|t_j\right|\mathclose{}$ is as likely as the event $T \ge \mathopen{}\left|t_j\right|\mathclose{}$. Their [union](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union) is the event $\mathopen{}\left|T\right|\mathclose{} \ge \mathopen{}\left|t_j\right|\mathclose{}$. They overlap at most in the single value $0$, which has probability $0$. Their probabilities therefore add to $2 \, {\mathbb{P}\mathopen{}\left(T \ge \mathopen{}\left|t_j\right|\mathclose{}\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Example 9 (Does horsepower matter once weight is in the model?)**  
+> **Example 12 (Does horsepower matter once weight is in the model?)**  
 >
-> For the [two-feature fit](#sec-auto-fits), compute the $t$-statistic for `horsepower` and its $p$-value from [Theorem 4](#thm-coef-t-test-p-value), and compare them with the table from R’s parameters package:
+> For the [two-feature fit](#sec-auto-fits), compute the $t$-statistic for `horsepower` and its $p$-value from [Theorem 5](#thm-coef-t-test-p-value), and compare them with the table from R’s parameters package:
 >
 > ## Python
 >
@@ -770,13 +1118,13 @@ fits |> map(coef)
 >
 > For `horsepower`, $t =$ -4.27 with $n- p^{*}=$ 389 degrees of freedom, so $p = 2.5\times10^{-5}$. Even with `weight` held fixed, the data are unlikely under $H_0: \beta_{\text{hp}} = 0$. The $t$-statistic for `horsepower` is much smaller in size than in the one-feature fit, where it was -24.5, because `horsepower` and `weight` carry much of the same information.
 
-# 3 Tests of several coefficients
+# 4 Tests of several coefficients
 
-## 3.1 Is any feature useful?
+## 4.1 Is any feature useful?
 
 > **NOTE:**
 >
-> **Exercise 5 (Why not just check each** $t$-test?) Suppose a model has $p= 100$ [features](model-validation.llms.md#def-feature), and none of them is related to the [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome), so $\beta_{j} = 0$ for every $j \in \{1, \ldots, 100\}$. We run the $t$-test of [Theorem 4](#thm-coef-t-test-p-value) on each [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) at level $0.05$.
+> **Exercise 7 (Why not just check each** $t$-test?) Suppose a model has $p= 100$ [features](model-validation.llms.md#def-feature), and none of them is related to the [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome), so $\beta_{j} = 0$ for every $j \in \{1, \ldots, 100\}$. We run the $t$-test of [Theorem 5](#thm-coef-t-test-p-value) on each [coefficient](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) at level $0.05$.
 >
 > About how many of the $100$ $p$-values will fall below $0.05$?
 
@@ -786,20 +1134,20 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> **Exercise 6 (Why not just check each** $t$-test? (part 2)) Continue from [Exercise 5](#exr-many-t-tests).
+> **Exercise 8 (Why not just check each** $t$-test? (part 2)) Continue from [Exercise 7](#exr-many-t-tests).
 >
 > What does the number of small $p$-values say about using the separate $t$-tests to decide whether any [feature](model-validation.llms.md#def-feature) is related to the [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome)?
 
 > **NOTE:**
 >
-> *Solution 6*. If we declared a relationship whenever any one $p$-value was small, we would almost always find one. We need a single test of all the [coefficients](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) together, whose chance of a false alarm is $0.05$ no matter how many [features](model-validation.llms.md#def-feature) there are [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 86.
+> *Solution 6*. If we declared a relationship whenever any one $p$-value was small, we would almost always find one. We need a single test of all the [coefficients](correlation-regression.llms.md#def-linear-regression) together, whose chance of a false alarm is $0.05$ no matter how many [features](model-validation.llms.md#def-feature) there are [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 86.
 
 > **NOTE:**
 >
-> **Definition 5 (The** $F$-test that any feature is useful) Fit a [linear regression model](correlation-regression.llms.md#def-linear-regression) with an [intercept term](correlation-regression.llms.md#def-slr-intercept) and $p$ [features](model-validation.llms.md#def-feature) to $n$ [observations](exploratory-descriptive.llms.md#def-observation) by [least squares](correlation-regression.llms.md#def-ols). Let $\operatorname{TSS}$ be its [total sum of squares](r-squared-nested-models.llms.md#def-tss), and let $\operatorname{RSS}$ be its [residual sum of squares](correlation-regression.llms.md#def-rss). The $F$-test of the [null hypothesis](inference.llms.md#def-null-hypothesis) $H_0$ that $\beta_{j} = 0$ for every $j \in \{1, \ldots, p\}$ against the [alternative](inference.llms.md#def-alternative-hypothesis) $H_A$ that at least one $\beta_{j} \neq 0$ has the [test statistic](inference.llms.md#def-test-statistic)
+> **Definition 6 (The** $F$-test that any feature is useful) Fit a [linear regression model](correlation-regression.llms.md#def-linear-regression) with an [intercept term](correlation-regression.llms.md#def-slr-intercept) and $p$ [features](model-validation.llms.md#def-feature) to $n$ [observations](exploratory-descriptive.llms.md#def-observation) by [least squares](correlation-regression.llms.md#def-ols). Let $\operatorname{TSS}$ be its [total sum of squares](r-squared-nested-models.llms.md#def-tss), and let $\operatorname{RSS}$ be its [residual sum of squares](correlation-regression.llms.md#def-rss). The $F$-test of the [null hypothesis](inference.llms.md#def-null-hypothesis) $H_0$ that $\beta_{j} = 0$ for every $j \in \{1, \ldots, p\}$ against the [alternative](inference.llms.md#def-alternative-hypothesis) $H_A$ that at least one $\beta_{j} \neq 0$ has the [test statistic](inference.llms.md#def-test-statistic)
 >
 > $$F \stackrel{\text{def}}{=}\frac{(\operatorname{TSS}- \operatorname{RSS}) / p}{\operatorname{RSS}/ (n- p- 1)}
-> \tag{13}$$
+> \tag{23}$$
 >
 > called the $F$-statistic. The $F$-test rejects $H_0$ at [significance level](inference.llms.md#def-significance-level) $\alpha$ if its $p$-value is at most $\alpha$.
 >
@@ -807,9 +1155,9 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> **Example 10 (The** $F$-statistic for horsepower and weight)  
+> **Example 13 (The** $F$-statistic for horsepower and weight)  
 >
-> For the [two-feature fit](#sec-auto-fits), compute $F$ from [Definition 5](#def-f-statistic), and compare it with the $F$-statistic that [`broom::glance()`](https://generics.r-lib.org/reference/glance.html) reports in R:
+> For the [two-feature fit](#sec-auto-fits), compute $F$ from [Definition 6](#def-f-statistic), and compare it with the $F$-statistic that [`broom::glance()`](https://generics.r-lib.org/reference/glance.html) reports in R:
 >
 > ## Python
 >
@@ -839,14 +1187,14 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> *Remark 5* (The $F$-statistic compares two estimates of the noise variance). Work under the assumptions of [Theorem 1](#thm-coef-covariance). The $F$-statistic divides the drop in the [residual sum of squares](correlation-regression.llms.md#def-rss) per [feature](model-validation.llms.md#def-feature) by $\hat{\sigma}^2$, the squared [residual standard error](https://morrison-lab.github.io/lds/chapters/linear-regression-error.html#def-residual-standard-error). The [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\hat{\sigma}^2$ is $\sigma^2$. If no feature is useful, the expected value of the drop per feature is $\sigma^2$ too, so the top and the bottom of $F$ have the same expected value. If some feature is useful, the expected value of the drop per feature is larger than $\sigma^2$, so $F$ tends to be larger than it would be with no useful feature [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 84.
+> *Remark 5* (The $F$-statistic compares two estimates of the noise variance). Work under the assumptions of [Theorem 1](#thm-coef-covariance). The $F$-statistic divides the drop in the [residual sum of squares](correlation-regression.llms.md#def-rss) per [feature](model-validation.llms.md#def-feature) by $\hat{\sigma}^2$, the squared [residual standard error](#def-residual-standard-error). By [Theorem 2](#thm-residual-variance-unbiased), the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\hat{\sigma}^2$ is $\sigma^2$. If no feature is useful, the expected value of the drop per feature is $\sigma^2$ too, so the top and the bottom of $F$ have the same expected value. If some feature is useful, the expected value of the drop per feature is larger than $\sigma^2$, so $F$ tends to be larger than it would be with no useful feature [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 84.
 
 > **NOTE:**
 >
-> **Theorem 5 (The** $F$-statistic has an $F$ distribution if no feature is useful) Under the assumptions of [Theorem 2](#thm-coef-t-distribution), if $\beta_{j} = 0$ for every $j \in \{1, \ldots, p\}$, then the $F$-statistic has the $F$ distribution with $p$ and $n- p- 1$ degrees of freedom:
+> **Theorem 6 (The** $F$-statistic has an $F$ distribution if no feature is useful) Under the assumptions of [Theorem 3](#thm-coef-t-distribution), if $\beta_{j} = 0$ for every $j \in \{1, \ldots, p\}$, then the $F$-statistic has the $F$ distribution with $p$ and $n- p- 1$ degrees of freedom:
 >
 > $$F \sim F_{p, \, n- p- 1}
-> \tag{14}$$
+> \tag{24}$$
 >
 > The $p$-value of an observed $F$ is ${\mathbb{P}\mathopen{}\left(F^* \ge F\right)\mathclose{}}$, where $F^*$ is a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with that distribution.
 >
@@ -854,7 +1202,7 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> **Example 11 (The** $F$-test for horsepower and weight) Work under the assumptions of [Theorem 2](#thm-coef-t-distribution), suppose that neither `horsepower` nor `weight` is related to `mpg`, and take the $F$-statistic of [Example 10](#exm-f-statistic) as the [test statistic](inference.llms.md#def-test-statistic). Its $p$-value is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $F^*$ with the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of [Theorem 5](#thm-f-statistic-distribution) is at least as large:
+> **Example 14 (The** $F$-test for horsepower and weight) Work under the assumptions of [Theorem 3](#thm-coef-t-distribution), suppose that neither `horsepower` nor `weight` is related to `mpg`, and take the $F$-statistic of [Example 13](#exm-f-statistic) as the [test statistic](inference.llms.md#def-test-statistic). Its $p$-value is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $F^*$ with the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of [Theorem 6](#thm-f-statistic-distribution) is at least as large:
 >
 > ## Python
 >
@@ -875,7 +1223,7 @@ fits |> map(coef)
 > #> [1] 3.05961e-104
 > ```
 >
-> $F =$ 467.9 on $2$ and 389 degrees of freedom, and its $p$-value is $3.1\times10^{-104}$, so a [statistic](sufficiency.llms.md#def-statistic) this large would almost never happen if neither [feature](model-validation.llms.md#def-feature) were related to `mpg`. We conclude that at least one of them is. In [Figure 3](#fig-f-test-density), the value of $F$ would sit far off the right edge.
+> $F =$ 467.9 on $2$ and 389 degrees of freedom, and its $p$-value is $3.1\times10^{-104}$, so a [statistic](sufficiency.llms.md#def-statistic) this large would almost never happen if neither [feature](model-validation.llms.md#def-feature) were related to `mpg`. We conclude that at least one of them is. In [Figure 5](#fig-f-test-density), the value of $F$ would sit far off the right edge.
 >
 > Show code
 >
@@ -900,17 +1248,17 @@ fits |> map(coef)
 >
 > > **NOTE:**
 > >
-> > [![A density curve that starts at 1 where F is 0 and falls steadily toward 0 by F equal to 6. The tail to the right of a dashed vertical line is shaded.](linear-regression-inference_files/figure-html/fig-f-test-density-1.png)](linear-regression-inference_files/figure-html/fig-f-test-density-1.png "Figure 3: The density of the F distribution that the F-statistic has when no feature is useful. The shaded tail, to the right of the dashed line, has probability 0.05.")
+> > [![A density curve that starts at 1 where F is 0 and falls steadily toward 0 by F equal to 6. The tail to the right of a dashed vertical line is shaded.](linear-regression-inference_files/figure-html/fig-f-test-density-1.png)](linear-regression-inference_files/figure-html/fig-f-test-density-1.png "Figure 5: The density of the F distribution that the F-statistic has when no feature is useful. The shaded tail, to the right of the dashed line, has probability 0.05.")
 > >
-> > Figure 3: The density of the F distribution that the F-statistic has when no feature is useful. The shaded tail, to the right of the dashed line, has probability 0.05.
+> > Figure 5: The density of the F distribution that the F-statistic has when no feature is useful. The shaded tail, to the right of the dashed line, has probability 0.05.
 
-## 3.2 Testing a group of features
+## 4.2 Testing a group of features
 
-The next example, [Example 12](#exm-partial-f-test), uses the [partial](r-squared-nested-models.llms.md#def-partial-f-test) $F$-test to ask whether $q$ [features](model-validation.llms.md#def-feature), taken together, add anything to a [linear regression model](correlation-regression.llms.md#def-linear-regression) that already contains the other $p- q$.
+The next example, [Example 15](#exm-partial-f-test), uses the [partial](r-squared-nested-models.llms.md#def-partial-f-test) $F$-test to ask whether $q$ [features](model-validation.llms.md#def-feature), taken together, add anything to a [linear regression model](correlation-regression.llms.md#def-linear-regression) that already contains the other $p- q$.
 
 > **NOTE:**
 >
-> **Example 12 (Does origin matter once weight is known?)**  
+> **Example 15 (Does origin matter once weight is known?)**  
 >
 > The [origin fit](#sec-auto-fits) fits `mpg` on `weight` and the two origin indicators. Test whether the two indicators together add anything to `weight` alone, so $q = 2$ and $p = 3$:
 >
@@ -939,7 +1287,7 @@ The next example, [Example 12](#exm-partial-f-test), uses the [partial](r-squar
 > | Model 1: mpg ~ weight | 7321.23 |  |  | 390 |  |  |  |
 > | Model 2: mpg ~ weight + factor(origin) | 7097.10 | 224.14 | 2 | 388 | 112.07 | 6.13 | 0.002 |
 >
-> $F =$ 6.13 on $2$ and 388 degrees of freedom, with $p =$ 0.0024. The data are unlikely if origin adds nothing once weight is known, even though [the Auto lab](https://morrison-lab.github.io/lds/chapters/linear-regression-auto.html#sol-lab-origin) found that weight explains much of the raw gap between origins.
+> $F =$ 6.13 on $2$ and 388 degrees of freedom, with $p =$ 0.0024. An $F$-statistic this large or larger would be unlikely if origin added nothing once weight is known.
 
 > **NOTE:**
 >
@@ -950,33 +1298,33 @@ The next example, [Example 12](#exm-partial-f-test), uses the [partial](r-squar
 >
 > [The rme notes](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#sec-partial-F-test) derive this [test](r-squared-nested-models.llms.md#def-partial-f-test) and connect it to the [likelihood ratio test](intro-MLEs.llms.md#def-lrt-stat).
 
-# 4 Confidence and prediction intervals
+# 5 Confidence and prediction intervals
 
-## 4.1 Sources of uncertainty in a prediction
+## 5.1 Sources of uncertainty in a prediction
 
 > **NOTE:**
 >
-> **Exercise 7 (Two questions about a** $98$-horsepower car) The [one-feature fit](#sec-auto-fits) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) 24.5 miles per gallon for a car with $98$ horsepower.
+> **Exercise 9 (Two questions about a** $98$-horsepower car) The [one-feature fit](#sec-auto-fits) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) 24.5 miles per gallon for a car with $98$ horsepower.
 >
 > Which sources of error make that number uncertain as an [estimate](estimation.llms.md#def-estimate) of the *average* `mpg` of all $98$-horsepower cars?
 
 > **NOTE:**
 >
-> *Solution 7*. In [Exercise 7](#exr-prediction-uncertainty), the average `mpg` at $98$ horsepower is $\phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, with $\phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0) = {[1, 98]}^{\top}$. Its [estimate](estimation.llms.md#def-estimate) $\phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0) \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is off only because $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ differs from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$: the reducible error of the [error decomposition](https://morrison-lab.github.io/lds/chapters/linear-regression.html#prp-error-decomposition).
+> *Solution 7*. In [Exercise 9](#exr-prediction-uncertainty), the average `mpg` at $98$ horsepower is $\phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, with $\phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0) = {[1, 98]}^{\top}$. Its [estimate](estimation.llms.md#def-estimate) $\phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0) \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is off only because $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ differs from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, so its only error is [estimation error](estimation.llms.md#def-estimation-error).
 
 > **NOTE:**
 >
-> **Exercise 8 (Two questions about a** $98$-horsepower car (part 2)) Continue from [Exercise 7](#exr-prediction-uncertainty).
+> **Exercise 10 (Two questions about a** $98$-horsepower car (part 2)) Continue from [Exercise 9](#exr-prediction-uncertainty).
 >
 > Which sources of error make the predicted `mpg` uncertain as a guess at the `mpg` of *one particular* $98$-horsepower car?
 
 > **NOTE:**
 >
-> *Solution 8*. One car’s `mpg` is $y_0 = \phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \varepsilon_0$. The guess has the same error from $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, plus the car’s own [noise](model-validation.llms.md#def-noise) $\varepsilon_0$, whose [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance).
+> *Solution 8*. One car’s `mpg` is $y_0 = \phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0) \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \varepsilon_0$. The guess has the same error from $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, plus the car’s own [noise](model-validation.llms.md#def-noise) $\varepsilon_0$, whose [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is the $\sigma^2$ of [Theorem 1](#thm-coef-covariance).
 
 > **NOTE:**
 >
-> **Exercise 9 (Two questions about a** $98$-horsepower car (part 3)) Continue from [Exercise 7](#exr-prediction-uncertainty).
+> **Exercise 11 (Two questions about a** $98$-horsepower car (part 3)) Continue from [Exercise 9](#exr-prediction-uncertainty).
 >
 > Should we be less sure about the average `mpg` of all $98$-horsepower cars, or about the `mpg` of one particular car?
 
@@ -984,61 +1332,68 @@ The next example, [Example 12](#exm-partial-f-test), uses the [partial](r-squar
 >
 > *Solution 9*. We should be less sure about the single car, because its [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) adds the [noise](model-validation.llms.md#def-noise) $\varepsilon_0$ to the error in $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 90.
 
-## 4.2 The variance of a prediction
+## 5.2 The variance of a prediction
 
 > **NOTE:**
 >
-> **Exercise 10 (The variance of a prediction)** Under the assumptions of [Theorem 1](#thm-coef-covariance), let $\phi_0 = \phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0)$ be the feature vector of a new input, let $\hat{y}_0 = \phi_0 \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, and let $y_0 = \phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \varepsilon_0$, where $\varepsilon_0$ has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ and is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [training](model-validation.llms.md#def-fitting-procedure) [noise](model-validation.llms.md#def-noise) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$.
+> **Exercise 12 (The variance of a prediction)** Under the assumptions of [Theorem 1](#thm-coef-covariance), let $\phi_0 = \phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0)$ be the feature vector of a new input, let $\hat{y}_0 = \phi_0 \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, and let $y_0 = \phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \varepsilon_0$, where $\varepsilon_0$ has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ and is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [training](model-validation.llms.md#def-fitting-procedure) [noise](model-validation.llms.md#def-noise) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$.
 >
 > Find the variance ${\operatorname{Var}\mathopen{}\left(\hat{y}_0\right)\mathclose{}}$ of the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value).
 
 > **NOTE:**
 >
-> *Solution 10*. Here $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ is the new [input](https://morrison-lab.github.io/pds/expectation.html#def-input) of [Exercise 10](#exr-prediction-variance), $\phi_0$ is its [feature vector](model-validation.llms.md#def-feature), $\varepsilon_0$ is the [noise](model-validation.llms.md#def-noise) in the new [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $Y_0$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$, and $\sigma^2$ is the noise [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of [Theorem 1](#thm-coef-covariance).
+> *Solution 10*. Here $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ is the new [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) of [Exercise 12](#exr-prediction-variance), $\phi_0$ is its [feature vector](model-validation.llms.md#def-feature), $\varepsilon_0$ is the [noise](model-validation.llms.md#def-noise) in the new [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $Y_0$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$, and $\sigma^2$ is the noise [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of [Theorem 1](#thm-coef-covariance).
 >
-> $\hat{Y}_0 = \phi_0 \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is a [linear combination](https://morrison-lab.github.io/mds/linear-algebra-vectors.html#def-linear-combination) of the entries of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ with fixed [weights](https://morrison-lab.github.io/lds/chapters/first-model.html#def-parameter) $\phi_0$, and [Theorem 1](#thm-coef-covariance) gives its covariance, so
+> $\hat{Y}_0 = \phi_0 \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the entries of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ with the fixed weights $\phi_0$, and [Theorem 1](#thm-coef-covariance) gives its covariance, so
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(\hat{Y}_0\right)\mathclose{}}
 > &= {\phi_0}^{\top} \, {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}} \, \phi_0
 > && \text{(variance of a fixed linear combination)} \\
-> &= {\phi_0}^{\top} \, \sigma^2 ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \, \phi_0
+> &= {\phi_0}^{\top} \, \sigma^2({\mathbf{D}}^{\top} \mathbf{D})^{-1} \, \phi_0
 > && \text{(covariance of } \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\text{)} \\
-> &= \sigma^2 \, {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0
-> && \text{(move the noise variance } \sigma^2 \text{ out)} \\
-> &= \sigma^2 h_{0}
+> &= \sigma^2\, {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0
+> && \text{(move the noise variance } \sigma^2\text{ out)} \\
+> &= \sigma^2h_{0}
 > && \text{(let } h_{0} \text{ be the leverage of the new input, } {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0 \text{)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{25}$$
 
 > **NOTE:**
 >
-> **Exercise 11 (The variance of a prediction (part 2))** Continue from [Exercise 10](#exr-prediction-variance).
+> **Exercise 13 (The variance of a prediction (part 2))** Continue from [Exercise 12](#exr-prediction-variance).
 >
 > Find the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(y_0 - \hat{y}_0\right)\mathclose{}}$ of the difference between the new [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) and its [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value).
 
 > **NOTE:**
 >
-> *Solution 11*. $Y_0 - \hat{Y}_0 = \phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \varepsilon_0 - \hat{Y}_0$, and $\phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is a [constant](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-constant-function). The new [noise](model-validation.llms.md#def-noise) $\varepsilon_0$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, which depends only on the [training](model-validation.llms.md#def-fitting-procedure) noise, so
+> *Solution 11*. Subtract the predicted value from the model for the new car’s [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome):
+>
+> $$Y_0 - \hat{Y}_0 = \phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \varepsilon_0 - \hat{Y}_0 \tag{26}$$
+>
+> The mean $\phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is a [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function). The new [noise](model-validation.llms.md#def-noise) $\varepsilon_0$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, which depends only on the [training](model-validation.llms.md#def-fitting-procedure) noise, so
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(Y_0 - \hat{Y}_0\right)\mathclose{}}
+> &= {\operatorname{Var}\mathopen{}\left(\varepsilon_0 - \hat{Y}_0\right)\mathclose{}}
+> && \text{(a constant adds no variance)} \\
 > &= {\operatorname{Var}\mathopen{}\left(\varepsilon_0\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(\hat{Y}_0\right)\mathclose{}}
-> && \text{(constants add no variance; independent terms)} \\
-> &= \sigma^2 + \sigma^2 h_{0}
+> && \text{(independent terms)} \\
+> &= \sigma^2+ \sigma^2h_{0}
 > && \text{(variance of the prediction)} \\
-> &= \sigma^2 \mathopen{}\left(1 + h_{0}\right)\mathclose{}
-> && \text{(factor out } \sigma^2 \text{)}
+> &= \sigma^2\mathopen{}\left(1 + h_{0}\right)\mathclose{}
+> && \text{(factor out } \sigma^2\text{)}
 > \end{aligned}
-> \tag{15}$$
+> \tag{27}$$
 >
-> The second step uses the [variance of the prediction](#sol-prediction-variance). The extra $1$ is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of [Solution 8](#sol-prediction-uncertainty-part2).
+> The third step uses the [variance of the prediction](#sol-prediction-variance). The extra $1$ comes from the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ of the new car’s own noise $\varepsilon_0$, the second source of error in [Solution 8](#sol-prediction-uncertainty-part2).
 
 > **NOTE:**
 >
-> **Theorem 6 (The variance of a least squares prediction at a new input** $\phi_0$ is the noise variance times ${\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0$) Under the assumptions of [Theorem 1](#thm-coef-covariance), let $\phi_0 = \phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0)$ be the [feature vector](model-validation.llms.md#def-feature) of a new [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input), and let $\hat{y}_0 = \phi_0 \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. Then the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value)’s [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is
+> **Theorem 7 (The variance of a least squares prediction at a new input** $\phi_0$ is the noise variance times ${\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0$) Under the assumptions of [Theorem 1](#thm-coef-covariance), let $\phi_0 = \phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0)$ be the [feature vector](model-validation.llms.md#def-feature) of a new [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input), and let $\hat{y}_0 = \phi_0 \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$. Then the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value)’s [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is
 >
 > $${\operatorname{Var}\mathopen{}\left(\hat{y}_0\right)\mathclose{}} = \sigma^2\, {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0.
-> \tag{16}$$
+> \tag{28}$$
 
 > **NOTE:**
 >
@@ -1046,7 +1401,7 @@ The next example, [Example 12](#exm-partial-f-test), uses the [partial](r-squar
 
 > **NOTE:**
 >
-> **Example 13 (The variance of a prediction at a new input)** Fit a line to the inputs $x = 1, 2, 3, 4, 5$ with noise variance $\sigma^2 = 4$, and predict at $x_0 = 3.5$, so $\phi_0 = {[1, 3.5]}^{\top}$.
+> **Example 16 (The variance of a prediction at a new input)** Fit a line to the inputs $x = 1, 2, 3, 4, 5$ with noise variance $\sigma^2 = 4$, and predict at $x_0 = 3.5$, so $\phi_0 = {[1, 3.5]}^{\top}$.
 >
 > Show code
 >
@@ -1061,7 +1416,7 @@ The next example, [Example 12](#exm-partial-f-test), uses the [partial](r-squar
 > #>          0.225          0.900
 > ```
 >
-> By [Theorem 6](#thm-prediction-variance), ${\operatorname{Var}\mathopen{}\left(\hat{y}_0\right)\mathclose{}} = 4 \times 0.225 = 0.9$. The variance is smallest at the center of the inputs, $x_0 = 3$, and grows as $x_0$ moves away from it.
+> By [Theorem 7](#thm-prediction-variance), ${\operatorname{Var}\mathopen{}\left(\hat{y}_0\right)\mathclose{}} = 4 \times 0.225 = 0.9$. The variance is smallest at the center of the inputs, $x_0 = 3$, and grows as $x_0$ moves away from it.
 >
 > Show code
 >
@@ -1086,24 +1441,24 @@ The next example, [Example 12](#exm-partial-f-test), uses the [partial](r-squar
 >
 > > **NOTE:**
 > >
-> > [![A U-shaped curve of the variance of the prediction against the new input from 0 to 6. The curve is lowest, at 0.8, where the new input is 3, and rises to 4.4 at 0 and at 6. A dot sits on the curve at 3.5, slightly above the minimum, and a dotted vertical line marks the input 3.](linear-regression-inference_files/figure-html/fig-prediction-variance-1.png)](linear-regression-inference_files/figure-html/fig-prediction-variance-1.png "Figure 4: The variance of the prediction as the new input moves, for the inputs 1 to 5 with noise variance 4. The dot marks the prediction at 3.5, and the dotted line marks the center of the inputs, 3.")
+> > [![A U-shaped curve of the variance of the prediction against the new input from 0 to 6. The curve is lowest, at 0.8, where the new input is 3, and rises to 4.4 at 0 and at 6. A dot sits on the curve at 3.5, slightly above the minimum, and a dotted vertical line marks the input 3.](linear-regression-inference_files/figure-html/fig-prediction-variance-1.png)](linear-regression-inference_files/figure-html/fig-prediction-variance-1.png "Figure 6: The variance of the prediction as the new input moves, for the inputs 1 to 5 with noise variance 4. The dot marks the prediction at 3.5, and the dotted line marks the center of the inputs, 3.")
 > >
-> > Figure 4: The variance of the prediction as the new input moves, for the inputs 1 to 5 with noise variance 4. The dot marks the prediction at 3.5, and the dotted line marks the center of the inputs, 3.
+> > Figure 6: The variance of the prediction as the new input moves, for the inputs 1 to 5 with noise variance 4. The dot marks the prediction at 3.5, and the dotted line marks the center of the inputs, 3.
 
 > **NOTE:**
 >
-> **Theorem 7 (The variance of a least squares prediction error at a new input is the noise variance plus the variance of the prediction)** In the setting of [Theorem 6](#thm-prediction-variance), let $y_0 = \phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \varepsilon_0$, where $\varepsilon_0$ has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ and is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [training](model-validation.llms.md#def-fitting-procedure) [noise](model-validation.llms.md#def-noise). Then
+> **Theorem 8 (The variance of a least squares prediction error at a new input is the noise variance plus the variance of the prediction)** In the setting of [Theorem 7](#thm-prediction-variance), let $y_0 = \phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \varepsilon_0$, where $\varepsilon_0$ has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ and is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [training](model-validation.llms.md#def-fitting-procedure) [noise](model-validation.llms.md#def-noise). Then
 >
 > $${\operatorname{Var}\mathopen{}\left(y_0 - \hat{y}_0\right)\mathclose{}} = \sigma^2\mathopen{}\left(1 + {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0\right)\mathclose{}.
-> \tag{17}$$
+> \tag{29}$$
 
 > **NOTE:**
 >
-> *Proof*. The mean $\phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ of $y_0$ is a [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function), so $y_0 - \hat{y}_0$ has the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) as $\varepsilon_0 - \hat{y}_0$. The [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) $\hat{y}_0$ depends only on the [training](model-validation.llms.md#def-fitting-procedure) [noise](model-validation.llms.md#def-noise), so it is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\varepsilon_0$, and the [variance of their difference](https://morrison-lab.github.io/pds/variance-covariance.html#cor-var-lincom2) is ${\operatorname{Var}\mathopen{}\left(\varepsilon_0\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(\hat{y}_0\right)\mathclose{}}$. The first term is $\sigma^2$, and the second is $\sigma^2\, {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0$ by [Theorem 6](#thm-prediction-variance). Factoring out $\sigma^2$ gives the result.
+> *Proof*. The mean $\phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ of $y_0$ is a [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function), so $y_0 - \hat{y}_0$ has the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) as $\varepsilon_0 - \hat{y}_0$. The [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) $\hat{y}_0$ depends only on the [training](model-validation.llms.md#def-fitting-procedure) [noise](model-validation.llms.md#def-noise), so it is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\varepsilon_0$, and the [variance of their difference](https://morrison-lab.github.io/pds/variance-covariance.html#cor-var-lincom2) is ${\operatorname{Var}\mathopen{}\left(\varepsilon_0\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(\hat{y}_0\right)\mathclose{}}$. The first term is $\sigma^2$, and the second is $\sigma^2\, {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0$ by [Theorem 7](#thm-prediction-variance). Factoring out $\sigma^2$ gives the result.
 
 > **NOTE:**
 >
-> **Example 14 (The variance of a prediction error)** Continue [Example 13](#exm-prediction-variance), with $\sigma^2= 4$ and $\phi_0 = {[1, 3.5]}^{\top}$ for the [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $1, \dots, 5$.
+> **Example 17 (The variance of a prediction error)** Continue [Example 16](#exm-prediction-variance), with $\sigma^2= 4$ and $\phi_0 = {[1, 3.5]}^{\top}$ for the [inputs](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $1, \dots, 5$.
 >
 > Show code
 >
@@ -1118,7 +1473,7 @@ The next example, [Example 12](#exm-partial-f-test), uses the [partial](r-squar
 > #>            0.9            4.9
 > ```
 >
-> By [Theorem 7](#thm-prediction-error-variance), ${\operatorname{Var}\mathopen{}\left(y_0 - \hat{y}_0\right)\mathclose{}} = 4 \times (1 + 0.225) = 4.9$. Of that [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), $4$ comes from the new [response’s](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) own [noise](model-validation.llms.md#def-noise), which no amount of [training](model-validation.llms.md#def-fitting-procedure) [data](model-validation.llms.md#def-data-set) removes.
+> By [Theorem 8](#thm-prediction-error-variance), ${\operatorname{Var}\mathopen{}\left(y_0 - \hat{y}_0\right)\mathclose{}} = 4 \times (1 + 0.225) = 4.9$. Of that [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), $4$ comes from the new [response’s](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) own [noise](model-validation.llms.md#def-noise), which no amount of [training](model-validation.llms.md#def-fitting-procedure) [data](model-validation.llms.md#def-data-set) removes.
 >
 > Show code
 >
@@ -1151,26 +1506,26 @@ The next example, [Example 12](#exm-partial-f-test), uses the [partial](r-squar
 >
 > > **NOTE:**
 > >
-> > [![Two U-shaped curves against the new input from 0 to 6. The solid curve, the variance of the prediction, is lowest at 0.8 where the new input is 3. The dashed curve, the variance of the prediction error, has the same shape shifted up by 4, so it is lowest at 4.8. The vertical gap between them is 4 at every input.](linear-regression-inference_files/figure-html/fig-prediction-error-variance-1.png)](linear-regression-inference_files/figure-html/fig-prediction-error-variance-1.png "Figure 5: The variance of the prediction (solid) and of the prediction error (dashed) as the new input moves, for the inputs 1 to 5 with noise variance 4. The gap between the curves is always 4, the new response’s own noise.")
+> > [![Two U-shaped curves against the new input from 0 to 6. The solid curve, the variance of the prediction, is lowest at 0.8 where the new input is 3. The dashed curve, the variance of the prediction error, has the same shape shifted up by 4, so it is lowest at 4.8. The vertical gap between them is 4 at every input.](linear-regression-inference_files/figure-html/fig-prediction-error-variance-1.png)](linear-regression-inference_files/figure-html/fig-prediction-error-variance-1.png "Figure 7: The variance of the prediction (solid) and of the prediction error (dashed) as the new input moves, for the inputs 1 to 5 with noise variance 4. The gap between the curves is always 4, the new response’s own noise.")
 > >
-> > Figure 5: The variance of the prediction (solid) and of the prediction error (dashed) as the new input moves, for the inputs 1 to 5 with noise variance 4. The gap between the curves is always 4, the new response’s own noise.
+> > Figure 7: The variance of the prediction (solid) and of the prediction error (dashed) as the new input moves, for the inputs 1 to 5 with noise variance 4. The gap between the curves is always 4, the new response’s own noise.
 
-## 4.3 Intervals for the mean response and for a new response
+## 5.3 Intervals for the mean response and for a new response
 
 > **NOTE:**
 >
-> **Definition 6 (Confidence interval for the mean response)** Let $\phi_0 = \phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0)$ be the [feature vector](model-validation.llms.md#def-feature) of a new [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$, and let $\hat{y}_0 = \phi_0 \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ be its [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value). Let $\hat{\sigma}$ be the [residual standard error](https://morrison-lab.github.io/lds/chapters/linear-regression-error.html#def-residual-standard-error), and let $h_{0} = {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0$. Let ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ be the [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) in [Definition 3](#def-coef-ci). The $95\%$ **[confidence interval](inference.llms.md#def-confidence-interval) for the mean [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome)** $\phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is
+> **Definition 7 (Confidence interval for the mean response)** Let $\phi_0 = \phi(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0)$ be the [feature vector](model-validation.llms.md#def-feature) of a new [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$, and let $\hat{y}_0 = \phi_0 \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ be its [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value). Let $\hat{\sigma}$ be the [residual standard error](#def-residual-standard-error), and let $h_{0} = {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0$. Let ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ be the [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) in [Definition 4](#def-coef-ci). The $95\%$ **[confidence interval](inference.llms.md#def-confidence-interval) for the mean [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome)** $\phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is
 >
 > $$I_{\text{conf}} \stackrel{\text{def}}{=}\mathopen{}\left[\hat{y}_0 - {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, \hat{\sigma}\sqrt{h_{0}}, \hat{y}_0 + {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, \hat{\sigma}\sqrt{h_{0}}\right]\mathclose{}.
-> \tag{18}$$
+> \tag{30}$$
 >
 > Source: [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 90.
 
 > **NOTE:**
 >
-> **Example 15 (Average fuel economy at** $98$ horsepower)  
+> **Example 18 (Average fuel economy at** $98$ horsepower)  
 >
-> For the [one-feature fit](#sec-auto-fits) and $\phi_0 = {[1, 98]}^{\top}$, compute the confidence interval of [Definition 6](#def-mean-confidence-interval), and compare it with R’s `predict(..., interval = "confidence")`:
+> For the [one-feature fit](#sec-auto-fits) and $\phi_0 = {[1, 98]}^{\top}$, compute the confidence interval of [Definition 7](#def-mean-confidence-interval), and compare it with R’s `predict(..., interval = "confidence")`:
 >
 > ## Python
 >
@@ -1197,29 +1552,29 @@ The next example, [Example 12](#exm-partial-f-test), uses the [partial](r-squar
 
 > **NOTE:**
 >
-> **Theorem 8 (The confidence interval contains the mean response with probability** $0.95$)  
+> **Theorem 9 (The confidence interval contains the mean response with probability** $0.95$)  
 >
-> Under the assumptions of [Theorem 2](#thm-coef-t-distribution), the [confidence interval](#def-mean-confidence-interval) for the mean [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.95$ of containing it:
+> Under the assumptions of [Theorem 3](#thm-coef-t-distribution), the [confidence interval](#def-mean-confidence-interval) for the mean [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.95$ of containing it:
 >
 > $${\mathbb{P}\mathopen{}\left(\phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \in I_{\text{conf}}\right)\mathclose{}} = 0.95
-> \tag{19}$$
+> \tag{31}$$
 >
 > Source: [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 90, which states the result without a proof.
 
 > **NOTE:**
 >
-> **Definition 7 (Prediction interval for a new response of a linear regression)**  
+> **Definition 8 (Prediction interval for a new response of a linear regression)**  
 >
-> With the notation of [Definition 6](#def-mean-confidence-interval), the $95\%$ **[prediction interval](prediction-intervals.llms.md#def-prediction-interval)** for a single new [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y_0$ at the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ is
+> With the notation of [Definition 7](#def-mean-confidence-interval), the $95\%$ **[prediction interval](prediction-intervals.llms.md#def-prediction-interval)** for a single new [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y_0$ at the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ is
 >
 > $$I_{\text{pred}} \stackrel{\text{def}}{=}\mathopen{}\left[\hat{y}_0 - {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, \hat{\sigma}\sqrt{1 + h_{0}}, \hat{y}_0 + {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, \hat{\sigma}\sqrt{1 + h_{0}}\right]\mathclose{}.
-> \tag{20}$$
+> \tag{32}$$
 >
-> Source: [\[4\]](#ref-wikipedia_prediction_interval).
+> Source: [\[5\]](#ref-wikipedia_prediction_interval).
 
 > **NOTE:**
 >
-> **Example 16 (One car at** $98$ horsepower) Compute the prediction interval of [Definition 7](#def-regression-prediction-interval) at $98$ horsepower, compare it with R’s `predict(..., interval = "prediction")`, and draw both intervals across the range of horsepower:
+> **Example 19 (One car at** $98$ horsepower) Compute the prediction interval of [Definition 8](#def-regression-prediction-interval) at $98$ horsepower, compare it with R’s `predict(..., interval = "prediction")`, and draw both intervals across the range of horsepower:
 >
 > ## Python
 >
@@ -1240,7 +1595,7 @@ The next example, [Example 12](#exm-partial-f-test), uses the [partial](r-squar
 > #> 1 24.4671 14.8094 34.1248
 > ```
 >
-> [Figure 6](#fig-prediction-bands) draws the [confidence interval](inference.llms.md#def-confidence-interval) and the [prediction interval](#def-regression-prediction-interval) at every horsepower from the smallest to the largest in the data:
+> [Figure 8](#fig-prediction-bands) draws the [confidence interval](inference.llms.md#def-confidence-interval) and the [prediction interval](#def-regression-prediction-interval) at every horsepower from the smallest to the largest in the data:
 >
 > > **NOTE:**
 > >
@@ -1327,30 +1682,30 @@ The next example, [Example 12](#exm-partial-f-test), uses the [partial](r-squar
 > >
 > > ## Python
 > >
-> > [![Scatter plot of miles per gallon against horsepower for 392 cars with a downward fitted line. A narrow shaded band hugs the line; it is the confidence band. Two dashed curves sit about 10 miles per gallon above and below the line; they form the prediction band, and most of the points fall between them.](linear-regression-inference_files/figure-html/unnamed-chunk-28-1.png)](linear-regression-inference_files/figure-html/unnamed-chunk-28-1.png "Figure 6: Fuel economy against horsepower for the Auto data, with the least squares line, its 95% confidence band for the mean response, and its 95% prediction band.")
+> > [![Scatter plot of miles per gallon against horsepower for 392 cars with a downward fitted line. A narrow shaded band hugs the line; it is the confidence band. Two dashed curves sit about 10 miles per gallon above and below the line; they form the prediction band, and most of the points fall between them.](linear-regression-inference_files/figure-html/unnamed-chunk-34-1.png)](linear-regression-inference_files/figure-html/unnamed-chunk-34-1.png "Figure 8: Fuel economy against horsepower for the Auto data, with the least squares line, its 95% confidence band for the mean response, and its 95% prediction band.")
 > >
 > > ## R
 > >
-> > [![Scatter plot of miles per gallon against horsepower for 392 cars, drawn in R with ggplot2, with a downward fitted line, a narrow shaded confidence band around it, and wider dashed prediction-band curves that contain most of the points. ](linear-regression-inference_files/figure-html/unnamed-chunk-29-3.png)](linear-regression-inference_files/figure-html/unnamed-chunk-29-3.png "Figure 6: Fuel economy against horsepower for the Auto data, with the least squares line, its 95% confidence band for the mean response, and its 95% prediction band.")
+> > [![Scatter plot of miles per gallon against horsepower for 392 cars, drawn in R with ggplot2, with a downward fitted line, a narrow shaded confidence band around it, and wider dashed prediction-band curves that contain most of the points. ](linear-regression-inference_files/figure-html/unnamed-chunk-35-3.png)](linear-regression-inference_files/figure-html/unnamed-chunk-35-3.png "Figure 8: Fuel economy against horsepower for the Auto data, with the least squares line, its 95% confidence band for the mean response, and its 95% prediction band.")
 > >
-> > Figure 6: Fuel economy against horsepower for the Auto data, with the [least squares](correlation-regression.llms.md#def-ols) line, its 95% [confidence](inference.llms.md#def-confidence-interval) band for the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome), and its 95% [prediction](#def-regression-prediction-interval) band.
+> > Figure 8: Fuel economy against horsepower for the Auto data, with the [least squares](correlation-regression.llms.md#def-ols) line, its 95% [confidence](inference.llms.md#def-confidence-interval) band for the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome), and its 95% [prediction](#def-regression-prediction-interval) band.
 >
-> The prediction interval at $98$ horsepower runs from 14.8 to 34.1 miles per gallon, about 20 times as wide as the confidence interval of [Example 15](#exm-mean-confidence-interval). The number of cars controls the width of the confidence band, which would shrink toward the line with more data. The [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) band would not shrink below about $\pm 2 \hat{\sigma}$, because no amount of data removes a new car’s own noise.
+> The prediction interval at $98$ horsepower runs from 14.8 to 34.1 miles per gallon, about 20 times as wide as the confidence interval of [Example 18](#exm-mean-confidence-interval). The number of cars controls the width of the confidence band, which would shrink toward the line with more data. The [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) band would not shrink below about $\pm 2 \hat{\sigma}$, because no amount of data removes a new car’s own noise.
 
 > **NOTE:**
 >
-> **Theorem 9 (The prediction interval contains the new response with probability** $0.95$)  
+> **Theorem 10 (The prediction interval contains the new response with probability** $0.95$)  
 >
-> Under the assumptions of [Theorem 2](#thm-coef-t-distribution), let the new [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) be $y_0 = \phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \varepsilon_0$, where the [noise](model-validation.llms.md#def-noise) term $\varepsilon_0 \sim {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [training](model-validation.llms.md#def-fitting-procedure) noise. Then the [prediction interval](#def-regression-prediction-interval) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.95$ of containing $y_0$:
+> Under the assumptions of [Theorem 3](#thm-coef-t-distribution), let the new [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) be $y_0 = \phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \varepsilon_0$, where the [noise](model-validation.llms.md#def-noise) term $\varepsilon_0 \sim {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [training](model-validation.llms.md#def-fitting-procedure) noise. Then the [prediction interval](#def-regression-prediction-interval) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.95$ of containing $y_0$:
 >
 > $${\mathbb{P}\mathopen{}\left(y_0 \in I_{\text{pred}}\right)\mathclose{}} = 0.95
-> \tag{21}$$
+> \tag{33}$$
 >
-> Source: [\[4\]](#ref-wikipedia_prediction_interval), which states the result without a proof.
+> Source: [\[5\]](#ref-wikipedia_prediction_interval), which states the result without a proof.
 
 > **NOTE:**
 >
-> **Theorem 10 (The prediction interval is wider than the confidence interval)** At the same input $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ and the same level, the prediction interval of [Definition 7](#def-regression-prediction-interval) is wider than the confidence interval for the mean response of [Definition 6](#def-mean-confidence-interval). With $h_{0} = {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0$, the width $w_{\text{pred}}$ of the prediction interval and the width $w_{\text{conf}}$ of the [confidence interval](inference.llms.md#def-confidence-interval) have the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio)
+> **Theorem 11 (The prediction interval is wider than the confidence interval)** At the same input $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ and the same level, the prediction interval of [Definition 8](#def-regression-prediction-interval) is wider than the confidence interval for the mean response of [Definition 7](#def-mean-confidence-interval). With $h_{0} = {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0$, the width $w_{\text{pred}}$ of the prediction interval and the width $w_{\text{conf}}$ of the [confidence interval](inference.llms.md#def-confidence-interval) have the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio)
 >
 > $$\frac{w_{\text{pred}}}{w_{\text{conf}}} = \sqrt{\frac{1 + h_{0}}{h_{0}}} > 1$$
 >
@@ -1358,18 +1713,18 @@ The next example, [Example 12](#exm-partial-f-test), uses the [partial](r-squar
 
 > **NOTE:**
 >
-> *Proof*. Both [intervals](inference.llms.md#def-confidence-interval) have the center $\hat{y}_0$, and both use $\hat{\sigma}$ and the [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ in [Definition 3](#def-coef-ci). Their [half-width](inference.llms.md#def-margin-error)s are
+> *Proof*. Both [intervals](inference.llms.md#def-confidence-interval) have the center $\hat{y}_0$, and both use $\hat{\sigma}$ and the [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ in [Definition 4](#def-coef-ci). Their [half-width](inference.llms.md#def-margin-error)s are
 >
 > $${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, \hat{\sigma}\sqrt{h_{0}}
 > \quad \text{and} \quad
 > {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, \hat{\sigma}\sqrt{1 + h_{0}}.
-> \tag{22}$$
+> \tag{34}$$
 >
 > Because $1 + h_{0} > h_{0}$, the second is larger. The ratio of the two is $\sqrt{(1 + h_{0}) / h_{0}}$. The extra $1$ is the variance of the new response’s own noise.
 
 > **NOTE:**
 >
-> **Example 17 (Both intervals at every car)** For each car of the `Auto` data, take its own horsepower as $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$. Compute the width of the confidence interval for the mean response and of the prediction interval, and check that the prediction interval is wider at every car, with the width ratio of [Theorem 10](#thm-prediction-interval-wider):
+> **Example 20 (Both intervals at every car)** For each car of the `Auto` data, take its own horsepower as $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$. Compute the width of the confidence interval for the mean response and of the prediction interval, and check that the prediction interval is wider at every car, with the width ratio of [Theorem 11](#thm-prediction-interval-wider):
 >
 > ## Python
 >
@@ -1412,7 +1767,7 @@ The next example, [Example 12](#exm-partial-f-test), uses the [partial](r-squar
 >   )
 > ```
 >
-> The prediction interval is wider than the confidence interval at 392 of the 392 cars. The ratio of widths runs from 5.9 to 19.8. It is smallest where $h_{0}$ is largest, at the largest horsepower, where the [fitted](model-validation.llms.md#def-fitted-model) line is least certain ([Figure 7](#fig-interval-width-ratio)). Even there, the new car’s own noise makes the prediction interval wider.
+> The prediction interval is wider than the confidence interval at 392 of the 392 cars. The ratio of widths runs from 5.9 to 19.8. It is smallest where $h_{0}$ is largest, at the largest horsepower, where the [fitted](model-validation.llms.md#def-fitted-model) line is least certain ([Figure 9](#fig-interval-width-ratio)). Even there, the new car’s own noise makes the prediction interval wider.
 >
 > Show code
 >
@@ -1428,19 +1783,20 @@ The next example, [Example 12](#exm-partial-f-test), uses the [partial](r-squar
 >
 > > **NOTE:**
 > >
-> > [![Points of the width ratio against horsepower. The ratio peaks at the mean horsepower and falls on both sides. It is smallest at the largest horsepower.](linear-regression-inference_files/figure-html/fig-interval-width-ratio-1.png)](linear-regression-inference_files/figure-html/fig-interval-width-ratio-1.png "Figure 7: The width of the prediction interval divided by the width of the confidence interval, for each car. The vertical line marks the mean horsepower.")
+> > [![Points of the width ratio against horsepower. The ratio peaks at the mean horsepower and falls on both sides. It is smallest at the largest horsepower.](linear-regression-inference_files/figure-html/fig-interval-width-ratio-1.png)](linear-regression-inference_files/figure-html/fig-interval-width-ratio-1.png "Figure 9: The width of the prediction interval divided by the width of the confidence interval, for each car. The vertical line marks the mean horsepower.")
 > >
-> > Figure 7: The width of the prediction interval divided by the width of the confidence interval, for each car. The vertical line marks the mean horsepower.
+> > Figure 9: The width of the prediction interval divided by the width of the confidence interval, for each car. The vertical line marks the mean horsepower.
 
 # Definitions on this page
 
-- [Definition 1 (Standard error of a coefficient)](#def-standard-error)
-- [Definition 2 (Estimated standard error)](#def-estimated-standard-error)
-- [Definition 3 (Confidence interval for a coefficient)](#def-coef-ci)
-- [Definition 4 (The](#def-coef-t-test) $t$-test for a coefficient)
-- [Definition 5 (The](#def-f-statistic) $F$-test that any feature is useful)
-- [Definition 6 (Confidence interval for the mean response)](#def-mean-confidence-interval)
-- [Definition 7 (Prediction interval for a new response of a linear regression)](#def-regression-prediction-interval)
+- [Definition 1 (Residual standard error, standard error of the regression)](#def-residual-standard-error)
+- [Definition 2 (Standard error of a coefficient)](#def-standard-error)
+- [Definition 3 (Estimated standard error)](#def-estimated-standard-error)
+- [Definition 4 (Confidence interval for a coefficient)](#def-coef-ci)
+- [Definition 5 (The](#def-coef-t-test) $t$-test for a coefficient)
+- [Definition 6 (The](#def-f-statistic) $F$-test that any feature is useful)
+- [Definition 7 (Confidence interval for the mean response)](#def-mean-confidence-interval)
+- [Definition 8 (Prediction interval for a new response of a linear regression)](#def-regression-prediction-interval)
 
 Back to top
 
@@ -1452,12 +1808,16 @@ G. James, D. Witten, T. Hastie, R. Tibshirani, and J. Taylor, *An introduction t
 
 \[2\]
 
-G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
+R. Quinlan, “Auto MPG.” UCI Machine Learning Repository, 1993. doi: [10.24432/C5859H](https://doi.org/10.24432/C5859H).
 
 \[3\]
 
-Wikipedia contributors, “Standard error — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Standard_error>
+G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
 
 \[4\]
+
+Wikipedia contributors, “Standard error — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Standard_error>
+
+\[5\]
 
 Wikipedia contributors, “Prediction interval — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prediction_interval>
