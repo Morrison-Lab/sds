@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 06:45:13 (PST)
+Last modified: 2026-12-26 08:25:39 (PST)
 
 Many of the distributions in this course, such as the [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) and [Normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) distributions, share one algebraic form for their [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) or [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf). Distributions with that form are called an [exponential family](#def-exponential-family), and they share properties that make estimation easier. This page defines the form and its [natural parameter](#def-natural-parameter), and checks the form for the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) on data.
 
@@ -842,7 +842,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 > $$\begin{aligned}
 > \eta
 > &= 1 + 2 \cdot 2 + 3 \cdot 4 + 0.5 \cdot 2 \cdot 4
-> && \text{(substitute into @eq-interaction-term)}\\
+> && \text{(substitute into }\href{#eq-interaction-term}{\text{Equation~7}}\text{)}\\
 > &= 1 + 4 + 12 + 4
 > && \text{(multiply)}\\
 > &= 21
@@ -871,7 +871,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 > $$\begin{aligned}
 > \eta
 > &= 1 + 2 \cdot 3 + 3 \cdot 4 + 0.5 \cdot 3 \cdot 4
-> && \text{(substitute into @eq-interaction-term)}\\
+> && \text{(substitute into }\href{#eq-interaction-term}{\text{Equation~7}}\text{)}\\
 > &= 1 + 6 + 12 + 6
 > && \text{(multiply)}\\
 > &= 25

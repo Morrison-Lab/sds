@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 06:45:13 (PST)
+Last modified: 2026-12-26 08:25:39 (PST)
 
 # 1 Overview of maximum likelihood estimation
 
@@ -810,7 +810,7 @@ The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.o
 > *Solution 15*. $$\begin{aligned}
 > \frac{\partial^2}{\partial \theta^2} {{D_{\mathrm{KL}}}\mathopen{}\left(\theta_0 \,\Vert\, \theta\right)\mathclose{}}
 > &= \frac{\partial}{\partial \theta} \mathopen{}\left(-\mathbb{E}_{\theta_0}\mathopen{}\left[\ell'(\theta)\right]\mathclose{}\right)\mathclose{}
-> && \text{(@sol-kl-slope)}\\
+> && \text{(}\href{#sol-kl-slope}{\text{Solution~14}}\text{)}\\
 > &= -\mathbb{E}_{\theta_0}\mathopen{}\left[\frac{\partial}{\partial \theta} \ell'(\theta)\right]\mathclose{}
 > && \text{(exchange derivative and expectation)}\\
 > &= -\mathbb{E}_{\theta_0}\mathopen{}\left[\ell''(\theta)\right]\mathclose{}

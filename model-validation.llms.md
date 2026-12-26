@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 06:45:13 (PST)
+Last modified: 2026-12-26 08:25:39 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -971,7 +971,7 @@ Last modified: 2026-12-26 06:45:13 (PST)
 >
 > $$\begin{aligned}
 > {\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}
-> &= {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}} && \text{(@thm-prediction-bias-average-fit)} \\
+> &= {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}} && \text{(}\href{#thm-prediction-bias-average-fit}{\text{Theorem~3}}\text{)} \\
 > &= 11 - 10 \\
 > &= 1.
 > \end{aligned}$$
@@ -1378,7 +1378,7 @@ Last modified: 2026-12-26 06:45:13 (PST)
 > &= {\mathopen{}\left({{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}^{2}
 > && \text{(a number and its negative have the same square)} \\
 > &= {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}\right)\mathclose{}}^{2}
-> && \text{(} {\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}} = {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}} \text{, @thm-prediction-bias-average-fit)}
+> && \text{(} {\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}} = {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}} \text{, }\href{#thm-prediction-bias-average-fit}{\text{Theorem~3}}\text{)}
 > \end{aligned}$$
 >
 > The cross term vanishes, and this time not by independence but because the expected prediction is the expectation of the prediction. The first factor is a constant, so it comes out of the expectation:

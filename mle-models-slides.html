@@ -9,8 +9,8 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="site_libs/quarto-contrib/qwx-a11y-0.6.0/a11y.js"></script>
-<link href="site_libs/quarto-contrib/qwx-a11y-0.6.0/a11y.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/qwx-a11y-0.9.0/a11y.js"></script>
+<link href="site_libs/quarto-contrib/qwx-a11y-0.9.0/a11y.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Statistics for Data Science – Maximum Likelihood for Bernoulli and Gaussian Models</title>
@@ -290,7 +290,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-26 06:45:13 (PST)</p>
+  <p class="date">Last modified: 2026-12-26 08:25:39 (PST)</p>
 </section><section class="slide level2"><!-- check-heading-siblings: allow: the Bernoulli section moved here unchanged from intro-MLEs (#743); grouping its subheadings is #744 --></section><section id="sec-bernoulli-mle" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Maximum likelihood for a Bernoulli model without covariates</h2>
 </section><section class="slide level2"><style>
@@ -801,11 +801,11 @@ text-align: center;
 \end{aligned}
 \]</span></span></p>
 <p>so by <a href="#/lem-bernoulli-precision-deriv" class="quarto-xref">Lemma&nbsp;1</a>,</p>
-<p><span id="eqn-38d28bda" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eqn-6f8e05a7" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial \pi} \kappa
 &amp;= -{\mathopen{}\left(\kappa\right)\mathclose{}}^{2} \mathopen{}\left(1 - 2 \pi\right)\mathclose{}
-&amp;&amp; \text{(@lem-bernoulli-precision-deriv)}\\
+&amp;&amp; \text{(}\href{#lem-bernoulli-precision-deriv}{\text{Lemma~1}}\text{)}\\
 &amp;= -{\mathopen{}\left(\mathopen{}\left(\frac{16}{3}\right)\mathclose{}\right)\mathclose{}}^{2} \mathopen{}\left(1 - \frac{1}{2}\right)\mathclose{}
 &amp;&amp; \text{(substitute $\kappa= 16/3$ and $\pi= 1/4$)}\\
 &amp;= -\frac{256}{9} \cdot \frac{1}{2}

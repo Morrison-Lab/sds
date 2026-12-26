@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 06:45:13 (PST)
+Last modified: 2026-12-26 08:25:39 (PST)
 
 # 1 Maximum likelihood for a Bernoulli model without covariates
 
@@ -554,7 +554,7 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 > $$\begin{aligned}
 > \frac{\partial}{\partial \pi} \kappa
 > &= -{\mathopen{}\left(\kappa\right)\mathclose{}}^{2} \mathopen{}\left(1 - 2 \pi\right)\mathclose{}
-> && \text{(@lem-bernoulli-precision-deriv)}\\
+> && \text{(}\href{#lem-bernoulli-precision-deriv}{\text{Lemma~1}}\text{)}\\
 > &= -{\mathopen{}\left(\mathopen{}\left(\frac{16}{3}\right)\mathclose{}\right)\mathclose{}}^{2} \mathopen{}\left(1 - \frac{1}{2}\right)\mathclose{}
 > && \text{(substitute $\kappa= 16/3$ and $\pi= 1/4$)}\\
 > &= -\frac{256}{9} \cdot \frac{1}{2}

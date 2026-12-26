@@ -9,8 +9,8 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="site_libs/quarto-contrib/qwx-a11y-0.6.0/a11y.js"></script>
-<link href="site_libs/quarto-contrib/qwx-a11y-0.6.0/a11y.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/qwx-a11y-0.9.0/a11y.js"></script>
+<link href="site_libs/quarto-contrib/qwx-a11y-0.9.0/a11y.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-26 06:45:13 (PST)</p>
+  <p class="date">Last modified: 2026-12-26 08:25:39 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -1252,10 +1252,10 @@ Figure&nbsp;1: The fitted lines of 100 of the 2000 training sets (grey), their p
           display:block!important;
       }</style></aside></section><section class="slide level2"><div id="exm-prediction-bias" class="theorem example">
 <p><span class="theorem-title"><strong>Example 30 (Computing the bias of a prediction)</strong></span> Suppose <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}} = 10\)</span>, and the <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value">predictions</a> <span class="math inline">\({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\)</span>, over repeated <a href="#/def-training-set">training sets</a>, average <span class="math inline">\(11\)</span>. Then</p>
-<p><span id="eqn-ec995cf3" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eqn-a7560ac5" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}
-&amp;= {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}} &amp;&amp; \text{(@thm-prediction-bias-average-fit)} \\
+&amp;= {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}} &amp;&amp; \text{(}\href{#thm-prediction-bias-average-fit}{\text{Theorem~3}}\text{)} \\
 &amp;= 11 - 10 \\
 &amp;= 1.
 \end{aligned}
@@ -1660,7 +1660,7 @@ Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}
 \]</span></span></p>
 <p>Take the expectation of each term in turn.</p>
 <p>The first term does not depend on <span class="math inline">\(\mathcal{T}\)</span>: <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}}\)</span> is a constant, and <span class="math inline">\({{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\)</span> has already been averaged over training sets. The expectation of a constant is that constant:</p>
-<p><span id="eqn-6959b764" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eqn-ec4aa3a3" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 &amp;= {\mathopen{}\left({\mu\mathopen{}\left(x\right)\mathclose{}} - {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}\right)\mathclose{}}^{2}
@@ -1668,7 +1668,7 @@ Y_{*}- {\hat{y}\mathopen{}\left(x\right)\mathclose{}}
 &amp;= {\mathopen{}\left({{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}^{2}
 &amp;&amp; \text{(a number and its negative have the same square)} \\
 &amp;= {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}}\right)\mathclose{}}^{2}
-&amp;&amp; \text{(} {\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}} = {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}} \text{, @thm-prediction-bias-average-fit)}
+&amp;&amp; \text{(} {\operatorname{Bias}\mathopen{}\left(\hat{y}\right)\mathclose{}} = {{\mathbb{E}_{\mathsf{T}}\mathopen{}\left[\hat{y}\right]\mathclose{}}}- {\mu\mathopen{}\left(x\right)\mathclose{}} \text{, }\href{#thm-prediction-bias-average-fit}{\text{Theorem~3}}\text{)}
 \end{aligned}
 \]</span></span></p>
 <p>The cross term vanishes, and this time not by independence but because the expected prediction is the expectation of the prediction. The first factor is a constant, so it comes out of the expectation:</p>
