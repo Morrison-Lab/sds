@@ -1,0 +1,8 @@
+:::{#exr-exponential-family-mle-unique}
+#### The number of maximum likelihood estimates of a natural parameter
+
+Consider the setting of @thm-exponential-family-mle.
+
+Show that $\natparam$ has no more than one [maximum likelihood estimate](#def-mle).
+
+:::

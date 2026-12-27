@@ -1,0 +1,9 @@
+:::{#exr-exponential-family-observed-information}
+#### The observed information about a natural parameter
+
+The [derivative](@mds:def-derivative) of the [score function](#def-score) of a [sample](#def-sample) from an [exponential family](#def-exponential-family),
+with respect to the [natural parameter](#def-natural-parameter) $\natparam$, is given by @lem-exponential-family-score-derivative.
+
+Find the [observed information](#def-oinf) $\oinff{\natparam}$ of the sample.
+
+:::

@@ -1,0 +1,20 @@
+:::{#sol-exponential-family-observed-information}
+
+With one parameter,
+the [Hessian](#def-hessian) of the [log-likelihood](#def-loglik) is the [derivative](@mds:def-derivative) of the [score function](#def-score),
+by the [theorem on the Hessian and the score](#thm-hessian-score).
+So the [observed information](#def-oinf) is:
+
+$$
+\begin{aligned}
+\oinff{\natparam}
+&= - \dif{\scoref{\natparam}}{\natparam}
+&& \text{(@def-oinf)}\\
+&= - \paren{- \nobs \, \Var{\statf{\Rvar}}}
+&& \text{(@lem-exponential-family-score-derivative)}\\
+&= \nobs \, \Var{\statf{\Rvar}}
+&& \text{(two negatives make a positive)}
+\end{aligned}
+$$ {#eq-exponential-family-observed-information-sol}
+
+:::

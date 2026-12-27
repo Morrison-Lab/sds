@@ -1,0 +1,54 @@
+:::{#sol-exponential-family-score}
+
+The [log-likelihood](#def-loglik) of [independent](@pds:def-indpt) [observations](#def-observation)
+is the [sum of their log-likelihoods](#thm-loglik-iid).
+We substitute @eq-exponential-family:
+
+$$
+\begin{aligned}
+\llikf{\natparam}
+&= \sumin \logf{\pdf\paren{\rvar_\iobs ; \natparam}}
+&& \text{(independence)}\\
+&= \sumin \logf{\basemeasuref{\rvar_\iobs} \, \expf{\natparam \, \statf{\rvar_\iobs} - \logpartitionf{\natparam}}}
+&& \text{(@eq-exponential-family)}\\
+&= \sumin \paren{\logf{\basemeasuref{\rvar_\iobs}} + \logf{\expf{\natparam \, \statf{\rvar_\iobs} - \logpartitionf{\natparam}}}}
+&& \text{(log of a product)}\\
+&= \sumin \paren{\logf{\basemeasuref{\rvar_\iobs}} + \natparam \, \statf{\rvar_\iobs} - \logpartitionf{\natparam}}
+&& \text{(log of an exponential)}
+\end{aligned}
+$$ {#eq-exponential-family-loglik-sol}
+
+We [differentiate](@mds:def-derivative) one summand with respect to $\natparam$:
+
+$$
+\begin{aligned}
+&\dif{}{\natparam} \paren{\logf{\basemeasuref{\rvar_\iobs}} + \natparam \, \statf{\rvar_\iobs} - \logpartitionf{\natparam}}
+&& \text{(one summand)}\\
+&= \dif{\logf{\basemeasuref{\rvar_\iobs}}}{\natparam} + \dif{\natparam \, \statf{\rvar_\iobs}}{\natparam} - \dif{\logpartitionf{\natparam}}{\natparam}
+&& \text{(derivative of a sum)}\\
+&= 0 + \dif{\natparam \, \statf{\rvar_\iobs}}{\natparam} - \dif{\logpartitionf{\natparam}}{\natparam}
+&& \text{(free of } \natparam \text{)}\\
+&= 0 + \statf{\rvar_\iobs} - \dif{\logpartitionf{\natparam}}{\natparam}
+&& \text{(derivative of a line)}\\
+&= \statf{\rvar_\iobs} - \dif{\logpartitionf{\natparam}}{\natparam}
+&& \text{(add 0)}
+\end{aligned}
+$$ {#eq-exponential-family-summand-sol}
+
+The [score function](#def-score) adds these terms:
+
+$$
+\begin{aligned}
+\scoref{\natparam}
+&= \dif{\llikf{\natparam}}{\natparam}
+&& \text{(@def-score)}\\
+&= \sumin \paren{\statf{\rvar_\iobs} - \dif{\logpartitionf{\natparam}}{\natparam}}
+&& \text{(derivative of a sum)}\\
+&= \sumin \statf{\rvar_\iobs} - \sumin \dif{\logpartitionf{\natparam}}{\natparam}
+&& \text{(sum of a difference)}\\
+&= \sumin \statf{\rvar_\iobs} - \nobs \, \dif{\logpartitionf{\natparam}}{\natparam}
+&& \text{(add } \nobs \text{ equal terms)}
+\end{aligned}
+$$ {#eq-exponential-family-score-sol}
+
+:::

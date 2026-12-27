@@ -1,0 +1,63 @@
+:::{#thm-exponential-family-mle}
+#### The maximum likelihood estimate makes the mean of the statistic equal its sample mean
+
+Let $\dsn{\Rvar}$ be [independent and identically distributed](@pds:def-iid),
+each with the [distribution](@pds:def-random-variable) of a [random variable](@pds:def-random-variable) $\Rvar$.
+Let that distribution be in an [exponential family](#def-exponential-family)
+with [natural parameter](#def-natural-parameter) $\natparam$,
+[statistic](#def-statistic) $\stat$,
+and log-partition function $\logpartition$.
+Let the set $\Paramspace$ of allowed values of $\natparam$ be an [open interval](@mcs:def-open-interval),
+and let the [variance](@pds:def-variance) $\Var{\statf{\Rvar}}$ of the statistic be positive at every allowed value.
+
+An allowed value $\est{\natparam}$ is a [maximum likelihood estimate](#def-mle) of $\natparam$
+[if and only if](@mcs:def-iff) the [mean](@pds:def-expectation) $\dif{\logpartitionf{\est{\natparam}}}{\natparam}$ of the statistic at that value
+equals the [sample mean](#def-sample-mean) of the statistic:
+
+$$
+\dif{\logpartitionf{\est{\natparam}}}{\natparam}
+= \frac{1}{\nobs} \sumin \statf{\rvar_\iobs}.
+$$ {#eq-exponential-family-mle}
+
+:::
+
+::: proof
+
+By @thm-exponential-family-score,
+the [score equation](#def-score-equation) $\scoref{\est{\natparam}} = 0$ can be rewritten one step at a time,
+and each step can be reversed:
+
+$$
+\begin{aligned}
+\sumin \statf{\rvar_\iobs} - \nobs \, \dif{\logpartitionf{\est{\natparam}}}{\natparam} &= 0
+&& \text{(@def-score-equation)}\\
+\sumin \statf{\rvar_\iobs} &= \nobs \, \dif{\logpartitionf{\est{\natparam}}}{\natparam}
+&& \text{(add to both sides)}\\
+\frac{1}{\nobs} \sumin \statf{\rvar_\iobs} &= \dif{\logpartitionf{\est{\natparam}}}{\natparam}
+&& \text{(divide both sides by } \nobs \text{)}
+\end{aligned}
+$$ {#eq-exponential-family-mle-proof}
+
+So $\est{\natparam}$ satisfies the equation in the statement [if and only if](@mcs:def-iff) the [score](#def-score) is zero there.
+
+**A [maximum likelihood estimate](#def-mle) has a score of zero.**
+The [log-likelihood](#def-loglik) has a [derivative](@mds:def-derivative), the score, at every allowed value.
+The set $\Paramspace$ is an [open interval](@mcs:def-open-interval),
+so the log-likelihood can have a [maximum](@mds:def-maximum) only at a [critical point](@vcods:def-critical-point),
+where the score is zero.
+
+**A value with a score of zero is a maximum likelihood estimate.**
+By @lem-exponential-family-score-derivative,
+the derivative of the score is $- \nobs \, \Var{\statf{\Rvar}}$,
+which is negative at every allowed value.
+So the score falls
+as $\natparam$ increases:
+if it is zero at $\est{\natparam}$,
+then it is positive at the allowed values less than $\est{\natparam}$,
+and negative at the allowed values greater than $\est{\natparam}$.
+The log-likelihood therefore rises up to $\est{\natparam}$ and falls after it,
+so it is greater at $\est{\natparam}$ than at every other allowed value.
+A value that maximizes the log-likelihood also maximizes the [likelihood](#def-lik),
+by the [theorem on using the log-likelihood](#thm-mle-use-log).
+
+:::

@@ -1,0 +1,8 @@
+:::{#exr-exponential-family-expected-information}
+#### The expected information about a natural parameter
+
+Consider the setting of @thm-exponential-family-observed-information.
+
+Find the [expected information](#def-einf) $\einff{\natparam}$ of the [sample](#def-sample).
+
+:::
