@@ -1,0 +1,44 @@
+:::{#lem-exponential-family-score-derivative}
+#### The derivative of the score is minus the sample size times the variance of the statistic
+
+Let $\dsn{\Rvar}$ be [independent and identically distributed](@pds:def-iid),
+each with the [distribution](@pds:def-random-variable) of a [random variable](@pds:def-random-variable) $\Rvar$.
+Let that distribution be in an [exponential family](#def-exponential-family)
+with [natural parameter](#def-natural-parameter) $\natparam$,
+[statistic](#def-statistic) $\stat$,
+and log-partition function $\logpartition$.
+Let the set $\Paramspace$ of allowed values of $\natparam$ be an [open interval](@mcs:def-open-interval).
+Then the [derivative](@mds:def-derivative) of the [score function](#def-score) $\scoref{\natparam}$ is
+minus the number of [observations](#def-observation), $\nobs$,
+times the [variance](@pds:def-variance) $\Var{\statf{\Rvar}}$ of the statistic:
+
+$$
+\dif{\scoref{\natparam}}{\natparam} = - \nobs \, \Var{\statf{\Rvar}}
+\quad \all \natparam \in \Paramspace.
+$$ {#eq-exponential-family-score-derivative}
+
+:::
+
+::: proof
+
+By @thm-exponential-family-score and @thm-log-partition-variance:
+
+$$
+\begin{aligned}
+\dif{\scoref{\natparam}}{\natparam}
+&= \dif{}{\natparam} \paren{\sumin \statf{\rvar_\iobs} - \nobs \, \dif{\logpartitionf{\natparam}}{\natparam}}
+&& \text{(@thm-exponential-family-score)}\\
+&= \dif{}{\natparam} \sumin \statf{\rvar_\iobs} - \dif{}{\natparam} \paren{\nobs \, \dif{\logpartitionf{\natparam}}{\natparam}}
+&& \text{(derivative of a difference)}\\
+&= 0 - \dif{}{\natparam} \paren{\nobs \, \dif{\logpartitionf{\natparam}}{\natparam}}
+&& \text{(free of } \natparam \text{)}\\
+&= - \dif{}{\natparam} \paren{\nobs \, \dif{\logpartitionf{\natparam}}{\natparam}}
+&& \text{(subtract from 0)}\\
+&= - \nobs \, \dif{^2 \logpartitionf{\natparam}}{\natparam^2}
+&& \text{(constant factor)}\\
+&= - \nobs \, \Var{\statf{\Rvar}}
+&& \text{(@thm-log-partition-variance)}
+\end{aligned}
+$$ {#eq-exponential-family-score-derivative-proof}
+
+:::

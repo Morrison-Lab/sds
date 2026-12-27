@@ -1,0 +1,25 @@
+:::{#sol-exponential-family-mle-unique}
+
+Let $\est{\natparam}_1$ and $\est{\natparam}_2$ be [maximum likelihood estimates](#def-mle) of $\natparam$.
+By @thm-exponential-family-mle, both make the [mean](@pds:def-expectation) of the [statistic](#def-statistic) equal its [sample mean](#def-sample-mean):
+
+$$
+\dif{\logpartitionf{\est{\natparam}_1}}{\natparam}
+= \frac{1}{\nobs} \sumin \statf{\rvar_\iobs}
+= \dif{\logpartitionf{\est{\natparam}_2}}{\natparam}.
+$$ {#eq-exponential-family-mle-unique-means-sol}
+
+By @thm-log-partition-variance,
+the [derivative](@mds:def-derivative) of $\dif{\logpartitionf{\natparam}}{\natparam}$ is the [variance](@pds:def-variance) $\Var{\statf{\Rvar}}$,
+which is positive at every allowed value.
+So $\dif{\logpartitionf{\natparam}}{\natparam}$ rises
+as $\natparam$ increases,
+and it takes different values at different allowed values.
+It takes the same value at the two [estimates](#def-estimate),
+so they are equal:
+
+$$
+\est{\natparam}_1 = \est{\natparam}_2.
+$$ {#eq-exponential-family-mle-unique-sol}
+
+:::

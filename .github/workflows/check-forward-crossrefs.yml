@@ -24,6 +24,8 @@ jobs:
       # Sites earlier in the course sequence: a term one of them
       # defines counts as already introduced.
       prior-repos: 'Morrison-Lab/mcs Morrison-Lab/mds Morrison-Lab/pds'
+      # Sites later in the course sequence (gha#2608).
+      later-sites: 'lds rme'
       # `**`, not `*`: gha's matcher stops a single `*` at a `/`.
       paths-ignore: '_extensions/**,latex-macros/**'
       submodule-paths: 'latex-macros'

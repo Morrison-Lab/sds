@@ -1,0 +1,40 @@
+:::{#thm-exponential-family-observed-information}
+#### The observed information about a natural parameter is the sample size times the variance of the statistic
+
+Let $\dsn{\Rvar}$ be [independent and identically distributed](@pds:def-iid),
+each with the [distribution](@pds:def-random-variable) of a [random variable](@pds:def-random-variable) $\Rvar$.
+Let that distribution be in an [exponential family](#def-exponential-family)
+with [natural parameter](#def-natural-parameter) $\natparam$,
+[statistic](#def-statistic) $\stat$,
+and log-partition function $\logpartition$.
+Let the set $\Paramspace$ of allowed values of $\natparam$ be an [open interval](@mcs:def-open-interval).
+Then the [observed information](#def-oinf) $\oinff{\natparam}$ is the number of [observations](#def-observation), $\nobs$,
+times the [variance](@pds:def-variance) $\Var{\statf{\Rvar}}$ of the statistic:
+
+$$
+\oinff{\natparam} = \nobs \, \Var{\statf{\Rvar}}
+\quad \all \natparam \in \Paramspace.
+$$ {#eq-exponential-family-observed-information}
+
+:::
+
+::: proof
+
+With one parameter,
+the [Hessian](#def-hessian) of the [log-likelihood](#def-loglik) is the [derivative](@mds:def-derivative) of the [score function](#def-score),
+by the [theorem on the Hessian and the score](#thm-hessian-score).
+So the [observed information](#def-oinf) is:
+
+$$
+\begin{aligned}
+\oinff{\natparam}
+&= - \dif{\scoref{\natparam}}{\natparam}
+&& \text{(@def-oinf)}\\
+&= - \paren{- \nobs \, \Var{\statf{\Rvar}}}
+&& \text{(@lem-exponential-family-score-derivative)}\\
+&= \nobs \, \Var{\statf{\Rvar}}
+&& \text{(two negatives make a positive)}
+\end{aligned}
+$$ {#eq-exponential-family-observed-information-proof}
+
+:::

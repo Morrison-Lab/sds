@@ -1,0 +1,23 @@
+:::{#sol-exponential-family-score-derivative}
+
+We [differentiate](@mds:def-derivative) the [score function](#def-score) and then use @thm-log-partition-variance:
+
+$$
+\begin{aligned}
+\dif{\scoref{\natparam}}{\natparam}
+&= \dif{}{\natparam} \paren{\sumin \statf{\rvar_\iobs} - \nobs \, \dif{\logpartitionf{\natparam}}{\natparam}}
+&& \text{(@thm-exponential-family-score)}\\
+&= \dif{}{\natparam} \sumin \statf{\rvar_\iobs} - \dif{}{\natparam} \paren{\nobs \, \dif{\logpartitionf{\natparam}}{\natparam}}
+&& \text{(derivative of a difference)}\\
+&= 0 - \dif{}{\natparam} \paren{\nobs \, \dif{\logpartitionf{\natparam}}{\natparam}}
+&& \text{(free of } \natparam \text{)}\\
+&= - \dif{}{\natparam} \paren{\nobs \, \dif{\logpartitionf{\natparam}}{\natparam}}
+&& \text{(subtract from 0)}\\
+&= - \nobs \, \dif{^2 \logpartitionf{\natparam}}{\natparam^2}
+&& \text{(constant factor)}\\
+&= - \nobs \, \Var{\statf{\Rvar}}
+&& \text{(@thm-log-partition-variance)}
+\end{aligned}
+$$ {#eq-exponential-family-score-derivative-sol}
+
+:::

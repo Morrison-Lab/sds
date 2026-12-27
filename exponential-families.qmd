@@ -16,7 +16,8 @@ format:
 ```{r}
 #| label: python-packages
 #| include: false
-reticulate::py_require(c("numpy", "pandas", "scipy"))
+py_packages <- c("numpy", "pandas", "scipy", "statsmodels")
+reticulate::py_require(py_packages)
 ```
 
 Many of the distributions in this course,
@@ -178,6 +179,90 @@ and checks the form for the [Poisson distribution](https://morrison-lab.github.i
 {{< slidebreak >}}
 
 {{< include sds/_subfiles/exponential-families/_exm-canonical-links.qmd >}}
+
+# Maximum likelihood in an exponential family {#sec-exponential-family-mle}
+
+{{< include sds/_subfiles/exponential-families/_exr-exponential-family-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_sol-exponential-family-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_thm-exponential-family-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_exm-poisson-exponential-family-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_exr-exponential-family-score-derivative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_sol-exponential-family-score-derivative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_lem-exponential-family-score-derivative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_exr-exponential-family-mle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_sol-exponential-family-mle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_thm-exponential-family-mle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_exr-exponential-family-mle-unique.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_sol-exponential-family-mle-unique.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_cor-exponential-family-mle-unique.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_exm-bernoulli-exponential-family-mle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_exr-exponential-family-observed-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_sol-exponential-family-observed-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_thm-exponential-family-observed-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_exr-exponential-family-expected-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_sol-exponential-family-expected-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_cor-exponential-family-expected-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exponential-families/_exm-poisson-exponential-family-information.qmd >}}
 
 # Further reading {#sec-exponential-families-reading}
 
