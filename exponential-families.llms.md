@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 17:32:35 (PST)
+Last modified: 2026-12-26 20:39:56 (PST)
 
 Many of the distributions in this course, such as the [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) and [Normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) distributions, share one algebraic form for their [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) or [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf). Distributions with that form are called an [exponential family](#def-exponential-family), and they share properties that make estimation easier. This page defines the form and its [natural parameter](#def-natural-parameter), and checks the form for the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) on data.
 
@@ -139,7 +139,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 
 > **NOTE:**
 >
-> **Example 3 (The Bernoulli distribution is an exponential family)**  
+> **Example 3 (The Bernoulli distribution is an exponential family)**
 >
 > Let $X\sim \operatorname{Bernoulli}(\pi)$, the [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) with success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi\in (0, 1)$. Its [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) is $\pi^{x} \mathopen{}\left(1 - \pi\right)\mathclose{}^{1 - x}$ for $x\in {\mathopen{}\left\{0, 1\right\}\mathclose{}}$. We rewrite it in the form of [Equation 1](#eq-exponential-family) by collecting the factors that have the [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) $x$:
 >
@@ -226,7 +226,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 
 > **NOTE:**
 >
-> **Example 4 (The Gaussian distribution with known variance is an exponential family)**  
+> **Example 4 (The Gaussian distribution with known variance is an exponential family)**
 >
 > Let $X\sim \operatorname{N}(\mu, \sigma^2)$, the [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu\in \mathbb{R}$ and a [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2> 0$ that we treat as known. Its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is $\mathopen{}\left(2 \pi \sigma^2\right)\mathclose{}^{-1/2} {\operatorname{exp}\mathopen{}\left\{-\mathopen{}\left(x- \mu\right)\mathclose{}^2 / \mathopen{}\left(2 \sigma^2\right)\mathclose{}\right\}\mathclose{}}$. We rewrite it in the form of [Equation 1](#eq-exponential-family) by expanding the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) in the [exponent](https://morrison-lab.github.io/mds/algebra-basics.html#def-power-exponent) and separating the factors that involve $\mu$:
 >
@@ -313,7 +313,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 
 > **NOTE:**
 >
-> **Example 5 (The uniform distribution on** ${[0, \beta]}$ is not an exponential family)  
+> **Example 5 (The uniform distribution on** ${[0, \beta]}$ is not an exponential family)
 >
 > Let $X\sim \operatorname{Uniform}(0, \beta)$, the [uniform distribution](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) on the [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) from $0$ to $\beta> 0$. Its [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) is
 >
@@ -443,7 +443,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 
 > **NOTE:**
 >
-> **Example 6 (The mean of the Poisson distribution from its log-partition function)**  
+> **Example 6 (The mean of the Poisson distribution from its log-partition function)**
 >
 > In [Example 1](#exm-poisson-exponential-family), the [statistic](sufficiency.llms.md#def-statistic) is ${T\mathopen{}\left(x\right)\mathclose{}} = x$ and the log-partition function is ${A\mathopen{}\left(\eta\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}$. By [Theorem 1](#thm-log-partition-mean),
 >
@@ -572,7 +572,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 
 > **NOTE:**
 >
-> **Example 7 (The variance of the Poisson distribution from its log-partition function)**  
+> **Example 7 (The variance of the Poisson distribution from its log-partition function)**
 >
 > In [Example 6](#exm-poisson-log-partition-mean), the log-partition function is ${A\mathopen{}\left(\eta\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}$, and the [statistic](sufficiency.llms.md#def-statistic) is ${T\mathopen{}\left(x\right)\mathclose{}} = x$. By [Theorem 2](#thm-log-partition-variance),
 >
@@ -687,7 +687,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 
 > **NOTE:**
 >
-> **Example 8 (Two sets of Poisson counts with the same total have a mass function quotient free of the parameter)**  
+> **Example 8 (Two sets of Poisson counts with the same total have a mass function quotient free of the parameter)**
 >
 > By [Theorem 3](#thm-exponential-family-sufficient), the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the counts is [sufficient](sufficiency.llms.md#def-sufficient) for the [natural parameter](#def-natural-parameter) of the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson). So two sets of counts with the same sum differ in their joint [mass functions](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) only by a factor that does not depend on the parameter. To check the result on data, we take the first three cyclone counts of [Example 1](#exm-poisson-exponential-family), 6, 5 and 4, and the counts 5, 5 and 5. Each set adds up to 15. We divide the joint mass function of the first set by that of the second at four values of ${\lambda}$.
 >
@@ -764,7 +764,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 
 > **NOTE:**
 >
-> **Example 9 (The identity, log, and logit links)**  
+> **Example 9 (The identity, log, and logit links)**
 >
 > Suppose that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = 1.2$ for some [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ of [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-input) values. Each [link function](#def-link-function) below gives a different [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation) ${{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}$, found by applying its [inverse](https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function) ${g^{-1}}$ to $1.2$.
 >
@@ -813,7 +813,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 
 > **NOTE:**
 >
-> **Example 10 (A Poisson GLM with the log link)**  
+> **Example 10 (A Poisson GLM with the log link)**
 >
 > Let $Y$ be a count, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(1, x\right)\mathclose{}}^{\top}$, where the leading $1$ gives the model an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term). Take the [GLM](#def-glm) whose [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson), which is an [exponential family](#def-exponential-family) by [Example 1](#exm-poisson-exponential-family), with the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) link of [Example 9](#exm-link-functions). It says that, given $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, $Y$ has a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with mean ${\operatorname{exp}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\}\mathclose{}}$.
 >
@@ -845,7 +845,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 
 > **NOTE:**
 >
-> **Example 11 (Evaluating a linear combination with an interaction term)**  
+> **Example 11 (Evaluating a linear combination with an interaction term)**
 >
 > Take the [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\eta$ of [Equation 7](#eq-interaction-term), with [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\beta_{0}= 1$, $\beta_{1} = 2$, $\beta_{2} = 3$, and $\beta_{12} = 0.5$, at $x_1 = 2$ and $x_2 = 4$:
 >
@@ -870,7 +870,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 
 > **NOTE:**
 >
-> **Example 12 (An interaction term makes one predictor’s effect depend on another)**  
+> **Example 12 (An interaction term makes one predictor’s effect depend on another)**
 >
 > Take the [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) $\eta$ of [Example 11](#exm-interaction-term), and raise $x_1$ from $2$ to $3$ at two values of $x_2$.
 >
@@ -893,7 +893,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 
 > **NOTE:**
 >
-> **Definition 7 (Saturated model of a GLM, full model, maximal model)**  
+> **Definition 7 (Saturated model of a GLM, full model, maximal model)**
 >
 > Let ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(1)}}, \dots, {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(K)}}$ be the distinct values of the [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-input) [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) among the [observations](exploratory-descriptive.llms.md#def-observation), and fix an [exponential family](#def-exponential-family). The **saturated model** for those observations and that family, also called the **full model** or **maximal model**, gives each distinct value its own free [conditional mean](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation):
 >
@@ -905,13 +905,13 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 
 > **NOTE:**
 >
-> **Example 13 (A saturated Poisson model with two patterns)**  
+> **Example 13 (A saturated Poisson model with two patterns)**
 >
 > Take three counts $y_1 = 1$, $y_2 = 3$, and $y_3 = 4$, with one [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-input) whose values are $x_1 = 0$, $x_2 = 0$, and $x_3 = 1$. The predictor takes $K= 2$ distinct values: $0$ and $1$. The [saturated model](#def-glm-saturated-model) for the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) family says that $Y_1$ and $Y_2$ have a [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) with mean $\mu_1$, that $Y_3$ has a Poisson distribution with mean $\mu_2$, and that the three counts are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). It has one free parameter for each distinct predictor value: $\mu_1$ and $\mu_2$.
 
 > **NOTE:**
 >
-> **Definition 8 (Deviance of a GLM, residual deviance)**  
+> **Definition 8 (Deviance of a GLM, residual deviance)**
 >
 > Let ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ be the maximized [log-likelihood](intro-MLEs.llms.md#def-loglik) of a [GLM](#def-glm) for a set of [observations](exploratory-descriptive.llms.md#def-observation), and let $\ell_{\mathrm{sat}}$ be the maximized log-likelihood of the [saturated model](#def-glm-saturated-model) for the same observations and the same family, both evaluated at the same value of any other parameter of the family. The **deviance** of the GLM at its [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, also called the **residual deviance**, is
 >
@@ -922,7 +922,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 
 > **NOTE:**
 >
-> **Example 14 (The deviance of an intercept-only Poisson GLM)**  
+> **Example 14 (The deviance of an intercept-only Poisson GLM)**
 >
 > Take two counts $y_1 = 2$ and $y_2 = 4$, with [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-input) values $x_1 = 0$ and $x_2 = 1$. Fit the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [GLM](#def-glm) with the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) link and an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) only. Its two counts share one mean, whose [maximum likelihood estimate is the sample mean](intro-MLEs.llms.md#exm-dist-mle-poisson), $\mathopen{}\left(2 + 4\right)\mathclose{}/2 = 3$. The predictor takes two distinct values, so the [saturated model](#def-glm-saturated-model) gives each count its own mean, whose maximum likelihood estimate is that count.
 >
@@ -949,7 +949,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 
 > **NOTE:**
 >
-> **Definition 9 (Null deviance of a GLM)**  
+> **Definition 9 (Null deviance of a GLM)**
 >
 > Let $\ell_0$ be the maximized [log-likelihood](intro-MLEs.llms.md#def-loglik) of the [GLM](#def-glm) with the same family and [link function](#def-link-function) whose only [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-input) is an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term). The **null deviance** of a GLM is the [deviance](#def-glm-deviance) of that intercept-only GLM:
 >
@@ -960,7 +960,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 
 > **NOTE:**
 >
-> **Example 15 (The null deviance of a Poisson GLM with one slope)**  
+> **Example 15 (The null deviance of a Poisson GLM with one slope)**
 >
 > Take the two counts of [Example 14](#exm-glm-deviance). The count $y_1 = 2$ has [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-input) value $x_1 = 0$. The count $y_2 = 4$ has predictor value $x_2 = 1$. Fit the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [GLM](#def-glm) with the [log](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) link, an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and a [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) on $x$. Its [null deviance](#def-glm-null-deviance) is the [deviance](#def-glm-deviance) of the intercept-only GLM, which [Example 14](#exm-glm-deviance) computes as $\operatorname{dev}_0\approx 0.680$.
 >
@@ -976,7 +976,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 
 > **NOTE:**
 >
-> **Example 16 (The canonical links of the Poisson and Bernoulli distributions)**  
+> **Example 16 (The canonical links of the Poisson and Bernoulli distributions)**
 >
 > In each case, [Theorem 1](#thm-log-partition-mean) says the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the log-partition function, so we differentiate it and then solve for $\eta$:
 >
@@ -1502,7 +1502,7 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 
 > **NOTE:**
 >
-> **Example 19 (The information about the natural parameter in the cyclone counts)**  
+> **Example 19 (The information about the natural parameter in the cyclone counts)**
 >
 > For the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson), the [statistic](sufficiency.llms.md#def-statistic) is the count itself, ${T\mathopen{}\left(X\right)\mathclose{}} = X$. By [Example 7](#exm-poisson-log-partition-variance), its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}$, which is positive at every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\eta$. By [Theorem 5](#thm-exponential-family-mle), the [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) from the 13 cyclone counts satisfies ${\operatorname{exp}\mathopen{}\left\{\hat{\eta}\right\}\mathclose{}} = 72 / 13$. At $\hat{\eta}$, [Corollary 2](#cor-exponential-family-expected-information) gives:
 >

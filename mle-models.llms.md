@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 17:32:35 (PST)
+Last modified: 2026-12-26 20:39:56 (PST)
 
 # 1 Maximum likelihood for a Bernoulli model without covariates
 
@@ -447,7 +447,7 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 
 > **NOTE:**
 >
-> **Example 3 (Score equation of a Bernoulli sample)**  
+> **Example 3 (Score equation of a Bernoulli sample)**
 >
 > For $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [observations](exploratory-descriptive.llms.md#def-observation) with $r = \sum_{i=1}^ny_i$ successes, the score is $\sum_{i=1}^n(y_i- \pi)/\mathopen{}\left(\pi(1 - \pi)\right)\mathclose{} = (r - n\pi)/\mathopen{}\left(\pi(1-\pi)\right)\mathclose{}$ (summing [Bernoulli score](#thm-bernoulli-score) over the observations), so for $0 < r < n$ the score equation $(r - n\pi)/\mathopen{}\left(\pi(1-\pi)\right)\mathclose{} = 0$ has the single solution $\pi= r/n$.
 

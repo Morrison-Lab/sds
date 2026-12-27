@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 17:32:35 (PST)
+Last modified: 2026-12-26 20:39:56 (PST)
 
 # 1 Introduction
 
@@ -116,7 +116,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 
 > **NOTE:**
 >
-> **Theorem 1 (Negative classification is the complement of positive classification)**  
+> **Theorem 1 (Negative classification is the complement of positive classification)**
 >
 > In a [binary classification problem](#def-binary-classification) with $\mathcal{C}= {\mathopen{}\left\{k_1, k_0\right\}\mathclose{}}$, when each observation is assigned a [class](#def-class) $Y \in \mathcal{C}$, the [negative classification](#def-negative-classification) [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) ${-}$ is the [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement) of the [positive classification](#def-positive-classification) event ${+}$:
 >
@@ -742,7 +742,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 
 > **NOTE:**
 >
-> **Definition 18 (Number needed to evaluate, NNE, workup to detection ratio)**  
+> **Definition 18 (Number needed to evaluate, NNE, workup to detection ratio)**
 >
 > The **number needed to evaluate** (**NNE**, also called the **workup to detection ratio**) of a [diagnostic test](#def-diagnostic-test) with a nonzero [positive predictive value](#def-ppv) is the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of that positive predictive value:
 >
@@ -1284,7 +1284,7 @@ So far, we have compared a test with the true disease status. The same tools app
 
 > **NOTE:**
 >
-> **Example 23 (Positive agreement of the COVID-19 test as a harmonic mean)**  
+> **Example 23 (Positive agreement of the COVID-19 test as a harmonic mean)**
 >
 > For the agreement table of [Example 16](#exm-agreement-table-covid), the estimated positive predictive value is $693 / 786$ and the estimated sensitivity is $693 / 700$ ([Example 22](#exm-agreement-test-measures)). [Theorem 7](#thm-pos-agreement-harmonic) gives:
 >
@@ -1397,7 +1397,7 @@ So far, we have compared a test with the true disease status. The same tools app
 
 > **NOTE:**
 >
-> **Example 25 (Chance agreement for the COVID-19 test)**  
+> **Example 25 (Chance agreement for the COVID-19 test)**
 >
 > Apply the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity) to the [population](exploratory-descriptive.llms.md#def-population) of [Example 8](#exm-prevalence), with the test as the agent ($A = {+}$) and the disease status as the reference ($R = D$). By [Theorem 2](#thm-prob-positive), with [sensitivity](#def-sensitivity) $\mathrm{sens}= 0.99$, [specificity](#def-specificity) $\mathrm{spec}= 0.99$, and [prevalence](#def-prevalence) $\pi= {\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07$, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [positive](#def-positive-classification) test is:
 >

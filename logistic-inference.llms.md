@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 17:32:35 (PST)
+Last modified: 2026-12-26 20:39:56 (PST)
 
 # 1 Introduction
 
@@ -87,7 +87,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> **Example 2 (The log-odds of recovery in the six-patient trial)**  
+> **Example 2 (The log-odds of recovery in the six-patient trial)**
 >
 > In the [six-patient trial](#exm-logistic-regression), a treated patient has $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(1, 1\right)\mathclose{}}^{\top}$. Under the [maximum likelihood fit](intro-MLEs.llms.md#def-mle), the code computes the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of recovery, its [log-odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds), and the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
 >
@@ -119,7 +119,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> **Example 3 (The odds multiplier of moving from control to treatment)**  
+> **Example 3 (The odds multiplier of moving from control to treatment)**
 >
 > In the [six-patient trial](#exm-logistic-regression), moving a patient from the control group ($x= -1$) to the treatment group ($x= +1$) changes the predictor vector by $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(0, 2\right)\mathclose{}}^{\top}$. The code computes the [odds multiplier](#def-odds-multiplier) of that change under the [maximum likelihood fit](intro-MLEs.llms.md#def-mle).
 >
@@ -137,7 +137,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> **Example 4 (The risk ratio is not the odds multiplier)**  
+> **Example 4 (The risk ratio is not the odds multiplier)**
 >
 > In the [six-patient trial](#exm-logistic-regression), the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of recovery under the [maximum likelihood fit](intro-MLEs.llms.md#def-mle) is $2/3$ in the treatment group and $1/3$ in the control group. The code computes the [risk ratio](categorical-tests.llms.md#def-risk-ratio) of treatment against control, and shows beside it the [odds multiplier](#def-odds-multiplier) of the change $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(0, 2\right)\mathclose{}}^{\top}$ from [Example 3](#exm-odds-multiplier).
 >
@@ -196,7 +196,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> **Example 5 (The treated odds from the control odds)**  
+> **Example 5 (The treated odds from the control odds)**
 >
 > In the [six-patient trial](#exm-logistic-regression), take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(1, -1\right)\mathclose{}}^{\top}$, a control patient, and $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(0, 2\right)\mathclose{}}^{\top}$, so that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}' = {\mathopen{}\left(1, 1\right)\mathclose{}}^{\top}$ is a treated patient. Under the [maximum likelihood fit](intro-MLEs.llms.md#def-mle), the code computes the [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) of recovery at both [predictor](https://morrison-lab.github.io/pds/expectation.html#def-input) vectors, and the control odds times the [odds multiplier](#def-odds-multiplier) of $\Delta\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
 >
@@ -240,7 +240,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> **Example 6 (The odds ratio of treatment against control from the group counts)**  
+> **Example 6 (The odds ratio of treatment against control from the group counts)**
 >
 > In the [six-patient trial](#exm-logistic-regression), $2$ of the $3$ treated patients and $1$ of the $3$ control patients recovered. The code computes the [odds ratio](categorical-tests.llms.md#def-odds-ratio) of treatment against control from those counts, and the [odds multiplier](#def-odds-multiplier) under the [maximum likelihood fit](intro-MLEs.llms.md#def-mle) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}' - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(1, 1\right)\mathclose{}}^{\top} - {\mathopen{}\left(1, -1\right)\mathclose{}}^{\top}$.
 >
@@ -433,7 +433,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> **Definition 5 (Null deviance)**  
+> **Definition 5 (Null deviance)**
 >
 > The **null deviance** is the [deviance](#def-deviance) of the model with an intercept and no other predictors:
 >
@@ -552,7 +552,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> **Definition 9 (Saturated model (full model, maximal model))**  
+> **Definition 9 (Saturated model (full model, maximal model))**
 >
 > The **[saturated model](exponential-families.llms.md#def-glm-saturated-model)** (also called the **full model** or **maximal model** [\[9, Sec. 5.5\]](#ref-dobson4e)) for binary [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) gives each pattern its own free event [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
 >
@@ -580,7 +580,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> **Definition 10 (Deviance relative to the saturated model)**  
+> **Definition 10 (Deviance relative to the saturated model)**
 >
 > The **deviance relative to the saturated model** of a [logistic regression](#def-logistic-regression) at its [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is its [GLM deviance](exponential-families.llms.md#def-glm-deviance): twice the amount by which its maximized [log-likelihood](intro-MLEs.llms.md#def-loglik) ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ falls short of the maximized log-likelihood $\ell_{\mathrm{sat}}$ of the [saturated model](#def-saturated-model):
 >

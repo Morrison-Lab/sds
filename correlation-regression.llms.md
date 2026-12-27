@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 17:32:35 (PST)
+Last modified: 2026-12-26 20:39:56 (PST)
 
 This page reviews two ways to relate two continuous variables: correlation coefficients, with tests of whether they differ from zero, and simple linear regression. It uses the $t$ reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
@@ -165,7 +165,7 @@ hers |> head()
 
 > **NOTE:**
 >
-> **Definition 5 (Deviation from the conditional mean)**  
+> **Definition 5 (Deviation from the conditional mean)**
 >
 > In a conditional Gaussian model ([Definition 4](#def-cond-gaussian)), the **[deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation)** $\mathbb{d}_i$ of [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $Y_i$ is its [deviation from its population mean](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean), taking the mean conditional on $X_i= x_i$:
 >
@@ -333,7 +333,7 @@ hers |> head()
 
 > **NOTE:**
 >
-> **Definition 6 (Homoskedastic model)**  
+> **Definition 6 (Homoskedastic model)**
 >
 > A [conditional Gaussian model](#def-cond-gaussian) is **[homoskedastic](https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked)** if all outcomes share one variance $\sigma^2$, which does not depend on $i$:
 >
@@ -637,7 +637,7 @@ hers |> head()
 
 > **NOTE:**
 >
-> **Definition 13 (Normal equations)**  
+> **Definition 13 (Normal equations)**
 >
 > For a model fitted by least squares with parameter vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, the **[normal equations](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations)** set the gradient of the [residual sum of squares](#def-rss) to zero:
 >
@@ -1702,7 +1702,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 
 > **NOTE:**
 >
-> **Definition 17 (Design matrix (model matrix))**  
+> **Definition 17 (Design matrix (model matrix))**
 >
 > In a regression model with $n$ [observations](exploratory-descriptive.llms.md#def-observation), whose observation $i$ has [covariate vector](#def-slr-covariate-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i$ with $q$ entries, the **design matrix** (or **model matrix**) $\mathbf{X}$ is the $n \times q$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) whose $i$-th [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) is ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$:
 >
@@ -1721,7 +1721,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 
 > **NOTE:**
 >
-> **Example 8 (The design matrix of a simple linear regression)**  
+> **Example 8 (The design matrix of a simple linear regression)**
 >
 > In [simple linear regression](#def-slr) with [covariate](model-validation.llms.md#def-covariate) values $x_1 = 1$, $x_2 = 2$ and $x_3 = 3$, each [covariate vector](#def-slr-covariate-vector) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i= (1, x_i)$, so the [design matrix](#def-design-matrix) is
 >
@@ -1777,7 +1777,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 
 > **NOTE:**
 >
-> **Example 9 (The hat matrix of an intercept-only model)**  
+> **Example 9 (The hat matrix of an intercept-only model)**
 >
 > With $n = 2$ [observations](exploratory-descriptive.llms.md#def-observation) and only an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), the [design matrix](#def-design-matrix) is $\mathbf{X}= \begin{bmatrix} 1 \\ 1 \end{bmatrix}$, so ${\mathbf{X}}^{\top}\mathbf{X}= 2$ and
 >

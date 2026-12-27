@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 17:32:35 (PST)
+Last modified: 2026-12-26 20:39:56 (PST)
 
 # 1 Introduction
 
@@ -155,7 +155,7 @@ dplyr::glimpse(wcgs)
 
 > **NOTE:**
 >
-> **Example 1 (One observation in the WCGS)**  
+> **Example 1 (One observation in the WCGS)**
 >
 > Each [row of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) the `wcgs` data frame holds the [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization) of one [observation](#def-observation): the values recorded for one participant. The [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) is not the observation itself, which is the tuple of [random variables](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) that gives those values for a participant [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice). The first participant’s observed value has age 50 years and cholesterol 249 mg/dL.
 
@@ -250,7 +250,7 @@ dplyr::glimpse(wcgs)
 
 > **NOTE:**
 >
-> **Example 7 (Median cholesterol in the WCGS)**  
+> **Example 7 (Median cholesterol in the WCGS)**
 >
 > ``` downlit
 > median(wcgs$chol, na.rm = TRUE)
@@ -283,7 +283,7 @@ dplyr::glimpse(wcgs)
 
 > **NOTE:**
 >
-> **Example 8 (Variance and standard deviation of cholesterol in the WCGS)**  
+> **Example 8 (Variance and standard deviation of cholesterol in the WCGS)**
 >
 > ``` downlit
 > var(wcgs$chol, na.rm = TRUE)
@@ -314,7 +314,7 @@ dplyr::glimpse(wcgs)
 
 > **NOTE:**
 >
-> **Example 9 (Quartiles and IQR of cholesterol in the WCGS)**  
+> **Example 9 (Quartiles and IQR of cholesterol in the WCGS)**
 >
 > ``` downlit
 > quantile(wcgs$chol, probs = c(0.25, 0.75), na.rm = TRUE, type = 1)
@@ -377,7 +377,7 @@ For a formatted table of several variables at once, [`gtsummary::tbl_summary()`]
 
 > **NOTE:**
 >
-> **Example 10 (Proportion of WCGS participants with a CHD event)**  
+> **Example 10 (Proportion of WCGS participants with a CHD event)**
 >
 > ``` downlit
 > table(wcgs$chd69)
@@ -620,7 +620,7 @@ In [Figure 6](#fig-qq-chol), the points curve above the reference line at the r
 
 > **NOTE:**
 >
-> **Example 11 (Correlation between cholesterol and blood pressure in the WCGS)**  
+> **Example 11 (Correlation between cholesterol and blood pressure in the WCGS)**
 >
 > ``` downlit
 > cor(wcgs$chol, wcgs$sbp, use = "complete.obs")
@@ -715,7 +715,7 @@ Side-by-side [box plots](#def-boxplot) compare the distribution of a continuous 
 
 > **NOTE:**
 >
-> **Example 12 (Smoking and CHD in the WCGS)**  
+> **Example 12 (Smoking and CHD in the WCGS)**
 >
 > ``` downlit
 > table(Smoking = wcgs$smoke, CHD = wcgs$chd69)
@@ -913,7 +913,7 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 
 > **NOTE:**
 >
-> **Example 14 (Min-max scaling of cholesterol in the WCGS)**  
+> **Example 14 (Min-max scaling of cholesterol in the WCGS)**
 >
 > ``` downlit
 > chol_range <- range(wcgs$chol, na.rm = TRUE)

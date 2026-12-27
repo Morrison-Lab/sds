@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 17:32:35 (PST)
+Last modified: 2026-12-26 20:39:56 (PST)
 
 This page introduces the Bayesian approach to statistical inference: it contrasts the frequentist and Bayesian paradigms, states Bayes’ theorem as a rule for updating beliefs about parameters, discusses how to choose a prior, and outlines hierarchical models [\[1, Ch. 12\]](#ref-dobson4e). For a video introduction, see Richard McElreath’s lecture [*Introduction to Bayesian Workflow*](https://www.youtube.com/watch?v=ztbYkBPDOgU) (Statistical Rethinking 2026, Lecture A01).
 
@@ -71,7 +71,7 @@ Because the Bayesian treats $\theta$ as random, the prior and posterior are dist
 
 > **NOTE:**
 >
-> **Example 3 (Parameter spaces and priors that respect them)**  
+> **Example 3 (Parameter spaces and priors that respect them)**
 >
 > - A probability $\pi$ has parameter space $(0, 1)$, so its prior should be a distribution on the unit interval, such as the uniform prior of [Example 2](#exm-prior).
 > - A variance $\sigma^2$ has parameter space $(0, \infty)$, so its prior should be a distribution on the positive half-line.
@@ -660,7 +660,7 @@ A conjugate prior gives the posterior in closed form: updating the prior only ch
 
 > **NOTE:**
 >
-> **Example 14 (Beta-Bernoulli updating)**  
+> **Example 14 (Beta-Bernoulli updating)**
 >
 > Let $Y_1, \ldots, Y_n \ \sim_{\operatorname{iid}}\ \operatorname{Bernoulli}(\pi)$ given $\pi$, with $r = \sum_{i=1}^ny_i$ successes, and let the prior for $\pi$ be a $\operatorname{Beta}(a, b)$ distribution, whose density is proportional to $\pi^{a-1}(1-\pi)^{b-1}$ on $(0, 1)$. The likelihood is
 >

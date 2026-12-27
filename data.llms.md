@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 17:32:35 (PST)
+Last modified: 2026-12-26 20:39:56 (PST)
 
 # 1 The WCGS data
 
@@ -161,7 +161,7 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 
 > **NOTE:**
 >
-> **Definition 9 (Binary variable)**  
+> **Definition 9 (Binary variable)**
 >
 > A **[binary variable](https://morrison-lab.github.io/mds/indicator-functions.html#def-binary-variable)** takes only two possible values, often coded 0 (absence) and 1 (presence). A binary variable is a special case of a nominal variable.
 >
@@ -376,7 +376,7 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 
 > **NOTE:**
 >
-> **Definition 13 (Binary random variable)**  
+> **Definition 13 (Binary random variable)**
 >
 > A **[binary variable](https://morrison-lab.github.io/mds/indicator-functions.html#def-binary-variable)** is a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$ that has only two possible values in its [range](https://morrison-lab.github.io/pds/random-variables.html#def-range). The two values are usually coded as $0$ and $1$, so that $\mathcal{R}(X) = \{0, 1\}$.
 

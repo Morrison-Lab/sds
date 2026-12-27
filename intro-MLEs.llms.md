@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 17:32:35 (PST)
+Last modified: 2026-12-26 20:39:56 (PST)
 
 # 1 Overview of maximum likelihood estimation
 
@@ -1128,7 +1128,7 @@ By [Theorem 15](#thm-dist-mle), $(\hat{\theta}_k - \theta_k)/{\mathop{\widehat{
 
 > **NOTE:**
 >
-> **Example 11 (Likelihood ratio test for a Poisson rate)**  
+> **Example 11 (Likelihood ratio test for a Poisson rate)**
 >
 > For $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})$ and $H_0: {\lambda}= {\lambda}_0$, the [log-likelihood](intro-MLEs.llms.md#def-loglik) is $\ell({\lambda}) = n\bar x \log{\lambda}- n{\lambda}- \sum_{i=1}^n\log x_i!$ and $\hat{{\lambda}}_{\text{ML}} = \bar x$, so:
 >

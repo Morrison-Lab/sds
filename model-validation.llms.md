@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 17:32:35 (PST)
+Last modified: 2026-12-26 20:39:56 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -149,7 +149,7 @@ Last modified: 2026-12-26 17:32:35 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (The design vector of the first car in `mtcars`)**  
+> **Example 9 (The design vector of the first car in `mtcars`)**
 >
 > The [linear regression models](correlation-regression.llms.md#def-linear-regression) of fuel economy `mpg` on gross horsepower `hp` and weight `wt`, as in [Example 1](#exm-input-matrix), are indexed by the coefficient vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {\mathopen{}\left[\beta_{0}, \beta_{\text{hp}}, \beta_{\text{wt}}\right]\mathclose{}}^{\top}$, so $p^{*}= 3$. At the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left[\text{hp}, \text{wt}\right]\mathclose{}}^{\top}$, the [mean function](#def-mean-function) that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ indexes has the value $\beta_{0}+ \beta_{\text{hp}} \cdot \text{hp} + \beta_{\text{wt}} \cdot \text{wt}$, so the [design vector](#def-design-vector) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathopen{}\left[1, \text{hp}, \text{wt}\right]\mathclose{}}^{\top}$. The first [observation](exploratory-descriptive.llms.md#def-observation) in `mtcars`, the Mazda RX4, has $\text{hp} = 110$ and $\text{wt} = 2.62$, so its design vector is:
 >
@@ -162,7 +162,7 @@ Last modified: 2026-12-26 17:32:35 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (An input that is not its own design vector)**  
+> **Example 10 (An input that is not its own design vector)**
 >
 > For the [linear regression models](correlation-regression.llms.md#def-linear-regression) with an [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept) in [Example 9](#exm-design-vector), the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left[110, 2.62\right]\mathclose{}}^{\top}$ of the first car is not its own [design vector](#def-design-vector). It has $p= 2$ entries, not $p^{*}= 3$, so it has no [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and it has no entry to pair with the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\beta_{0}$. The design vector of this input is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathopen{}\left[1, 110, 2.62\right]\mathclose{}}^{\top}$.
 
@@ -191,7 +191,7 @@ Last modified: 2026-12-26 17:32:35 (PST)
 
 > **NOTE:**
 >
-> **Definition 14 (Prediction rule )**  
+> **Definition 14 (Prediction rule )**
 >
 > A **prediction rule** is a [fitted model](#def-fitted-model) $\hat{m}$ that is used to [predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) at a new [covariate](#def-covariate) value $x$. Its [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) is $\hat{m}\mathopen{}\left(x\right)\mathclose{}$.
 >
@@ -394,7 +394,7 @@ Last modified: 2026-12-26 17:32:35 (PST)
 
 > **NOTE:**
 >
-> **Example 19 (Empirical risk of a birth-weight model under squared error)**  
+> **Example 19 (Empirical risk of a birth-weight model under squared error)**
 >
 > The `birthwt` data record the birth weight in grams of babies born at Baystate Medical Center in Springfield, Massachusetts [\[8\]](#ref-hosmer1989applied), as distributed in R’s `MASS` package [\[9\]](#ref-venables2002modern). We fit a [linear regression](correlation-regression.llms.md#def-linear-regression) of birth weight on the mother’s weight at her last menstrual period and her smoking status. We use every third row as the [held-out set](#def-held-out-set) and fit on the remaining rows, the [training set](#def-training-set). The [loss](#def-observation-loss) is the [squared error](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss), so the [empirical risk](#def-empirical-risk) is the mean of the [squared prediction errors](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-squared-prediction-error).
 >
@@ -909,7 +909,7 @@ Last modified: 2026-12-26 17:32:35 (PST)
 
 > **NOTE:**
 >
-> **Definition 38 (Bias of a prediction)**  
+> **Definition 38 (Bias of a prediction)**
 >
 > Let $g$ be a [fitting procedure](#def-fitting-procedure), and let $\mathcal{T}$ be a random [training set](#def-training-set). At a covariate value $x$, the prediction ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ is a random variable, because it depends on the random training data. Let $\mathopen{}\left(X_{*}, Y_{*}\right)\mathclose{}$ be a [new observation](#def-new-observation) with $X_{*}= x$. The **bias** of the prediction is the expected [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) of the prediction ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$ of the new outcome $Y_{*}$. The expectation averages over [training sets](#def-training-set) and over the new outcome:
 >

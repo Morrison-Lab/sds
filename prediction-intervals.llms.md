@@ -14,13 +14,13 @@ Code
 
 Published
 
-Last modified: 2026-12-26 17:32:35 (PST)
+Last modified: 2026-12-26 20:39:56 (PST)
 
 # 1 Covering the next observation
 
 > **NOTE:**
 >
-> **Definition 1 (Prediction interval)**  
+> **Definition 1 (Prediction interval)**
 >
 > A $100(1-\alpha)\%$ **prediction interval** for a future [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $Y_{*}$ is a pair of [statistics](sufficiency.llms.md#def-statistic) $L\le U$ computed from the observed [data](model-validation.llms.md#def-data-set), such that the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) from $L$ to $U$ contains $Y_{*}$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $1 - \alpha$ [\[1\]](#ref-wikipedia_prediction_interval):
 >

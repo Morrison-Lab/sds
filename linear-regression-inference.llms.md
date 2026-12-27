@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 17:32:35 (PST)
+Last modified: 2026-12-26 20:39:56 (PST)
 
 Show code
 
@@ -390,7 +390,7 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> **Example 2 (Checking the slope’s variance by simulation)**  
+> **Example 2 (Checking the slope’s variance by simulation)**
 >
 > Take the [design matrix](correlation-regression.llms.md#def-design-matrix) of the [one-feature fit](#sec-auto-fits) (an intercept and `horsepower` for the $392$ Auto cars), treat its fitted coefficients as the true $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and take $\sigma$ to be its [residual standard error](#def-residual-standard-error). Simulate $2000$ new [response vectors](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathbf{D}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\sim \operatorname{N}(\mathbf{0}, \sigma^2 \mathbf{I}_n)$, refit each one, and compare the standard deviation of the $2000$ slopes with $\sqrt{\sigma^2 [({\mathbf{D}}^{\top} \mathbf{D})^{-1}]_{11}}$ from [Theorem 1](#thm-coef-covariance):
 >
@@ -453,7 +453,7 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> **Definition 2 (Standard error of a coefficient)**  
+> **Definition 2 (Standard error of a coefficient)**
 >
 > The **[standard error](estimation.llms.md#def-SE)** of the [least squares](correlation-regression.llms.md#def-ols) [estimate](estimation.llms.md#def-estimate) $\hat{\beta}_{j}$ is its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) over repeated [samples](exploratory-descriptive.llms.md#def-sample):
 >
@@ -503,7 +503,7 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> **Example 4 (Standard errors when** $\sigma$ is known)  
+> **Example 4 (Standard errors when** $\sigma$ is known)
 >
 > In the simulation of [Example 2](#exm-coef-covariance), the [noise](model-validation.llms.md#def-noise) level $\sigma$ is known, so we can compute the [standard errors](#def-standard-error) of [Corollary 1](#cor-coef-standard-error) exactly:
 >
@@ -537,7 +537,7 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> **Example 5 (The slope’s estimated standard error for the Auto data)**  
+> **Example 5 (The slope’s estimated standard error for the Auto data)**
 >
 > For the [one-feature fit](#sec-auto-fits), compute ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{1}\right)\mathclose{}}$ from [Definition 3](#def-estimated-standard-error), and compare it with the standard error in the table from R’s parameters package:
 >
@@ -664,7 +664,7 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> **Example 6 (The trace of the hat matrix of the horsepower line)**  
+> **Example 6 (The trace of the hat matrix of the horsepower line)**
 >
 > The [one-feature fit](#sec-auto-fits) has two [coefficients](correlation-regression.llms.md#def-linear-regression), so by [Lemma 2](#lem-trace-hat-matrix) its [hat matrix](correlation-regression.llms.md#def-hat-matrix) has [trace](https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace) $2$. Compute the entries on the hat matrix’s [main diagonal](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-main-diagonal) and add them. In R, [`hatvalues()`](https://rdrr.io/r/stats/influence.measures.html) returns those entries:
 >
@@ -1011,7 +1011,7 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> **Example 10 (A confidence interval for the horsepower slope)**  
+> **Example 10 (A confidence interval for the horsepower slope)**
 >
 > Compute the $95\%$ [confidence interval](inference.llms.md#def-confidence-interval) for the [slope](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-slope) of the [one-feature fit](#sec-auto-fits) from [Definition 4](#def-coef-ci), and compare it with the 95% confidence interval columns of the table from R’s parameters package:
 >
@@ -1058,7 +1058,7 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> **Example 11 (The** $t$-statistic of the horsepower slope)  
+> **Example 11 (The** $t$-statistic of the horsepower slope)
 >
 > In the [one-feature fit](#sec-auto-fits), the [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) is -0.158 and its [estimated standard error](#def-estimated-standard-error) is 0.00645, so its $t$-statistic is $t_1 =$ -24.5.
 
@@ -1081,7 +1081,7 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> **Example 12 (Does horsepower matter once weight is in the model?)**  
+> **Example 12 (Does horsepower matter once weight is in the model?)**
 >
 > For the [two-feature fit](#sec-auto-fits), compute the $t$-statistic for `horsepower` and its $p$-value from [Theorem 5](#thm-coef-t-test-p-value), and compare them with the table from R’s parameters package:
 >
@@ -1155,7 +1155,7 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> **Example 13 (The** $F$-statistic for horsepower and weight)  
+> **Example 13 (The** $F$-statistic for horsepower and weight)
 >
 > For the [two-feature fit](#sec-auto-fits), compute $F$ from [Definition 6](#def-f-statistic), and compare it with the $F$-statistic that [`broom::glance()`](https://generics.r-lib.org/reference/glance.html) reports in R:
 >
@@ -1258,7 +1258,7 @@ The next example, [Example 15](#exm-partial-f-test), uses the [partial](r-squar
 
 > **NOTE:**
 >
-> **Example 15 (Does origin matter once weight is known?)**  
+> **Example 15 (Does origin matter once weight is known?)**
 >
 > The [origin fit](#sec-auto-fits) fits `mpg` on `weight` and the two origin indicators. Test whether the two indicators together add anything to `weight` alone, so $q = 2$ and $p = 3$:
 >
@@ -1523,7 +1523,7 @@ The next example, [Example 15](#exm-partial-f-test), uses the [partial](r-squar
 
 > **NOTE:**
 >
-> **Example 18 (Average fuel economy at** $98$ horsepower)  
+> **Example 18 (Average fuel economy at** $98$ horsepower)
 >
 > For the [one-feature fit](#sec-auto-fits) and $\phi_0 = {[1, 98]}^{\top}$, compute the confidence interval of [Definition 7](#def-mean-confidence-interval), and compare it with R’s `predict(..., interval = "confidence")`:
 >
@@ -1552,7 +1552,7 @@ The next example, [Example 15](#exm-partial-f-test), uses the [partial](r-squar
 
 > **NOTE:**
 >
-> **Theorem 9 (The confidence interval contains the mean response with probability** $0.95$)  
+> **Theorem 9 (The confidence interval contains the mean response with probability** $0.95$)
 >
 > Under the assumptions of [Theorem 3](#thm-coef-t-distribution), the [confidence interval](#def-mean-confidence-interval) for the mean [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.95$ of containing it:
 >
@@ -1563,7 +1563,7 @@ The next example, [Example 15](#exm-partial-f-test), uses the [partial](r-squar
 
 > **NOTE:**
 >
-> **Definition 8 (Prediction interval for a new response of a linear regression)**  
+> **Definition 8 (Prediction interval for a new response of a linear regression)**
 >
 > With the notation of [Definition 7](#def-mean-confidence-interval), the $95\%$ **[prediction interval](prediction-intervals.llms.md#def-prediction-interval)** for a single new [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y_0$ at the [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ is
 >
@@ -1694,7 +1694,7 @@ The next example, [Example 15](#exm-partial-f-test), uses the [partial](r-squar
 
 > **NOTE:**
 >
-> **Theorem 10 (The prediction interval contains the new response with probability** $0.95$)  
+> **Theorem 10 (The prediction interval contains the new response with probability** $0.95$)
 >
 > Under the assumptions of [Theorem 3](#thm-coef-t-distribution), let the new [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) be $y_0 = \phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \varepsilon_0$, where the [noise](model-validation.llms.md#def-noise) term $\varepsilon_0 \sim {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [training](model-validation.llms.md#def-fitting-procedure) noise. Then the [prediction interval](#def-regression-prediction-interval) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.95$ of containing $y_0$:
 >

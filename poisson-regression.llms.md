@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 17:32:35 (PST)
+Last modified: 2026-12-26 20:39:56 (PST)
 
 # 1 The model
 
@@ -87,7 +87,7 @@ A count [outcome](model-validation.llms.md#def-outcome-vector), such as the numb
 
 > **NOTE:**
 >
-> **Example 1 (Rate ratio for a ten-year age difference)**  
+> **Example 1 (Rate ratio for a ten-year age difference)**
 >
 > Suppose a [Poisson regression model](poisson-regression.llms.md#def-poisson-regression) for emergency-room visits includes age in years, $x_1$, with coefficient $\beta_1 = 0.03$ and no interactions involving age. By [Theorem 1](#thm-poisson-rate-ratio) with $a = 60$ and $b = 50$, the [rate ratio](poisson-regression.llms.md#def-rate-ratio) comparing a 60-year-old to a 50-year-old with the same values of every other [covariate](model-validation.llms.md#def-covariate) is:
 >
