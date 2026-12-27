@@ -1,0 +1,7 @@
+::: {#exr-whickham-crude-odds-ratio}
+#### Smoking and death in Whickham, for all ages combined
+
+Take death within 20 years as the [outcome](@pds:def-outcome) and smoking as the exposure in @tbl-whickham.
+
+Compute the [odds ratio](#def-odds-ratio) for the women of every age together.
+:::

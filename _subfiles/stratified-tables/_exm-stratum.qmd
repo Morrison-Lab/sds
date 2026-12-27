@@ -1,0 +1,8 @@
+::: {#exm-stratum}
+#### Age groups in Whickham
+
+<!-- no-figure: @tbl-whickham shows the strata as its rows, and nothing about them is a quantity to plot -->
+
+Age group is the chosen variable in @tbl-whickham, and it has seven values.
+So the women form seven [strata](#def-stratum), one for each line of the table.
+:::

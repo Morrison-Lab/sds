@@ -1,0 +1,8 @@
+::: {#rem-homogeneity-power}
+#### A large p-value does not show that the odds ratios are equal
+
+Each [stratum](#def-stratum) holds only part of the [sample](#def-sample),
+so [Woolf's test](#def-woolf-test) often misses a real difference between [odds ratios](#def-odds-ratio).
+Read a plot such as @fig-whickham-odds-ratios beside the [p-value](#def-p-value).
+When some odds ratios are far below 1 and others far above it, one summary would mislead.
+:::

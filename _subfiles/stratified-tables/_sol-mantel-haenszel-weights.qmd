@@ -1,0 +1,32 @@
+<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) -->
+::: {#sol-mantel-haenszel-weights}
+
+First, each term of the [numerator](@mds:def-quotient):
+
+$$
+\begin{aligned}
+\frac{a_k d_k}{n_k}
+&= \frac{b_k c_k}{n_k} \cdot \frac{a_k d_k}{b_k c_k}
+&& \text{(multiply and divide by } b_k c_k > 0 \text{)}
+\\ &= w_k \cdot \frac{a_k d_k}{b_k c_k}
+&& \text{(definition of } w_k \text{)}
+\\ &= w_k \, \est{\ror}_k
+&& \text{(stratum-specific odds ratio)}
+\end{aligned}
+$$ {#eq-mantel-haenszel-term}
+
+Then the [estimate](#def-estimate):
+
+$$
+\begin{aligned}
+\est{\ror}_{\text{MH}}
+&= \frac{\sumto{k}{K} a_k d_k / n_k}{\sumto{k}{K} b_k c_k / n_k}
+&& \text{(Mantel-Haenszel odds ratio)}
+\\ &= \frac{\sumto{k}{K} w_k \, \est{\ror}_k}{\sumto{k}{K} b_k c_k / n_k}
+&& \text{(each term of the numerator)}
+\\ &= \frac{\sumto{k}{K} w_k \, \est{\ror}_k}{\sumto{k}{K} w_k}
+&& \text{(definition of } w_k \text{)}
+\end{aligned}
+$$ {#eq-mantel-haenszel-weights-derivation}
+
+:::

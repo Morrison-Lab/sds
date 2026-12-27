@@ -1,0 +1,29 @@
+::: {#fig-whickham-mh-test}
+
+```{r}
+#| label: whickham-mh-test-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   A bar for each of the seven age groups with the observed minus the
+#|   expected number of deaths of smokers. The bars for ages 45 to 54 and 55
+#|   to 64 are the longest and point right. The bar for ages 25 to 34 points
+#|   slightly left, and there is no bar at 75 and over.
+excess <- strata |>
+  dplyr::mutate(excess = a - (a + b) * (a + c) / n) |>
+  labelled::set_variable_labels(
+    age = "Age at first survey",
+    excess = "Deaths of smokers, observed minus expected"
+  )
+
+excess |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = excess, y = age) +
+  ggplot2::geom_col() +
+  ggplot2::geom_vline(xintercept = 0)
+```
+
+The observed number of deaths of smokers in each age group
+minus the [expected count](#def-expected-count).
+The [Mantel-Haenszel test](#def-mantel-haenszel-test) uses the [sum](@mds:def-summation) of these differences.
+
+:::

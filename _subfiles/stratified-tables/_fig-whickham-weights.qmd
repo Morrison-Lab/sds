@@ -1,0 +1,25 @@
+::: {#fig-whickham-weights}
+
+```{r}
+#| label: whickham-weights-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   A bar for each of six age groups with its share of the total weight. The
+#|   bar for ages 18 to 24 is the shortest, near 1 percent. The bar for ages
+#|   55 to 64 is the longest.
+weights_plot <- mh_weights |>
+  dplyr::mutate(percent = 100 * share) |>
+  labelled::set_variable_labels(
+    age = "Age at first survey",
+    percent = "Percentage of the total weight"
+  )
+
+weights_plot |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = percent, y = age) +
+  ggplot2::geom_col()
+```
+
+The share of each age group in the [Mantel-Haenszel odds ratio](#def-mantel-haenszel-odds-ratio).
+
+:::

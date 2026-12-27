@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) -->
+::: {#sol-whickham-odds-ratios}
+
+```{r}
+#| label: whickham-odds-ratios
+#| code-fold: show
+strata <- strata |>
+  dplyr::mutate(n = a + b + c + d, odds_ratio = a * d / (b * c))
+strata |> dplyr::select(age, odds_ratio)
+```
+
+The [odds ratio](#def-odds-ratio) is greater than 1 in five of the six age groups that have one,
+and `r round(strata$odds_ratio[2], 2)` in the other.
+The oldest group has no odds ratio,
+because every woman in it died.
+@fig-whickham-odds-ratios compares the age groups' odds ratios with that of the combined table,
+from @sol-whickham-crude-odds-ratio.
+
+{{< include sds/_subfiles/stratified-tables/_fig-whickham-odds-ratios.qmd >}}
+
+:::

@@ -1,0 +1,4 @@
+- @vittinghoff2e is a textbook on regression in biostatistics,
+  the next step when there are several variables to adjust for.
+- The *Regression Models for Epidemiology* notes explain [collapsibility](@rme:def-collapsibility):
+  an [odds ratio](#def-odds-ratio) can change when a variable is adjusted for, even without confounding.

@@ -53,6 +53,10 @@ Methods:
   t-tests and one-way ANOVA;
 - [Comparing proportions](categorical-tests.qmd):
   the chi-square test and Fisher's exact test;
+- [Stratified tables](stratified-tables.qmd):
+  [Simpson's paradox](#def-simpsons-paradox),
+  the [Mantel-Haenszel odds ratio](#def-mantel-haenszel-odds-ratio),
+  and tests for tables divided into [strata](#def-stratum);
 - [Correlation and simple linear regression](correlation-regression.qmd);
 - [R-squared and nested regression models](r-squared-nested-models.qmd):
   the [coefficient of determination](r-squared-nested-models.qmd#def-r-squared)

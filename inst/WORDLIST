@@ -412,3 +412,6 @@ IRLS
 Levenberg
 Marquardt
 minimizer
+Haenszel
+Whickham
+collapsibility
