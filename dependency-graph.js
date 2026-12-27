@@ -16,9 +16,10 @@
      module and page (when the site's graph lists its modules, its sidebar sections), page or none
      for one site's tree, and site or none for the tree of all sites.
      They also have a Curvature slider, from straight arrows (0) to the old bend (1), at 0.3 by default.
-   In every graph, hovering over a box or dot, tapping it, or tabbing to it outlines its ancestors
-   (what it uses, directly or through a chain) in solid blue and its descendants (what uses it) in
-   dashed orange, and fades the rest (highlight()). */
+   In every graph, hovering over a box or dot, clicking or tapping it, or tabbing to it outlines its
+   ancestors (what it uses, directly or through a chain) in solid blue and its descendants (what uses
+   it) in dashed orange, and fades the rest.  A click keeps the outline on; a double-click opens the
+   node's definition (highlight()). */
 (function () {
   "use strict";
   var DEPTH = 2, NS = "http://www.w3.org/2000/svg";
@@ -528,10 +529,18 @@
      blue and its descendants (what uses it) in dashed orange, colors the arrows of those chains
      to match, and fades everything else.  The colors are the Okabe-Ito sky blue and orange, which
      colorblind readers tell apart and which stand out against the dark fills, and the line
-     styles differ too.  On a touch screen the first
-     tap on a node highlights it, a second tap follows its link, and a tap off the nodes clears
-     it.  `edges` are the drawn [used, user] pairs. */
+     styles differ too.  `edges` are the drawn [used, user] pairs.
+     With a mouse or pen, a click pins a node's highlight, a click on the pinned node or off the
+     nodes clears it, and a double-click follows the node's link.  A click with a modifier key and
+     a middle-click are left to the browser, so they still open the link in a new tab.
+     While a node is pinned, hovering changes nothing, so a chain can be traced across the tree;
+     tabbing to a node still highlights that node, and the pin shows again when focus leaves.
+     On a touch screen the first tap on a node pins it, a second tap follows its link, and a tap off
+     the nodes clears the pin.
+     directBox() makes a checkbox that stops the outline one arrow away from the node, at what it
+     uses directly and what uses it directly.  Every graph on the page follows that one setting. */
   var HL_CSS =
+    ".dg-node{cursor:pointer}" +
     ".dg-hl .dg-node,.dg-hl .dg-edge{opacity:0.15}" +
     ".dg-hl .dg-node.dg-on,.dg-hl .dg-node.dg-anc,.dg-hl .dg-node.dg-desc{opacity:1}" +
     ".dg-hl .dg-edge.dg-anc,.dg-hl .dg-edge.dg-desc{opacity:1;stroke-opacity:0.9;stroke-width:1.5px}" +
@@ -558,6 +567,30 @@
     }
     return seen;
   }
+  /* The keys one step from `k` through `adj`, not counting `k` itself. */
+  function near(adj, k) {
+    var seen = {};
+    (adj[k] || []).forEach(function (w) { if (w !== k) seen[w] = 1; });
+    return seen;
+  }
+  var direct = false;  // whether outlines stop one arrow away
+  var DIRECT_LABEL = "Only direct parents and children";
+  function directBox() {
+    var lab = document.createElement("label"), input = document.createElement("input");
+    lab.style.cssText = "margin-right:1.2em;font-size:0.9em";
+    input.type = "checkbox";
+    input.className = "dg-direct";
+    input.checked = direct;
+    input.style.cssText = "margin-right:0.4em;vertical-align:middle";
+    input.addEventListener("change", function () {
+      direct = input.checked;
+      Array.prototype.forEach.call(document.querySelectorAll("input.dg-direct"), function (x) { x.checked = direct; });
+      Array.prototype.forEach.call(document.querySelectorAll("svg"), function (x) { if (x.dgRefresh) x.dgRefresh(); });
+    });
+    lab.appendChild(input);
+    lab.appendChild(document.createTextNode(DIRECT_LABEL));
+    return lab;
+  }
   function highlight(svg, edges) {
     if (!document.getElementById("dg-hl-css")) {
       var css = document.createElement("style");
@@ -580,41 +613,71 @@
       if (k === shown) return;
       shown = k;
       svg.classList.toggle("dg-hl", k !== null);
-      var anc = k === null ? {} : reach(up, k), desc = k === null ? {} : reach(down, k);
+      var step = direct ? near : reach;
+      var above = k === null ? {} : step(up, k), below = k === null ? {} : step(down, k);
       Array.prototype.forEach.call(dots, function (a) {
         var x = a.getAttribute("data-k");
-        mark(a, k === null ? null : x === k ? "dg-on" : anc[x] ? "dg-anc" : desc[x] ? "dg-desc" : null);
+        mark(a, k === null ? null : x === k ? "dg-on" : above[x] ? "dg-anc" : below[x] ? "dg-desc" : null);
       });
       /* An arrow is on a chain into `k` when both its ends are `k` or ancestors, and on a chain
-         out of `k` when both are `k` or descendants. */
+         out of `k` when both are `k` or descendants.  With `direct`, one end must be `k`. */
       Array.prototype.forEach.call(lines, function (p) {
         var f = p.getAttribute("data-from"), t = p.getAttribute("data-to");
-        mark(p, k === null ? null : anc[f] && (t === k || anc[t]) ? "dg-anc" : desc[t] && (f === k || desc[f]) ? "dg-desc" : null);
+        mark(p, k === null || (direct && f !== k && t !== k) ? null : above[f] && (t === k || above[t]) ? "dg-anc" : below[t] && (f === k || below[f]) ? "dg-desc" : null);
       });
     }
-    function update() { show(hovered !== null ? hovered : focused !== null ? focused : pinned); }
+    function update() {
+      if (pinned !== null) show(focused !== null ? focused : pinned);
+      else show(hovered !== null ? hovered : focused);
+    }
+    svg.dgRefresh = function () { shown = null; update(); };  // the setting changed: outline again
+    function nodeOf(ev) { return ev.target && ev.target.closest ? ev.target.closest(".dg-node") : null; }
     function key(ev) {
-      var a = ev.target && ev.target.closest ? ev.target.closest(".dg-node") : null;
+      var a = nodeOf(ev);
       return a ? a.getAttribute("data-k") : null;
     }
+    function modified(ev) { return ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey; }
     svg.addEventListener("pointerover", function (ev) {
       if (ev.pointerType !== "touch") { hovered = key(ev); update(); }
     });
     svg.addEventListener("pointerleave", function () { hovered = null; update(); });
     svg.addEventListener("pointerdown", function (ev) { touch = ev.pointerType === "touch"; });
-    svg.addEventListener("focusin", function (ev) { focused = touch ? null : key(ev); update(); });
+    /* Only focus that the browser would show, so from the keyboard: a click focuses a link too, and
+       that must not keep a highlight on after the click that unpins it. */
+    svg.addEventListener("focusin", function (ev) {
+      focused = ev.target.matches(":focus-visible") ? key(ev) : null;
+      update();
+    });
     svg.addEventListener("focusout", function () { focused = null; update(); });
     svg.addEventListener("click", function (ev) {
-      if (!touch) return;
+      if (ev.detail === 0 || modified(ev)) return;  // Enter on a focused link, or a click to open a new tab
       var k = key(ev);
-      if (k !== null && k !== pinned) ev.preventDefault();  // the first tap outlines; the second follows the link
-      pinned = k;
+      focused = null;
+      if (touch) {
+        if (k !== null && k !== pinned) ev.preventDefault();  // the first tap outlines; the second follows the link
+        pinned = k;
+      } else if (k !== null) {
+        ev.preventDefault();
+        if (ev.detail > 1) return;  // the second click of a double-click, which dblclick handles
+        pinned = k === pinned ? null : k;
+        if (pinned === null) hovered = null;  // turn the outline off at once, with the pointer still on the node
+      } else if (pinned !== null) {
+        /* A shaded wedge of the radial layout links to its page, but here it is the background. */
+        if (ev.target.tagName !== "text") ev.preventDefault();
+        pinned = null;
+      }
       update();
+    });
+    svg.addEventListener("dblclick", function (ev) {
+      var a = nodeOf(ev);
+      if (!touch && a && a.hasAttribute("href") && !modified(ev)) location.href = a.getAttribute("href");
     });
     return svg;
   }
 
-  function legend(kinds, compact) {
+  /* The key of the colors and the note on how to use a graph.  `box` adds the directBox() checkbox;
+     a tree has its own beside its menus. */
+  function legend(kinds, compact, box) {
     var p = document.createElement("p");
     p.style.cssText = "font-size:0.85em;margin:0.4em 0";
     Object.keys(NAME).filter(function (c) { return kinds[c]; }).forEach(function (c) {
@@ -627,11 +690,15 @@
     var note = document.createElement("span");
     note.style.cssText = "display:block;margin-top:0.2em";
     var what = compact ? "box or dot" : "box";
-    note.textContent = (compact ? "Hover a box or dot for its name; click it to open the page. " : "") +
+    note.textContent = (compact ? "Hover over a box or dot for its name. " : "") +
       "Arrows point from what is used to what uses it. A dashed " + what + " is on another site. " +
       "Hover over a " + what + ", or tab to it, to outline what it uses, directly or through a chain, in solid blue, " +
-      "and what uses it in dashed orange; on a touch screen, tap it once to outline and again to open it.";
+      "and what uses it in dashed orange. Click it to keep the outline on, and click it again to turn the outline off. " +
+      "Double-click it, or click it with Ctrl or Cmd held down, to open it. " +
+      "On a touch screen, tap it once to outline and again to open it. " +
+      "With \u201c" + DIRECT_LABEL + "\u201d checked, the outline stops one arrow away.";
     p.appendChild(note);
+    if (box) p.appendChild(directBox());
     return p;
   }
 
@@ -669,7 +736,7 @@
       det.appendChild(sum);
       var kinds = {};
       levels.forEach(function (l) { l.forEach(function (x) { kinds[x.kind] = 1; }); });
-      det.appendChild(legend(kinds, false));
+      det.appendChild(legend(kinds, false, true));
       var drawn = false;
       det.addEventListener("toggle", function () {
         if (det.open && !drawn) { drawn = true; var s = document.createElement("div"); s.style.overflowX = "auto";
@@ -706,7 +773,7 @@
     var sum = document.createElement("summary");
     sum.textContent = summary;
     det.appendChild(sum);
-    if (compact) det.appendChild(legend(kinds, true));
+    if (compact) det.appendChild(legend(kinds, true, true));
     var drawn = false;
     det.addEventListener("toggle", function () {
       if (det.open && !drawn) { drawn = true; var s = document.createElement("div"); s.style.overflowX = "auto";
@@ -831,7 +898,7 @@
     host.appendChild(frame);
     var controls = document.createElement("p");
     frame.appendChild(controls);
-    var key = legend(kinds, true);
+    var key = legend(kinds, true, false);
     frame.appendChild(key);
     var how = document.createElement("span");
     how.style.cssText = "display:block;margin-top:0.2em";
@@ -865,6 +932,7 @@
     controls.appendChild(menu("Group by", groups, GROUP_NAME, state.group,
       function (v) { state.group = v; redraw(); }));
     controls.appendChild(slider("Curvature", state.bend, function (v) { state.bend = v; redraw(); }));
+    controls.appendChild(directBox());
     fullScreen(frame, controls);
     redraw();
   }

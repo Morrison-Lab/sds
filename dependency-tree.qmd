@@ -16,14 +16,14 @@ the nearer the center it sits and the bigger its dot.
 So each one sits inside everything that uses it.
 Each wedge is a module, in the order of the sidebar,
 and each shaded part of a wedge is a page.
-The rings layout puts each module on a ring outside every module it uses;
-modules that use none of each other share a ring, each taking an arc of it.
+The rings layout puts each module on a ring outside every module it uses.
+Modules that use none of each other share a ring, each taking an arc of it.
 The layered layout puts each module in a band and each page in a frame,
 with a box below each box on the same page that it uses.
 The menus above the tree switch the layout and the grouping.
 Arrows between pages are fainter than arrows within a page.
 Hover over a dot or box to see its name,
-and click it to open its page.
+and double-click it to open its page.
 
 ::: {#dependency-graph-site}
 :::
