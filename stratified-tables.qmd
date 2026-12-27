@@ -76,7 +76,7 @@ The sections that follow combine the odds ratios of several tables.
 
 {{< slidebreak >}}
 
-{{< include sds/_subfiles/stratified-tables/_thm-mantel-haenszel-weights.qmd >}}
+{{< include sds/_subfiles/stratified-tables/_prp-mantel-haenszel-weights.qmd >}}
 
 {{< slidebreak >}}
 

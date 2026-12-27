@@ -3,7 +3,7 @@
 #### The weights of the age groups in Whickham
 
 In the six age groups with $b_k c_k > 0$,
-@thm-mantel-haenszel-weights gives the same [estimate](#def-estimate) as @exm-mantel-haenszel-odds-ratio:
+@prp-mantel-haenszel-weights gives the same [estimate](#def-estimate) as @exm-mantel-haenszel-odds-ratio:
 
 ```{r}
 #| label: whickham-mh-weights
