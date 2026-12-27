@@ -4,11 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-26 21:03:04 (PST)
+Last modified: 2026-12-26 21:22:00 (PST)
 
 # How to read the tree
 
-Every definition and [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) in these notes is one dot or box, colored by kind. The radial layout, shown first, places and sizes each definition and theorem by how many of the others use it, directly or through a chain: the more that do, the nearer the center it sits and the bigger its dot. So each one sits inside everything that uses it. Each wedge is a module, in the order of the sidebar, and each shaded part of a wedge is a page. The rings layout puts each module on a ring outside every module it uses; modules that use none of each other share a ring, each taking an arc of it. The layered layout puts each module in a band and each page in a frame, with a box below each box on the same page that it uses. The menus above the tree switch the layout and the grouping. Arrows between pages are fainter than arrows within a page. Hover over a dot or box to see its name, and click it to open its page.
+Every definition and [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) in these notes is one dot or box, colored by kind. The radial layout, shown first, places and sizes each definition and theorem by how many of the others use it, directly or through a chain: the more that do, the nearer the center it sits and the bigger its dot. So each one sits inside everything that uses it. Each wedge is a module, in the order of the sidebar, and each shaded part of a wedge is a page. The rings layout puts each module on a ring outside every module it uses. Modules that use none of each other share a ring, each taking an arc of it. The layered layout puts each module in a band and each page in a frame, with a box below each box on the same page that it uses. The menus above the tree switch the layout and the grouping. Arrows between pages are fainter than arrows within a page. Hover over a dot or box to see its name, and double-click it to open its page.
 
 # With the prerequisites from the earlier notes
 
