@@ -1,4 +1,3 @@
-<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) -->
 ::: {#def-mantel-haenszel-odds-ratio}
 #### Mantel-Haenszel odds ratio
 
@@ -6,12 +5,12 @@
 
 With the cells of @def-stratum-odds-ratio,
 the **Mantel-Haenszel odds ratio** is one [estimate](#def-estimate)
-of an [odds ratio](#def-odds-ratio) that all $K$ [strata](#def-stratum) share
+of an [odds ratio](#def-odds-ratio) that all $\ngroups$ [strata](#def-stratum) share
 [@mantel1959statistical; @wikipedia_cmh; @wikipedia_odds_ratio]:
 
 $$
-\est{\ror}_{\text{MH}}
-\eqdef \frac{\sumto{k}{K} a_k d_k / n_k}{\sumto{k}{K} b_k c_k / n_k}.
+\emhor
+\eqdef \frac{\sumto{\groupidx}{\ngroups} \cellaof{\groupidx} \celldof{\groupidx} / \groupsize{\groupidx}}{\sumto{\groupidx}{\ngroups} \cellbof{\groupidx} \cellcof{\groupidx} / \groupsize{\groupidx}}.
 $$ {#eq-mantel-haenszel-odds-ratio}
 
 :::

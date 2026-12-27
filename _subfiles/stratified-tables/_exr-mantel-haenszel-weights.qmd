@@ -1,11 +1,10 @@
-<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) -->
 ::: {#exr-mantel-haenszel-weights}
 #### The Mantel-Haenszel odds ratio in terms of the stratum odds ratios
 
-Let every [stratum](#def-stratum) have a positive product $b_k c_k$,
-and let $w_k \eqdef b_k c_k / n_k$.
+Let every [stratum](#def-stratum) have a positive product $\cellbof{\groupidx} \cellcof{\groupidx}$,
+and let $\mhweight{\groupidx} \eqdef \cellbof{\groupidx} \cellcof{\groupidx} / \groupsize{\groupidx}$.
 
 Express the [Mantel-Haenszel odds ratio](#def-mantel-haenszel-odds-ratio)
-in terms of the weights $w_k$
-and the [stratum-specific odds ratios](#def-stratum-odds-ratio) $\est{\ror}_k$.
+in terms of the weights $\mhweight{\groupidx}$
+and the [stratum-specific odds ratios](#def-stratum-odds-ratio) $\erorof{\groupidx}$.
 :::

@@ -1,4 +1,3 @@
-<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) -->
 ::: {#exm-simpsons-paradox}
 #### Age, smoking, and death in Whickham
 
