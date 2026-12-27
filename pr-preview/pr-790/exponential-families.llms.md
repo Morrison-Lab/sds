@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-26 14:16:12 (PST)
+Last modified: 2026-12-26 20:13:58 (PST)
 
 Many of the distributions in this course, such as the [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) and [Normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) distributions, share one algebraic form for their [probability mass function](https://morrison-lab.github.io/pds/random-variables.html#def-pmf) or [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf). Distributions with that form are called an [exponential family](#def-exponential-family), and they share properties that make estimation easier. This page defines the form and its [natural parameter](#def-natural-parameter), and checks the form for the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) on data.
 
@@ -1011,7 +1021,553 @@ Many of the distributions in this course, such as the [Bernoulli](https://morris
 >
 >   The canonical link function is the [logit](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds), the function that takes a [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) to its [log odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds). The [diagram linking probability, odds, and log-odds](https://morrison-lab.github.io/pds/probability-basics.html#fig-prob-odds-log-odds) shows the logit as its two upper arrows, and the [expit](https://morrison-lab.github.io/mcs/functions.html#def-logistic-function), which converts back, as its two lower arrows.
 
-# 6 Further reading
+# 6 Maximum likelihood in an exponential family
+
+> **NOTE:**
+>
+> **Exercise 5 (The score function of an exponential family sample)** Let $X_1, \ldots, X_n$ be [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid), each with the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$. Let that distribution be in an [exponential family](#def-exponential-family) with [natural parameter](#def-natural-parameter) $\eta$, [statistic](sufficiency.llms.md#def-statistic) $T$, and log-partition function $A$. Let the set $\Theta$ of allowed values of $\eta$ be an [open interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval).
+>
+> Derive the [score function](intro-MLEs.llms.md#def-score) of the [sample](exploratory-descriptive.llms.md#def-sample) with respect to $\eta$, in terms of $T$ and $A$.
+
+> **NOTE:**
+>
+> *Solution 5*. The [log-likelihood](intro-MLEs.llms.md#def-loglik) of [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](exploratory-descriptive.llms.md#def-observation) is the [sum of their log-likelihoods](intro-MLEs.llms.md#thm-loglik-iid). We substitute [Equation 1](#eq-exponential-family):
+>
+> $$\begin{aligned}
+> {\ell\mathopen{}\left(\eta\right)\mathclose{}}
+> &= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\mathbb{f}\mathopen{}\left(x_i; \eta\right)\mathclose{}\right\}\mathclose{}}
+> && \text{(independence)}\\
+> &= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}} \, {\operatorname{exp}\mathopen{}\left\{\eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}
+> && \text{(}\href{#eq-exponential-family}{\text{Equation~1}}\text{)}\\
+> &= \sum_{i=1}^n\mathopen{}\left({\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}\right)\mathclose{}
+> && \text{(log of a product)}\\
+> &= \sum_{i=1}^n\mathopen{}\left({\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}} + \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right)\mathclose{}
+> && \text{(log of an exponential)}
+> \end{aligned}
+> \tag{14}$$
+>
+> We [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) one summand with respect to $\eta$:
+>
+> $$\begin{aligned}
+> &\frac{d }{d \eta} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}} + \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right)\mathclose{}
+> && \text{(one summand)}\\
+> &= \frac{d {\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}}}{d \eta} + \frac{d \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}}}{d \eta} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> && \text{(derivative of a sum)}\\
+> &= 0 + \frac{d \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}}}{d \eta} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> && \text{(free of } \eta\text{)}\\
+> &= 0 + {T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> && \text{(derivative of a line)}\\
+> &= {T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> && \text{(add 0)}
+> \end{aligned}
+> \tag{15}$$
+>
+> The [score function](intro-MLEs.llms.md#def-score) adds these terms:
+>
+> $$\begin{aligned}
+> {\ell'\mathopen{}\left(\eta\right)\mathclose{}}
+> &= \frac{d {\ell\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> && \text{(}\href{intro-MLEs.html#def-score}{\text{Definition: Score function}}\text{)}\\
+> &= \sum_{i=1}^n\mathopen{}\left({T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+> && \text{(derivative of a sum)}\\
+> &= \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - \sum_{i=1}^n\frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> && \text{(sum of a difference)}\\
+> &= \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> && \text{(add } n\text{ equal terms)}
+> \end{aligned}
+> \tag{16}$$
+
+> **NOTE:**
+>
+> **Theorem 4 (The score of an exponential family sample is the sum of the statistic minus its mean)** Let $X_1, \ldots, X_n$ be [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid), each with the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$. Let that distribution be in an [exponential family](#def-exponential-family) with [natural parameter](#def-natural-parameter) $\eta$, [statistic](sufficiency.llms.md#def-statistic) $T$, and log-partition function $A$. Let the set $\Theta$ of allowed values of $\eta$ be an [open interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval). Then the [score function](intro-MLEs.llms.md#def-score) ${\ell'\mathopen{}\left(\eta\right)\mathclose{}}$ of the [sample](exploratory-descriptive.llms.md#def-sample) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the statistic over the [observations](exploratory-descriptive.llms.md#def-observation), $\sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}}$, minus the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $n\, {\mathbb{E}\mathopen{}\left[{T\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}$ of that sum:
+>
+> $${\ell'\mathopen{}\left(\eta\right)\mathclose{}}
+> = \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> = \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, {\mathbb{E}\mathopen{}\left[{T\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}
+> \quad \forall\eta\in \Theta.
+> \tag{17}$$
+>
+> Source: Dobson and Barnett [\[2, Sec. 3.3\]](#ref-dobson4e), for one observation. The same score can also be written [with the mean as the parameter](mle-models.llms.md#rem-score-natural-exponential-family).
+
+> **NOTE:**
+>
+> *Proof*. The [log-likelihood](intro-MLEs.llms.md#def-loglik) of [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [observations](exploratory-descriptive.llms.md#def-observation) is the [sum of their log-likelihoods](intro-MLEs.llms.md#thm-loglik-iid). We substitute [Equation 1](#eq-exponential-family):
+>
+> $$\begin{aligned}
+> {\ell\mathopen{}\left(\eta\right)\mathclose{}}
+> &= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\mathbb{f}\mathopen{}\left(x_i; \eta\right)\mathclose{}\right\}\mathclose{}}
+> && \text{(independence)}\\
+> &= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}} \, {\operatorname{exp}\mathopen{}\left\{\eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}
+> && \text{(}\href{#eq-exponential-family}{\text{Equation~1}}\text{)}\\
+> &= \sum_{i=1}^n\mathopen{}\left({\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}\right)\mathclose{}
+> && \text{(log of a product)}\\
+> &= \sum_{i=1}^n\mathopen{}\left({\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}} + \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right)\mathclose{}
+> && \text{(log of an exponential)}
+> \end{aligned}
+> \tag{18}$$
+>
+> We [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) one summand with respect to $\eta$:
+>
+> $$\begin{aligned}
+> &\frac{d }{d \eta} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}} + \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right)\mathclose{}
+> && \text{(one summand)}\\
+> &= \frac{d {\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}}}{d \eta} + \frac{d \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}}}{d \eta} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> && \text{(derivative of a sum)}\\
+> &= 0 + \frac{d \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}}}{d \eta} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> && \text{(free of } \eta\text{)}\\
+> &= 0 + {T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> && \text{(derivative of a line)}\\
+> &= {T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> && \text{(add 0)}
+> \end{aligned}
+> \tag{19}$$
+>
+> The [score function](intro-MLEs.llms.md#def-score) adds these terms:
+>
+> $$\begin{aligned}
+> {\ell'\mathopen{}\left(\eta\right)\mathclose{}}
+> &= \frac{d {\ell\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> && \text{(}\href{intro-MLEs.html#def-score}{\text{Definition: Score function}}\text{)}\\
+> &= \sum_{i=1}^n\mathopen{}\left({T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+> && \text{(derivative of a sum)}\\
+> &= \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - \sum_{i=1}^n\frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> && \text{(sum of a difference)}\\
+> &= \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> && \text{(add } n\text{ equal terms)}
+> \end{aligned}
+> \tag{20}$$
+>
+> By [Theorem 1](#thm-log-partition-mean), the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the log-partition function is the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [statistic](sufficiency.llms.md#def-statistic), which gives the second equality of [Equation 17](#eq-exponential-family-score).
+
+> **NOTE:**
+>
+> **Example 17 (The score function of the cyclone counts)** The [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson) of [Example 1](#exm-poisson-exponential-family) has [natural parameter](#def-natural-parameter) $\eta= {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}}$, [statistic](sufficiency.llms.md#def-statistic) ${T\mathopen{}\left(x\right)\mathclose{}} = x$, and log-partition function ${A\mathopen{}\left(\eta\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}$. The natural parameter can be any [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). The $n= 13$ seasons had $\sum_{i=1}^nx_i= 72$ cyclones. By [Theorem 4](#thm-exponential-family-score), the [score function](intro-MLEs.llms.md#def-score) is
+>
+> $${\ell'\mathopen{}\left(\eta\right)\mathclose{}}
+> = \sum_{i=1}^nx_i- n\, {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}
+> = 72 - 13 \, {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}
+> \quad \forall\eta\in \mathbb{R}.
+> \tag{21}$$
+>
+> [Figure 1](#fig-poisson-exponential-family-score) shows this function. Where the score is positive, the model expects fewer than the 72 cyclones observed, and increasing $\eta$ increases the [likelihood](intro-MLEs.llms.md#def-lik).
+>
+> Code: plot the score function of the cyclone counts
+>
+> ``` downlit
+> cyclones <- c(6, 5, 4, 6, 6, 3, 12, 7, 4, 2, 6, 7, 4)
+> n_seasons <- length(cyclones)
+> total <- sum(cyclones)
+> sample_mean <- total / n_seasons
+> log_sample_mean <- log(sample_mean)
+> natural_parameters <- seq(1, 2.4, by = 0.01)
+>
+> score_curve <- tibble::tibble(
+>   `Natural parameter` = natural_parameters,
+>   Score = total - n_seasons * exp(natural_parameters)
+> )
+> zero_score <- tibble::tibble(
+>   `Natural parameter` = log_sample_mean,
+>   Score = 0
+> )
+>
+> score_curve |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = `Natural parameter`, y = Score) +
+>   ggplot2::geom_hline(yintercept = 0, linetype = "dashed") +
+>   ggplot2::geom_line(linewidth = 1, color = "#0072B2") +
+>   ggplot2::geom_point(data = zero_score, size = 3) +
+>   ggplot2::theme_bw(base_size = 14)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A falling curve of the score against the natural parameter, from 1 to 2.4. The score is about 37 at 1 and about -71 at 2.4. A point on the horizontal zero line marks where the curve crosses it, near 1.71.](exponential-families_files/figure-html/fig-poisson-exponential-family-score-1.png)](exponential-families_files/figure-html/fig-poisson-exponential-family-score-1.png "Figure 1: The score function of the 13 cyclone counts, against the natural parameter of the Poisson distribution. The score is the 72 cyclones observed minus the number that the model expects at each value of the natural parameter. The point marks where the score is zero.")
+> >
+> > Figure 1: The score function of the 13 cyclone counts, against the natural parameter of the Poisson distribution. The score is the 72 cyclones observed minus the number that the model expects at each value of the natural parameter. The point marks where the score is zero.
+
+> **NOTE:**
+>
+> **Exercise 6 (The derivative of the score of an exponential family sample)** In the setting of [Theorem 4](#thm-exponential-family-score), let $n$ be the number of [observations](exploratory-descriptive.llms.md#def-observation).
+>
+> Express the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [score function](intro-MLEs.llms.md#def-score) ${\ell'\mathopen{}\left(\eta\right)\mathclose{}}$ in terms of $n$ and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$ of the [statistic](sufficiency.llms.md#def-statistic).
+
+> **NOTE:**
+>
+> *Solution 6*. We [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the [score function](intro-MLEs.llms.md#def-score) and then use [Theorem 2](#thm-log-partition-variance):
+>
+> $$\begin{aligned}
+> \frac{d {\ell'\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> &= \frac{d }{d \eta} \mathopen{}\left(\sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+> && \text{(}\href{#thm-exponential-family-score}{\text{Theorem~4}}\text{)}\\
+> &= \frac{d }{d \eta} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d }{d \eta} \mathopen{}\left(n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+> && \text{(derivative of a difference)}\\
+> &= 0 - \frac{d }{d \eta} \mathopen{}\left(n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+> && \text{(free of } \eta\text{)}\\
+> &= - \frac{d }{d \eta} \mathopen{}\left(n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+> && \text{(subtract from 0)}\\
+> &= - n\, \frac{d ^2 {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta^2}
+> && \text{(constant factor)}\\
+> &= - n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+> && \text{(}\href{#thm-log-partition-variance}{\text{Theorem~2}}\text{)}
+> \end{aligned}
+> \tag{22}$$
+
+> **NOTE:**
+>
+> **Lemma 1 (The derivative of the score is minus the sample size times the variance of the statistic)** Let $X_1, \ldots, X_n$ be [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid), each with the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$. Let that distribution be in an [exponential family](#def-exponential-family) with [natural parameter](#def-natural-parameter) $\eta$, [statistic](sufficiency.llms.md#def-statistic) $T$, and log-partition function $A$. Let the set $\Theta$ of allowed values of $\eta$ be an [open interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval). Then the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [score function](intro-MLEs.llms.md#def-score) ${\ell'\mathopen{}\left(\eta\right)\mathclose{}}$ is minus the number of [observations](exploratory-descriptive.llms.md#def-observation), $n$, times the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$ of the statistic:
+>
+> $$\frac{d {\ell'\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta} = - n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+> \quad \forall\eta\in \Theta.
+> \tag{23}$$
+
+> **NOTE:**
+>
+> *Proof*. By [Theorem 4](#thm-exponential-family-score) and [Theorem 2](#thm-log-partition-variance):
+>
+> $$\begin{aligned}
+> \frac{d {\ell'\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> &= \frac{d }{d \eta} \mathopen{}\left(\sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+> && \text{(}\href{#thm-exponential-family-score}{\text{Theorem~4}}\text{)}\\
+> &= \frac{d }{d \eta} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d }{d \eta} \mathopen{}\left(n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+> && \text{(derivative of a difference)}\\
+> &= 0 - \frac{d }{d \eta} \mathopen{}\left(n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+> && \text{(free of } \eta\text{)}\\
+> &= - \frac{d }{d \eta} \mathopen{}\left(n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+> && \text{(subtract from 0)}\\
+> &= - n\, \frac{d ^2 {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta^2}
+> && \text{(constant factor)}\\
+> &= - n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+> && \text{(}\href{#thm-log-partition-variance}{\text{Theorem~2}}\text{)}
+> \end{aligned}
+> \tag{24}$$
+
+> **NOTE:**
+>
+> **Exercise 7 (The maximum likelihood estimate of a natural parameter)** In the setting of [Lemma 1](#lem-exponential-family-score-derivative), let the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$ be positive at every value of $\eta$ in the set $\Theta$ of allowed values.
+>
+> Consider this equation in $\hat{\eta} \in \Theta$:
+>
+> $$\frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta} = \frac{1}{n} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}}.
+> \tag{25}$$
+>
+> Show that the [solutions](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution) of [Equation 25](#eq-exponential-family-mle-exr) are the [maximum likelihood estimates](intro-MLEs.llms.md#def-mle) of $\eta$.
+
+> **NOTE:**
+>
+> *Solution 7*. By [Theorem 4](#thm-exponential-family-score), the [score equation](intro-MLEs.llms.md#def-score-equation) ${\ell'\mathopen{}\left(\hat{\eta}\right)\mathclose{}} = 0$ can be rewritten one step at a time, and each step can be reversed:
+>
+> $$\begin{aligned}
+> \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta} &= 0
+> && \text{(}\href{intro-MLEs.html#def-score-equation}{\text{Definition: Score equation}}\text{)}\\
+> \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} &= n\, \frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta}
+> && \text{(add to both sides)}\\
+> \frac{1}{n} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} &= \frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta}
+> && \text{(divide both sides by } n\text{)}
+> \end{aligned}
+> \tag{26}$$
+>
+> So $\hat{\eta}$ satisfies the equation in the statement [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [score](intro-MLEs.llms.md#def-score) is zero there.
+>
+> **A [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) has a score of zero.** The [log-likelihood](intro-MLEs.llms.md#def-loglik) has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), the score, at every allowed value. The set $\Theta$ is an [open interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval), so the log-likelihood can have a [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) only at a [critical point](https://morrison-lab.github.io/vcods/optimization-critical-points.html#def-critical-point), where the score is zero.
+>
+> **A value with a score of zero is a maximum likelihood estimate.** By [Lemma 1](#lem-exponential-family-score-derivative), the derivative of the score is $- n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$, which is negative at every allowed value. So the score falls as $\eta$ increases: if it is zero at $\hat{\eta}$, then it is positive at the allowed values less than $\hat{\eta}$, and negative at the allowed values greater than $\hat{\eta}$. The log-likelihood therefore rises up to $\hat{\eta}$ and falls after it, so it is greater at $\hat{\eta}$ than at every other allowed value. A value that maximizes the log-likelihood also maximizes the [likelihood](intro-MLEs.llms.md#def-lik), by the [theorem on using the log-likelihood](intro-MLEs.llms.md#thm-mle-use-log).
+
+> **NOTE:**
+>
+> **Theorem 5 (The maximum likelihood estimate makes the mean of the statistic equal its sample mean)** Let $X_1, \ldots, X_n$ be [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid), each with the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$. Let that distribution be in an [exponential family](#def-exponential-family) with [natural parameter](#def-natural-parameter) $\eta$, [statistic](sufficiency.llms.md#def-statistic) $T$, and log-partition function $A$. Let the set $\Theta$ of allowed values of $\eta$ be an [open interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval), and let the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$ of the statistic be positive at every allowed value.
+>
+> An allowed value $\hat{\eta}$ is a [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) of $\eta$ [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta}$ of the statistic at that value equals the [sample mean](exploratory-descriptive.llms.md#def-sample-mean) of the statistic:
+>
+> $$\frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta}
+> = \frac{1}{n} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}}.
+> \tag{27}$$
+
+> **NOTE:**
+>
+> *Proof*. By [Theorem 4](#thm-exponential-family-score), the [score equation](intro-MLEs.llms.md#def-score-equation) ${\ell'\mathopen{}\left(\hat{\eta}\right)\mathclose{}} = 0$ can be rewritten one step at a time, and each step can be reversed:
+>
+> $$\begin{aligned}
+> \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta} &= 0
+> && \text{(}\href{intro-MLEs.html#def-score-equation}{\text{Definition: Score equation}}\text{)}\\
+> \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} &= n\, \frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta}
+> && \text{(add to both sides)}\\
+> \frac{1}{n} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} &= \frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta}
+> && \text{(divide both sides by } n\text{)}
+> \end{aligned}
+> \tag{28}$$
+>
+> So $\hat{\eta}$ satisfies the equation in the statement [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) the [score](intro-MLEs.llms.md#def-score) is zero there.
+>
+> **A [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) has a score of zero.** The [log-likelihood](intro-MLEs.llms.md#def-loglik) has a [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), the score, at every allowed value. The set $\Theta$ is an [open interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval), so the log-likelihood can have a [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) only at a [critical point](https://morrison-lab.github.io/vcods/optimization-critical-points.html#def-critical-point), where the score is zero.
+>
+> **A value with a score of zero is a maximum likelihood estimate.** By [Lemma 1](#lem-exponential-family-score-derivative), the derivative of the score is $- n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$, which is negative at every allowed value. So the score falls as $\eta$ increases: if it is zero at $\hat{\eta}$, then it is positive at the allowed values less than $\hat{\eta}$, and negative at the allowed values greater than $\hat{\eta}$. The log-likelihood therefore rises up to $\hat{\eta}$ and falls after it, so it is greater at $\hat{\eta}$ than at every other allowed value. A value that maximizes the log-likelihood also maximizes the [likelihood](intro-MLEs.llms.md#def-lik), by the [theorem on using the log-likelihood](intro-MLEs.llms.md#thm-mle-use-log).
+
+> **NOTE:**
+>
+> **Exercise 8 (The number of maximum likelihood estimates of a natural parameter)** Consider the setting of [Theorem 5](#thm-exponential-family-mle).
+>
+> Show that $\eta$ has no more than one [maximum likelihood estimate](intro-MLEs.llms.md#def-mle).
+
+> **NOTE:**
+>
+> *Solution 8*. Let $\hat{\eta}_1$ and $\hat{\eta}_2$ be [maximum likelihood estimates](intro-MLEs.llms.md#def-mle) of $\eta$. By [Theorem 5](#thm-exponential-family-mle), both make the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [statistic](sufficiency.llms.md#def-statistic) equal its [sample mean](exploratory-descriptive.llms.md#def-sample-mean):
+>
+> $$\frac{d {A\mathopen{}\left(\hat{\eta}_1\right)\mathclose{}}}{d \eta}
+> = \frac{1}{n} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}}
+> = \frac{d {A\mathopen{}\left(\hat{\eta}_2\right)\mathclose{}}}{d \eta}.
+> \tag{29}$$
+>
+> By [Theorem 2](#thm-log-partition-variance), the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$, which is positive at every allowed value. So $\frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}$ rises as $\eta$ increases, and it takes different values at different allowed values. It takes the same value at the two [estimates](estimation.llms.md#def-estimate), so they are equal:
+>
+> $$\hat{\eta}_1 = \hat{\eta}_2.
+> \tag{30}$$
+
+> **NOTE:**
+>
+> **Corollary 1 (A natural parameter has no more than one maximum likelihood estimate)** Let $X_1, \ldots, X_n$ be [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid), each with the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$. Let that distribution be in an [exponential family](#def-exponential-family) with [natural parameter](#def-natural-parameter) $\eta$, [statistic](sufficiency.llms.md#def-statistic) $T$, and log-partition function $A$. Let the set $\Theta$ of allowed values of $\eta$ be an [open interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval), and let the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$ of the statistic be positive at every allowed value. Then $\eta$ has no more than one [maximum likelihood estimate](intro-MLEs.llms.md#def-mle): any two maximum likelihood estimates $\hat{\eta}_1$ and $\hat{\eta}_2$ of $\eta$ are equal.
+>
+> $$\hat{\eta}_1 = \hat{\eta}_2
+> \tag{31}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\hat{\eta}_1$ and $\hat{\eta}_2$ be [maximum likelihood estimates](intro-MLEs.llms.md#def-mle) of $\eta$. By [Theorem 5](#thm-exponential-family-mle), both make the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [statistic](sufficiency.llms.md#def-statistic) equal its [sample mean](exploratory-descriptive.llms.md#def-sample-mean):
+>
+> $$\frac{d {A\mathopen{}\left(\hat{\eta}_1\right)\mathclose{}}}{d \eta}
+> = \frac{1}{n} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}}
+> = \frac{d {A\mathopen{}\left(\hat{\eta}_2\right)\mathclose{}}}{d \eta}.
+> \tag{32}$$
+>
+> By [Theorem 2](#thm-log-partition-variance), the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$, which is positive at every allowed value. So $\frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}$ rises as $\eta$ increases, and it takes different values at different allowed values. It takes the same value at the two [estimates](estimation.llms.md#def-estimate), so they are equal:
+>
+> $$\hat{\eta}_1 = \hat{\eta}_2.
+> \tag{33}$$
+
+> **NOTE:**
+>
+> **Example 18 (The maximum likelihood estimate of the log odds of low birth weight)** In the births of [Example 3](#exm-bernoulli-exponential-family), 59 of the 189 babies had low birth weight. For the [Bernoulli distribution](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli), the [natural parameter](#def-natural-parameter) is the [log odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds), the [statistic](sufficiency.llms.md#def-statistic) is ${T\mathopen{}\left(x\right)\mathclose{}} = x$, and the log-partition function is ${A\mathopen{}\left(\eta\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{1 + {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}$. The log odds can be any [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers), and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of the statistic, ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \pi\mathopen{}\left(1 - \pi\right)\mathclose{}$, is positive at each one, so [Theorem 5](#thm-exponential-family-mle) applies. [Example 16](#exm-canonical-links) finds the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the log-partition function, so [Equation 27](#eq-exponential-family-mle) becomes
+>
+> $$\frac{{\operatorname{exp}\mathopen{}\left\{\hat{\eta}\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{\hat{\eta}\right\}\mathclose{}}}
+> = \frac{1}{n} \sum_{i=1}^nx_i
+> = \frac{59}{189}.
+> \tag{34}$$
+>
+> The left side is the success [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) at log odds $\hat{\eta}$. So the [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) is the log odds of the [sample mean](exploratory-descriptive.llms.md#def-sample-mean):
+>
+> $$\begin{aligned}
+> \hat{\eta}
+> &= {\operatorname{log}\mathopen{}\left\{\frac{59 / 189}{1 - 59 / 189}\right\}\mathclose{}}
+> && \text{(log odds of the sample mean)}\\
+> &= {\operatorname{log}\mathopen{}\left\{\frac{59 / 189}{130 / 189}\right\}\mathclose{}}
+> && \text{(subtract)}\\
+> &= {\operatorname{log}\mathopen{}\left\{\frac{59}{130}\right\}\mathclose{}}
+> && \text{(multiply numerator and denominator by 189)}\\
+> &\approx -0.79
+> && \text{(take the logarithm)}
+> \end{aligned}
+> \tag{35}$$
+>
+> By [Corollary 1](#cor-exponential-family-mle-unique), ${\operatorname{log}\mathopen{}\left\{59 / 130\right\}\mathclose{}}$ is the only maximum likelihood estimate.
+>
+> [Figure 2](#fig-bernoulli-exponential-family-mle) shows how the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) curve and the sample mean fix the [estimate](estimation.llms.md#def-estimate).
+>
+> Code: plot the mean against the natural parameter
+>
+> ``` downlit
+> low <- MASS::birthwt$low
+> sample_mean <- mean(low)
+> sample_log_odds <- qlogis(sample_mean)
+> log_odds_grid <- seq(-5, 5, by = 0.05)
+> model_means <- plogis(log_odds_grid)
+>
+> mean_curve <- tibble::tibble(
+>   `Natural parameter` = log_odds_grid,
+>   Mean = model_means
+> )
+> estimate <- tibble::tibble(
+>   `Natural parameter` = sample_log_odds,
+>   Mean = sample_mean
+> )
+>
+> mean_curve |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = `Natural parameter`, y = Mean) +
+>   ggplot2::geom_hline(yintercept = sample_mean, linetype = "dashed") +
+>   ggplot2::geom_segment(
+>     data = estimate,
+>     ggplot2::aes(xend = `Natural parameter`),
+>     yend = 0,
+>     linetype = "dotted"
+>   ) +
+>   ggplot2::geom_line(linewidth = 1, color = "#0072B2") +
+>   ggplot2::geom_point(data = estimate, size = 3) +
+>   ggplot2::theme_bw(base_size = 14)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![A rising S-shaped curve of the mean against the natural parameter, from near 0 at -5 to near 1 at 5. A dashed horizontal line at 0.31 meets the curve at a point, and a dotted vertical line drops from there to -0.79 on the horizontal axis.](exponential-families_files/figure-html/fig-bernoulli-exponential-family-mle-1.png)](exponential-families_files/figure-html/fig-bernoulli-exponential-family-mle-1.png "Figure 2: The mean of a Bernoulli distribution against its natural parameter, the log odds. The dashed horizontal line is the sample mean of the low birth weight indicator, 59/189. The curve reaches that height at the maximum likelihood estimate, marked by the point and the dotted vertical line.")
+> >
+> > Figure 2: The mean of a Bernoulli distribution against its natural parameter, the log odds. The dashed horizontal line is the sample mean of the low birth weight indicator, 59/189. The curve reaches that height at the maximum likelihood estimate, marked by the point and the dotted vertical line.
+
+> **NOTE:**
+>
+> **Exercise 9 (The observed information about a natural parameter)** The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [score function](intro-MLEs.llms.md#def-score) of a [sample](exploratory-descriptive.llms.md#def-sample) from an [exponential family](#def-exponential-family), with respect to the [natural parameter](#def-natural-parameter) $\eta$, is given by [Lemma 1](#lem-exponential-family-score-derivative).
+>
+> Find the [observed information](intro-MLEs.llms.md#def-oinf) ${I\mathopen{}\left(\eta\right)\mathclose{}}$ of the sample.
+
+> **NOTE:**
+>
+> *Solution 9*. With one parameter, the [Hessian](intro-MLEs.llms.md#def-hessian) of the [log-likelihood](intro-MLEs.llms.md#def-loglik) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [score function](intro-MLEs.llms.md#def-score), by the [theorem on the Hessian and the score](intro-MLEs.llms.md#thm-hessian-score). So the [observed information](intro-MLEs.llms.md#def-oinf) is:
+>
+> $$\begin{aligned}
+> {I\mathopen{}\left(\eta\right)\mathclose{}}
+> &= - \frac{d {\ell'\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> && \text{(}\href{intro-MLEs.html#def-oinf}{\text{Definition: Observed information matrix}}\text{)}\\
+> &= - \mathopen{}\left(- n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}
+> && \text{(}\href{#lem-exponential-family-score-derivative}{\text{Lemma~1}}\text{)}\\
+> &= n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+> && \text{(two negatives make a positive)}
+> \end{aligned}
+> \tag{36}$$
+
+> **NOTE:**
+>
+> **Theorem 6 (The observed information about a natural parameter is the sample size times the variance of the statistic)** Let $X_1, \ldots, X_n$ be [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid), each with the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$. Let that distribution be in an [exponential family](#def-exponential-family) with [natural parameter](#def-natural-parameter) $\eta$, [statistic](sufficiency.llms.md#def-statistic) $T$, and log-partition function $A$. Let the set $\Theta$ of allowed values of $\eta$ be an [open interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval). Then the [observed information](intro-MLEs.llms.md#def-oinf) ${I\mathopen{}\left(\eta\right)\mathclose{}}$ is the number of [observations](exploratory-descriptive.llms.md#def-observation), $n$, times the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$ of the statistic:
+>
+> $${I\mathopen{}\left(\eta\right)\mathclose{}} = n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+> \quad \forall\eta\in \Theta.
+> \tag{37}$$
+
+> **NOTE:**
+>
+> *Proof*. With one parameter, the [Hessian](intro-MLEs.llms.md#def-hessian) of the [log-likelihood](intro-MLEs.llms.md#def-loglik) is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [score function](intro-MLEs.llms.md#def-score), by the [theorem on the Hessian and the score](intro-MLEs.llms.md#thm-hessian-score). So the [observed information](intro-MLEs.llms.md#def-oinf) is:
+>
+> $$\begin{aligned}
+> {I\mathopen{}\left(\eta\right)\mathclose{}}
+> &= - \frac{d {\ell'\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+> && \text{(}\href{intro-MLEs.html#def-oinf}{\text{Definition: Observed information matrix}}\text{)}\\
+> &= - \mathopen{}\left(- n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}
+> && \text{(}\href{#lem-exponential-family-score-derivative}{\text{Lemma~1}}\text{)}\\
+> &= n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+> && \text{(two negatives make a positive)}
+> \end{aligned}
+> \tag{38}$$
+
+> **NOTE:**
+>
+> **Exercise 10 (The expected information about a natural parameter)** Consider the setting of [Theorem 6](#thm-exponential-family-observed-information).
+>
+> Find the [expected information](intro-MLEs.llms.md#def-einf) ${\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}}$ of the [sample](exploratory-descriptive.llms.md#def-sample).
+
+> **NOTE:**
+>
+> *Solution 10*. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$ depends on $\eta$, but not on the [observations](exploratory-descriptive.llms.md#def-observation). So by [Theorem 6](#thm-exponential-family-observed-information), the [observed information](intro-MLEs.llms.md#def-oinf) is not random, and it equals its own [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), the [expected information](intro-MLEs.llms.md#def-einf):
+>
+> $$\begin{aligned}
+> {\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{I\mathopen{}\left(\eta\right)\mathclose{}}\right]\mathclose{}}
+> && \text{(definition of the expected information)}\\
+> &= {\mathbb{E}\mathopen{}\left[n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right]\mathclose{}}
+> && \text{(}\href{#thm-exponential-family-observed-information}{\text{Theorem~6}}\text{)}\\
+> &= n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+> && \text{(the mean of a constant is the constant)}
+> \end{aligned}
+> \tag{39}$$
+
+> **NOTE:**
+>
+> **Corollary 2 (The expected information about a natural parameter is the sample size times the variance of the statistic)** Let $X_1, \ldots, X_n$ be [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid), each with the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) of a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) $X$. Let that distribution be in an [exponential family](#def-exponential-family) with [natural parameter](#def-natural-parameter) $\eta$, [statistic](sufficiency.llms.md#def-statistic) $T$, and log-partition function $A$. Let the set $\Theta$ of allowed values of $\eta$ be an [open interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval). Then the [expected information](intro-MLEs.llms.md#def-einf) ${\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}}$ is the number of [observations](exploratory-descriptive.llms.md#def-observation), $n$, times the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$ of the statistic:
+>
+> $${\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}} = n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+> \quad \forall\eta\in \Theta.
+> \tag{40}$$
+>
+> Source: Dobson and Barnett [\[2, Sec. 3.3\]](#ref-dobson4e), for one observation.
+
+> **NOTE:**
+>
+> *Proof*. The [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}$ depends on $\eta$, but not on the [observations](exploratory-descriptive.llms.md#def-observation). So by [Theorem 6](#thm-exponential-family-observed-information), the [observed information](intro-MLEs.llms.md#def-oinf) is not random, and it equals its own [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), the [expected information](intro-MLEs.llms.md#def-einf):
+>
+> $$\begin{aligned}
+> {\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{I\mathopen{}\left(\eta\right)\mathclose{}}\right]\mathclose{}}
+> && \text{(definition of the expected information)}\\
+> &= {\mathbb{E}\mathopen{}\left[n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right]\mathclose{}}
+> && \text{(}\href{#thm-exponential-family-observed-information}{\text{Theorem~6}}\text{)}\\
+> &= n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+> && \text{(the mean of a constant is the constant)}
+> \end{aligned}
+> \tag{41}$$
+
+> **NOTE:**
+>
+> **Example 19 (The information about the natural parameter in the cyclone counts)**
+>
+> For the [Poisson distribution](https://morrison-lab.github.io/pds/distributions.html#def-poisson), the [statistic](sufficiency.llms.md#def-statistic) is the count itself, ${T\mathopen{}\left(X\right)\mathclose{}} = X$. By [Example 7](#exm-poisson-log-partition-variance), its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is ${\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}$, which is positive at every [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $\eta$. By [Theorem 5](#thm-exponential-family-mle), the [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) from the 13 cyclone counts satisfies ${\operatorname{exp}\mathopen{}\left\{\hat{\eta}\right\}\mathclose{}} = 72 / 13$. At $\hat{\eta}$, [Corollary 2](#cor-exponential-family-expected-information) gives:
+>
+> $$\begin{aligned}
+> {\mathcal{I}\mathopen{}\left(\hat{\eta}\right)\mathclose{}}
+> &= n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+> && \text{(}\href{#cor-exponential-family-expected-information}{\text{Corollary~2}}\text{)}\\
+> &= n\, {\operatorname{exp}\mathopen{}\left\{\hat{\eta}\right\}\mathclose{}}
+> && \text{(}\href{#exm-poisson-log-partition-variance}{\text{Example~7}}\text{)}\\
+> &= 13 \cdot\frac{72}{13}
+> && \text{(substitute the counts)}\\
+> &= 72
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{42}$$
+>
+> By the [central limit theorem for maximum likelihood estimates](intro-MLEs.llms.md#thm-dist-mle), the [estimator](estimation.llms.md#def-estimator) has a variance of about $1 / {\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}}$ when the number of [observations](exploratory-descriptive.llms.md#def-observation) is large. Evaluating the information at $\hat{\eta}$ [estimates](estimation.llms.md#def-estimate) that variance as $1 / 72$. Software for [generalized linear models](#def-glm) finds the same number. We fit a [generalized linear model](#def-glm) that has only an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), which is $\eta$, and take the [reciprocal](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the estimated variance that the software reports.
+>
+> ## R
+>
+> Show code
+>
+> ``` downlit
+> cyclones <- c(6, 5, 4, 6, 6, 3, 12, 7, 4, 2, 6, 7, 4)
+> fit <- glm(cyclones ~ 1, family = poisson)
+>
+> coefficients <- coef(fit)
+> estimate <- unname(coefficients)
+> covariance <- vcov(fit)
+> estimated_variance <- covariance[1, 1]
+> information <- 1 / estimated_variance
+>
+> tibble::tibble(estimate, information)
+> ```
+>
+> ## Python
+>
+> Show code
+>
+> ``` python
+> import numpy as np
+> import pandas as pd
+> import statsmodels.api as sm
+>
+> cyclones = np.array([6, 5, 4, 6, 6, 3, 12, 7, 4, 2, 6, 7, 4])
+> intercept_column = np.ones_like(cyclones)
+> family = sm.families.Poisson()
+> fit = sm.GLM(cyclones, intercept_column, family=family).fit()
+>
+> covariance = fit.cov_params()
+> estimated_variance = np.diag(covariance)
+>
+> pd.DataFrame(
+>     {
+>         "estimate": fit.params,
+>         "information": 1 / estimated_variance,
+>     }
+> )
+> #>    estimate  information
+> #> 0  1.711717    72.000002
+> ```
+>
+> The estimate is 1.712, which is the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of 72/13, and the information is 72.
+
+# 7 Further reading
 
 - The [logistic regression](https://morrison-lab.github.io/rme/chapters/logistic-regression.html) chapter of the regression notes uses the [log odds](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds) as its link. Linear models with a link function are called generalized linear models [\[2, Ch. 3\]](#ref-dobson4e).
 

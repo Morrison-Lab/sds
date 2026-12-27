@@ -114,7 +114,10 @@ div.csl-indent {
 <link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/callouty-theorem-1.9.6/callouty-theorem.js"></script>
 <link href="site_libs/quarto-contrib/callouty-theorem-1.9.6/callouty-theorem.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -338,6 +341,36 @@ cookieconsent.run({
 })();
 </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
 <script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script><style>
+div.callout-exm.callout {
+  border-left-color: #6A1B9A;
+}
+div.callout-exm.callout-style-default .callout-header {
+  background-color: rgba(106, 27, 154, 0.13);
+}
+div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-solution.callout {
+  border-left-color: #4E342E;
+}
+div.callout-solution.callout-style-default .callout-header {
+  background-color: rgba(78, 52, 46, 0.13);
+}
+div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-exr.callout {
+  border-left-color: #FFA500;
+}
+div.callout-exr.callout-style-default .callout-header {
+  background-color: rgba(255, 165, 0, 0.13);
+}
+div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-def.callout {
   border-left-color: #1B5E20;
 }
@@ -348,6 +381,36 @@ div.callout-def .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-def.callout-style-default .callout-icon::before, div.callout-def.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231B5E20" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
+div.callout-remark.callout {
+  border-left-color: #AD1457;
+}
+div.callout-remark.callout-style-default .callout-header {
+  background-color: rgba(173, 20, 87, 0.13);
+}
+div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-proof.callout {
+  border-left-color: #37474F;
+}
+div.callout-proof.callout-style-default .callout-header {
+  background-color: rgba(55, 71, 79, 0.13);
+}
+div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-cor.callout {
+  border-left-color: #00838F;
+}
+div.callout-cor.callout-style-default .callout-header {
+  background-color: rgba(0, 131, 143, 0.13);
+}
+div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
 div.callout-lem.callout {
   border-left-color: #1565C0;
 }
@@ -357,6 +420,16 @@ div.callout-lem.callout-style-default .callout-header {
 div.callout-lem .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-lem.callout-style-default .callout-icon::before, div.callout-lem.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%231565C0" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+}
+div.callout-fig.callout {
+  border-left-color: #757575;
+}
+div.callout-fig.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
+}
+div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-videos.callout {
   border-left-color: #283593;
@@ -371,56 +444,6 @@ div.callout-videos.callout-style-default .callout-icon::before, div.callout-vide
   font-style: normal;
   content: '\f144' !important;
   background-image: none;
-}
-div.callout-remark.callout {
-  border-left-color: #AD1457;
-}
-div.callout-remark.callout-style-default .callout-header {
-  background-color: rgba(173, 20, 87, 0.13);
-}
-div.callout-remark .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-remark.callout-style-default .callout-icon::before, div.callout-remark.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23AD1457" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-fig.callout {
-  border-left-color: #757575;
-}
-div.callout-fig.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-fig .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-fig.callout-style-default .callout-icon::before, div.callout-fig.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exr.callout {
-  border-left-color: #FFA500;
-}
-div.callout-exr.callout-style-default .callout-header {
-  background-color: rgba(255, 165, 0, 0.13);
-}
-div.callout-exr .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exr.callout-style-default .callout-icon::before, div.callout-exr.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23FFA500" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-exm.callout {
-  border-left-color: #6A1B9A;
-}
-div.callout-exm.callout-style-default .callout-header {
-  background-color: rgba(106, 27, 154, 0.13);
-}
-div.callout-exm .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exm.callout-style-default .callout-icon::before, div.callout-exm.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236A1B9A" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-tbl.callout {
-  border-left-color: #757575;
-}
-div.callout-tbl.callout-style-default .callout-header {
-  background-color: rgba(117, 117, 117, 0.13);
-}
-div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-reading.callout {
   border-left-color: #00695C;
@@ -446,15 +469,15 @@ div.callout-cnj .callout-toggle::before {  background-image: url('data:image/svg
 div.callout-cnj.callout-style-default .callout-icon::before, div.callout-cnj.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23558B2F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
-div.callout-cor.callout {
-  border-left-color: #00838F;
+div.callout-tbl.callout {
+  border-left-color: #757575;
 }
-div.callout-cor.callout-style-default .callout-header {
-  background-color: rgba(0, 131, 143, 0.13);
+div.callout-tbl.callout-style-default .callout-header {
+  background-color: rgba(117, 117, 117, 0.13);
 }
-div.callout-cor .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-cor.callout-style-default .callout-icon::before, div.callout-cor.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2300838F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
+div.callout-tbl .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-tbl.callout-style-default .callout-icon::before, div.callout-tbl.callout-titled .callout-icon::before {
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23757575" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 div.callout-prp.callout {
   border-left-color: #827717;
@@ -465,26 +488,6 @@ div.callout-prp.callout-style-default .callout-header {
 div.callout-prp .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
 div.callout-prp.callout-style-default .callout-icon::before, div.callout-prp.callout-titled .callout-icon::before {
   background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23827717" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-proof.callout {
-  border-left-color: #37474F;
-}
-div.callout-proof.callout-style-default .callout-header {
-  background-color: rgba(55, 71, 79, 0.13);
-}
-div.callout-proof .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-proof.callout-style-default .callout-icon::before, div.callout-proof.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2337474F" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
-}
-div.callout-solution.callout {
-  border-left-color: #4E342E;
-}
-div.callout-solution.callout-style-default .callout-header {
-  background-color: rgba(78, 52, 46, 0.13);
-}
-div.callout-solution .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-solution.callout-style-default .callout-icon::before, div.callout-solution.callout-titled .callout-icon::before {
-  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%234E342E" class="bi bi-exclamation-triangle" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057zm1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566z"/></svg>');
 }
 </style>
 <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
@@ -1112,7 +1115,8 @@ window.Quarto = {
   <li><a href="#sec-exponential-family-sufficiency" id="toc-sec-exponential-family-sufficiency" class="nav-link" data-scroll-target="#sec-exponential-family-sufficiency"><span class="header-section-number">3</span> Sufficiency in an exponential family</a></li>
   <li><a href="#sec-glm" id="toc-sec-glm" class="nav-link" data-scroll-target="#sec-glm"><span class="header-section-number">4</span> Generalized linear models</a></li>
   <li><a href="#sec-canonical-link" id="toc-sec-canonical-link" class="nav-link" data-scroll-target="#sec-canonical-link"><span class="header-section-number">5</span> The canonical link function</a></li>
-  <li><a href="#sec-exponential-families-reading" id="toc-sec-exponential-families-reading" class="nav-link" data-scroll-target="#sec-exponential-families-reading"><span class="header-section-number">6</span> Further reading</a></li>
+  <li><a href="#sec-exponential-family-mle" id="toc-sec-exponential-family-mle" class="nav-link" data-scroll-target="#sec-exponential-family-mle"><span class="header-section-number">6</span> Maximum likelihood in an exponential family</a></li>
+  <li><a href="#sec-exponential-families-reading" id="toc-sec-exponential-families-reading" class="nav-link" data-scroll-target="#sec-exponential-families-reading"><span class="header-section-number">7</span> Further reading</a></li>
   <li><a href="#def-list-section" id="toc-def-list-section" class="nav-link" data-scroll-target="#def-list-section">Definitions on this page</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul><div class="toc-actions"><ul><li><a href="https://github.com/Morrison-Lab/sds/edit/main/exponential-families.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Morrison-Lab/sds/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li><li><a href="https://github.com/Morrison-Lab/sds/blob/main/exponential-families.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="exponential-families-slides.html"><i class="bi bi-file-slides"></i>RevealJS</a></li><li><a href="exponential-families-handout.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
@@ -1134,7 +1138,7 @@ window.Quarto = {
     </p>
 </div>
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./estimation.html">Inference</a></li><li class="breadcrumb-item"><a href="./exponential-families.html">Exponential Families</a></li></ol></nav><div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Exponential Families</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<div class="quarto-title-block"><div><h1 class="title">Exponential Families</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
 </div>
 
 
@@ -1145,7 +1149,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Last modified: 2026-12-26 14:16:12 (PST)</p>
+      <p class="date">Last modified: 2026-12-26 20:13:58 (PST)</p>
     </div>
   </div>
   
@@ -2797,8 +2801,933 @@ text-align: center;
 </div>
 </div>
 </div>
-</section><section id="sec-exponential-families-reading" class="level1" data-number="6"><h1 data-number="6">
-<span class="header-section-number">6</span> Further reading</h1>
+</section><section id="sec-exponential-family-mle" class="level1" data-number="6"><h1 data-number="6">
+<span class="header-section-number">6</span> Maximum likelihood in an exponential family</h1>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-exponential-family-score" class="quarto-xref">Exercise&nbsp;5</a> (The score function of an exponential family sample)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-42" class="callout-42-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-exponential-family-score" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 5 (The score function of an exponential family sample)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent and identically distributed</a>, each with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">distribution</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(X\)</span>. Let that distribution be in an <a href="#def-exponential-family">exponential family</a> with <a href="#def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, <a href="sufficiency.html#def-statistic">statistic</a> <span class="math inline">\(T\)</span>, and log-partition function <span class="math inline">\(A\)</span>. Let the set <span class="math inline">\(\Theta\)</span> of allowed values of <span class="math inline">\(\eta\)</span> be an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>.</p>
+<p>Derive the <a href="intro-MLEs.html#def-score">score function</a> of the <a href="exploratory-descriptive.html#def-sample">sample</a> with respect to <span class="math inline">\(\eta\)</span>, in terms of <span class="math inline">\(T\)</span> and <span class="math inline">\(A\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-43-contents" aria-controls="callout-43" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-exponential-family-score" class="quarto-xref">Solution&nbsp;5</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-43" class="callout-43-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-exponential-family-score" class="proof solution">
+<p><span class="proof-title"><em>Solution 5</em>. </span>The <a href="intro-MLEs.html#def-loglik">log-likelihood</a> of <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> <a href="exploratory-descriptive.html#def-observation">observations</a> is the <a href="intro-MLEs.html#thm-loglik-iid">sum of their log-likelihoods</a>. We substitute <a href="#eq-exponential-family" class="quarto-xref">Equation&nbsp;1</a>:</p>
+<p><span id="eq-exponential-family-loglik-sol"><span class="math display">\[
+\begin{aligned}
+{\ell\mathopen{}\left(\eta\right)\mathclose{}}
+&amp;= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\mathbb{f}\mathopen{}\left(x_i; \eta\right)\mathclose{}\right\}\mathclose{}}
+&amp;&amp; \text{(independence)}\\
+&amp;= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}} \, {\operatorname{exp}\mathopen{}\left\{\eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}
+&amp;&amp; \text{(}\href{#eq-exponential-family}{\text{Equation~1}}\text{)}\\
+&amp;= \sum_{i=1}^n\mathopen{}\left({\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(log of a product)}\\
+&amp;= \sum_{i=1}^n\mathopen{}\left({\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}} + \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(log of an exponential)}
+\end{aligned}
+\tag{14}\]</span></span></p>
+<p>We <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">differentiate</a> one summand with respect to <span class="math inline">\(\eta\)</span>:</p>
+<p><span id="eq-exponential-family-summand-sol"><span class="math display">\[
+\begin{aligned}
+&amp;\frac{d }{d \eta} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}} + \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(one summand)}\\
+&amp;= \frac{d {\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}}}{d \eta} + \frac{d \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}}}{d \eta} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(derivative of a sum)}\\
+&amp;= 0 + \frac{d \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}}}{d \eta} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(free of } \eta\text{)}\\
+&amp;= 0 + {T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(derivative of a line)}\\
+&amp;= {T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(add 0)}
+\end{aligned}
+\tag{15}\]</span></span></p>
+<p>The <a href="intro-MLEs.html#def-score">score function</a> adds these terms:</p>
+<p><span id="eq-exponential-family-score-sol"><span class="math display">\[
+\begin{aligned}
+{\ell'\mathopen{}\left(\eta\right)\mathclose{}}
+&amp;= \frac{d {\ell\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(}\href{intro-MLEs.html#def-score}{\text{Definition: Score function}}\text{)}\\
+&amp;= \sum_{i=1}^n\mathopen{}\left({T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(derivative of a sum)}\\
+&amp;= \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - \sum_{i=1}^n\frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(sum of a difference)}\\
+&amp;= \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(add } n\text{ equal terms)}
+\end{aligned}
+\tag{16}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-44-contents" aria-controls="callout-44" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Lem</span><a href="#thm-exponential-family-score" class="quarto-xref">Theorem&nbsp;4</a> (The score of an exponential family sample is the sum of the statistic minus its mean)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-44" class="callout-44-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="thm-exponential-family-score" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 4 (The score of an exponential family sample is the sum of the statistic minus its mean)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent and identically distributed</a>, each with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">distribution</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(X\)</span>. Let that distribution be in an <a href="#def-exponential-family">exponential family</a> with <a href="#def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, <a href="sufficiency.html#def-statistic">statistic</a> <span class="math inline">\(T\)</span>, and log-partition function <span class="math inline">\(A\)</span>. Let the set <span class="math inline">\(\Theta\)</span> of allowed values of <span class="math inline">\(\eta\)</span> be an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>. Then the <a href="intro-MLEs.html#def-score">score function</a> <span class="math inline">\({\ell'\mathopen{}\left(\eta\right)\mathclose{}}\)</span> of the <a href="exploratory-descriptive.html#def-sample">sample</a> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the statistic over the <a href="exploratory-descriptive.html#def-observation">observations</a>, <span class="math inline">\(\sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}}\)</span>, minus the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(n\, {\mathbb{E}\mathopen{}\left[{T\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}\)</span> of that sum:</p>
+<p><span id="eq-exponential-family-score"><span class="math display">\[
+{\ell'\mathopen{}\left(\eta\right)\mathclose{}}
+= \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+= \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, {\mathbb{E}\mathopen{}\left[{T\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}
+\quad \forall\eta\in \Theta.
+\tag{17}\]</span></span></p>
+<p>Source: <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[2, Sec. 3.3]</a></span>, for one observation. The same score can also be written <a href="mle-models.html#rem-score-natural-exponential-family">with the mean as the parameter</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-45-contents" aria-controls="callout-45" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-45" class="callout-45-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="intro-MLEs.html#def-loglik">log-likelihood</a> of <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> <a href="exploratory-descriptive.html#def-observation">observations</a> is the <a href="intro-MLEs.html#thm-loglik-iid">sum of their log-likelihoods</a>. We substitute <a href="#eq-exponential-family" class="quarto-xref">Equation&nbsp;1</a>:</p>
+<p><span id="eq-exponential-family-loglik-proof"><span class="math display">\[
+\begin{aligned}
+{\ell\mathopen{}\left(\eta\right)\mathclose{}}
+&amp;= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\mathbb{f}\mathopen{}\left(x_i; \eta\right)\mathclose{}\right\}\mathclose{}}
+&amp;&amp; \text{(independence)}\\
+&amp;= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}} \, {\operatorname{exp}\mathopen{}\left\{\eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}
+&amp;&amp; \text{(}\href{#eq-exponential-family}{\text{Equation~1}}\text{)}\\
+&amp;= \sum_{i=1}^n\mathopen{}\left({\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(log of a product)}\\
+&amp;= \sum_{i=1}^n\mathopen{}\left({\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}} + \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(log of an exponential)}
+\end{aligned}
+\tag{18}\]</span></span></p>
+<p>We <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">differentiate</a> one summand with respect to <span class="math inline">\(\eta\)</span>:</p>
+<p><span id="eq-exponential-family-summand-proof"><span class="math display">\[
+\begin{aligned}
+&amp;\frac{d }{d \eta} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}} + \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(one summand)}\\
+&amp;= \frac{d {\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}}}{d \eta} + \frac{d \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}}}{d \eta} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(derivative of a sum)}\\
+&amp;= 0 + \frac{d \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}}}{d \eta} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(free of } \eta\text{)}\\
+&amp;= 0 + {T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(derivative of a line)}\\
+&amp;= {T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(add 0)}
+\end{aligned}
+\tag{19}\]</span></span></p>
+<p>The <a href="intro-MLEs.html#def-score">score function</a> adds these terms:</p>
+<p><span id="eq-exponential-family-score-proof"><span class="math display">\[
+\begin{aligned}
+{\ell'\mathopen{}\left(\eta\right)\mathclose{}}
+&amp;= \frac{d {\ell\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(}\href{intro-MLEs.html#def-score}{\text{Definition: Score function}}\text{)}\\
+&amp;= \sum_{i=1}^n\mathopen{}\left({T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(derivative of a sum)}\\
+&amp;= \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - \sum_{i=1}^n\frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(sum of a difference)}\\
+&amp;= \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(add } n\text{ equal terms)}
+\end{aligned}
+\tag{20}\]</span></span></p>
+<p>By <a href="#thm-log-partition-mean" class="quarto-xref">Theorem&nbsp;1</a>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the log-partition function is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of the <a href="sufficiency.html#def-statistic">statistic</a>, which gives the second equality of <a href="#eq-exponential-family-score" class="quarto-xref">Equation&nbsp;17</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-46-contents" aria-controls="callout-46" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-poisson-exponential-family-score" class="quarto-xref">Example&nbsp;17</a> (The score function of the cyclone counts)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-46" class="callout-46-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-poisson-exponential-family-score" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17 (The score function of the cyclone counts)</strong></span> The <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a> of <a href="#exm-poisson-exponential-family" class="quarto-xref">Example&nbsp;1</a> has <a href="#def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta= {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}}\)</span>, <a href="sufficiency.html#def-statistic">statistic</a> <span class="math inline">\({T\mathopen{}\left(x\right)\mathclose{}} = x\)</span>, and log-partition function <span class="math inline">\({A\mathopen{}\left(\eta\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\)</span>. The natural parameter can be any <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a>. The <span class="math inline">\(n= 13\)</span> seasons had <span class="math inline">\(\sum_{i=1}^nx_i= 72\)</span> cyclones. By <a href="#thm-exponential-family-score" class="quarto-xref">Theorem&nbsp;4</a>, the <a href="intro-MLEs.html#def-score">score function</a> is</p>
+<p><span id="eq-poisson-exponential-family-score"><span class="math display">\[
+{\ell'\mathopen{}\left(\eta\right)\mathclose{}}
+= \sum_{i=1}^nx_i- n\, {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}
+= 72 - 13 \, {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}
+\quad \forall\eta\in \mathbb{R}.
+\tag{21}\]</span></span></p>
+<p><a href="#fig-poisson-exponential-family-score" class="quarto-xref">Figure&nbsp;1</a> shows this function. Where the score is positive, the model expects fewer than the 72 cyclones observed, and increasing <span class="math inline">\(\eta\)</span> increases the <a href="intro-MLEs.html#def-lik">likelihood</a>.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code: plot the score function of the cyclone counts</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cyclones</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">6</span>, <span class="fl">5</span>, <span class="fl">4</span>, <span class="fl">6</span>, <span class="fl">6</span>, <span class="fl">3</span>, <span class="fl">12</span>, <span class="fl">7</span>, <span class="fl">4</span>, <span class="fl">2</span>, <span class="fl">6</span>, <span class="fl">7</span>, <span class="fl">4</span><span class="op">)</span></span>
+<span><span class="va">n_seasons</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">cyclones</span><span class="op">)</span></span>
+<span><span class="va">total</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">cyclones</span><span class="op">)</span></span>
+<span><span class="va">sample_mean</span> <span class="op">&lt;-</span> <span class="va">total</span> <span class="op">/</span> <span class="va">n_seasons</span></span>
+<span><span class="va">log_sample_mean</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">sample_mean</span><span class="op">)</span></span>
+<span><span class="va">natural_parameters</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2.4</span>, by <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">score_curve</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>  `Natural parameter` <span class="op">=</span> <span class="va">natural_parameters</span>,</span>
+<span>  Score <span class="op">=</span> <span class="va">total</span> <span class="op">-</span> <span class="va">n_seasons</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">natural_parameters</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">zero_score</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>  `Natural parameter` <span class="op">=</span> <span class="va">log_sample_mean</span>,</span>
+<span>  Score <span class="op">=</span> <span class="fl">0</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">score_curve</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">`Natural parameter`</span>, y <span class="op">=</span> <span class="va">Score</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="fl">0</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span>, color <span class="op">=</span> <span class="st">"#0072B2"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">zero_score</span>, size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">14</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="callout callout-style-simple callout-fig no-icon" data-fig-alt="A falling curve of the score against the natural parameter, from 1 to 2.4. The score is about 37 at 1 and about -71 at 2.4. A point on the horizontal zero line marks where the curve crosses it, near 1.71.">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="fig-poisson-exponential-family-score" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A falling curve of the score against the natural parameter, from 1 to 2.4. The score is about 37 at 1 and about -71 at 2.4. A point on the horizontal zero line marks where the curve crosses it, near 1.71.">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-poisson-exponential-family-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The score function of the 13 cyclone counts, against the natural parameter of the Poisson distribution. The score is the 72 cyclones observed minus the number that the model expects at each value of the natural parameter. The point marks where the score is zero.
+</figcaption><div aria-describedby="fig-poisson-exponential-family-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="exponential-families_files/figure-html/fig-poisson-exponential-family-score-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The score function of the 13 cyclone counts, against the natural parameter of the Poisson distribution. The score is the 72 cyclones observed minus the number that the model expects at each value of the natural parameter. The point marks where the score is zero."><img src="exponential-families_files/figure-html/fig-poisson-exponential-family-score-1.png" class="img-fluid figure-img" alt="A falling curve of the score against the natural parameter, from 1 to 2.4. The score is about 37 at 1 and about -71 at 2.4. A point on the horizontal zero line marks where the curve crosses it, near 1.71." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-47-contents" aria-controls="callout-47" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-exponential-family-score-derivative" class="quarto-xref">Exercise&nbsp;6</a> (The derivative of the score of an exponential family sample)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-47" class="callout-47-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-exponential-family-score-derivative" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6 (The derivative of the score of an exponential family sample)</strong></span> In the setting of <a href="#thm-exponential-family-score" class="quarto-xref">Theorem&nbsp;4</a>, let <span class="math inline">\(n\)</span> be the number of <a href="exploratory-descriptive.html#def-observation">observations</a>.</p>
+<p>Express the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the <a href="intro-MLEs.html#def-score">score function</a> <span class="math inline">\({\ell'\mathopen{}\left(\eta\right)\mathclose{}}\)</span> in terms of <span class="math inline">\(n\)</span> and the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> of the <a href="sufficiency.html#def-statistic">statistic</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-48-contents" aria-controls="callout-48" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-exponential-family-score-derivative" class="quarto-xref">Solution&nbsp;6</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-48" class="callout-48-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-exponential-family-score-derivative" class="proof solution">
+<p><span class="proof-title"><em>Solution 6</em>. </span>We <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">differentiate</a> the <a href="intro-MLEs.html#def-score">score function</a> and then use <a href="#thm-log-partition-variance" class="quarto-xref">Theorem&nbsp;2</a>:</p>
+<p><span id="eq-exponential-family-score-derivative-sol"><span class="math display">\[
+\begin{aligned}
+\frac{d {\ell'\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;= \frac{d }{d \eta} \mathopen{}\left(\sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(}\href{#thm-exponential-family-score}{\text{Theorem~4}}\text{)}\\
+&amp;= \frac{d }{d \eta} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d }{d \eta} \mathopen{}\left(n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(derivative of a difference)}\\
+&amp;= 0 - \frac{d }{d \eta} \mathopen{}\left(n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(free of } \eta\text{)}\\
+&amp;= - \frac{d }{d \eta} \mathopen{}\left(n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(subtract from 0)}\\
+&amp;= - n\, \frac{d ^2 {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta^2}
+&amp;&amp; \text{(constant factor)}\\
+&amp;= - n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+&amp;&amp; \text{(}\href{#thm-log-partition-variance}{\text{Theorem~2}}\text{)}
+\end{aligned}
+\tag{22}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-49-contents" aria-controls="callout-49" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Lem</span><a href="#lem-exponential-family-score-derivative" class="quarto-xref">Lemma&nbsp;1</a> (The derivative of the score is minus the sample size times the variance of the statistic)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-49" class="callout-49-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="lem-exponential-family-score-derivative" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 1 (The derivative of the score is minus the sample size times the variance of the statistic)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent and identically distributed</a>, each with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">distribution</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(X\)</span>. Let that distribution be in an <a href="#def-exponential-family">exponential family</a> with <a href="#def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, <a href="sufficiency.html#def-statistic">statistic</a> <span class="math inline">\(T\)</span>, and log-partition function <span class="math inline">\(A\)</span>. Let the set <span class="math inline">\(\Theta\)</span> of allowed values of <span class="math inline">\(\eta\)</span> be an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>. Then the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the <a href="intro-MLEs.html#def-score">score function</a> <span class="math inline">\({\ell'\mathopen{}\left(\eta\right)\mathclose{}}\)</span> is minus the number of <a href="exploratory-descriptive.html#def-observation">observations</a>, <span class="math inline">\(n\)</span>, times the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> of the statistic:</p>
+<p><span id="eq-exponential-family-score-derivative"><span class="math display">\[
+\frac{d {\ell'\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta} = - n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+\quad \forall\eta\in \Theta.
+\tag{23}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-50-contents" aria-controls="callout-50" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-50" class="callout-50-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#thm-exponential-family-score" class="quarto-xref">Theorem&nbsp;4</a> and <a href="#thm-log-partition-variance" class="quarto-xref">Theorem&nbsp;2</a>:</p>
+<p><span id="eq-exponential-family-score-derivative-proof"><span class="math display">\[
+\begin{aligned}
+\frac{d {\ell'\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;= \frac{d }{d \eta} \mathopen{}\left(\sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(}\href{#thm-exponential-family-score}{\text{Theorem~4}}\text{)}\\
+&amp;= \frac{d }{d \eta} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d }{d \eta} \mathopen{}\left(n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(derivative of a difference)}\\
+&amp;= 0 - \frac{d }{d \eta} \mathopen{}\left(n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(free of } \eta\text{)}\\
+&amp;= - \frac{d }{d \eta} \mathopen{}\left(n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(subtract from 0)}\\
+&amp;= - n\, \frac{d ^2 {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta^2}
+&amp;&amp; \text{(constant factor)}\\
+&amp;= - n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+&amp;&amp; \text{(}\href{#thm-log-partition-variance}{\text{Theorem~2}}\text{)}
+\end{aligned}
+\tag{24}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-51-contents" aria-controls="callout-51" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-exponential-family-mle" class="quarto-xref">Exercise&nbsp;7</a> (The maximum likelihood estimate of a natural parameter)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-51" class="callout-51-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-exponential-family-mle" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7 (The maximum likelihood estimate of a natural parameter)</strong></span> In the setting of <a href="#lem-exponential-family-score-derivative" class="quarto-xref">Lemma&nbsp;1</a>, let the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> be positive at every value of <span class="math inline">\(\eta\)</span> in the set <span class="math inline">\(\Theta\)</span> of allowed values.</p>
+<p>Consider this equation in <span class="math inline">\(\hat{\eta} \in \Theta\)</span>:</p>
+<p><span id="eq-exponential-family-mle-exr"><span class="math display">\[
+\frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta} = \frac{1}{n} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}}.
+\tag{25}\]</span></span></p>
+<p>Show that the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution" class="cross-site-xref">solutions</a> of <a href="#eq-exponential-family-mle-exr" class="quarto-xref">Equation&nbsp;25</a> are the <a href="intro-MLEs.html#def-mle">maximum likelihood estimates</a> of <span class="math inline">\(\eta\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-52-contents" aria-controls="callout-52" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-exponential-family-mle" class="quarto-xref">Solution&nbsp;7</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-52" class="callout-52-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-exponential-family-mle" class="proof solution">
+<p><span class="proof-title"><em>Solution 7</em>. </span>By <a href="#thm-exponential-family-score" class="quarto-xref">Theorem&nbsp;4</a>, the <a href="intro-MLEs.html#def-score-equation">score equation</a> <span class="math inline">\({\ell'\mathopen{}\left(\hat{\eta}\right)\mathclose{}} = 0\)</span> can be rewritten one step at a time, and each step can be reversed:</p>
+<p><span id="eq-exponential-family-mle-sol"><span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta} &amp;= 0
+&amp;&amp; \text{(}\href{intro-MLEs.html#def-score-equation}{\text{Definition: Score equation}}\text{)}\\
+\sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} &amp;= n\, \frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(add to both sides)}\\
+\frac{1}{n} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} &amp;= \frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(divide both sides by } n\text{)}
+\end{aligned}
+\tag{26}\]</span></span></p>
+<p>So <span class="math inline">\(\hat{\eta}\)</span> satisfies the equation in the statement <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">if and only if</a> the <a href="intro-MLEs.html#def-score">score</a> is zero there.</p>
+<p><strong>A <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> has a score of zero.</strong> The <a href="intro-MLEs.html#def-loglik">log-likelihood</a> has a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a>, the score, at every allowed value. The set <span class="math inline">\(\Theta\)</span> is an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>, so the log-likelihood can have a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a> only at a <a href="https://morrison-lab.github.io/vcods/optimization-critical-points.html#def-critical-point" class="cross-site-xref">critical point</a>, where the score is zero.</p>
+<p><strong>A value with a score of zero is a maximum likelihood estimate.</strong> By <a href="#lem-exponential-family-score-derivative" class="quarto-xref">Lemma&nbsp;1</a>, the derivative of the score is <span class="math inline">\(- n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span>, which is negative at every allowed value. So the score falls as <span class="math inline">\(\eta\)</span> increases: if it is zero at <span class="math inline">\(\hat{\eta}\)</span>, then it is positive at the allowed values less than <span class="math inline">\(\hat{\eta}\)</span>, and negative at the allowed values greater than <span class="math inline">\(\hat{\eta}\)</span>. The log-likelihood therefore rises up to <span class="math inline">\(\hat{\eta}\)</span> and falls after it, so it is greater at <span class="math inline">\(\hat{\eta}\)</span> than at every other allowed value. A value that maximizes the log-likelihood also maximizes the <a href="intro-MLEs.html#def-lik">likelihood</a>, by the <a href="intro-MLEs.html#thm-mle-use-log">theorem on using the log-likelihood</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-53-contents" aria-controls="callout-53" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Lem</span><a href="#thm-exponential-family-mle" class="quarto-xref">Theorem&nbsp;5</a> (The maximum likelihood estimate makes the mean of the statistic equal its sample mean)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-53" class="callout-53-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="thm-exponential-family-mle" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (The maximum likelihood estimate makes the mean of the statistic equal its sample mean)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent and identically distributed</a>, each with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">distribution</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(X\)</span>. Let that distribution be in an <a href="#def-exponential-family">exponential family</a> with <a href="#def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, <a href="sufficiency.html#def-statistic">statistic</a> <span class="math inline">\(T\)</span>, and log-partition function <span class="math inline">\(A\)</span>. Let the set <span class="math inline">\(\Theta\)</span> of allowed values of <span class="math inline">\(\eta\)</span> be an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>, and let the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> of the statistic be positive at every allowed value.</p>
+<p>An allowed value <span class="math inline">\(\hat{\eta}\)</span> is a <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> of <span class="math inline">\(\eta\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">if and only if</a> the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta}\)</span> of the statistic at that value equals the <a href="exploratory-descriptive.html#def-sample-mean">sample mean</a> of the statistic:</p>
+<p><span id="eq-exponential-family-mle"><span class="math display">\[
+\frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta}
+= \frac{1}{n} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}}.
+\tag{27}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-54-contents" aria-controls="callout-54" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-54" class="callout-54-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#thm-exponential-family-score" class="quarto-xref">Theorem&nbsp;4</a>, the <a href="intro-MLEs.html#def-score-equation">score equation</a> <span class="math inline">\({\ell'\mathopen{}\left(\hat{\eta}\right)\mathclose{}} = 0\)</span> can be rewritten one step at a time, and each step can be reversed:</p>
+<p><span id="eq-exponential-family-mle-proof"><span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta} &amp;= 0
+&amp;&amp; \text{(}\href{intro-MLEs.html#def-score-equation}{\text{Definition: Score equation}}\text{)}\\
+\sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} &amp;= n\, \frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(add to both sides)}\\
+\frac{1}{n} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} &amp;= \frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(divide both sides by } n\text{)}
+\end{aligned}
+\tag{28}\]</span></span></p>
+<p>So <span class="math inline">\(\hat{\eta}\)</span> satisfies the equation in the statement <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">if and only if</a> the <a href="intro-MLEs.html#def-score">score</a> is zero there.</p>
+<p><strong>A <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> has a score of zero.</strong> The <a href="intro-MLEs.html#def-loglik">log-likelihood</a> has a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a>, the score, at every allowed value. The set <span class="math inline">\(\Theta\)</span> is an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>, so the log-likelihood can have a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a> only at a <a href="https://morrison-lab.github.io/vcods/optimization-critical-points.html#def-critical-point" class="cross-site-xref">critical point</a>, where the score is zero.</p>
+<p><strong>A value with a score of zero is a maximum likelihood estimate.</strong> By <a href="#lem-exponential-family-score-derivative" class="quarto-xref">Lemma&nbsp;1</a>, the derivative of the score is <span class="math inline">\(- n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span>, which is negative at every allowed value. So the score falls as <span class="math inline">\(\eta\)</span> increases: if it is zero at <span class="math inline">\(\hat{\eta}\)</span>, then it is positive at the allowed values less than <span class="math inline">\(\hat{\eta}\)</span>, and negative at the allowed values greater than <span class="math inline">\(\hat{\eta}\)</span>. The log-likelihood therefore rises up to <span class="math inline">\(\hat{\eta}\)</span> and falls after it, so it is greater at <span class="math inline">\(\hat{\eta}\)</span> than at every other allowed value. A value that maximizes the log-likelihood also maximizes the <a href="intro-MLEs.html#def-lik">likelihood</a>, by the <a href="intro-MLEs.html#thm-mle-use-log">theorem on using the log-likelihood</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-55-contents" aria-controls="callout-55" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-exponential-family-mle-unique" class="quarto-xref">Exercise&nbsp;8</a> (The number of maximum likelihood estimates of a natural parameter)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-55" class="callout-55-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-exponential-family-mle-unique" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8 (The number of maximum likelihood estimates of a natural parameter)</strong></span> Consider the setting of <a href="#thm-exponential-family-mle" class="quarto-xref">Theorem&nbsp;5</a>.</p>
+<p>Show that <span class="math inline">\(\eta\)</span> has no more than one <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-56-contents" aria-controls="callout-56" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-exponential-family-mle-unique" class="quarto-xref">Solution&nbsp;8</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-56" class="callout-56-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-exponential-family-mle-unique" class="proof solution">
+<p><span class="proof-title"><em>Solution 8</em>. </span>Let <span class="math inline">\(\hat{\eta}_1\)</span> and <span class="math inline">\(\hat{\eta}_2\)</span> be <a href="intro-MLEs.html#def-mle">maximum likelihood estimates</a> of <span class="math inline">\(\eta\)</span>. By <a href="#thm-exponential-family-mle" class="quarto-xref">Theorem&nbsp;5</a>, both make the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of the <a href="sufficiency.html#def-statistic">statistic</a> equal its <a href="exploratory-descriptive.html#def-sample-mean">sample mean</a>:</p>
+<p><span id="eq-exponential-family-mle-unique-means-sol"><span class="math display">\[
+\frac{d {A\mathopen{}\left(\hat{\eta}_1\right)\mathclose{}}}{d \eta}
+= \frac{1}{n} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}}
+= \frac{d {A\mathopen{}\left(\hat{\eta}_2\right)\mathclose{}}}{d \eta}.
+\tag{29}\]</span></span></p>
+<p>By <a href="#thm-log-partition-variance" class="quarto-xref">Theorem&nbsp;2</a>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of <span class="math inline">\(\frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span>, which is positive at every allowed value. So <span class="math inline">\(\frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\)</span> rises as <span class="math inline">\(\eta\)</span> increases, and it takes different values at different allowed values. It takes the same value at the two <a href="estimation.html#def-estimate">estimates</a>, so they are equal:</p>
+<p><span id="eq-exponential-family-mle-unique-sol"><span class="math display">\[
+\hat{\eta}_1 = \hat{\eta}_2.
+\tag{30}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-cor callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-57-contents" aria-controls="callout-57" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Cor</span><a href="#cor-exponential-family-mle-unique" class="quarto-xref">Corollary&nbsp;1</a> (A natural parameter has no more than one maximum likelihood estimate)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-57" class="callout-57-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="cor-exponential-family-mle-unique" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 1 (A natural parameter has no more than one maximum likelihood estimate)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent and identically distributed</a>, each with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">distribution</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(X\)</span>. Let that distribution be in an <a href="#def-exponential-family">exponential family</a> with <a href="#def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, <a href="sufficiency.html#def-statistic">statistic</a> <span class="math inline">\(T\)</span>, and log-partition function <span class="math inline">\(A\)</span>. Let the set <span class="math inline">\(\Theta\)</span> of allowed values of <span class="math inline">\(\eta\)</span> be an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>, and let the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> of the statistic be positive at every allowed value. Then <span class="math inline">\(\eta\)</span> has no more than one <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a>: any two maximum likelihood estimates <span class="math inline">\(\hat{\eta}_1\)</span> and <span class="math inline">\(\hat{\eta}_2\)</span> of <span class="math inline">\(\eta\)</span> are equal.</p>
+<p><span id="eq-exponential-family-mle-unique"><span class="math display">\[
+\hat{\eta}_1 = \hat{\eta}_2
+\tag{31}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-58-contents" aria-controls="callout-58" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-58" class="callout-58-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\hat{\eta}_1\)</span> and <span class="math inline">\(\hat{\eta}_2\)</span> be <a href="intro-MLEs.html#def-mle">maximum likelihood estimates</a> of <span class="math inline">\(\eta\)</span>. By <a href="#thm-exponential-family-mle" class="quarto-xref">Theorem&nbsp;5</a>, both make the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of the <a href="sufficiency.html#def-statistic">statistic</a> equal its <a href="exploratory-descriptive.html#def-sample-mean">sample mean</a>:</p>
+<p><span id="eq-exponential-family-mle-unique-means-proof"><span class="math display">\[
+\frac{d {A\mathopen{}\left(\hat{\eta}_1\right)\mathclose{}}}{d \eta}
+= \frac{1}{n} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}}
+= \frac{d {A\mathopen{}\left(\hat{\eta}_2\right)\mathclose{}}}{d \eta}.
+\tag{32}\]</span></span></p>
+<p>By <a href="#thm-log-partition-variance" class="quarto-xref">Theorem&nbsp;2</a>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of <span class="math inline">\(\frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span>, which is positive at every allowed value. So <span class="math inline">\(\frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\)</span> rises as <span class="math inline">\(\eta\)</span> increases, and it takes different values at different allowed values. It takes the same value at the two <a href="estimation.html#def-estimate">estimates</a>, so they are equal:</p>
+<p><span id="eq-exponential-family-mle-unique-proof"><span class="math display">\[
+\hat{\eta}_1 = \hat{\eta}_2.
+\tag{33}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-59-contents" aria-controls="callout-59" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-bernoulli-exponential-family-mle" class="quarto-xref">Example&nbsp;18</a> (The maximum likelihood estimate of the log odds of low birth weight)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-59" class="callout-59-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-bernoulli-exponential-family-mle" class="theorem example">
+<p><span class="theorem-title"><strong>Example 18 (The maximum likelihood estimate of the log odds of low birth weight)</strong></span> In the births of <a href="#exm-bernoulli-exponential-family" class="quarto-xref">Example&nbsp;3</a>, 59 of the 189 babies had low birth weight. For the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli distribution</a>, the <a href="#def-natural-parameter">natural parameter</a> is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds" class="cross-site-xref">log odds</a>, the <a href="sufficiency.html#def-statistic">statistic</a> is <span class="math inline">\({T\mathopen{}\left(x\right)\mathclose{}} = x\)</span>, and the log-partition function is <span class="math inline">\({A\mathopen{}\left(\eta\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{1 + {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}\)</span>. The log odds can be any <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a>, and the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the statistic, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \pi\mathopen{}\left(1 - \pi\right)\mathclose{}\)</span>, is positive at each one, <!-- check-macro-expansions: allow: one minus a probability, not a deviation --> so <a href="#thm-exponential-family-mle" class="quarto-xref">Theorem&nbsp;5</a> applies. <a href="#exm-canonical-links" class="quarto-xref">Example&nbsp;16</a> finds the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the log-partition function, so <a href="#eq-exponential-family-mle" class="quarto-xref">Equation&nbsp;27</a> becomes</p>
+<p><span id="eq-bernoulli-exponential-family-mle"><span class="math display">\[
+\frac{{\operatorname{exp}\mathopen{}\left\{\hat{\eta}\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{\hat{\eta}\right\}\mathclose{}}}
+= \frac{1}{n} \sum_{i=1}^nx_i
+= \frac{59}{189}.
+\tag{34}\]</span></span></p>
+<p>The left side is the success <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> at log odds <span class="math inline">\(\hat{\eta}\)</span>. So the <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> is the log odds of the <a href="exploratory-descriptive.html#def-sample-mean">sample mean</a>:</p>
+<p><span id="eq-bernoulli-exponential-family-mle-value"><span class="math display">\[
+\begin{aligned}
+\hat{\eta}
+&amp;= {\operatorname{log}\mathopen{}\left\{\frac{59 / 189}{1 - 59 / 189}\right\}\mathclose{}}
+&amp;&amp; \text{(log odds of the sample mean)}\\
+&amp;= {\operatorname{log}\mathopen{}\left\{\frac{59 / 189}{130 / 189}\right\}\mathclose{}}
+&amp;&amp; \text{(subtract)}\\
+&amp;= {\operatorname{log}\mathopen{}\left\{\frac{59}{130}\right\}\mathclose{}}
+&amp;&amp; \text{(multiply numerator and denominator by 189)}\\
+&amp;\approx -0.79
+&amp;&amp; \text{(take the logarithm)}
+\end{aligned}
+\tag{35}\]</span></span></p>
+<p>By <a href="#cor-exponential-family-mle-unique" class="quarto-xref">Corollary&nbsp;1</a>, <span class="math inline">\({\operatorname{log}\mathopen{}\left\{59 / 130\right\}\mathclose{}}\)</span> is the only maximum likelihood estimate.</p>
+<p><a href="#fig-bernoulli-exponential-family-mle" class="quarto-xref">Figure&nbsp;2</a> shows how the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> curve and the sample mean fix the <a href="estimation.html#def-estimate">estimate</a>.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code: plot the mean against the natural parameter</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">low</span> <span class="op">&lt;-</span> <span class="fu">MASS</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/MASS/man/birthwt.html">birthwt</a></span><span class="op">$</span><span class="va">low</span></span>
+<span><span class="va">sample_mean</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">low</span><span class="op">)</span></span>
+<span><span class="va">sample_log_odds</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">qlogis</a></span><span class="op">(</span><span class="va">sample_mean</span><span class="op">)</span></span>
+<span><span class="va">log_odds_grid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="op">-</span><span class="fl">5</span>, <span class="fl">5</span>, by <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span></span>
+<span><span class="va">model_means</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Logistic.html">plogis</a></span><span class="op">(</span><span class="va">log_odds_grid</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">mean_curve</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>  `Natural parameter` <span class="op">=</span> <span class="va">log_odds_grid</span>,</span>
+<span>  Mean <span class="op">=</span> <span class="va">model_means</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">estimate</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>  `Natural parameter` <span class="op">=</span> <span class="va">sample_log_odds</span>,</span>
+<span>  Mean <span class="op">=</span> <span class="va">sample_mean</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">mean_curve</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">`Natural parameter`</span>, y <span class="op">=</span> <span class="va">Mean</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html">geom_hline</a></span><span class="op">(</span>yintercept <span class="op">=</span> <span class="va">sample_mean</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_segment.html">geom_segment</a></span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="va">estimate</span>,</span>
+<span>    <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>xend <span class="op">=</span> <span class="va">`Natural parameter`</span><span class="op">)</span>,</span>
+<span>    yend <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>    linetype <span class="op">=</span> <span class="st">"dotted"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span>linewidth <span class="op">=</span> <span class="fl">1</span>, color <span class="op">=</span> <span class="st">"#0072B2"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">estimate</span>, size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_bw</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">14</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="callout callout-style-simple callout-fig no-icon" data-fig-alt="A rising S-shaped curve of the mean against the natural parameter, from near 0 at -5 to near 1 at 5. A dashed horizontal line at 0.31 meets the curve at a point, and a dotted vertical line drops from there to -0.79 on the horizontal axis.">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<div id="fig-bernoulli-exponential-family-mle" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A rising S-shaped curve of the mean against the natural parameter, from near 0 at -5 to near 1 at 5. A dashed horizontal line at 0.31 meets the curve at a point, and a dotted vertical line drops from there to -0.79 on the horizontal axis.">
+<figure class="quarto-float quarto-float-fig figure"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bernoulli-exponential-family-mle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The mean of a Bernoulli distribution against its natural parameter, the log odds. The dashed horizontal line is the sample mean of the low birth weight indicator, 59/189. The curve reaches that height at the maximum likelihood estimate, marked by the point and the dotted vertical line.
+</figcaption><div aria-describedby="fig-bernoulli-exponential-family-mle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="exponential-families_files/figure-html/fig-bernoulli-exponential-family-mle-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The mean of a Bernoulli distribution against its natural parameter, the log odds. The dashed horizontal line is the sample mean of the low birth weight indicator, 59/189. The curve reaches that height at the maximum likelihood estimate, marked by the point and the dotted vertical line."><img src="exponential-families_files/figure-html/fig-bernoulli-exponential-family-mle-1.png" class="img-fluid figure-img" alt="A rising S-shaped curve of the mean against the natural parameter, from near 0 at -5 to near 1 at 5. A dashed horizontal line at 0.31 meets the curve at a point, and a dotted vertical line drops from there to -0.79 on the horizontal axis." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-60-contents" aria-controls="callout-60" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-exponential-family-observed-information" class="quarto-xref">Exercise&nbsp;9</a> (The observed information about a natural parameter)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-60" class="callout-60-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-exponential-family-observed-information" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 9 (The observed information about a natural parameter)</strong></span> The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the <a href="intro-MLEs.html#def-score">score function</a> of a <a href="exploratory-descriptive.html#def-sample">sample</a> from an <a href="#def-exponential-family">exponential family</a>, with respect to the <a href="#def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, is given by <a href="#lem-exponential-family-score-derivative" class="quarto-xref">Lemma&nbsp;1</a>.</p>
+<p>Find the <a href="intro-MLEs.html#def-oinf">observed information</a> <span class="math inline">\({I\mathopen{}\left(\eta\right)\mathclose{}}\)</span> of the sample.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-61-contents" aria-controls="callout-61" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-exponential-family-observed-information" class="quarto-xref">Solution&nbsp;9</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-61" class="callout-61-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-exponential-family-observed-information" class="proof solution">
+<p><span class="proof-title"><em>Solution 9</em>. </span>With one parameter, the <a href="intro-MLEs.html#def-hessian">Hessian</a> of the <a href="intro-MLEs.html#def-loglik">log-likelihood</a> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the <a href="intro-MLEs.html#def-score">score function</a>, by the <a href="intro-MLEs.html#thm-hessian-score">theorem on the Hessian and the score</a>. So the <a href="intro-MLEs.html#def-oinf">observed information</a> is:</p>
+<p><span id="eq-exponential-family-observed-information-sol"><span class="math display">\[
+\begin{aligned}
+{I\mathopen{}\left(\eta\right)\mathclose{}}
+&amp;= - \frac{d {\ell'\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(}\href{intro-MLEs.html#def-oinf}{\text{Definition: Observed information matrix}}\text{)}\\
+&amp;= - \mathopen{}\left(- n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(}\href{#lem-exponential-family-score-derivative}{\text{Lemma~1}}\text{)}\\
+&amp;= n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+&amp;&amp; \text{(two negatives make a positive)}
+\end{aligned}
+\tag{36}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-lem callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-62-contents" aria-controls="callout-62" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Lem</span><a href="#thm-exponential-family-observed-information" class="quarto-xref">Theorem&nbsp;6</a> (The observed information about a natural parameter is the sample size times the variance of the statistic)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-62" class="callout-62-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="thm-exponential-family-observed-information" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6 (The observed information about a natural parameter is the sample size times the variance of the statistic)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent and identically distributed</a>, each with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">distribution</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(X\)</span>. Let that distribution be in an <a href="#def-exponential-family">exponential family</a> with <a href="#def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, <a href="sufficiency.html#def-statistic">statistic</a> <span class="math inline">\(T\)</span>, and log-partition function <span class="math inline">\(A\)</span>. Let the set <span class="math inline">\(\Theta\)</span> of allowed values of <span class="math inline">\(\eta\)</span> be an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>. Then the <a href="intro-MLEs.html#def-oinf">observed information</a> <span class="math inline">\({I\mathopen{}\left(\eta\right)\mathclose{}}\)</span> is the number of <a href="exploratory-descriptive.html#def-observation">observations</a>, <span class="math inline">\(n\)</span>, times the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> of the statistic:</p>
+<p><span id="eq-exponential-family-observed-information"><span class="math display">\[
+{I\mathopen{}\left(\eta\right)\mathclose{}} = n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+\quad \forall\eta\in \Theta.
+\tag{37}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-63-contents" aria-controls="callout-63" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-63" class="callout-63-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>With one parameter, the <a href="intro-MLEs.html#def-hessian">Hessian</a> of the <a href="intro-MLEs.html#def-loglik">log-likelihood</a> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the <a href="intro-MLEs.html#def-score">score function</a>, by the <a href="intro-MLEs.html#thm-hessian-score">theorem on the Hessian and the score</a>. So the <a href="intro-MLEs.html#def-oinf">observed information</a> is:</p>
+<p><span id="eq-exponential-family-observed-information-proof"><span class="math display">\[
+\begin{aligned}
+{I\mathopen{}\left(\eta\right)\mathclose{}}
+&amp;= - \frac{d {\ell'\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(}\href{intro-MLEs.html#def-oinf}{\text{Definition: Observed information matrix}}\text{)}\\
+&amp;= - \mathopen{}\left(- n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(}\href{#lem-exponential-family-score-derivative}{\text{Lemma~1}}\text{)}\\
+&amp;= n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+&amp;&amp; \text{(two negatives make a positive)}
+\end{aligned}
+\tag{38}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exr callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-64-contents" aria-controls="callout-64" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exr</span><a href="#exr-exponential-family-expected-information" class="quarto-xref">Exercise&nbsp;10</a> (The expected information about a natural parameter)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-64" class="callout-64-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exr-exponential-family-expected-information" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 10 (The expected information about a natural parameter)</strong></span> Consider the setting of <a href="#thm-exponential-family-observed-information" class="quarto-xref">Theorem&nbsp;6</a>.</p>
+<p>Find the <a href="intro-MLEs.html#def-einf">expected information</a> <span class="math inline">\({\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}}\)</span> of the <a href="exploratory-descriptive.html#def-sample">sample</a>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-solution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-65-contents" aria-controls="callout-65" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Solution</span><a href="#sol-exponential-family-expected-information" class="quarto-xref">Solution&nbsp;10</a>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-65" class="callout-65-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="sol-exponential-family-expected-information" class="proof solution">
+<p><span class="proof-title"><em>Solution 10</em>. </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> depends on <span class="math inline">\(\eta\)</span>, but not on the <a href="exploratory-descriptive.html#def-observation">observations</a>. So by <a href="#thm-exponential-family-observed-information" class="quarto-xref">Theorem&nbsp;6</a>, the <a href="intro-MLEs.html#def-oinf">observed information</a> is not random, and it equals its own <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a>, the <a href="intro-MLEs.html#def-einf">expected information</a>:</p>
+<p><span id="eq-exponential-family-expected-information-sol"><span class="math display">\[
+\begin{aligned}
+{\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[{I\mathopen{}\left(\eta\right)\mathclose{}}\right]\mathclose{}}
+&amp;&amp; \text{(definition of the expected information)}\\
+&amp;= {\mathbb{E}\mathopen{}\left[n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right]\mathclose{}}
+&amp;&amp; \text{(}\href{#thm-exponential-family-observed-information}{\text{Theorem~6}}\text{)}\\
+&amp;= n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+&amp;&amp; \text{(the mean of a constant is the constant)}
+\end{aligned}
+\tag{39}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-cor callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-66-contents" aria-controls="callout-66" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Cor</span><a href="#cor-exponential-family-expected-information" class="quarto-xref">Corollary&nbsp;2</a> (The expected information about a natural parameter is the sample size times the variance of the statistic)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-66" class="callout-66-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="cor-exponential-family-expected-information" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 2 (The expected information about a natural parameter is the sample size times the variance of the statistic)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent and identically distributed</a>, each with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">distribution</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(X\)</span>. Let that distribution be in an <a href="#def-exponential-family">exponential family</a> with <a href="#def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, <a href="sufficiency.html#def-statistic">statistic</a> <span class="math inline">\(T\)</span>, and log-partition function <span class="math inline">\(A\)</span>. Let the set <span class="math inline">\(\Theta\)</span> of allowed values of <span class="math inline">\(\eta\)</span> be an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>. Then the <a href="intro-MLEs.html#def-einf">expected information</a> <span class="math inline">\({\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}}\)</span> is the number of <a href="exploratory-descriptive.html#def-observation">observations</a>, <span class="math inline">\(n\)</span>, times the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> of the statistic:</p>
+<p><span id="eq-exponential-family-expected-information"><span class="math display">\[
+{\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}} = n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+\quad \forall\eta\in \Theta.
+\tag{40}\]</span></span></p>
+<p>Source: <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#ref-dobson4e" role="doc-biblioref">[2, Sec. 3.3]</a></span>, for one observation.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-proof callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-67-contents" aria-controls="callout-67" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Proof</span>Proof
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-67" class="callout-67-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> depends on <span class="math inline">\(\eta\)</span>, but not on the <a href="exploratory-descriptive.html#def-observation">observations</a>. So by <a href="#thm-exponential-family-observed-information" class="quarto-xref">Theorem&nbsp;6</a>, the <a href="intro-MLEs.html#def-oinf">observed information</a> is not random, and it equals its own <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a>, the <a href="intro-MLEs.html#def-einf">expected information</a>:</p>
+<p><span id="eq-exponential-family-expected-information-proof"><span class="math display">\[
+\begin{aligned}
+{\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[{I\mathopen{}\left(\eta\right)\mathclose{}}\right]\mathclose{}}
+&amp;&amp; \text{(definition of the expected information)}\\
+&amp;= {\mathbb{E}\mathopen{}\left[n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right]\mathclose{}}
+&amp;&amp; \text{(}\href{#thm-exponential-family-observed-information}{\text{Theorem~6}}\text{)}\\
+&amp;= n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+&amp;&amp; \text{(the mean of a constant is the constant)}
+\end{aligned}
+\tag{41}\]</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="callouty-titled callout callout-style-default callout-exm callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-68-contents" aria-controls="callout-68" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exm</span><a href="#exm-poisson-exponential-family-information" class="quarto-xref">Example&nbsp;19</a> (The information about the natural parameter in the cyclone counts)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-68" class="callout-68-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<div id="exm-poisson-exponential-family-information" class="theorem example">
+<p><span class="theorem-title"><strong>Example 19 (The information about the natural parameter in the cyclone counts)</strong></span> <span class="callouty-title-only"></span></p>
+<!-- no-figure: the example compares two numbers computed from the same counts -->
+<p>For the <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a>, the <a href="sufficiency.html#def-statistic">statistic</a> is the count itself, <span class="math inline">\({T\mathopen{}\left(X\right)\mathclose{}} = X\)</span>. By <a href="#exm-poisson-log-partition-variance" class="quarto-xref">Example&nbsp;7</a>, its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> is <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\)</span>, which is positive at every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> <span class="math inline">\(\eta\)</span>. By <a href="#thm-exponential-family-mle" class="quarto-xref">Theorem&nbsp;5</a>, the <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> from the 13 cyclone counts satisfies <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat{\eta}\right\}\mathclose{}} = 72 / 13\)</span>. At <span class="math inline">\(\hat{\eta}\)</span>, <a href="#cor-exponential-family-expected-information" class="quarto-xref">Corollary&nbsp;2</a> gives:</p>
+<p><span id="eq-poisson-exponential-family-information"><span class="math display">\[
+\begin{aligned}
+{\mathcal{I}\mathopen{}\left(\hat{\eta}\right)\mathclose{}}
+&amp;= n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+&amp;&amp; \text{(}\href{#cor-exponential-family-expected-information}{\text{Corollary~2}}\text{)}\\
+&amp;= n\, {\operatorname{exp}\mathopen{}\left\{\hat{\eta}\right\}\mathclose{}}
+&amp;&amp; \text{(}\href{#exm-poisson-log-partition-variance}{\text{Example~7}}\text{)}\\
+&amp;= 13 \cdot\frac{72}{13}
+&amp;&amp; \text{(substitute the counts)}\\
+&amp;= 72
+&amp;&amp; \text{(multiply)}
+\end{aligned}
+\tag{42}\]</span></span></p>
+<p>By the <a href="intro-MLEs.html#thm-dist-mle">central limit theorem for maximum likelihood estimates</a>, the <a href="estimation.html#def-estimator">estimator</a> has a variance of about <span class="math inline">\(1 / {\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}}\)</span> when the number of <a href="exploratory-descriptive.html#def-observation">observations</a> is large. Evaluating the information at <span class="math inline">\(\hat{\eta}\)</span> <a href="estimation.html#def-estimate">estimates</a> that variance as <span class="math inline">\(1 / 72\)</span>. Software for <a href="#def-glm">generalized linear models</a> finds the same number. We fit a <a href="#def-glm">generalized linear model</a> that has only an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>, which is <span class="math inline">\(\eta\)</span>, and take the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal" class="cross-site-xref">reciprocal</a> of the estimated variance that the software reports.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs" role="tablist">
+<li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true" href="">R</a></li>
+<li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false" href="">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
+<div class="cell">
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">cyclones</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">6</span>, <span class="fl">5</span>, <span class="fl">4</span>, <span class="fl">6</span>, <span class="fl">6</span>, <span class="fl">3</span>, <span class="fl">12</span>, <span class="fl">7</span>, <span class="fl">4</span>, <span class="fl">2</span>, <span class="fl">6</span>, <span class="fl">7</span>, <span class="fl">4</span><span class="op">)</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">cyclones</span> <span class="op">~</span> <span class="fl">1</span>, family <span class="op">=</span> <span class="va">poisson</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">coefficients</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
+<span><span class="va">estimate</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html">unname</a></span><span class="op">(</span><span class="va">coefficients</span><span class="op">)</span></span>
+<span><span class="va">covariance</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/vcov.html">vcov</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span>
+<span><span class="va">estimated_variance</span> <span class="op">&lt;-</span> <span class="va">covariance</span><span class="op">[</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">]</span></span>
+<span><span class="va">information</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">/</span> <span class="va">estimated_variance</span></span>
+<span></span>
+<span><span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span><span class="va">estimate</span>, <span class="va">information</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["estimate"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["information"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"1.71172","2":"72.0004"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-7-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-2-tab">
+<div class="cell">
+<details open="" class="code-fold"><summary>Show code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>cyclones <span class="op">=</span> np.array([<span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">3</span>, <span class="dv">12</span>, <span class="dv">7</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">4</span>])</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>intercept_column <span class="op">=</span> np.ones_like(cyclones)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>family <span class="op">=</span> sm.families.Poisson()</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>fit <span class="op">=</span> sm.GLM(cyclones, intercept_column, family<span class="op">=</span>family).fit()</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>covariance <span class="op">=</span> fit.cov_params()</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>estimated_variance <span class="op">=</span> np.diag(covariance)</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">"estimate"</span>: fit.params,</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>        <span class="st">"information"</span>: <span class="dv">1</span> <span class="op">/</span> estimated_variance,</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    estimate  information</span></span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 0  1.711717    72.000002</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+<p>The estimate is 1.712, which is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithm</a> of 72/13, and the information is 72.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section id="sec-exponential-families-reading" class="level1" data-number="7"><h1 data-number="7">
+<span class="header-section-number">7</span> Further reading</h1>
 <ul>
 <li><p>The <a href="https://morrison-lab.github.io/rme/chapters/logistic-regression.html">logistic regression</a> chapter of the regression notes uses the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds">log odds</a> as its link. Linear models with a link function are called generalized linear models <span class="citation" data-cites="dobson4e"><a href="#ref-dobson4e" role="doc-biblioref">[2, Ch. 3]</a></span>.</p></li>
 <li><p>The <a href="https://stat210a.berkeley.edu/fall-2024/">Fall 2024 course site for UC Berkeley’s Stat 210A, <em>Theoretical Statistics</em></a> (Will Fithian) has a course reader on exponential families, sufficiency, completeness and <a href="./estimation.html#def-unbiased">unbiased</a> estimation.</p></li>
@@ -4191,196 +5120,281 @@ document.querySelectorAll("main table").forEach(function (t) {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Exponential Families"</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: exponential-families-slides.html</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="co">    shift-heading-level-by: 1</span></span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: exponential-families-handout.docx</span></span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/shared-config.qmd &gt;}}</span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: python-packages</span></span>
-<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>reticulate<span class="sc">::</span><span class="fu">py_require</span>(<span class="fu">c</span>(<span class="st">"numpy"</span>, <span class="st">"pandas"</span>, <span class="st">"scipy"</span>))</span>
-<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>Many of the distributions in this course,</span>
-<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>such as the <span class="co">[</span><span class="ot">Bernoulli</span><span class="co">](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli)</span>,</span>
-<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Poisson</span><span class="co">](https://morrison-lab.github.io/pds/distributions.html#def-poisson)</span></span>
-<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">Normal</span><span class="co">](https://morrison-lab.github.io/pds/random-variables.html#def-normal)</span> distributions,</span>
-<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>share one algebraic form for their</span>
-<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">probability mass function</span><span class="co">](https://morrison-lab.github.io/pds/random-variables.html#def-pmf)</span></span>
-<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a>or <span class="co">[</span><span class="ot">density</span><span class="co">](https://morrison-lab.github.io/pds/random-variables.html#def-pdf)</span>.</span>
-<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a>Distributions with that form are called an <span class="co">[</span><span class="ot">exponential family</span><span class="co">](#def-exponential-family)</span>,</span>
-<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a>and they share properties that make estimation easier.</span>
-<span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a>This page defines the form and its <span class="co">[</span><span class="ot">natural parameter</span><span class="co">](#def-natural-parameter)</span>,</span>
-<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a>and checks the form for the <span class="co">[</span><span class="ot">Poisson distribution</span><span class="co">](https://morrison-lab.github.io/pds/distributions.html#def-poisson)</span> on data.</span>
-<span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a><span class="fu"># The exponential family form {#sec-exponential-family}</span></span>
-<span id="cb16-35"><a href="#cb16-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-36"><a href="#cb16-36" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-exponential-family.qmd &gt;}}</span>
-<span id="cb16-37"><a href="#cb16-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-38"><a href="#cb16-38" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-39"><a href="#cb16-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-40"><a href="#cb16-40" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-poisson-exponential-family.qmd &gt;}}</span>
-<span id="cb16-41"><a href="#cb16-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-42"><a href="#cb16-42" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-43"><a href="#cb16-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-44"><a href="#cb16-44" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-natural-parameter.qmd &gt;}}</span>
-<span id="cb16-45"><a href="#cb16-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-46"><a href="#cb16-46" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-47"><a href="#cb16-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-48"><a href="#cb16-48" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-poisson-natural-parameter.qmd &gt;}}</span>
-<span id="cb16-49"><a href="#cb16-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-50"><a href="#cb16-50" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-51"><a href="#cb16-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-52"><a href="#cb16-52" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-bernoulli-exponential-family.qmd &gt;}}</span>
-<span id="cb16-53"><a href="#cb16-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-54"><a href="#cb16-54" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-55"><a href="#cb16-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-56"><a href="#cb16-56" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-gaussian-exponential-family.qmd &gt;}}</span>
-<span id="cb16-57"><a href="#cb16-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-58"><a href="#cb16-58" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-59"><a href="#cb16-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-60"><a href="#cb16-60" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-uniform-not-exponential-family.qmd &gt;}}</span>
-<span id="cb16-61"><a href="#cb16-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-62"><a href="#cb16-62" aria-hidden="true" tabindex="-1"></a><span class="fu"># The log-partition function {#sec-log-partition}</span></span>
-<span id="cb16-63"><a href="#cb16-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-64"><a href="#cb16-64" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exr-log-partition-normalization.qmd &gt;}}</span>
-<span id="cb16-65"><a href="#cb16-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-66"><a href="#cb16-66" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-67"><a href="#cb16-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-68"><a href="#cb16-68" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_sol-log-partition-normalization.qmd &gt;}}</span>
-<span id="cb16-69"><a href="#cb16-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-70"><a href="#cb16-70" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-71"><a href="#cb16-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-72"><a href="#cb16-72" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exr-log-partition-derivative.qmd &gt;}}</span>
-<span id="cb16-73"><a href="#cb16-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-74"><a href="#cb16-74" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-75"><a href="#cb16-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-76"><a href="#cb16-76" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_sol-log-partition-derivative.qmd &gt;}}</span>
-<span id="cb16-77"><a href="#cb16-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-78"><a href="#cb16-78" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-79"><a href="#cb16-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-80"><a href="#cb16-80" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_thm-log-partition-mean.qmd &gt;}}</span>
-<span id="cb16-81"><a href="#cb16-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-82"><a href="#cb16-82" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-83"><a href="#cb16-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-84"><a href="#cb16-84" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-poisson-log-partition-mean.qmd &gt;}}</span>
-<span id="cb16-85"><a href="#cb16-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-86"><a href="#cb16-86" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-87"><a href="#cb16-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-88"><a href="#cb16-88" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exr-log-partition-second-derivative.qmd &gt;}}</span>
-<span id="cb16-89"><a href="#cb16-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-90"><a href="#cb16-90" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-91"><a href="#cb16-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-92"><a href="#cb16-92" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_sol-log-partition-second-derivative.qmd &gt;}}</span>
-<span id="cb16-93"><a href="#cb16-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-94"><a href="#cb16-94" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-95"><a href="#cb16-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-96"><a href="#cb16-96" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_thm-log-partition-variance.qmd &gt;}}</span>
-<span id="cb16-97"><a href="#cb16-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-98"><a href="#cb16-98" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-99"><a href="#cb16-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-100"><a href="#cb16-100" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-poisson-log-partition-variance.qmd &gt;}}</span>
-<span id="cb16-101"><a href="#cb16-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-102"><a href="#cb16-102" aria-hidden="true" tabindex="-1"></a><span class="fu"># Sufficiency in an exponential family {#sec-exponential-family-sufficiency}</span></span>
-<span id="cb16-103"><a href="#cb16-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-104"><a href="#cb16-104" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exr-sample-factorization.qmd &gt;}}</span>
-<span id="cb16-105"><a href="#cb16-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-106"><a href="#cb16-106" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-107"><a href="#cb16-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-108"><a href="#cb16-108" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_sol-sample-factorization.qmd &gt;}}</span>
-<span id="cb16-109"><a href="#cb16-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-110"><a href="#cb16-110" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-111"><a href="#cb16-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-112"><a href="#cb16-112" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_thm-exponential-family-sufficient.qmd &gt;}}</span>
-<span id="cb16-113"><a href="#cb16-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-114"><a href="#cb16-114" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-115"><a href="#cb16-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-116"><a href="#cb16-116" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-poisson-sample-sufficient.qmd &gt;}}</span>
-<span id="cb16-117"><a href="#cb16-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-118"><a href="#cb16-118" aria-hidden="true" tabindex="-1"></a><span class="fu"># Generalized linear models {#sec-glm}</span></span>
-<span id="cb16-119"><a href="#cb16-119" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-120"><a href="#cb16-120" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-link-function.qmd &gt;}}</span>
-<span id="cb16-121"><a href="#cb16-121" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-122"><a href="#cb16-122" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-123"><a href="#cb16-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-124"><a href="#cb16-124" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-link-functions.qmd &gt;}}</span>
-<span id="cb16-125"><a href="#cb16-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-126"><a href="#cb16-126" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-127"><a href="#cb16-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-128"><a href="#cb16-128" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-glm.qmd &gt;}}</span>
-<span id="cb16-129"><a href="#cb16-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-130"><a href="#cb16-130" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-131"><a href="#cb16-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-132"><a href="#cb16-132" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-glm-poisson.qmd &gt;}}</span>
-<span id="cb16-133"><a href="#cb16-133" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-134"><a href="#cb16-134" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-135"><a href="#cb16-135" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-136"><a href="#cb16-136" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-interaction-term.qmd &gt;}}</span>
-<span id="cb16-137"><a href="#cb16-137" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-138"><a href="#cb16-138" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-139"><a href="#cb16-139" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-140"><a href="#cb16-140" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-interaction-term.qmd &gt;}}</span>
-<span id="cb16-141"><a href="#cb16-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-142"><a href="#cb16-142" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-143"><a href="#cb16-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-144"><a href="#cb16-144" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-interaction.qmd &gt;}}</span>
-<span id="cb16-145"><a href="#cb16-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-146"><a href="#cb16-146" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-147"><a href="#cb16-147" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-148"><a href="#cb16-148" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-interaction.qmd &gt;}}</span>
-<span id="cb16-149"><a href="#cb16-149" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-150"><a href="#cb16-150" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-151"><a href="#cb16-151" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-152"><a href="#cb16-152" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-glm-saturated-model.qmd &gt;}}</span>
-<span id="cb16-153"><a href="#cb16-153" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-154"><a href="#cb16-154" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-155"><a href="#cb16-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-156"><a href="#cb16-156" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-glm-saturated-model.qmd &gt;}}</span>
-<span id="cb16-157"><a href="#cb16-157" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-158"><a href="#cb16-158" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-159"><a href="#cb16-159" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-160"><a href="#cb16-160" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-glm-deviance.qmd &gt;}}</span>
-<span id="cb16-161"><a href="#cb16-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-162"><a href="#cb16-162" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-163"><a href="#cb16-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-164"><a href="#cb16-164" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-glm-deviance.qmd &gt;}}</span>
-<span id="cb16-165"><a href="#cb16-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-166"><a href="#cb16-166" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-167"><a href="#cb16-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-168"><a href="#cb16-168" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-glm-null-deviance.qmd &gt;}}</span>
-<span id="cb16-169"><a href="#cb16-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-170"><a href="#cb16-170" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-171"><a href="#cb16-171" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-172"><a href="#cb16-172" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-glm-null-deviance.qmd &gt;}}</span>
-<span id="cb16-173"><a href="#cb16-173" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-174"><a href="#cb16-174" aria-hidden="true" tabindex="-1"></a><span class="fu"># The canonical link function {#sec-canonical-link}</span></span>
-<span id="cb16-175"><a href="#cb16-175" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-176"><a href="#cb16-176" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-canonical-link.qmd &gt;}}</span>
-<span id="cb16-177"><a href="#cb16-177" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-178"><a href="#cb16-178" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
-<span id="cb16-179"><a href="#cb16-179" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-180"><a href="#cb16-180" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-canonical-links.qmd &gt;}}</span>
-<span id="cb16-181"><a href="#cb16-181" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-182"><a href="#cb16-182" aria-hidden="true" tabindex="-1"></a><span class="fu"># Further reading {#sec-exponential-families-reading}</span></span>
-<span id="cb16-183"><a href="#cb16-183" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-184"><a href="#cb16-184" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The <span class="co">[</span><span class="ot">logistic regression</span><span class="co">](https://morrison-lab.github.io/rme/chapters/logistic-regression.html)</span> chapter of the regression notes uses the <span class="co">[</span><span class="ot">log odds</span><span class="co">](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds)</span> as its link.</span>
-<span id="cb16-185"><a href="#cb16-185" aria-hidden="true" tabindex="-1"></a>  Linear models with a link function are called generalized linear models <span class="co">[</span><span class="ot">@dobson4e, Chapter 3</span><span class="co">]</span>.</span>
-<span id="cb16-186"><a href="#cb16-186" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-187"><a href="#cb16-187" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The <span class="co">[</span><span class="ot">Fall 2024 course site for UC Berkeley's Stat 210A, *Theoretical Statistics*</span><span class="co">](https://stat210a.berkeley.edu/fall-2024/)</span> (Will Fithian) has a course reader on exponential families, sufficiency, completeness and <span class="co">[</span><span class="ot">unbiased</span><span class="co">](estimation.qmd#def-unbiased)</span> estimation.</span>
-<span id="cb16-188"><a href="#cb16-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-189"><a href="#cb16-189" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
-<span id="cb16-190"><a href="#cb16-190" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-191"><a href="#cb16-191" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
-<span id="cb16-192"><a href="#cb16-192" aria-hidden="true" tabindex="-1"></a>:::</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Exponential Families"</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co">  html: default</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="co">  revealjs:</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: exponential-families-slides.html</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co">    shift-heading-level-by: 1</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="co">  docx:</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a><span class="co">    output-file: exponential-families-handout.docx</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/shared-config.qmd &gt;}}</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: python-packages</span></span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a>py_packages <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"numpy"</span>, <span class="st">"pandas"</span>, <span class="st">"scipy"</span>, <span class="st">"statsmodels"</span>)</span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a>reticulate<span class="sc">::</span><span class="fu">py_require</span>(py_packages)</span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a>Many of the distributions in this course,</span>
+<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a>such as the <span class="co">[</span><span class="ot">Bernoulli</span><span class="co">](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli)</span>,</span>
+<span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Poisson</span><span class="co">](https://morrison-lab.github.io/pds/distributions.html#def-poisson)</span></span>
+<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a>and <span class="co">[</span><span class="ot">Normal</span><span class="co">](https://morrison-lab.github.io/pds/random-variables.html#def-normal)</span> distributions,</span>
+<span id="cb20-27"><a href="#cb20-27" aria-hidden="true" tabindex="-1"></a>share one algebraic form for their</span>
+<span id="cb20-28"><a href="#cb20-28" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">probability mass function</span><span class="co">](https://morrison-lab.github.io/pds/random-variables.html#def-pmf)</span></span>
+<span id="cb20-29"><a href="#cb20-29" aria-hidden="true" tabindex="-1"></a>or <span class="co">[</span><span class="ot">density</span><span class="co">](https://morrison-lab.github.io/pds/random-variables.html#def-pdf)</span>.</span>
+<span id="cb20-30"><a href="#cb20-30" aria-hidden="true" tabindex="-1"></a>Distributions with that form are called an <span class="co">[</span><span class="ot">exponential family</span><span class="co">](#def-exponential-family)</span>,</span>
+<span id="cb20-31"><a href="#cb20-31" aria-hidden="true" tabindex="-1"></a>and they share properties that make estimation easier.</span>
+<span id="cb20-32"><a href="#cb20-32" aria-hidden="true" tabindex="-1"></a>This page defines the form and its <span class="co">[</span><span class="ot">natural parameter</span><span class="co">](#def-natural-parameter)</span>,</span>
+<span id="cb20-33"><a href="#cb20-33" aria-hidden="true" tabindex="-1"></a>and checks the form for the <span class="co">[</span><span class="ot">Poisson distribution</span><span class="co">](https://morrison-lab.github.io/pds/distributions.html#def-poisson)</span> on data.</span>
+<span id="cb20-34"><a href="#cb20-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-35"><a href="#cb20-35" aria-hidden="true" tabindex="-1"></a><span class="fu"># The exponential family form {#sec-exponential-family}</span></span>
+<span id="cb20-36"><a href="#cb20-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-37"><a href="#cb20-37" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-exponential-family.qmd &gt;}}</span>
+<span id="cb20-38"><a href="#cb20-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-39"><a href="#cb20-39" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-40"><a href="#cb20-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-41"><a href="#cb20-41" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-poisson-exponential-family.qmd &gt;}}</span>
+<span id="cb20-42"><a href="#cb20-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-43"><a href="#cb20-43" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-44"><a href="#cb20-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-45"><a href="#cb20-45" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-natural-parameter.qmd &gt;}}</span>
+<span id="cb20-46"><a href="#cb20-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-47"><a href="#cb20-47" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-48"><a href="#cb20-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-49"><a href="#cb20-49" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-poisson-natural-parameter.qmd &gt;}}</span>
+<span id="cb20-50"><a href="#cb20-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-51"><a href="#cb20-51" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-52"><a href="#cb20-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-53"><a href="#cb20-53" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-bernoulli-exponential-family.qmd &gt;}}</span>
+<span id="cb20-54"><a href="#cb20-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-55"><a href="#cb20-55" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-56"><a href="#cb20-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-57"><a href="#cb20-57" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-gaussian-exponential-family.qmd &gt;}}</span>
+<span id="cb20-58"><a href="#cb20-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-59"><a href="#cb20-59" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-60"><a href="#cb20-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-61"><a href="#cb20-61" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-uniform-not-exponential-family.qmd &gt;}}</span>
+<span id="cb20-62"><a href="#cb20-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-63"><a href="#cb20-63" aria-hidden="true" tabindex="-1"></a><span class="fu"># The log-partition function {#sec-log-partition}</span></span>
+<span id="cb20-64"><a href="#cb20-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-65"><a href="#cb20-65" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exr-log-partition-normalization.qmd &gt;}}</span>
+<span id="cb20-66"><a href="#cb20-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-67"><a href="#cb20-67" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-68"><a href="#cb20-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-69"><a href="#cb20-69" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_sol-log-partition-normalization.qmd &gt;}}</span>
+<span id="cb20-70"><a href="#cb20-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-71"><a href="#cb20-71" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-72"><a href="#cb20-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-73"><a href="#cb20-73" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exr-log-partition-derivative.qmd &gt;}}</span>
+<span id="cb20-74"><a href="#cb20-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-75"><a href="#cb20-75" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-76"><a href="#cb20-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-77"><a href="#cb20-77" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_sol-log-partition-derivative.qmd &gt;}}</span>
+<span id="cb20-78"><a href="#cb20-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-79"><a href="#cb20-79" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-80"><a href="#cb20-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-81"><a href="#cb20-81" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_thm-log-partition-mean.qmd &gt;}}</span>
+<span id="cb20-82"><a href="#cb20-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-83"><a href="#cb20-83" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-84"><a href="#cb20-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-85"><a href="#cb20-85" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-poisson-log-partition-mean.qmd &gt;}}</span>
+<span id="cb20-86"><a href="#cb20-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-87"><a href="#cb20-87" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-88"><a href="#cb20-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-89"><a href="#cb20-89" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exr-log-partition-second-derivative.qmd &gt;}}</span>
+<span id="cb20-90"><a href="#cb20-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-91"><a href="#cb20-91" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-92"><a href="#cb20-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-93"><a href="#cb20-93" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_sol-log-partition-second-derivative.qmd &gt;}}</span>
+<span id="cb20-94"><a href="#cb20-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-95"><a href="#cb20-95" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-96"><a href="#cb20-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-97"><a href="#cb20-97" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_thm-log-partition-variance.qmd &gt;}}</span>
+<span id="cb20-98"><a href="#cb20-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-99"><a href="#cb20-99" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-100"><a href="#cb20-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-101"><a href="#cb20-101" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-poisson-log-partition-variance.qmd &gt;}}</span>
+<span id="cb20-102"><a href="#cb20-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-103"><a href="#cb20-103" aria-hidden="true" tabindex="-1"></a><span class="fu"># Sufficiency in an exponential family {#sec-exponential-family-sufficiency}</span></span>
+<span id="cb20-104"><a href="#cb20-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-105"><a href="#cb20-105" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exr-sample-factorization.qmd &gt;}}</span>
+<span id="cb20-106"><a href="#cb20-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-107"><a href="#cb20-107" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-108"><a href="#cb20-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-109"><a href="#cb20-109" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_sol-sample-factorization.qmd &gt;}}</span>
+<span id="cb20-110"><a href="#cb20-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-111"><a href="#cb20-111" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-112"><a href="#cb20-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-113"><a href="#cb20-113" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_thm-exponential-family-sufficient.qmd &gt;}}</span>
+<span id="cb20-114"><a href="#cb20-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-115"><a href="#cb20-115" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-116"><a href="#cb20-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-117"><a href="#cb20-117" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-poisson-sample-sufficient.qmd &gt;}}</span>
+<span id="cb20-118"><a href="#cb20-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-119"><a href="#cb20-119" aria-hidden="true" tabindex="-1"></a><span class="fu"># Generalized linear models {#sec-glm}</span></span>
+<span id="cb20-120"><a href="#cb20-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-121"><a href="#cb20-121" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-link-function.qmd &gt;}}</span>
+<span id="cb20-122"><a href="#cb20-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-123"><a href="#cb20-123" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-124"><a href="#cb20-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-125"><a href="#cb20-125" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-link-functions.qmd &gt;}}</span>
+<span id="cb20-126"><a href="#cb20-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-127"><a href="#cb20-127" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-128"><a href="#cb20-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-129"><a href="#cb20-129" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-glm.qmd &gt;}}</span>
+<span id="cb20-130"><a href="#cb20-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-131"><a href="#cb20-131" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-132"><a href="#cb20-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-133"><a href="#cb20-133" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-glm-poisson.qmd &gt;}}</span>
+<span id="cb20-134"><a href="#cb20-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-135"><a href="#cb20-135" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-136"><a href="#cb20-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-137"><a href="#cb20-137" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-interaction-term.qmd &gt;}}</span>
+<span id="cb20-138"><a href="#cb20-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-139"><a href="#cb20-139" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-140"><a href="#cb20-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-141"><a href="#cb20-141" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-interaction-term.qmd &gt;}}</span>
+<span id="cb20-142"><a href="#cb20-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-143"><a href="#cb20-143" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-144"><a href="#cb20-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-145"><a href="#cb20-145" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-interaction.qmd &gt;}}</span>
+<span id="cb20-146"><a href="#cb20-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-147"><a href="#cb20-147" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-148"><a href="#cb20-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-149"><a href="#cb20-149" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-interaction.qmd &gt;}}</span>
+<span id="cb20-150"><a href="#cb20-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-151"><a href="#cb20-151" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-152"><a href="#cb20-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-153"><a href="#cb20-153" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-glm-saturated-model.qmd &gt;}}</span>
+<span id="cb20-154"><a href="#cb20-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-155"><a href="#cb20-155" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-156"><a href="#cb20-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-157"><a href="#cb20-157" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-glm-saturated-model.qmd &gt;}}</span>
+<span id="cb20-158"><a href="#cb20-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-159"><a href="#cb20-159" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-160"><a href="#cb20-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-161"><a href="#cb20-161" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-glm-deviance.qmd &gt;}}</span>
+<span id="cb20-162"><a href="#cb20-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-163"><a href="#cb20-163" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-164"><a href="#cb20-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-165"><a href="#cb20-165" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-glm-deviance.qmd &gt;}}</span>
+<span id="cb20-166"><a href="#cb20-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-167"><a href="#cb20-167" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-168"><a href="#cb20-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-169"><a href="#cb20-169" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-glm-null-deviance.qmd &gt;}}</span>
+<span id="cb20-170"><a href="#cb20-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-171"><a href="#cb20-171" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-172"><a href="#cb20-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-173"><a href="#cb20-173" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-glm-null-deviance.qmd &gt;}}</span>
+<span id="cb20-174"><a href="#cb20-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-175"><a href="#cb20-175" aria-hidden="true" tabindex="-1"></a><span class="fu"># The canonical link function {#sec-canonical-link}</span></span>
+<span id="cb20-176"><a href="#cb20-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-177"><a href="#cb20-177" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_def-canonical-link.qmd &gt;}}</span>
+<span id="cb20-178"><a href="#cb20-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-179"><a href="#cb20-179" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-180"><a href="#cb20-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-181"><a href="#cb20-181" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-canonical-links.qmd &gt;}}</span>
+<span id="cb20-182"><a href="#cb20-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-183"><a href="#cb20-183" aria-hidden="true" tabindex="-1"></a><span class="fu"># Maximum likelihood in an exponential family {#sec-exponential-family-mle}</span></span>
+<span id="cb20-184"><a href="#cb20-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-185"><a href="#cb20-185" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exr-exponential-family-score.qmd &gt;}}</span>
+<span id="cb20-186"><a href="#cb20-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-187"><a href="#cb20-187" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-188"><a href="#cb20-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-189"><a href="#cb20-189" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_sol-exponential-family-score.qmd &gt;}}</span>
+<span id="cb20-190"><a href="#cb20-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-191"><a href="#cb20-191" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-192"><a href="#cb20-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-193"><a href="#cb20-193" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_thm-exponential-family-score.qmd &gt;}}</span>
+<span id="cb20-194"><a href="#cb20-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-195"><a href="#cb20-195" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-196"><a href="#cb20-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-197"><a href="#cb20-197" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-poisson-exponential-family-score.qmd &gt;}}</span>
+<span id="cb20-198"><a href="#cb20-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-199"><a href="#cb20-199" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-200"><a href="#cb20-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-201"><a href="#cb20-201" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exr-exponential-family-score-derivative.qmd &gt;}}</span>
+<span id="cb20-202"><a href="#cb20-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-203"><a href="#cb20-203" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-204"><a href="#cb20-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-205"><a href="#cb20-205" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_sol-exponential-family-score-derivative.qmd &gt;}}</span>
+<span id="cb20-206"><a href="#cb20-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-207"><a href="#cb20-207" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-208"><a href="#cb20-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-209"><a href="#cb20-209" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_lem-exponential-family-score-derivative.qmd &gt;}}</span>
+<span id="cb20-210"><a href="#cb20-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-211"><a href="#cb20-211" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-212"><a href="#cb20-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-213"><a href="#cb20-213" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exr-exponential-family-mle.qmd &gt;}}</span>
+<span id="cb20-214"><a href="#cb20-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-215"><a href="#cb20-215" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-216"><a href="#cb20-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-217"><a href="#cb20-217" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_sol-exponential-family-mle.qmd &gt;}}</span>
+<span id="cb20-218"><a href="#cb20-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-219"><a href="#cb20-219" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-220"><a href="#cb20-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-221"><a href="#cb20-221" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_thm-exponential-family-mle.qmd &gt;}}</span>
+<span id="cb20-222"><a href="#cb20-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-223"><a href="#cb20-223" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-224"><a href="#cb20-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-225"><a href="#cb20-225" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exr-exponential-family-mle-unique.qmd &gt;}}</span>
+<span id="cb20-226"><a href="#cb20-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-227"><a href="#cb20-227" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-228"><a href="#cb20-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-229"><a href="#cb20-229" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_sol-exponential-family-mle-unique.qmd &gt;}}</span>
+<span id="cb20-230"><a href="#cb20-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-231"><a href="#cb20-231" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-232"><a href="#cb20-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-233"><a href="#cb20-233" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_cor-exponential-family-mle-unique.qmd &gt;}}</span>
+<span id="cb20-234"><a href="#cb20-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-235"><a href="#cb20-235" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-236"><a href="#cb20-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-237"><a href="#cb20-237" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-bernoulli-exponential-family-mle.qmd &gt;}}</span>
+<span id="cb20-238"><a href="#cb20-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-239"><a href="#cb20-239" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-240"><a href="#cb20-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-241"><a href="#cb20-241" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exr-exponential-family-observed-information.qmd &gt;}}</span>
+<span id="cb20-242"><a href="#cb20-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-243"><a href="#cb20-243" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-244"><a href="#cb20-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-245"><a href="#cb20-245" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_sol-exponential-family-observed-information.qmd &gt;}}</span>
+<span id="cb20-246"><a href="#cb20-246" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-247"><a href="#cb20-247" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-248"><a href="#cb20-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-249"><a href="#cb20-249" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_thm-exponential-family-observed-information.qmd &gt;}}</span>
+<span id="cb20-250"><a href="#cb20-250" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-251"><a href="#cb20-251" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-252"><a href="#cb20-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-253"><a href="#cb20-253" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exr-exponential-family-expected-information.qmd &gt;}}</span>
+<span id="cb20-254"><a href="#cb20-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-255"><a href="#cb20-255" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-256"><a href="#cb20-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-257"><a href="#cb20-257" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_sol-exponential-family-expected-information.qmd &gt;}}</span>
+<span id="cb20-258"><a href="#cb20-258" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-259"><a href="#cb20-259" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-260"><a href="#cb20-260" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-261"><a href="#cb20-261" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_cor-exponential-family-expected-information.qmd &gt;}}</span>
+<span id="cb20-262"><a href="#cb20-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-263"><a href="#cb20-263" aria-hidden="true" tabindex="-1"></a>{{&lt; slidebreak &gt;}}</span>
+<span id="cb20-264"><a href="#cb20-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-265"><a href="#cb20-265" aria-hidden="true" tabindex="-1"></a>{{&lt; include sds/_subfiles/exponential-families/_exm-poisson-exponential-family-information.qmd &gt;}}</span>
+<span id="cb20-266"><a href="#cb20-266" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-267"><a href="#cb20-267" aria-hidden="true" tabindex="-1"></a><span class="fu"># Further reading {#sec-exponential-families-reading}</span></span>
+<span id="cb20-268"><a href="#cb20-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-269"><a href="#cb20-269" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The <span class="co">[</span><span class="ot">logistic regression</span><span class="co">](https://morrison-lab.github.io/rme/chapters/logistic-regression.html)</span> chapter of the regression notes uses the <span class="co">[</span><span class="ot">log odds</span><span class="co">](https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds)</span> as its link.</span>
+<span id="cb20-270"><a href="#cb20-270" aria-hidden="true" tabindex="-1"></a>  Linear models with a link function are called generalized linear models <span class="co">[</span><span class="ot">@dobson4e, Chapter 3</span><span class="co">]</span>.</span>
+<span id="cb20-271"><a href="#cb20-271" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-272"><a href="#cb20-272" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The <span class="co">[</span><span class="ot">Fall 2024 course site for UC Berkeley's Stat 210A, *Theoretical Statistics*</span><span class="co">](https://stat210a.berkeley.edu/fall-2024/)</span> (Will Fithian) has a course reader on exponential families, sufficiency, completeness and <span class="co">[</span><span class="ot">unbiased</span><span class="co">](estimation.qmd#def-unbiased)</span> estimation.</span>
+<span id="cb20-273"><a href="#cb20-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-274"><a href="#cb20-274" aria-hidden="true" tabindex="-1"></a><span class="fu"># References {.unnumbered}</span></span>
+<span id="cb20-275"><a href="#cb20-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-276"><a href="#cb20-276" aria-hidden="true" tabindex="-1"></a>::: {#refs}</span>
+<span id="cb20-277"><a href="#cb20-277" aria-hidden="true" tabindex="-1"></a>:::</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
@@ -4395,7 +5409,38 @@ document.querySelectorAll("main table").forEach(function (t) {
       &nbsp;
     </div>
   </div>
-</footer><script src="dependency-graph.js" defer=""></script>
+</footer><script src="dependency-graph.js" defer=""></script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 </body></html>

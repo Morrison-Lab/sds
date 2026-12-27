@@ -11,7 +11,10 @@
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/quarto-contrib/qwx-a11y-0.11.2/a11y.js"></script>
 <link href="site_libs/quarto-contrib/qwx-a11y-0.11.2/a11y.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Statistics for Data Science – Exponential Families</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -356,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-26 14:16:12 (PST)</p>
+  <p class="date">Last modified: 2026-12-26 20:13:58 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -1384,8 +1387,510 @@ text-align: center;
 </li>
 </ul>
 </div>
-</section><section id="sec-exponential-families-reading" class="slide level2" data-number="6"><h2>
-<span class="header-section-number">6</span> Further reading</h2>
+</section><section id="sec-exponential-family-mle" class="slide level2" data-number="6"><h2>
+<span class="header-section-number">6</span> Maximum likelihood in an exponential family</h2>
+</section><section class="slide level2"><div id="exr-exponential-family-score" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 5 (The score function of an exponential family sample)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent and identically distributed</a>, each with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">distribution</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(X\)</span>. Let that distribution be in an <a href="#/def-exponential-family">exponential family</a> with <a href="#/def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, <a href="sufficiency.html#def-statistic">statistic</a> <span class="math inline">\(T\)</span>, and log-partition function <span class="math inline">\(A\)</span>. Let the set <span class="math inline">\(\Theta\)</span> of allowed values of <span class="math inline">\(\eta\)</span> be an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>.</p>
+<p>Derive the <a href="intro-MLEs.html#def-score">score function</a> of the <a href="exploratory-descriptive.html#def-sample">sample</a> with respect to <span class="math inline">\(\eta\)</span>, in terms of <span class="math inline">\(T\)</span> and <span class="math inline">\(A\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-exponential-family-score" class="proof solution">
+<p><span class="proof-title"><em>Solution 5</em>. </span>The <a href="intro-MLEs.html#def-loglik">log-likelihood</a> of <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> <a href="exploratory-descriptive.html#def-observation">observations</a> is the <a href="intro-MLEs.html#thm-loglik-iid">sum of their log-likelihoods</a>. We substitute <a href="#/eq-exponential-family" class="quarto-xref">Equation&nbsp;1</a>:</p>
+<p><span id="eq-exponential-family-loglik-sol"><span class="math display">\[
+\begin{aligned}
+{\ell\mathopen{}\left(\eta\right)\mathclose{}}
+&amp;= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\mathbb{f}\mathopen{}\left(x_i; \eta\right)\mathclose{}\right\}\mathclose{}}
+&amp;&amp; \text{(independence)}\\
+&amp;= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}} \, {\operatorname{exp}\mathopen{}\left\{\eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}
+&amp;&amp; \text{(}\href{#eq-exponential-family}{\text{Equation~1}}\text{)}\\
+&amp;= \sum_{i=1}^n\mathopen{}\left({\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(log of a product)}\\
+&amp;= \sum_{i=1}^n\mathopen{}\left({\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}} + \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(log of an exponential)}
+\end{aligned}
+\tag{14}\]</span></span></p>
+<p>We <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">differentiate</a> one summand with respect to <span class="math inline">\(\eta\)</span>:</p>
+<p><span id="eq-exponential-family-summand-sol"><span class="math display">\[
+\begin{aligned}
+&amp;\frac{d }{d \eta} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}} + \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(one summand)}\\
+&amp;= \frac{d {\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}}}{d \eta} + \frac{d \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}}}{d \eta} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(derivative of a sum)}\\
+&amp;= 0 + \frac{d \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}}}{d \eta} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(free of } \eta\text{)}\\
+&amp;= 0 + {T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(derivative of a line)}\\
+&amp;= {T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(add 0)}
+\end{aligned}
+\tag{15}\]</span></span></p>
+<p>The <a href="intro-MLEs.html#def-score">score function</a> adds these terms:</p>
+<p><span id="eq-exponential-family-score-sol"><span class="math display">\[
+\begin{aligned}
+{\ell'\mathopen{}\left(\eta\right)\mathclose{}}
+&amp;= \frac{d {\ell\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(}\href{intro-MLEs.html#def-score}{\text{Definition: Score function}}\text{)}\\
+&amp;= \sum_{i=1}^n\mathopen{}\left({T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(derivative of a sum)}\\
+&amp;= \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - \sum_{i=1}^n\frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(sum of a difference)}\\
+&amp;= \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(add } n\text{ equal terms)}
+\end{aligned}
+\tag{16}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="thm-exponential-family-score" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 4 (The score of an exponential family sample is the sum of the statistic minus its mean)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent and identically distributed</a>, each with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">distribution</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(X\)</span>. Let that distribution be in an <a href="#/def-exponential-family">exponential family</a> with <a href="#/def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, <a href="sufficiency.html#def-statistic">statistic</a> <span class="math inline">\(T\)</span>, and log-partition function <span class="math inline">\(A\)</span>. Let the set <span class="math inline">\(\Theta\)</span> of allowed values of <span class="math inline">\(\eta\)</span> be an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>. Then the <a href="intro-MLEs.html#def-score">score function</a> <span class="math inline">\({\ell'\mathopen{}\left(\eta\right)\mathclose{}}\)</span> of the <a href="exploratory-descriptive.html#def-sample">sample</a> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the statistic over the <a href="exploratory-descriptive.html#def-observation">observations</a>, <span class="math inline">\(\sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}}\)</span>, minus the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(n\, {\mathbb{E}\mathopen{}\left[{T\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}\)</span> of that sum:</p>
+<p><span id="eq-exponential-family-score"><span class="math display">\[
+{\ell'\mathopen{}\left(\eta\right)\mathclose{}}
+= \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+= \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, {\mathbb{E}\mathopen{}\left[{T\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}
+\quad \forall\eta\in \Theta.
+\tag{17}\]</span></span></p>
+<p>Source: <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 3.3]</a></span>, for one observation. The same score can also be written <a href="mle-models.html#rem-score-natural-exponential-family">with the mean as the parameter</a>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="intro-MLEs.html#def-loglik">log-likelihood</a> of <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> <a href="exploratory-descriptive.html#def-observation">observations</a> is the <a href="intro-MLEs.html#thm-loglik-iid">sum of their log-likelihoods</a>. We substitute <a href="#/eq-exponential-family" class="quarto-xref">Equation&nbsp;1</a>:</p>
+<p><span id="eq-exponential-family-loglik-proof"><span class="math display">\[
+\begin{aligned}
+{\ell\mathopen{}\left(\eta\right)\mathclose{}}
+&amp;= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{\mathbb{f}\mathopen{}\left(x_i; \eta\right)\mathclose{}\right\}\mathclose{}}
+&amp;&amp; \text{(independence)}\\
+&amp;= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}} \, {\operatorname{exp}\mathopen{}\left\{\eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}
+&amp;&amp; \text{(}\href{#eq-exponential-family}{\text{Equation~1}}\text{)}\\
+&amp;= \sum_{i=1}^n\mathopen{}\left({\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{\eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right\}\mathclose{}}\right\}\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(log of a product)}\\
+&amp;= \sum_{i=1}^n\mathopen{}\left({\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}} + \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(log of an exponential)}
+\end{aligned}
+\tag{18}\]</span></span></p>
+<p>We <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">differentiate</a> one summand with respect to <span class="math inline">\(\eta\)</span>:</p>
+<p><span id="eq-exponential-family-summand-proof"><span class="math display">\[
+\begin{aligned}
+&amp;\frac{d }{d \eta} \mathopen{}\left({\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}} + \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}} - {A\mathopen{}\left(\eta\right)\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(one summand)}\\
+&amp;= \frac{d {\operatorname{log}\mathopen{}\left\{{{h\mathopen{}\left(x_i\right)\mathclose{}}}\right\}\mathclose{}}}{d \eta} + \frac{d \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}}}{d \eta} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(derivative of a sum)}\\
+&amp;= 0 + \frac{d \eta\, {T\mathopen{}\left(x_i\right)\mathclose{}}}{d \eta} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(free of } \eta\text{)}\\
+&amp;= 0 + {T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(derivative of a line)}\\
+&amp;= {T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(add 0)}
+\end{aligned}
+\tag{19}\]</span></span></p>
+<p>The <a href="intro-MLEs.html#def-score">score function</a> adds these terms:</p>
+<p><span id="eq-exponential-family-score-proof"><span class="math display">\[
+\begin{aligned}
+{\ell'\mathopen{}\left(\eta\right)\mathclose{}}
+&amp;= \frac{d {\ell\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(}\href{intro-MLEs.html#def-score}{\text{Definition: Score function}}\text{)}\\
+&amp;= \sum_{i=1}^n\mathopen{}\left({T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(derivative of a sum)}\\
+&amp;= \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - \sum_{i=1}^n\frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(sum of a difference)}\\
+&amp;= \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(add } n\text{ equal terms)}
+\end{aligned}
+\tag{20}\]</span></span></p>
+<p>By <a href="#/thm-log-partition-mean" class="quarto-xref">Theorem&nbsp;1</a>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the log-partition function is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of the <a href="sufficiency.html#def-statistic">statistic</a>, which gives the second equality of <a href="#/eq-exponential-family-score" class="quarto-xref">Equation&nbsp;17</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-poisson-exponential-family-score" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17 (The score function of the cyclone counts)</strong></span> The <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a> of <a href="#/exm-poisson-exponential-family" class="quarto-xref">Example&nbsp;1</a> has <a href="#/def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta= {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}}\)</span>, <a href="sufficiency.html#def-statistic">statistic</a> <span class="math inline">\({T\mathopen{}\left(x\right)\mathclose{}} = x\)</span>, and log-partition function <span class="math inline">\({A\mathopen{}\left(\eta\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\)</span>. The natural parameter can be any <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a>. The <span class="math inline">\(n= 13\)</span> seasons had <span class="math inline">\(\sum_{i=1}^nx_i= 72\)</span> cyclones. By <a href="#/thm-exponential-family-score" class="quarto-xref">Theorem&nbsp;4</a>, the <a href="intro-MLEs.html#def-score">score function</a> is</p>
+<p><span id="eq-poisson-exponential-family-score"><span class="math display">\[
+{\ell'\mathopen{}\left(\eta\right)\mathclose{}}
+= \sum_{i=1}^nx_i- n\, {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}
+= 72 - 13 \, {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}
+\quad \forall\eta\in \mathbb{R}.
+\tag{21}\]</span></span></p>
+<p><a href="#/fig-poisson-exponential-family-score" class="quarto-xref">Figure&nbsp;1</a> shows this function. Where the score is positive, the model expects fewer than the 72 cyclones observed, and increasing <span class="math inline">\(\eta\)</span> increases the <a href="intro-MLEs.html#def-lik">likelihood</a>.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code: plot the score function of the cyclone counts</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>cyclones <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">3</span>, <span class="dv">12</span>, <span class="dv">7</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">4</span>)</span>
+<span id="cb16-2"><a aria-label="2"></a>n_seasons <span class="ot">&lt;-</span> <span class="fu">length</span>(cyclones)</span>
+<span id="cb16-3"><a aria-label="3"></a>total <span class="ot">&lt;-</span> <span class="fu">sum</span>(cyclones)</span>
+<span id="cb16-4"><a aria-label="4"></a>sample_mean <span class="ot">&lt;-</span> total <span class="sc">/</span> n_seasons</span>
+<span id="cb16-5"><a aria-label="5"></a>log_sample_mean <span class="ot">&lt;-</span> <span class="fu">log</span>(sample_mean)</span>
+<span id="cb16-6"><a aria-label="6"></a>natural_parameters <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="fl">2.4</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
+<span id="cb16-7"><a aria-label="7"></a></span>
+<span id="cb16-8"><a aria-label="8"></a>score_curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb16-9"><a aria-label="9"></a>  <span class="st">`</span><span class="at">Natural parameter</span><span class="st">`</span> <span class="ot">=</span> natural_parameters,</span>
+<span id="cb16-10"><a aria-label="10"></a>  <span class="at">Score =</span> total <span class="sc">-</span> n_seasons <span class="sc">*</span> <span class="fu">exp</span>(natural_parameters)</span>
+<span id="cb16-11"><a aria-label="11"></a>)</span>
+<span id="cb16-12"><a aria-label="12"></a>zero_score <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb16-13"><a aria-label="13"></a>  <span class="st">`</span><span class="at">Natural parameter</span><span class="st">`</span> <span class="ot">=</span> log_sample_mean,</span>
+<span id="cb16-14"><a aria-label="14"></a>  <span class="at">Score =</span> <span class="dv">0</span></span>
+<span id="cb16-15"><a aria-label="15"></a>)</span>
+<span id="cb16-16"><a aria-label="16"></a></span>
+<span id="cb16-17"><a aria-label="17"></a>score_curve <span class="sc">|&gt;</span></span>
+<span id="cb16-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb16-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">Natural parameter</span><span class="st">`</span>, <span class="at">y =</span> Score) <span class="sc">+</span></span>
+<span id="cb16-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb16-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb16-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> zero_score, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb16-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-poisson-exponential-family-score" class="quarto-float quarto-figure quarto-figure-center" alt="A falling curve of the score against the natural parameter, from 1 to 2.4. The score is about 37 at 1 and about -71 at 2.4. A point on the horizontal zero line marks where the curve crosses it, near 1.71.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-poisson-exponential-family-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The score function of the 13 cyclone counts, against the natural parameter of the Poisson distribution. The score is the 72 cyclones observed minus the number that the model expects at each value of the natural parameter. The point marks where the score is zero.
+</figcaption><div aria-describedby="fig-poisson-exponential-family-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="exponential-families_files/figure-html/fig-poisson-exponential-family-score-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The score function of the 13 cyclone counts, against the natural parameter of the Poisson distribution. The score is the 72 cyclones observed minus the number that the model expects at each value of the natural parameter. The point marks where the score is zero."><img data-src="exponential-families_files/figure-html/fig-poisson-exponential-family-score-1.png" alt="A falling curve of the score against the natural parameter, from 1 to 2.4. The score is about 37 at 1 and about -71 at 2.4. A point on the horizontal zero line marks where the curve crosses it, near 1.71." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="exr-exponential-family-score-derivative" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6 (The derivative of the score of an exponential family sample)</strong></span> In the setting of <a href="#/thm-exponential-family-score" class="quarto-xref">Theorem&nbsp;4</a>, let <span class="math inline">\(n\)</span> be the number of <a href="exploratory-descriptive.html#def-observation">observations</a>.</p>
+<p>Express the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the <a href="intro-MLEs.html#def-score">score function</a> <span class="math inline">\({\ell'\mathopen{}\left(\eta\right)\mathclose{}}\)</span> in terms of <span class="math inline">\(n\)</span> and the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> of the <a href="sufficiency.html#def-statistic">statistic</a>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-exponential-family-score-derivative" class="proof solution">
+<p><span class="proof-title"><em>Solution 6</em>. </span>We <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">differentiate</a> the <a href="intro-MLEs.html#def-score">score function</a> and then use <a href="#/thm-log-partition-variance" class="quarto-xref">Theorem&nbsp;2</a>:</p>
+<p><span id="eq-exponential-family-score-derivative-sol"><span class="math display">\[
+\begin{aligned}
+\frac{d {\ell'\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;= \frac{d }{d \eta} \mathopen{}\left(\sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(}\href{#thm-exponential-family-score}{\text{Theorem~4}}\text{)}\\
+&amp;= \frac{d }{d \eta} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d }{d \eta} \mathopen{}\left(n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(derivative of a difference)}\\
+&amp;= 0 - \frac{d }{d \eta} \mathopen{}\left(n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(free of } \eta\text{)}\\
+&amp;= - \frac{d }{d \eta} \mathopen{}\left(n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(subtract from 0)}\\
+&amp;= - n\, \frac{d ^2 {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta^2}
+&amp;&amp; \text{(constant factor)}\\
+&amp;= - n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+&amp;&amp; \text{(}\href{#thm-log-partition-variance}{\text{Theorem~2}}\text{)}
+\end{aligned}
+\tag{22}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="lem-exponential-family-score-derivative" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 1 (The derivative of the score is minus the sample size times the variance of the statistic)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent and identically distributed</a>, each with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">distribution</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(X\)</span>. Let that distribution be in an <a href="#/def-exponential-family">exponential family</a> with <a href="#/def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, <a href="sufficiency.html#def-statistic">statistic</a> <span class="math inline">\(T\)</span>, and log-partition function <span class="math inline">\(A\)</span>. Let the set <span class="math inline">\(\Theta\)</span> of allowed values of <span class="math inline">\(\eta\)</span> be an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>. Then the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the <a href="intro-MLEs.html#def-score">score function</a> <span class="math inline">\({\ell'\mathopen{}\left(\eta\right)\mathclose{}}\)</span> is minus the number of <a href="exploratory-descriptive.html#def-observation">observations</a>, <span class="math inline">\(n\)</span>, times the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> of the statistic:</p>
+<p><span id="eq-exponential-family-score-derivative"><span class="math display">\[
+\frac{d {\ell'\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta} = - n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+\quad \forall\eta\in \Theta.
+\tag{23}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-exponential-family-score" class="quarto-xref">Theorem&nbsp;4</a> and <a href="#/thm-log-partition-variance" class="quarto-xref">Theorem&nbsp;2</a>:</p>
+<p><span id="eq-exponential-family-score-derivative-proof"><span class="math display">\[
+\begin{aligned}
+\frac{d {\ell'\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;= \frac{d }{d \eta} \mathopen{}\left(\sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(}\href{#thm-exponential-family-score}{\text{Theorem~4}}\text{)}\\
+&amp;= \frac{d }{d \eta} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - \frac{d }{d \eta} \mathopen{}\left(n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(derivative of a difference)}\\
+&amp;= 0 - \frac{d }{d \eta} \mathopen{}\left(n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(free of } \eta\text{)}\\
+&amp;= - \frac{d }{d \eta} \mathopen{}\left(n\, \frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\right)\mathclose{}
+&amp;&amp; \text{(subtract from 0)}\\
+&amp;= - n\, \frac{d ^2 {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta^2}
+&amp;&amp; \text{(constant factor)}\\
+&amp;= - n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+&amp;&amp; \text{(}\href{#thm-log-partition-variance}{\text{Theorem~2}}\text{)}
+\end{aligned}
+\tag{24}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exr-exponential-family-mle" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7 (The maximum likelihood estimate of a natural parameter)</strong></span> In the setting of <a href="#/lem-exponential-family-score-derivative" class="quarto-xref">Lemma&nbsp;1</a>, let the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> be positive at every value of <span class="math inline">\(\eta\)</span> in the set <span class="math inline">\(\Theta\)</span> of allowed values.</p>
+<p>Consider this equation in <span class="math inline">\(\hat{\eta} \in \Theta\)</span>:</p>
+<p><span id="eq-exponential-family-mle-exr"><span class="math display">\[
+\frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta} = \frac{1}{n} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}}.
+\tag{25}\]</span></span></p>
+<p>Show that the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution" class="cross-site-xref">solutions</a> of <a href="#/eq-exponential-family-mle-exr" class="quarto-xref">Equation&nbsp;25</a> are the <a href="intro-MLEs.html#def-mle">maximum likelihood estimates</a> of <span class="math inline">\(\eta\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-exponential-family-mle" class="proof solution">
+<p><span class="proof-title"><em>Solution 7</em>. </span>By <a href="#/thm-exponential-family-score" class="quarto-xref">Theorem&nbsp;4</a>, the <a href="intro-MLEs.html#def-score-equation">score equation</a> <span class="math inline">\({\ell'\mathopen{}\left(\hat{\eta}\right)\mathclose{}} = 0\)</span> can be rewritten one step at a time, and each step can be reversed:</p>
+<p><span id="eq-exponential-family-mle-sol"><span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta} &amp;= 0
+&amp;&amp; \text{(}\href{intro-MLEs.html#def-score-equation}{\text{Definition: Score equation}}\text{)}\\
+\sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} &amp;= n\, \frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(add to both sides)}\\
+\frac{1}{n} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} &amp;= \frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(divide both sides by } n\text{)}
+\end{aligned}
+\tag{26}\]</span></span></p>
+<p>So <span class="math inline">\(\hat{\eta}\)</span> satisfies the equation in the statement <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">if and only if</a> the <a href="intro-MLEs.html#def-score">score</a> is zero there.</p>
+<p><strong>A <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> has a score of zero.</strong> The <a href="intro-MLEs.html#def-loglik">log-likelihood</a> has a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a>, the score, at every allowed value. The set <span class="math inline">\(\Theta\)</span> is an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>, so the log-likelihood can have a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a> only at a <a href="https://morrison-lab.github.io/vcods/optimization-critical-points.html#def-critical-point" class="cross-site-xref">critical point</a>, where the score is zero.</p>
+<p><strong>A value with a score of zero is a maximum likelihood estimate.</strong> By <a href="#/lem-exponential-family-score-derivative" class="quarto-xref">Lemma&nbsp;1</a>, the derivative of the score is <span class="math inline">\(- n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span>, which is negative at every allowed value. So the score falls as <span class="math inline">\(\eta\)</span> increases: if it is zero at <span class="math inline">\(\hat{\eta}\)</span>, then it is positive at the allowed values less than <span class="math inline">\(\hat{\eta}\)</span>, and negative at the allowed values greater than <span class="math inline">\(\hat{\eta}\)</span>. The log-likelihood therefore rises up to <span class="math inline">\(\hat{\eta}\)</span> and falls after it, so it is greater at <span class="math inline">\(\hat{\eta}\)</span> than at every other allowed value. A value that maximizes the log-likelihood also maximizes the <a href="intro-MLEs.html#def-lik">likelihood</a>, by the <a href="intro-MLEs.html#thm-mle-use-log">theorem on using the log-likelihood</a>.</p>
+</div>
+</section><section class="slide level2"><div id="thm-exponential-family-mle" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (The maximum likelihood estimate makes the mean of the statistic equal its sample mean)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent and identically distributed</a>, each with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">distribution</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(X\)</span>. Let that distribution be in an <a href="#/def-exponential-family">exponential family</a> with <a href="#/def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, <a href="sufficiency.html#def-statistic">statistic</a> <span class="math inline">\(T\)</span>, and log-partition function <span class="math inline">\(A\)</span>. Let the set <span class="math inline">\(\Theta\)</span> of allowed values of <span class="math inline">\(\eta\)</span> be an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>, and let the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> of the statistic be positive at every allowed value.</p>
+<p>An allowed value <span class="math inline">\(\hat{\eta}\)</span> is a <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> of <span class="math inline">\(\eta\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">if and only if</a> the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta}\)</span> of the statistic at that value equals the <a href="exploratory-descriptive.html#def-sample-mean">sample mean</a> of the statistic:</p>
+<p><span id="eq-exponential-family-mle"><span class="math display">\[
+\frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta}
+= \frac{1}{n} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}}.
+\tag{27}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-exponential-family-score" class="quarto-xref">Theorem&nbsp;4</a>, the <a href="intro-MLEs.html#def-score-equation">score equation</a> <span class="math inline">\({\ell'\mathopen{}\left(\hat{\eta}\right)\mathclose{}} = 0\)</span> can be rewritten one step at a time, and each step can be reversed:</p>
+<p><span id="eq-exponential-family-mle-proof"><span class="math display">\[
+\begin{aligned}
+\sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, \frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta} &amp;= 0
+&amp;&amp; \text{(}\href{intro-MLEs.html#def-score-equation}{\text{Definition: Score equation}}\text{)}\\
+\sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} &amp;= n\, \frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(add to both sides)}\\
+\frac{1}{n} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} &amp;= \frac{d {A\mathopen{}\left(\hat{\eta}\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(divide both sides by } n\text{)}
+\end{aligned}
+\tag{28}\]</span></span></p>
+<p>So <span class="math inline">\(\hat{\eta}\)</span> satisfies the equation in the statement <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">if and only if</a> the <a href="intro-MLEs.html#def-score">score</a> is zero there.</p>
+<p><strong>A <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> has a score of zero.</strong> The <a href="intro-MLEs.html#def-loglik">log-likelihood</a> has a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a>, the score, at every allowed value. The set <span class="math inline">\(\Theta\)</span> is an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>, so the log-likelihood can have a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a> only at a <a href="https://morrison-lab.github.io/vcods/optimization-critical-points.html#def-critical-point" class="cross-site-xref">critical point</a>, where the score is zero.</p>
+<p><strong>A value with a score of zero is a maximum likelihood estimate.</strong> By <a href="#/lem-exponential-family-score-derivative" class="quarto-xref">Lemma&nbsp;1</a>, the derivative of the score is <span class="math inline">\(- n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span>, which is negative at every allowed value. So the score falls as <span class="math inline">\(\eta\)</span> increases: if it is zero at <span class="math inline">\(\hat{\eta}\)</span>, then it is positive at the allowed values less than <span class="math inline">\(\hat{\eta}\)</span>, and negative at the allowed values greater than <span class="math inline">\(\hat{\eta}\)</span>. The log-likelihood therefore rises up to <span class="math inline">\(\hat{\eta}\)</span> and falls after it, so it is greater at <span class="math inline">\(\hat{\eta}\)</span> than at every other allowed value. A value that maximizes the log-likelihood also maximizes the <a href="intro-MLEs.html#def-lik">likelihood</a>, by the <a href="intro-MLEs.html#thm-mle-use-log">theorem on using the log-likelihood</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-exponential-family-mle-unique" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 8 (The number of maximum likelihood estimates of a natural parameter)</strong></span> Consider the setting of <a href="#/thm-exponential-family-mle" class="quarto-xref">Theorem&nbsp;5</a>.</p>
+<p>Show that <span class="math inline">\(\eta\)</span> has no more than one <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-exponential-family-mle-unique" class="proof solution">
+<p><span class="proof-title"><em>Solution 8</em>. </span>Let <span class="math inline">\(\hat{\eta}_1\)</span> and <span class="math inline">\(\hat{\eta}_2\)</span> be <a href="intro-MLEs.html#def-mle">maximum likelihood estimates</a> of <span class="math inline">\(\eta\)</span>. By <a href="#/thm-exponential-family-mle" class="quarto-xref">Theorem&nbsp;5</a>, both make the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of the <a href="sufficiency.html#def-statistic">statistic</a> equal its <a href="exploratory-descriptive.html#def-sample-mean">sample mean</a>:</p>
+<p><span id="eq-exponential-family-mle-unique-means-sol"><span class="math display">\[
+\frac{d {A\mathopen{}\left(\hat{\eta}_1\right)\mathclose{}}}{d \eta}
+= \frac{1}{n} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}}
+= \frac{d {A\mathopen{}\left(\hat{\eta}_2\right)\mathclose{}}}{d \eta}.
+\tag{29}\]</span></span></p>
+<p>By <a href="#/thm-log-partition-variance" class="quarto-xref">Theorem&nbsp;2</a>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of <span class="math inline">\(\frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span>, which is positive at every allowed value. So <span class="math inline">\(\frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\)</span> rises as <span class="math inline">\(\eta\)</span> increases, and it takes different values at different allowed values. It takes the same value at the two <a href="estimation.html#def-estimate">estimates</a>, so they are equal:</p>
+<p><span id="eq-exponential-family-mle-unique-sol"><span class="math display">\[
+\hat{\eta}_1 = \hat{\eta}_2.
+\tag{30}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="cor-exponential-family-mle-unique" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 1 (A natural parameter has no more than one maximum likelihood estimate)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent and identically distributed</a>, each with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">distribution</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(X\)</span>. Let that distribution be in an <a href="#/def-exponential-family">exponential family</a> with <a href="#/def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, <a href="sufficiency.html#def-statistic">statistic</a> <span class="math inline">\(T\)</span>, and log-partition function <span class="math inline">\(A\)</span>. Let the set <span class="math inline">\(\Theta\)</span> of allowed values of <span class="math inline">\(\eta\)</span> be an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>, and let the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> of the statistic be positive at every allowed value. Then <span class="math inline">\(\eta\)</span> has no more than one <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a>: any two maximum likelihood estimates <span class="math inline">\(\hat{\eta}_1\)</span> and <span class="math inline">\(\hat{\eta}_2\)</span> of <span class="math inline">\(\eta\)</span> are equal.</p>
+<p><span id="eq-exponential-family-mle-unique"><span class="math display">\[
+\hat{\eta}_1 = \hat{\eta}_2
+\tag{31}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\hat{\eta}_1\)</span> and <span class="math inline">\(\hat{\eta}_2\)</span> be <a href="intro-MLEs.html#def-mle">maximum likelihood estimates</a> of <span class="math inline">\(\eta\)</span>. By <a href="#/thm-exponential-family-mle" class="quarto-xref">Theorem&nbsp;5</a>, both make the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of the <a href="sufficiency.html#def-statistic">statistic</a> equal its <a href="exploratory-descriptive.html#def-sample-mean">sample mean</a>:</p>
+<p><span id="eq-exponential-family-mle-unique-means-proof"><span class="math display">\[
+\frac{d {A\mathopen{}\left(\hat{\eta}_1\right)\mathclose{}}}{d \eta}
+= \frac{1}{n} \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}}
+= \frac{d {A\mathopen{}\left(\hat{\eta}_2\right)\mathclose{}}}{d \eta}.
+\tag{32}\]</span></span></p>
+<p>By <a href="#/thm-log-partition-variance" class="quarto-xref">Theorem&nbsp;2</a>, the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of <span class="math inline">\(\frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span>, which is positive at every allowed value. So <span class="math inline">\(\frac{d {A\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}\)</span> rises as <span class="math inline">\(\eta\)</span> increases, and it takes different values at different allowed values. It takes the same value at the two <a href="estimation.html#def-estimate">estimates</a>, so they are equal:</p>
+<p><span id="eq-exponential-family-mle-unique-proof"><span class="math display">\[
+\hat{\eta}_1 = \hat{\eta}_2.
+\tag{33}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-bernoulli-exponential-family-mle" class="theorem example">
+<p><span class="theorem-title"><strong>Example 18 (The maximum likelihood estimate of the log odds of low birth weight)</strong></span> In the births of <a href="#/exm-bernoulli-exponential-family" class="quarto-xref">Example&nbsp;3</a>, 59 of the 189 babies had low birth weight. For the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli distribution</a>, the <a href="#/def-natural-parameter">natural parameter</a> is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds" class="cross-site-xref">log odds</a>, the <a href="sufficiency.html#def-statistic">statistic</a> is <span class="math inline">\({T\mathopen{}\left(x\right)\mathclose{}} = x\)</span>, and the log-partition function is <span class="math inline">\({A\mathopen{}\left(\eta\right)\mathclose{}} = {\operatorname{log}\mathopen{}\left\{1 + {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\right\}\mathclose{}}\)</span>. The log odds can be any <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a>, and the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of the statistic, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = \pi\mathopen{}\left(1 - \pi\right)\mathclose{}\)</span>, is positive at each one, <!-- check-macro-expansions: allow: one minus a probability, not a deviation --> so <a href="#/thm-exponential-family-mle" class="quarto-xref">Theorem&nbsp;5</a> applies. <a href="#/exm-canonical-links" class="quarto-xref">Example&nbsp;16</a> finds the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the log-partition function, so <a href="#/eq-exponential-family-mle" class="quarto-xref">Equation&nbsp;27</a> becomes</p>
+<p><span id="eq-bernoulli-exponential-family-mle"><span class="math display">\[
+\frac{{\operatorname{exp}\mathopen{}\left\{\hat{\eta}\right\}\mathclose{}}}{1 + {\operatorname{exp}\mathopen{}\left\{\hat{\eta}\right\}\mathclose{}}}
+= \frac{1}{n} \sum_{i=1}^nx_i
+= \frac{59}{189}.
+\tag{34}\]</span></span></p>
+<p>The left side is the success <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> at log odds <span class="math inline">\(\hat{\eta}\)</span>. So the <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> is the log odds of the <a href="exploratory-descriptive.html#def-sample-mean">sample mean</a>:</p>
+<p><span id="eq-bernoulli-exponential-family-mle-value"><span class="math display">\[
+\begin{aligned}
+\hat{\eta}
+&amp;= {\operatorname{log}\mathopen{}\left\{\frac{59 / 189}{1 - 59 / 189}\right\}\mathclose{}}
+&amp;&amp; \text{(log odds of the sample mean)}\\
+&amp;= {\operatorname{log}\mathopen{}\left\{\frac{59 / 189}{130 / 189}\right\}\mathclose{}}
+&amp;&amp; \text{(subtract)}\\
+&amp;= {\operatorname{log}\mathopen{}\left\{\frac{59}{130}\right\}\mathclose{}}
+&amp;&amp; \text{(multiply numerator and denominator by 189)}\\
+&amp;\approx -0.79
+&amp;&amp; \text{(take the logarithm)}
+\end{aligned}
+\tag{35}\]</span></span></p>
+<p>By <a href="#/cor-exponential-family-mle-unique" class="quarto-xref">Corollary&nbsp;1</a>, <span class="math inline">\({\operatorname{log}\mathopen{}\left\{59 / 130\right\}\mathclose{}}\)</span> is the only maximum likelihood estimate.</p>
+<p><a href="#/fig-bernoulli-exponential-family-mle" class="quarto-xref">Figure&nbsp;2</a> shows how the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> curve and the sample mean fix the <a href="estimation.html#def-estimate">estimate</a>.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code: plot the mean against the natural parameter</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>low <span class="ot">&lt;-</span> MASS<span class="sc">::</span>birthwt<span class="sc">$</span>low</span>
+<span id="cb17-2"><a aria-label="2"></a>sample_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(low)</span>
+<span id="cb17-3"><a aria-label="3"></a>sample_log_odds <span class="ot">&lt;-</span> <span class="fu">qlogis</span>(sample_mean)</span>
+<span id="cb17-4"><a aria-label="4"></a>log_odds_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="dv">5</span>, <span class="at">by =</span> <span class="fl">0.05</span>)</span>
+<span id="cb17-5"><a aria-label="5"></a>model_means <span class="ot">&lt;-</span> <span class="fu">plogis</span>(log_odds_grid)</span>
+<span id="cb17-6"><a aria-label="6"></a></span>
+<span id="cb17-7"><a aria-label="7"></a>mean_curve <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb17-8"><a aria-label="8"></a>  <span class="st">`</span><span class="at">Natural parameter</span><span class="st">`</span> <span class="ot">=</span> log_odds_grid,</span>
+<span id="cb17-9"><a aria-label="9"></a>  <span class="at">Mean =</span> model_means</span>
+<span id="cb17-10"><a aria-label="10"></a>)</span>
+<span id="cb17-11"><a aria-label="11"></a>estimate <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb17-12"><a aria-label="12"></a>  <span class="st">`</span><span class="at">Natural parameter</span><span class="st">`</span> <span class="ot">=</span> sample_log_odds,</span>
+<span id="cb17-13"><a aria-label="13"></a>  <span class="at">Mean =</span> sample_mean</span>
+<span id="cb17-14"><a aria-label="14"></a>)</span>
+<span id="cb17-15"><a aria-label="15"></a></span>
+<span id="cb17-16"><a aria-label="16"></a>mean_curve <span class="sc">|&gt;</span></span>
+<span id="cb17-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb17-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">Natural parameter</span><span class="st">`</span>, <span class="at">y =</span> Mean) <span class="sc">+</span></span>
+<span id="cb17-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> sample_mean, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb17-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb17-21"><a aria-label="21"></a>    <span class="at">data =</span> estimate,</span>
+<span id="cb17-22"><a aria-label="22"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> <span class="st">`</span><span class="at">Natural parameter</span><span class="st">`</span>),</span>
+<span id="cb17-23"><a aria-label="23"></a>    <span class="at">yend =</span> <span class="dv">0</span>,</span>
+<span id="cb17-24"><a aria-label="24"></a>    <span class="at">linetype =</span> <span class="st">"dotted"</span></span>
+<span id="cb17-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb17-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb17-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> estimate, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb17-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-bernoulli-exponential-family-mle" class="quarto-float quarto-figure quarto-figure-center" alt="A rising S-shaped curve of the mean against the natural parameter, from near 0 at -5 to near 1 at 5. A dashed horizontal line at 0.31 meets the curve at a point, and a dotted vertical line drops from there to -0.79 on the horizontal axis.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bernoulli-exponential-family-mle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The mean of a Bernoulli distribution against its natural parameter, the log odds. The dashed horizontal line is the sample mean of the low birth weight indicator, 59/189. The curve reaches that height at the maximum likelihood estimate, marked by the point and the dotted vertical line.
+</figcaption><div aria-describedby="fig-bernoulli-exponential-family-mle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="exponential-families_files/figure-html/fig-bernoulli-exponential-family-mle-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The mean of a Bernoulli distribution against its natural parameter, the log odds. The dashed horizontal line is the sample mean of the low birth weight indicator, 59/189. The curve reaches that height at the maximum likelihood estimate, marked by the point and the dotted vertical line."><img data-src="exponential-families_files/figure-html/fig-bernoulli-exponential-family-mle-1.png" alt="A rising S-shaped curve of the mean against the natural parameter, from near 0 at -5 to near 1 at 5. A dashed horizontal line at 0.31 meets the curve at a point, and a dotted vertical line drops from there to -0.79 on the horizontal axis." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section><section class="slide level2"><div id="exr-exponential-family-observed-information" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 9 (The observed information about a natural parameter)</strong></span> The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the <a href="intro-MLEs.html#def-score">score function</a> of a <a href="exploratory-descriptive.html#def-sample">sample</a> from an <a href="#/def-exponential-family">exponential family</a>, with respect to the <a href="#/def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, is given by <a href="#/lem-exponential-family-score-derivative" class="quarto-xref">Lemma&nbsp;1</a>.</p>
+<p>Find the <a href="intro-MLEs.html#def-oinf">observed information</a> <span class="math inline">\({I\mathopen{}\left(\eta\right)\mathclose{}}\)</span> of the sample.</p>
+</div>
+</section><section class="slide level2"><div id="sol-exponential-family-observed-information" class="proof solution">
+<p><span class="proof-title"><em>Solution 9</em>. </span>With one parameter, the <a href="intro-MLEs.html#def-hessian">Hessian</a> of the <a href="intro-MLEs.html#def-loglik">log-likelihood</a> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the <a href="intro-MLEs.html#def-score">score function</a>, by the <a href="intro-MLEs.html#thm-hessian-score">theorem on the Hessian and the score</a>. So the <a href="intro-MLEs.html#def-oinf">observed information</a> is:</p>
+<p><span id="eq-exponential-family-observed-information-sol"><span class="math display">\[
+\begin{aligned}
+{I\mathopen{}\left(\eta\right)\mathclose{}}
+&amp;= - \frac{d {\ell'\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(}\href{intro-MLEs.html#def-oinf}{\text{Definition: Observed information matrix}}\text{)}\\
+&amp;= - \mathopen{}\left(- n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(}\href{#lem-exponential-family-score-derivative}{\text{Lemma~1}}\text{)}\\
+&amp;= n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+&amp;&amp; \text{(two negatives make a positive)}
+\end{aligned}
+\tag{36}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="thm-exponential-family-observed-information" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6 (The observed information about a natural parameter is the sample size times the variance of the statistic)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent and identically distributed</a>, each with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">distribution</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(X\)</span>. Let that distribution be in an <a href="#/def-exponential-family">exponential family</a> with <a href="#/def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, <a href="sufficiency.html#def-statistic">statistic</a> <span class="math inline">\(T\)</span>, and log-partition function <span class="math inline">\(A\)</span>. Let the set <span class="math inline">\(\Theta\)</span> of allowed values of <span class="math inline">\(\eta\)</span> be an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>. Then the <a href="intro-MLEs.html#def-oinf">observed information</a> <span class="math inline">\({I\mathopen{}\left(\eta\right)\mathclose{}}\)</span> is the number of <a href="exploratory-descriptive.html#def-observation">observations</a>, <span class="math inline">\(n\)</span>, times the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> of the statistic:</p>
+<p><span id="eq-exponential-family-observed-information"><span class="math display">\[
+{I\mathopen{}\left(\eta\right)\mathclose{}} = n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+\quad \forall\eta\in \Theta.
+\tag{37}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>With one parameter, the <a href="intro-MLEs.html#def-hessian">Hessian</a> of the <a href="intro-MLEs.html#def-loglik">log-likelihood</a> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the <a href="intro-MLEs.html#def-score">score function</a>, by the <a href="intro-MLEs.html#thm-hessian-score">theorem on the Hessian and the score</a>. So the <a href="intro-MLEs.html#def-oinf">observed information</a> is:</p>
+<p><span id="eq-exponential-family-observed-information-proof"><span class="math display">\[
+\begin{aligned}
+{I\mathopen{}\left(\eta\right)\mathclose{}}
+&amp;= - \frac{d {\ell'\mathopen{}\left(\eta\right)\mathclose{}}}{d \eta}
+&amp;&amp; \text{(}\href{intro-MLEs.html#def-oinf}{\text{Definition: Observed information matrix}}\text{)}\\
+&amp;= - \mathopen{}\left(- n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(}\href{#lem-exponential-family-score-derivative}{\text{Lemma~1}}\text{)}\\
+&amp;= n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+&amp;&amp; \text{(two negatives make a positive)}
+\end{aligned}
+\tag{38}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exr-exponential-family-expected-information" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 10 (The expected information about a natural parameter)</strong></span> Consider the setting of <a href="#/thm-exponential-family-observed-information" class="quarto-xref">Theorem&nbsp;6</a>.</p>
+<p>Find the <a href="intro-MLEs.html#def-einf">expected information</a> <span class="math inline">\({\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}}\)</span> of the <a href="exploratory-descriptive.html#def-sample">sample</a>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-exponential-family-expected-information" class="proof solution">
+<p><span class="proof-title"><em>Solution 10</em>. </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> depends on <span class="math inline">\(\eta\)</span>, but not on the <a href="exploratory-descriptive.html#def-observation">observations</a>. So by <a href="#/thm-exponential-family-observed-information" class="quarto-xref">Theorem&nbsp;6</a>, the <a href="intro-MLEs.html#def-oinf">observed information</a> is not random, and it equals its own <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a>, the <a href="intro-MLEs.html#def-einf">expected information</a>:</p>
+<p><span id="eq-exponential-family-expected-information-sol"><span class="math display">\[
+\begin{aligned}
+{\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[{I\mathopen{}\left(\eta\right)\mathclose{}}\right]\mathclose{}}
+&amp;&amp; \text{(definition of the expected information)}\\
+&amp;= {\mathbb{E}\mathopen{}\left[n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right]\mathclose{}}
+&amp;&amp; \text{(}\href{#thm-exponential-family-observed-information}{\text{Theorem~6}}\text{)}\\
+&amp;= n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+&amp;&amp; \text{(the mean of a constant is the constant)}
+\end{aligned}
+\tag{39}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="cor-exponential-family-expected-information" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 2 (The expected information about a natural parameter is the sample size times the variance of the statistic)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent and identically distributed</a>, each with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">distribution</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(X\)</span>. Let that distribution be in an <a href="#/def-exponential-family">exponential family</a> with <a href="#/def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span>, <a href="sufficiency.html#def-statistic">statistic</a> <span class="math inline">\(T\)</span>, and log-partition function <span class="math inline">\(A\)</span>. Let the set <span class="math inline">\(\Theta\)</span> of allowed values of <span class="math inline">\(\eta\)</span> be an <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval" class="cross-site-xref">open interval</a>. Then the <a href="intro-MLEs.html#def-einf">expected information</a> <span class="math inline">\({\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}}\)</span> is the number of <a href="exploratory-descriptive.html#def-observation">observations</a>, <span class="math inline">\(n\)</span>, times the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> of the statistic:</p>
+<p><span id="eq-exponential-family-expected-information"><span class="math display">\[
+{\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}} = n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+\quad \forall\eta\in \Theta.
+\tag{40}\]</span></span></p>
+<p>Source: <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 3.3]</a></span>, for one observation.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> depends on <span class="math inline">\(\eta\)</span>, but not on the <a href="exploratory-descriptive.html#def-observation">observations</a>. So by <a href="#/thm-exponential-family-observed-information" class="quarto-xref">Theorem&nbsp;6</a>, the <a href="intro-MLEs.html#def-oinf">observed information</a> is not random, and it equals its own <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a>, the <a href="intro-MLEs.html#def-einf">expected information</a>:</p>
+<p><span id="eq-exponential-family-expected-information-proof"><span class="math display">\[
+\begin{aligned}
+{\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[{I\mathopen{}\left(\eta\right)\mathclose{}}\right]\mathclose{}}
+&amp;&amp; \text{(definition of the expected information)}\\
+&amp;= {\mathbb{E}\mathopen{}\left[n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\right]\mathclose{}}
+&amp;&amp; \text{(}\href{#thm-exponential-family-observed-information}{\text{Theorem~6}}\text{)}\\
+&amp;= n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+&amp;&amp; \text{(the mean of a constant is the constant)}
+\end{aligned}
+\tag{41}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-poisson-exponential-family-information" class="theorem example">
+<p><span class="theorem-title"><strong>Example 19 (The information about the natural parameter in the cyclone counts)</strong></span> &nbsp;</p>
+<!-- no-figure: the example compares two numbers computed from the same counts -->
+<p>For the <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson" class="cross-site-xref">Poisson distribution</a>, the <a href="sufficiency.html#def-statistic">statistic</a> is the count itself, <span class="math inline">\({T\mathopen{}\left(X\right)\mathclose{}} = X\)</span>. By <a href="#/exm-poisson-log-partition-variance" class="quarto-xref">Example&nbsp;7</a>, its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> is <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}} = {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\)</span>, which is positive at every <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> <span class="math inline">\(\eta\)</span>. By <a href="#/thm-exponential-family-mle" class="quarto-xref">Theorem&nbsp;5</a>, the <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> from the 13 cyclone counts satisfies <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\hat{\eta}\right\}\mathclose{}} = 72 / 13\)</span>. At <span class="math inline">\(\hat{\eta}\)</span>, <a href="#/cor-exponential-family-expected-information" class="quarto-xref">Corollary&nbsp;2</a> gives:</p>
+<p><span id="eq-poisson-exponential-family-information"><span class="math display">\[
+\begin{aligned}
+{\mathcal{I}\mathopen{}\left(\hat{\eta}\right)\mathclose{}}
+&amp;= n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
+&amp;&amp; \text{(}\href{#cor-exponential-family-expected-information}{\text{Corollary~2}}\text{)}\\
+&amp;= n\, {\operatorname{exp}\mathopen{}\left\{\hat{\eta}\right\}\mathclose{}}
+&amp;&amp; \text{(}\href{#exm-poisson-log-partition-variance}{\text{Example~7}}\text{)}\\
+&amp;= 13 \cdot\frac{72}{13}
+&amp;&amp; \text{(substitute the counts)}\\
+&amp;= 72
+&amp;&amp; \text{(multiply)}
+\end{aligned}
+\tag{42}\]</span></span></p>
+<p>By the <a href="intro-MLEs.html#thm-dist-mle">central limit theorem for maximum likelihood estimates</a>, the <a href="estimation.html#def-estimator">estimator</a> has a variance of about <span class="math inline">\(1 / {\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}}\)</span> when the number of <a href="exploratory-descriptive.html#def-observation">observations</a> is large. Evaluating the information at <span class="math inline">\(\hat{\eta}\)</span> <a href="estimation.html#def-estimate">estimates</a> that variance as <span class="math inline">\(1 / 72\)</span>. Software for <a href="#/def-glm">generalized linear models</a> finds the same number. We fit a <a href="#/def-glm">generalized linear model</a> that has only an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>, which is <span class="math inline">\(\eta\)</span>, and take the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal" class="cross-site-xref">reciprocal</a> of the estimated variance that the software reports.</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-7" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-7-1">R</a></li>
+<li><a href="#tabset-7-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-7-1">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>cyclones <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">3</span>, <span class="dv">12</span>, <span class="dv">7</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">4</span>)</span>
+<span id="cb18-2"><a aria-label="2"></a>fit <span class="ot">&lt;-</span> <span class="fu">glm</span>(cyclones <span class="sc">~</span> <span class="dv">1</span>, <span class="at">family =</span> poisson)</span>
+<span id="cb18-3"><a aria-label="3"></a></span>
+<span id="cb18-4"><a aria-label="4"></a>coefficients <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit)</span>
+<span id="cb18-5"><a aria-label="5"></a>estimate <span class="ot">&lt;-</span> <span class="fu">unname</span>(coefficients)</span>
+<span id="cb18-6"><a aria-label="6"></a>covariance <span class="ot">&lt;-</span> <span class="fu">vcov</span>(fit)</span>
+<span id="cb18-7"><a aria-label="7"></a>estimated_variance <span class="ot">&lt;-</span> covariance[<span class="dv">1</span>, <span class="dv">1</span>]</span>
+<span id="cb18-8"><a aria-label="8"></a>information <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> estimated_variance</span>
+<span id="cb18-9"><a aria-label="9"></a></span>
+<span id="cb18-10"><a aria-label="10"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(estimate, information)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["estimate"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["information"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"1.71172","2":"72.0004"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-7-2">
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb19-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb19-3"><a aria-label="3"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
+<span id="cb19-4"><a aria-label="4"></a></span>
+<span id="cb19-5"><a aria-label="5"></a>cyclones <span class="op">=</span> np.array([<span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">3</span>, <span class="dv">12</span>, <span class="dv">7</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">4</span>])</span>
+<span id="cb19-6"><a aria-label="6"></a>intercept_column <span class="op">=</span> np.ones_like(cyclones)</span>
+<span id="cb19-7"><a aria-label="7"></a>family <span class="op">=</span> sm.families.Poisson()</span>
+<span id="cb19-8"><a aria-label="8"></a>fit <span class="op">=</span> sm.GLM(cyclones, intercept_column, family<span class="op">=</span>family).fit()</span>
+<span id="cb19-9"><a aria-label="9"></a></span>
+<span id="cb19-10"><a aria-label="10"></a>covariance <span class="op">=</span> fit.cov_params()</span>
+<span id="cb19-11"><a aria-label="11"></a>estimated_variance <span class="op">=</span> np.diag(covariance)</span>
+<span id="cb19-12"><a aria-label="12"></a></span>
+<span id="cb19-13"><a aria-label="13"></a>pd.DataFrame(</span>
+<span id="cb19-14"><a aria-label="14"></a>    {</span>
+<span id="cb19-15"><a aria-label="15"></a>        <span class="st">"estimate"</span>: fit.params,</span>
+<span id="cb19-16"><a aria-label="16"></a>        <span class="st">"information"</span>: <span class="dv">1</span> <span class="op">/</span> estimated_variance,</span>
+<span id="cb19-17"><a aria-label="17"></a>    }</span>
+<span id="cb19-18"><a aria-label="18"></a>)</span>
+<span id="cb19-19"><a aria-label="19"></a><span class="co">#&gt;    estimate  information</span></span>
+<span id="cb19-20"><a aria-label="20"></a><span class="co">#&gt; 0  1.711717    72.000002</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+<p>The estimate is 1.712, which is the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithm</a> of 72/13, and the information is 72.</p>
+</div>
+</section><section id="sec-exponential-families-reading" class="slide level2" data-number="7"><h2>
+<span class="header-section-number">7</span> Further reading</h2>
 </section><section class="slide level2"><ul>
 <li><p>The <a href="https://morrison-lab.github.io/rme/chapters/logistic-regression.html">logistic regression</a> chapter of the regression notes uses the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds">log odds</a> as its link. Linear models with a link function are called generalized linear models <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 3]</a></span>.</p></li>
 <li><p>The <a href="https://stat210a.berkeley.edu/fall-2024/">Fall 2024 course site for UC Berkeley’s Stat 210A, <em>Theoretical Statistics</em></a> (Will Fithian) has a course reader on exponential families, sufficiency, completeness and <a href="./estimation.html#def-unbiased">unbiased</a> estimation.</p></li>
@@ -2336,7 +2841,38 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
 
 
 </body></html>

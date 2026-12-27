@@ -3266,6 +3266,26 @@
    "position": 25
   },
   {
+   "id": "sds/exponential-families#cor-exponential-family-expected-information",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "cor-exponential-family-expected-information",
+   "kind": "cor",
+   "title": "The expected information about a natural parameter is the sample size times the variance of the statistic",
+   "external": false,
+   "position": 18
+  },
+  {
+   "id": "sds/exponential-families#cor-exponential-family-mle-unique",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "cor-exponential-family-mle-unique",
+   "kind": "cor",
+   "title": "A natural parameter has no more than one maximum likelihood estimate",
+   "external": false,
+   "position": 16
+  },
+  {
    "id": "sds/exponential-families#def-canonical-link",
    "site": "sds",
    "page": "exponential-families",
@@ -3364,6 +3384,46 @@
    "title": "Natural parameter",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "sds/exponential-families#lem-exponential-family-score-derivative",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "lem-exponential-family-score-derivative",
+   "kind": "lem",
+   "title": "The derivative of the score is minus the sample size times the variance of the statistic",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "sds/exponential-families#thm-exponential-family-mle",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "thm-exponential-family-mle",
+   "kind": "thm",
+   "title": "The maximum likelihood estimate makes the mean of the statistic equal its sample mean",
+   "external": false,
+   "position": 15
+  },
+  {
+   "id": "sds/exponential-families#thm-exponential-family-observed-information",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "thm-exponential-family-observed-information",
+   "kind": "thm",
+   "title": "The observed information about a natural parameter is the sample size times the variance of the statistic",
+   "external": false,
+   "position": 17
+  },
+  {
+   "id": "sds/exponential-families#thm-exponential-family-score",
+   "site": "sds",
+   "page": "exponential-families",
+   "div": "thm-exponential-family-score",
+   "kind": "thm",
+   "title": "The score of an exponential family sample is the sum of the statistic minus its mean",
+   "external": false,
+   "position": 13
   },
   {
    "id": "sds/exponential-families#thm-exponential-family-sufficient",
@@ -7820,6 +7880,34 @@
    "sds/exploratory-descriptive#def-standardization"
   ],
   [
+   "sds/exponential-families#cor-exponential-family-expected-information",
+   "sds/exponential-families#def-exponential-family"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-expected-information",
+   "sds/exponential-families#def-natural-parameter"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-expected-information",
+   "sds/exponential-families#thm-exponential-family-observed-information"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-mle-unique",
+   "sds/exponential-families#def-exponential-family"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-mle-unique",
+   "sds/exponential-families#def-natural-parameter"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-mle-unique",
+   "sds/exponential-families#thm-exponential-family-mle"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-mle-unique",
+   "sds/exponential-families#thm-log-partition-variance"
+  ],
+  [
    "sds/exponential-families#def-canonical-link",
    "mcs/functions#def-inverse-function"
   ],
@@ -7934,6 +8022,62 @@
   [
    "sds/exponential-families#def-natural-parameter",
    "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/exponential-families#lem-exponential-family-score-derivative",
+   "sds/exponential-families#def-exponential-family"
+  ],
+  [
+   "sds/exponential-families#lem-exponential-family-score-derivative",
+   "sds/exponential-families#def-natural-parameter"
+  ],
+  [
+   "sds/exponential-families#lem-exponential-family-score-derivative",
+   "sds/exponential-families#thm-exponential-family-score"
+  ],
+  [
+   "sds/exponential-families#lem-exponential-family-score-derivative",
+   "sds/exponential-families#thm-log-partition-variance"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "sds/exponential-families#def-exponential-family"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "sds/exponential-families#def-natural-parameter"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "sds/exponential-families#lem-exponential-family-score-derivative"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "sds/exponential-families#thm-exponential-family-score"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-observed-information",
+   "sds/exponential-families#def-exponential-family"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-observed-information",
+   "sds/exponential-families#def-natural-parameter"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-observed-information",
+   "sds/exponential-families#lem-exponential-family-score-derivative"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-score",
+   "sds/exponential-families#def-exponential-family"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-score",
+   "sds/exponential-families#def-natural-parameter"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-score",
+   "sds/exponential-families#thm-log-partition-mean"
   ],
   [
    "sds/exponential-families#thm-exponential-family-sufficient",
