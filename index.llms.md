@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-26 20:39:56 (PST)
+Last modified: 2026-12-26 21:03:04 (PST)
 
 These notes collect the statistics that data science courses assume.
 
@@ -31,6 +31,7 @@ Methods:
 
 - [Comparing means](basic-statistical-methods.llms.md): t-tests and one-way ANOVA;
 - [Comparing proportions](categorical-tests.llms.md): the chi-square test and Fisher’s exact test;
+- [Stratified tables](stratified-tables.llms.md): [Simpson’s paradox](stratified-tables.llms.md#def-simpsons-paradox), the [Mantel-Haenszel odds ratio](stratified-tables.llms.md#def-mantel-haenszel-odds-ratio), and tests for tables divided into [strata](stratified-tables.llms.md#def-stratum);
 - [Correlation and simple linear regression](correlation-regression.llms.md);
 - [R-squared and nested regression models](r-squared-nested-models.llms.md): the [coefficient of determination](r-squared-nested-models.llms.md#def-r-squared) and the [partial F-test](r-squared-nested-models.llms.md#def-partial-f-test);
 - [The bootstrap](bootstrap.llms.md);

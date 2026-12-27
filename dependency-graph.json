@@ -77,6 +77,10 @@
      "title": "Comparing Proportions"
     },
     {
+     "page": "stratified-tables",
+     "title": "Stratified Tables"
+    },
+    {
      "page": "correlation-regression",
      "title": "Correlation and Simple Linear Regression"
     },
@@ -6226,6 +6230,76 @@
    "position": 7
   },
   {
+   "id": "sds/stratified-tables#def-mantel-haenszel-odds-ratio",
+   "site": "sds",
+   "page": "stratified-tables",
+   "div": "def-mantel-haenszel-odds-ratio",
+   "kind": "def",
+   "title": "Mantel-Haenszel odds ratio",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "sds/stratified-tables#def-mantel-haenszel-test",
+   "site": "sds",
+   "page": "stratified-tables",
+   "div": "def-mantel-haenszel-test",
+   "kind": "def",
+   "title": "Mantel-Haenszel test",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "sds/stratified-tables#def-simpsons-paradox",
+   "site": "sds",
+   "page": "stratified-tables",
+   "div": "def-simpsons-paradox",
+   "kind": "def",
+   "title": "Simpson's paradox",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "sds/stratified-tables#def-stratum",
+   "site": "sds",
+   "page": "stratified-tables",
+   "div": "def-stratum",
+   "kind": "def",
+   "title": "Stratum",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "sds/stratified-tables#def-stratum-odds-ratio",
+   "site": "sds",
+   "page": "stratified-tables",
+   "div": "def-stratum-odds-ratio",
+   "kind": "def",
+   "title": "Stratum-specific odds ratio",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "sds/stratified-tables#def-woolf-test",
+   "site": "sds",
+   "page": "stratified-tables",
+   "div": "def-woolf-test",
+   "kind": "def",
+   "title": "Woolf's test of homogeneity",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "sds/stratified-tables#prp-mantel-haenszel-weights",
+   "site": "sds",
+   "page": "stratified-tables",
+   "div": "prp-mantel-haenszel-weights",
+   "kind": "prp",
+   "title": "The Mantel-Haenszel odds ratio is a weighted average of the stratum odds ratios",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "sds/sufficiency#def-rao-blackwellized",
    "site": "sds",
    "page": "sufficiency",
@@ -11334,6 +11408,54 @@
   [
    "sds/simulation-studies#thm-monte-carlo-se",
    "sds/simulation-studies#def-simulation-study"
+  ],
+  [
+   "sds/stratified-tables#def-mantel-haenszel-odds-ratio",
+   "sds/stratified-tables#def-stratum"
+  ],
+  [
+   "sds/stratified-tables#def-mantel-haenszel-odds-ratio",
+   "sds/stratified-tables#def-stratum-odds-ratio"
+  ],
+  [
+   "sds/stratified-tables#def-mantel-haenszel-test",
+   "sds/stratified-tables#def-stratum"
+  ],
+  [
+   "sds/stratified-tables#def-mantel-haenszel-test",
+   "sds/stratified-tables#def-stratum-odds-ratio"
+  ],
+  [
+   "sds/stratified-tables#def-simpsons-paradox",
+   "sds/stratified-tables#def-stratum"
+  ],
+  [
+   "sds/stratified-tables#def-simpsons-paradox",
+   "sds/stratified-tables#def-stratum-odds-ratio"
+  ],
+  [
+   "sds/stratified-tables#def-stratum-odds-ratio",
+   "sds/stratified-tables#def-stratum"
+  ],
+  [
+   "sds/stratified-tables#def-woolf-test",
+   "sds/stratified-tables#def-stratum"
+  ],
+  [
+   "sds/stratified-tables#def-woolf-test",
+   "sds/stratified-tables#def-stratum-odds-ratio"
+  ],
+  [
+   "sds/stratified-tables#prp-mantel-haenszel-weights",
+   "sds/stratified-tables#def-mantel-haenszel-odds-ratio"
+  ],
+  [
+   "sds/stratified-tables#prp-mantel-haenszel-weights",
+   "sds/stratified-tables#def-stratum"
+  ],
+  [
+   "sds/stratified-tables#prp-mantel-haenszel-weights",
+   "sds/stratified-tables#def-stratum-odds-ratio"
   ],
   [
    "sds/sufficiency#def-rao-blackwellized",
