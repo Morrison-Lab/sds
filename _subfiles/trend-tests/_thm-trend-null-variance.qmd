@@ -6,7 +6,8 @@ Let every group have the same [risk](#def-outcome-risk) $\risk$.
 Let $D_1, \ldots, D_G$ be [independent](@pds:def-indpt),
 where $D_g$ has the [binomial distribution](@pds:def-binomial) $\dBinf{n_g, \risk}$.
 Then the [variance](@pds:def-variance) $\Var{T}$ of the [trend statistic](#def-trend-statistic)
-is [proportional](@mds:def-proportional) to the spread of the numbers $x_g$ around their average $\bar{x}$:
+multiplies the variance $\risk (1 - \risk)$ of one person's [outcome](@pds:def-outcome)
+by the spread of the numbers $x_g$ around their average $\bar{x}$:
 
 $$
 \Var{T} = \risk (1 - \risk) \sumto{g}{G} n_g \sqf{x_g - \bar{x}}.
