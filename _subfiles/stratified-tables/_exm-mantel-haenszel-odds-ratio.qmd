@@ -1,0 +1,26 @@
+<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and the other letters are the standard symbols of these tests; the macros file has no macro for them -->
+::: {#exm-mantel-haenszel-odds-ratio}
+#### Smoking and death in Whickham, within age groups
+
+```{r}
+#| label: whickham-mh-odds-ratio
+#| code-fold: show
+mh <- strata |>
+  dplyr::summarize(
+    numerator = sum(a * d / n),
+    denominator = sum(b * c / n)
+  ) |>
+  dplyr::mutate(odds_ratio = numerator / denominator)
+mh
+```
+
+Among women of the same age group,
+the [estimated](#def-estimate) [odds](@pds:def-odds) of death within 20 years
+are `r round(mh$odds_ratio, 2)` times as large for smokers.
+The combined table's `r round(crude$odds_ratio, 2)` pointed the other way.
+The oldest group adds 0 to both [sums](@mds:def-summation), so it does not change the estimate.
+@fig-whickham-mh shows the estimate among the [odds ratios](#def-odds-ratio) it combines.
+
+{{< include sds/_subfiles/stratified-tables/_fig-whickham-mh.qmd >}}
+
+:::

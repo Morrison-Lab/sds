@@ -1,0 +1,110 @@
+---
+title: "Stratified Tables"
+format:
+  html: default
+  revealjs:
+    output-file: stratified-tables-slides.html
+    shift-heading-level-by: 1
+  pdf:
+    output-file: stratified-tables-handout.pdf
+  docx:
+    output-file: stratified-tables-handout.docx
+---
+
+{{< include sds/_subfiles/shared-config.qmd >}}
+
+An association between two [binary variables](#def-binary-var) can change, or change direction,
+when the [sample](#def-sample) is divided by a third variable.
+The [odds ratio](#def-odds-ratio) describes the association in one table.
+The sections that follow combine the odds ratios of several tables.
+
+# The Whickham survey {#sec-whickham}
+
+{{< include sds/_subfiles/stratified-tables/_sec-whickham-data.qmd >}}
+
+# Separate and combined tables {#sec-separate-combined-tables}
+
+{{< include sds/_subfiles/stratified-tables/_def-stratum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/stratified-tables/_exm-stratum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/stratified-tables/_def-stratum-odds-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/stratified-tables/_exr-whickham-odds-ratios.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/stratified-tables/_sol-whickham-odds-ratios.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/stratified-tables/_def-simpsons-paradox.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/stratified-tables/_exm-simpsons-paradox.qmd >}}
+
+# One odds ratio for all strata {#sec-mantel-haenszel-odds-ratio}
+
+{{< include sds/_subfiles/stratified-tables/_def-mantel-haenszel-odds-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/stratified-tables/_exm-mantel-haenszel-odds-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/stratified-tables/_exr-mantel-haenszel-weights.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/stratified-tables/_sol-mantel-haenszel-weights.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/stratified-tables/_thm-mantel-haenszel-weights.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/stratified-tables/_exm-mantel-haenszel-weights.qmd >}}
+
+# Tests for stratified tables {#sec-stratified-tests}
+
+## Independence within strata {#sec-mantel-haenszel-test}
+
+{{< include sds/_subfiles/stratified-tables/_def-mantel-haenszel-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/stratified-tables/_exm-mantel-haenszel-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/stratified-tables/_rem-mantel-haenszel-variance.qmd >}}
+
+## The same odds ratio in every stratum {#sec-woolf-test}
+
+{{< include sds/_subfiles/stratified-tables/_def-woolf-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/stratified-tables/_exm-woolf-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/stratified-tables/_rem-homogeneity-power.qmd >}}
+
+# Further reading {#sec-stratified-tables-reading}
+
+{{< include sds/_subfiles/stratified-tables/_sec-further-reading.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

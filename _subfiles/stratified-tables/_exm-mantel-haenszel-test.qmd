@@ -1,0 +1,38 @@
+::: {#exm-mantel-haenszel-test}
+#### Testing smoking and death in Whickham, within age groups
+
+```{r}
+#| label: whickham-mh-test
+#| code-fold: show
+mh_test <- strata |>
+  dplyr::mutate(
+    expected = (a + b) * (a + c) / n,
+    variance = (a + b) * (c + d) * (a + c) * (b + d) / (n^2 * (n - 1))
+  ) |>
+  dplyr::summarize(statistic = sum(a - expected)^2 / sum(variance)) |>
+  dplyr::mutate(p_value = pchisq(statistic, df = 1, lower.tail = FALSE))
+mh_test
+```
+
+`mantelhaen.test()` with `correct = FALSE` reports the same [statistic](#def-statistic) and [p-value](#def-p-value),
+and the [estimate](#def-estimate) of @exm-mantel-haenszel-odds-ratio:
+
+```{r}
+#| label: whickham-mantelhaen
+#| code-fold: show
+table_dim <- c(2, 2, nrow(strata))
+tables <- strata |>
+  dplyr::select(a, c, b, d) |>
+  as.matrix() |>
+  t() |>
+  array(dim = table_dim)
+mantelhaen.test(tables, correct = FALSE)
+```
+
+A p-value this small would be unusual
+if smoking and death were [independent](@pds:def-indpt) among women of the same age group.
+@fig-whickham-mh-test shows which groups had more deaths of smokers than their [expected counts](#def-expected-count).
+
+{{< include sds/_subfiles/stratified-tables/_fig-whickham-mh-test.qmd >}}
+
+:::

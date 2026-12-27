@@ -1,0 +1,29 @@
+<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and the other letters are the standard symbols of these tests; the macros file has no macro for them -->
+::: {#exm-mantel-haenszel-weights}
+#### The weights of the age groups in Whickham
+
+In the six age groups with $b_k c_k > 0$,
+@thm-mantel-haenszel-weights gives the same [estimate](#def-estimate) as @exm-mantel-haenszel-odds-ratio:
+
+```{r}
+#| label: whickham-mh-weights
+#| code-fold: show
+weights <- strata |>
+  dplyr::filter(b * c > 0) |>
+  dplyr::mutate(weight = b * c / n, share = weight / sum(weight)) |>
+  dplyr::select(age, odds_ratio, weight, share)
+weights
+c(
+  weighted_average = weighted.mean(weights$odds_ratio, weights$weight),
+  mantel_haenszel = mh$odds_ratio
+)
+```
+
+@fig-whickham-weights shows each group's share of the weight.
+The youngest group has the largest [odds ratio](#def-odds-ratio), `r round(max(weights$odds_ratio), 2)`,
+and almost no weight, because only
+`r sum(whickham$smoker_died[1], whickham$never_died[1])` of its women died.
+
+{{< include sds/_subfiles/stratified-tables/_fig-whickham-weights.qmd >}}
+
+:::

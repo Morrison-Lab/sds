@@ -1,0 +1,30 @@
+<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and the other letters are the standard symbols of these tests; the macros file has no macro for them -->
+::: {#def-woolf-test}
+#### Woolf's test of homogeneity
+
+<!-- wiktionary-link: no-entry: Woolf's -->
+<!-- wiktionary-link: wrong-sense: test -->
+
+**Woolf's test** assesses the [null hypothesis](#def-null-hypothesis)
+that the [odds ratio](#def-odds-ratio) is the same in every [stratum](#def-stratum),
+for strata in which no cell is 0 [@woolf1955estimating].
+Let $\ell_k = \logf{\est{\ror}_k}$ be the [logarithm](@mds:def-logarithm) of the
+[stratum-specific odds ratio](#def-stratum-odds-ratio).
+Its [estimated](#def-estimate) [variance](@pds:def-variance) $\hat{V}_k$ is the [sum](@mds:def-summation) of the [reciprocals](@mcs:def-reciprocal) of the cells,
+and its weight is $u_k = 1 / \hat{V}_k$:
+
+$$
+\hat{V}_k \eqdef
+\frac{1}{a_k} + \frac{1}{b_k} + \frac{1}{c_k} + \frac{1}{d_k}.
+$$ {#eq-woolf-variance}
+
+With the [weighted average](@lads:def-weighted-average) $\bar{\ell} = \sumto{k}{K} u_k \ell_k / \sumto{k}{K} u_k$,
+the [statistic](#def-statistic) is
+
+$$
+X^2_{\text{W}} \eqdef \sumto{k}{K} u_k \sqf{\ell_k - \bar{\ell}}.
+$$ {#eq-woolf-statistic}
+
+Its [p-value](#def-p-value) is $\Pr(W \ge X^2_{\text{W}})$,
+where $W$ has the [chi-square distribution](#def-chi-square-dist) $\chi^2_{K-1}$.
+:::

@@ -1,0 +1,34 @@
+Researchers surveyed adults in Whickham, England, between 1972 and 1974,
+and recorded 20 years later which of them had died [@appleton1996ignoring].
+@tbl-whickham counts the 1,314 women who were
+either current smokers or had never smoked at the first survey,
+by age at that survey.
+
+::: {#tbl-whickham}
+
+```{r}
+#| label: whickham-data
+#| code-fold: true
+# Counts of the women in mosaicData::Whickham, by age group.
+whickham <- tibble::tribble(
+  ~age, ~smoker_died, ~smoker_lived, ~never_died, ~never_lived,
+  "18-24", 2, 53, 1, 71,
+  "25-34", 3, 122, 4, 152,
+  "35-44", 10, 95, 7, 104,
+  "45-54", 28, 103, 12, 66,
+  "55-64", 52, 64, 41, 81,
+  "65-74", 31, 6, 101, 28,
+  "75+", 13, 0, 64, 0
+)
+whickham_header <- c(
+  "Age", "Smoker, died", "Smoker, alive",
+  "Never smoked, died", "Never smoked, alive"
+)
+knitr::kable(whickham, col.names = whickham_header)
+```
+
+Women in the Whickham survey, by age group, smoking, and whether they were alive 20 years later.
+
+:::
+
+The counts are those of the `Whickham` dataset in the `mosaicData` R package.

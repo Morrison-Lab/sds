@@ -88,6 +88,8 @@ website:
             href: basic-statistical-methods.qmd
           - text: "Comparing Proportions"
             href: categorical-tests.qmd
+          - text: "Stratified Tables"
+            href: stratified-tables.qmd
           - text: "Correlation & Regression"
             href: correlation-regression.qmd
           - text: "R-Squared & Nested Models"
@@ -171,6 +173,8 @@ website:
             href: basic-statistical-methods.qmd
           - text: "Comparing Proportions"
             href: categorical-tests.qmd
+          - text: "Stratified Tables"
+            href: stratified-tables.qmd
           - text: "Correlation & Regression"
             href: correlation-regression.qmd
           - text: "R-Squared & Nested Models"

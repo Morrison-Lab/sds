@@ -1,0 +1,9 @@
+<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and the other letters are the standard symbols of these tests; the macros file has no macro for them -->
+::: {#rem-mantel-haenszel-variance}
+#### The hypergeometric mean and variance
+
+Hold the four margins of the table of [stratum](#def-stratum) $k$ fixed.
+If exposure and [outcome](@pds:def-outcome) are [independent](@pds:def-indpt), its top-left cell then has the hypergeometric [distribution](@pds:def-distribution)
+of [Fisher's exact test](#def-fishers-exact),
+and $E_k$ and $V_k$ are the mean and the [variance](@pds:def-variance) of that distribution.
+:::

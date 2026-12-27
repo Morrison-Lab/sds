@@ -1,0 +1,31 @@
+<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and the other letters are the standard symbols of these tests; the macros file has no macro for them -->
+::: {#sol-whickham-odds-ratios}
+
+```{r}
+#| label: whickham-odds-ratios
+#| code-fold: show
+strata <- whickham |>
+  dplyr::rename(
+    a = smoker_died, b = smoker_lived,
+    c = never_died, d = never_lived
+  ) |>
+  dplyr::mutate(n = a + b + c + d, odds_ratio = a * d / (b * c))
+
+crude <- strata |>
+  dplyr::summarize(a = sum(a), b = sum(b), c = sum(c), d = sum(d)) |>
+  dplyr::mutate(odds_ratio = a * d / (b * c))
+crude
+
+strata |> dplyr::select(age, odds_ratio)
+```
+
+For the women of every age together, the [odds ratio](#def-odds-ratio) is `r round(crude$odds_ratio, 2)`:
+the smokers had smaller [odds](@pds:def-odds) of dying.
+Within the age groups, @fig-whickham-odds-ratios shows the opposite.
+The odds ratio is greater than 1 in five of the six age groups that have one,
+and `r round(strata$odds_ratio[2], 2)` in the other.
+The oldest group has no odds ratio, because every woman in it died.
+
+{{< include sds/_subfiles/stratified-tables/_fig-whickham-odds-ratios.qmd >}}
+
+:::

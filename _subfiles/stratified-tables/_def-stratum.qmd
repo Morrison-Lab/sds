@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and the other letters are the standard symbols of these tests; the macros file has no macro for them -->
+::: {#def-stratum}
+#### Stratum
+
+<!-- wiktionary-link: wrong-sense: stratum -->
+<!-- wiktionary-link: no-entry: stratum -->
+
+A **stratum** (plural **strata**) is the group of [observations](#def-observation) in a [sample](#def-sample)
+that share one value of a chosen variable [@vittinghoff2e, Section 3.4.4].
+If observation $i$ has value $z_i$ of that variable, the stratum of value $z$ is
+
+$$
+S_z \eqdef \setbuild{i}{z_i = z}.
+$$ {#eq-stratum}
+
+:::

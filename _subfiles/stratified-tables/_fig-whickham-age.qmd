@@ -1,0 +1,33 @@
+::: {#fig-whickham-age}
+
+```{r}
+#| label: whickham-age-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Two lines across the seven age groups. The percentage of women who died
+#|   rises from about 2 percent at ages 18 to 24 to 100 percent at 75 and
+#|   over. The percentage who smoked is highest, above 60 percent, at ages 45
+#|   to 54, and falls to about 17 percent at 75 and over.
+whickham_age <- strata |>
+  dplyr::mutate(smoked = 100 * (a + b) / n, died = 100 * (a + c) / n) |>
+  dplyr::select(age, smoked, died) |>
+  tidyr::pivot_longer(!age, names_to = "group", values_to = "percent") |>
+  labelled::set_variable_labels(
+    age = "Age at first survey",
+    percent = "Percentage of the age group",
+    group = "Women who"
+  )
+
+whickham_age |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = age, y = percent, colour = group, shape = group, group = group
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 3)
+```
+
+The percentage of each age group who smoked at the first survey,
+and the percentage who died within 20 years.
+
+:::

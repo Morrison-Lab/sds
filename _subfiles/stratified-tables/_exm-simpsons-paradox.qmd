@@ -1,0 +1,14 @@
+::: {#exm-simpsons-paradox}
+#### Age, smoking, and death in Whickham
+
+@sol-whickham-odds-ratios comes close to [Simpson's paradox](#def-simpsons-paradox):
+the [odds ratio](#def-odds-ratio) is below 1 for the women of every age together,
+and above 1 in every age group but one.
+@fig-whickham-age shows why.
+The older women were less often smokers and much more often died.
+So the women who had never smoked were older on average,
+and the combined table credits not smoking with the deaths that age explains.
+
+{{< include sds/_subfiles/stratified-tables/_fig-whickham-age.qmd >}}
+
+:::

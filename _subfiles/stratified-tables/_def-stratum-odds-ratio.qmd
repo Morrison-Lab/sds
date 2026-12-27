@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and the other letters are the standard symbols of these tests; the macros file has no macro for them -->
+::: {#def-stratum-odds-ratio}
+#### Stratum-specific odds ratio
+
+<!-- wiktionary-link: no-entry: stratum-specific -->
+
+Let a [sample](#def-sample) have $K$ [strata](#def-stratum), numbered $k = 1, \ldots, K$.
+In stratum $k$, let the [contingency table](#def-contingency-table)
+of a [binary](#def-binary-var) exposure and a binary [outcome](@pds:def-outcome)
+have cells $a_k$, $b_k$, $c_k$, and $d_k$, which add up to $n_k$:
+
+<!-- check-table-captions: allow: the layout of the cells, part of the definition -->
+|                    | Outcome = 1 | Outcome = 0 | [Sum](@mds:def-summation) |
+|--------------------|:-----------:|:-----------:|:-------------:|
+| Exposure = 1       | $a_k$       | $b_k$       | $a_k + b_k$   |
+| Exposure = 0       | $c_k$       | $d_k$       | $c_k + d_k$   |
+| Sum                | $a_k + c_k$ | $b_k + d_k$ | $n_k$         |
+
+The [estimated](#def-estimate) **stratum-specific odds ratio** is the [odds ratio](#def-odds-ratio) within stratum $k$
+[@wikipedia_odds_ratio], for a stratum with $b_k c_k > 0$:
+
+$$\est{\ror}_k \eqdef \frac{a_k d_k}{b_k c_k}.$$ {#eq-stratum-odds-ratio}
+
+:::

@@ -1,0 +1,31 @@
+<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and the other letters are the standard symbols of these tests; the macros file has no macro for them -->
+::: {#def-mantel-haenszel-test}
+#### Mantel-Haenszel test
+
+<!-- wiktionary-link: no-entry: Mantel-Haenszel -->
+<!-- wiktionary-link: wrong-sense: test -->
+<!-- wiktionary-link: no-entry: test -->
+
+The **Mantel-Haenszel test** (also called the **Cochran-Mantel-Haenszel test**)
+assesses the [null hypothesis](#def-null-hypothesis)
+that exposure and [outcome](@pds:def-outcome) are [independent](@pds:def-indpt) within every [stratum](#def-stratum)
+[@mantel1959statistical; @wikipedia_cmh].
+It compares each cell $a_k$ of @def-stratum-odds-ratio
+with its [expected count under independence](#def-expected-count), $E_k$.
+Its [statistic](#def-statistic) is
+
+$$
+X^2_{\text{MH}}
+\eqdef \frac{\sqf{\sumtof{k}{K}{a_k - E_k}}}{\sumto{k}{K} V_k},
+$$ {#eq-mantel-haenszel-test}
+
+where $E_k = (a_k + b_k)(a_k + c_k) / n_k$ and
+
+$$
+V_k \eqdef
+\frac{(a_k + b_k)(c_k + d_k)(a_k + c_k)(b_k + d_k)}{n_k^2 (n_k - 1)}.
+$$ {#eq-mantel-haenszel-variance}
+
+Its [p-value](#def-p-value) is $\Pr(W \ge X^2_{\text{MH}})$,
+where $W$ has the [chi-square distribution](#def-chi-square-dist) $\chi^2_1$.
+:::

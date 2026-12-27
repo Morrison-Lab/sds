@@ -1,0 +1,4 @@
+- @vittinghoff2e [Section 3.4.4] analyzes the Whickham survey the same way,
+  with smoking and death within age groups.
+- The *Regression Models for Epidemiology* notes explain [collapsibility](@rme:def-collapsibility):
+  an [odds ratio](#def-odds-ratio) can change when a variable is adjusted for, even without confounding.

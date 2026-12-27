@@ -1,0 +1,31 @@
+::: {#fig-whickham-odds-ratios}
+
+```{r}
+#| label: whickham-odds-ratios-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   One dot for each of six age groups at its odds ratio, on a logarithmic
+#|   axis. Five dots lie to the right of the solid line at 1 and one lies
+#|   slightly to its left. A dashed line for all women together lies to the
+#|   left of every dot.
+strata_plot <- strata |>
+  dplyr::filter(is.finite(odds_ratio)) |>
+  labelled::set_variable_labels(
+    odds_ratio = "Odds ratio of death, smokers vs. never smokers (log scale)",
+    age = "Age at first survey"
+  )
+
+strata_plot |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = odds_ratio, y = age) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::geom_vline(xintercept = 1) +
+  ggplot2::geom_vline(xintercept = crude$odds_ratio, linetype = "dashed") +
+  ggplot2::scale_x_log10()
+```
+
+The [odds ratio](#def-odds-ratio) of death in each age group.
+The solid line marks an odds ratio of 1,
+and the dashed line marks the odds ratio for the women of every age together.
+
+:::

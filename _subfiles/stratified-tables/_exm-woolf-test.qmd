@@ -1,0 +1,28 @@
+::: {#exm-woolf-test}
+#### Comparing the odds ratios of the age groups in Whickham
+
+<!-- no-figure: @fig-whickham-odds-ratios draws the odds ratios it compares, and the test adds one number -->
+
+```{r}
+#| label: whickham-woolf
+#| code-fold: show
+woolf <- strata |>
+  dplyr::filter(b * d > 0) |>
+  dplyr::mutate(
+    log_or = log(odds_ratio),
+    weight = 1 / (1 / a + 1 / b + 1 / c + 1 / d)
+  ) |>
+  dplyr::summarize(
+    average = weighted.mean(log_or, weight),
+    statistic = sum(weight * (log_or - average)^2),
+    df = dplyr::n() - 1
+  ) |>
+  dplyr::mutate(p_value = pchisq(statistic, df = df, lower.tail = FALSE))
+woolf
+```
+
+The calculation leaves out the oldest group, in which no woman survived.
+The [p-value](#def-p-value) is large, so the differences in @fig-whickham-odds-ratios are no bigger
+than chance alone often makes when all six age groups share one [odds ratio](#def-odds-ratio).
+One [Mantel-Haenszel odds ratio](#def-mantel-haenszel-odds-ratio) is then a reasonable summary of them.
+:::

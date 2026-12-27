@@ -1,0 +1,8 @@
+::: {#exr-whickham-odds-ratios}
+#### Smoking and death in Whickham
+
+Take death within 20 years as the [outcome](@pds:def-outcome) and smoking as the exposure in @tbl-whickham.
+
+Compute the [odds ratio](#def-odds-ratio) for the women of every age together
+and the [stratum-specific odds ratio](#def-stratum-odds-ratio) for each age group.
+:::

@@ -1,0 +1,24 @@
+::: {#fig-whickham-mh}
+
+```{r}
+#| label: whickham-mh-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   The dots of the six age groups' odds ratios again, on a logarithmic axis,
+#|   with the size of a dot growing with the number of women. A dotted line at
+#|   the Mantel-Haenszel odds ratio, about 1.5, passes close to the four
+#|   middle dots. The dashed line for all women together is far to its left.
+strata_plot |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = odds_ratio, y = age, size = n) +
+  ggplot2::geom_point() +
+  ggplot2::geom_vline(xintercept = mh$odds_ratio, linetype = "dotted") +
+  ggplot2::geom_vline(xintercept = crude$odds_ratio, linetype = "dashed") +
+  ggplot2::scale_x_log10() +
+  ggplot2::labs(size = "Women")
+```
+
+The dotted line marks the [Mantel-Haenszel odds ratio](#def-mantel-haenszel-odds-ratio),
+and the dashed line marks the [odds ratio](#def-odds-ratio) for the women of every age together.
+
+:::
