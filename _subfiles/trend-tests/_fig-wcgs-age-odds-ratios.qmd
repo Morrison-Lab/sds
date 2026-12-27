@@ -1,0 +1,28 @@
+::: {#fig-wcgs-age-odds-ratios}
+
+```{r}
+#| label: wcgs-age-odds-ratios-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   A dot for each of five age groups on a logarithmic axis. The odds ratio
+#|   is 1 for ages 35 to 40, a little below 1 for ages 41 to 45, and then
+#|   rises to about 1.7, 2.3, and 2.9 in the three older groups. A dashed
+#|   line marks an odds ratio of 1.
+wcgs_age_plot <- wcgs_age |>
+  labelled::set_variable_labels(
+    age = "Age at entry (years)",
+    odds_ratio = "Odds ratio of CHD vs. ages 35-40 (log scale)"
+  )
+
+wcgs_age_plot |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = age, y = odds_ratio) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
+  ggplot2::scale_y_log10()
+```
+
+The dots show the [odds ratio](#def-odds-ratio) of CHD in each age group compared with the youngest group.
+The dashed line marks an odds ratio of 1.
+
+:::

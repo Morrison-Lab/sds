@@ -52,7 +52,8 @@ Methods:
 - [Comparing means](basic-statistical-methods.qmd):
   t-tests and one-way ANOVA;
 - [Comparing proportions](categorical-tests.qmd):
-  the chi-square test and Fisher's exact test;
+  the [chi-square test](#def-chi-square-test) and [Fisher's exact test](#def-fishers-exact),
+  and the [Cochran-Armitage test for trend](#def-cochran-armitage-test) across ordered groups;
 - [Stratified tables](stratified-tables.qmd):
   [Simpson's paradox](#def-simpsons-paradox),
   the [Mantel-Haenszel odds ratio](#def-mantel-haenszel-odds-ratio),

@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them -->
+::: {#def-cochran-armitage-test}
+#### Cochran-Armitage test for trend
+
+The **Cochran-Armitage test for trend** assesses the [null hypothesis](#def-null-hypothesis)
+that the [risk](#def-outcome-risk) is the same in every one of $G$ ordered groups
+[@armitage1955tests; @wikipedia_cochran_armitage].
+Let $\est{\risk} = \sumto{g}{G} D_g / n$ be the [estimated](#def-estimate) risk of all the groups together.
+Put it in @thm-trend-null-variance to estimate the [variance](@pds:def-variance) $\hat{V}$
+of the [trend statistic](#def-trend-statistic) $T$:
+
+$$
+\hat{V} \eqdef \est{\risk} (1 - \est{\risk}) \sumto{g}{G} n_g \sqf{x_g - \bar{x}}.
+$$ {#eq-cochran-armitage-variance}
+
+The [test statistic](#def-test-statistic) is
+
+$$
+X^2_{\text{CA}} \eqdef \frac{T^2}{\hat{V}}.
+$$ {#eq-cochran-armitage}
+
+Its [p-value](#def-p-value) is $\Pr(W \ge X^2_{\text{CA}})$,
+where $W$ has the [chi-square distribution](#def-chi-square-dist) $\chi^2_1$.
+:::

@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them -->
+::: {#def-trend-statistic}
+#### Trend statistic
+
+<!-- wiktionary-link: wrong-sense: trend, statistic -->
+<!-- wiktionary-link: no-entry: trend, statistic -->
+
+Let $G$ groups have an order, and give group $g$ a number $x_g$,
+such as its position in the order.
+Of the $n_g$ [observations](#def-observation) in group $g$, let $D_g$ have the [outcome](@pds:def-outcome).
+Let $n = \sumto{g}{G} n_g$, and let $\bar{x} = \sumto{g}{G} n_g x_g / n$ be the average number.
+The **trend statistic** is [@armitage1955tests]
+
+$$
+T \eqdef \sumtof{g}{G}{x_g - \bar{x}} D_g.
+$$ {#eq-trend-statistic}
+
+:::

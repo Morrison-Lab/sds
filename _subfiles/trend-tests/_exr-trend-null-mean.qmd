@@ -1,0 +1,10 @@
+<!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them -->
+::: {#exr-trend-null-mean}
+#### The mean of the trend statistic when every group has the same risk
+
+Let every group have the same [risk](#def-outcome-risk) $\risk$.
+Let $D_1, \ldots, D_G$ be [independent](@pds:def-indpt),
+where $D_g$ has the [binomial distribution](@pds:def-binomial) $\dBinf{n_g, \risk}$.
+
+Derive the [mean](@pds:def-expectation) $\E{T}$ of the [trend statistic](#def-trend-statistic).
+:::

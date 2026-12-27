@@ -1,0 +1,23 @@
+::: {#fig-wcgs-trend-terms}
+
+```{r}
+#| label: wcgs-trend-terms-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   A bar for each of five age groups. The bars for ages 35 to 40 and 41 to
+#|   45 point down, to about -50 and -34. The bars for ages 46 to 50, 51 to
+#|   55, and 56 to 60 point up, to about 26, 90, and 86.
+wcgs_trend |>
+  labelled::set_variable_labels(
+    age = "Age at entry (years)",
+    term = "Term of the trend statistic"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = age, y = term) +
+  ggplot2::geom_col() +
+  ggplot2::geom_hline(yintercept = 0)
+```
+
+Each bar is the term that one age group adds to the [trend statistic](#def-trend-statistic).
+
+:::

@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them -->
+::: {#thm-trend-null-mean}
+#### The trend statistic has mean 0 when every group has the same risk
+
+Let every group have the same [risk](#def-outcome-risk) $\risk$.
+Let $D_1, \ldots, D_G$ be [independent](@pds:def-indpt),
+where $D_g$ has the [binomial distribution](@pds:def-binomial) $\dBinf{n_g, \risk}$.
+Then the [mean](@pds:def-expectation) $\E{T}$ of the [trend statistic](#def-trend-statistic) is 0:
+
+$$
+\E{T} = 0.
+$$ {#eq-trend-null-mean}
+
+:::
+
+::: proof
+By @sol-trend-null-mean.
+:::

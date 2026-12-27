@@ -1,0 +1,28 @@
+::: {#fig-wcgs-age-risk}
+
+```{r}
+#| label: wcgs-age-risk-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Five dots for the percentage of men with coronary heart disease by age
+#|   group. It is about 6 percent for ages 35 to 40, 5 percent for ages 41
+#|   to 45, 9 percent for ages 46 to 50, 12 percent for ages 51 to 55, and
+#|   15 percent for ages 56 to 60. A dashed line marks 8 percent, the
+#|   percentage for all the men.
+wcgs_age |>
+  dplyr::mutate(percent = 100 * chd / n) |>
+  labelled::set_variable_labels(
+    age = "Age at entry (years)",
+    percent = "Men with CHD (%)"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = age, y = percent) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::geom_hline(yintercept = 100 * risk_all, linetype = "dashed") +
+  ggplot2::expand_limits(y = 0)
+```
+
+Each dot is the [estimated](#def-estimate) [risk](#def-outcome-risk) of CHD in one age group, as a percentage.
+The dashed line marks the risk of all the men together.
+
+:::
