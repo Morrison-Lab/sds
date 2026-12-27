@@ -3,7 +3,7 @@
 #### Expected and observed terms of the trend statistic in WCGS
 
 If the men of every age group had the same [risk](#def-outcome-risk) of CHD,
-the [mean](@pds:def-expectation) of the term of group $g$ would be $\devof{x_g}{\bar{x}} n_g \risk$.
+the [mean](@pds:def-expectation) of the term of group $g$ would be $\devof{x_g}{\xbar} n_g \risk$.
 Put in the risk of all the men together for $\risk$:
 
 ```{r}

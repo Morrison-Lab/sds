@@ -7,16 +7,16 @@ and the [mean of a binomial variable](@pds:thm-binomial-moments), $\E{D_g} = n_g
 $$
 \begin{aligned}
 \E{T}
-&= \E{\sumtof{g}{G}{x_g - \bar{x}} D_g}
+&= \E{\sumtof{g}{G}{x_g - \xbar} D_g}
 && \text{(definition of } T \text{)}
-\\ &= \sumtof{g}{G}{x_g - \bar{x}} \E{D_g}
+\\ &= \sumtof{g}{G}{x_g - \xbar} \E{D_g}
 && \text{(linearity of expectation)}
-\\ &= \sumtof{g}{G}{x_g - \bar{x}} n_g \risk
+\\ &= \sumtof{g}{G}{x_g - \xbar} n_g \risk
 && \text{(binomial mean)}
-\\ &= \risk \paren{\sumto{g}{G} n_g x_g - \bar{x} \sumto{g}{G} n_g}
+\\ &= \risk \paren{\sumto{g}{G} n_g x_g - \xbar \sumto{g}{G} n_g}
 && \text{(factor out } \risk \text{ and split the sum)}
-\\ &= \risk \paren{n \bar{x} - \bar{x} n}
-&& \text{(definitions of } \bar{x} \text{ and } n \text{)}
+\\ &= \risk \paren{n \xbar - \xbar n}
+&& \text{(definitions of } \xbar \text{ and } n \text{)}
 \\ &= 0
 && \text{(subtract)}
 \end{aligned}

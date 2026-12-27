@@ -9,13 +9,13 @@ The [variance of a binomial variable](@pds:thm-binomial-moments) is $\Var{D_g} =
 $$
 \begin{aligned}
 \Var{T}
-&= \Var{\sumtof{g}{G}{x_g - \bar{x}} D_g}
+&= \Var{\sumtof{g}{G}{x_g - \xbar} D_g}
 && \text{(definition of } T \text{)}
-\\ &= \sumto{g}{G} \sqf{x_g - \bar{x}} \Var{D_g}
+\\ &= \sumto{g}{G} \sqf{x_g - \xbar} \Var{D_g}
 && \text{(variance of a linear combination)}
-\\ &= \sumto{g}{G} \sqf{x_g - \bar{x}} n_g \risk (1 - \risk)
+\\ &= \sumto{g}{G} \sqf{x_g - \xbar} n_g \risk (1 - \risk)
 && \text{(binomial variance)}
-\\ &= \risk (1 - \risk) \sumto{g}{G} n_g \sqf{x_g - \bar{x}}
+\\ &= \risk (1 - \risk) \sumto{g}{G} n_g \sqf{x_g - \xbar}
 && \text{(factor out } \risk (1 - \risk) \text{)}
 \end{aligned}
 $$ {#eq-trend-null-variance-derivation}
