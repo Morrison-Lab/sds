@@ -8,6 +8,11 @@ defaults:
   # `sds/**` is the self-referential symlink (see CLAUDE.md).
   paths-ignore: '_extensions/**,**/outtakes/**,latex-macros/**,sds/**'
 checks:
+  # Citations here print as numbers, so locator text that is not in braces can
+  # land after the closing bracket (gha#2686).
+  check-citation-locators:
+    whole-locator: true
+  check-forward-crossrefs: false
   # The bundle cannot fetch the mds and pds terms this repo's own
   # check-term-links.yml loads, so that caller keeps running it.
   check-term-links: false

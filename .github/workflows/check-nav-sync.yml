@@ -1,0 +1,17 @@
+# Fail when the navbar's menus and the sidebar's sections of
+# `_quarto-website.yml`, which are kept by hand, do not list the same pages
+# (gha#2800; reference page:
+# https://morrison-lab.github.io/gha/reference/check-nav-sync.html).
+name: check-nav-sync
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-nav-sync.yml@v3
