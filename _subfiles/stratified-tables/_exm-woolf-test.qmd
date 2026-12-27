@@ -13,11 +13,11 @@ woolf <- strata |>
     weight = 1 / (1 / a + 1 / b + 1 / c + 1 / d)
   ) |>
   dplyr::summarize(
-    average = weighted.mean(log_or, weight),
+    average = stats::weighted.mean(log_or, weight),
     statistic = sum(weight * (log_or - average)^2),
     df = dplyr::n() - 1
   ) |>
-  dplyr::mutate(p_value = pchisq(statistic, df = df, lower.tail = FALSE))
+  dplyr::mutate(p_value = stats::pchisq(statistic, df = df, lower.tail = FALSE))
 woolf
 ```
 

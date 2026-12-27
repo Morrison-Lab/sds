@@ -15,7 +15,7 @@ mh_weights <- strata |>
 mh_weights
 
 mh_weights |>
-  dplyr::summarize(weighted_average = weighted.mean(odds_ratio, weight))
+  dplyr::summarize(weighted_average = stats::weighted.mean(odds_ratio, weight))
 ```
 
 @fig-whickham-weights shows each group's share of the weight.

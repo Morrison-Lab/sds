@@ -10,7 +10,7 @@ mh_test <- strata |>
     variance = (a + b) * (c + d) * (a + c) * (b + d) / (n^2 * (n - 1))
   ) |>
   dplyr::summarize(statistic = sum(a - expected)^2 / sum(variance)) |>
-  dplyr::mutate(p_value = pchisq(statistic, df = 1, lower.tail = FALSE))
+  dplyr::mutate(p_value = stats::pchisq(statistic, df = 1, lower.tail = FALSE))
 mh_test
 ```
 
