@@ -17,5 +17,8 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/check-geometric-figures.yml@v3
     with:
       fail: ${{ github.event_name != 'workflow_dispatch' }}
+      # Every definition a PR adds needs an example with a figure after it;
+      # an old one can be edited before its figure is drawn (gha#2262).
+      definitions: new
       whole-tree: ${{ github.event_name == 'workflow_dispatch' }}
       paths-ignore: '_extensions/**,**/outtakes/**,latex-macros/**,sds/**'
