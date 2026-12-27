@@ -1,13 +1,42 @@
+<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and the other letters are the standard symbols of these tests; the macros file has no macro for them -->
 ::: {#exm-simpsons-paradox}
 #### Age, smoking, and death in Whickham
 
-@sol-whickham-odds-ratios comes close to [Simpson's paradox](#def-simpsons-paradox):
-the [odds ratio](#def-odds-ratio) is below 1 for the women of every age together,
-and above 1 in every age group but one.
-@fig-whickham-age shows why.
-The older women were less often smokers and much more often died.
+In @sol-whickham-odds-ratios, one age group has an [odds ratio](#def-odds-ratio) slightly below 1
+and another has none.
+Few women died in the first,
+and none survived in the second.
+Joining each of them to the age group beside it leaves five [strata](#def-stratum):
+
+```{r}
+#| label: whickham-five-groups
+#| code-fold: show
+five_groups <- strata |>
+  dplyr::mutate(
+    age = dplyr::case_match(
+      age,
+      c("18-24", "25-34") ~ "18-34",
+      c("65-74", "75+") ~ "65+",
+      .default = age
+    )
+  ) |>
+  dplyr::summarize(
+    a = sum(a), b = sum(b), c = sum(c), d = sum(d),
+    .by = age
+  ) |>
+  dplyr::mutate(odds_ratio = a * d / (b * c))
+five_groups
+```
+
+The odds ratio is now greater than 1 in every stratum,
+and it is still `r round(crude$odds_ratio, 2)` for the women of every age together.
+This reversal is [Simpson's paradox](#def-simpsons-paradox).
+
+@fig-whickham-age shows why it happens.
+The older women were less often smokers
+and much more often died.
 So the women who had never smoked were older on average,
-and the combined table credits not smoking with the deaths that age explains.
+and their age raised the share of them who died.
 
 {{< include sds/_subfiles/stratified-tables/_fig-whickham-age.qmd >}}
 

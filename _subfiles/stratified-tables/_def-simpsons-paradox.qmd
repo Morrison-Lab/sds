@@ -1,15 +1,14 @@
-<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and the other letters are the standard symbols of these tests; the macros file has no macro for them -->
 ::: {#def-simpsons-paradox}
 #### Simpson's paradox
+
+<!-- def-prose-ok: the reversal can go either way and holds for any measure of association, so no one equation states it -->
 
 **Simpson's paradox** is a reversal of an association when [strata](#def-stratum) are combined:
 two variables are associated in one direction within every stratum,
 and in the other direction in the combined table
 [@wikipedia_simpsons_paradox; @wiktionary_simpsons_paradox].
-In terms of the [stratum-specific odds ratios](#def-stratum-odds-ratio) $\est{\ror}_k$
-and the [odds ratio](#def-odds-ratio) $\est{\ror}$ of the combined table,
-one direction of the paradox is
-
-$$1 \in \paren{\est{\ror}, \; \min_{k} \est{\ror}_k}.$$ {#eq-simpsons-paradox}
+With two [binary variables](#def-binary-var),
+the [stratum-specific odds ratios](#def-stratum-odds-ratio) are all on one side of 1
+and the [odds ratio](#def-odds-ratio) of the combined table is on the other.
 
 :::

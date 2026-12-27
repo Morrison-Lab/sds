@@ -20,7 +20,8 @@ and the [estimate](#def-estimate) of @exm-mantel-haenszel-odds-ratio:
 ```{r}
 #| label: whickham-mantelhaen
 #| code-fold: show
-table_dim <- c(2, 2, nrow(strata))
+n_strata <- nrow(strata)
+table_dim <- c(2, 2, n_strata)
 tables <- strata |>
   dplyr::select(a, c, b, d) |>
   as.matrix() |>

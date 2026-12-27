@@ -16,16 +16,16 @@ Its [statistic](#def-statistic) is
 
 $$
 X^2_{\text{MH}}
-\eqdef \frac{\sqf{\sumtof{k}{K}{a_k - E_k}}}{\sumto{k}{K} V_k},
+\eqdef \frac{\sqf{\sumtof{k}{K}{a_k - E_k}}}{\sumto{k}{K} V_k}.
 $$ {#eq-mantel-haenszel-test}
 
-where $E_k = (a_k + b_k)(a_k + c_k) / n_k$ and
+In it, $E_k$ is $\paren{a_k + b_k} \paren{a_k + c_k} / n_k$,
+and $V_k$ is the [variance](@pds:def-variance) of $a_k$ under the null hypothesis,
+with the margins of the table held fixed:
 
-$$
-V_k \eqdef
-\frac{(a_k + b_k)(c_k + d_k)(a_k + c_k)(b_k + d_k)}{n_k^2 (n_k - 1)}.
-$$ {#eq-mantel-haenszel-variance}
+<!-- check-macro-expansions: allow: n_k - 1 is a count less one, not a deviation from a mean -->
+$$V_k \eqdef \frac{\paren{a_k + b_k} \paren{c_k + d_k} \paren{a_k + c_k} \paren{b_k + d_k}}{n_k^2 \paren{n_k - 1}}.$$ {#eq-mantel-haenszel-variance}
 
-Its [p-value](#def-p-value) is $\Pr(W \ge X^2_{\text{MH}})$,
+Its [p-value](#def-p-value) is $\Prf{W \ge X^2_{\text{MH}}}$,
 where $W$ has the [chi-square distribution](#def-chi-square-dist) $\chi^2_1$.
 :::

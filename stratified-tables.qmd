@@ -36,6 +36,14 @@ The sections that follow combine the odds ratios of several tables.
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/stratified-tables/_exr-whickham-crude-odds-ratio.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/stratified-tables/_sol-whickham-crude-odds-ratio.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/stratified-tables/_exr-whickham-odds-ratios.qmd >}}
 
 {{< slidebreak >}}

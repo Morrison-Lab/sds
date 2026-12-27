@@ -7,7 +7,7 @@
 #| label: whickham-woolf
 #| code-fold: show
 woolf <- strata |>
-  dplyr::filter(b * d > 0) |>
+  dplyr::filter(a * b * c * d > 0) |>
   dplyr::mutate(
     log_or = log(odds_ratio),
     weight = 1 / (1 / a + 1 / b + 1 / c + 1 / d)
@@ -21,8 +21,10 @@ woolf <- strata |>
 woolf
 ```
 
-The calculation leaves out the oldest group, in which no woman survived.
-The [p-value](#def-p-value) is large, so the differences in @fig-whickham-odds-ratios are no bigger
-than chance alone often makes when all six age groups share one [odds ratio](#def-odds-ratio).
+The calculation leaves out the oldest group,
+in which no woman survived.
+The [p-value](#def-p-value) is `r round(woolf$p_value, 2)`,
+so differences as large as those in @fig-whickham-odds-ratios often happen by chance
+when all six age groups share one [odds ratio](#def-odds-ratio).
 One [Mantel-Haenszel odds ratio](#def-mantel-haenszel-odds-ratio) is then a reasonable summary of them.
 :::

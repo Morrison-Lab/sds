@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and the other letters are the standard symbols of these tests; the macros file has no macro for them -->
+::: {#sol-whickham-crude-odds-ratio}
+
+```{r}
+#| label: whickham-crude-odds-ratio
+#| code-fold: show
+strata <- whickham |>
+  dplyr::rename(
+    a = smoker_died, b = smoker_lived,
+    c = never_died, d = never_lived
+  )
+
+crude <- strata |>
+  dplyr::summarize(a = sum(a), b = sum(b), c = sum(c), d = sum(d)) |>
+  dplyr::mutate(odds_ratio = a * d / (b * c))
+crude
+```
+
+The [odds ratio](#def-odds-ratio) is `r round(crude$odds_ratio, 2)`:
+the smokers had smaller [odds](@pds:def-odds) of dying.
+
+:::
