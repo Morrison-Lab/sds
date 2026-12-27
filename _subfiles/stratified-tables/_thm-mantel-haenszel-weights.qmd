@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and the other letters are the standard symbols of these tests; the macros file has no macro for them -->
+<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) -->
 ::: {#thm-mantel-haenszel-weights}
 #### The Mantel-Haenszel odds ratio is a weighted average of the stratum odds ratios
 
