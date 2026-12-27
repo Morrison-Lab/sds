@@ -8,13 +8,15 @@
 Let $G$ groups have an order,
 and give group $g$ a number $x_g$,
 such as its position in the order.
-Of the $n_g$ [observations](#def-observation) in group $g$, let $D_g$ have the [outcome](@pds:def-outcome).
+Let $n_g$ be the number of [observations](#def-observation) in group $g$,
+and let $D_g$ be the number of them that have the [outcome](@pds:def-outcome).
 Let $n = \sumto{g}{G} n_g$,
 and let $\xbar = \sumto{g}{G} n_g x_g / n$ be the average number.
-The **trend statistic** is [@armitage1955tests]
+The **trend statistic** is
 
 $$
 T \eqdef \sumtof{g}{G}{x_g - \xbar} D_g.
 $$ {#eq-trend-statistic}
 
+Source: @armitage1955tests.
 :::
