@@ -2,7 +2,8 @@
 # `_quarto-website.yml`, which are kept by hand, do not list the same pages
 # (gha#2800; reference page:
 # https://morrison-lab.github.io/gha/reference/check-nav-sync.html).
-name: check-nav-sync
+# It always reads the whole file, so it takes no `whole-tree` input.
+name: Check navigation lists
 
 on:
   pull_request:
