@@ -11,6 +11,6 @@ $$\resid_\iobs = \noise_\iobs - \esterr{\fitted_\iobs}{\mean_\iobs}$$ {#eq-resid
 
 ::: proof
 
-@sol-residual-noise derives it.
+By @sol-residual-noise. <!-- check-solution-citations: allow -->
 
 :::
