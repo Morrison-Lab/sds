@@ -1,4 +1,4 @@
-A [prior](#def-prior) and a model for the [data](model-validation.qmd#def-data-set) together make [predictions](@pds:def-prediction) about data,
+A [prior](#def-prior) and a model for the [data](#def-data-set) together make [predictions](@pds:def-prediction) about data,
 both before and after the data are seen.
 Comparing those predictions with the data we actually have
 is a way to check the model.
