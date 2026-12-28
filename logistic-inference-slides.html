@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 16:47:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 18:30:03 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -1099,7 +1099,7 @@ Figure&nbsp;1: <a href="./model-validation.html#def-fitted-model">Fitted</a> <a 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="logistic-inference_files/figure-html/logistic-odds-interval-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Fitted odds ratio of recovery for the treatment group against the control group, among six patients, with its 95% confidence interval, on a log scale. The dashed line marks an odds ratio of 1, equal odds in both groups."><img data-src="logistic-inference_files/figure-html/logistic-odds-interval-plot-1.png" alt="A point at an odds ratio of 4 with a horizontal bar for its 95% confidence interval, on a log scale. The bar starts well below 1, crosses the dashed vertical line at 1, and ends above 100." width="672"></a></p>
+<figure><p><a href="logistic-inference_files/figure-revealjs/logistic-odds-interval-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Fitted odds ratio of recovery for the treatment group against the control group, among six patients, with its 95% confidence interval, on a log scale. The dashed line marks an odds ratio of 1, equal odds in both groups."><img data-src="logistic-inference_files/figure-revealjs/logistic-odds-interval-plot-1.png" alt="A point at an odds ratio of 4 with a horizontal bar for its 95% confidence interval, on a log scale. The bar starts well below 1, crosses the dashed vertical line at 1, and ends above 100." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1820,6 +1820,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

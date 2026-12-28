@@ -359,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 16:47:42 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 18:30:03 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -466,13 +466,13 @@ Table&nbsp;1: Women in the Whickham survey, by age group, smoking, and whether t
 <p>The counts are those of the <code>Whickham</code> dataset in the <code>mosaicData</code> R package.</p>
 </section><section id="sec-separate-combined-tables" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> Separate and combined tables</h2>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) --><div id="def-stratum" class="theorem definition">
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: z is the chosen variable and S a set of observations; the macros file has no macro for either --><div id="def-stratum" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Stratum)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: wrong-sense: stratum -->
 <!-- wiktionary-link: no-entry: stratum -->
-<p>A <strong>stratum</strong> (plural <strong>strata</strong>) is the group of <a href="exploratory-descriptive.html#def-observation">observations</a> in a <a href="exploratory-descriptive.html#def-sample">sample</a> that share one value of a chosen variable <span class="citation" data-cites="wikipedia_cmh"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>. If observation <span class="math inline">\(i\)</span> has value <span class="math inline">\(z_i\)</span> of that variable, the stratum of value <span class="math inline">\(z\)</span> is</p>
+<p>A <strong>stratum</strong> (plural <strong>strata</strong>) is the group of <a href="exploratory-descriptive.html#def-observation">observations</a> in a <a href="exploratory-descriptive.html#def-sample">sample</a> that share one value of a chosen variable <span class="citation" data-cites="wikipedia_cmh"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>. If observation <span class="math inline">\(i\)</span> has value <span class="math inline">\(z_{i}\)</span> of that variable, the stratum of value <span class="math inline">\(z\)</span> is</p>
 <p><span id="eq-stratum"><span class="math display">\[
-S_z \stackrel{\text{def}}{=}{{\mathopen{}\left\{i : z_i = z\right\}\mathclose{}}}.
+S_z \stackrel{\text{def}}{=}{{\mathopen{}\left\{i : z_{i} = z\right\}\mathclose{}}}.
 \tag{1}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-stratum" class="theorem example">
@@ -480,10 +480,10 @@ S_z \stackrel{\text{def}}{=}{{\mathopen{}\left\{i : z_i = z\right\}\mathclose{}}
 <!-- no-figure: @tbl-whickham shows the strata as its rows, and nothing about them is a quantity to plot -->
 <p>Age group is the chosen variable in <a href="#/tbl-whickham" class="quarto-xref">Table&nbsp;1</a>, and it has seven values. So the women form seven <a href="#/def-stratum">strata</a>, one for each line of the table.</p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) --><div id="def-stratum-odds-ratio" class="theorem definition">
+</section><section class="slide level2"><div id="def-stratum-odds-ratio" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 2 (Stratum-specific odds ratio)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: stratum-specific -->
-<p>Let a <a href="exploratory-descriptive.html#def-sample">sample</a> have <span class="math inline">\(K\)</span> <a href="#/def-stratum">strata</a>, numbered <span class="math inline">\(k = 1, \ldots, K\)</span>. In stratum <span class="math inline">\(k\)</span>, let the <a href="exploratory-descriptive.html#def-contingency-table">contingency table</a> of a <a href="data.html#def-binary-var">binary</a> exposure and a binary <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> have cells <span class="math inline">\(a_k\)</span>, <span class="math inline">\(b_k\)</span>, <span class="math inline">\(c_k\)</span>, and <span class="math inline">\(d_k\)</span>, which add up to <span class="math inline">\(n_k\)</span>:</p>
+<p>Let a <a href="exploratory-descriptive.html#def-sample">sample</a> have <span class="math inline">\(G\)</span> <a href="#/def-stratum">strata</a>, numbered <span class="math inline">\(g= 1, \ldots, G\)</span>. In stratum <span class="math inline">\(g\)</span>, let the <a href="exploratory-descriptive.html#def-contingency-table">contingency table</a> of a <a href="data.html#def-binary-var">binary</a> exposure and a binary <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> have cells <span class="math inline">\({a_{g}}\)</span>, <span class="math inline">\({b_{g}}\)</span>, <span class="math inline">\({c_{g}}\)</span>, and <span class="math inline">\({d_{g}}\)</span>, which add up to <span class="math inline">\({n_{g}}\)</span>:</p>
 <!-- check-table-captions: allow: the layout of the cells, part of the definition -->
 <table class="caption-top">
 <thead><tr class="header">
@@ -495,32 +495,32 @@ S_z \stackrel{\text{def}}{=}{{\mathopen{}\left\{i : z_i = z\right\}\mathclose{}}
 <tbody>
 <tr class="odd">
 <td>Exposure = 1</td>
-<td style="text-align: center;"><span class="math inline">\(a_k\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(b_k\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(a_k + b_k\)</span></td>
+<td style="text-align: center;"><span class="math inline">\({a_{g}}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\({b_{g}}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\({a_{g}} + {b_{g}}\)</span></td>
 </tr>
 <tr class="even">
 <td>Exposure = 0</td>
-<td style="text-align: center;"><span class="math inline">\(c_k\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(d_k\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(c_k + d_k\)</span></td>
+<td style="text-align: center;"><span class="math inline">\({c_{g}}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\({d_{g}}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\({c_{g}} + {d_{g}}\)</span></td>
 </tr>
 <tr class="odd">
 <td>Sum</td>
-<td style="text-align: center;"><span class="math inline">\(a_k + c_k\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(b_k + d_k\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(n_k\)</span></td>
+<td style="text-align: center;"><span class="math inline">\({a_{g}} + {c_{g}}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\({b_{g}} + {d_{g}}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\({n_{g}}\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>The <a href="estimation.html#def-estimate">estimated</a> <strong>stratum-specific odds ratio</strong> is the <a href="categorical-tests.html#def-odds-ratio">odds ratio</a> within stratum <span class="math inline">\(k\)</span> <span class="citation" data-cites="wikipedia_odds_ratio"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, for a stratum with <span class="math inline">\(b_k c_k &gt; 0\)</span>:</p>
-<p><span id="eq-stratum-odds-ratio"><span class="math display">\[\hat{\text{ϙ}_{\omega}}_k \stackrel{\text{def}}{=}\frac{a_k d_k}{b_k c_k}. \tag{2}\]</span></span></p>
+<p>The <a href="estimation.html#def-estimate">estimated</a> <strong>stratum-specific odds ratio</strong> is the <a href="categorical-tests.html#def-odds-ratio">odds ratio</a> within stratum <span class="math inline">\(g\)</span> <span class="citation" data-cites="wikipedia_odds_ratio"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, for a stratum with <span class="math inline">\({b_{g}} {c_{g}} &gt; 0\)</span>:</p>
+<p><span id="eq-stratum-odds-ratio"><span class="math display">\[{\hat{\text{ϙ}_{\omega}}_{g}} \stackrel{\text{def}}{=}\frac{{a_{g}} {d_{g}}}{{b_{g}} {c_{g}}}. \tag{2}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-whickham-crude-odds-ratio" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Smoking and death in Whickham, for all ages combined)</strong></span> Take death within 20 years as the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> and smoking as the exposure in <a href="#/tbl-whickham" class="quarto-xref">Table&nbsp;1</a>.</p>
 <p>Compute the <a href="categorical-tests.html#def-odds-ratio">odds ratio</a> for the women of every age together.</p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) --><div id="sol-whickham-crude-odds-ratio" class="proof solution">
+</section><section class="slide level2"><div id="sol-whickham-crude-odds-ratio" class="proof solution">
 <p><span class="proof-title"><em>Solution 1</em>. </span></p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>strata <span class="ot">&lt;-</span> whickham <span class="sc">|&gt;</span></span>
@@ -547,7 +547,7 @@ S_z \stackrel{\text{def}}{=}{{\mathopen{}\left\{i : z_i = z\right\}\mathclose{}}
 <p><span class="theorem-title"><strong>Exercise 2 (Smoking and death in Whickham, by age group)</strong></span> Take death within 20 years as the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> and smoking as the exposure in <a href="#/tbl-whickham" class="quarto-xref">Table&nbsp;1</a>.</p>
 <p>Compute the <a href="#/def-stratum-odds-ratio">stratum-specific odds ratio</a> for each age group.</p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) --><div id="sol-whickham-odds-ratios" class="proof solution">
+</section><section class="slide level2"><div id="sol-whickham-odds-ratios" class="proof solution">
 <p><span class="proof-title"><em>Solution 2</em>. </span></p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>strata <span class="ot">&lt;-</span> strata <span class="sc">|&gt;</span></span>
@@ -583,7 +583,7 @@ Figure&nbsp;1: The <a href="categorical-tests.html#def-odds-ratio">odds ratio</a
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="stratified-tables_files/figure-html/whickham-odds-ratios-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The odds ratio of death in each age group. The solid line marks an odds ratio of 1, and the dashed line marks the odds ratio for the women of every age together."><img data-src="stratified-tables_files/figure-html/whickham-odds-ratios-plot-1.png" alt="One dot for each of six age groups at its odds ratio, on a logarithmic axis. Five dots lie to the right of the solid line at 1 and one lies slightly to its left. A dashed line for all women together lies to the left of every dot." width="672"></a></p>
+<figure><p><a href="stratified-tables_files/figure-revealjs/whickham-odds-ratios-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The odds ratio of death in each age group. The solid line marks an odds ratio of 1, and the dashed line marks the odds ratio for the women of every age together."><img data-src="stratified-tables_files/figure-revealjs/whickham-odds-ratios-plot-1.png" alt="One dot for each of six age groups at its odds ratio, on a logarithmic axis. Five dots lie to the right of the solid line at 1 and one lies slightly to its left. A dashed line for all women together lies to the left of every dot." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -597,7 +597,7 @@ Figure&nbsp;1: The <a href="categorical-tests.html#def-odds-ratio">odds ratio</a
 <!-- def-prose-ok: the reversal can go either way and holds for any measure of association, so no one equation states it -->
 <p><strong>Simpson’s paradox</strong> is a reversal of an association when <a href="#/def-stratum">strata</a> are combined: two variables are associated in one direction within every stratum, and in the other direction in the combined table <span class="citation" data-cites="wikipedia_simpsons_paradox wiktionary_simpsons_paradox"><a href="#/references" role="doc-biblioref" onclick="">[4]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>. With two <a href="data.html#def-binary-var">binary variables</a>, the <a href="#/def-stratum-odds-ratio">stratum-specific odds ratios</a> are all on one side of 1 and the <a href="categorical-tests.html#def-odds-ratio">odds ratio</a> of the combined table is on the other.</p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) --><div id="exm-simpsons-paradox" class="theorem example">
+</section><section class="slide level2"><div id="exm-simpsons-paradox" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Age, smoking, and death in Whickham)</strong></span> In <a href="#/sol-whickham-odds-ratios" class="quarto-xref">Solution&nbsp;2</a>, one age group has an <a href="categorical-tests.html#def-odds-ratio">odds ratio</a> slightly below 1 and another has none. Few women died in the first, and none survived in the second. Joining each of them to the age group beside it leaves five <a href="#/def-stratum">strata</a>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>five_groups <span class="ot">&lt;-</span> strata <span class="sc">|&gt;</span></span>
@@ -649,7 +649,7 @@ Figure&nbsp;2: The percentage of each age group who smoked at the first survey, 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="stratified-tables_files/figure-html/whickham-age-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The percentage of each age group who smoked at the first survey, and the percentage who died within 20 years."><img data-src="stratified-tables_files/figure-html/whickham-age-plot-1.png" alt="Two lines across the seven age groups. The percentage of women who died rises from about 2 percent at ages 18 to 24 to 100 percent at 75 and over. The percentage who smoked is highest, above 60 percent, at ages 45 to 54, and falls to about 17 percent at 75 and over." width="672"></a></p>
+<figure><p><a href="stratified-tables_files/figure-revealjs/whickham-age-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The percentage of each age group who smoked at the first survey, and the percentage who died within 20 years."><img data-src="stratified-tables_files/figure-revealjs/whickham-age-plot-1.png" alt="Two lines across the seven age groups. The percentage of women who died rises from about 2 percent at ages 18 to 24 to 100 percent at 75 and over. The percentage who smoked is highest, above 60 percent, at ages 45 to 54, and falls to about 17 percent at 75 and over." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -660,16 +660,16 @@ Figure&nbsp;2: The percentage of each age group who smoked at the first survey, 
 </div>
 </section><section id="sec-mantel-haenszel-odds-ratio" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> One odds ratio for all strata</h2>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) --><div id="def-mantel-haenszel-odds-ratio" class="theorem definition">
+</section><section class="slide level2"><div id="def-mantel-haenszel-odds-ratio" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Mantel-Haenszel odds ratio)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: Mantel-Haenszel -->
-<p>With the cells of <a href="#/def-stratum-odds-ratio" class="quarto-xref">Definition&nbsp;2</a>, the <strong>Mantel-Haenszel odds ratio</strong> is one <a href="estimation.html#def-estimate">estimate</a> of an <a href="categorical-tests.html#def-odds-ratio">odds ratio</a> that all <span class="math inline">\(K\)</span> <a href="#/def-stratum">strata</a> share <span class="citation" data-cites="mantel1959statistical wikipedia_cmh wikipedia_odds_ratio"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, <a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>:</p>
+<p>With the cells of <a href="#/def-stratum-odds-ratio" class="quarto-xref">Definition&nbsp;2</a>, the <strong>Mantel-Haenszel odds ratio</strong> is one <a href="estimation.html#def-estimate">estimate</a> of an <a href="categorical-tests.html#def-odds-ratio">odds ratio</a> that all <span class="math inline">\(G\)</span> <a href="#/def-stratum">strata</a> share <span class="citation" data-cites="mantel1959statistical wikipedia_cmh wikipedia_odds_ratio"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, <a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>:</p>
 <p><span id="eq-mantel-haenszel-odds-ratio"><span class="math display">\[
-\hat{\text{ϙ}_{\omega}}_{\text{MH}}
-\stackrel{\text{def}}{=}\frac{\sum_{k=1}^{K} a_k d_k / n_k}{\sum_{k=1}^{K} b_k c_k / n_k}.
+{\hat{\text{ϙ}_{\omega}}_{\text{MH}}}
+\stackrel{\text{def}}{=}\frac{\sum_{g=1}^{G} {a_{g}} {d_{g}} / {n_{g}}}{\sum_{g=1}^{G} {b_{g}} {c_{g}} / {n_{g}}}.
 \tag{3}\]</span></span></p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) --><div id="exm-mantel-haenszel-odds-ratio" class="theorem example">
+</section><section class="slide level2"><div id="exm-mantel-haenszel-odds-ratio" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Smoking and death in Whickham, within age groups)</strong></span> &nbsp;</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>mh <span class="ot">&lt;-</span> strata <span class="sc">|&gt;</span></span>
@@ -704,7 +704,7 @@ Figure&nbsp;3: The dotted line marks the <a href="#/def-mantel-haenszel-odds-rat
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="stratified-tables_files/figure-html/whickham-mh-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The dotted line marks the Mantel-Haenszel odds ratio, and the dashed line marks the odds ratio for the women of every age together."><img data-src="stratified-tables_files/figure-html/whickham-mh-plot-1.png" alt="The dots of the six age groups' odds ratios again, on a logarithmic axis, with the size of a dot growing with the number of women. A dotted line at the Mantel-Haenszel odds ratio, about 1.5, passes close to the four middle dots. The dashed line for all women together is far to its left." width="672"></a></p>
+<figure><p><a href="stratified-tables_files/figure-revealjs/whickham-mh-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The dotted line marks the Mantel-Haenszel odds ratio, and the dashed line marks the odds ratio for the women of every age together."><img data-src="stratified-tables_files/figure-revealjs/whickham-mh-plot-1.png" alt="The dots of the six age groups' odds ratios again, on a logarithmic axis, with the size of a dot growing with the number of women. A dotted line at the Mantel-Haenszel odds ratio, about 1.5, passes close to the four middle dots. The dashed line for all women together is far to its left." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -713,48 +713,48 @@ Figure&nbsp;3: The dotted line marks the <a href="#/def-mantel-haenszel-odds-rat
 </figure>
 </div>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) --><div id="exr-mantel-haenszel-weights" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (The Mantel-Haenszel odds ratio in terms of the stratum odds ratios)</strong></span> Let every <a href="#/def-stratum">stratum</a> have a positive product <span class="math inline">\(b_k c_k\)</span>, and let <span class="math inline">\(w_k \stackrel{\text{def}}{=}b_k c_k / n_k\)</span>.</p>
-<p>Express the <a href="#/def-mantel-haenszel-odds-ratio">Mantel-Haenszel odds ratio</a> in terms of the weights <span class="math inline">\(w_k\)</span> and the <a href="#/def-stratum-odds-ratio">stratum-specific odds ratios</a> <span class="math inline">\(\hat{\text{ϙ}_{\omega}}_k\)</span>.</p>
+</section><section class="slide level2"><div id="exr-mantel-haenszel-weights" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (The Mantel-Haenszel odds ratio in terms of the stratum odds ratios)</strong></span> Let every <a href="#/def-stratum">stratum</a> have a positive product <span class="math inline">\({b_{g}} {c_{g}}\)</span>, and let <span class="math inline">\({w_{g}} \stackrel{\text{def}}{=}{b_{g}} {c_{g}} / {n_{g}}\)</span>.</p>
+<p>Express the <a href="#/def-mantel-haenszel-odds-ratio">Mantel-Haenszel odds ratio</a> in terms of the weights <span class="math inline">\({w_{g}}\)</span> and the <a href="#/def-stratum-odds-ratio">stratum-specific odds ratios</a> <span class="math inline">\({\hat{\text{ϙ}_{\omega}}_{g}}\)</span>.</p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) --><div id="sol-mantel-haenszel-weights" class="proof solution">
+</section><section class="slide level2"><div id="sol-mantel-haenszel-weights" class="proof solution">
 <p><span class="proof-title"><em>Solution 3</em>. </span>First, each term of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-quotient" class="cross-site-xref">numerator</a>:</p>
 <p><span id="eq-mantel-haenszel-term"><span class="math display">\[
 \begin{aligned}
-\frac{a_k d_k}{n_k}
-&amp;= \frac{b_k c_k}{n_k} \cdot \frac{a_k d_k}{b_k c_k}
-&amp;&amp; \text{(multiply and divide by } b_k c_k &gt; 0 \text{)}
-\\ &amp;= w_k \cdot \frac{a_k d_k}{b_k c_k}
-&amp;&amp; \text{(definition of } w_k \text{)}
-\\ &amp;= w_k \, \hat{\text{ϙ}_{\omega}}_k
+\frac{{a_{g}} {d_{g}}}{{n_{g}}}
+&amp;= \frac{{b_{g}} {c_{g}}}{{n_{g}}} \cdot \frac{{a_{g}} {d_{g}}}{{b_{g}} {c_{g}}}
+&amp;&amp; \text{(multiply and divide by } {b_{g}} {c_{g}} &gt; 0 \text{)}
+\\ &amp;= {w_{g}} \cdot \frac{{a_{g}} {d_{g}}}{{b_{g}} {c_{g}}}
+&amp;&amp; \text{(definition of } {w_{g}} \text{)}
+\\ &amp;= {w_{g}} \, {\hat{\text{ϙ}_{\omega}}_{g}}
 &amp;&amp; \text{(stratum-specific odds ratio)}
 \end{aligned}
 \tag{4}\]</span></span></p>
 <p>Then the <a href="estimation.html#def-estimate">estimate</a>:</p>
 <p><span id="eq-mantel-haenszel-weights-derivation"><span class="math display">\[
 \begin{aligned}
-\hat{\text{ϙ}_{\omega}}_{\text{MH}}
-&amp;= \frac{\sum_{k=1}^{K} a_k d_k / n_k}{\sum_{k=1}^{K} b_k c_k / n_k}
+{\hat{\text{ϙ}_{\omega}}_{\text{MH}}}
+&amp;= \frac{\sum_{g=1}^{G} {a_{g}} {d_{g}} / {n_{g}}}{\sum_{g=1}^{G} {b_{g}} {c_{g}} / {n_{g}}}
 &amp;&amp; \text{(Mantel-Haenszel odds ratio)}
-\\ &amp;= \frac{\sum_{k=1}^{K} w_k \, \hat{\text{ϙ}_{\omega}}_k}{\sum_{k=1}^{K} b_k c_k / n_k}
+\\ &amp;= \frac{\sum_{g=1}^{G} {w_{g}} \, {\hat{\text{ϙ}_{\omega}}_{g}}}{\sum_{g=1}^{G} {b_{g}} {c_{g}} / {n_{g}}}
 &amp;&amp; \text{(each term of the numerator)}
-\\ &amp;= \frac{\sum_{k=1}^{K} w_k \, \hat{\text{ϙ}_{\omega}}_k}{\sum_{k=1}^{K} w_k}
-&amp;&amp; \text{(definition of } w_k \text{)}
+\\ &amp;= \frac{\sum_{g=1}^{G} {w_{g}} \, {\hat{\text{ϙ}_{\omega}}_{g}}}{\sum_{g=1}^{G} {w_{g}}}
+&amp;&amp; \text{(definition of } {w_{g}} \text{)}
 \end{aligned}
 \tag{5}\]</span></span></p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) --><div id="prp-mantel-haenszel-weights" class="theorem proposition">
-<p><span class="theorem-title"><strong>Proposition 1 (The Mantel-Haenszel odds ratio is a weighted average of the stratum odds ratios)</strong></span> Let every <a href="#/def-stratum">stratum</a> have a positive product <span class="math inline">\(b_k c_k\)</span>. The <a href="#/def-mantel-haenszel-odds-ratio">Mantel-Haenszel odds ratio</a> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average" class="cross-site-xref">weighted average</a> of the <a href="#/def-stratum-odds-ratio">stratum-specific odds ratios</a> with weights <span class="math inline">\(w_k = b_k c_k / n_k\)</span>:</p>
+</section><section class="slide level2"><div id="prp-mantel-haenszel-weights" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1 (The Mantel-Haenszel odds ratio is a weighted average of the stratum odds ratios)</strong></span> Let every <a href="#/def-stratum">stratum</a> have a positive product <span class="math inline">\({b_{g}} {c_{g}}\)</span>. The <a href="#/def-mantel-haenszel-odds-ratio">Mantel-Haenszel odds ratio</a> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average" class="cross-site-xref">weighted average</a> of the <a href="#/def-stratum-odds-ratio">stratum-specific odds ratios</a> with weights <span class="math inline">\({w_{g}} = {b_{g}} {c_{g}} / {n_{g}}\)</span>:</p>
 <p><span id="eq-mantel-haenszel-weights"><span class="math display">\[
-\hat{\text{ϙ}_{\omega}}_{\text{MH}}
-= \frac{\sum_{k=1}^{K} w_k \, \hat{\text{ϙ}_{\omega}}_k}{\sum_{k=1}^{K} w_k}.
+{\hat{\text{ϙ}_{\omega}}_{\text{MH}}}
+= \frac{\sum_{g=1}^{G} {w_{g}} \, {\hat{\text{ϙ}_{\omega}}_{g}}}{\sum_{g=1}^{G} {w_{g}}}.
 \tag{6}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/sol-mantel-haenszel-weights" class="quarto-xref">Solution&nbsp;3</a>.</p>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) --><div id="exm-mantel-haenszel-weights" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (The weights of the age groups in Whickham)</strong></span> In the six age groups with <span class="math inline">\(b_k c_k &gt; 0\)</span>, <a href="#/prp-mantel-haenszel-weights" class="quarto-xref">Proposition&nbsp;1</a> gives the same <a href="estimation.html#def-estimate">estimate</a> as <a href="#/exm-mantel-haenszel-odds-ratio" class="quarto-xref">Example&nbsp;3</a>:</p>
+</section><section class="slide level2"><div id="exm-mantel-haenszel-weights" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (The weights of the age groups in Whickham)</strong></span> In the six age groups with <span class="math inline">\({b_{g}} {c_{g}} &gt; 0\)</span>, <a href="#/prp-mantel-haenszel-weights" class="quarto-xref">Proposition&nbsp;1</a> gives the same <a href="estimation.html#def-estimate">estimate</a> as <a href="#/exm-mantel-haenszel-odds-ratio" class="quarto-xref">Example&nbsp;3</a>:</p>
 <div class="cell">
 <details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>mh_weights <span class="ot">&lt;-</span> strata <span class="sc">|&gt;</span></span>
 <span id="cb9-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(b <span class="sc">*</span> c <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
@@ -798,7 +798,7 @@ Figure&nbsp;4: The share of each age group in the <a href="#/def-mantel-haenszel
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="stratified-tables_files/figure-html/whickham-weights-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The share of each age group in the Mantel-Haenszel odds ratio."><img data-src="stratified-tables_files/figure-html/whickham-weights-plot-1.png" alt="A bar for each of six age groups with its share of the total weight. The bar for ages 18 to 24 is the shortest, near 1 percent. The bar for ages 55 to 64 is the longest." width="672"></a></p>
+<figure><p><a href="stratified-tables_files/figure-revealjs/whickham-weights-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The share of each age group in the Mantel-Haenszel odds ratio."><img data-src="stratified-tables_files/figure-revealjs/whickham-weights-plot-1.png" alt="A bar for each of six age groups with its share of the total weight. The bar for ages 18 to 24 is the shortest, near 1 percent. The bar for ages 55 to 64 is the longest." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -811,21 +811,21 @@ Figure&nbsp;4: The share of each age group in the <a href="#/def-mantel-haenszel
 <span class="header-section-number">4</span> Tests for stratified tables</h2>
 </section><section class="slide level2"><h3 data-number="4.1" id="sec-mantel-haenszel-test">
 <span class="header-section-number">4.1</span> Independence within strata</h3>
-<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) -->
+<!-- check-literal-math-letters: ignore-file: W is a chi-square random variable; the macro for one prints V, which is the variance in this definition -->
 <div id="def-mantel-haenszel-test" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Mantel-Haenszel test)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: Mantel-Haenszel -->
 <!-- wiktionary-link: wrong-sense: test -->
 <!-- wiktionary-link: no-entry: test -->
-<p>The <strong>Mantel-Haenszel test</strong> (also called the <strong>Cochran-Mantel-Haenszel test</strong>) assesses the <a href="inference.html#def-null-hypothesis">null hypothesis</a> that exposure and <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> within every <a href="#/def-stratum">stratum</a> <span class="citation" data-cites="mantel1959statistical wikipedia_cmh"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>. It compares each cell <span class="math inline">\(a_k\)</span> of <a href="#/def-stratum-odds-ratio" class="quarto-xref">Definition&nbsp;2</a> with its <a href="categorical-tests.html#def-expected-count">expected count under independence</a>, <span class="math inline">\(E_k\)</span>. Its <a href="sufficiency.html#def-statistic">statistic</a> is</p>
+<p>The <strong>Mantel-Haenszel test</strong> (also called the <strong>Cochran-Mantel-Haenszel test</strong>) assesses the <a href="inference.html#def-null-hypothesis">null hypothesis</a> that exposure and <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> within every <a href="#/def-stratum">stratum</a> <span class="citation" data-cites="mantel1959statistical wikipedia_cmh"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>. It compares each cell <span class="math inline">\({a_{g}}\)</span> of <a href="#/def-stratum-odds-ratio" class="quarto-xref">Definition&nbsp;2</a> with its <a href="categorical-tests.html#def-expected-count">expected count under independence</a>, <span class="math inline">\({E_{g}}\)</span>. Its <a href="sufficiency.html#def-statistic">statistic</a> is</p>
 <p><span id="eq-mantel-haenszel-test"><span class="math display">\[
-X^2_{\text{MH}}
-\stackrel{\text{def}}{=}\frac{{\mathopen{}\left({\sum_{k=1}^{K} \mathopen{}\left(a_k - E_k\right)\mathclose{}}\right)\mathclose{}}^{2}}{\sum_{k=1}^{K} V_k}.
+{X^{2}_{\text{MH}}}
+\stackrel{\text{def}}{=}\frac{{\mathopen{}\left({\sum_{g=1}^{G} \mathopen{}\left({a_{g}} - {E_{g}}\right)\mathclose{}}\right)\mathclose{}}^{2}}{\sum_{g=1}^{G} {V_{g}}}.
 \tag{7}\]</span></span></p>
-<p>In it, <span class="math inline">\(E_k\)</span> is <span class="math inline">\(\mathopen{}\left(a_k + b_k\right)\mathclose{} \mathopen{}\left(a_k + c_k\right)\mathclose{} / n_k\)</span>, and <span class="math inline">\(V_k\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of <span class="math inline">\(a_k\)</span> under the null hypothesis, with the margins of the table held fixed:</p>
-<!-- check-macro-expansions: allow: n_k - 1 is a count less one, not a deviation from a mean -->
-<p><span id="eq-mantel-haenszel-variance"><span class="math display">\[V_k \stackrel{\text{def}}{=}\frac{\mathopen{}\left(a_k + b_k\right)\mathclose{} \mathopen{}\left(c_k + d_k\right)\mathclose{} \mathopen{}\left(a_k + c_k\right)\mathclose{} \mathopen{}\left(b_k + d_k\right)\mathclose{}}{n_k^2 \mathopen{}\left(n_k - 1\right)\mathclose{}}. \tag{8}\]</span></span></p>
-<p>Its <a href="inference.html#def-p-value">p-value</a> is <span class="math inline">\({\Pr\mathopen{}\left(W \ge X^2_{\text{MH}}\right)\mathclose{}}\)</span>, where <span class="math inline">\(W\)</span> has the <a href="inference.html#def-chi-square-dist">chi-square distribution</a> <span class="math inline">\(\chi^2_1\)</span>.</p>
+<p>In it, <span class="math inline">\({E_{g}}\)</span> is <span class="math inline">\(\mathopen{}\left({a_{g}} + {b_{g}}\right)\mathclose{} \mathopen{}\left({a_{g}} + {c_{g}}\right)\mathclose{} / {n_{g}}\)</span>, and <span class="math inline">\({V_{g}}\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of <span class="math inline">\({a_{g}}\)</span> under the null hypothesis, with the margins of the table held fixed:</p>
+<!-- check-macro-expansions: allow: the size of the stratum less 1 is a count less one, not a deviation from a mean -->
+<p><span id="eq-mantel-haenszel-variance"><span class="math display">\[{V_{g}} \stackrel{\text{def}}{=}\frac{\mathopen{}\left({a_{g}} + {b_{g}}\right)\mathclose{} \mathopen{}\left({c_{g}} + {d_{g}}\right)\mathclose{} \mathopen{}\left({a_{g}} + {c_{g}}\right)\mathclose{} \mathopen{}\left({b_{g}} + {d_{g}}\right)\mathclose{}}{{n_{g}}^2 \mathopen{}\left({n_{g}} - 1\right)\mathclose{}}. \tag{8}\]</span></span></p>
+<p>Its <a href="inference.html#def-p-value">p-value</a> is <span class="math inline">\({\Pr\mathopen{}\left(W \ge {X^{2}_{\text{MH}}}\right)\mathclose{}}\)</span>, where <span class="math inline">\(W\)</span> has the <a href="inference.html#def-chi-square-dist">chi-square distribution</a> <span class="math inline">\(\chi^{2}_{1}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-mantel-haenszel-test" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Testing smoking and death in Whickham, within age groups)</strong></span> &nbsp;</p>
@@ -889,7 +889,7 @@ Figure&nbsp;5: The observed number of deaths of smokers in each age group minus 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="stratified-tables_files/figure-html/whickham-mh-test-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: The observed number of deaths of smokers in each age group minus the expected count. The Mantel-Haenszel test uses the sum of these differences."><img data-src="stratified-tables_files/figure-html/whickham-mh-test-plot-1.png" alt="A bar for each of the seven age groups with the observed minus the expected number of deaths of smokers. The bars for ages 45 to 54 and 55 to 64 are the longest and point right. The bar for ages 25 to 34 points slightly left, and there is no bar at 75 and over." width="672"></a></p>
+<figure><p><a href="stratified-tables_files/figure-revealjs/whickham-mh-test-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: The observed number of deaths of smokers in each age group minus the expected count. The Mantel-Haenszel test uses the sum of these differences."><img data-src="stratified-tables_files/figure-revealjs/whickham-mh-test-plot-1.png" alt="A bar for each of the seven age groups with the observed minus the expected number of deaths of smokers. The bars for ages 45 to 54 and 55 to 64 are the longest and point right. The bar for ages 25 to 34 points slightly left, and there is no bar at 75 and over." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -898,26 +898,26 @@ Figure&nbsp;5: The observed number of deaths of smokers in each age group minus 
 </figure>
 </div>
 </div>
-</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) --><div id="rem-mantel-haenszel-variance" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (The hypergeometric mean and variance). </span>Hold the four margins of the table of <a href="#/def-stratum">stratum</a> <span class="math inline">\(k\)</span> fixed. If exposure and <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>, its top-left cell then has the hypergeometric <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of <a href="categorical-tests.html#def-fishers-exact">Fisher’s exact test</a>, and <span class="math inline">\(E_k\)</span> and <span class="math inline">\(V_k\)</span> are the mean and the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of that distribution.</p>
+</section><section class="slide level2"><div id="rem-mantel-haenszel-variance" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (The hypergeometric mean and variance). </span>Hold the four margins of the table of <a href="#/def-stratum">stratum</a> <span class="math inline">\(g\)</span> fixed. If exposure and <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>, its top-left cell then has the hypergeometric <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of <a href="categorical-tests.html#def-fishers-exact">Fisher’s exact test</a>, and <span class="math inline">\({E_{g}}\)</span> and <span class="math inline">\({V_{g}}\)</span> are the mean and the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of that distribution.</p>
 </div>
 <h3 data-number="4.2" id="sec-woolf-test">
 <span class="header-section-number">4.2</span> The same odds ratio in every stratum</h3>
-<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) -->
+<!-- check-literal-math-letters: ignore-file: W is a chi-square random variable; the macro for one prints V, which is the variance in this definition -->
 <div id="def-woolf-test" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Woolf’s test of homogeneity)</strong></span> &nbsp;</p>
 <!-- wiktionary-link: no-entry: Woolf's -->
 <!-- wiktionary-link: wrong-sense: test -->
-<p><strong>Woolf’s test</strong> assesses the <a href="inference.html#def-null-hypothesis">null hypothesis</a> that the <a href="categorical-tests.html#def-odds-ratio">odds ratio</a> is the same in every <a href="#/def-stratum">stratum</a>, for strata in which no cell is 0 <span class="citation" data-cites="woolf1955estimating"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. Let <span class="math inline">\(\ell_k = {\operatorname{log}\mathopen{}\left\{\hat{\text{ϙ}_{\omega}}_k\right\}\mathclose{}}\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithm</a> of the <a href="#/def-stratum-odds-ratio">stratum-specific odds ratio</a>. Its <a href="estimation.html#def-estimate">estimated</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\hat{V}_k\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal" class="cross-site-xref">reciprocals</a> of the cells, and its weight is <span class="math inline">\(u_k = 1 / \hat{V}_k\)</span>:</p>
+<p><strong>Woolf’s test</strong> assesses the <a href="inference.html#def-null-hypothesis">null hypothesis</a> that the <a href="categorical-tests.html#def-odds-ratio">odds ratio</a> is the same in every <a href="#/def-stratum">stratum</a>, for strata in which no cell is 0 <span class="citation" data-cites="woolf1955estimating"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. Let <span class="math inline">\(\ell_{g} = {\operatorname{log}\mathopen{}\left\{{\hat{\text{ϙ}_{\omega}}_{g}}\right\}\mathclose{}}\)</span> be the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithm</a> of the <a href="#/def-stratum-odds-ratio">stratum-specific odds ratio</a>. Its <a href="estimation.html#def-estimate">estimated</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\hat{V}_{g}}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal" class="cross-site-xref">reciprocals</a> of the cells, and its weight is <span class="math inline">\({u_{g}} = 1 / {\hat{V}_{g}}\)</span>:</p>
 <p><span id="eq-woolf-variance"><span class="math display">\[
-\hat{V}_k \stackrel{\text{def}}{=}
-\frac{1}{a_k} + \frac{1}{b_k} + \frac{1}{c_k} + \frac{1}{d_k}.
+{\hat{V}_{g}} \stackrel{\text{def}}{=}
+\frac{1}{{a_{g}}} + \frac{1}{{b_{g}}} + \frac{1}{{c_{g}}} + \frac{1}{{d_{g}}}.
 \tag{9}\]</span></span></p>
-<p>With the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average" class="cross-site-xref">weighted average</a> <span class="math inline">\(\hat{\ell} = \sum_{k=1}^{K} u_k \ell_k / \sum_{k=1}^{K} u_k\)</span>, the <a href="sufficiency.html#def-statistic">statistic</a> is</p>
+<p>With the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average" class="cross-site-xref">weighted average</a> <span class="math inline">\(\hat{\ell} = \sum_{g=1}^{G} {u_{g}} \ell_{g} / \sum_{g=1}^{G} {u_{g}}\)</span>, the <a href="sufficiency.html#def-statistic">statistic</a> is</p>
 <p><span id="eq-woolf-statistic"><span class="math display">\[
-X^2_{\text{W}} \stackrel{\text{def}}{=}\sum_{k=1}^{K} u_k {\mathopen{}\left(\ell_k - \hat{\ell}\right)\mathclose{}}^{2}.
+{X^{2}_{\text{W}}}\stackrel{\text{def}}{=}\sum_{g=1}^{G} {u_{g}} {\mathopen{}\left(\ell_{g} - \hat{\ell}\right)\mathclose{}}^{2}.
 \tag{10}\]</span></span></p>
-<p>Its <a href="inference.html#def-p-value">p-value</a> is <span class="math inline">\({\Pr\mathopen{}\left(W \ge X^2_{\text{W}}\right)\mathclose{}}\)</span>, where <span class="math inline">\(W\)</span> has the <a href="inference.html#def-chi-square-dist">chi-square distribution</a> <span class="math inline">\(\chi^2_{K-1}\)</span>.</p>
+<p>Its <a href="inference.html#def-p-value">p-value</a> is <span class="math inline">\({\Pr\mathopen{}\left(W \ge {X^{2}_{\text{W}}}\right)\mathclose{}}\)</span>, where <span class="math inline">\(W\)</span> has the <a href="inference.html#def-chi-square-dist">chi-square distribution</a> <span class="math inline">\(\chi^{2}_{G-1}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-woolf-test" class="theorem example">
 <p><span class="theorem-title"><strong>Example 6 (Comparing the odds ratios of the age groups in Whickham)</strong></span> &nbsp;</p>
@@ -1626,6 +1626,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

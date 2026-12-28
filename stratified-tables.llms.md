@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 16:47:42 (PST)
+Last modified: 2026-12-27 18:30:03 (PST)
 
 An association between two [binary variables](data.llms.md#def-binary-var) can change, or change direction, when the [sample](exploratory-descriptive.llms.md#def-sample) is divided by a third variable. The [odds ratio](categorical-tests.llms.md#def-odds-ratio) describes the association in one table. The sections that follow combine the odds ratios of several tables.
 
@@ -65,9 +65,9 @@ The counts are those of the `Whickham` dataset in the `mosaicData` R package.
 >
 > **Definition 1 (Stratum)**
 >
-> A **stratum** (plural **strata**) is the group of [observations](exploratory-descriptive.llms.md#def-observation) in a [sample](exploratory-descriptive.llms.md#def-sample) that share one value of a chosen variable [\[2\]](#ref-wikipedia_cmh). If observation $i$ has value $z_i$ of that variable, the stratum of value $z$ is
+> A **stratum** (plural **strata**) is the group of [observations](exploratory-descriptive.llms.md#def-observation) in a [sample](exploratory-descriptive.llms.md#def-sample) that share one value of a chosen variable [\[2\]](#ref-wikipedia_cmh). If observation $i$ has value $z_{i}$ of that variable, the stratum of value $z$ is
 >
-> $$S_z \stackrel{\text{def}}{=}{{\mathopen{}\left\{i : z_i = z\right\}\mathclose{}}}.
+> $$S_z \stackrel{\text{def}}{=}{{\mathopen{}\left\{i : z_{i} = z\right\}\mathclose{}}}.
 > \tag{1}$$
 
 > **NOTE:**
@@ -80,17 +80,17 @@ The counts are those of the `Whickham` dataset in the `mosaicData` R package.
 >
 > **Definition 2 (Stratum-specific odds ratio)**
 >
-> Let a [sample](exploratory-descriptive.llms.md#def-sample) have $K$ [strata](#def-stratum), numbered $k = 1, \ldots, K$. In stratum $k$, let the [contingency table](exploratory-descriptive.llms.md#def-contingency-table) of a [binary](data.llms.md#def-binary-var) exposure and a binary [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) have cells $a_k$, $b_k$, $c_k$, and $d_k$, which add up to $n_k$:
+> Let a [sample](exploratory-descriptive.llms.md#def-sample) have $G$ [strata](#def-stratum), numbered $g= 1, \ldots, G$. In stratum $g$, let the [contingency table](exploratory-descriptive.llms.md#def-contingency-table) of a [binary](data.llms.md#def-binary-var) exposure and a binary [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) have cells ${a_{g}}$, ${b_{g}}$, ${c_{g}}$, and ${d_{g}}$, which add up to ${n_{g}}$:
 >
 > |  | Outcome = 1 | Outcome = 0 | [Sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) |
 > |----|:--:|:--:|:--:|
-> | Exposure = 1 | $a_k$ | $b_k$ | $a_k + b_k$ |
-> | Exposure = 0 | $c_k$ | $d_k$ | $c_k + d_k$ |
-> | Sum | $a_k + c_k$ | $b_k + d_k$ | $n_k$ |
+> | Exposure = 1 | ${a_{g}}$ | ${b_{g}}$ | ${a_{g}} + {b_{g}}$ |
+> | Exposure = 0 | ${c_{g}}$ | ${d_{g}}$ | ${c_{g}} + {d_{g}}$ |
+> | Sum | ${a_{g}} + {c_{g}}$ | ${b_{g}} + {d_{g}}$ | ${n_{g}}$ |
 >
-> The [estimated](estimation.llms.md#def-estimate) **stratum-specific odds ratio** is the [odds ratio](categorical-tests.llms.md#def-odds-ratio) within stratum $k$ [\[3\]](#ref-wikipedia_odds_ratio), for a stratum with $b_k c_k > 0$:
+> The [estimated](estimation.llms.md#def-estimate) **stratum-specific odds ratio** is the [odds ratio](categorical-tests.llms.md#def-odds-ratio) within stratum $g$ [\[3\]](#ref-wikipedia_odds_ratio), for a stratum with ${b_{g}} {c_{g}} > 0$:
 >
-> $$\hat{\text{ϙ}_{\omega}}_k \stackrel{\text{def}}{=}\frac{a_k d_k}{b_k c_k}. \tag{2}$$
+> $${\hat{\text{ϙ}_{\omega}}_{g}} \stackrel{\text{def}}{=}\frac{{a_{g}} {d_{g}}}{{b_{g}} {c_{g}}}. \tag{2}$$
 
 > **NOTE:**
 >
@@ -232,10 +232,10 @@ The counts are those of the `Whickham` dataset in the `mosaicData` R package.
 >
 > **Definition 4 (Mantel-Haenszel odds ratio)**
 >
-> With the cells of [Definition 2](#def-stratum-odds-ratio), the **Mantel-Haenszel odds ratio** is one [estimate](estimation.llms.md#def-estimate) of an [odds ratio](categorical-tests.llms.md#def-odds-ratio) that all $K$ [strata](#def-stratum) share [\[2\]](#ref-wikipedia_cmh), [\[3\]](#ref-wikipedia_odds_ratio), [\[6\]](#ref-mantel1959statistical):
+> With the cells of [Definition 2](#def-stratum-odds-ratio), the **Mantel-Haenszel odds ratio** is one [estimate](estimation.llms.md#def-estimate) of an [odds ratio](categorical-tests.llms.md#def-odds-ratio) that all $G$ [strata](#def-stratum) share [\[2\]](#ref-wikipedia_cmh), [\[3\]](#ref-wikipedia_odds_ratio), [\[6\]](#ref-mantel1959statistical):
 >
-> $$\hat{\text{ϙ}_{\omega}}_{\text{MH}}
-> \stackrel{\text{def}}{=}\frac{\sum_{k=1}^{K} a_k d_k / n_k}{\sum_{k=1}^{K} b_k c_k / n_k}.
+> $${\hat{\text{ϙ}_{\omega}}_{\text{MH}}}
+> \stackrel{\text{def}}{=}\frac{\sum_{g=1}^{G} {a_{g}} {d_{g}} / {n_{g}}}{\sum_{g=1}^{G} {b_{g}} {c_{g}} / {n_{g}}}.
 > \tag{3}$$
 
 > **NOTE:**
@@ -278,21 +278,21 @@ The counts are those of the `Whickham` dataset in the `mosaicData` R package.
 
 > **NOTE:**
 >
-> **Exercise 3 (The Mantel-Haenszel odds ratio in terms of the stratum odds ratios)** Let every [stratum](#def-stratum) have a positive product $b_k c_k$, and let $w_k \stackrel{\text{def}}{=}b_k c_k / n_k$.
+> **Exercise 3 (The Mantel-Haenszel odds ratio in terms of the stratum odds ratios)** Let every [stratum](#def-stratum) have a positive product ${b_{g}} {c_{g}}$, and let ${w_{g}} \stackrel{\text{def}}{=}{b_{g}} {c_{g}} / {n_{g}}$.
 >
-> Express the [Mantel-Haenszel odds ratio](#def-mantel-haenszel-odds-ratio) in terms of the weights $w_k$ and the [stratum-specific odds ratios](#def-stratum-odds-ratio) $\hat{\text{ϙ}_{\omega}}_k$.
+> Express the [Mantel-Haenszel odds ratio](#def-mantel-haenszel-odds-ratio) in terms of the weights ${w_{g}}$ and the [stratum-specific odds ratios](#def-stratum-odds-ratio) ${\hat{\text{ϙ}_{\omega}}_{g}}$.
 
 > **NOTE:**
 >
 > *Solution 3*. First, each term of the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-quotient):
 >
 > $$\begin{aligned}
-> \frac{a_k d_k}{n_k}
-> &= \frac{b_k c_k}{n_k} \cdot \frac{a_k d_k}{b_k c_k}
-> && \text{(multiply and divide by } b_k c_k > 0 \text{)}
-> \\ &= w_k \cdot \frac{a_k d_k}{b_k c_k}
-> && \text{(definition of } w_k \text{)}
-> \\ &= w_k \, \hat{\text{ϙ}_{\omega}}_k
+> \frac{{a_{g}} {d_{g}}}{{n_{g}}}
+> &= \frac{{b_{g}} {c_{g}}}{{n_{g}}} \cdot \frac{{a_{g}} {d_{g}}}{{b_{g}} {c_{g}}}
+> && \text{(multiply and divide by } {b_{g}} {c_{g}} > 0 \text{)}
+> \\ &= {w_{g}} \cdot \frac{{a_{g}} {d_{g}}}{{b_{g}} {c_{g}}}
+> && \text{(definition of } {w_{g}} \text{)}
+> \\ &= {w_{g}} \, {\hat{\text{ϙ}_{\omega}}_{g}}
 > && \text{(stratum-specific odds ratio)}
 > \end{aligned}
 > \tag{4}$$
@@ -300,22 +300,22 @@ The counts are those of the `Whickham` dataset in the `mosaicData` R package.
 > Then the [estimate](estimation.llms.md#def-estimate):
 >
 > $$\begin{aligned}
-> \hat{\text{ϙ}_{\omega}}_{\text{MH}}
-> &= \frac{\sum_{k=1}^{K} a_k d_k / n_k}{\sum_{k=1}^{K} b_k c_k / n_k}
+> {\hat{\text{ϙ}_{\omega}}_{\text{MH}}}
+> &= \frac{\sum_{g=1}^{G} {a_{g}} {d_{g}} / {n_{g}}}{\sum_{g=1}^{G} {b_{g}} {c_{g}} / {n_{g}}}
 > && \text{(Mantel-Haenszel odds ratio)}
-> \\ &= \frac{\sum_{k=1}^{K} w_k \, \hat{\text{ϙ}_{\omega}}_k}{\sum_{k=1}^{K} b_k c_k / n_k}
+> \\ &= \frac{\sum_{g=1}^{G} {w_{g}} \, {\hat{\text{ϙ}_{\omega}}_{g}}}{\sum_{g=1}^{G} {b_{g}} {c_{g}} / {n_{g}}}
 > && \text{(each term of the numerator)}
-> \\ &= \frac{\sum_{k=1}^{K} w_k \, \hat{\text{ϙ}_{\omega}}_k}{\sum_{k=1}^{K} w_k}
-> && \text{(definition of } w_k \text{)}
+> \\ &= \frac{\sum_{g=1}^{G} {w_{g}} \, {\hat{\text{ϙ}_{\omega}}_{g}}}{\sum_{g=1}^{G} {w_{g}}}
+> && \text{(definition of } {w_{g}} \text{)}
 > \end{aligned}
 > \tag{5}$$
 
 > **NOTE:**
 >
-> **Proposition 1 (The Mantel-Haenszel odds ratio is a weighted average of the stratum odds ratios)** Let every [stratum](#def-stratum) have a positive product $b_k c_k$. The [Mantel-Haenszel odds ratio](#def-mantel-haenszel-odds-ratio) is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the [stratum-specific odds ratios](#def-stratum-odds-ratio) with weights $w_k = b_k c_k / n_k$:
+> **Proposition 1 (The Mantel-Haenszel odds ratio is a weighted average of the stratum odds ratios)** Let every [stratum](#def-stratum) have a positive product ${b_{g}} {c_{g}}$. The [Mantel-Haenszel odds ratio](#def-mantel-haenszel-odds-ratio) is the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) of the [stratum-specific odds ratios](#def-stratum-odds-ratio) with weights ${w_{g}} = {b_{g}} {c_{g}} / {n_{g}}$:
 >
-> $$\hat{\text{ϙ}_{\omega}}_{\text{MH}}
-> = \frac{\sum_{k=1}^{K} w_k \, \hat{\text{ϙ}_{\omega}}_k}{\sum_{k=1}^{K} w_k}.
+> $${\hat{\text{ϙ}_{\omega}}_{\text{MH}}}
+> = \frac{\sum_{g=1}^{G} {w_{g}} \, {\hat{\text{ϙ}_{\omega}}_{g}}}{\sum_{g=1}^{G} {w_{g}}}.
 > \tag{6}$$
 
 > **NOTE:**
@@ -324,7 +324,7 @@ The counts are those of the `Whickham` dataset in the `mosaicData` R package.
 
 > **NOTE:**
 >
-> **Example 4 (The weights of the age groups in Whickham)** In the six age groups with $b_k c_k > 0$, [Proposition 1](#prp-mantel-haenszel-weights) gives the same [estimate](estimation.llms.md#def-estimate) as [Example 3](#exm-mantel-haenszel-odds-ratio):
+> **Example 4 (The weights of the age groups in Whickham)** In the six age groups with ${b_{g}} {c_{g}} > 0$, [Proposition 1](#prp-mantel-haenszel-weights) gives the same [estimate](estimation.llms.md#def-estimate) as [Example 3](#exm-mantel-haenszel-odds-ratio):
 >
 > Show code
 >
@@ -376,17 +376,17 @@ The counts are those of the `Whickham` dataset in the `mosaicData` R package.
 >
 > **Definition 5 (Mantel-Haenszel test)**
 >
-> The **Mantel-Haenszel test** (also called the **Cochran-Mantel-Haenszel test**) assesses the [null hypothesis](inference.llms.md#def-null-hypothesis) that exposure and [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) within every [stratum](#def-stratum) [\[2\]](#ref-wikipedia_cmh), [\[6\]](#ref-mantel1959statistical). It compares each cell $a_k$ of [Definition 2](#def-stratum-odds-ratio) with its [expected count under independence](categorical-tests.llms.md#def-expected-count), $E_k$. Its [statistic](sufficiency.llms.md#def-statistic) is
+> The **Mantel-Haenszel test** (also called the **Cochran-Mantel-Haenszel test**) assesses the [null hypothesis](inference.llms.md#def-null-hypothesis) that exposure and [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) within every [stratum](#def-stratum) [\[2\]](#ref-wikipedia_cmh), [\[6\]](#ref-mantel1959statistical). It compares each cell ${a_{g}}$ of [Definition 2](#def-stratum-odds-ratio) with its [expected count under independence](categorical-tests.llms.md#def-expected-count), ${E_{g}}$. Its [statistic](sufficiency.llms.md#def-statistic) is
 >
-> $$X^2_{\text{MH}}
-> \stackrel{\text{def}}{=}\frac{{\mathopen{}\left({\sum_{k=1}^{K} \mathopen{}\left(a_k - E_k\right)\mathclose{}}\right)\mathclose{}}^{2}}{\sum_{k=1}^{K} V_k}.
+> $${X^{2}_{\text{MH}}}
+> \stackrel{\text{def}}{=}\frac{{\mathopen{}\left({\sum_{g=1}^{G} \mathopen{}\left({a_{g}} - {E_{g}}\right)\mathclose{}}\right)\mathclose{}}^{2}}{\sum_{g=1}^{G} {V_{g}}}.
 > \tag{7}$$
 >
-> In it, $E_k$ is $\mathopen{}\left(a_k + b_k\right)\mathclose{} \mathopen{}\left(a_k + c_k\right)\mathclose{} / n_k$, and $V_k$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of $a_k$ under the null hypothesis, with the margins of the table held fixed:
+> In it, ${E_{g}}$ is $\mathopen{}\left({a_{g}} + {b_{g}}\right)\mathclose{} \mathopen{}\left({a_{g}} + {c_{g}}\right)\mathclose{} / {n_{g}}$, and ${V_{g}}$ is the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of ${a_{g}}$ under the null hypothesis, with the margins of the table held fixed:
 >
-> $$V_k \stackrel{\text{def}}{=}\frac{\mathopen{}\left(a_k + b_k\right)\mathclose{} \mathopen{}\left(c_k + d_k\right)\mathclose{} \mathopen{}\left(a_k + c_k\right)\mathclose{} \mathopen{}\left(b_k + d_k\right)\mathclose{}}{n_k^2 \mathopen{}\left(n_k - 1\right)\mathclose{}}. \tag{8}$$
+> $${V_{g}} \stackrel{\text{def}}{=}\frac{\mathopen{}\left({a_{g}} + {b_{g}}\right)\mathclose{} \mathopen{}\left({c_{g}} + {d_{g}}\right)\mathclose{} \mathopen{}\left({a_{g}} + {c_{g}}\right)\mathclose{} \mathopen{}\left({b_{g}} + {d_{g}}\right)\mathclose{}}{{n_{g}}^2 \mathopen{}\left({n_{g}} - 1\right)\mathclose{}}. \tag{8}$$
 >
-> Its [p-value](inference.llms.md#def-p-value) is ${\Pr\mathopen{}\left(W \ge X^2_{\text{MH}}\right)\mathclose{}}$, where $W$ has the [chi-square distribution](inference.llms.md#def-chi-square-dist) $\chi^2_1$.
+> Its [p-value](inference.llms.md#def-p-value) is ${\Pr\mathopen{}\left(W \ge {X^{2}_{\text{MH}}}\right)\mathclose{}}$, where $W$ has the [chi-square distribution](inference.llms.md#def-chi-square-dist) $\chi^{2}_{1}$.
 
 > **NOTE:**
 >
@@ -458,7 +458,7 @@ The counts are those of the `Whickham` dataset in the `mosaicData` R package.
 
 > **NOTE:**
 >
-> *Remark 1* (The hypergeometric mean and variance). Hold the four margins of the table of [stratum](#def-stratum) $k$ fixed. If exposure and [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), its top-left cell then has the hypergeometric [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of [Fisher’s exact test](categorical-tests.llms.md#def-fishers-exact), and $E_k$ and $V_k$ are the mean and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of that distribution.
+> *Remark 1* (The hypergeometric mean and variance). Hold the four margins of the table of [stratum](#def-stratum) $g$ fixed. If exposure and [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), its top-left cell then has the hypergeometric [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of [Fisher’s exact test](categorical-tests.llms.md#def-fishers-exact), and ${E_{g}}$ and ${V_{g}}$ are the mean and the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of that distribution.
 
 ## 4.2 The same odds ratio in every stratum
 
@@ -466,18 +466,18 @@ The counts are those of the `Whickham` dataset in the `mosaicData` R package.
 >
 > **Definition 6 (Woolf’s test of homogeneity)**
 >
-> **Woolf’s test** assesses the [null hypothesis](inference.llms.md#def-null-hypothesis) that the [odds ratio](categorical-tests.llms.md#def-odds-ratio) is the same in every [stratum](#def-stratum), for strata in which no cell is 0 [\[7\]](#ref-woolf1955estimating). Let $\ell_k = {\operatorname{log}\mathopen{}\left\{\hat{\text{ϙ}_{\omega}}_k\right\}\mathclose{}}$ be the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [stratum-specific odds ratio](#def-stratum-odds-ratio). Its [estimated](estimation.llms.md#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\hat{V}_k$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [reciprocals](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the cells, and its weight is $u_k = 1 / \hat{V}_k$:
+> **Woolf’s test** assesses the [null hypothesis](inference.llms.md#def-null-hypothesis) that the [odds ratio](categorical-tests.llms.md#def-odds-ratio) is the same in every [stratum](#def-stratum), for strata in which no cell is 0 [\[7\]](#ref-woolf1955estimating). Let $\ell_{g} = {\operatorname{log}\mathopen{}\left\{{\hat{\text{ϙ}_{\omega}}_{g}}\right\}\mathclose{}}$ be the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [stratum-specific odds ratio](#def-stratum-odds-ratio). Its [estimated](estimation.llms.md#def-estimate) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\hat{V}_{g}}$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [reciprocals](https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal) of the cells, and its weight is ${u_{g}} = 1 / {\hat{V}_{g}}$:
 >
-> $$\hat{V}_k \stackrel{\text{def}}{=}
-> \frac{1}{a_k} + \frac{1}{b_k} + \frac{1}{c_k} + \frac{1}{d_k}.
+> $${\hat{V}_{g}} \stackrel{\text{def}}{=}
+> \frac{1}{{a_{g}}} + \frac{1}{{b_{g}}} + \frac{1}{{c_{g}}} + \frac{1}{{d_{g}}}.
 > \tag{9}$$
 >
-> With the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) $\hat{\ell} = \sum_{k=1}^{K} u_k \ell_k / \sum_{k=1}^{K} u_k$, the [statistic](sufficiency.llms.md#def-statistic) is
+> With the [weighted average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average) $\hat{\ell} = \sum_{g=1}^{G} {u_{g}} \ell_{g} / \sum_{g=1}^{G} {u_{g}}$, the [statistic](sufficiency.llms.md#def-statistic) is
 >
-> $$X^2_{\text{W}} \stackrel{\text{def}}{=}\sum_{k=1}^{K} u_k {\mathopen{}\left(\ell_k - \hat{\ell}\right)\mathclose{}}^{2}.
+> $${X^{2}_{\text{W}}}\stackrel{\text{def}}{=}\sum_{g=1}^{G} {u_{g}} {\mathopen{}\left(\ell_{g} - \hat{\ell}\right)\mathclose{}}^{2}.
 > \tag{10}$$
 >
-> Its [p-value](inference.llms.md#def-p-value) is ${\Pr\mathopen{}\left(W \ge X^2_{\text{W}}\right)\mathclose{}}$, where $W$ has the [chi-square distribution](inference.llms.md#def-chi-square-dist) $\chi^2_{K-1}$.
+> Its [p-value](inference.llms.md#def-p-value) is ${\Pr\mathopen{}\left(W \ge {X^{2}_{\text{W}}}\right)\mathclose{}}$, where $W$ has the [chi-square distribution](inference.llms.md#def-chi-square-dist) $\chi^{2}_{G-1}$.
 
 > **NOTE:**
 >

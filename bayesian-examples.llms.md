@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 16:47:42 (PST)
+Last modified: 2026-12-27 18:30:03 (PST)
 
 This page fits models by Bayesian inference, using the JAGS sampler driven from R: a single proportion, a logistic regression, a survival model, and a random-effects model, and then averages over linear regression models [\[1, Ch. 14\]](#ref-dobson4e). After the first example, the page compares JAGS with Stan on the same model. It uses the priors of the [Bayesian Inference](bayesian-inference.llms.md) page and the sampling and convergence checks of the [Markov Chain Monte Carlo](mcmc.llms.md) page.
 
@@ -196,7 +196,7 @@ For a binary outcome $Y_i\sim \operatorname{Bernoulli}(\pi_i)$ with $\operatorna
 
 # 4 Survival analysis
 
-Parametric survival models, such as those with exponential or Weibull event times, can be fit by Bayesian inference: priors are placed on the baseline-hazard parameters and the regression coefficients, and the posterior is sampled by MCMC [\[1, Ch. 14\]](#ref-dobson4e), p. 327. Censoring enters through the likelihood, exactly as in maximum likelihood estimation with the [likelihood with censoring](https://morrison-lab.github.io/rme/chapters/intro-to-survival-analysis.html#sec-likelihood-with-censoring): an observed event at time $t$ contributes its density ${\lambda}(t)\,\mathbb{S}(t)$, and an observation right-censored at time $t$ contributes its survival probability $\mathbb{S}(t)$, where ${\lambda}$ is the hazard and $\mathbb{S}$ the survival function.
+Parametric survival models, such as those with exponential or Weibull event times, can be fit by Bayesian inference: priors are placed on the baseline-hazard parameters and the regression coefficients, and the posterior is sampled by MCMC [\[1, Ch. 14\]](#ref-dobson4e), p. 327. Censoring enters through the likelihood, exactly as in maximum likelihood estimation with the [likelihood with censoring](https://morrison-lab.github.io/rme/chapters/intro-to-survival-analysis.html#sec-likelihood-with-censoring): an observed event at time $t$ contributes its density ${\mathbb{h}}(t)\,\mathbb{S}(t)$, and an observation right-censored at time $t$ contributes its survival probability $\mathbb{S}(t)$, where ${\mathbb{h}}$ is the hazard and $\mathbb{S}$ the survival function.
 
 When a model’s log-likelihood contribution $\ell_i$ for observation $i$ is not one of the distributions built into JAGS, the *zeros trick* supplies it. An observed value of 0 from a Poisson distribution with mean $\phi_i$ has probability $e^{-\phi_i}$, and with $\phi_i\stackrel{\text{def}}{=}C - \ell_i$ for a constant $C$,
 
@@ -214,9 +214,9 @@ which is observation $i$’s likelihood contribution. So declaring data `zeros[i
 
 > **NOTE:**
 >
-> **Example 4 (Exponential survival regression fitted by Bayesian inference)** We simulate $N = 200$ right-censored exponential survival times, with a binary covariate $x_i$ (say, treatment) and hazard ${\lambda}_i= {\operatorname{exp}\mathopen{}\left\{\beta_{0}+ \beta_{x} x_i\right\}\mathclose{}}$, where the log baseline hazard is $\beta_{0}= \log 0.05$ and the log hazard ratio is $\beta_{x} = -0.7$. With event indicator $\delta_i$ (1 for an event, 0 for a censored time) and follow-up time $t_i$, the exponential density is ${\lambda}_ie^{-{\lambda}_it}$ and its survival function is $e^{-{\lambda}_it}$, so observation $i$ contributes the log-likelihood
+> **Example 4 (Exponential survival regression fitted by Bayesian inference)** We simulate $N = 200$ right-censored exponential survival times, with a binary covariate $x_i$ (say, treatment) and hazard ${\mathbb{h}}_i= {\operatorname{exp}\mathopen{}\left\{\beta_{0}+ \beta_{x} x_i\right\}\mathclose{}}$, where the log baseline hazard is $\beta_{0}= \log 0.05$ and the log hazard ratio is $\beta_{x} = -0.7$. With event indicator $\delta_i$ (1 for an event, 0 for a censored time) and follow-up time $t_i$, the exponential density is ${\mathbb{h}}_ie^{-{\mathbb{h}}_it}$ and its survival function is $e^{-{\mathbb{h}}_it}$, so observation $i$ contributes the log-likelihood
 >
-> $$\ell_i\stackrel{\text{def}}{=}\delta_i\log {\lambda}_i- {\lambda}_it_i.$$
+> $$\ell_i\stackrel{\text{def}}{=}\delta_i\log {\mathbb{h}}_i- {\mathbb{h}}_it_i.$$
 >
 > JAGS has no built-in distribution for this contribution, so we fit it with the zeros trick. In the code, `beta0` and `beta1` are $\beta_{0}$ and $\beta_{x}$.
 >
