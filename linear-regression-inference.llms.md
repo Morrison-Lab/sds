@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 20:12:50 (PST)
+Last modified: 2026-12-27 21:42:59 (PST)
 
 Show code
 
@@ -1397,7 +1397,7 @@ The next example, [Example 15](#exm-partial-f-test), uses the [partial](r-squar
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 1](#thm-coef-covariance), ${\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}} = \sigma^2({\mathbf{D}}^{\top} \mathbf{D})^{-1}$. The [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) $\phi_0 \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the entries of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ with the fixed weights $\phi_0$, so its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is ${\phi_0}^{\top} \, {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}} \, \phi_0$, by the [variance of a linear combination](https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom). Substituting ${\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ gives $\sigma^2\, {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0$.
+> *Proof*. By [Theorem 1](#thm-coef-covariance), ${\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}} = \sigma^2({\mathbf{D}}^{\top} \mathbf{D})^{-1}$. The [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) $\phi_0 \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the entries of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ with the fixed weights $\phi_0$, so its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is ${\phi_0}^{\top} \, {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}} \, \phi_0$, by the [variance of a linear combination](https://morrison-lab.github.io/pds/covariance-matrix.html#thm-var-lincom). Substituting ${\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ gives $\sigma^2\, {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0$.
 
 > **NOTE:**
 >
@@ -1454,7 +1454,7 @@ The next example, [Example 15](#exm-partial-f-test), uses the [partial](r-squar
 
 > **NOTE:**
 >
-> *Proof*. The mean $\phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ of $y_0$ is a [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function), so $y_0 - \hat{y}_0$ has the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) as $\varepsilon_0 - \hat{y}_0$. The [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) $\hat{y}_0$ depends only on the [training](model-validation.llms.md#def-fitting-procedure) [noise](model-validation.llms.md#def-noise), so it is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\varepsilon_0$, and the [variance of their difference](https://morrison-lab.github.io/pds/variance-covariance.html#cor-var-lincom2) is ${\operatorname{Var}\mathopen{}\left(\varepsilon_0\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(\hat{y}_0\right)\mathclose{}}$. The first term is $\sigma^2$, and the second is $\sigma^2\, {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0$ by [Theorem 7](#thm-prediction-variance). Factoring out $\sigma^2$ gives the result.
+> *Proof*. The mean $\phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ of $y_0$ is a [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function), so $y_0 - \hat{y}_0$ has the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) as $\varepsilon_0 - \hat{y}_0$. The [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) $\hat{y}_0$ depends only on the [training](model-validation.llms.md#def-fitting-procedure) [noise](model-validation.llms.md#def-noise), so it is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $\varepsilon_0$, and the [variance of their difference](https://morrison-lab.github.io/pds/covariance-matrix.html#cor-var-lincom2) is ${\operatorname{Var}\mathopen{}\left(\varepsilon_0\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left(\hat{y}_0\right)\mathclose{}}$. The first term is $\sigma^2$, and the second is $\sigma^2\, {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0$ by [Theorem 7](#thm-prediction-variance). Factoring out $\sigma^2$ gives the result.
 
 > **NOTE:**
 >
@@ -1694,14 +1694,143 @@ The next example, [Example 15](#exm-partial-f-test), uses the [partial](r-squar
 
 > **NOTE:**
 >
-> **Theorem 10 (The prediction interval contains the new response with probability** $0.95$)
+> **Exercise 14 (An interval that catches the next observation)** Let $Y_1, \ldots, Y_{16}$ and $Y_0$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), each [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Let ${\bar{Y}}$ and $\hat{\sigma}^2$ be the [sample mean](exploratory-descriptive.llms.md#def-sample-mean) and the [sample variance](exploratory-descriptive.llms.md#def-sample-variance) of the first $16$.
 >
-> Under the assumptions of [Theorem 3](#thm-coef-t-distribution), let the new [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) be $y_0 = \phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \varepsilon_0$, where the [noise](model-validation.llms.md#def-noise) term $\varepsilon_0 \sim {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [training](model-validation.llms.md#def-fitting-procedure) noise. Then the [prediction interval](#def-regression-prediction-interval) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.95$ of containing $y_0$:
+> Find an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval), computed from the first $16$ [observations](exploratory-descriptive.llms.md#def-observation), that contains $Y_0$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.95$.
+
+> **NOTE:**
 >
-> $${\mathbb{P}\mathopen{}\left(y_0 \in I_{\text{pred}}\right)\mathclose{}} = 0.95
+> *Solution 12*. The [sample mean](exploratory-descriptive.llms.md#def-sample-mean) ${\bar{Y}}$ is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2/16$, and it is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $Y_0$. So $Y_0 - {\bar{Y}}$ is Gaussian with mean $0$ and variance:
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(Y_0 - {\bar{Y}}\right)\mathclose{}}
+> &= {\operatorname{Var}\mathopen{}\left(Y_0\right)\mathclose{}} + {\operatorname{Var}\mathopen{}\left({\bar{Y}}\right)\mathclose{}}
+> && \text{(independence)} \\
+> &= \sigma^2+ \frac{\sigma^2}{16}
+> && \text{(substitute)} \\
+> &= \frac{17}{16} \sigma^2
+> && \text{(add)}
+> \end{aligned}
 > \tag{33}$$
 >
-> Source: [\[5\]](#ref-wikipedia_prediction_interval), which states the result without a proof.
+> Replacing $\sigma^2$ by the [sample variance](exploratory-descriptive.llms.md#def-sample-variance) $\hat{\sigma}^2$ turns the [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) into a [t-distribution](inference.llms.md#def-t-dist), as in [the t-ratio theorem](inference.llms.md#thm-t-ratio):
+>
+> $$\frac{Y_0 - {\bar{Y}}}{\hat{\sigma}\sqrt{17/16}} \sim \operatorname{t}_{15}
+> \tag{34}$$
+>
+> [Equation 34](#eq-next-observation-t) holds for two reasons: $15 \, \hat{\sigma}^2/ \sigma^2$ has the [chi-square distribution](inference.llms.md#def-chi-square-dist) $\chi^{2}_{15}$, and it is independent of ${\bar{Y}}$ [\[6, Sec. 5.5\]](#ref-hoggtanis2015). Both depend only on the first $16$ [observations](exploratory-descriptive.llms.md#def-observation), so the sample variance is independent of the pair $\mathopen{}\left({\bar{Y}}, Y_0\right)\mathclose{}$. The $0.975$ [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of $\operatorname{t}_{15}$ is 2.13, and $\sqrt{17/16}$ is about 1.03, so the [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) is ${\bar{Y}} \pm 2.2 \, \hat{\sigma}$.
+
+> **NOTE:**
+>
+> **Theorem 10 (The prediction interval contains the new response with probability** $0.95$) Under the assumptions of [Theorem 3](#thm-coef-t-distribution), let the new [response](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) be $y_0 = \phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \varepsilon_0$, where the [noise](model-validation.llms.md#def-noise) term $\varepsilon_0 \sim {\operatorname{N}\mathopen{}\left(0, \sigma^2\right)\mathclose{}}$ is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [training](model-validation.llms.md#def-fitting-procedure) noise. Then the [prediction interval](#def-regression-prediction-interval) has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.95$ of containing $y_0$:
+>
+> $${\mathbb{P}\mathopen{}\left(y_0 \in I_{\text{pred}}\right)\mathclose{}} = 0.95
+> \tag{35}$$
+>
+> Wikipedia contributors [\[5\]](#ref-wikipedia_prediction_interval) states the result without a proof.
+
+> **NOTE:**
+>
+> *Proof*. Let $h_{0} = {\phi_0}^{\top} ({\mathbf{D}}^{\top} \mathbf{D})^{-1} \phi_0$, as in [Definition 7](#def-mean-confidence-interval), and let $\operatorname{df}= n- p^{*}$. The [error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) of the [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) $\hat{y}_0$ is
+>
+> $$\begin{aligned}
+> y_0 - \hat{y}_0
+> &= \phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} + \varepsilon_0 - \phi_0 \cdot \hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
+> && \text{(definitions)} \\
+> &= \varepsilon_0 - \phi_0 \cdot {\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right)\mathclose{}}.
+> && \text{(combine the dot products)}
+> \end{aligned}
+> \tag{36}$$
+>
+> [Theorem 1](#thm-coef-covariance) gives $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mathbf{0}$, so the error has mean $0$. [Theorem 8](#thm-prediction-error-variance) gives its [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), $\sigma^2\mathopen{}\left(1 + h_{0}\right)\mathclose{}$. The error is a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination) of the [training](model-validation.llms.md#def-fitting-procedure) [noise](model-validation.llms.md#def-noise) terms and $\varepsilon_0$, which are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), so it is Gaussian. Dividing the error by its [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) gives a [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable):
+>
+> $$Z= \frac{y_0 - \hat{y}_0}{\sigma\sqrt{1 + h_{0}}}
+> \tag{37}$$
+>
+> For Gaussian noise, $V= \operatorname{df}\, \hat{\sigma}^2/ \sigma^2$ has the [chi-square distribution](inference.llms.md#def-chi-square-dist) $\chi^{2}_{\operatorname{df}}$, and it is independent of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ [\[7\]](#ref-wikipedia_ordinary_least_squares). Both depend only on the training noise, so $V$, $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$, and $\varepsilon_0$ are [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). [Equation 36](#eq-prediction-error-split) writes the error, and with it $Z$, as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ and $\varepsilon_0$, so $Z$ is independent of $V$. Then [the t-ratio theorem](inference.llms.md#thm-t-ratio) gives a [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) with the $\operatorname{t}_{\operatorname{df}}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution):
+>
+> $$\begin{aligned}
+> \frac{Z}{\sqrt{V/ \operatorname{df}}}
+> &= \frac{Z}{\sqrt{\hat{\sigma}^2/ \sigma^2}}
+> && \text{(substitute } V\text{)} \\
+> &= \frac{Z}{\hat{\sigma}/ \sigma}
+> && \text{(take the square root)} \\
+> &= \frac{y_0 - \hat{y}_0}{\hat{\sigma}\sqrt{1 + h_{0}}}
+> && \text{(substitute } Z\text{)}
+> \end{aligned}
+> \tag{38}$$
+>
+> The $\operatorname{t}_{\operatorname{df}}$ distribution is symmetric about $0$, so this ratio is within ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ of $0$ with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $0.95$:
+>
+> $$\begin{aligned}
+> 0.95
+> &= {\mathbb{P}\mathopen{}\left(\mathopen{}\left|\frac{y_0 - \hat{y}_0}{\hat{\sigma}\sqrt{1 + h_{0}}}\right|\mathclose{} \le {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}\right)\mathclose{}}
+> && \text{(symmetry)} \\
+> &= {\mathbb{P}\mathopen{}\left(y_0 \in I_{\text{pred}}\right)\mathclose{}}
+> && \text{(multiply by the denominator)}
+> \end{aligned}
+> \tag{39}$$
+
+> **NOTE:**
+>
+> **Example 20 (Prediction intervals for held-out cars)** Fit miles per gallon on horsepower and its [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) to a random half of the Auto cars, and count how many of the other $196$ cars fall inside their own [prediction intervals](#def-regression-prediction-interval):
+>
+> Show code
+>
+> ``` downlit
+> all_cars <- auto |>
+>   tibble::rowid_to_column("car")
+> half_cars <- all_cars |>
+>   dplyr::slice_sample(n = 196) |>
+>   withr::with_seed(seed = 571)
+> held_out_cars <- all_cars |>
+>   dplyr::anti_join(half_cars, by = "car")
+> fit_half <- lm(mpg ~ horsepower + I(horsepower^2), data = half_cars)
+> held_out_bands <- fit_half |>
+>   predict(held_out_cars, interval = "prediction") |>
+>   tibble::as_tibble()
+> held_out <- held_out_cars |>
+>   dplyr::bind_cols(held_out_bands) |>
+>   dplyr::mutate(caught = lwr <= mpg & mpg <= upr)
+> mean(held_out$caught)
+> #> [1] 0.943878
+> ```
+>
+> The [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) contain 185 of the 196 cars left out, or 94.4%, close to the $95\%$ of [Theorem 10](#thm-prediction-interval-coverage). In [Figure 9](#fig-prediction-interval-coverage), the missed cars are not spread evenly: 10 of the 11 have a horsepower below the [median](exploratory-descriptive.llms.md#def-sample-median) of all the cars left out. [Theorem 10](#thm-prediction-interval-coverage) assumes the same [noise](model-validation.llms.md#def-noise) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) at every [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input), and this pattern suggests that the variance is larger at low horsepower.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > held_out_plot <- held_out |>
+> >   dplyr::mutate(
+> >     `Prediction interval` = caught |>
+> >       dplyr::if_else("contains the car", "misses the car")
+> >   ) |>
+> >   dplyr::rename(Horsepower = horsepower, `Miles per gallon` = mpg)
+> > caught_colours <- c("grey40", "firebrick")
+> >
+> > held_out_plot |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = Horsepower, y = `Miles per gallon`) +
+> >   ggplot2::geom_ribbon(
+> >     ggplot2::aes(ymin = lwr, ymax = upr),
+> >     fill = "steelblue",
+> >     alpha = 0.2
+> >   ) +
+> >   ggplot2::geom_line(ggplot2::aes(y = fit), colour = "steelblue") +
+> >   ggplot2::geom_point(
+> >     ggplot2::aes(shape = `Prediction interval`, colour = `Prediction interval`),
+> >     size = 2
+> >   ) +
+> >   ggplot2::scale_colour_manual(values = caught_colours) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Scatter plot of miles per gallon against horsepower for the 196 held-out cars, with a downward curve and a shaded band of nearly constant height around it. Most cars are circles inside the band. The cars outside it are triangles.](linear-regression-inference_files/figure-html/prediction-interval-coverage-plot-1.png)](linear-regression-inference_files/figure-html/prediction-interval-coverage-plot-1.png "Figure 9: The 95\% prediction intervals of a fit to half of the Auto cars, and the 196 cars left out of that fit.")
+> >
+> > Figure 9: The $95\%$ [prediction intervals](#def-regression-prediction-interval) of a fit to half of the Auto cars, and the $196$ cars left out of that fit.
 
 > **NOTE:**
 >
@@ -1718,13 +1847,13 @@ The next example, [Example 15](#exm-partial-f-test), uses the [partial](r-squar
 > $${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, \hat{\sigma}\sqrt{h_{0}}
 > \quad \text{and} \quad
 > {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, \hat{\sigma}\sqrt{1 + h_{0}}.
-> \tag{34}$$
+> \tag{40}$$
 >
 > Because $1 + h_{0} > h_{0}$, the second is larger. The ratio of the two is $\sqrt{(1 + h_{0}) / h_{0}}$. The extra $1$ is the variance of the new response’s own noise.
 
 > **NOTE:**
 >
-> **Example 20 (Both intervals at every car)** For each car of the `Auto` data, take its own horsepower as $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$. Compute the width of the confidence interval for the mean response and of the prediction interval, and check that the prediction interval is wider at every car, with the width ratio of [Theorem 11](#thm-prediction-interval-wider):
+> **Example 21 (Both intervals at every car)** For each car of the `Auto` data, take its own horsepower as $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$. Compute the width of the confidence interval for the mean response and of the prediction interval, and check that the prediction interval is wider at every car, with the width ratio of [Theorem 11](#thm-prediction-interval-wider):
 >
 > ## Python
 >
@@ -1767,7 +1896,7 @@ The next example, [Example 15](#exm-partial-f-test), uses the [partial](r-squar
 >   )
 > ```
 >
-> The prediction interval is wider than the confidence interval at 392 of the 392 cars. The ratio of widths runs from 5.9 to 19.8. It is smallest where $h_{0}$ is largest, at the largest horsepower, where the [fitted](model-validation.llms.md#def-fitted-model) line is least certain ([Figure 9](#fig-interval-width-ratio)). Even there, the new car’s own noise makes the prediction interval wider.
+> The prediction interval is wider than the confidence interval at 392 of the 392 cars. The ratio of widths runs from 5.9 to 19.8. It is smallest where $h_{0}$ is largest, at the largest horsepower, where the [fitted](model-validation.llms.md#def-fitted-model) line is least certain ([Figure 10](#fig-interval-width-ratio)). Even there, the new car’s own noise makes the prediction interval wider.
 >
 > Show code
 >
@@ -1783,9 +1912,9 @@ The next example, [Example 15](#exm-partial-f-test), uses the [partial](r-squar
 >
 > > **NOTE:**
 > >
-> > [![Points of the width ratio against horsepower. The ratio peaks at the mean horsepower and falls on both sides. It is smallest at the largest horsepower.](linear-regression-inference_files/figure-html/fig-interval-width-ratio-1.png)](linear-regression-inference_files/figure-html/fig-interval-width-ratio-1.png "Figure 9: The width of the prediction interval divided by the width of the confidence interval, for each car. The vertical line marks the mean horsepower.")
+> > [![Points of the width ratio against horsepower. The ratio peaks at the mean horsepower and falls on both sides. It is smallest at the largest horsepower.](linear-regression-inference_files/figure-html/fig-interval-width-ratio-1.png)](linear-regression-inference_files/figure-html/fig-interval-width-ratio-1.png "Figure 10: The width of the prediction interval divided by the width of the confidence interval, for each car. The vertical line marks the mean horsepower.")
 > >
-> > Figure 9: The width of the prediction interval divided by the width of the confidence interval, for each car. The vertical line marks the mean horsepower.
+> > Figure 10: The width of the prediction interval divided by the width of the confidence interval, for each car. The vertical line marks the mean horsepower.
 
 # Definitions on this page
 
@@ -1821,3 +1950,11 @@ Wikipedia contributors, “Standard error — Wikipedia, the free encyclopedia.�
 \[5\]
 
 Wikipedia contributors, “Prediction interval — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prediction_interval>
+
+\[6\]
+
+R. V. Hogg, E. A. Tanis, and D. L. Zimmerman, *Probability and statistical inference*, Tenth edition. Boston: Pearson, 2019.
+
+\[7\]
+
+Wikipedia contributors, “Ordinary least squares — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Ordinary_least_squares>

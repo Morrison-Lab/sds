@@ -9299,11 +9299,23 @@
   ],
   [
    "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "sds/linear-regression-inference#def-mean-confidence-interval"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
    "sds/linear-regression-inference#def-regression-prediction-interval"
   ],
   [
    "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "sds/linear-regression-inference#thm-coef-covariance"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
    "sds/linear-regression-inference#thm-coef-t-distribution"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "sds/linear-regression-inference#thm-prediction-error-variance"
   ],
   [
    "sds/linear-regression-inference#thm-prediction-interval-coverage",

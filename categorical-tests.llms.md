@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 20:12:50 (PST)
+Last modified: 2026-12-27 21:42:59 (PST)
 
 This page reviews tests for comparing groups on a categorical outcome: the chi-square test and Fisher’s exact test for contingency tables. It uses the chi-square reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
@@ -832,7 +832,7 @@ An exposure with more than two categories needs more than one [odds ratio](#def-
 
 > **NOTE:**
 >
-> *Solution 5*. [Independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) counts have [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) [0](https://morrison-lab.github.io/pds/variance-covariance.html#thm-indpt-uncorrelated), so [only the squared terms](https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom) remain in the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination). The [variance of a binomial variable](https://morrison-lab.github.io/pds/distributions.html#thm-binomial-moments) is ${\operatorname{Var}\mathopen{}\left(D_g\right)\mathclose{}} = n_g \pi(1 - \pi)$.
+> *Solution 5*. [Independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) counts have [covariance](https://morrison-lab.github.io/pds/covariance.html#def-cov) [0](https://morrison-lab.github.io/pds/covariance.html#thm-indpt-uncorrelated), so [only the squared terms](https://morrison-lab.github.io/pds/covariance-matrix.html#thm-var-lincom) remain in the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination). The [variance of a binomial variable](https://morrison-lab.github.io/pds/distributions.html#thm-binomial-moments) is ${\operatorname{Var}\mathopen{}\left(D_g\right)\mathclose{}} = n_g \pi(1 - \pi)$.
 >
 > $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}}
