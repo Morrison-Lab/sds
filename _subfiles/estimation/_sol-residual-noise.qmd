@@ -13,8 +13,17 @@ $$
 &= \paren{\mean_\iobs + \noise_\iobs} - \paren{\mean_\iobs + \erf{\fitted_\iobs}}
 && \text{(substitute both)}
 \\
+&= \mean_\iobs + \noise_\iobs - \mean_\iobs - \erf{\fitted_\iobs}
+&& \text{(distribute the minus sign)}
+\\
+&= \paren{\mean_\iobs - \mean_\iobs} + \noise_\iobs - \erf{\fitted_\iobs}
+&& \text{(regroup)}
+\\
+&= 0 + \noise_\iobs - \erf{\fitted_\iobs}
+&& \text{(subtract)}
+\\
 &= \noise_\iobs - \erf{\fitted_\iobs}
-&& \text{(cancel } \mean_\iobs \text{)}
+&& \text{(add } 0 \text{)}
 \ea
 $$ {#eq-residual-noise-steps}
 
