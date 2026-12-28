@@ -138,6 +138,9 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   which mcs defines as an alias of "function".
   So run the CI checks locally (the previous item) before the first push of any line edit.
   When the flagged word is not the defined term, such as a verb, add `<!-- check-term-links: allow: <reason> -->` to the line rather than deleting the word.
+- **Re-running the Claude review**: a `/review` comment starts no review here, because no workflow answers one (sds#655).
+  Run the `claude-code-review.yml` workflow on `main` with the PR number (`workflow_dispatch` input `pr_number`).
+  A push to the PR's branch also starts a review.
 - **Dependencies**: Dependabot auto-updates the `latex-macros` submodule and GitHub Actions (see `.github/dependabot.yml`); don't bump those by hand unless a PR needs it.
 
 ## Pull request expectations
