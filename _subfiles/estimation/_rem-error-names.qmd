@@ -1,7 +1,7 @@
 :::{#rem-error-names}
 #### "Error" alone is ambiguous
 
-Many texts call the [noise](@pds:rem-conditional-marginal-noise) the "error", the "statistical error", or the "disturbance" [@wikipedia_errors_and_residuals]. <!-- check-term-links: allow: "error" is the word under discussion, quoted, not used in one sense -->
+Many texts call the [noise](@pds:rem-conditional-marginal-noise) the "error", the "statistical error", or the "disturbance" [@wikipedia_errors_and_residuals].
 These notes use the full names, such as [estimation error](#def-estimation-error) or [prediction error](@pds:def-prediction-error).
 
 :::
