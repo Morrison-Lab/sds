@@ -1,23 +1,35 @@
 ::: {#exm-bernoulli-mle}
 #### Maximum likelihood estimate of the proportion of low birth weights
 
-The `birthwt` [data](model-validation.qmd#def-data-set) hold births at Baystate Medical Center in Springfield, Massachusetts [@hosmer1989applied]. <!-- check-forward-crossrefs: allow: a source line naming the data, not a prerequisite -->
+The `birthwt` [data](#def-data-set) hold births at Baystate Medical Center in Springfield, Massachusetts [@hosmer1989applied]. <!-- check-forward-crossrefs: allow: a source line naming the data, not a prerequisite -->
 Model the births as [independent](@pds:def-indpt)
-[Bernoulli](@pds:def-bernoulli) variables,
-each with [probability](@pds:def-probability) $\prob$ of a weight below 2.5 kg:
+[Bernoulli](@pds:def-bernoulli) variables.
+Each birth has [probability](@pds:def-probability) $\prob$ of a weight below 2.5 kg:
 
 ```{r}
 #| label: birthwt-low-counts
 #| code-fold: show
-low_weight <- read.csv("data/birthwt.csv")$low
+births <- readr::read_csv("data/birthwt.csv", show_col_types = FALSE)
+low_weight <- births$low
 n_births <- length(low_weight)
 n_low <- sum(low_weight)
 c(births = n_births, low = n_low, proportion = n_low / n_births)
 ```
 
-By @thm-bernoulli-mle, the [maximum likelihood estimate](intro-MLEs.qmd#def-mle) is the [sample mean](exploratory-descriptive.qmd#def-sample-mean),
-$\hprob_{\text{ML}} = \outbar = `r n_low`/`r n_births` \approx `r round(n_low / n_births, 3)`$.
-@fig-bernoulli-mle shows that the [log-likelihood](intro-MLEs.qmd#def-loglik) peaks there.
+The [maximum likelihood estimate is the sample mean](#thm-bernoulli-mle):
+
+$$
+\begin{aligned}
+\eprob_{\text{ML}}
+&= \outbar && \text{(sample mean)}
+\\
+&= \frac{`r n_low`}{`r n_births`} && \text{(counts from the data)}
+\\
+&\approx `r round(n_low / n_births, 3)` && \text{(round to three places)}
+\end{aligned}
+$$ {#eq-bernoulli-mle-birthwt}
+
+@fig-bernoulli-mle shows that the [log-likelihood](#def-loglik) peaks there.
 
 {{< include sds/_subfiles/intro-MLEs/_fig-bernoulli-mle.qmd >}}
 :::

@@ -17,7 +17,7 @@ resources:
 
 {{< include sds/_subfiles/shared-config.qmd >}}
 
-## Likelihood
+## Likelihood and log-likelihood
 
 ### The likelihood
 
@@ -57,7 +57,7 @@ resources:
 
 {{< slidebreak >}}
 
-## Score
+## Score function
 
 ### Score contributions
 
