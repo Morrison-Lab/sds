@@ -23,8 +23,9 @@ $$
 \frac{\Outvar_0 - \smean{\Outvar}}{\esdpar \sqrt{17/16}} \sim \dt_{15}
 $$ {#eq-next-observation-t}
 
-@eq-next-observation-t holds because $15 \, \evarpar / \varpar$ has the [chi-square distribution](#def-chi-square-dist) $\dchisq_{15}$
-and is independent of $\smean{\Outvar}$ [@hoggtanis2015, Section 5.5].
+@eq-next-observation-t holds for two reasons:
+$15 \, \evarpar / \varpar$ has the [chi-square distribution](#def-chi-square-dist) $\dchisq_{15}$,
+and it is independent of $\smean{\Outvar}$ [@hoggtanis2015, Section 5.5].
 Both depend only on the first $16$ [observations](#def-observation),
 so the sample variance is independent of the pair $\paren{\smean{\Outvar}, \Outvar_0}$.
 The $0.975$ [quantile](@pds:def-quantile-function) of $\dt_{15}$ is `r round(qt(0.975, df = 15), 2)`,

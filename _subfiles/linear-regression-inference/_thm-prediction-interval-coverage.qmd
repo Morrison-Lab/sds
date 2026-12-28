@@ -45,8 +45,9 @@ $$
 \Stdgauss = \frac{\outvar_0 - \eoutvar_0}{\sdpar \sqrt{1 + \leverage{0}}}
 $$ {#eq-prediction-error-standardized}
 
-For Gaussian noise, $\Chisqvar = \df \, \evarpar / \varpar$ has the [chi-square distribution](#def-chi-square-dist) $\dchisq_{\df}$
-and is independent of $\evcoef$ [@wikipedia_ordinary_least_squares].
+For Gaussian noise,
+$\Chisqvar = \df \, \evarpar / \varpar$ has the [chi-square distribution](#def-chi-square-dist) $\dchisq_{\df}$,
+and it is independent of $\evcoef$ [@wikipedia_ordinary_least_squares].
 Both depend only on the training noise,
 so $\Chisqvar$, $\evcoef$, and $\noise_0$ are [mutually independent](@pds:def-indpt).
 @eq-prediction-error-split writes the error, and with it $\Stdgauss$, as a [function](@mcs:def-function) of $\evcoef$ and $\noise_0$,

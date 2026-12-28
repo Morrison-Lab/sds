@@ -28,8 +28,9 @@ mean(held_out$caught)
 The [intervals](@mcs:def-interval) contain `r sum(held_out$caught)` of the `r nrow(held_out)` cars left out, or `r round(100 * mean(held_out$caught), 1)`%,
 close to the $95\%$ of @thm-prediction-interval-coverage.
 In @fig-prediction-interval-coverage, the missed cars are not spread evenly:
-miles per gallon varies more at low horsepower than at high horsepower,
-while @thm-prediction-interval-coverage assumes the same [variance](@pds:def-variance) at every [input](@pds:def-input).
+`r sum(!held_out$caught & held_out$horsepower < median(held_out$horsepower))` of the `r sum(!held_out$caught)` have a horsepower below the held-out median.
+@thm-prediction-interval-coverage assumes the same noise [variance](@pds:def-variance) at every [input](@pds:def-input),
+and this pattern suggests that the variance is larger at low horsepower.
 
 {{< include sds/_subfiles/linear-regression-inference/_fig-prediction-interval-coverage.qmd >}}
 
