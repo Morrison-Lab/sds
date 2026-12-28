@@ -2747,7 +2747,7 @@
    "kind": "cor",
    "title": "For unbiased estimators, SE equals pRMSE",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "sds/estimation#cor-var-mse-bias",
@@ -2757,7 +2757,7 @@
    "kind": "cor",
    "title": "Standard error squared equals pMSE minus squared bias",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "sds/estimation#def-SE",
@@ -2767,7 +2767,7 @@
    "kind": "def",
    "title": "Standard error",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "sds/estimation#def-bias",
@@ -2777,7 +2777,7 @@
    "kind": "def",
    "title": "Bias",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "sds/estimation#def-biased",
@@ -2787,7 +2787,7 @@
    "kind": "def",
    "title": "Biased estimator",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "sds/estimation#def-estimand",
@@ -2837,7 +2837,7 @@
    "kind": "def",
    "title": "Mean absolute error",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "sds/estimation#def-mse",
@@ -2847,7 +2847,7 @@
    "kind": "def",
    "title": "Mean squared error",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "sds/estimation#def-rmse",
@@ -2857,7 +2857,7 @@
    "kind": "def",
    "title": "Root mean squared error",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "sds/estimation#def-sampling-distribution",
@@ -2887,7 +2887,7 @@
    "kind": "def",
    "title": "Unbiased estimator",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "sds/estimation#thm-bias-exprs",
@@ -2897,7 +2897,7 @@
    "kind": "thm",
    "title": "Bias equals expectation minus truth",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "sds/estimation#thm-bias-sq-plus-var",
@@ -2907,7 +2907,7 @@
    "kind": "thm",
    "title": "Expanded squared bias plus variance",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "sds/estimation#thm-mse-bias-variance",
@@ -2917,7 +2917,7 @@
    "kind": "thm",
    "title": "Population mean squared error equals bias squared plus variance",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "sds/estimation#thm-mse-expand",
@@ -2927,7 +2927,17 @@
    "kind": "thm",
    "title": "Expanded population mean squared error",
    "external": false,
-   "position": 11
+   "position": 12
+  },
+  {
+   "id": "sds/estimation#thm-residual-noise",
+   "site": "sds",
+   "page": "estimation",
+   "div": "thm-residual-noise",
+   "kind": "thm",
+   "title": "A residual is the noise minus the estimation error of the fitted value",
+   "external": false,
+   "position": 6
   },
   {
    "id": "sds/estimation#thm-se-error-sd",
@@ -2937,7 +2947,7 @@
    "kind": "thm",
    "title": "Standard error is the spread of the estimation error",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "sds/estimation#thm-sq-bias-expand",
@@ -2947,7 +2957,7 @@
    "kind": "thm",
    "title": "Expanded squared bias",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "sds/estimation#thm-unbiased-props",
@@ -2957,7 +2967,7 @@
    "kind": "thm",
    "title": "Properties of unbiased estimators",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "sds/estimator-properties#cor-sample-mean-consistent",
@@ -7856,6 +7866,14 @@
   [
    "sds/estimation#thm-mse-expand",
    "sds/estimation#def-mse"
+  ],
+  [
+   "sds/estimation#thm-residual-noise",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/estimation#thm-residual-noise",
+   "sds/estimation#def-estimation-error"
   ],
   [
    "sds/estimation#thm-sq-bias-expand",
