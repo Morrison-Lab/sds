@@ -1,7 +1,18 @@
 ::: {#def-hyperprior}
 #### Hyperprior
 
+<!-- wiktionary-link: allow: the term is a prior on the hyperparameters, and both are linked here -->
+
 In Bayesian inference for a [hierarchical model](#def-hierarchical-model),
-the **hyperprior** is the prior distribution
-of the [hyperparameters](#def-hyperparameter).
+the **hyperprior** is the [prior distribution](#def-prior)
+of the [hyperparameters](#def-hyperparameter) $\vphi$,
+with [density](@pds:def-pdf) $\p(\vphi)$.
+It completes the [joint density](@pds:def-joint-pdf) of the [data](#def-data-set) $\vy$,
+the group-level [parameters](#def-parameter-space) $\vparam$,
+and the hyperparameters:
+
+$$
+\p(\vy, \vparam, \vphi)
+= \p(\vy \given \vparam) \, \p(\vparam \given \vphi) \, \p(\vphi).
+$$ {#eq-hyperprior}
 :::

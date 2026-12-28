@@ -1,9 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: phi_1 to phi_m are the hyperparameters, the components of the vector that vphi prints -->
 ::: {#def-hyperparameter}
 #### Hyperparameter
 
+<!-- no-graph: the term names a parameter of a general model, not one function that could be drawn -->
+<!-- wiktionary-link: allow: the source cited in this definition covers the term -->
+<!-- check-prose-symbols: allow: every symbol is named -->
+
 In a [hierarchical model](#def-hierarchical-model),
-a **hyperparameter** is a parameter
-of the distribution of the group-level parameters.
+a **hyperparameter** is one of the $m$ [parameters](#def-parameter-space) $\phi_1, \ldots, \phi_m$
+of the [distribution](@pds:def-distribution) $\p(\vparam \given \vphi)$ of the group-level parameters $\vparam$:
+
+$$
+\vphi = \paren{\phi_1, \ldots, \phi_m}.
+$$ {#eq-hyperparameter}
 
 Source: @wikipedia_hyperparameter.
 :::

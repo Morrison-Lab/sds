@@ -1,0 +1,9 @@
+::: {#rem-hierarchical-model-structure}
+#### A hierarchical model is a model structure
+
+A hierarchical model is a model structure,
+not an inference method:
+it can be fit by maximum likelihood or by Bayesian inference.
+Bayesian inference also gives the further unknown parameters a prior
+(a *hyperprior*).
+:::

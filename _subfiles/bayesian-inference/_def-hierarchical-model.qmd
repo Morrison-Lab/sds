@@ -2,22 +2,18 @@
 #### Hierarchical model (multilevel model)
 
 A **hierarchical model**, also called a **multilevel model**,
-is a model in which the data depend on group-level parameters,
+is a model in which
+the [data](#def-data-set) $\vy$ depend on group-level [parameters](#def-parameter-space) $\vparam$,
 and the group-level parameters are themselves random,
-with a distribution that depends on further unknown parameters
+with a [distribution](@pds:def-distribution) that depends on further unknown parameters $\vphi$
 [@dobson4e, Chapter 12, p. 281].
+The data depend on $\vphi$ only through $\vparam$,
+with any other parameters of the data's distribution held fixed:
+
+$$
+\p(\vy, \vparam \given \vphi)
+= \p(\vy \given \vparam) \, \p(\vparam \given \vphi).
+$$ {#eq-hierarchical-model}
 
 Source: @wikipedia_bayesian_hierarchical_modeling.
-:::
-
-{{< slidebreak >}}
-
-::: {#rem-hierarchical-model-structure}
-#### A hierarchical model is a model structure
-
-A hierarchical model is a model structure,
-not an inference method:
-it can be fit by maximum likelihood or by Bayesian inference.
-Bayesian inference also gives the further unknown parameters a prior
-(a *hyperprior*).
 :::

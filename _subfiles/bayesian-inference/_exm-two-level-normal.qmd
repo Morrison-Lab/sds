@@ -15,8 +15,77 @@ Y_{ij} \mid \param_j &\sim \ndist{\param_j,\, \sdpar^2}
 $$
 
 The group means $\param_j$ are the group-level parameters,
-and $\mean$ and $\sdbetween$ are the [hyperparameters](#def-hyperparameter).
+and $\mean$ and $\sdbetween$ are the [hyperparameters](#def-hyperparameter),
+so $\vphi = \paren{\mean, \sdbetween}$.
 To fit this model by Bayesian inference,
 we add a [hyperprior](#def-hyperprior) for $(\mean, \sdbetween)$
 and a prior for the within-group standard deviation $\sdpar$.
+@fig-two-level-normal shows one simulated [data set](#def-data-set) from this model.
+
+<!-- check-simulated-data: allow: the figure shows how the model generates data, with the group means that real data would hide -->
+
+::: {#fig-two-level-normal}
+
+```{r}
+#| label: two-level-normal-plot
+#| code-fold: true
+#| fig-width: 7
+#| fig-height: 4
+#| fig-alt: >-
+#|   Dot plot with one row for each of eight groups. Each row has ten small
+#|   gray circles, the observations, spread around one large orange diamond,
+#|   the true group mean. The diamonds are spread around a dashed vertical
+#|   line at the overall mean of 50.
+set.seed(8)
+n_groups <- 8
+n_per_group <- 10
+group_numbers <- seq_len(n_groups)
+simulated_means <- stats::rnorm(n_groups, mean = 50, sd = 10)
+group_labels <- factor(group_numbers)
+group_means <- tibble::tibble(
+  group = group_labels,
+  value = simulated_means
+)
+observation_means <- rep(simulated_means, each = n_per_group)
+observation_labels <- rep(group_labels, each = n_per_group)
+n_observations <- n_groups * n_per_group
+simulated_outcomes <- stats::rnorm(
+  n_observations,
+  mean = observation_means,
+  sd = 5
+)
+observations <- tibble::tibble(
+  group = observation_labels,
+  value = simulated_outcomes
+)
+two_level <- dplyr::bind_rows(
+  Observation = observations,
+  `True group mean` = group_means,
+  .id = "kind"
+) |>
+  labelled::set_variable_labels(
+    value = "Outcome",
+    group = "Group",
+    kind = "Quantity"
+  )
+kind_colors <- c(Observation = "gray50", `True group mean` = "#D55E00")
+kind_shapes <- c(Observation = 1, `True group mean` = 18)
+kind_sizes <- c(Observation = 2, `True group mean` = 5)
+two_level |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = value, y = group, color = kind, shape = kind, size = kind
+  ) +
+  ggplot2::geom_vline(xintercept = 50, linetype = "dashed") +
+  ggplot2::geom_point() +
+  ggplot2::scale_color_manual(values = kind_colors) +
+  ggplot2::scale_shape_manual(values = kind_shapes) +
+  ggplot2::scale_size_manual(values = kind_sizes) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Simulated [data](#def-data-set) from a two-level [Gaussian](@pds:def-normal) model with eight groups of ten,
+$\mean = 50$ (dashed line), $\sdbetween = 10$, and $\sdpar = 5$
+:::
 :::
