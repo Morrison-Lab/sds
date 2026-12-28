@@ -23,7 +23,7 @@ The following resources cover Bayesian inference in more depth.
 
 - [MATH 457, Bayesian Statistics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165979)
   covers [prior and posterior distributions](bayesian-inference.qmd#def-posterior),
-  [conjugate priors](bayesian-inference.qmd#def-conjugate-prior),
+  [conjugate priors](#def-conjugate-prior),
   summarizing the [posterior](bayesian-inference.qmd#def-posterior) and making [predictions](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value),
   [hierarchical models](bayesian-inference.qmd#def-hierarchical-model) and [linear regression models](correlation-regression.qmd#def-linear-regression),
   and Monte Carlo methods, including [Gibbs sampling](mcmc.qmd#def-gibbs-sampler).
@@ -31,7 +31,7 @@ The following resources cover Bayesian inference in more depth.
 ### Courses with public materials
 
 - [Biostat 202C, *Bayesian Theory*](https://ucla-biostats-202c.github.io/schedule/schedule.html) at UCLA, by Andrew Holbrook,
-  has notes, slides, and code on [conjugate priors](bayesian-inference.qmd#def-conjugate-prior), variational inference,
+  has notes, slides, and code on [conjugate priors](#def-conjugate-prior), variational inference,
   and [Markov chain Monte Carlo](mcmc.qmd), including Hamiltonian Monte Carlo.
 - [Biostat 285](https://ucla-biostats-285.github.io/syllabus/syllabus.html) at UCLA, also by Andrew Holbrook,
   covers recent developments in [Markov chain Monte Carlo](mcmc.qmd), and the software Stan and NIMBLE.
@@ -45,7 +45,7 @@ The following resources cover Bayesian inference in more depth.
   lectures for the Aalto course.
 - [Bayesian statistics: a comprehensive course](https://www.youtube.com/playlist?list=PLFDbGp5YzjqXQ4oE4w9GVWdiokWB9gEpm)
   has short videos that assume little background.
-  They go from [probability](@pds:def-probability) through [Bayes' theorem](@pds:thm-bayes) to [conjugate priors](bayesian-inference.qmd#def-conjugate-prior).
+  They go from [probability](@pds:def-probability) through [Bayes' theorem](@pds:thm-bayes) to [conjugate priors](#def-conjugate-prior).
 - *Statistical Rethinking*, by Richard McElreath, has a new set of lecture videos most years, listed with his book in the ["Books" section](#sec-bayes-resources-books).
 
 ### Books {#sec-bayes-resources-books}
