@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 21:42:59 (PST)
+Last modified: 2026-12-28 07:19:24 (PST)
 
 This page introduces the Bayesian approach to statistical inference: it contrasts the frequentist and Bayesian paradigms, states Bayes’ theorem as a rule for updating beliefs about parameters, discusses how to choose a prior, and outlines hierarchical models [\[1, Ch. 12\]](#ref-dobson4e). For a video introduction, see Richard McElreath’s lecture [*Introduction to Bayesian Workflow*](https://www.youtube.com/watch?v=ztbYkBPDOgU) (Statistical Rethinking 2026, Lecture A01).
 
@@ -1522,7 +1522,11 @@ A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-da
 
 > **NOTE:**
 >
-> **Definition 22 (Hierarchical model (multilevel model))** A **hierarchical model**, also called a **multilevel model**, is a model in which the data depend on group-level parameters, and the group-level parameters are themselves random, with a distribution that depends on further unknown parameters [\[1, Ch. 12\]](#ref-dobson4e), p. 281.
+> **Definition 22 (Hierarchical model (multilevel model))** A **hierarchical model**, also called a **multilevel model**, is a model in which the [data](model-validation.llms.md#def-data-set) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ depend on group-level [parameters](#def-parameter-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, and the group-level parameters are themselves random, with a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that depends on further unknown parameters $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}}$ [\[1, Ch. 12\]](#ref-dobson4e), p. 281. The data depend on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}}$ only through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, with any other parameters of the data’s distribution held fixed:
+>
+> $$\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}})
+> = \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) \, \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}}).
+> \tag{11}$$
 >
 > Source: Wikipedia contributors [\[19\]](#ref-wikipedia_bayesian_hierarchical_modeling).
 
@@ -1532,13 +1536,24 @@ A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-da
 
 > **NOTE:**
 >
-> **Definition 23 (Hyperparameter)** In a [hierarchical model](#def-hierarchical-model), a **hyperparameter** is a parameter of the distribution of the group-level parameters.
+> **Definition 23 (Hyperparameter)**
+>
+> In a [hierarchical model](#def-hierarchical-model), a **hyperparameter** is one of the $m$ [parameters](#def-parameter-space) $\phi_1, \ldots, \phi_m$ of the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}})$ of the group-level parameters $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$:
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}}= \mathopen{}\left(\phi_1, \ldots, \phi_m\right)\mathclose{}.
+> \tag{12}$$
 >
 > Source: Wikipedia contributors [\[20\]](#ref-wikipedia_hyperparameter).
 
 > **NOTE:**
 >
-> **Definition 24 (Hyperprior)** In Bayesian inference for a [hierarchical model](#def-hierarchical-model), the **hyperprior** is the prior distribution of the [hyperparameters](#def-hyperparameter).
+> **Definition 24 (Hyperprior)**
+>
+> In Bayesian inference for a [hierarchical model](#def-hierarchical-model), the **hyperprior** is the [prior distribution](#def-prior) of the [hyperparameters](#def-hyperparameter) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}}$, with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}})$. It completes the [joint density](https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-pdf) of the [data](model-validation.llms.md#def-data-set) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, the group-level [parameters](#def-parameter-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, and the hyperparameters:
+>
+> $$\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}})
+> = \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) \, \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}}) \, \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}}).
+> \tag{13}$$
 
 > **NOTE:**
 >
@@ -1551,7 +1566,65 @@ A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-da
 > && \text{(group means given hyperparameters)}.
 > \end{aligned}$$
 >
-> The group means $\theta_j$ are the group-level parameters, and $\mu$ and $\tau$ are the [hyperparameters](#def-hyperparameter). To fit this model by Bayesian inference, we add a [hyperprior](#def-hyperprior) for $(\mu, \tau)$ and a prior for the within-group standard deviation $\sigma$.
+> The group means $\theta_j$ are the group-level parameters, and $\mu$ and $\tau$ are the [hyperparameters](#def-hyperparameter), so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}}= \mathopen{}\left(\mu, \tau\right)\mathclose{}$. To fit this model by Bayesian inference, we add a [hyperprior](#def-hyperprior) for $(\mu, \tau)$ and a prior for the within-group standard deviation $\sigma$. [Figure 7](#fig-two-level-normal) shows one simulated [data set](model-validation.llms.md#def-data-set) from this model.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > set.seed(8)
+> > n_groups <- 8
+> > n_per_group <- 10
+> > group_numbers <- seq_len(n_groups)
+> > simulated_means <- stats::rnorm(n_groups, mean = 50, sd = 10)
+> > group_labels <- factor(group_numbers)
+> > group_means <- tibble::tibble(
+> >   group = group_labels,
+> >   value = simulated_means
+> > )
+> > observation_means <- rep(simulated_means, each = n_per_group)
+> > observation_labels <- rep(group_labels, each = n_per_group)
+> > n_observations <- n_groups * n_per_group
+> > simulated_outcomes <- stats::rnorm(
+> >   n_observations,
+> >   mean = observation_means,
+> >   sd = 5
+> > )
+> > observations <- tibble::tibble(
+> >   group = observation_labels,
+> >   value = simulated_outcomes
+> > )
+> > two_level <- dplyr::bind_rows(
+> >   Observation = observations,
+> >   `True group mean` = group_means,
+> >   .id = "kind"
+> > ) |>
+> >   labelled::set_variable_labels(
+> >     value = "Outcome",
+> >     group = "Group",
+> >     kind = "Quantity"
+> >   )
+> > kind_colors <- c(Observation = "gray50", `True group mean` = "#D55E00")
+> > kind_shapes <- c(Observation = 1, `True group mean` = 18)
+> > kind_sizes <- c(Observation = 2, `True group mean` = 5)
+> > two_level |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = value, y = group, color = kind, shape = kind, size = kind
+> >   ) +
+> >   ggplot2::geom_vline(xintercept = 50, linetype = "dashed") +
+> >   ggplot2::geom_point() +
+> >   ggplot2::scale_color_manual(values = kind_colors) +
+> >   ggplot2::scale_shape_manual(values = kind_shapes) +
+> >   ggplot2::scale_size_manual(values = kind_sizes) +
+> >   ggplot2::theme_bw() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Dot plot with one row for each of eight groups. Each row has ten small gray circles, the observations, spread around one large orange diamond, the true group mean. The diamonds are spread around a dashed vertical line at the overall mean of 50.](bayesian-inference_files/figure-html/two-level-normal-plot-1.png)](bayesian-inference_files/figure-html/two-level-normal-plot-1.png "Figure 7: Simulated data from a two-level Gaussian model with eight groups of ten, \mu= 50 (dashed line), \tau= 10, and \sigma= 5")
+> >
+> > Figure 7: Simulated [data](model-validation.llms.md#def-data-set) from a two-level [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) model with eight groups of ten, $\mu= 50$ (dashed line), $\tau= 10$, and $\sigma= 5$
 
 The middle level lets the groups *borrow strength* from one another: the posterior for each $\theta_j$ is pulled toward the overall mean $\mu$, by an amount that depends on the between-group standard deviation $\tau$, which the data themselves inform [\[1, Ch. 12\]](#ref-dobson4e), p. 281. This random-effects *model structure* is the one fit by maximum likelihood in [\[1, Ch. 11\]](#ref-dobson4e) and in [an introduction to multilevel models](https://morrison-lab.github.io/rme/chapters/intro-multilevel-models.html). The Bayesian *inference method* differs only in placing a hyperprior on $\mu$ and $\tau$ and returning a full posterior for them, rather than point estimates of the variance components. For a video introduction, see Richard McElreath’s lecture [*Multilevel Models*](https://www.youtube.com/watch?v=jh3RltVrQ-Q) (Statistical Rethinking 2026, Lecture B01).
 

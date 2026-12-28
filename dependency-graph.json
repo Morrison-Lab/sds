@@ -6598,8 +6598,16 @@
    "sds/estimation#def-sampling-distribution"
   ],
   [
+   "sds/bayesian-inference#def-hierarchical-model",
+   "sds/bayesian-inference#def-parameter-space"
+  ],
+  [
    "sds/bayesian-inference#def-hyperparameter",
    "sds/bayesian-inference#def-hierarchical-model"
+  ],
+  [
+   "sds/bayesian-inference#def-hyperparameter",
+   "sds/bayesian-inference#def-parameter-space"
   ],
   [
    "sds/bayesian-inference#def-hyperprior",
@@ -6608,6 +6616,14 @@
   [
    "sds/bayesian-inference#def-hyperprior",
    "sds/bayesian-inference#def-hyperparameter"
+  ],
+  [
+   "sds/bayesian-inference#def-hyperprior",
+   "sds/bayesian-inference#def-parameter-space"
+  ],
+  [
+   "sds/bayesian-inference#def-hyperprior",
+   "sds/bayesian-inference#def-prior"
   ],
   [
    "sds/bayesian-inference#def-informative-prior",
