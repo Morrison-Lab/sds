@@ -1,8 +1,10 @@
 :::{#exr-residual-noise}
 #### The residual in terms of the noise
 
-Express the [residual](@lds:def-residual) $\resid_\iobs$ of [observation](#def-observation) $\iobs$ <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->
-in terms of its [noise](@pds:rem-conditional-marginal-noise) $\noise_\iobs$
-and the [estimation error](#def-estimation-error) $\esterr{\fitted_\iobs}{\mean_\iobs}$ of its [fitted value](@lds:def-fitted-value). <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->
+The [fitted value](@lds:def-fitted-value) of [observation](#def-observation) $\iobs$ is its [estimated](#def-estimate) mean: $\fitted_\iobs = \emean_\iobs$. <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->
+
+Express the [residual](@lds:def-residual) $\resid_\iobs$ <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->
+in terms of the [noise](@pds:rem-conditional-marginal-noise) $\noise_\iobs$
+and the [estimation error](#def-estimation-error) $\erf{\emean_\iobs}$.
 
 :::
