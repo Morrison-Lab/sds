@@ -105,6 +105,39 @@ that cover the same inference topics at a more mathematical level:
 - **STATS 305B**, [*Methods for Applied Statistics*](https://web.stanford.edu/class/stats305b/)
   (Jonathan Taylor): contingency tables, logistic regression and generalized linear models.
 
+UCLA's biostatistics department posts the materials of several graduate courses on GitHub:
+
+- [Biostat 200C, *Methods in Biostatistics C*](https://ucla-biostat-200c.github.io/2026spring/syllabus/syllabus.html)
+  (Jin Zhou, Spring 2026):
+  [logistic regression](#def-logistic-regression), [Poisson regression](#def-poisson-regression),
+  [generalized linear models](#def-glm), regression trees,
+  and mixed effects models in R.
+- [Biostat 202C, *Bayesian Theory*](https://ucla-biostats-202c.github.io/schedule/schedule.html)
+  (Andrew Holbrook):
+  notes and slides on [conjugate priors](#def-conjugate-prior), variational inference,
+  and [Markov chain Monte Carlo](mcmc.qmd).
+- [Biostat 203B, *Introduction to Data Science*](https://ucla-biostat-203b.github.io/2027winter/syllabus/syllabus.html)
+  (Hua Zhou, Winter 2027):
+  computing skills and software for large medical and public health [data sets](#def-data-set).
+- [Biostat 212A, *Statistical Learning A*](https://ucla-biostat-212a.github.io/2026winter/schedule/schedule.html)
+  (Jin Zhou, Winter 2026):
+  slides in R that follow *An Introduction to Statistical Learning* chapter by chapter.
+- [Biostat 216, *Mathematical Methods for Biostatistics*](https://ucla-biostat-216.github.io/2024fall/syllabus/syllabus.html)
+  (Hua Zhou, Fall 2024):
+  linear algebra and multivariate calculus, with applications such as optimization and clustering.
+- [Biostat 218, *Observational Health Data Science and Informatics*](https://ucla-biostat-218.github.io/syllabus/syllabus.html) <!-- check-serial-comma: allow -->
+  (Marc Suchard):
+  studies of patients that use insurance claims and electronic health records.
+- [Biostat 270, *Stochastic Processes*](https://ucla-biostats-270.github.io/syllabus/syllabus.html)
+  (Andrew Holbrook, Spring 2024):
+  simulation methods for Brownian motion and other processes that change over time.
+- [Biostat 285](https://ucla-biostats-285.github.io/syllabus/syllabus.html)
+  (Andrew Holbrook):
+  recent [Markov chain Monte Carlo](mcmc.qmd) methods for large data sets and high-dimensional models.
+- [Biostat M257, *Statistical Computing*](https://ucla-biostat-257.github.io/2026spring/syllabus/syllabus.html)
+  (Hua Zhou, Spring 2026):
+  numerical linear algebra and numerical optimization in Julia.
+
 # Origin
 
 These notes began as the statistics appendices of
