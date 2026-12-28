@@ -13,6 +13,7 @@ held_out_plot <- held_out |>
       dplyr::if_else("contains the car", "misses the car")
   ) |>
   dplyr::rename(Horsepower = horsepower, `Miles per gallon` = mpg)
+caught_colours <- c("grey40", "firebrick")
 
 held_out_plot |>
   ggplot2::ggplot() +
@@ -27,7 +28,7 @@ held_out_plot |>
     ggplot2::aes(shape = `Prediction interval`, colour = `Prediction interval`),
     size = 2
   ) +
-  ggplot2::scale_colour_manual(values = c("grey40", "firebrick")) +
+  ggplot2::scale_colour_manual(values = caught_colours) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
