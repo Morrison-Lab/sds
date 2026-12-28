@@ -1,4 +1,3 @@
-<!-- check-literal-math-letters: ignore-file: phi_1 to phi_m are the hyperparameters, the components of the vector that vphi prints -->
 ::: {#def-hyperprior}
 #### Hyperprior
 
@@ -7,9 +6,13 @@
 In Bayesian inference for a [hierarchical model](#def-hierarchical-model),
 the **hyperprior** is the [prior distribution](#def-prior)
 of the [hyperparameters](#def-hyperparameter) $\vphi$,
-with [density](@pds:def-pdf) $\p(\vphi)$:
+with [density](@pds:def-pdf) $\p(\vphi)$.
+It completes the [joint density](@pds:def-joint-pdf) of the [data](#def-data-set) $\vy$,
+the group-level [parameters](#def-parameter-space) $\vparam$,
+and the hyperparameters:
 
 $$
-\vphi \sim \p(\vphi).
+\p(\vy, \vparam, \vphi)
+= \p(\vy \given \vparam) \, \p(\vparam \given \vphi) \, \p(\vphi).
 $$ {#eq-hyperprior}
 :::

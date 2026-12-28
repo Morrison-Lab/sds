@@ -41,15 +41,23 @@ n_groups <- 8
 n_per_group <- 10
 group_numbers <- seq_len(n_groups)
 simulated_means <- stats::rnorm(n_groups, mean = 50, sd = 10)
+group_labels <- factor(group_numbers)
 group_means <- tibble::tibble(
-  group = factor(group_numbers),
+  group = group_labels,
   value = simulated_means
 )
-observations <- group_means |>
-  dplyr::reframe(
-    value = stats::rnorm(n_per_group, mean = value, sd = 5),
-    .by = group
-  )
+observation_means <- rep(simulated_means, each = n_per_group)
+observation_labels <- rep(group_labels, each = n_per_group)
+n_observations <- n_groups * n_per_group
+simulated_outcomes <- stats::rnorm(
+  n_observations,
+  mean = observation_means,
+  sd = 5
+)
+observations <- tibble::tibble(
+  group = observation_labels,
+  value = simulated_outcomes
+)
 two_level <- dplyr::bind_rows(
   Observation = observations,
   `True group mean` = group_means,
