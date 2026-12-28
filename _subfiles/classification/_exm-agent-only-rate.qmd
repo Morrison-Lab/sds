@@ -10,7 +10,7 @@ By @exm-overall-agreement, $\Prf{\posclass \cap D} = 0.0693$.
 By @exm-npv, $\Prf{\negclass} = 0.9214$.
 [A negative classification is the complement of a positive one](#thm-negative-classification-complement).
 The [complement rule](@pds:cor-p-neg0) then gives $\Prf{\posclass} = 1 - 0.9214$.
-That is $0.0786$.
+The difference is $0.0786$.
 The [law of total probability](@pds:thm-total-prob) gives $\Prf{\posclass} = \Prf{\posclass \cap D} + \Prf{\posclass \cap \neg D}$.
 Then the [agent-only rate](#def-agent-only-rate) is:
 

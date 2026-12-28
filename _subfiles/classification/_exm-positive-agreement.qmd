@@ -10,7 +10,7 @@ By @exm-overall-agreement, $\Prf{\posclass \cap D} = 0.0693$.
 By @exm-npv, $\Prf{\negclass} = 0.9214$.
 [A negative classification is the complement of a positive one](#thm-negative-classification-complement).
 The [complement rule](@pds:cor-p-neg0) then gives $\Prf{\posclass} = 1 - 0.9214$.
-That is $0.0786$.
+The difference is $0.0786$.
 By @exm-prevalence, $\Prf{D} = 0.07$.
 Then the [positive agreement](#def-positive-agreement) is:
 

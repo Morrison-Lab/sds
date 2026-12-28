@@ -3,6 +3,7 @@
 #### Estimated agent-only rate
 
 <!-- wiktionary-link: allow: a term of the agreement literature, with the source cited or the parts linked in this definition -->
+<!-- no-figure: the definition is one ratio of cell counts, and the agreement table shows the cells -->
 
 The **estimated agent-only rate** of an [agreement table](#def-agreement-table)
 is the [sample proportion](#def-sample-proportion) of [observations](#def-observation)
