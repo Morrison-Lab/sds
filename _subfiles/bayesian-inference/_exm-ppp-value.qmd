@@ -41,13 +41,15 @@ ppp_verdict <- function(p) {
 ```
 
 R and Python draw different random numbers,
-so their p-values differ a little;
-the text uses the R results.
+so their [p-values](#def-ppp-value) differ a little.
+The text uses the R results.
 For the simulated data, $p_B$ is `r round(ppp_values[["simulated"]], 3)`,
 `r ppp_verdict(ppp_values[["simulated"]])`.
 For the real data, $p_B$ is `r round(ppp_values[["real (birthwt)"]], 3)`,
 `r ppp_verdict(ppp_values[["real (birthwt)"]])`.
-The next step would be a model that lets the smoking probability depend on race,
-such as the [Bayesian logistic regression](bayesian-examples.qmd#exm-bayes-logistic)
-fitted on the companion page.
+The next step would be a model that lets the smoking [probability](@pds:def-probability) depend on race.
+The example [Logistic regression fitted by Bayesian inference](#exm-bayes-logistic) fits a model of that kind to simulated data. <!-- check-forward-crossrefs: allow: names the next step, which this example does not use -->
+
+<!-- no-figure: the example reports one proportion for each data set -->
+
 :::
