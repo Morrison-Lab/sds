@@ -3,12 +3,12 @@
 
 Three students from the school in @exm-estimation-error, whose [population mean](@pds:def-expectation) height is $\mean = 172$ cm,
 are $170$, $176$, and $179$ cm tall.
-The [fitted value](@lds:def-fitted-value) of each height is the [sample mean](#def-sample-mean) of the three heights, $175$ cm,
+The [fitted value](@lds:def-fitted-value) of each height is the [sample mean](#def-sample-mean) of the three heights, $175$ cm, <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->
 so each fitted value has the same [estimation error](#def-estimation-error), $175 - 172 = 3$ cm.
 
 {{< include /sds/_subfiles/estimation/_tbl-residual-noise.qmd >}}
 
-For each height in @tbl-residual-noise, the [residual](@lds:def-residual) equals the [noise](@pds:rem-conditional-marginal-noise) minus the estimation error,
+For each height in @tbl-residual-noise, the [residual](@lds:def-residual) equals the [noise](@pds:rem-conditional-marginal-noise) minus the estimation error, <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->
 as @thm-residual-noise says.
 The residuals add up to $0$,
 but the noise terms add up to $9$.
