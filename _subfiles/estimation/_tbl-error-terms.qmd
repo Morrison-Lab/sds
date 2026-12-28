@@ -3,7 +3,7 @@
 | Name | Value | Reference | Definition | Can we compute it? |
 |:-----|:------|:----------|:--------|:-------------------|
 | [Noise](@pds:rem-conditional-marginal-noise) | [outcome](@pds:def-outcome) $\outvar_\iobs$ | its [expected value](@pds:def-expectation) $\mean_\iobs$ | $\noise_\iobs = \outvar_\iobs - \mean_\iobs$ | No: $\mean_\iobs$ is unknown |
-| [Estimation error](#def-estimation-error) | [fitted value](@lds:def-fitted-value) $\fitted_\iobs$ | expected value $\mean_\iobs$ | $\erf{\fitted_\iobs} = \fitted_\iobs - \mean_\iobs$ | No: $\mean_\iobs$ is unknown <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> |
+| [Estimation error](#def-estimation-error) | [fitted value](@lds:def-fitted-value) $\fitted_\iobs$ | expected value $\mean_\iobs$ | $\esterr{\fitted_\iobs}{\mean_\iobs} = \fitted_\iobs - \mean_\iobs$ | No: $\mean_\iobs$ is unknown <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> |
 | [Residual](@lds:def-residual) | outcome $\outvar_\iobs$ | fitted value $\fitted_\iobs$ | $\resid_\iobs = \outvar_\iobs - \fitted_\iobs$ | Yes <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> |
 | [Prediction error](@pds:def-prediction-error) | [prediction](@pds:def-prediction) $\fitted_\iobs$ | outcome $\outvar_\iobs$ | $\fitted_\iobs - \outvar_\iobs$ | Yes, once the outcome is observed |
 

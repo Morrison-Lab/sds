@@ -1,7 +1,7 @@
 :::{#sol-residual-noise}
 
 Solving the definitions of the [noise](@pds:rem-conditional-marginal-noise) and of the [estimation error](#def-estimation-error) for their first terms gives
-$\outvar_\iobs = \mean_\iobs + \noise_\iobs$ and $\fitted_\iobs = \mean_\iobs + \erf{\fitted_\iobs}$.
+$\outvar_\iobs = \mean_\iobs + \noise_\iobs$ and $\fitted_\iobs = \mean_\iobs + \esterr{\fitted_\iobs}{\mean_\iobs}$.
 Substitute both into the [residual](@lds:def-residual) $\resid_\iobs = \outvar_\iobs - \fitted_\iobs$: <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->
 
 $$
@@ -10,19 +10,22 @@ $$
 &= \outvar_\iobs - \fitted_\iobs
 && \text{(definition of the residual)}
 \\
-&= \paren{\mean_\iobs + \noise_\iobs} - \paren{\mean_\iobs + \erf{\fitted_\iobs}}
+&= \paren{\mean_\iobs + \noise_\iobs} - \paren{\mean_\iobs + \esterr{\fitted_\iobs}{\mean_\iobs}}
 && \text{(substitute both)}
 \\
-&= \mean_\iobs + \noise_\iobs - \mean_\iobs - \erf{\fitted_\iobs}
+&= \mean_\iobs + \noise_\iobs - \mean_\iobs - \esterr{\fitted_\iobs}{\mean_\iobs}
 && \text{(distribute the minus sign)}
 \\
-&= \paren{\mean_\iobs - \mean_\iobs} + \noise_\iobs - \erf{\fitted_\iobs}
-&& \text{(regroup)}
+&= \mean_\iobs - \mean_\iobs + \noise_\iobs - \esterr{\fitted_\iobs}{\mean_\iobs}
+&& \text{(reorder)}
 \\
-&= 0 + \noise_\iobs - \erf{\fitted_\iobs}
+&= \paren{\mean_\iobs - \mean_\iobs} + \noise_\iobs - \esterr{\fitted_\iobs}{\mean_\iobs}
+&& \text{(group)}
+\\
+&= 0 + \noise_\iobs - \esterr{\fitted_\iobs}{\mean_\iobs}
 && \text{(subtract)}
 \\
-&= \noise_\iobs - \erf{\fitted_\iobs}
+&= \noise_\iobs - \esterr{\fitted_\iobs}{\mean_\iobs}
 && \text{(add } 0 \text{)}
 \ea
 $$ {#eq-residual-noise-steps}

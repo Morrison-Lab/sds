@@ -40,6 +40,7 @@ height_deviations |>
   ggplot2::facet_wrap(ggplot2::vars(deviation))
 ```
 
-The [noise](@pds:rem-conditional-marginal-noise) (left) and [residuals](@lds:def-residual) (right) of three heights, as dashed segments from the reference value, the solid vertical line <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->
+The [noise](@pds:rem-conditional-marginal-noise) (left) and [residuals](@lds:def-residual) (right) of three heights are the dashed segments. <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->
+Each segment starts at the reference value, the solid vertical line.
 
 :::

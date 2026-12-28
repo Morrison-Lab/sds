@@ -3,6 +3,6 @@
 
 Express the [residual](@lds:def-residual) $\resid_\iobs$ of [observation](#def-observation) $\iobs$ <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->
 in terms of its [noise](@pds:rem-conditional-marginal-noise) $\noise_\iobs$
-and the [estimation error](#def-estimation-error) $\erf{\fitted_\iobs}$ of its [fitted value](@lds:def-fitted-value). <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->
+and the [estimation error](#def-estimation-error) $\esterr{\fitted_\iobs}{\mean_\iobs}$ of its [fitted value](@lds:def-fitted-value). <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->
 
 :::
