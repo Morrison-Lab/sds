@@ -2935,7 +2935,7 @@
    "page": "estimation",
    "div": "thm-residual-noise",
    "kind": "thm",
-   "title": "A residual is the noise minus the estimation error of the fitted value",
+   "title": "A residual is the noise minus the estimation error of the estimated mean",
    "external": false,
    "position": 6
   },
