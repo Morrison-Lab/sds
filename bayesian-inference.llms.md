@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 19:12:24 (PST)
+Last modified: 2026-12-27 20:12:50 (PST)
 
 This page introduces the Bayesian approach to statistical inference: it contrasts the frequentist and Bayesian paradigms, states Bayes’ theorem as a rule for updating beliefs about parameters, discusses how to choose a prior, and outlines hierarchical models [\[1, Ch. 12\]](#ref-dobson4e). For a video introduction, see Richard McElreath’s lecture [*Introduction to Bayesian Workflow*](https://www.youtube.com/watch?v=ztbYkBPDOgU) (Statistical Rethinking 2026, Lecture A01).
 
@@ -1050,7 +1050,7 @@ A flat prior is a common choice of noninformative prior, but “noninformative p
 
 # 4 Predictive checks
 
-A Bayesian model makes predictions about data, both before and after the data are seen. Comparing those predictions with the data we actually have is a way to check the model. A check made before the data are used tests the prior; a check made after the data are used tests the whole model [\[16, Sec. 6.3\]](#ref-gelman2013bda), p. 143, [\[17, Sec. 4.3.2\]](#ref-statrethink2e), pp. 82-83. For a related video lecture, see Richard McElreath’s [*Geocentric Models*](https://www.youtube.com/watch?v=JX_UyidsQNg) (Statistical Rethinking 2026, Lecture A03).
+A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-data-set) together make [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) about data, both before and after the data are seen. Comparing those predictions with the data we actually have is a way to check the model. A check made before the data are used tests the prior. A check made after the data are used tests the whole model [\[16, Sec. 6.3\]](#ref-gelman2013bda), p. 143, [\[17, Sec. 4.3.2\]](#ref-statrethink2e), pp. 82-83. For a related video lecture, see Richard McElreath’s [*Geocentric Models*](https://www.youtube.com/watch?v=JX_UyidsQNg) (Statistical Rethinking 2026, Lecture A03).
 
 > **NOTE:**
 >
@@ -1512,7 +1512,7 @@ A Bayesian model makes predictions about data, both before and after the data ar
 > #> {'simulated': np.float64(0.3545), 'real (birthwt)': np.float64(0.00125)}
 > ```
 >
-> R and Python draw different random numbers, so their p-values differ a little; the text uses the R results. For the simulated data, $p_B$ is 0.367, so the model passes this check. For the real data, $p_B$ is 0.002, so the model fails it. The next step would be a model that lets the smoking probability depend on race, such as the [Bayesian logistic regression](bayesian-examples.llms.md#exm-bayes-logistic) fitted on the companion page.
+> R and Python draw different random numbers, so their [p-values](#def-ppp-value) differ a little. The text uses the R results. For the simulated data, $p_B$ is 0.367, so the model passes this check. For the real data, $p_B$ is 0.002, so the model fails it. The next step would be a model that lets the smoking [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) depend on race. The example [Logistic regression fitted by Bayesian inference](bayesian-examples.llms.md#exm-bayes-logistic) fits a model of that kind to simulated data.
 
 > **NOTE:**
 >
