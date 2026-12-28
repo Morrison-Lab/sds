@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 11:50:40 (PST)
+Last modified: 2026-12-28 13:38:53 (PST)
 
 These notes collect the statistics that data science courses assume.
 
@@ -54,6 +54,18 @@ Stanford’s statistics department posts the materials of several courses that c
 - **STATS 300A**, [*Theory of Statistics*](https://web.stanford.edu/class/stats300a/) (Andrea Montanari, Autumn 2018; see also [Lester Mackey’s 2015 scribed notes](https://web.stanford.edu/~lmackey/stats300a/)): finite-sample optimality, exponential families, and testing theory.
 - **STATS 300B**, [*Theory of Statistics II*](https://web.stanford.edu/class/stats300b/lectures.html) (John Duchi, Winter 2021): slides on asymptotic statistics and concentration.
 - **STATS 305B**, [*Methods for Applied Statistics*](https://web.stanford.edu/class/stats305b/) (Jonathan Taylor): contingency tables, logistic regression and generalized linear models.
+
+UCLA’s biostatistics department posts the materials of several graduate courses on GitHub:
+
+- [Biostat 200C, *Methods in Biostatistics C*](https://ucla-biostat-200c.github.io/2026spring/syllabus/syllabus.html) (Jin Zhou, Spring 2026): [logistic regression](logistic-inference.llms.md#def-logistic-regression), [Poisson regression](poisson-regression.llms.md#def-poisson-regression), [generalized linear models](exponential-families.llms.md#def-glm), regression trees, and mixed effects models in R.
+- [Biostat 202C, *Bayesian Theory*](https://ucla-biostats-202c.github.io/schedule/schedule.html) (Andrew Holbrook): notes and slides on [conjugate priors](bayesian-inference.llms.md#def-conjugate-prior), variational inference, and [Markov chain Monte Carlo](mcmc.llms.md).
+- [Biostat 203B, *Introduction to Data Science*](https://ucla-biostat-203b.github.io/2027winter/syllabus/syllabus.html) (Hua Zhou, Winter 2027): computing skills and software for large medical and public health [data sets](model-validation.llms.md#def-data-set).
+- [Biostat 212A, *Statistical Learning A*](https://ucla-biostat-212a.github.io/2026winter/schedule/schedule.html) (Jin Zhou, Winter 2026): slides in R that follow *An Introduction to Statistical Learning* chapter by chapter.
+- [Biostat 216, *Mathematical Methods for Biostatistics*](https://ucla-biostat-216.github.io/2024fall/syllabus/syllabus.html) (Hua Zhou, Fall 2024): linear algebra and multivariate calculus, with applications such as optimization and clustering.
+- [Biostat 218, *Observational Health Data Science and Informatics*](https://ucla-biostat-218.github.io/syllabus/syllabus.html) (Marc Suchard): studies of patients that use insurance claims and electronic health records.
+- [Biostat 270, *Stochastic Processes*](https://ucla-biostats-270.github.io/syllabus/syllabus.html) (Andrew Holbrook, Spring 2024): simulation methods for Brownian motion and other processes that change over time.
+- [Biostat 285](https://ucla-biostats-285.github.io/syllabus/syllabus.html) (Andrew Holbrook): recent [Markov chain Monte Carlo](mcmc.llms.md) methods for large data sets and high-dimensional models.
+- [Biostat M257, *Statistical Computing*](https://ucla-biostat-257.github.io/2026spring/syllabus/syllabus.html) (Hua Zhou, Spring 2026): numerical linear algebra and numerical optimization in Julia.
 
 # 2 Origin
 
