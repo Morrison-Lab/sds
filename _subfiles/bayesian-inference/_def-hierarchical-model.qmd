@@ -3,7 +3,7 @@
 #### Hierarchical model (multilevel model)
 
 A **hierarchical model**, also called a **multilevel model**,
-is a model in which the [data](model-validation.qmd#def-data-set) $\vy$ depend on group-level [parameters](#def-parameter-space) $\vparam$,
+is a model in which the [data](#def-data-set) $\vy$ depend on group-level [parameters](#def-parameter-space) $\vparam$,
 and the group-level parameters are themselves random,
 with a [distribution](@pds:def-distribution) that depends on further unknown parameters $\vphi$
 [@dobson4e, Chapter 12, p. 281].

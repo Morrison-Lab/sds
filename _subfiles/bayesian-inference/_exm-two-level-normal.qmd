@@ -20,7 +20,7 @@ so $\vphi = \paren{\mean, \sdbetween}$.
 To fit this model by Bayesian inference,
 we add a [hyperprior](#def-hyperprior) for $(\mean, \sdbetween)$
 and a prior for the within-group standard deviation $\sdpar$.
-@fig-two-level-normal shows one simulated [data set](model-validation.qmd#def-data-set) from this model.
+@fig-two-level-normal shows one simulated [data set](#def-data-set) from this model.
 
 <!-- check-simulated-data: allow: the figure shows how the model generates data, with the group means that real data would hide -->
 
@@ -34,8 +34,8 @@ and a prior for the within-group standard deviation $\sdpar$.
 #| fig-alt: >-
 #|   Dot plot with one row for each of eight groups. Each row has ten small
 #|   gray circles, the observations, spread around one large orange diamond,
-#|   the true group mean. The diamonds are spread around a dashed vertical line at
-#|   the overall mean of 50.
+#|   the true group mean. The diamonds are spread around a dashed vertical
+#|   line at the overall mean of 50.
 set.seed(8)
 n_groups <- 8
 n_per_group <- 10
@@ -77,7 +77,7 @@ two_level |>
   ggplot2::theme(legend.position = "bottom")
 ```
 
-Simulated [data](model-validation.qmd#def-data-set) from a two-level [Gaussian](@pds:def-normal) model with eight groups of ten,
+Simulated [data](#def-data-set) from a two-level [Gaussian](@pds:def-normal) model with eight groups of ten,
 $\mean = 50$ (dashed line), $\sdbetween = 10$, and $\sdpar = 5$
 :::
 :::
