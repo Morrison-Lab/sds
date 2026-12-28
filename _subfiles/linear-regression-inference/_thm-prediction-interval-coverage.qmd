@@ -48,7 +48,7 @@ $$ {#eq-prediction-error-standardized}
 For Gaussian noise, $\Chisqvar = \df \, \evarpar / \varpar$ has the [chi-square distribution](#def-chi-square-dist) $\dchisq_{\df}$
 and is independent of $\evcoef$ [@wikipedia_ordinary_least_squares].
 Both depend only on the training noise,
-so $\Chisqvar$, $\evcoef$, and $\noise_0$ are mutually independent.
+so $\Chisqvar$, $\evcoef$, and $\noise_0$ are [mutually independent](https://morrison-lab.github.io/pds/independence.html#def-indpt).
 @eq-prediction-error-split writes the error, and with it $\Stdgauss$, as a [function](@mcs:def-function) of $\evcoef$ and $\noise_0$,
 so $\Stdgauss$ is independent of $\Chisqvar$.
 Then [the t-ratio theorem](#thm-t-ratio) gives a [ratio](@mds:def-ratio) with the $\dt_{\df}$ [distribution](@pds:def-distribution):
