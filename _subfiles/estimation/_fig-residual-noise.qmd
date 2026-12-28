@@ -1,0 +1,46 @@
+::: {#fig-residual-noise}
+
+```{r}
+#| label: residual-noise
+#| code-fold: true
+#| fig-alt: >-
+#|   Two panels show the heights of three students, 170, 176 and 179 cm, as
+#|   points. In the left panel, segments run from a vertical line at the
+#|   population mean, 172, to the points. In the right panel, segments run
+#|   from a vertical line at the sample mean, 175, to the same points.
+#| fig-height: 3
+heights <- tibble::tribble(
+  ~student, ~height,
+  "A", 170,
+  "B", 176,
+  "C", 179
+)
+references <- tibble::tribble(
+  ~deviation, ~reference,
+  "Noise: from the population mean", 172,
+  "Residual: from the sample mean", 175
+)
+height_deviations <- heights |>
+  dplyr::cross_join(references) |>
+  labelled::set_variable_labels(
+    student = "Student",
+    height = "Height (cm)"
+  )
+
+height_deviations |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = height, y = student) +
+  ggplot2::geom_vline(ggplot2::aes(xintercept = reference)) +
+  ggplot2::geom_segment(
+    ggplot2::aes(xend = reference, yend = student),
+    color = "firebrick",
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::facet_wrap(ggplot2::vars(deviation))
+```
+
+The [noise](@pds:rem-conditional-marginal-noise) (left) and [residuals](@lds:def-residual) (right) of three heights are the dashed segments. <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->
+Each segment starts at the reference value, the solid vertical line.
+
+:::

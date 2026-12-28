@@ -132,6 +132,34 @@ format:
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/estimation/_prose-error-terms.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/estimation/_tbl-error-terms.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/estimation/_exr-residual-noise.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/estimation/_sol-residual-noise.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/estimation/_thm-residual-noise.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/estimation/_exm-residual-noise.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/estimation/_rem-error-names.qmd >}}
+
+{{< slidebreak >}}
+
 ## Bias
 
 <!-- No slidebreak here: the heading shares its slide with the def-bias div. -->
