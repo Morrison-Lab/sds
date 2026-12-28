@@ -36,7 +36,7 @@ $$ {#eq-prediction-error-split}
 @thm-coef-covariance gives $\evcoef - \vcoef$ the [mean](@pds:def-expectation) $\mathbf{0}$,
 so the error has mean $0$.
 @thm-prediction-error-variance gives its [variance](@pds:def-variance), $\varpar \paren{1 + \leverage{0}}$.
-The error is a [linear combination](@lads:def-linear-combination) of the [training](model-validation.qmd#def-fitting-procedure) [noise](model-validation.qmd#def-noise) terms and $\noise_0$, <!-- check-forward-crossrefs: allow: the theorem links the same two definitions -->
+The error is a [linear combination](@lads:def-linear-combination) of the [training](#def-fitting-procedure) [noise](#def-noise) terms and $\noise_0$, <!-- check-forward-crossrefs: allow: the theorem links the same two definitions -->
 which are [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal),
 so it is Gaussian.
 Dividing the error by its [standard deviation](@pds:def-sd) gives a [standard Gaussian](@pds:def-std-normal) [random variable](@pds:def-random-variable):
@@ -45,13 +45,13 @@ $$
 \Stdgauss = \frac{\outvar_0 - \eoutvar_0}{\sdpar \sqrt{1 + \leverage{0}}}
 $$ {#eq-prediction-error-standardized}
 
-For Gaussian noise, $\Chisqvar = \df \, \evarpar / \varpar$ has the [chi-square distribution](inference.qmd#def-chi-square-dist) $\dchisq_{\df}$
+For Gaussian noise, $\Chisqvar = \df \, \evarpar / \varpar$ has the [chi-square distribution](#def-chi-square-dist) $\dchisq_{\df}$
 and is independent of $\evcoef$ [@wikipedia_ordinary_least_squares].
 Both depend only on the training noise,
 so $\Chisqvar$, $\evcoef$, and $\noise_0$ are mutually independent.
 @eq-prediction-error-split writes the error, and with it $\Stdgauss$, as a [function](@mcs:def-function) of $\evcoef$ and $\noise_0$,
 so $\Stdgauss$ is independent of $\Chisqvar$.
-Then [the t-ratio theorem](inference.qmd#thm-t-ratio) gives a [ratio](@mds:def-ratio) with the $\dt_{\df}$ [distribution](@pds:def-distribution):
+Then [the t-ratio theorem](#thm-t-ratio) gives a [ratio](@mds:def-ratio) with the $\dt_{\df}$ [distribution](@pds:def-distribution):
 
 $$
 \ba
@@ -73,10 +73,8 @@ $$
 0.95
 &= \Pf{\abs{\frac{\outvar_0 - \eoutvar_0}{\esdpar \sqrt{1 + \leverage{0}}}} \le \Qf{0.975}}
 && \text{(symmetry)} \\
-&= \Pf{\abs{\outvar_0 - \eoutvar_0} \le \Qf{0.975} \, \esdpar \sqrt{1 + \leverage{0}}}
-&& \text{(multiply)} \\
 &= \Pf{\outvar_0 \in I_{\text{pred}}}
-&& \text{(definition of the interval)}
+&& \text{(multiply by the denominator)}
 \ea
 $$ {#eq-prediction-interval-coverage-steps}
 
