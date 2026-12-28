@@ -1,16 +1,15 @@
-<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) -->
 ::: {#sol-mantel-haenszel-weights}
 
 First, each term of the [numerator](@mds:def-quotient):
 
 $$
 \begin{aligned}
-\frac{a_k d_k}{n_k}
-&= \frac{b_k c_k}{n_k} \cdot \frac{a_k d_k}{b_k c_k}
-&& \text{(multiply and divide by } b_k c_k > 0 \text{)}
-\\ &= w_k \cdot \frac{a_k d_k}{b_k c_k}
-&& \text{(definition of } w_k \text{)}
-\\ &= w_k \, \est{\ror}_k
+\frac{\cellaof{\groupidx} \celldof{\groupidx}}{\groupsize{\groupidx}}
+&= \frac{\cellbof{\groupidx} \cellcof{\groupidx}}{\groupsize{\groupidx}} \cdot \frac{\cellaof{\groupidx} \celldof{\groupidx}}{\cellbof{\groupidx} \cellcof{\groupidx}}
+&& \text{(multiply and divide by } \cellbof{\groupidx} \cellcof{\groupidx} > 0 \text{)}
+\\ &= \mhweight{\groupidx} \cdot \frac{\cellaof{\groupidx} \celldof{\groupidx}}{\cellbof{\groupidx} \cellcof{\groupidx}}
+&& \text{(definition of } \mhweight{\groupidx} \text{)}
+\\ &= \mhweight{\groupidx} \, \erorof{\groupidx}
 && \text{(stratum-specific odds ratio)}
 \end{aligned}
 $$ {#eq-mantel-haenszel-term}
@@ -19,13 +18,13 @@ Then the [estimate](#def-estimate):
 
 $$
 \begin{aligned}
-\est{\ror}_{\text{MH}}
-&= \frac{\sumto{k}{K} a_k d_k / n_k}{\sumto{k}{K} b_k c_k / n_k}
+\emhor
+&= \frac{\sumto{\groupidx}{\ngroups} \cellaof{\groupidx} \celldof{\groupidx} / \groupsize{\groupidx}}{\sumto{\groupidx}{\ngroups} \cellbof{\groupidx} \cellcof{\groupidx} / \groupsize{\groupidx}}
 && \text{(Mantel-Haenszel odds ratio)}
-\\ &= \frac{\sumto{k}{K} w_k \, \est{\ror}_k}{\sumto{k}{K} b_k c_k / n_k}
+\\ &= \frac{\sumto{\groupidx}{\ngroups} \mhweight{\groupidx} \, \erorof{\groupidx}}{\sumto{\groupidx}{\ngroups} \cellbof{\groupidx} \cellcof{\groupidx} / \groupsize{\groupidx}}
 && \text{(each term of the numerator)}
-\\ &= \frac{\sumto{k}{K} w_k \, \est{\ror}_k}{\sumto{k}{K} w_k}
-&& \text{(definition of } w_k \text{)}
+\\ &= \frac{\sumto{\groupidx}{\ngroups} \mhweight{\groupidx} \, \erorof{\groupidx}}{\sumto{\groupidx}{\ngroups} \mhweight{\groupidx}}
+&& \text{(definition of } \mhweight{\groupidx} \text{)}
 \end{aligned}
 $$ {#eq-mantel-haenszel-weights-derivation}
 

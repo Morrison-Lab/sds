@@ -1,26 +1,25 @@
-<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) -->
 ::: {#def-stratum-odds-ratio}
 #### Stratum-specific odds ratio
 
 <!-- wiktionary-link: no-entry: stratum-specific -->
 
-Let a [sample](#def-sample) have $K$ [strata](#def-stratum), numbered $k = 1, \ldots, K$.
-In stratum $k$, let the [contingency table](#def-contingency-table)
+Let a [sample](#def-sample) have $\ngroups$ [strata](#def-stratum), numbered $\groupidx = 1, \ldots, \ngroups$.
+In stratum $\groupidx$, let the [contingency table](#def-contingency-table)
 of a [binary](#def-binary-var) exposure and a binary [outcome](@pds:def-outcome)
-have cells $a_k$, $b_k$, $c_k$, and $d_k$,
-which add up to $n_k$:
+have cells $\cellaof{\groupidx}$, $\cellbof{\groupidx}$, $\cellcof{\groupidx}$, and $\celldof{\groupidx}$,
+which add up to $\groupsize{\groupidx}$:
 
 <!-- check-table-captions: allow: the layout of the cells, part of the definition -->
 |                    | Outcome = 1 | Outcome = 0 | [Sum](@mds:def-summation) |
 |--------------------|:-----------:|:-----------:|:-------------:|
-| Exposure = 1       | $a_k$       | $b_k$       | $a_k + b_k$   |
-| Exposure = 0       | $c_k$       | $d_k$       | $c_k + d_k$   |
-| Sum                | $a_k + c_k$ | $b_k + d_k$ | $n_k$         |
+| Exposure = 1       | $\cellaof{\groupidx}$       | $\cellbof{\groupidx}$       | $\cellaof{\groupidx} + \cellbof{\groupidx}$   |
+| Exposure = 0       | $\cellcof{\groupidx}$       | $\celldof{\groupidx}$       | $\cellcof{\groupidx} + \celldof{\groupidx}$   |
+| Sum                | $\cellaof{\groupidx} + \cellcof{\groupidx}$ | $\cellbof{\groupidx} + \celldof{\groupidx}$ | $\groupsize{\groupidx}$         |
 
-The [estimated](#def-estimate) **stratum-specific odds ratio** is the [odds ratio](#def-odds-ratio) within stratum $k$
+The [estimated](#def-estimate) **stratum-specific odds ratio** is the [odds ratio](#def-odds-ratio) within stratum $\groupidx$
 [@wikipedia_odds_ratio],
-for a stratum with $b_k c_k > 0$:
+for a stratum with $\cellbof{\groupidx} \cellcof{\groupidx} > 0$:
 
-$$\est{\ror}_k \eqdef \frac{a_k d_k}{b_k c_k}.$$ {#eq-stratum-odds-ratio}
+$$\erorof{\groupidx} \eqdef \frac{\cellaof{\groupidx} \celldof{\groupidx}}{\cellbof{\groupidx} \cellcof{\groupidx}}.$$ {#eq-stratum-odds-ratio}
 
 :::

@@ -1,8 +1,7 @@
-<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) -->
 ::: {#exm-mantel-haenszel-weights}
 #### The weights of the age groups in Whickham
 
-In the six age groups with $b_k c_k > 0$,
+In the six age groups with $\cellbof{\groupidx} \cellcof{\groupidx} > 0$,
 @prp-mantel-haenszel-weights gives the same [estimate](#def-estimate) as @exm-mantel-haenszel-odds-ratio:
 
 ```{r}

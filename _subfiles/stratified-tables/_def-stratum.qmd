@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) -->
+<!-- check-literal-math-letters: ignore-file: z is the chosen variable and S a set of observations; the macros file has no macro for either -->
 ::: {#def-stratum}
 #### Stratum
 
@@ -7,10 +7,10 @@
 
 A **stratum** (plural **strata**) is the group of [observations](#def-observation) in a [sample](#def-sample)
 that share one value of a chosen variable [@wikipedia_cmh].
-If observation $i$ has value $z_i$ of that variable, the stratum of value $z$ is
+If observation $\iobs$ has value $z_{\iobs}$ of that variable, the stratum of value $z$ is
 
 $$
-S_z \eqdef \setbuild{i}{z_i = z}.
+S_z \eqdef \setbuild{\iobs}{z_{\iobs} = z}.
 $$ {#eq-stratum}
 
 :::

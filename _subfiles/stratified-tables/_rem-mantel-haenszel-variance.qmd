@@ -1,9 +1,8 @@
-<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) -->
 ::: {#rem-mantel-haenszel-variance}
 #### The hypergeometric mean and variance
 
-Hold the four margins of the table of [stratum](#def-stratum) $k$ fixed.
+Hold the four margins of the table of [stratum](#def-stratum) $\groupidx$ fixed.
 If exposure and [outcome](@pds:def-outcome) are [independent](@pds:def-indpt), its top-left cell then has the hypergeometric [distribution](@pds:def-distribution)
 of [Fisher's exact test](#def-fishers-exact),
-and $E_k$ and $V_k$ are the mean and the [variance](@pds:def-variance) of that distribution.
+and $\mhexpect{\groupidx}$ and $\mhvar{\groupidx}$ are the mean and the [variance](@pds:def-variance) of that distribution.
 :::

@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: a, b, c, and d are the cells of a two-by-two table, and neither they nor the symbols of these tests have macros yet (Morrison-Lab/macros#597) -->
+<!-- check-literal-math-letters: ignore-file: W is a chi-square random variable; the macro for one prints V, which is the variance in this definition -->
 ::: {#def-woolf-test}
 #### Woolf's test of homogeneity
 
@@ -8,23 +8,23 @@
 **Woolf's test** assesses the [null hypothesis](#def-null-hypothesis)
 that the [odds ratio](#def-odds-ratio) is the same in every [stratum](#def-stratum),
 for strata in which no cell is 0 [@woolf1955estimating].
-Let $\ell_k = \logf{\est{\ror}_k}$ be the [logarithm](@mds:def-logarithm) of the
+Let $\ell_{\groupidx} = \logf{\erorof{\groupidx}}$ be the [logarithm](@mds:def-logarithm) of the
 [stratum-specific odds ratio](#def-stratum-odds-ratio).
-Its [estimated](#def-estimate) [variance](@pds:def-variance) $\est{V}_k$ is the [sum](@mds:def-summation) of the [reciprocals](@mcs:def-reciprocal) of the cells,
-and its weight is $u_k = 1 / \est{V}_k$:
+Its [estimated](#def-estimate) [variance](@pds:def-variance) $\ewoolfvar{\groupidx}$ is the [sum](@mds:def-summation) of the [reciprocals](@mcs:def-reciprocal) of the cells,
+and its weight is $\woolfweight{\groupidx} = 1 / \ewoolfvar{\groupidx}$:
 
 $$
-\est{V}_k \eqdef
-\frac{1}{a_k} + \frac{1}{b_k} + \frac{1}{c_k} + \frac{1}{d_k}.
+\ewoolfvar{\groupidx} \eqdef
+\frac{1}{\cellaof{\groupidx}} + \frac{1}{\cellbof{\groupidx}} + \frac{1}{\cellcof{\groupidx}} + \frac{1}{\celldof{\groupidx}}.
 $$ {#eq-woolf-variance}
 
-With the [weighted average](@lads:def-weighted-average) $\est{\ell} = \sumto{k}{K} u_k \ell_k / \sumto{k}{K} u_k$,
+With the [weighted average](@lads:def-weighted-average) $\est{\ell} = \sumto{\groupidx}{\ngroups} \woolfweight{\groupidx} \ell_{\groupidx} / \sumto{\groupidx}{\ngroups} \woolfweight{\groupidx}$,
 the [statistic](#def-statistic) is
 
 $$
-X^2_{\text{W}} \eqdef \sumto{k}{K} u_k \sqf{\ell_k - \est{\ell}}.
+\woolfstat \eqdef \sumto{\groupidx}{\ngroups} \woolfweight{\groupidx} \sqf{\ell_{\groupidx} - \est{\ell}}.
 $$ {#eq-woolf-statistic}
 
-Its [p-value](#def-p-value) is $\Prf{W \ge X^2_{\text{W}}}$,
-where $W$ has the [chi-square distribution](#def-chi-square-dist) $\chi^2_{K-1}$.
+Its [p-value](#def-p-value) is $\Prf{W \ge \woolfstat}$,
+where $W$ has the [chi-square distribution](#def-chi-square-dist) $\dchisq_{\ngroups-1}$.
 :::
