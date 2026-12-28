@@ -1,0 +1,28 @@
+<!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them -->
+::: {#exm-trend-null-mean}
+#### Expected and observed terms of the trend statistic in WCGS
+
+If the men of every age group had the same [risk](#def-outcome-risk) of CHD,
+the [mean](@pds:def-expectation) of the term of group $g$ would be $\devof{x_g}{\xbar} n_g \risk$.
+Put in the risk of all the men together for $\risk$:
+
+```{r}
+#| label: wcgs-trend-null-mean
+#| code-fold: show
+risk_all <- sum(wcgs_trend$chd) / sum(wcgs_trend$n)
+
+trend_terms <- wcgs_trend |>
+  dplyr::mutate(expected_term = x_centered * n * risk_all)
+trend_terms |> dplyr::select(age, term, expected_term)
+
+mean_under_null <- sum(trend_terms$expected_term)
+round(mean_under_null, 10)
+```
+
+The [expected](@pds:def-expectation) terms add up to 0, as @thm-trend-null-mean says.
+In @fig-wcgs-trend-expected every observed term is higher than the expected one,
+so the observed terms add up to a positive number.
+
+{{< include sds/_subfiles/trend-tests/_fig-wcgs-trend-expected.qmd >}}
+
+:::

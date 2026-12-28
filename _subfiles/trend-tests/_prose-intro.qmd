@@ -1,0 +1,4 @@
+An exposure with more than two categories needs more than one [odds ratio](#def-odds-ratio):
+one for each category, compared with the same [reference group](#def-reference-group).
+When the categories have an order, a [test for trend](#def-cochran-armitage-test) also asks
+whether the [risk](#def-outcome-risk) rises or falls along it.

@@ -91,6 +91,77 @@ format:
 :::
 
 
+# Comparing several ordered groups {#sec-ordered-groups}
+
+{{< include sds/_subfiles/trend-tests/_prose-intro.qmd >}}
+
+{{< slidebreak >}}
+
+## Odds ratios against a reference group {#sec-reference-odds-ratios}
+
+{{< include sds/_subfiles/trend-tests/_exm-wcgs-age-odds-ratios.qmd >}}
+
+{{< slidebreak >}}
+
+## The trend statistic {#sec-trend-statistic}
+
+{{< include sds/_subfiles/trend-tests/_def-trend-statistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/trend-tests/_exm-trend-statistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/trend-tests/_exr-trend-null-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/trend-tests/_sol-trend-null-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/trend-tests/_thm-trend-null-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/trend-tests/_exm-trend-null-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/trend-tests/_exr-trend-null-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/trend-tests/_sol-trend-null-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/trend-tests/_thm-trend-null-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/trend-tests/_exm-trend-null-variance.qmd >}}
+
+{{< slidebreak >}}
+
+## The test for trend {#sec-trend-test}
+
+{{< include sds/_subfiles/trend-tests/_def-cochran-armitage-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/trend-tests/_exm-cochran-armitage-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/trend-tests/_rem-trend-numbers.qmd >}}
+
+::: {.reading}
+@vittinghoff2e [Sec. 3.4.3] covers exposures with more than two categories.
+:::
+
+
 # Further reading {#sec-categorical-tests-reading}
 
 - Sections 4.6 to 4.8 of Lange's *Mathematical and Statistical Methods for Genetic Analysis* [@lange2002genetic]

@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them -->
+::: {#rem-trend-numbers}
+#### The groups' numbers choose the pattern that the test looks for
+
+The [Cochran-Armitage test](#def-cochran-armitage-test) is most likely to find a [risk](#def-outcome-risk)
+that rises or falls steadily with the numbers $x_g$.
+It can miss a risk that rises and then falls,
+because some terms of $T$ are then positive and others negative,
+so $T$ can be near zero.
+The [chi-square test](#def-chi-square-test) of the whole table ignores the order,
+so it looks for any difference between the groups.
+Choose the numbers before looking at the [outcomes](@pds:def-outcome).
+:::

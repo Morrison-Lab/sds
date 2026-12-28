@@ -1,0 +1,33 @@
+::: {#exm-wcgs-age-odds-ratios}
+#### Odds ratios of heart disease by age group in WCGS
+
+The [Western Collaborative Group Study](#sec-wcgs-data) recorded coronary heart disease (CHD)
+in men of five age groups.
+The [reference group](#def-reference-group) is the youngest.
+
+```{r}
+#| label: wcgs-age-odds-ratios
+#| code-fold: show
+wcgs_age <- rmb::wcgs |>
+  dplyr::summarize(
+    n = dplyr::n(),
+    chd = sum(chd69),
+    .by = agec
+  ) |>
+  dplyr::arrange(agec) |>
+  dplyr::mutate(
+    age = c("35-40", "41-45", "46-50", "51-55", "56-60"),
+    odds = chd / (n - chd),
+    odds_ratio = odds / dplyr::first(odds)
+  )
+
+wcgs_age |> dplyr::select(age, n, chd, odds, odds_ratio)
+```
+
+The [odds ratio](#def-odds-ratio) of the reference group is 1 by definition.
+From the second group on, the odds ratios in @fig-wcgs-age-odds-ratios rise with age,
+from `r round(wcgs_age$odds_ratio[2], 2)` to `r round(wcgs_age$odds_ratio[5], 2)`.
+
+{{< include sds/_subfiles/trend-tests/_fig-wcgs-age-odds-ratios.qmd >}}
+
+:::

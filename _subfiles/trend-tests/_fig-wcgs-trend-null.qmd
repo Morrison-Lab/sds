@@ -1,0 +1,28 @@
+::: {#fig-wcgs-trend-null}
+
+```{r}
+#| label: wcgs-trend-null-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   A bell curve centered at 0 that is close to 0 beyond about 55 on either
+#|   side. A dashed vertical line at about 115 stands far to the right of it.
+trend_grid <- seq(-130, 130, by = 1)
+
+tibble::tibble(trend = trend_grid) |>
+  dplyr::mutate(density = dnorm(trend, sd = trend_sd)) |>
+  labelled::set_variable_labels(
+    trend = "Trend statistic",
+    density = "Probability density"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = trend, y = density) +
+  ggplot2::geom_line() +
+  ggplot2::geom_vline(xintercept = trend_statistic, linetype = "dashed")
+```
+
+The curve is the [normal](@pds:def-normal) approximation to the [distribution](@pds:def-distribution)
+of the [trend statistic](#def-trend-statistic)
+if every age group had the same [risk](#def-outcome-risk).
+The dashed line marks the [observed value](@pds:def-realization).
+
+:::

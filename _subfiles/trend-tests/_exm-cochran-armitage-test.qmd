@@ -1,0 +1,28 @@
+::: {#exm-cochran-armitage-test}
+#### Testing for a trend of heart disease with age in WCGS
+
+```{r}
+#| label: wcgs-trend-test
+#| code-fold: show
+wcgs_trend_test <- tibble::tibble(
+  statistic = trend_statistic^2 / trend_variance
+) |>
+  dplyr::mutate(p_value = pchisq(statistic, df = 1, lower.tail = FALSE))
+wcgs_trend_test
+```
+
+`prop.trend.test()` reports the same [test statistic](#def-test-statistic) and [p-value](#def-p-value):
+
+```{r}
+#| label: wcgs-prop-trend-test
+#| code-fold: show
+wcgs_age |>
+  with(prop.trend.test(x = chd, n = n))
+```
+
+A p-value this small would be very unusual if men of every age group had the same [risk](#def-outcome-risk) of CHD.
+The [trend statistic](#def-trend-statistic) is positive, so the risk rises with age, as in @fig-wcgs-age-risk.
+
+{{< include sds/_subfiles/trend-tests/_fig-wcgs-age-risk.qmd >}}
+
+:::

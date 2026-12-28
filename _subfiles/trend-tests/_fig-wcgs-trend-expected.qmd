@@ -1,0 +1,36 @@
+::: {#fig-wcgs-trend-expected}
+
+```{r}
+#| label: wcgs-trend-expected-plot
+#| code-fold: true
+#| fig-alt: >-
+#|   Two dots for each of five age groups: a filled one for the observed term
+#|   of the trend statistic and an open one for the expected term. The two
+#|   are close together in the middle group. The filled dots are higher in
+#|   the other groups, by about 20 to 40.
+dot_shapes <- c(Expected = 1, Observed = 16)
+
+trend_terms |>
+  dplyr::select(age, Observed = term, Expected = expected_term) |>
+  tidyr::pivot_longer(
+    cols = !age,
+    names_to = "kind",
+    values_to = "term"
+  ) |>
+  labelled::set_variable_labels(
+    age = "Age at entry (years)",
+    term = "Term of the trend statistic"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = age, y = term, shape = kind) +
+  ggplot2::geom_hline(yintercept = 0, color = "gray50") +
+  ggplot2::geom_point(size = 3) +
+  ggplot2::scale_shape_manual(values = dot_shapes) +
+  ggplot2::labs(shape = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+Each open dot is the [expected](@pds:def-expectation) term if every age group had the same [risk](#def-outcome-risk),
+and each filled dot is the observed term.
+
+:::

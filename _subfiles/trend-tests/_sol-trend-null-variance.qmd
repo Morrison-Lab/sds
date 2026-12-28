@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them -->
+::: {#sol-trend-null-variance}
+
+[Independent](@pds:def-indpt) counts have [covariance](@pds:def-cov) [0](@pds:thm-indpt-uncorrelated),
+so [only the squared terms](@pds:thm-var-lincom) remain
+in the [variance](@pds:def-variance) of a [linear combination](@lads:def-linear-combination).
+The [variance of a binomial variable](@pds:thm-binomial-moments) is $\Var{D_g} = n_g \risk (1 - \risk)$.
+
+$$
+\begin{aligned}
+\Var{T}
+&= \Var{\sumtof{g}{G}{x_g - \xbar} D_g}
+&& \text{(definition of } T \text{)}
+\\ &= \sumto{g}{G} \sqf{x_g - \xbar} \Var{D_g}
+&& \text{(variance of a linear combination)}
+\\ &= \sumto{g}{G} \sqf{x_g - \xbar} n_g \risk (1 - \risk)
+&& \text{(binomial variance)}
+\\ &= \risk (1 - \risk) \sumto{g}{G} n_g \sqf{x_g - \xbar}
+&& \text{(factor out } \risk (1 - \risk) \text{)}
+\end{aligned}
+$$ {#eq-trend-null-variance-derivation}
+
+:::

@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them -->
+::: {#exm-trend-null-variance}
+#### The trend statistic of WCGS beside its distribution under equal risks
+
+```{r}
+#| label: wcgs-trend-null-variance
+#| code-fold: show
+trend_variance <- risk_all * (1 - risk_all) *
+  sum(wcgs_trend$n * wcgs_trend$x_centered^2)
+trend_sd <- sqrt(trend_variance)
+trend_sd
+```
+
+With the [risk](#def-outcome-risk) of all the men together put in for $\risk$,
+the [standard deviation](@pds:def-sd) of the [trend statistic](#def-trend-statistic)
+is `r round(trend_sd, 1)`.
+The [observed value](@pds:def-realization), `r round(trend_statistic, 1)`,
+is `r round(trend_statistic / trend_sd, 1)` standard deviations above 0,
+far out in the tail of the curve in @fig-wcgs-trend-null.
+
+{{< include sds/_subfiles/trend-tests/_fig-wcgs-trend-null.qmd >}}
+
+:::

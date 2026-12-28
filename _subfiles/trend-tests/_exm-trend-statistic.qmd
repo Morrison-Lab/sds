@@ -1,0 +1,27 @@
+::: {#exm-trend-statistic}
+#### The trend statistic for heart disease and age in WCGS
+
+Number the age groups of @exm-wcgs-age-odds-ratios from 1 to 5.
+
+```{r}
+#| label: wcgs-trend-statistic
+#| code-fold: show
+wcgs_trend <- wcgs_age |>
+  dplyr::mutate(
+    x = dplyr::row_number(),
+    x_centered = x - weighted.mean(x, w = n),
+    term = x_centered * chd
+  )
+wcgs_trend |> dplyr::select(age, x, x_centered, chd, term)
+
+trend_statistic <- sum(wcgs_trend$term)
+trend_statistic
+```
+
+The [trend statistic](#def-trend-statistic) is `r round(trend_statistic, 1)`.
+In @fig-wcgs-trend-terms the positive terms of the older groups outweigh
+the negative terms of the younger ones.
+
+{{< include sds/_subfiles/trend-tests/_fig-wcgs-trend-terms.qmd >}}
+
+:::
