@@ -21,7 +21,7 @@ $$ {#eq-prediction-interval-coverage}
 
 Let $\leverage{0} = \tp{\phi_0} (\stprod{\design})^{-1} \phi_0$, as in @def-mean-confidence-interval,
 and let $\df = \nobs - \nparams$.
-The [error](@pds:def-prediction-error) of the [prediction](@lds:def-predicted-value) $\eoutvar_0$ is
+The [error](@pds:def-prediction-error) of the [prediction](@pds:def-prediction) $\eoutvar_0$ is
 
 $$
 \ba
