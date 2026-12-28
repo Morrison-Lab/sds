@@ -1,0 +1,38 @@
+::: {#fig-prediction-interval-coverage}
+
+```{r}
+#| label: prediction-interval-coverage-plot
+#| fig-alt: >-
+#|   Scatter plot of miles per gallon against horsepower for the 196 held-out
+#|   cars, with a downward curve and a shaded band of nearly constant height
+#|   around it. Most cars are circles inside the band. The cars
+#|   outside it are triangles.
+held_out_plot <- held_out |>
+  dplyr::mutate(
+    `Prediction interval` = caught |>
+      dplyr::if_else("contains the car", "misses the car")
+  ) |>
+  dplyr::rename(Horsepower = horsepower, `Miles per gallon` = mpg)
+caught_colours <- c("grey40", "firebrick")
+
+held_out_plot |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = Horsepower, y = `Miles per gallon`) +
+  ggplot2::geom_ribbon(
+    ggplot2::aes(ymin = lwr, ymax = upr),
+    fill = "steelblue",
+    alpha = 0.2
+  ) +
+  ggplot2::geom_line(ggplot2::aes(y = fit), colour = "steelblue") +
+  ggplot2::geom_point(
+    ggplot2::aes(shape = `Prediction interval`, colour = `Prediction interval`),
+    size = 2
+  ) +
+  ggplot2::scale_colour_manual(values = caught_colours) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The $95\%$ [prediction intervals](#def-regression-prediction-interval) of a fit to half of the Auto cars,
+and the $196$ cars left out of that fit.
+
+:::

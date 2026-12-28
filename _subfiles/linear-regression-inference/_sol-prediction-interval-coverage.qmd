@@ -1,0 +1,35 @@
+::: {#sol-prediction-interval-coverage}
+
+The [sample mean](#def-sample-mean) $\smean{\Outvar}$ is [Gaussian](@pds:def-normal) with [mean](@pds:def-expectation) $\mean$ and [variance](@pds:def-variance) $\varpar/16$,
+and it is [independent](@pds:def-indpt) of $\Outvar_0$.
+So $\Outvar_0 - \smean{\Outvar}$ is Gaussian with mean $0$ and variance:
+
+$$
+\ba
+\Var{\Outvar_0 - \smean{\Outvar}}
+&= \Var{\Outvar_0} + \Var{\smean{\Outvar}}
+&& \text{(independence)} \\
+&= \varpar + \frac{\varpar}{16}
+&& \text{(substitute)} \\
+&= \frac{17}{16} \varpar
+&& \text{(add)}
+\ea
+$$ {#eq-next-observation-variance}
+
+Replacing $\varpar$ by the [sample variance](#def-sample-variance) $\evarpar$ turns the [standard Gaussian distribution](@pds:def-std-normal) into a [t-distribution](#def-t-dist),
+as in [the t-ratio theorem](#thm-t-ratio):
+
+$$
+\frac{\Outvar_0 - \smean{\Outvar}}{\esdpar \sqrt{17/16}} \sim \dt_{15}
+$$ {#eq-next-observation-t}
+
+@eq-next-observation-t holds for two reasons:
+$15 \, \evarpar / \varpar$ has the [chi-square distribution](#def-chi-square-dist) $\dchisq_{15}$,
+and it is independent of $\smean{\Outvar}$ [@hoggtanis2015, Section 5.5].
+Both depend only on the first $16$ [observations](#def-observation),
+so the sample variance is independent of the pair $\paren{\smean{\Outvar}, \Outvar_0}$.
+The $0.975$ [quantile](@pds:def-quantile-function) of $\dt_{15}$ is `r round(qt(0.975, df = 15), 2)`,
+and $\sqrt{17/16}$ is about `r round(sqrt(17 / 16), 2)`,
+so the [interval](@mcs:def-interval) is $\smean{\Outvar} \pm `r round(qt(0.975, df = 15) * sqrt(17 / 16), 2)` \, \esdpar$.
+
+:::
