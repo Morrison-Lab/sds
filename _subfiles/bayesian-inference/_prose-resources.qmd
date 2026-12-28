@@ -34,9 +34,11 @@ The following resources cover Bayesian inference in more depth.
   has notes, slides, and code on [conjugate priors](#def-conjugate-prior), variational inference,
   and [Markov chain Monte Carlo](mcmc.qmd), including Hamiltonian Monte Carlo.
 - [Biostat 285](https://ucla-biostats-285.github.io/syllabus/syllabus.html) at UCLA, also by Andrew Holbrook,
-  covers recent developments in [Markov chain Monte Carlo](mcmc.qmd), and the software Stan and NIMBLE.
+  covers recent developments in [Markov chain Monte Carlo](mcmc.qmd).
+  It also teaches the software Stan and NIMBLE.
 - [Bayesian Data Analysis](https://avehtari.github.io/BDA_course_Aalto/) at Aalto University, by Aki Vehtari,
-  follows @gelman2013bda, which its site links to as a free download.
+  follows @gelman2013bda.
+  Its site links to the book as a free download.
   It has slides, assignments, and code demonstrations in R and Python.
 
 ### Video courses
@@ -46,7 +48,8 @@ The following resources cover Bayesian inference in more depth.
 - [Bayesian statistics: a comprehensive course](https://www.youtube.com/playlist?list=PLFDbGp5YzjqXQ4oE4w9GVWdiokWB9gEpm)
   has short videos that assume little background.
   They go from [probability](@pds:def-probability) through [Bayes' theorem](@pds:thm-bayes) to [conjugate priors](#def-conjugate-prior).
-- *Statistical Rethinking*, by Richard McElreath, has a new set of lecture videos most years, listed with his book in the ["Books" section](#sec-bayes-resources-books).
+- [Statistical Rethinking](https://www.youtube.com/@rmcelreath/playlists), by Richard McElreath:
+  lectures for his book, listed in the ["Books" section](#sec-bayes-resources-books).
 
 ### Books {#sec-bayes-resources-books}
 
