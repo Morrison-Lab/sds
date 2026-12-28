@@ -5,7 +5,7 @@
 <!-- wiktionary-link: allow: a term of the agreement literature, with the source cited or the parts linked in this definition -->
 
 The **estimated agent-only rate** of an [agreement table](#def-agreement-table)
-is the [sample proportion](#def-sample-proportion) of observations
+is the [sample proportion](#def-sample-proportion) of [observations](#def-observation)
 that the agent assigns a [positive classification](#def-positive-classification)
 and the reference assigns a [negative classification](#def-negative-classification).
 It [estimates](#def-estimate) the [agent-only rate](#def-agent-only-rate) $p_{\text{agent}}$:

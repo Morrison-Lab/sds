@@ -7,9 +7,10 @@
 Apply the COVID-19 [test](#def-diagnostic-test) of @exm-overall-agreement to the [population](#def-population) there,
 with the test as the agent ($A = \posclass$) and the disease status as the reference ($R = D$).
 By @exm-overall-agreement, $\Prf{\posclass \cap D} = 0.0693$.
-By @exm-npv, $\Prf{\negclass} = 0.9214$, so $\Prf{\posclass} = 1 - 0.9214 = 0.0786$
-by the [complement rule](@pds:cor-p-neg0),
-because [a negative classification is the complement of a positive one](#thm-negative-classification-complement).
+By @exm-npv, $\Prf{\negclass} = 0.9214$.
+[A negative classification is the complement of a positive one](#thm-negative-classification-complement).
+The [complement rule](@pds:cor-p-neg0) then gives $\Prf{\posclass} = 1 - 0.9214$.
+That is $0.0786$.
 By @exm-prevalence, $\Prf{D} = 0.07$.
 Then the [positive agreement](#def-positive-agreement) is:
 

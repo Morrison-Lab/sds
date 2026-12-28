@@ -7,7 +7,7 @@
 Let:
 
 - $A$ be the [event](@pds:def-event) that the agent makes a [positive classification](#def-positive-classification)
-  for an observation drawn from a [population](#def-population),
+  for an [observation](#def-observation) drawn from a [population](#def-population),
   with [complement](@pds:def-complement) $\neg A$.
 - $R$ be the event that the reference makes a positive classification for the same observation, with complement $\neg R$.
 
