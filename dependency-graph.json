@@ -1650,6 +1650,16 @@
    "position": 1
   },
   {
+   "id": "sds/categorical-tests#def-cochran-armitage-test",
+   "site": "sds",
+   "page": "categorical-tests",
+   "div": "def-cochran-armitage-test",
+   "kind": "def",
+   "title": "Cochran-Armitage test for trend",
+   "external": false,
+   "position": 20
+  },
+  {
    "id": "sds/categorical-tests#def-control",
    "site": "sds",
    "page": "categorical-tests",
@@ -1730,6 +1740,16 @@
    "position": 8
   },
   {
+   "id": "sds/categorical-tests#def-trend-statistic",
+   "site": "sds",
+   "page": "categorical-tests",
+   "div": "def-trend-statistic",
+   "kind": "def",
+   "title": "Trend statistic",
+   "external": false,
+   "position": 17
+  },
+  {
    "id": "sds/categorical-tests#thm-chi-square-null",
    "site": "sds",
    "page": "categorical-tests",
@@ -1788,6 +1808,26 @@
    "title": "Switching the reference group in a risk ratio",
    "external": false,
    "position": 9
+  },
+  {
+   "id": "sds/categorical-tests#thm-trend-null-mean",
+   "site": "sds",
+   "page": "categorical-tests",
+   "div": "thm-trend-null-mean",
+   "kind": "thm",
+   "title": "The trend statistic has mean 0 when every group has the same risk",
+   "external": false,
+   "position": 18
+  },
+  {
+   "id": "sds/categorical-tests#thm-trend-null-variance",
+   "site": "sds",
+   "page": "categorical-tests",
+   "div": "thm-trend-null-variance",
+   "kind": "thm",
+   "title": "The variance of the trend statistic grows with the spread of the groups' numbers",
+   "external": false,
+   "position": 19
   },
   {
    "id": "sds/classification#def-agent-only-rate",
@@ -6698,6 +6738,18 @@
    "sds/sufficiency#def-statistic"
   ],
   [
+   "sds/categorical-tests#def-cochran-armitage-test",
+   "sds/categorical-tests#def-outcome-risk"
+  ],
+  [
+   "sds/categorical-tests#def-cochran-armitage-test",
+   "sds/categorical-tests#def-trend-statistic"
+  ],
+  [
+   "sds/categorical-tests#def-cochran-armitage-test",
+   "sds/categorical-tests#thm-trend-null-variance"
+  ],
+  [
    "sds/categorical-tests#def-control",
    "sds/categorical-tests#def-case"
   ],
@@ -6856,6 +6908,22 @@
   [
    "sds/categorical-tests#thm-risk-ratio-switch-ref",
    "sds/data#def-binary-var"
+  ],
+  [
+   "sds/categorical-tests#thm-trend-null-mean",
+   "sds/categorical-tests#def-outcome-risk"
+  ],
+  [
+   "sds/categorical-tests#thm-trend-null-mean",
+   "sds/categorical-tests#def-trend-statistic"
+  ],
+  [
+   "sds/categorical-tests#thm-trend-null-variance",
+   "sds/categorical-tests#def-outcome-risk"
+  ],
+  [
+   "sds/categorical-tests#thm-trend-null-variance",
+   "sds/categorical-tests#def-trend-statistic"
   ],
   [
    "sds/classification#def-agent-only-rate",

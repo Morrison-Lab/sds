@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-27 16:18:31 (PST)
+Last modified: 2026-12-27 16:47:42 (PST)
 
 This page reviews tests for comparing groups on a categorical outcome: the chi-square test and Fisher’s exact test for contingency tables. It uses the chi-square reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
@@ -606,9 +616,367 @@ Tests of independence say whether two binary variables are associated, but not h
 >
 > Rice [\[5, Sec. 13.6\]](#ref-rice2007mathematical), pp. 526–529 covers odds ratios.
 
-# 3 Further reading
+# 3 Comparing several ordered groups
 
-- Sections 4.6 to 4.8 of Lange’s *Mathematical and Statistical Methods for Genetic Analysis* [\[11\]](#ref-lange2002genetic) cover exact tests of independence, case-control association tests, and the transmission/disequilibrium test, with genetic examples.
+An exposure with more than two categories needs more than one [odds ratio](#def-odds-ratio): one for each category, compared with the same [reference group](#def-reference-group). When the categories have an order, a [test for trend](#def-cochran-armitage-test) also asks whether the [risk](#def-outcome-risk) rises or falls along it.
+
+## 3.1 Odds ratios against a reference group
+
+> **NOTE:**
+>
+> **Example 16 (Odds ratios of heart disease by age group in WCGS)** The [Western Collaborative Group Study](data.llms.md#sec-wcgs-data) recorded coronary heart disease (CHD) in men of five age groups. The [reference group](#def-reference-group) is the youngest.
+>
+> Show code
+>
+> ``` downlit
+> wcgs_age <- rmb::wcgs |>
+>   dplyr::summarize(
+>     n = dplyr::n(),
+>     chd = sum(chd69),
+>     .by = agec
+>   ) |>
+>   dplyr::arrange(agec) |>
+>   dplyr::mutate(
+>     age = c("35-40", "41-45", "46-50", "51-55", "56-60"),
+>     odds = chd / (n - chd),
+>     odds_ratio = odds / dplyr::first(odds)
+>   )
+>
+> wcgs_age |> dplyr::select(age, n, chd, odds, odds_ratio)
+> ```
+>
+> The [odds ratio](#def-odds-ratio) of the reference group is 1 by definition. From the second group on, the odds ratios in [Figure 1](#fig-wcgs-age-odds-ratios) rise with age, from 0.88 to 2.89.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > wcgs_age_plot <- wcgs_age |>
+> >   labelled::set_variable_labels(
+> >     age = "Age at entry (years)",
+> >     odds_ratio = "Odds ratio of CHD vs. ages 35-40 (log scale)"
+> >   )
+> >
+> > wcgs_age_plot |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = age, y = odds_ratio) +
+> >   ggplot2::geom_point(size = 3) +
+> >   ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
+> >   ggplot2::scale_y_log10()
+> > ```
+> >
+> > [![A dot for each of five age groups on a logarithmic axis. The odds ratio is 1 for ages 35 to 40, a little below 1 for ages 41 to 45, and then rises to about 1.7, 2.3, and 2.9 in the three older groups. A dashed line marks an odds ratio of 1.](categorical-tests_files/figure-html/wcgs-age-odds-ratios-plot-1.png)](categorical-tests_files/figure-html/wcgs-age-odds-ratios-plot-1.png "Figure 1: The dots show the odds ratio of CHD in each age group compared with the youngest group. The dashed line marks an odds ratio of 1.")
+> >
+> > Figure 1: The dots show the [odds ratio](#def-odds-ratio) of CHD in each age group compared with the youngest group. The dashed line marks an odds ratio of 1.
+
+## 3.2 The trend statistic
+
+> **NOTE:**
+>
+> **Definition 12 (Trend statistic)**
+>
+> Let $G$ groups have an order, and give group $g$ a number $x_g$, such as its position in the order. Let $n_g$ be the number of [observations](exploratory-descriptive.llms.md#def-observation) in group $g$, and let $D_g$ be the number of them that have the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome). Let $n = \sum_{g=1}^{G} n_g$, and let ${\bar{x}}= \sum_{g=1}^{G} n_g x_g / n$ be the average number. The **trend statistic** is
+>
+> $$T \stackrel{\text{def}}{=}{\sum_{g=1}^{G} \mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}} D_g.
+> \tag{1}$$
+>
+> Source: Armitage [\[11\]](#ref-armitage1955tests).
+
+> **NOTE:**
+>
+> **Example 17 (The trend statistic for heart disease and age in WCGS)** Number the age groups of [Example 16](#exm-wcgs-age-odds-ratios) from 1 to 5.
+>
+> Show code
+>
+> ``` downlit
+> wcgs_trend <- wcgs_age |>
+>   dplyr::mutate(
+>     x = dplyr::row_number(),
+>     x_centered = x - weighted.mean(x, w = n),
+>     term = x_centered * chd
+>   )
+> wcgs_trend |> dplyr::select(age, x, x_centered, chd, term)
+> ```
+>
+> Show code
+>
+> ``` downlit
+>
+> trend_statistic <- sum(wcgs_trend$term)
+> trend_statistic
+> #> [1] 114.929
+> ```
+>
+> The [trend statistic](#def-trend-statistic) is 114.9. In [Figure 2](#fig-wcgs-trend-terms) the positive terms of the older groups outweigh the negative terms of the younger ones.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > wcgs_trend |>
+> >   labelled::set_variable_labels(
+> >     age = "Age at entry (years)",
+> >     term = "Term of the trend statistic"
+> >   ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = age, y = term) +
+> >   ggplot2::geom_col() +
+> >   ggplot2::geom_hline(yintercept = 0)
+> > ```
+> >
+> > [![A bar for each of five age groups. The bars for ages 35 to 40 and 41 to 45 point down, to about -50 and -34. The bars for ages 46 to 50, 51 to 55, and 56 to 60 point up, to about 26, 90, and 86.](categorical-tests_files/figure-html/wcgs-trend-terms-plot-1.png)](categorical-tests_files/figure-html/wcgs-trend-terms-plot-1.png "Figure 2: Each bar is the term that one age group adds to the trend statistic.")
+> >
+> > Figure 2: Each bar is the term that one age group adds to the [trend statistic](#def-trend-statistic).
+
+> **NOTE:**
+>
+> **Exercise 4 (The mean of the trend statistic when every group has the same risk)** Let every group have the same [risk](#def-outcome-risk) $\pi$. Let $D_1, \ldots, D_G$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), where $D_g$ has the [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) ${\operatorname{Bin}\mathopen{}\left(n_g, \pi\right)\mathclose{}}$.
+>
+> Derive the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ of the [trend statistic](#def-trend-statistic).
+
+> **NOTE:**
+>
+> *Solution 4*. The steps use [linearity of expectation](https://morrison-lab.github.io/pds/expectation.html#lem-linearity-finite-sum) and the [mean of a binomial variable](https://morrison-lab.github.io/pds/distributions.html#thm-binomial-moments), ${\mathbb{E}\mathopen{}\left[D_g\right]\mathclose{}} = n_g \pi$.
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[{\sum_{g=1}^{G} \mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}} D_g\right]\mathclose{}}
+> && \text{(definition of } T \text{)}
+> \\ &= {\sum_{g=1}^{G} \mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}} {\mathbb{E}\mathopen{}\left[D_g\right]\mathclose{}}
+> && \text{(linearity of expectation)}
+> \\ &= {\sum_{g=1}^{G} \mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}} n_g \pi
+> && \text{(binomial mean)}
+> \\ &= \pi\mathopen{}\left(\sum_{g=1}^{G} n_g x_g - {\bar{x}}\sum_{g=1}^{G} n_g\right)\mathclose{}
+> && \text{(factor out } \pi\text{ and split the sum)}
+> \\ &= \pi\mathopen{}\left(n {\bar{x}}- {\bar{x}}n\right)\mathclose{}
+> && \text{(definitions of } {\bar{x}}\text{ and } n \text{)}
+> \\ &= 0
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{2}$$
+
+> **NOTE:**
+>
+> **Theorem 7 (The trend statistic has mean 0 when every group has the same risk)** Let every group have the same [risk](#def-outcome-risk) $\pi$. Let $D_1, \ldots, D_G$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), where $D_g$ has the [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) ${\operatorname{Bin}\mathopen{}\left(n_g, \pi\right)\mathclose{}}$. Then the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) ${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}$ of the [trend statistic](#def-trend-statistic) is 0:
+>
+> $${\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = 0.
+> \tag{3}$$
+
+> **NOTE:**
+>
+> *Proof*. By [Solution 4](#sol-trend-null-mean).
+
+> **NOTE:**
+>
+> **Example 18 (Expected and observed terms of the trend statistic in WCGS)** If the men of every age group had the same [risk](#def-outcome-risk) of CHD, the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the term of group $g$ would be ${\mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}} n_g \pi$. Put in the risk of all the men together for $\pi$:
+>
+> Show code
+>
+> ``` downlit
+> risk_all <- sum(wcgs_trend$chd) / sum(wcgs_trend$n)
+>
+> trend_terms <- wcgs_trend |>
+>   dplyr::mutate(expected_term = x_centered * n * risk_all)
+> trend_terms |> dplyr::select(age, term, expected_term)
+> ```
+>
+> Show code
+>
+> ``` downlit
+>
+> mean_under_null <- sum(trend_terms$expected_term)
+> round(mean_under_null, 10)
+> #> [1] 0
+> ```
+>
+> The [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) terms add up to 0, as [Theorem 7](#thm-trend-null-mean) says. In [Figure 3](#fig-wcgs-trend-expected) every observed term is higher than the expected one, so the observed terms add up to a positive number.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > dot_shapes <- c(Expected = 1, Observed = 16)
+> >
+> > trend_terms |>
+> >   dplyr::select(age, Observed = term, Expected = expected_term) |>
+> >   tidyr::pivot_longer(
+> >     cols = !age,
+> >     names_to = "kind",
+> >     values_to = "term"
+> >   ) |>
+> >   labelled::set_variable_labels(
+> >     age = "Age at entry (years)",
+> >     term = "Term of the trend statistic"
+> >   ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = age, y = term, shape = kind) +
+> >   ggplot2::geom_hline(yintercept = 0, color = "gray50") +
+> >   ggplot2::geom_point(size = 3) +
+> >   ggplot2::scale_shape_manual(values = dot_shapes) +
+> >   ggplot2::labs(shape = NULL) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Two dots for each of five age groups: a filled one for the observed term of the trend statistic and an open one for the expected term. The two are close together in the middle group. The filled dots are higher in the other groups, by about 20 to 40.](categorical-tests_files/figure-html/wcgs-trend-expected-plot-1.png)](categorical-tests_files/figure-html/wcgs-trend-expected-plot-1.png "Figure 3: Each open dot is the expected term if every age group had the same risk, and each filled dot is the observed term.")
+> >
+> > Figure 3: Each open dot is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) term if every age group had the same [risk](#def-outcome-risk), and each filled dot is the observed term.
+
+> **NOTE:**
+>
+> **Exercise 5 (The variance of the trend statistic when every group has the same risk)** Let every group have the same [risk](#def-outcome-risk) $\pi$. Let $D_1, \ldots, D_G$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), where $D_g$ has the [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) ${\operatorname{Bin}\mathopen{}\left(n_g, \pi\right)\mathclose{}}$.
+>
+> Derive the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}}$ of the [trend statistic](#def-trend-statistic).
+
+> **NOTE:**
+>
+> *Solution 5*. [Independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) counts have [covariance](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov) [0](https://morrison-lab.github.io/pds/variance-covariance.html#thm-indpt-uncorrelated), so [only the squared terms](https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom) remain in the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of a [linear combination](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination). The [variance of a binomial variable](https://morrison-lab.github.io/pds/distributions.html#thm-binomial-moments) is ${\operatorname{Var}\mathopen{}\left(D_g\right)\mathclose{}} = n_g \pi(1 - \pi)$.
+>
+> $$\begin{aligned}
+> {\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}}
+> &= {\operatorname{Var}\mathopen{}\left({\sum_{g=1}^{G} \mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}} D_g\right)\mathclose{}}
+> && \text{(definition of } T \text{)}
+> \\ &= \sum_{g=1}^{G} {\mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}}^{2} {\operatorname{Var}\mathopen{}\left(D_g\right)\mathclose{}}
+> && \text{(variance of a linear combination)}
+> \\ &= \sum_{g=1}^{G} {\mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}}^{2} n_g \pi(1 - \pi)
+> && \text{(binomial variance)}
+> \\ &= \pi(1 - \pi) \sum_{g=1}^{G} n_g {\mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}}^{2}
+> && \text{(factor out } \pi(1 - \pi) \text{)}
+> \end{aligned}
+> \tag{4}$$
+
+> **NOTE:**
+>
+> **Theorem 8 (The variance of the trend statistic grows with the spread of the groups’ numbers)** Let every group have the same [risk](#def-outcome-risk) $\pi$. Let $D_1, \ldots, D_G$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), where $D_g$ has the [binomial distribution](https://morrison-lab.github.io/pds/distributions.html#def-binomial) ${\operatorname{Bin}\mathopen{}\left(n_g, \pi\right)\mathclose{}}$. Then the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) ${\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}}$ of the [trend statistic](#def-trend-statistic) multiplies the variance $\pi(1 - \pi)$ of one person’s [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) by the spread of the numbers $x_g$ around their average ${\bar{x}}$:
+>
+> $${\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}} = \pi(1 - \pi) \sum_{g=1}^{G} n_g {\mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}}^{2}.
+> \tag{5}$$
+
+> **NOTE:**
+>
+> *Proof*. By [Solution 5](#sol-trend-null-variance).
+
+> **NOTE:**
+>
+> **Example 19 (The trend statistic of WCGS beside its distribution under equal risks)**
+>
+> Show code
+>
+> ``` downlit
+> trend_variance <- risk_all * (1 - risk_all) *
+>   sum(wcgs_trend$n * wcgs_trend$x_centered^2)
+> trend_sd <- sqrt(trend_variance)
+> trend_sd
+> #> [1] 17.9994
+> ```
+>
+> With the [risk](#def-outcome-risk) of all the men together put in for $\pi$, the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the [trend statistic](#def-trend-statistic) is 18. The [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization), 114.9, is 6.4 standard deviations above 0, far out in the tail of the curve in [Figure 4](#fig-wcgs-trend-null).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > trend_grid <- seq(-130, 130, by = 1)
+> >
+> > tibble::tibble(trend = trend_grid) |>
+> >   dplyr::mutate(density = dnorm(trend, sd = trend_sd)) |>
+> >   labelled::set_variable_labels(
+> >     trend = "Trend statistic",
+> >     density = "Probability density"
+> >   ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = trend, y = density) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_vline(xintercept = trend_statistic, linetype = "dashed")
+> > ```
+> >
+> > [![A bell curve centered at 0 that is close to 0 beyond about 55 on either side. A dashed vertical line at about 115 stands far to the right of it.](categorical-tests_files/figure-html/wcgs-trend-null-plot-1.png)](categorical-tests_files/figure-html/wcgs-trend-null-plot-1.png "Figure 4: The curve is the normal approximation to the distribution of the trend statistic if every age group had the same risk. The dashed line marks the observed value.")
+> >
+> > Figure 4: The curve is the [normal](https://morrison-lab.github.io/pds/random-variables.html#def-normal) approximation to the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [trend statistic](#def-trend-statistic) if every age group had the same [risk](#def-outcome-risk). The dashed line marks the [observed value](https://morrison-lab.github.io/pds/random-variables.html#def-realization).
+
+## 3.3 The test for trend
+
+> **NOTE:**
+>
+> **Definition 13 (Cochran-Armitage test for trend)** The **Cochran-Armitage test for trend** assesses the [null hypothesis](inference.llms.md#def-null-hypothesis) that the [risk](#def-outcome-risk) is the same in every one of $G$ ordered groups [\[11\]](#ref-armitage1955tests), [\[12\]](#ref-wikipedia_cochran_armitage). Let $\hat{\pi} = \sum_{g=1}^{G} D_g / n$ be the [estimated](estimation.llms.md#def-estimate) risk of all the groups together. Put it in [Theorem 8](#thm-trend-null-variance) to estimate the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\hat{V}$ of the [trend statistic](#def-trend-statistic) $T$:
+>
+> $$\hat{V} \stackrel{\text{def}}{=}\hat{\pi} (1 - \hat{\pi}) \sum_{g=1}^{G} n_g {\mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}}^{2}.
+> \tag{6}$$
+>
+> The [test statistic](inference.llms.md#def-test-statistic) is
+>
+> $$X^2_{\text{CA}} \stackrel{\text{def}}{=}\frac{T^2}{\hat{V}}.
+> \tag{7}$$
+>
+> Its [p-value](inference.llms.md#def-p-value) is ${\Pr\mathopen{}\left(W \ge X^2_{\text{CA}}\right)\mathclose{}}$, where $W$ has the [chi-square distribution](inference.llms.md#def-chi-square-dist) $\chi^2_1$.
+
+> **NOTE:**
+>
+> **Example 20 (Testing for a trend of heart disease with age in WCGS)**
+>
+> Show code
+>
+> ``` downlit
+> wcgs_trend_test <- tibble::tibble(
+>   statistic = trend_statistic^2 / trend_variance
+> ) |>
+>   dplyr::mutate(p_value = pchisq(statistic, df = 1, lower.tail = FALSE))
+> wcgs_trend_test
+> ```
+>
+> [`prop.trend.test()`](https://rdrr.io/r/stats/prop.trend.test.html) reports the same [test statistic](inference.llms.md#def-test-statistic) and [p-value](inference.llms.md#def-p-value):
+>
+> Show code
+>
+> ``` downlit
+> wcgs_age |>
+>   with(prop.trend.test(x = chd, n = n))
+> #> 
+> #>  Chi-squared Test for Trend in Proportions
+> #> 
+> #> data:  chd out of n ,
+> #>  using scores: 1 2 3 4 5
+> #> X-squared = 40.77, df = 1, p-value = 1.71e-10
+> ```
+>
+> A p-value this small would be very unusual if men of every age group had the same [risk](#def-outcome-risk) of CHD. The [trend statistic](#def-trend-statistic) is positive, so the risk rises with age, as in [Figure 5](#fig-wcgs-age-risk).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > wcgs_age |>
+> >   dplyr::mutate(percent = 100 * chd / n) |>
+> >   labelled::set_variable_labels(
+> >     age = "Age at entry (years)",
+> >     percent = "Men with CHD (%)"
+> >   ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = age, y = percent) +
+> >   ggplot2::geom_point(size = 3) +
+> >   ggplot2::geom_hline(yintercept = 100 * risk_all, linetype = "dashed") +
+> >   ggplot2::expand_limits(y = 0)
+> > ```
+> >
+> > [![Five dots for the percentage of men with coronary heart disease by age group. It is about 6 percent for ages 35 to 40, 5 percent for ages 41 to 45, 9 percent for ages 46 to 50, 12 percent for ages 51 to 55, and 15 percent for ages 56 to 60. A dashed line marks 8 percent, the percentage for all the men.](categorical-tests_files/figure-html/wcgs-age-risk-plot-1.png)](categorical-tests_files/figure-html/wcgs-age-risk-plot-1.png "Figure 5: Each dot is the estimated risk of CHD in one age group, as a percentage. The dashed line marks the risk of all the men together.")
+> >
+> > Figure 5: Each dot is the [estimated](estimation.llms.md#def-estimate) [risk](#def-outcome-risk) of CHD in one age group, as a percentage. The dashed line marks the risk of all the men together.
+
+> **NOTE:**
+>
+> *Remark 7* (The groups’ numbers choose the pattern that the test looks for). The [Cochran-Armitage test](#def-cochran-armitage-test) is most likely to find a [risk](#def-outcome-risk) that rises or falls steadily with the numbers $x_g$. It can miss a risk that rises and then falls, because some terms of $T$ are then positive and others negative, so $T$ can be near zero. The [chi-square test](#def-chi-square-test) of the whole table ignores the order, so it looks for any difference between the groups. Choose the numbers before looking at the [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome).
+
+> **NOTE:**
+>
+> Vittinghoff et al. [\[1, Sec. 3.4.3\]](#ref-vittinghoff2e) covers exposures with more than two categories.
+
+# 4 Further reading
+
+- Sections 4.6 to 4.8 of Lange’s *Mathematical and Statistical Methods for Genetic Analysis* [\[13\]](#ref-lange2002genetic) cover exact tests of independence, case-control association tests, and the transmission/disequilibrium test, with genetic examples.
 - [MATH 342, Statistical Methods I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164354) at Western Washington University covers [chi-square tests](#def-chi-square-test), [linear regression](correlation-regression.llms.md#def-linear-regression), and [one-way analysis of variance](basic-statistical-methods.llms.md#def-one-way-anova).
 
 # Definitions on this page
@@ -624,6 +992,8 @@ Tests of independence say whether two binary variables are associated, but not h
 - [Definition 9 (Case)](#def-case)
 - [Definition 10 (Control)](#def-control)
 - [Definition 11 (Case-control study)](#def-case-control-study)
+- [Definition 12 (Trend statistic)](#def-trend-statistic)
+- [Definition 13 (Cochran-Armitage test for trend)](#def-cochran-armitage-test)
 
 # References
 
@@ -668,6 +1038,14 @@ Wikipedia contributors, “Absolute risk reduction — Wikipedia, the free encyc
 Wikipedia contributors, “Odds ratio — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Odds_ratio>
 
 \[11\]
+
+P. Armitage, “Tests for linear trends in proportions and frequencies,” *Biometrics*, vol. 11, no. 3, pp. 375–386, 1955, doi: [10.2307/3001775](https://doi.org/10.2307/3001775).
+
+\[12\]
+
+Wikipedia contributors, “Cochran–Armitage test for trend — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Cochran-Armitage_test_for_trend>
+
+\[13\]
 
 K. Lange, *Mathematical and statistical methods for genetic analysis*, 2nd ed. in Statistics for biology and health. Springer, 2002. doi: [10.1007/978-0-387-21750-5](https://doi.org/10.1007/978-0-387-21750-5).
 

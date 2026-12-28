@@ -11,7 +11,10 @@
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/quarto-contrib/qwx-a11y-0.11.2/a11y.js"></script>
 <link href="site_libs/quarto-contrib/qwx-a11y-0.11.2/a11y.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Statistics for Data Science – Comparing Proportions</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -356,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 16:18:31 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 16:47:42 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -400,23 +403,23 @@ Table&nbsp;1: Exercise by treatment group in HERS
 </figcaption><div aria-describedby="tbl-hers-crosstab-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
-<div id="wrgzwiftbt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#wrgzwiftbt table {
+<div id="lgpfveietn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#lgpfveietn table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#wrgzwiftbt thead, #wrgzwiftbt tbody, #wrgzwiftbt tfoot, #wrgzwiftbt tr, #wrgzwiftbt td, #wrgzwiftbt th {
+#lgpfveietn thead, #lgpfveietn tbody, #lgpfveietn tfoot, #lgpfveietn tr, #lgpfveietn td, #lgpfveietn th {
   border-style: none;
 }
 
-#wrgzwiftbt p {
+#lgpfveietn p {
   margin: 0;
   padding: 0;
 }
 
-#wrgzwiftbt .gt_table {
+#lgpfveietn .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -442,12 +445,12 @@ Table&nbsp;1: Exercise by treatment group in HERS
   border-left-color: #D3D3D3;
 }
 
-#wrgzwiftbt .gt_caption {
+#lgpfveietn .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#wrgzwiftbt .gt_title {
+#lgpfveietn .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -459,7 +462,7 @@ Table&nbsp;1: Exercise by treatment group in HERS
   border-bottom-width: 0;
 }
 
-#wrgzwiftbt .gt_subtitle {
+#lgpfveietn .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -471,7 +474,7 @@ Table&nbsp;1: Exercise by treatment group in HERS
   border-top-width: 0;
 }
 
-#wrgzwiftbt .gt_heading {
+#lgpfveietn .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -483,13 +486,13 @@ Table&nbsp;1: Exercise by treatment group in HERS
   border-right-color: #D3D3D3;
 }
 
-#wrgzwiftbt .gt_bottom_border {
+#lgpfveietn .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#wrgzwiftbt .gt_col_headings {
+#lgpfveietn .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -504,7 +507,7 @@ Table&nbsp;1: Exercise by treatment group in HERS
   border-right-color: #D3D3D3;
 }
 
-#wrgzwiftbt .gt_col_heading {
+#lgpfveietn .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -524,7 +527,7 @@ Table&nbsp;1: Exercise by treatment group in HERS
   overflow-x: hidden;
 }
 
-#wrgzwiftbt .gt_column_spanner_outer {
+#lgpfveietn .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -536,15 +539,15 @@ Table&nbsp;1: Exercise by treatment group in HERS
   padding-right: 4px;
 }
 
-#wrgzwiftbt .gt_column_spanner_outer:first-child {
+#lgpfveietn .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#wrgzwiftbt .gt_column_spanner_outer:last-child {
+#lgpfveietn .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#wrgzwiftbt .gt_column_spanner {
+#lgpfveietn .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -556,11 +559,11 @@ Table&nbsp;1: Exercise by treatment group in HERS
   width: 100%;
 }
 
-#wrgzwiftbt .gt_spanner_row {
+#lgpfveietn .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#wrgzwiftbt .gt_group_heading {
+#lgpfveietn .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -586,7 +589,7 @@ Table&nbsp;1: Exercise by treatment group in HERS
   text-align: left;
 }
 
-#wrgzwiftbt .gt_empty_group_heading {
+#lgpfveietn .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -601,15 +604,15 @@ Table&nbsp;1: Exercise by treatment group in HERS
   vertical-align: middle;
 }
 
-#wrgzwiftbt .gt_from_md > :first-child {
+#lgpfveietn .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#wrgzwiftbt .gt_from_md > :last-child {
+#lgpfveietn .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#wrgzwiftbt .gt_row {
+#lgpfveietn .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -628,7 +631,7 @@ Table&nbsp;1: Exercise by treatment group in HERS
   overflow-x: hidden;
 }
 
-#wrgzwiftbt .gt_stub {
+#lgpfveietn .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -641,7 +644,7 @@ Table&nbsp;1: Exercise by treatment group in HERS
   padding-right: 5px;
 }
 
-#wrgzwiftbt .gt_stub_row_group {
+#lgpfveietn .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -655,15 +658,15 @@ Table&nbsp;1: Exercise by treatment group in HERS
   vertical-align: top;
 }
 
-#wrgzwiftbt .gt_row_group_first td {
+#lgpfveietn .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#wrgzwiftbt .gt_row_group_first th {
+#lgpfveietn .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#wrgzwiftbt .gt_summary_row {
+#lgpfveietn .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -673,16 +676,16 @@ Table&nbsp;1: Exercise by treatment group in HERS
   padding-right: 5px;
 }
 
-#wrgzwiftbt .gt_first_summary_row {
+#lgpfveietn .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#wrgzwiftbt .gt_first_summary_row.thick {
+#lgpfveietn .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#wrgzwiftbt .gt_last_summary_row {
+#lgpfveietn .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -692,7 +695,7 @@ Table&nbsp;1: Exercise by treatment group in HERS
   border-bottom-color: #D3D3D3;
 }
 
-#wrgzwiftbt .gt_grand_summary_row {
+#lgpfveietn .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -702,7 +705,7 @@ Table&nbsp;1: Exercise by treatment group in HERS
   padding-right: 5px;
 }
 
-#wrgzwiftbt .gt_first_grand_summary_row {
+#lgpfveietn .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -712,7 +715,7 @@ Table&nbsp;1: Exercise by treatment group in HERS
   border-top-color: #D3D3D3;
 }
 
-#wrgzwiftbt .gt_last_grand_summary_row_top {
+#lgpfveietn .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -722,11 +725,11 @@ Table&nbsp;1: Exercise by treatment group in HERS
   border-bottom-color: #D3D3D3;
 }
 
-#wrgzwiftbt .gt_striped {
+#lgpfveietn .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#wrgzwiftbt .gt_table_body {
+#lgpfveietn .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -735,7 +738,7 @@ Table&nbsp;1: Exercise by treatment group in HERS
   border-bottom-color: #D3D3D3;
 }
 
-#wrgzwiftbt .gt_footnotes {
+#lgpfveietn .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -749,7 +752,7 @@ Table&nbsp;1: Exercise by treatment group in HERS
   border-right-color: #D3D3D3;
 }
 
-#wrgzwiftbt .gt_footnote {
+#lgpfveietn .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -758,7 +761,7 @@ Table&nbsp;1: Exercise by treatment group in HERS
   padding-right: 5px;
 }
 
-#wrgzwiftbt .gt_sourcenotes {
+#lgpfveietn .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -772,7 +775,7 @@ Table&nbsp;1: Exercise by treatment group in HERS
   border-right-color: #D3D3D3;
 }
 
-#wrgzwiftbt .gt_sourcenote {
+#lgpfveietn .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -780,72 +783,72 @@ Table&nbsp;1: Exercise by treatment group in HERS
   padding-right: 5px;
 }
 
-#wrgzwiftbt .gt_left {
+#lgpfveietn .gt_left {
   text-align: left;
 }
 
-#wrgzwiftbt .gt_center {
+#lgpfveietn .gt_center {
   text-align: center;
 }
 
-#wrgzwiftbt .gt_right {
+#lgpfveietn .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#wrgzwiftbt .gt_font_normal {
+#lgpfveietn .gt_font_normal {
   font-weight: normal;
 }
 
-#wrgzwiftbt .gt_font_bold {
+#lgpfveietn .gt_font_bold {
   font-weight: bold;
 }
 
-#wrgzwiftbt .gt_font_italic {
+#lgpfveietn .gt_font_italic {
   font-style: italic;
 }
 
-#wrgzwiftbt .gt_super {
+#lgpfveietn .gt_super {
   font-size: 65%;
 }
 
-#wrgzwiftbt .gt_footnote_marks {
+#lgpfveietn .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#wrgzwiftbt .gt_asterisk {
+#lgpfveietn .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#wrgzwiftbt .gt_indent_1 {
+#lgpfveietn .gt_indent_1 {
   text-indent: 5px;
 }
 
-#wrgzwiftbt .gt_indent_2 {
+#lgpfveietn .gt_indent_2 {
   text-indent: 10px;
 }
 
-#wrgzwiftbt .gt_indent_3 {
+#lgpfveietn .gt_indent_3 {
   text-indent: 15px;
 }
 
-#wrgzwiftbt .gt_indent_4 {
+#lgpfveietn .gt_indent_4 {
   text-indent: 20px;
 }
 
-#wrgzwiftbt .gt_indent_5 {
+#lgpfveietn .gt_indent_5 {
   text-indent: 25px;
 }
 
-#wrgzwiftbt .katex-display {
+#lgpfveietn .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#wrgzwiftbt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#lgpfveietn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1410,10 +1413,366 @@ Treatment group
 <div class="reading">
 <p><span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 13.6]</a>, pp.&nbsp;526–529</span> covers odds ratios.</p>
 </div>
-</section><section id="sec-categorical-tests-reading" class="slide level2" data-number="3"><h2>
-<span class="header-section-number">3</span> Further reading</h2>
+</section><section id="sec-ordered-groups" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Comparing several ordered groups</h2>
+</section><section class="slide level2"><p>An exposure with more than two categories needs more than one <a href="#/def-odds-ratio">odds ratio</a>: one for each category, compared with the same <a href="#/def-reference-group">reference group</a>. When the categories have an order, a <a href="#/def-cochran-armitage-test">test for trend</a> also asks whether the <a href="#/def-outcome-risk">risk</a> rises or falls along it.</p>
+</section><section class="slide level2"><h3 data-number="3.1" id="sec-reference-odds-ratios">
+<span class="header-section-number">3.1</span> Odds ratios against a reference group</h3>
+<div id="exm-wcgs-age-odds-ratios" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16 (Odds ratios of heart disease by age group in WCGS)</strong></span> The <a href="data.html#sec-wcgs-data">Western Collaborative Group Study</a> recorded coronary heart disease (CHD) in men of five age groups. The <a href="#/def-reference-group">reference group</a> is the youngest.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>wcgs_age <span class="ot">&lt;-</span> rmb<span class="sc">::</span>wcgs <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb17-3"><a aria-label="3"></a>    <span class="at">n =</span> dplyr<span class="sc">::</span><span class="fu">n</span>(),</span>
+<span id="cb17-4"><a aria-label="4"></a>    <span class="at">chd =</span> <span class="fu">sum</span>(chd69),</span>
+<span id="cb17-5"><a aria-label="5"></a>    <span class="at">.by =</span> agec</span>
+<span id="cb17-6"><a aria-label="6"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb17-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(agec) <span class="sc">|&gt;</span></span>
+<span id="cb17-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb17-9"><a aria-label="9"></a>    <span class="at">age =</span> <span class="fu">c</span>(<span class="st">"35-40"</span>, <span class="st">"41-45"</span>, <span class="st">"46-50"</span>, <span class="st">"51-55"</span>, <span class="st">"56-60"</span>),</span>
+<span id="cb17-10"><a aria-label="10"></a>    <span class="at">odds =</span> chd <span class="sc">/</span> (n <span class="sc">-</span> chd),</span>
+<span id="cb17-11"><a aria-label="11"></a>    <span class="at">odds_ratio =</span> odds <span class="sc">/</span> dplyr<span class="sc">::</span><span class="fu">first</span>(odds)</span>
+<span id="cb17-12"><a aria-label="12"></a>  )</span>
+<span id="cb17-13"><a aria-label="13"></a></span>
+<span id="cb17-14"><a aria-label="14"></a>wcgs_age <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(age, n, chd, odds, odds_ratio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["age"],"name":[1],"type":["chr"],"align":["left"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]},{"label":["chd"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["odds"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["odds_ratio"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"35-40","2":"543","3":"31","4":"0.0605469","5":"1.000000"},{"1":"41-45","2":"1091","3":"55","4":"0.0530888","5":"0.876822"},{"1":"46-50","2":"750","3":"70","4":"0.1029412","5":"1.700190"},{"1":"51-55","2":"528","3":"65","4":"0.1403888","5":"2.318679"},{"1":"56-60","2":"242","3":"36","4":"0.1747573","5":"2.886314"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>The <a href="#/def-odds-ratio">odds ratio</a> of the reference group is 1 by definition. From the second group on, the odds ratios in <a href="#/fig-wcgs-age-odds-ratios" class="quarto-xref">Figure&nbsp;1</a> rise with age, from 0.88 to 2.89.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a>wcgs_age_plot <span class="ot">&lt;-</span> wcgs_age <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a aria-label="2"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb18-3"><a aria-label="3"></a>    <span class="at">age =</span> <span class="st">"Age at entry (years)"</span>,</span>
+<span id="cb18-4"><a aria-label="4"></a>    <span class="at">odds_ratio =</span> <span class="st">"Odds ratio of CHD vs. ages 35-40 (log scale)"</span></span>
+<span id="cb18-5"><a aria-label="5"></a>  )</span>
+<span id="cb18-6"><a aria-label="6"></a></span>
+<span id="cb18-7"><a aria-label="7"></a>wcgs_age_plot <span class="sc">|&gt;</span></span>
+<span id="cb18-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb18-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> odds_ratio) <span class="sc">+</span></span>
+<span id="cb18-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb18-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb18-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_log10</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-wcgs-age-odds-ratios" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-wcgs-age-odds-ratios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The dots show the <a href="#/def-odds-ratio">odds ratio</a> of CHD in each age group compared with the youngest group. The dashed line marks an odds ratio of 1.
+</figcaption><div aria-describedby="fig-wcgs-age-odds-ratios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="categorical-tests_files/figure-revealjs/wcgs-age-odds-ratios-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The dots show the odds ratio of CHD in each age group compared with the youngest group. The dashed line marks an odds ratio of 1."><img data-src="categorical-tests_files/figure-revealjs/wcgs-age-odds-ratios-plot-1.png" alt="A dot for each of five age groups on a logarithmic axis. The odds ratio is 1 for ages 35 to 40, a little below 1 for ages 41 to 45, and then rises to about 1.7, 2.3, and 2.9 in the three older groups. A dashed line marks an odds ratio of 1." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><h3 data-number="3.2" id="sec-trend-statistic">
+<span class="header-section-number">3.2</span> The trend statistic</h3>
+<!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them -->
+<div id="def-trend-statistic" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 12 (Trend statistic)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: wrong-sense: trend, statistic -->
+<!-- wiktionary-link: no-entry: trend, statistic -->
+<p>Let <span class="math inline">\(G\)</span> groups have an order, and give group <span class="math inline">\(g\)</span> a number <span class="math inline">\(x_g\)</span>, such as its position in the order. Let <span class="math inline">\(n_g\)</span> be the number of <a href="exploratory-descriptive.html#def-observation">observations</a> in group <span class="math inline">\(g\)</span>, and let <span class="math inline">\(D_g\)</span> be the number of them that have the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a>. Let <span class="math inline">\(n = \sum_{g=1}^{G} n_g\)</span>, and let <span class="math inline">\({\bar{x}}= \sum_{g=1}^{G} n_g x_g / n\)</span> be the average number. The <strong>trend statistic</strong> is</p>
+<p><span id="eq-trend-statistic"><span class="math display">\[
+T \stackrel{\text{def}}{=}{\sum_{g=1}^{G} \mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}} D_g.
+\tag{1}\]</span></span></p>
+<p>Source: <span class="citation" data-cites="armitage1955tests">Armitage <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-trend-statistic" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17 (The trend statistic for heart disease and age in WCGS)</strong></span> Number the age groups of <a href="#/exm-wcgs-age-odds-ratios" class="quarto-xref">Example&nbsp;16</a> from 1 to 5.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>wcgs_trend <span class="ot">&lt;-</span> wcgs_age <span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb19-3"><a aria-label="3"></a>    <span class="at">x =</span> dplyr<span class="sc">::</span><span class="fu">row_number</span>(),</span>
+<span id="cb19-4"><a aria-label="4"></a>    <span class="at">x_centered =</span> x <span class="sc">-</span> <span class="fu">weighted.mean</span>(x, <span class="at">w =</span> n),</span>
+<span id="cb19-5"><a aria-label="5"></a>    <span class="at">term =</span> x_centered <span class="sc">*</span> chd</span>
+<span id="cb19-6"><a aria-label="6"></a>  )</span>
+<span id="cb19-7"><a aria-label="7"></a>wcgs_trend <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(age, x, x_centered, chd, term)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["age"],"name":[1],"type":["chr"],"align":["left"]},{"label":["x"],"name":[2],"type":["int"],"align":["right"]},{"label":["x_centered"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["chd"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["term"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"35-40","2":"1","3":"-1.630628","4":"31","5":"-50.5495"},{"1":"41-45","2":"2","3":"-0.630628","4":"55","5":"-34.6845"},{"1":"46-50","2":"3","3":"0.369372","4":"70","5":"25.8561"},{"1":"51-55","2":"4","3":"1.369372","4":"65","5":"89.0092"},{"1":"56-60","2":"5","3":"2.369372","4":"36","5":"85.2974"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a></span>
+<span id="cb20-2"><a aria-label="2"></a>trend_statistic <span class="ot">&lt;-</span> <span class="fu">sum</span>(wcgs_trend<span class="sc">$</span>term)</span>
+<span id="cb20-3"><a aria-label="3"></a>trend_statistic</span>
+<span id="cb20-4"><a aria-label="4"></a><span class="co">#&gt; [1] 114.929</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The <a href="#/def-trend-statistic">trend statistic</a> is 114.9. In <a href="#/fig-wcgs-trend-terms" class="quarto-xref">Figure&nbsp;2</a> the positive terms of the older groups outweigh the negative terms of the younger ones.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>wcgs_trend <span class="sc">|&gt;</span></span>
+<span id="cb21-2"><a aria-label="2"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb21-3"><a aria-label="3"></a>    <span class="at">age =</span> <span class="st">"Age at entry (years)"</span>,</span>
+<span id="cb21-4"><a aria-label="4"></a>    <span class="at">term =</span> <span class="st">"Term of the trend statistic"</span></span>
+<span id="cb21-5"><a aria-label="5"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb21-6"><a aria-label="6"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb21-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> term) <span class="sc">+</span></span>
+<span id="cb21-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb21-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-wcgs-trend-terms" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-wcgs-trend-terms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Each bar is the term that one age group adds to the <a href="#/def-trend-statistic">trend statistic</a>.
+</figcaption><div aria-describedby="fig-wcgs-trend-terms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="categorical-tests_files/figure-revealjs/wcgs-trend-terms-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Each bar is the term that one age group adds to the trend statistic."><img data-src="categorical-tests_files/figure-revealjs/wcgs-trend-terms-plot-1.png" alt="A bar for each of five age groups. The bars for ages 35 to 40 and 41 to 45 point down, to about -50 and -34. The bars for ages 46 to 50, 51 to 55, and 56 to 60 point up, to about 26, 90, and 86." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them --><div id="exr-trend-null-mean" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (The mean of the trend statistic when every group has the same risk)</strong></span> Let every group have the same <a href="#/def-outcome-risk">risk</a> <span class="math inline">\(\pi\)</span>. Let <span class="math inline">\(D_1, \ldots, D_G\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>, where <span class="math inline">\(D_g\)</span> has the <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial" class="cross-site-xref">binomial distribution</a> <span class="math inline">\({\operatorname{Bin}\mathopen{}\left(n_g, \pi\right)\mathclose{}}\)</span>.</p>
+<p>Derive the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\)</span> of the <a href="#/def-trend-statistic">trend statistic</a>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them --><div id="sol-trend-null-mean" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span>The steps use <a href="https://morrison-lab.github.io/pds/expectation.html#lem-linearity-finite-sum" class="cross-site-xref">linearity of expectation</a> and the <a href="https://morrison-lab.github.io/pds/distributions.html#thm-binomial-moments" class="cross-site-xref">mean of a binomial variable</a>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[D_g\right]\mathclose{}} = n_g \pi\)</span>.</p>
+<p><span id="eq-trend-null-mean-derivation"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[{\sum_{g=1}^{G} \mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}} D_g\right]\mathclose{}}
+&amp;&amp; \text{(definition of } T \text{)}
+\\ &amp;= {\sum_{g=1}^{G} \mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}} {\mathbb{E}\mathopen{}\left[D_g\right]\mathclose{}}
+&amp;&amp; \text{(linearity of expectation)}
+\\ &amp;= {\sum_{g=1}^{G} \mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}} n_g \pi
+&amp;&amp; \text{(binomial mean)}
+\\ &amp;= \pi\mathopen{}\left(\sum_{g=1}^{G} n_g x_g - {\bar{x}}\sum_{g=1}^{G} n_g\right)\mathclose{}
+&amp;&amp; \text{(factor out } \pi\text{ and split the sum)}
+\\ &amp;= \pi\mathopen{}\left(n {\bar{x}}- {\bar{x}}n\right)\mathclose{}
+&amp;&amp; \text{(definitions of } {\bar{x}}\text{ and } n \text{)}
+\\ &amp;= 0
+&amp;&amp; \text{(subtract)}
+\end{aligned}
+\tag{2}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them --><div id="thm-trend-null-mean" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7 (The trend statistic has mean 0 when every group has the same risk)</strong></span> Let every group have the same <a href="#/def-outcome-risk">risk</a> <span class="math inline">\(\pi\)</span>. Let <span class="math inline">\(D_1, \ldots, D_G\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>, where <span class="math inline">\(D_g\)</span> has the <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial" class="cross-site-xref">binomial distribution</a> <span class="math inline">\({\operatorname{Bin}\mathopen{}\left(n_g, \pi\right)\mathclose{}}\)</span>. Then the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\({\mathbb{E}\mathopen{}\left[T\right]\mathclose{}}\)</span> of the <a href="#/def-trend-statistic">trend statistic</a> is 0:</p>
+<p><span id="eq-trend-null-mean"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[T\right]\mathclose{}} = 0.
+\tag{3}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/sol-trend-null-mean" class="quarto-xref">Solution&nbsp;4</a>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them --><div id="exm-trend-null-mean" class="theorem example">
+<p><span class="theorem-title"><strong>Example 18 (Expected and observed terms of the trend statistic in WCGS)</strong></span> If the men of every age group had the same <a href="#/def-outcome-risk">risk</a> of CHD, the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of the term of group <span class="math inline">\(g\)</span> would be <span class="math inline">\({\mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}} n_g \pi\)</span>. Put in the risk of all the men together for <span class="math inline">\(\pi\)</span>:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a>risk_all <span class="ot">&lt;-</span> <span class="fu">sum</span>(wcgs_trend<span class="sc">$</span>chd) <span class="sc">/</span> <span class="fu">sum</span>(wcgs_trend<span class="sc">$</span>n)</span>
+<span id="cb22-2"><a aria-label="2"></a></span>
+<span id="cb22-3"><a aria-label="3"></a>trend_terms <span class="ot">&lt;-</span> wcgs_trend <span class="sc">|&gt;</span></span>
+<span id="cb22-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">expected_term =</span> x_centered <span class="sc">*</span> n <span class="sc">*</span> risk_all)</span>
+<span id="cb22-5"><a aria-label="5"></a>trend_terms <span class="sc">|&gt;</span> dplyr<span class="sc">::</span><span class="fu">select</span>(age, term, expected_term)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["age"],"name":[1],"type":["chr"],"align":["left"]},{"label":["term"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["expected_term"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"35-40","2":"-50.5495","3":"-72.1483"},{"1":"41-45","2":"-34.6845","3":"-56.0621"},{"1":"46-50","2":"25.8561","3":"22.5734"},{"1":"51-55","2":"89.0092","3":"58.9151"},{"1":"56-60","2":"85.2974","3":"46.7219"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a></span>
+<span id="cb23-2"><a aria-label="2"></a>mean_under_null <span class="ot">&lt;-</span> <span class="fu">sum</span>(trend_terms<span class="sc">$</span>expected_term)</span>
+<span id="cb23-3"><a aria-label="3"></a><span class="fu">round</span>(mean_under_null, <span class="dv">10</span>)</span>
+<span id="cb23-4"><a aria-label="4"></a><span class="co">#&gt; [1] 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected</a> terms add up to 0, as <a href="#/thm-trend-null-mean" class="quarto-xref">Theorem&nbsp;7</a> says. In <a href="#/fig-wcgs-trend-expected" class="quarto-xref">Figure&nbsp;3</a> every observed term is higher than the expected one, so the observed terms add up to a positive number.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>dot_shapes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Expected =</span> <span class="dv">1</span>, <span class="at">Observed =</span> <span class="dv">16</span>)</span>
+<span id="cb24-2"><a aria-label="2"></a></span>
+<span id="cb24-3"><a aria-label="3"></a>trend_terms <span class="sc">|&gt;</span></span>
+<span id="cb24-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(age, <span class="at">Observed =</span> term, <span class="at">Expected =</span> expected_term) <span class="sc">|&gt;</span></span>
+<span id="cb24-5"><a aria-label="5"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb24-6"><a aria-label="6"></a>    <span class="at">cols =</span> <span class="sc">!</span>age,</span>
+<span id="cb24-7"><a aria-label="7"></a>    <span class="at">names_to =</span> <span class="st">"kind"</span>,</span>
+<span id="cb24-8"><a aria-label="8"></a>    <span class="at">values_to =</span> <span class="st">"term"</span></span>
+<span id="cb24-9"><a aria-label="9"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb24-10"><a aria-label="10"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb24-11"><a aria-label="11"></a>    <span class="at">age =</span> <span class="st">"Age at entry (years)"</span>,</span>
+<span id="cb24-12"><a aria-label="12"></a>    <span class="at">term =</span> <span class="st">"Term of the trend statistic"</span></span>
+<span id="cb24-13"><a aria-label="13"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb24-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb24-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> term, <span class="at">shape =</span> kind) <span class="sc">+</span></span>
+<span id="cb24-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
+<span id="cb24-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb24-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_shape_manual</span>(<span class="at">values =</span> dot_shapes) <span class="sc">+</span></span>
+<span id="cb24-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">shape =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb24-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-wcgs-trend-expected" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-wcgs-trend-expected-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Each open dot is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected</a> term if every age group had the same <a href="#/def-outcome-risk">risk</a>, and each filled dot is the observed term.
+</figcaption><div aria-describedby="fig-wcgs-trend-expected-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="categorical-tests_files/figure-revealjs/wcgs-trend-expected-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Each open dot is the expected term if every age group had the same risk, and each filled dot is the observed term."><img data-src="categorical-tests_files/figure-revealjs/wcgs-trend-expected-plot-1.png" alt="Two dots for each of five age groups: a filled one for the observed term of the trend statistic and an open one for the expected term. The two are close together in the middle group. The filled dots are higher in the other groups, by about 20 to 40." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them --><div id="exr-trend-null-variance" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 5 (The variance of the trend statistic when every group has the same risk)</strong></span> Let every group have the same <a href="#/def-outcome-risk">risk</a> <span class="math inline">\(\pi\)</span>. Let <span class="math inline">\(D_1, \ldots, D_G\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>, where <span class="math inline">\(D_g\)</span> has the <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial" class="cross-site-xref">binomial distribution</a> <span class="math inline">\({\operatorname{Bin}\mathopen{}\left(n_g, \pi\right)\mathclose{}}\)</span>.</p>
+<p>Derive the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}}\)</span> of the <a href="#/def-trend-statistic">trend statistic</a>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them --><div id="sol-trend-null-variance" class="proof solution">
+<p><span class="proof-title"><em>Solution 5</em>. </span><a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">Independent</a> counts have <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-cov" class="cross-site-xref">covariance</a> <a href="https://morrison-lab.github.io/pds/variance-covariance.html#thm-indpt-uncorrelated" class="cross-site-xref">0</a>, so <a href="https://morrison-lab.github.io/pds/variance-covariance.html#thm-var-lincom" class="cross-site-xref">only the squared terms</a> remain in the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a>. The <a href="https://morrison-lab.github.io/pds/distributions.html#thm-binomial-moments" class="cross-site-xref">variance of a binomial variable</a> is <span class="math inline">\({\operatorname{Var}\mathopen{}\left(D_g\right)\mathclose{}} = n_g \pi(1 - \pi)\)</span>.</p>
+<p><span id="eq-trend-null-variance-derivation"><span class="math display">\[
+\begin{aligned}
+{\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}}
+&amp;= {\operatorname{Var}\mathopen{}\left({\sum_{g=1}^{G} \mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}} D_g\right)\mathclose{}}
+&amp;&amp; \text{(definition of } T \text{)}
+\\ &amp;= \sum_{g=1}^{G} {\mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}}^{2} {\operatorname{Var}\mathopen{}\left(D_g\right)\mathclose{}}
+&amp;&amp; \text{(variance of a linear combination)}
+\\ &amp;= \sum_{g=1}^{G} {\mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}}^{2} n_g \pi(1 - \pi)
+&amp;&amp; \text{(binomial variance)}
+\\ &amp;= \pi(1 - \pi) \sum_{g=1}^{G} n_g {\mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}}^{2}
+&amp;&amp; \text{(factor out } \pi(1 - \pi) \text{)}
+\end{aligned}
+\tag{4}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them --><div id="thm-trend-null-variance" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8 (The variance of the trend statistic grows with the spread of the groups’ numbers)</strong></span> Let every group have the same <a href="#/def-outcome-risk">risk</a> <span class="math inline">\(\pi\)</span>. Let <span class="math inline">\(D_1, \ldots, D_G\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a>, where <span class="math inline">\(D_g\)</span> has the <a href="https://morrison-lab.github.io/pds/distributions.html#def-binomial" class="cross-site-xref">binomial distribution</a> <span class="math inline">\({\operatorname{Bin}\mathopen{}\left(n_g, \pi\right)\mathclose{}}\)</span>. Then the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}}\)</span> of the <a href="#/def-trend-statistic">trend statistic</a> multiplies the variance <span class="math inline">\(\pi(1 - \pi)\)</span> of one person’s <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> by the spread of the numbers <span class="math inline">\(x_g\)</span> around their average <span class="math inline">\({\bar{x}}\)</span>:</p>
+<p><span id="eq-trend-null-variance"><span class="math display">\[
+{\operatorname{Var}\mathopen{}\left(T\right)\mathclose{}} = \pi(1 - \pi) \sum_{g=1}^{G} n_g {\mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}}^{2}.
+\tag{5}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/sol-trend-null-variance" class="quarto-xref">Solution&nbsp;5</a>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them --><div id="exm-trend-null-variance" class="theorem example">
+<p><span class="theorem-title"><strong>Example 19 (The trend statistic of WCGS beside its distribution under equal risks)</strong></span> &nbsp;</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>trend_variance <span class="ot">&lt;-</span> risk_all <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> risk_all) <span class="sc">*</span></span>
+<span id="cb25-2"><a aria-label="2"></a>  <span class="fu">sum</span>(wcgs_trend<span class="sc">$</span>n <span class="sc">*</span> wcgs_trend<span class="sc">$</span>x_centered<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb25-3"><a aria-label="3"></a>trend_sd <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(trend_variance)</span>
+<span id="cb25-4"><a aria-label="4"></a>trend_sd</span>
+<span id="cb25-5"><a aria-label="5"></a><span class="co">#&gt; [1] 17.9994</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>With the <a href="#/def-outcome-risk">risk</a> of all the men together put in for <span class="math inline">\(\pi\)</span>, the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd" class="cross-site-xref">standard deviation</a> of the <a href="#/def-trend-statistic">trend statistic</a> is 18. The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed value</a>, 114.9, is 6.4 standard deviations above 0, far out in the tail of the curve in <a href="#/fig-wcgs-trend-null" class="quarto-xref">Figure&nbsp;4</a>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>trend_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">130</span>, <span class="dv">130</span>, <span class="at">by =</span> <span class="dv">1</span>)</span>
+<span id="cb26-2"><a aria-label="2"></a></span>
+<span id="cb26-3"><a aria-label="3"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">trend =</span> trend_grid) <span class="sc">|&gt;</span></span>
+<span id="cb26-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">density =</span> <span class="fu">dnorm</span>(trend, <span class="at">sd =</span> trend_sd)) <span class="sc">|&gt;</span></span>
+<span id="cb26-5"><a aria-label="5"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb26-6"><a aria-label="6"></a>    <span class="at">trend =</span> <span class="st">"Trend statistic"</span>,</span>
+<span id="cb26-7"><a aria-label="7"></a>    <span class="at">density =</span> <span class="st">"Probability density"</span></span>
+<span id="cb26-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb26-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb26-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> trend, <span class="at">y =</span> density) <span class="sc">+</span></span>
+<span id="cb26-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb26-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> trend_statistic, <span class="at">linetype =</span> <span class="st">"dashed"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-wcgs-trend-null" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-wcgs-trend-null-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The curve is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">normal</a> approximation to the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of the <a href="#/def-trend-statistic">trend statistic</a> if every age group had the same <a href="#/def-outcome-risk">risk</a>. The dashed line marks the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed value</a>.
+</figcaption><div aria-describedby="fig-wcgs-trend-null-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="categorical-tests_files/figure-revealjs/wcgs-trend-null-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The curve is the normal approximation to the distribution of the trend statistic if every age group had the same risk. The dashed line marks the observed value."><img data-src="categorical-tests_files/figure-revealjs/wcgs-trend-null-plot-1.png" alt="A bell curve centered at 0 that is close to 0 beyond about 55 on either side. A dashed vertical line at about 115 stands far to the right of it." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><h3 data-number="3.3" id="sec-trend-test">
+<span class="header-section-number">3.3</span> The test for trend</h3>
+<!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them -->
+<div id="def-cochran-armitage-test" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 13 (Cochran-Armitage test for trend)</strong></span> The <strong>Cochran-Armitage test for trend</strong> assesses the <a href="inference.html#def-null-hypothesis">null hypothesis</a> that the <a href="#/def-outcome-risk">risk</a> is the same in every one of <span class="math inline">\(G\)</span> ordered groups <span class="citation" data-cites="armitage1955tests wikipedia_cochran_armitage"><a href="#/references" role="doc-biblioref" onclick="">[11]</a>, <a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>. Let <span class="math inline">\(\hat{\pi} = \sum_{g=1}^{G} D_g / n\)</span> be the <a href="estimation.html#def-estimate">estimated</a> risk of all the groups together. Put it in <a href="#/thm-trend-null-variance" class="quarto-xref">Theorem&nbsp;8</a> to estimate the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\(\hat{V}\)</span> of the <a href="#/def-trend-statistic">trend statistic</a> <span class="math inline">\(T\)</span>:</p>
+<p><span id="eq-cochran-armitage-variance"><span class="math display">\[
+\hat{V} \stackrel{\text{def}}{=}\hat{\pi} (1 - \hat{\pi}) \sum_{g=1}^{G} n_g {\mathopen{}\left(x_g - {\bar{x}}\right)\mathclose{}}^{2}.
+\tag{6}\]</span></span></p>
+<p>The <a href="inference.html#def-test-statistic">test statistic</a> is</p>
+<p><span id="eq-cochran-armitage"><span class="math display">\[
+X^2_{\text{CA}} \stackrel{\text{def}}{=}\frac{T^2}{\hat{V}}.
+\tag{7}\]</span></span></p>
+<p>Its <a href="inference.html#def-p-value">p-value</a> is <span class="math inline">\({\Pr\mathopen{}\left(W \ge X^2_{\text{CA}}\right)\mathclose{}}\)</span>, where <span class="math inline">\(W\)</span> has the <a href="inference.html#def-chi-square-dist">chi-square distribution</a> <span class="math inline">\(\chi^2_1\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-cochran-armitage-test" class="theorem example">
+<p><span class="theorem-title"><strong>Example 20 (Testing for a trend of heart disease with age in WCGS)</strong></span> &nbsp;</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>wcgs_trend_test <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb27-2"><a aria-label="2"></a>  <span class="at">statistic =</span> trend_statistic<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> trend_variance</span>
+<span id="cb27-3"><a aria-label="3"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb27-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">p_value =</span> <span class="fu">pchisq</span>(statistic, <span class="at">df =</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb27-5"><a aria-label="5"></a>wcgs_trend_test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["statistic"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["p_value"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"40.7702","2":"1.71224e-10"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p><code><a href="https://rdrr.io/r/stats/prop.trend.test.html">prop.trend.test()</a></code> reports the same <a href="inference.html#def-test-statistic">test statistic</a> and <a href="inference.html#def-p-value">p-value</a>:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>wcgs_age <span class="sc">|&gt;</span></span>
+<span id="cb28-2"><a aria-label="2"></a>  <span class="fu">with</span>(<span class="fu">prop.trend.test</span>(<span class="at">x =</span> chd, <span class="at">n =</span> n))</span>
+<span id="cb28-3"><a aria-label="3"></a><span class="co">#&gt; </span></span>
+<span id="cb28-4"><a aria-label="4"></a><span class="co">#&gt;  Chi-squared Test for Trend in Proportions</span></span>
+<span id="cb28-5"><a aria-label="5"></a><span class="co">#&gt; </span></span>
+<span id="cb28-6"><a aria-label="6"></a><span class="co">#&gt; data:  chd out of n ,</span></span>
+<span id="cb28-7"><a aria-label="7"></a><span class="co">#&gt;  using scores: 1 2 3 4 5</span></span>
+<span id="cb28-8"><a aria-label="8"></a><span class="co">#&gt; X-squared = 40.77, df = 1, p-value = 1.71e-10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>A p-value this small would be very unusual if men of every age group had the same <a href="#/def-outcome-risk">risk</a> of CHD. The <a href="#/def-trend-statistic">trend statistic</a> is positive, so the risk rises with age, as in <a href="#/fig-wcgs-age-risk" class="quarto-xref">Figure&nbsp;5</a>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>wcgs_age <span class="sc">|&gt;</span></span>
+<span id="cb29-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">percent =</span> <span class="dv">100</span> <span class="sc">*</span> chd <span class="sc">/</span> n) <span class="sc">|&gt;</span></span>
+<span id="cb29-3"><a aria-label="3"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb29-4"><a aria-label="4"></a>    <span class="at">age =</span> <span class="st">"Age at entry (years)"</span>,</span>
+<span id="cb29-5"><a aria-label="5"></a>    <span class="at">percent =</span> <span class="st">"Men with CHD (%)"</span></span>
+<span id="cb29-6"><a aria-label="6"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb29-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb29-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> percent) <span class="sc">+</span></span>
+<span id="cb29-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb29-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">100</span> <span class="sc">*</span> risk_all, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb29-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-wcgs-age-risk" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-wcgs-age-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Each dot is the <a href="estimation.html#def-estimate">estimated</a> <a href="#/def-outcome-risk">risk</a> of CHD in one age group, as a percentage. The dashed line marks the risk of all the men together.
+</figcaption><div aria-describedby="fig-wcgs-age-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="categorical-tests_files/figure-revealjs/wcgs-age-risk-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Each dot is the estimated risk of CHD in one age group, as a percentage. The dashed line marks the risk of all the men together."><img data-src="categorical-tests_files/figure-revealjs/wcgs-age-risk-plot-1.png" alt="Five dots for the percentage of men with coronary heart disease by age group. It is about 6 percent for ages 35 to 40, 5 percent for ages 41 to 45, 9 percent for ages 46 to 50, 12 percent for ages 51 to 55, and 15 percent for ages 56 to 60. A dashed line marks 8 percent, the percentage for all the men." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: D, T, n, and x are the usual symbols of the trend test; the macros file has no macro for them --><div id="rem-trend-numbers" class="proof remark">
+<p><span class="proof-title"><em>Remark 7</em> (The groups’ numbers choose the pattern that the test looks for). </span>The <a href="#/def-cochran-armitage-test">Cochran-Armitage test</a> is most likely to find a <a href="#/def-outcome-risk">risk</a> that rises or falls steadily with the numbers <span class="math inline">\(x_g\)</span>. It can miss a risk that rises and then falls, because some terms of <span class="math inline">\(T\)</span> are then positive and others negative, so <span class="math inline">\(T\)</span> can be near zero. The <a href="#/def-chi-square-test">chi-square test</a> of the whole table ignores the order, so it looks for any difference between the groups. Choose the numbers before looking at the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcomes</a>.</p>
+</div>
+<div class="reading">
+<p><span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 3.4.3]</a></span> covers exposures with more than two categories.</p>
+</div>
+</section><section id="sec-categorical-tests-reading" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> Further reading</h2>
 </section><section class="slide level2"><ul>
-<li>Sections 4.6 to 4.8 of Lange’s <em>Mathematical and Statistical Methods for Genetic Analysis</em> <span class="citation" data-cites="lange2002genetic"><a href="#/references" role="doc-biblioref" onclick="">[11]</a></span> cover exact tests of independence, case-control association tests, and the transmission/disequilibrium test, with genetic examples.</li>
+<li>Sections 4.6 to 4.8 of Lange’s <em>Mathematical and Statistical Methods for Genetic Analysis</em> <span class="citation" data-cites="lange2002genetic"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span> cover exact tests of independence, case-control association tests, and the transmission/disequilibrium test, with genetic examples.</li>
 <li>
 <a href="https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&amp;coid=164354">MATH 342, Statistical Methods I</a> at Western Washington University covers <a href="#/def-chi-square-test">chi-square tests</a>, <a href="./correlation-regression.html#def-linear-regression">linear regression</a>, and <a href="./basic-statistical-methods.html#def-one-way-anova">one-way analysis of variance</a>.</li>
 </ul></section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
@@ -1464,8 +1823,17 @@ Treatment group
 <div class="csl-right-inline">Wikipedia contributors, <span>“Odds ratio — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Odds_ratio">https://en.wikipedia.org/wiki/Odds_ratio</a>
 </div>
 </div>
-<div id="ref-lange2002genetic" class="csl-entry" role="listitem">
+<div id="ref-armitage1955tests" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[11] </div>
+<div class="csl-right-inline">P. Armitage, <span>“Tests for linear trends in proportions and frequencies,”</span> <em>Biometrics</em>, vol. 11, no. 3, pp. 375–386, 1955, doi: <a href="https://doi.org/10.2307/3001775">10.2307/3001775</a>.</div>
+</div>
+<div id="ref-wikipedia_cochran_armitage" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“<span>Cochran–Armitage</span> test for trend — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Cochran-Armitage_test_for_trend">https://en.wikipedia.org/wiki/Cochran-Armitage_test_for_trend</a>
+</div>
+</div>
+<div id="ref-lange2002genetic" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[13] </div>
 <div class="csl-right-inline">K. Lange, <em>Mathematical and statistical methods for genetic analysis</em>, 2nd ed. in Statistics for biology and health. Springer, 2002. doi: <a href="https://doi.org/10.1007/978-0-387-21750-5">10.1007/978-0-387-21750-5</a>.</div>
 </div>
 </div>
@@ -2101,6 +2469,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
@@ -2331,7 +2734,38 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
 
 
 </body></html>

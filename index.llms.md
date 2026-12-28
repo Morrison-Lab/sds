@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 16:18:31 (PST)
+Last modified: 2026-12-27 16:47:42 (PST)
 
 These notes collect the statistics that data science courses assume.
 
@@ -30,7 +30,7 @@ Inference:
 Methods:
 
 - [Comparing means](basic-statistical-methods.llms.md): t-tests and one-way ANOVA;
-- [Comparing proportions](categorical-tests.llms.md): the chi-square test and Fisher’s exact test;
+- [Comparing proportions](categorical-tests.llms.md): the [chi-square test](categorical-tests.llms.md#def-chi-square-test) and [Fisher’s exact test](categorical-tests.llms.md#def-fishers-exact), and the [Cochran-Armitage test for trend](categorical-tests.llms.md#def-cochran-armitage-test) across ordered groups;
 - [Stratified tables](stratified-tables.llms.md): [Simpson’s paradox](stratified-tables.llms.md#def-simpsons-paradox), the [Mantel-Haenszel odds ratio](stratified-tables.llms.md#def-mantel-haenszel-odds-ratio), and tests for tables divided into [strata](stratified-tables.llms.md#def-stratum);
 - [Correlation and simple linear regression](correlation-regression.llms.md);
 - [R-squared and nested regression models](r-squared-nested-models.llms.md): the [coefficient of determination](r-squared-nested-models.llms.md#def-r-squared) and the [partial F-test](r-squared-nested-models.llms.md#def-partial-f-test);
