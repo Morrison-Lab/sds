@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 03:45:15 (PST)
+Last modified: 2026-12-29 05:47:07 (PST)
 
 # 1 Scientific models
 
@@ -636,7 +636,14 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 > &= \sum_{i=1}^n{\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} - {\mathbb{E}\mathopen{}\left[n \bar X^2\right]\mathclose{}}
 > && \text{(linearity of expectation)}\\
 > &= \sum_{i=1}^n{\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}} - n {\mathbb{E}\mathopen{}\left[\bar X^2\right]\mathclose{}}
-> && \text{(factor the constant $n$ out of the expectation)}\\
+> && \text{(factor the constant $n$ out of the expectation)}
+> \end{aligned}
+> \tag{7}$$
+>
+> Then substitute the two expectations, and simplify:
+>
+> $$\begin{aligned}
+> {\mathbb{E}\mathopen{}\left[\sum_{i=1}^n(X_i- \bar X)^2\right]\mathclose{}}
 > &= \sum_{i=1}^n(\sigma^2+ \mu^2) - n {\mathbb{E}\mathopen{}\left[\bar X^2\right]\mathclose{}}
 > && \text{(substitute ${\mathbb{E}\mathopen{}\left[X_i^2\right]\mathclose{}}$)}\\
 > &= n(\sigma^2+ \mu^2) - n {\mathbb{E}\mathopen{}\left[\bar X^2\right]\mathclose{}}
@@ -655,7 +662,8 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 > && \text{(cancel $n\mu^2$)}\\
 > &= (n - 1)\sigma^2
 > && \text{(factor out $\sigma^2$)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{8}$$
 >
 > So
 >
@@ -684,7 +692,45 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 > && \text{(multiply)}
 > \end{aligned}$$
 >
-> This estimator is biased: on average it underestimates $\sigma^2$, by an amount that shrinks to zero as $n$ grows.
+> This estimator is biased: on average it underestimates $\sigma^2$, by an amount that shrinks to zero as $n$ grows. [Figure 2](#fig-biased-variance-mle) shows both [expected values](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
+>
+> > **NOTE:**
+> >
+> > Show the plotting code
+> >
+> > ``` downlit
+> > expected_values <- tibble::tibble(n = 2:20) |>
+> >   dplyr::mutate(
+> >     `Divide by n` = (n - 1) / n,
+> >     `Sample variance` = 1
+> >   ) |>
+> >   tidyr::pivot_longer(
+> >     cols = !n,
+> >     names_to = "estimator",
+> >     values_to = "expected_ratio"
+> >   ) |>
+> >   labelled::set_variable_labels(
+> >     n = "Sample size",
+> >     estimator = "Estimator",
+> >     expected_ratio = "Expected value / true variance"
+> >   )
+> >
+> > expected_values |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = n,
+> >     y = expected_ratio,
+> >     color = estimator,
+> >     shape = estimator
+> >   ) +
+> >   ggplot2::geom_point(size = 2) +
+> >   ggplot2::expand_limits(y = 0) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Two series of points against the sample size, from 2 to 20. The sample variance's points all lie at 1. The divide-by-n estimator's points start at one half and rise toward 1 without reaching it.](estimation_files/figure-html/biased-variance-mle-1.png)](estimation_files/figure-html/biased-variance-mle-1.png "Figure 2: The expected value of each estimator, divided by the true variance \sigma^2, at sample sizes from 2 to 20. The dots of the sample variance stay at 1. The dots of the divide-by-n estimator have height \frac{n-1}{n}, which is below 1 at every sample size.")
+> >
+> > Figure 2: The [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of each [estimator](#def-estimator), divided by the true [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$, at [sample](exploratory-descriptive.llms.md#def-sample) sizes from 2 to 20. The dots of the [sample variance](exploratory-descriptive.llms.md#def-sample-variance) stay at 1. The dots of the divide-by-$n$ estimator have height $\frac{n-1}{n}$, which is below 1 at every sample size.
 
 > **NOTE:**
 >
@@ -721,13 +767,13 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 >
 > **Theorem 7 (Properties of unbiased estimators)** If $\hat{\theta}$ is an [unbiased](#def-unbiased) estimator of $\theta$, then:
 >
-> $${\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}} = \theta \tag{7}$$
+> $${\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}} = \theta \tag{9}$$
 >
-> $${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \tag{8}$$
+> $${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \tag{10}$$
 
 > **NOTE:**
 >
-> *Proof*. [Equation 7](#eq-unbiased-exp) is the solution to [Exercise 6](#exr-unbiased-exp), and [Equation 8](#eq-unbiased-mse) is the solution to [Exercise 7](#exr-unbiased-mse).
+> *Proof*. [Equation 9](#eq-unbiased-exp) is the solution to [Exercise 6](#exr-unbiased-exp), and [Equation 10](#eq-unbiased-mse) is the solution to [Exercise 7](#exr-unbiased-mse).
 
 > **NOTE:**
 >
@@ -870,11 +916,11 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 
 > **NOTE:**
 >
-> **Exercise 10 (Standard error of an unbiased estimator)** Using [Equation 8](#eq-unbiased-mse), write the [standard error](#def-SE) of an [unbiased](#def-unbiased) estimator $\hat{\theta}$ in terms of its [pMSE](#def-mse).
+> **Exercise 10 (Standard error of an unbiased estimator)** Using [Equation 10](#eq-unbiased-mse), write the [standard error](#def-SE) of an [unbiased](#def-unbiased) estimator $\hat{\theta}$ in terms of its [pMSE](#def-mse).
 
 > **NOTE:**
 >
-> *Solution 10*. By [Equation 8](#eq-unbiased-mse), ${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$. Taking square roots of both sides,
+> *Solution 10*. By [Equation 10](#eq-unbiased-mse), ${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$. Taking square roots of both sides,
 >
 > $$\begin{aligned}
 >   \sqrt{{\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}} &= {\operatorname{SD}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \\

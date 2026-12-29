@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 03:45:15 (PST)
+Last modified: 2026-12-29 05:47:07 (PST)
 
 # 1 Maximum likelihood for a Bernoulli model without covariates
 
@@ -1073,7 +1073,7 @@ The profile log-likelihood, $\ell_p(\sigma^2) = -\frac{n}{2}{\operatorname{log}\
 
 ## 2.5 Second derivatives
 
-The remaining second derivatives are:
+The remaining [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) both come from the [score](intro-MLEs.llms.md#def-score) for $\sigma^2$. First, [differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) that score in $\sigma^2$:
 
 $$\begin{aligned}
 \frac{\partial^2 \ell}{\partial (\sigma^2)^2}
@@ -1098,7 +1098,13 @@ $$\begin{aligned}
 &= \frac{n}{2}\mathopen{}\left(\sigma^2\right)\mathclose{}^{-2} - \sum_{i=1}^n(x_i- \mu)^2 \mathopen{}\left(\sigma^2\right)\mathclose{}^{-3}
 && \text{(multiply the constants)}\\
 &= \frac{n}{2}\mathopen{}\left(\sigma^2\right)\mathclose{}^{-2} - \mathopen{}\left(\sigma^2\right)\mathclose{}^{-3}\sum_{i=1}^n(x_i- \mu)^2
-&& \text{(reorder the factors)}\\
+&& \text{(reorder the factors)}
+\end{aligned}
+\tag{2}$$
+
+Next, differentiate the score for $\sigma^2$ in $\mu$:
+
+$$\begin{aligned}
 \frac{\partial^2 \ell}{\partial \mu \partial \sigma^2}
 &= \frac{\partial}{\partial \mu}\mathopen{}\left(-\frac{n}{2}\mathopen{}\left(\sigma^2\right)\mathclose{}^{-1}
 + \frac{1}{2}\mathopen{}\left(\sigma^2\right)\mathclose{}^{-2}\sum_{i=1}^n(x_i- \mu)^2\right)\mathclose{}
@@ -1120,7 +1126,8 @@ $$\begin{aligned}
 && \text{(factor the constant $-2$ out of the sum)}\\
 &= -\mathopen{}\left(\sigma^2\right)\mathclose{}^{-2}\sum_{i=1}^n(x_i- \mu)
 && \text{(multiply the constants)}
-\end{aligned}$$
+\end{aligned}
+\tag{3}$$
 
 At the MLE, $\sum_{i=1}^n(x_i- \bar x) = 0$ and $\sum_{i=1}^n(x_i- \bar x)^2 = n\hat{\sigma}^2$ (writing $\hat{\sigma}^2$ for $\hat{\sigma}^2_{\text{ML}}$), so:
 

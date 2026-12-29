@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 03:45:15 (PST)
+Last modified: 2026-12-29 05:47:07 (PST)
 
 This page reviews two ways to relate two continuous variables: correlation coefficients, with tests of whether they differ from zero, and simple linear regression. It uses the $t$ reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
@@ -1438,7 +1438,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > Adding $n {\bar{x}}{\bar{y}}$ to both sides gives $\sum_{i=1}^nx_iy_i= S_{xy}+ n {\bar{x}}{\bar{y}}$. Now compute the solution:
 >
 > $$\begin{aligned}
-> A^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}
+> {A^{-1}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}
 > &= \frac{1}{\det A}
 >   \begin{pmatrix} \sum_{i=1}^nx_i^2 & -n{\bar{x}}\\ -n{\bar{x}}& n \end{pmatrix}
 >   \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}
@@ -1480,7 +1480,14 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 >   {\bar{y}}\sum_{i=1}^nx_i^2 - {\bar{x}}\sum_{i=1}^nx_iy_i\\
 >   \sum_{i=1}^nx_iy_i- n {\bar{x}}{\bar{y}}
 >   \end{pmatrix}
-> && \text{(reorder the terms of the second entry)}\\
+> && \text{(reorder the terms of the second entry)}
+> \end{aligned}
+> \tag{3}$$
+>
+> Then substitute the two expansions, and simplify each entry:
+>
+> $$\begin{aligned}
+> {A^{-1}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}
 > &= \frac{1}{S_{xx}}
 >   \begin{pmatrix}
 >   {\bar{y}}\mathopen{}\left(S_{xx}+ n{\bar{x}}^2\right)\mathclose{} - {\bar{x}}\sum_{i=1}^nx_iy_i\\
@@ -1533,7 +1540,8 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 >   S_{xy}/ S_{xx}
 >   \end{pmatrix}
 > && \text{(cancel $S_{xx}$)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{4}$$
 >
 > Its entries are $\beta_{0}= {\bar{y}}- \beta_{x} {\bar{x}}$ and $\beta_{x} = S_{xy}/ S_{xx}$, the same solution as [Exercise 10](#exr-solve-normal-equations).
 
@@ -1713,7 +1721,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > \vdots \\
 > {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_n}^{\top}
 > \end{bmatrix}.
-> \tag{3}$$
+> \tag{5}$$
 >
 > The entries can be [covariates](model-validation.llms.md#def-covariate), a $1$ for the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), $0/1$ [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) for categories, or [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of covariates, such as $x^2$.
 >
@@ -1726,7 +1734,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > In [simple linear regression](#def-slr) with [covariate](model-validation.llms.md#def-covariate) values $x_1 = 1$, $x_2 = 2$ and $x_3 = 3$, each [covariate vector](#def-slr-covariate-vector) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i= (1, x_i)$, so the [design matrix](#def-design-matrix) is
 >
 > $$\mathbf{X}= \begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix}.
-> \tag{4}$$
+> \tag{6}$$
 >
 > Its first [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column), all 1s, corresponds to the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and its second column holds the covariate values.
 
@@ -1744,7 +1752,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > &= {\mathbf{X}}^{\top}\mathbf{X}
 > && \text{(the rows of $\mathbf{X}$ are the ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{7}$$
 >
 > and
 >
@@ -1756,7 +1764,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > &= {\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
 > && \text{(the rows of $\mathbf{X}$ are the ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i}^{\top}$)}.
 > \end{aligned}
-> \tag{6}$$
+> \tag{8}$$
 >
 > So the [OLS estimates](#def-ols) are $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}= {\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}{\mathbf{X}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$.
 
@@ -1769,7 +1777,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > \underbrace{\mathbf{X}}_{n \times q}
 > \underbrace{{\mathopen{}\left({\mathbf{X}}^{\top}\mathbf{X}\right)\mathclose{}}^{-1}}_{q \times q}
 > \underbrace{{\mathbf{X}}^{\top}}_{q \times n}.
-> \tag{7}$$
+> \tag{9}$$
 >
 > When the design matrix is clear from context, $\mathbf{H}$ denotes ${\mathbf{H}}_{\mathbf{X}}$.
 >
@@ -1789,7 +1797,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > &= \begin{bmatrix} 0.5 & 0.5 \\ 0.5 & 0.5 \end{bmatrix}.
 > && \text{(multiply the matrices)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{10}$$
 >
 > For [outcomes](model-validation.llms.md#def-outcome-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= (y_1, y_2)$, $\mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= ({\bar{y}}, {\bar{y}})$ with ${\bar{y}}= (y_1 + y_2)/2$: the [hat matrix](#def-hat-matrix) replaces each outcome with the [sample mean](exploratory-descriptive.llms.md#def-sample-mean).
 
@@ -1797,7 +1805,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 >
 > *Remark 7* (Why it is called the hat matrix).
 >
-> The [hat matrix](#def-hat-matrix) turns the [outcome vector](model-validation.llms.md#def-outcome-vector) into the [fitted values](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value) of the [OLS](#def-ols) fit, by [Theorem 6](#thm-ols-slr-vector), [Equation 5](#eq-design-matrix-gram), [Equation 6](#eq-design-matrix-cross) and [Equation 7](#eq-hat-matrix):
+> The [hat matrix](#def-hat-matrix) turns the [outcome vector](model-validation.llms.md#def-outcome-vector) into the [fitted values](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value) of the [OLS](#def-ols) fit, by [Theorem 6](#thm-ols-slr-vector), [Equation 7](#eq-design-matrix-gram), [Equation 8](#eq-design-matrix-cross) and [Equation 9](#eq-hat-matrix):
 >
 > $$\begin{aligned}
 > \mathbf{X}\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}
@@ -1807,7 +1815,7 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > &= \mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
 > && \text{(definition of } \mathbf{H}\text{)}.
 > \end{aligned}
-> \tag{9}$$
+> \tag{11}$$
 >
 > [Multiplying](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matvec-mult) by $\mathbf{H}$ “puts a hat” on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, which is where the name comes from. In [Example 9](#exm-hat-matrix), $\mathbf{H}$ puts a hat on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ by replacing each [outcome](model-validation.llms.md#def-outcome-vector) with the [sample mean](exploratory-descriptive.llms.md#def-sample-mean).
 
@@ -1818,11 +1826,11 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > $${\mathbf{H}}^{\top} = \mathbf{H}
 > \quad \text{and} \quad
 > \mathbf{H}^2 = \mathbf{H}.
-> \tag{10}$$
+> \tag{12}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Equation 7](#eq-hat-matrix), $\mathbf{H}$ is the [projection matrix onto the column space](https://morrison-lab.github.io/lads/linear-algebra-projections.html#def-column-space-projector) of $\mathbf{X}$, which is [an orthogonal projection matrix](https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-column-space-projector).
+> *Proof*. By [Equation 9](#eq-hat-matrix), $\mathbf{H}$ is the [projection matrix onto the column space](https://morrison-lab.github.io/lads/linear-algebra-projections.html#def-column-space-projector) of $\mathbf{X}$, which is [an orthogonal projection matrix](https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-column-space-projector).
 
 > **NOTE:**
 >
@@ -1831,11 +1839,11 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 > $$\mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathcal{C}(\mathbf{X})
 > \quad \text{and} \quad
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathcal{C}(\mathbf{X})^\perp.
-> \tag{11}$$
+> \tag{13}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Equation 7](#eq-hat-matrix), $\mathbf{H}$ is the [projection matrix onto the column space](https://morrison-lab.github.io/lads/linear-algebra-projections.html#def-column-space-projector) of $\mathbf{X}$, so $\mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is [the orthogonal projection of](https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-column-space-projector-projects) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{C}(\mathbf{X})$.
+> *Proof*. By [Equation 9](#eq-hat-matrix), $\mathbf{H}$ is the [projection matrix onto the column space](https://morrison-lab.github.io/lads/linear-algebra-projections.html#def-column-space-projector) of $\mathbf{X}$, so $\mathbf{H}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is [the orthogonal projection of](https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-column-space-projector-projects) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ onto $\mathcal{C}(\mathbf{X})$.
 
 ## 3.4 Fitting a simple linear regression in R
 
