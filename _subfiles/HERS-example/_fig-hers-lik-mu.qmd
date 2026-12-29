@@ -1,0 +1,66 @@
+In @fig-hers-lik-mu, both curves peak at $\emean_{\text{ML}}$.
+@fig-likelihood-mu is the [graph](@mcs:def-graph) of the [likelihood](#def-lik),
+and @fig-loglik-mu is the graph of the [log-likelihood](#def-loglik).
+Both fix $\sdpar$ at $\esdpar_{\text{ML}}$.
+
+```{r}
+#| code-fold: true
+mean_args <- list(sigma = sigma_hat, x = glucose_data)
+# plotmath draws the Greek letter in every output format
+mean_label <- quote("Mean," ~ mu)
+lik_label <- "Likelihood"
+loglik_label <- "Log-likelihood"
+# the horizontal range of both panels
+mean_limits <- mu_hat + c(-1, 1) * sigma_hat
+mean_limits
+```
+
+::: {#fig-hers-lik-mu layout-ncol="2"}
+
+::: {#fig-likelihood-mu}
+
+```{r}
+ggplot2::ggplot() +
+  ggplot2::geom_function(
+    fun = lik,
+    args = mean_args
+  ) +
+  ggplot2::xlim(mean_limits) +
+  ggplot2::xlab(mean_label) +
+  ggplot2::ylab(lik_label) +
+  ggplot2::geom_vline(
+    xintercept = mu_hat,
+    col = "red"
+  )
+```
+
+Likelihood
+
+:::
+
+::: {#fig-loglik-mu}
+
+```{r}
+ggplot2::ggplot() +
+  ggplot2::geom_function(
+    fun = loglik,
+    args = mean_args
+  ) +
+  ggplot2::xlim(mean_limits) +
+  ggplot2::xlab(mean_label) +
+  ggplot2::ylab(loglik_label) +
+  ggplot2::geom_vline(
+    xintercept = mu_hat,
+    col = "red"
+  )
+```
+
+Log-likelihood
+
+:::
+
+Likelihood and log-likelihood of the HERS glucose data as functions of $\mean$,
+with $\sdpar = \esdpar_{\text{ML}}$.
+The red line marks $\emean_{\text{ML}}$.
+
+:::

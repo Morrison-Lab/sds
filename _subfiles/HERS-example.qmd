@@ -22,6 +22,14 @@ the properties of maximum likelihood estimation for that model.
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/HERS-example/_fig-hers-lik-mu.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/HERS-example/_fig-hers-lik-sigma.qmd >}}
+
+{{< slidebreak >}}
+
 ### Log-likelihood surface
 
 {{< include sds/_subfiles/HERS-example/_sec-hers-3d.qmd >}}
