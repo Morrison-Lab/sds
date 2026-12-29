@@ -204,8 +204,9 @@ following the University of Washington's CSE 312 [@fiveminuteai_probstat].
 {{< include sds/_subfiles/inference/_exm-margin-error.qmd >}}
 
 ::: {.videos}
-5MinuteAI explains [confidence intervals](https://www.youtube.com/watch?v=XdaAhYUqWsg) in five minutes,
-following the University of Washington's CSE 312 [@fiveminuteai_probstat].
+- 5MinuteAI explains [confidence intervals](https://www.youtube.com/watch?v=XdaAhYUqWsg) in five minutes,
+  following the University of Washington's CSE 312 [@fiveminuteai_probstat].
+- Stats with Brian explains [what a confidence interval means](https://www.youtube.com/watch?v=JyByW8YURGU) [@statswithbrian_videos].
 :::
 
 ::: {.reading}
