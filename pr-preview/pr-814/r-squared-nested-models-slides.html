@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 06:36:39 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 07:13:30 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -572,7 +572,7 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/variance-covariance.h
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="r-squared-nested-models_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Deviations of fasting glucose in HERS from its mean and from the OLS line, by BMI. The squares of the deviations on the left add up to the TSS, and those on the right to the RSS."><img data-src="r-squared-nested-models_files/figure-html/unnamed-chunk-2-1.png" width="672"></a></p>
+<figure><p><a href="r-squared-nested-models_files/figure-revealjs/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Deviations of fasting glucose in HERS from its mean and from the OLS line, by BMI. The squares of the deviations on the left add up to the TSS, and those on the right to the RSS."><img data-src="r-squared-nested-models_files/figure-revealjs/unnamed-chunk-2-1.png" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -660,7 +660,7 @@ Figure&nbsp;2: Mean fasting glucose against body mass index in the two models fo
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="r-squared-nested-models_files/figure-html/hers-nested-models-lines-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Mean fasting glucose against body mass index in the two models for HERS. The larger model has one line for participants who exercise and one for those who do not, both drawn at the mean age."><img data-src="r-squared-nested-models_files/figure-html/hers-nested-models-lines-1.png" alt="Three rising lines of mean glucose against BMI, close together. In the larger model, the line for participants who exercise runs about 3 mg/dL below the parallel line for those who do not. The line of the smaller model is slightly steeper and starts between them." width="672"></a></p>
+<figure><p><a href="r-squared-nested-models_files/figure-revealjs/hers-nested-models-lines-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Mean fasting glucose against body mass index in the two models for HERS. The larger model has one line for participants who exercise and one for those who do not, both drawn at the mean age."><img data-src="r-squared-nested-models_files/figure-revealjs/hers-nested-models-lines-1.png" alt="Three rising lines of mean glucose against BMI, close together. In the larger model, the line for participants who exercise runs about 3 mg/dL below the parallel line for those who do not. The line of the smaller model is slightly steeper and starts between them." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1444,6 +1444,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
