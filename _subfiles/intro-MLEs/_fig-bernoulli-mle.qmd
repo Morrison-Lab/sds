@@ -1,0 +1,32 @@
+::: {#fig-bernoulli-mle}
+
+```{r}
+#| label: birthwt-loglik-curve
+#| fig-alt: >-
+#|   A curve of the log-likelihood against the probability of low weight.
+#|   It climbs to a single peak and falls on the other side.
+#|   A dashed vertical line at the sample proportion goes through the peak.
+#| fig-height: 3
+prob_grid <- seq(0.15, 0.5, by = 0.002)
+
+loglik_curve <- dplyr::tibble(
+  `Probability of a low birth weight` = prob_grid,
+  `Log-likelihood` =
+    n_low * log(prob_grid) +
+    (n_births - n_low) * log(1 - prob_grid)
+)
+
+loglik_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `Probability of a low birth weight`,
+    y = `Log-likelihood`
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_vline(xintercept = n_low / n_births, linetype = "dashed")
+```
+
+[Log-likelihood](#def-loglik) of the `birthwt` [data](#def-data-set) against the [probability](@pds:def-probability) of a low birth weight. <!-- check-forward-crossrefs: allow: a source line naming the data, not a prerequisite -->
+The dashed line marks the [sample mean](#def-sample-mean).
+
+:::
