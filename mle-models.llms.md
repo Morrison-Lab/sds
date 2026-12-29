@@ -2,13 +2,25 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-28 20:49:12 (PST)
+Last modified: 2026-12-29 03:45:15 (PST)
 
 # 1 Maximum likelihood for a Bernoulli model without covariates
 
-## 1.1 The likelihood
+## 1.1 Likelihood and log-likelihood
+
+### 1.1.1 The likelihood
 
 > **NOTE:**
 >
@@ -57,7 +69,7 @@ Last modified: 2026-12-28 20:49:12 (PST)
 >
 > *Proof*. This is the solution to [Exercise 1](#exr-bernoulli-likelihood-one-group), worked in [Solution 1](#sol-bernoulli-likelihood-one-group).
 
-## 1.2 Log-likelihood contributions
+### 1.1.2 Log-likelihood contributions
 
 > **NOTE:**
 >
@@ -126,7 +138,7 @@ Last modified: 2026-12-28 20:49:12 (PST)
 >
 > *Proof*. This is the solution to [Exercise 3](#exr-bernoulli-loglik-contribution-logodds), worked in [Solution 3](#sol-bernoulli-loglik-contribution-logodds). It follows from [Theorem 2](#thm-bernoulli-loglik-contribution).
 
-## 1.3 The log-likelihood of the sample
+### 1.1.3 The log-likelihood of the sample
 
 > **NOTE:**
 >
@@ -166,7 +178,9 @@ Last modified: 2026-12-28 20:49:12 (PST)
 >
 > *Proof*. This is the solution to [Exercise 4](#exr-bernoulli-loglik-one-group), worked in [Solution 4](#sol-bernoulli-loglik-one-group). It builds on [Theorem 1](#thm-bernoulli-likelihood-one-group).
 
-## 1.4 Score contributions
+## 1.2 Score function
+
+### 1.2.1 Score contributions
 
 > **NOTE:**
 >
@@ -353,7 +367,7 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 >
 > *Proof*. The [score](intro-MLEs.llms.md#def-score) contribution as $(y_i- \pi) / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}$ is the solution to [Exercise 7](#exr-bernoulli-score-contribution), worked in [Solution 7](#sol-bernoulli-score-contribution). The form in terms of the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) is the solution to [Exercise 8](#exr-bernoulli-score-contribution-deviation), worked in [Solution 8](#sol-bernoulli-score-contribution-deviation).
 
-## 1.5 The score function of the sample
+### 1.2.2 The score function of the sample
 
 > **NOTE:**
 >
@@ -414,7 +428,7 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 >
 > *Proof*. The first equality is the solution to [Exercise 10](#exr-bernoulli-score-sum), worked in [Solution 10](#sol-bernoulli-score-sum). The second is the solution to [Exercise 9](#exr-bernoulli-sample-mean-deviation), worked in [Solution 9](#sol-bernoulli-sample-mean-deviation).
 
-## 1.6 Solving the score equation
+### 1.2.3 Solving the score equation
 
 > **NOTE:**
 >
@@ -451,7 +465,9 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 >
 > For $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) [observations](exploratory-descriptive.llms.md#def-observation) with $r = \sum_{i=1}^ny_i$ successes, the score is $\sum_{i=1}^n(y_i- \pi)/\mathopen{}\left(\pi(1 - \pi)\right)\mathclose{} = (r - n\pi)/\mathopen{}\left(\pi(1-\pi)\right)\mathclose{}$ (summing [Bernoulli score](#thm-bernoulli-score) over the observations), so for $0 < r < n$ the score equation $(r - n\pi)/\mathopen{}\left(\pi(1-\pi)\right)\mathclose{} = 0$ has the single solution $\pi= r/n$.
 
-## 1.7 Hessian contributions
+## 1.3 Hessian
+
+### 1.3.1 Hessian contributions
 
 > **NOTE:**
 >
@@ -675,7 +691,7 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 >
 > *Proof*. This is the solution to [Exercise 14](#exr-bernoulli-hessian-contribution-fraction), worked in [Solution 14](#sol-bernoulli-hessian-contribution-fraction). It follows from [Corollary 2](#cor-bernoulli-hessian-contribution-precision).
 
-## 1.8 The Hessian of the sample
+### 1.3.2 The Hessian of the sample
 
 > **NOTE:**
 >
@@ -711,7 +727,7 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 >
 > *Proof*. This is the solution to [Exercise 15](#exr-bernoulli-hessian-sum), worked in [Solution 15](#sol-bernoulli-hessian-sum).
 
-## 1.9 Checking that the Hessian is negative definite
+### 1.3.3 Checking that the Hessian is negative definite
 
 > **NOTE:**
 >
@@ -741,7 +757,7 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 >
 > *Proof*. This is the solution to [Exercise 16](#exr-bernoulli-hessian-nd), worked in [Solution 16](#sol-bernoulli-hessian-nd). It builds on [Theorem 9](#thm-bernoulli-hessian-sum).
 
-## 1.10 The maximum likelihood estimate
+## 1.4 The maximum likelihood estimate
 
 > **NOTE:**
 >
@@ -760,6 +776,64 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 > **NOTE:**
 >
 > *Proof*. This is the solution to [Exercise 17](#exr-bernoulli-mle), worked in [Solution 17](#sol-bernoulli-mle). It builds on [Theorem 7](#thm-bernoulli-score-equation) and [Theorem 10](#thm-bernoulli-hessian-nd).
+
+> **NOTE:**
+>
+> **Example 5 (Maximum likelihood estimate of the proportion of low birth weights)** The `birthwt` [data](model-validation.llms.md#def-data-set) hold births at Baystate Medical Center in Springfield, Massachusetts [\[3\]](#ref-hosmer1989applied). Model the births as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) variables. Each birth has [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) $\pi$ of a weight below 2.5 kg:
+>
+> Show code
+>
+> ``` downlit
+> births <- readr::read_csv("data/birthwt.csv", show_col_types = FALSE)
+> low_weight <- births$low
+> n_births <- length(low_weight)
+> n_low <- sum(low_weight)
+> c(births = n_births, low = n_low, proportion = n_low / n_births)
+> #>     births        low proportion 
+> #> 189.000000  59.000000   0.312169
+> ```
+>
+> The [maximum likelihood estimate is the sample mean](#thm-bernoulli-mle):
+>
+> $$\begin{aligned}
+> \hat{\pi}_{\text{ML}}
+> &= {\bar{y}}&& \text{(sample mean)}
+> \\
+> &= \frac{59}{189} && \text{(counts from the data)}
+> \\
+> &\approx 0.312 && \text{(round to three places)}
+> \end{aligned}
+> \tag{1}$$
+>
+> [Figure 1](#fig-bernoulli-mle) shows that the [log-likelihood](intro-MLEs.llms.md#def-loglik) peaks there.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > prob_grid <- seq(0.15, 0.5, by = 0.002)
+> >
+> > loglik_curve <- dplyr::tibble(
+> >   `Probability of a low birth weight` = prob_grid,
+> >   `Log-likelihood` =
+> >     n_low * log(prob_grid) +
+> >     (n_births - n_low) * log(1 - prob_grid)
+> > )
+> >
+> > loglik_curve |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = `Probability of a low birth weight`,
+> >     y = `Log-likelihood`
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_vline(xintercept = n_low / n_births, linetype = "dashed")
+> > ```
+> >
+> > [![A curve of the log-likelihood against the probability of low weight. It climbs to a single peak and falls on the other side. A dashed vertical line at the sample proportion goes through the peak.](mle-models_files/figure-html/birthwt-loglik-curve-1.png)](mle-models_files/figure-html/birthwt-loglik-curve-1.png "Figure 1: Log-likelihood of the birthwt data against the probability of a low birth weight.  The dashed line marks the sample mean.")
+> >
+> > Figure 1: [Log-likelihood](intro-MLEs.llms.md#def-loglik) of the `birthwt` [data](model-validation.llms.md#def-data-set) against the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a low birth weight. The dashed line marks the [sample mean](exploratory-descriptive.llms.md#def-sample-mean).
 
 # 2 Maximum likelihood for univariate Gaussian models
 
@@ -955,7 +1029,7 @@ so for every fixed $\sigma^2$, $\ell$ is maximized over $\mu$ at $\bar x$, and $
 
 > **NOTE:**
 >
-> **Example 5 (Profile log-likelihood of a Gaussian variance)** In the Gaussian model, $\hat{\mu}= \bar x$ maximizes $\ell$ over $\mu$ for every value of $\sigma^2$ ([Gaussian MLEs](#sec-gaussian-mle)), so the profile log-likelihood of $\sigma^2$ is
+> **Example 6 (Profile log-likelihood of a Gaussian variance)** In the Gaussian model, $\hat{\mu}= \bar x$ maximizes $\ell$ over $\mu$ for every value of $\sigma^2$ ([Gaussian MLEs](#sec-gaussian-mle)), so the profile log-likelihood of $\sigma^2$ is
 >
 > $$\begin{aligned}
 > \ell_p(\sigma^2)
@@ -1091,7 +1165,7 @@ $${\mathopen{}\left(I(\hat{\mu}, \hat{\sigma}^2)\right)\mathclose{}}^{-1} =
 
 By [the asymptotic distribution of the MLE](intro-MLEs.llms.md#thm-dist-mle), the estimated standard errors are ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}\right)\mathclose{}} = \hat{\sigma}/\sqrt{n}$ and ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\sigma}^2\right)\mathclose{}} = \hat{\sigma}^2\sqrt{2/n}$, and the two estimates are approximately uncorrelated in large samples.
 
-See also [\[3\]](#ref-CaseBerg01), Example 7.2.12.
+See also [\[4\]](#ref-CaseBerg01), Example 7.2.12.
 
 # 3 Practice exercises
 
@@ -1253,7 +1327,7 @@ See also [\[3\]](#ref-CaseBerg01), Example 7.2.12.
 
 > **NOTE:**
 >
-> **Exercise 19 (Gaussian log-likelihood (adapted from Kleinbaum et al. [\[4\]](#ref-kleinbaum2014applied), Chapter 5))** Let $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{N}(\mu, \sigma^2)$.
+> **Exercise 19 (Gaussian log-likelihood (adapted from Kleinbaum et al. [\[5\]](#ref-kleinbaum2014applied), Chapter 5))** Let $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{N}(\mu, \sigma^2)$.
 >
 > **(a)** Write the likelihood $\mathcal{L}(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ for the observed data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_n)$.
 >
@@ -1925,9 +1999,13 @@ A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 
 
 \[3\]
 
-G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
+D. W. Hosmer and S. Lemeshow, *Applied logistic regression*. New York: Wiley, 1989.
 
 \[4\]
+
+G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
+
+\[5\]
 
 D. G. Kleinbaum, L. L. Kupper, A. Nizam, K. Muller, and E. Rosenberg, *Applied regression analysis and other multivariable methods*, 5th ed. Cengage Learning, 2014. Available: <https://www.cengage.com/c/applied-regression-analysis-and-other-multivariable-methods-5e-kleinbaum/9781285051086/>
 

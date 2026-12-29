@@ -12,7 +12,10 @@
 <script src="site_libs/quarto-contrib/qwx-a11y-0.17.1/a11y.js"></script>
 <link href="site_libs/quarto-contrib/qwx-a11y-0.17.1/a11y.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/qwx-slide-room-0.17.1/slide-room.js"></script>
-<link href="site_libs/quarto-contrib/code-language-labels-1.2.1/code-language-labels.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="site_libs/quarto-contrib/code-language-labels-1.2.1/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Statistics for Data Science – Maximum Likelihood for Bernoulli and Gaussian Models</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -38,6 +41,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -291,16 +360,18 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 20:49:12 (PST)</p>
-</section><section class="slide level2"><!-- check-heading-siblings: allow: the Bernoulli section moved here unchanged from intro-MLEs (#743); grouping its subheadings is #744 --></section><section id="sec-bernoulli-mle" class="slide level2" data-number="1"><h2>
+  <p class="date">Last modified: 2026-12-29 03:45:15 (PST)</p>
+</section><section id="sec-bernoulli-mle" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Maximum likelihood for a Bernoulli model without covariates</h2>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
 }
 </style>
-<h3 data-number="1.1" id="the-likelihood">
-<span class="header-section-number">1.1</span> The likelihood</h3>
+<h3 data-number="1.1" id="likelihood-and-log-likelihood">
+<span class="header-section-number">1.1</span> Likelihood and log-likelihood</h3>
+<h4 data-number="1.1.1" id="the-likelihood">
+<span class="header-section-number">1.1.1</span> The likelihood</h4>
 <div id="exr-bernoulli-likelihood-one-group" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Likelihood of binary outcomes with one event probability)</strong></span> A binary outcome <span class="math inline">\(Y\)</span> with event probability <span class="math inline">\(\pi\)</span> has</p>
 <p><span id="eqn-01fd8845" class="equation-anchor-auto"><span class="math display">\[
@@ -345,8 +416,8 @@ text-align: center;
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-bernoulli-likelihood-one-group" class="quarto-xref">Exercise&nbsp;1</a>, worked in <a href="#/sol-bernoulli-likelihood-one-group" class="quarto-xref">Solution&nbsp;1</a>.</p>
 </div>
-</section><section class="slide level2"><h3 data-number="1.2" id="log-likelihood-contributions">
-<span class="header-section-number">1.2</span> Log-likelihood contributions</h3>
+</section><section class="slide level2"><h4 data-number="1.1.2" id="log-likelihood-contributions">
+<span class="header-section-number">1.1.2</span> Log-likelihood contributions</h4>
 <div id="exr-bernoulli-loglik-contribution" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 2 (Log-likelihood contribution of one binary outcome)</strong></span> Let:</p>
 <ul>
@@ -409,8 +480,8 @@ text-align: center;
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-bernoulli-loglik-contribution-logodds" class="quarto-xref">Exercise&nbsp;3</a>, worked in <a href="#/sol-bernoulli-loglik-contribution-logodds" class="quarto-xref">Solution&nbsp;3</a>. It follows from <a href="#/thm-bernoulli-loglik-contribution" class="quarto-xref">Theorem&nbsp;2</a>.</p>
 </div>
-</section><section class="slide level2"><h3 data-number="1.3" id="the-log-likelihood-of-the-sample">
-<span class="header-section-number">1.3</span> The log-likelihood of the sample</h3>
+</section><section class="slide level2"><h4 data-number="1.1.3" id="the-log-likelihood-of-the-sample">
+<span class="header-section-number">1.1.3</span> The log-likelihood of the sample</h4>
 <div id="exr-bernoulli-loglik-one-group" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (Log-likelihood of binary outcomes with one event probability)</strong></span> Derive the <a href="./intro-MLEs.html#def-loglik">log-likelihood</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> from <a href="#/exr-bernoulli-likelihood-one-group" class="quarto-xref">Exercise&nbsp;1</a>.</p>
 </div>
@@ -445,8 +516,10 @@ text-align: center;
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-bernoulli-loglik-one-group" class="quarto-xref">Exercise&nbsp;4</a>, worked in <a href="#/sol-bernoulli-loglik-one-group" class="quarto-xref">Solution&nbsp;4</a>. It builds on <a href="#/thm-bernoulli-likelihood-one-group" class="quarto-xref">Theorem&nbsp;1</a>.</p>
 </div>
-</section><section class="slide level2"><h3 data-number="1.4" id="score-contributions">
-<span class="header-section-number">1.4</span> Score contributions</h3>
+</section><section class="slide level2"><h3 data-number="1.2" id="score-function">
+<span class="header-section-number">1.2</span> Score function</h3>
+<h4 data-number="1.2.1" id="score-contributions">
+<span class="header-section-number">1.2.1</span> Score contributions</h4>
 <div id="exm-precision-bernoulli" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Precision of a Bernoulli variable)</strong></span> If <span class="math inline">\(Y\)</span> is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli">Bernoulli</a> variable, <span class="math inline">\(Y\sim \operatorname{Ber}(\pi)\)</span> with <span class="math inline">\(\pi\in (0, 1)\)</span>, then <span class="math inline">\({\operatorname{Var}\mathopen{}\left(Y\right)\mathclose{}} = \pi(1 - \pi)\)</span>, so the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-precision">precision</a> of <span class="math inline">\(Y\)</span> is <span class="math inline">\(\kappa= 1 / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}\)</span>.</p>
 </div>
@@ -617,8 +690,8 @@ text-align: center;
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="./intro-MLEs.html#def-score">score</a> contribution as <span class="math inline">\((y_i- \pi) / \mathopen{}\left(\pi(1 - \pi)\right)\mathclose{}\)</span> is the solution to <a href="#/exr-bernoulli-score-contribution" class="quarto-xref">Exercise&nbsp;7</a>, worked in <a href="#/sol-bernoulli-score-contribution" class="quarto-xref">Solution&nbsp;7</a>. The form in terms of the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean">deviation</a> is the solution to <a href="#/exr-bernoulli-score-contribution-deviation" class="quarto-xref">Exercise&nbsp;8</a>, worked in <a href="#/sol-bernoulli-score-contribution-deviation" class="quarto-xref">Solution&nbsp;8</a>.</p>
 </div>
-</section><section class="slide level2"><h3 data-number="1.5" id="the-score-function-of-the-sample">
-<span class="header-section-number">1.5</span> The score function of the sample</h3>
+</section><section class="slide level2"><h4 data-number="1.2.2" id="the-score-function-of-the-sample">
+<span class="header-section-number">1.2.2</span> The score function of the sample</h4>
 <div id="exr-bernoulli-sample-mean-deviation" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 9 (Sample mean of the deviations of a binary sample)</strong></span> In the setting of <a href="#/exr-bernoulli-score-contribution" class="quarto-xref">Exercise&nbsp;7</a>, let:</p>
 <ul>
@@ -677,8 +750,8 @@ text-align: center;
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The first equality is the solution to <a href="#/exr-bernoulli-score-sum" class="quarto-xref">Exercise&nbsp;10</a>, worked in <a href="#/sol-bernoulli-score-sum" class="quarto-xref">Solution&nbsp;10</a>. The second is the solution to <a href="#/exr-bernoulli-sample-mean-deviation" class="quarto-xref">Exercise&nbsp;9</a>, worked in <a href="#/sol-bernoulli-sample-mean-deviation" class="quarto-xref">Solution&nbsp;9</a>.</p>
 </div>
-</section><section class="slide level2"><h3 data-number="1.6" id="solving-the-score-equation">
-<span class="header-section-number">1.6</span> Solving the score equation</h3>
+</section><section class="slide level2"><h4 data-number="1.2.3" id="solving-the-score-equation">
+<span class="header-section-number">1.2.3</span> Solving the score equation</h4>
 <div id="exr-bernoulli-score-equation" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 11 (Solving the score equation of a binary sample)</strong></span> In the setting of <a href="#/exr-bernoulli-score-sum" class="quarto-xref">Exercise&nbsp;10</a>, assume <span class="math inline">\({\bar{y}}\in (0, 1)\)</span>: the <a href="./exploratory-descriptive.html#def-sample">sample</a> has at least one <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">event</a> and at least one non-event. Solve the <a href="./intro-MLEs.html#def-score-equation">score equation</a> <span class="math inline">\(\ell'(\pi) = 0\)</span> for <span class="math inline">\(\pi\in (0, 1)\)</span>.</p>
 </div>
@@ -709,8 +782,10 @@ text-align: center;
 <!-- no-figure: the example is a hand derivation of one equation -->
 <p>For <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli">Bernoulli</a> <a href="./exploratory-descriptive.html#def-observation">observations</a> with <span class="math inline">\(r = \sum_{i=1}^ny_i\)</span> successes, the score is <span class="math inline">\(\sum_{i=1}^n(y_i- \pi)/\mathopen{}\left(\pi(1 - \pi)\right)\mathclose{} = (r - n\pi)/\mathopen{}\left(\pi(1-\pi)\right)\mathclose{}\)</span> (summing <a href="#/thm-bernoulli-score">Bernoulli score</a> over the observations), so for <span class="math inline">\(0 &lt; r &lt; n\)</span> the score equation <span class="math inline">\((r - n\pi)/\mathopen{}\left(\pi(1-\pi)\right)\mathclose{} = 0\)</span> has the single solution <span class="math inline">\(\pi= r/n\)</span>.</p>
 </div>
-</section><section class="slide level2"><h3 data-number="1.7" id="hessian-contributions">
-<span class="header-section-number">1.7</span> Hessian contributions</h3>
+</section><section class="slide level2"><h3 data-number="1.3" id="hessian">
+<span class="header-section-number">1.3</span> Hessian</h3>
+<h4 data-number="1.3.1" id="hessian-contributions">
+<span class="header-section-number">1.3.1</span> Hessian contributions</h4>
 <div id="exr-bernoulli-hessian-contribution" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 12 (Hessian contribution of one binary outcome)</strong></span> In the setting of <a href="#/exr-bernoulli-score-contribution" class="quarto-xref">Exercise&nbsp;7</a>, derive the <a href="./intro-MLEs.html#def-hessian">Hessian</a> contribution <span class="math inline">\(\ell''_i(\pi) \stackrel{\text{def}}{=}\frac{\partial}{\partial \pi} \ell'_i(\pi)\)</span> of observation <span class="math inline">\(i\)</span>. Start from the <a href="./intro-MLEs.html#def-score">score</a> contribution written as a difference of two fractions, <span class="math inline">\(\ell'_i(\pi) = y_i/ \pi- (1 - y_i) / (1 - \pi)\)</span>, the form in <a href="#/sol-derive-bernoulli-score" class="quarto-xref">Solution&nbsp;5</a> before its fractions are combined.</p>
 </div>
@@ -918,8 +993,8 @@ text-align: center;
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-bernoulli-hessian-contribution-fraction" class="quarto-xref">Exercise&nbsp;14</a>, worked in <a href="#/sol-bernoulli-hessian-contribution-fraction" class="quarto-xref">Solution&nbsp;14</a>. It follows from <a href="#/cor-bernoulli-hessian-contribution-precision" class="quarto-xref">Corollary&nbsp;2</a>.</p>
 </div>
-</section><section class="slide level2"><h3 data-number="1.8" id="the-hessian-of-the-sample">
-<span class="header-section-number">1.8</span> The Hessian of the sample</h3>
+</section><section class="slide level2"><h4 data-number="1.3.2" id="the-hessian-of-the-sample">
+<span class="header-section-number">1.3.2</span> The Hessian of the sample</h4>
 <div id="exr-bernoulli-hessian-sum" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 15 (Hessian of a binary sample)</strong></span> In the setting of <a href="#/exr-bernoulli-score-sum" class="quarto-xref">Exercise&nbsp;10</a>, assemble the <a href="./intro-MLEs.html#def-hessian">Hessian</a> <span class="math inline">\(\ell''(\pi)\)</span> of the whole <a href="./exploratory-descriptive.html#def-sample">sample</a> from the Hessian contributions.</p>
 </div>
@@ -951,8 +1026,8 @@ text-align: center;
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-bernoulli-hessian-sum" class="quarto-xref">Exercise&nbsp;15</a>, worked in <a href="#/sol-bernoulli-hessian-sum" class="quarto-xref">Solution&nbsp;15</a>.</p>
 </div>
-</section><section class="slide level2"><h3 data-number="1.9" id="checking-that-the-hessian-is-negative-definite">
-<span class="header-section-number">1.9</span> Checking that the Hessian is negative definite</h3>
+</section><section class="slide level2"><h4 data-number="1.3.3" id="checking-that-the-hessian-is-negative-definite">
+<span class="header-section-number">1.3.3</span> Checking that the Hessian is negative definite</h4>
 <div id="exr-bernoulli-hessian-nd" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 16 (Negative definiteness of the Hessian of a binary sample)</strong></span> In the setting of <a href="#/exr-bernoulli-hessian-sum" class="quarto-xref">Exercise&nbsp;15</a>, show that the <a href="./intro-MLEs.html#def-hessian">Hessian</a> <span class="math inline">\(\ell''(\pi)\)</span> is negative definite for every <span class="math inline">\(\pi\in (0, 1)\)</span>. <!-- check-term-links: allow --></p>
 </div>
@@ -979,8 +1054,8 @@ text-align: center;
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-bernoulli-hessian-nd" class="quarto-xref">Exercise&nbsp;16</a>, worked in <a href="#/sol-bernoulli-hessian-nd" class="quarto-xref">Solution&nbsp;16</a>. It builds on <a href="#/thm-bernoulli-hessian-sum" class="quarto-xref">Theorem&nbsp;9</a>.</p>
 </div>
-</section><section class="slide level2"><h3 data-number="1.10" id="the-maximum-likelihood-estimate">
-<span class="header-section-number">1.10</span> The maximum likelihood estimate</h3>
+</section><section class="slide level2"><h3 data-number="1.4" id="the-maximum-likelihood-estimate">
+<span class="header-section-number">1.4</span> The maximum likelihood estimate</h3>
 <div id="exr-bernoulli-mle" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 17 (Maximum likelihood estimate of a binary sample)</strong></span> In the setting of <a href="#/exr-bernoulli-score-equation" class="quarto-xref">Exercise&nbsp;11</a>, use <a href="#/thm-bernoulli-hessian-nd" class="quarto-xref">Theorem&nbsp;10</a> to find the <a href="./intro-MLEs.html#def-mle">maximum likelihood estimate</a> <span class="math inline">\(\hat{\pi}_{\text{ML}}\)</span> of <span class="math inline">\(\pi\)</span>.</p>
 </div>
@@ -993,6 +1068,63 @@ text-align: center;
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-bernoulli-mle" class="quarto-xref">Exercise&nbsp;17</a>, worked in <a href="#/sol-bernoulli-mle" class="quarto-xref">Solution&nbsp;17</a>. It builds on <a href="#/thm-bernoulli-score-equation" class="quarto-xref">Theorem&nbsp;7</a> and <a href="#/thm-bernoulli-hessian-nd" class="quarto-xref">Theorem&nbsp;10</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-bernoulli-mle" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (Maximum likelihood estimate of the proportion of low birth weights)</strong></span> The <code>birthwt</code> <a href="model-validation.html#def-data-set">data</a> hold births at Baystate Medical Center in Springfield, Massachusetts <span class="citation" data-cites="hosmer1989applied"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. <!-- check-forward-crossrefs: allow: a source line naming the data, not a prerequisite --> Model the births as <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> variables. Each birth has <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(\pi\)</span> of a weight below 2.5 kg:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>births <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">"data/birthwt.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-2"><a aria-label="2"></a>low_weight <span class="ot">&lt;-</span> births<span class="sc">$</span>low</span>
+<span id="cb1-3"><a aria-label="3"></a>n_births <span class="ot">&lt;-</span> <span class="fu">length</span>(low_weight)</span>
+<span id="cb1-4"><a aria-label="4"></a>n_low <span class="ot">&lt;-</span> <span class="fu">sum</span>(low_weight)</span>
+<span id="cb1-5"><a aria-label="5"></a><span class="fu">c</span>(<span class="at">births =</span> n_births, <span class="at">low =</span> n_low, <span class="at">proportion =</span> n_low <span class="sc">/</span> n_births)</span>
+<span id="cb1-6"><a aria-label="6"></a><span class="co">#&gt;     births        low proportion </span></span>
+<span id="cb1-7"><a aria-label="7"></a><span class="co">#&gt; 189.000000  59.000000   0.312169</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The <a href="#/thm-bernoulli-mle">maximum likelihood estimate is the sample mean</a>:</p>
+<p><span id="eq-bernoulli-mle-birthwt"><span class="math display">\[
+\begin{aligned}
+\hat{\pi}_{\text{ML}}
+&amp;= {\bar{y}}&amp;&amp; \text{(sample mean)}
+\\
+&amp;= \frac{59}{189} &amp;&amp; \text{(counts from the data)}
+\\
+&amp;\approx 0.312 &amp;&amp; \text{(round to three places)}
+\end{aligned}
+\tag{1}\]</span></span></p>
+<p><a href="#/fig-bernoulli-mle" class="quarto-xref">Figure&nbsp;1</a> shows that the <a href="intro-MLEs.html#def-loglik">log-likelihood</a> peaks there.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>prob_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.15</span>, <span class="fl">0.5</span>, <span class="at">by =</span> <span class="fl">0.002</span>)</span>
+<span id="cb2-2"><a aria-label="2"></a></span>
+<span id="cb2-3"><a aria-label="3"></a>loglik_curve <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb2-4"><a aria-label="4"></a>  <span class="st">`</span><span class="at">Probability of a low birth weight</span><span class="st">`</span> <span class="ot">=</span> prob_grid,</span>
+<span id="cb2-5"><a aria-label="5"></a>  <span class="st">`</span><span class="at">Log-likelihood</span><span class="st">`</span> <span class="ot">=</span></span>
+<span id="cb2-6"><a aria-label="6"></a>    n_low <span class="sc">*</span> <span class="fu">log</span>(prob_grid) <span class="sc">+</span></span>
+<span id="cb2-7"><a aria-label="7"></a>    (n_births <span class="sc">-</span> n_low) <span class="sc">*</span> <span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> prob_grid)</span>
+<span id="cb2-8"><a aria-label="8"></a>)</span>
+<span id="cb2-9"><a aria-label="9"></a></span>
+<span id="cb2-10"><a aria-label="10"></a>loglik_curve <span class="sc">|&gt;</span></span>
+<span id="cb2-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb2-13"><a aria-label="13"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">Probability of a low birth weight</span><span class="st">`</span>,</span>
+<span id="cb2-14"><a aria-label="14"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">Log-likelihood</span><span class="st">`</span></span>
+<span id="cb2-15"><a aria-label="15"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb2-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(<span class="at">xintercept =</span> n_low <span class="sc">/</span> n_births, <span class="at">linetype =</span> <span class="st">"dashed"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-bernoulli-mle" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bernoulli-mle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: <a href="intro-MLEs.html#def-loglik">Log-likelihood</a> of the <code>birthwt</code> <a href="model-validation.html#def-data-set">data</a> against the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of a low birth weight. <!-- check-forward-crossrefs: allow: a source line naming the data, not a prerequisite --> The dashed line marks the <a href="exploratory-descriptive.html#def-sample-mean">sample mean</a>.
+</figcaption><div aria-describedby="fig-bernoulli-mle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="mle-models_files/figure-revealjs/birthwt-loglik-curve-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Log-likelihood of the birthwt data against the probability of a low birth weight.  The dashed line marks the sample mean."><img data-src="mle-models_files/figure-revealjs/birthwt-loglik-curve-1.png" alt="A curve of the log-likelihood against the probability of low weight. It climbs to a single peak and falls on the other side. A dashed vertical line at the sample proportion goes through the peak." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section id="sec-gaussian-mle" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> Maximum likelihood for univariate Gaussian models</h2>
@@ -1184,7 +1316,7 @@ n\mu&amp;= \sum_{i=1}^nx_i
 <p><span id="eqn-a9bbba86" class="equation-anchor-auto"><span class="math display">\[\ell_p(\psi) \stackrel{\text{def}}{=}{\ell\mathopen{}\left(\psi, \hat{\lambda}(\psi)\right)\mathclose{}}.\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-profile-loglik" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (Profile log-likelihood of a Gaussian variance)</strong></span> In the Gaussian model, <span class="math inline">\(\hat{\mu}= \bar x\)</span> maximizes <span class="math inline">\(\ell\)</span> over <span class="math inline">\(\mu\)</span> for every value of <span class="math inline">\(\sigma^2\)</span> (<a href="#/sec-gaussian-mle">Gaussian MLEs</a>), so the profile log-likelihood of <span class="math inline">\(\sigma^2\)</span> is</p>
+<p><span class="theorem-title"><strong>Example 6 (Profile log-likelihood of a Gaussian variance)</strong></span> In the Gaussian model, <span class="math inline">\(\hat{\mu}= \bar x\)</span> maximizes <span class="math inline">\(\ell\)</span> over <span class="math inline">\(\mu\)</span> for every value of <span class="math inline">\(\sigma^2\)</span> (<a href="#/sec-gaussian-mle">Gaussian MLEs</a>), so the profile log-likelihood of <span class="math inline">\(\sigma^2\)</span> is</p>
 <p><span id="eqn-4bff765f" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \ell_p(\sigma^2)
@@ -1316,7 +1448,7 @@ I(\hat{\mu}, \hat{\sigma}^2) =
 \end{bmatrix}
 \]</span></span></p>
 <p>By <a href="./intro-MLEs.html#thm-dist-mle">the asymptotic distribution of the MLE</a>, the estimated standard errors are <span class="math inline">\({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}\right)\mathclose{}} = \hat{\sigma}/\sqrt{n}\)</span> and <span class="math inline">\({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\sigma}^2\right)\mathclose{}} = \hat{\sigma}^2\sqrt{2/n}\)</span>, and the two estimates are approximately uncorrelated in large samples.</p>
-<aside class="notes"><p>See also <span class="citation" data-cites="CaseBerg01"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, Example 7.2.12</span>.</p>
+<aside class="notes"><p>See also <span class="citation" data-cites="CaseBerg01"><a href="#/references" role="doc-biblioref" onclick="">[4]</a>, Example 7.2.12</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1478,7 +1610,7 @@ y &amp;= n\pi
 <p>Since <span class="math inline">\(y \geq 0\)</span>, <span class="math inline">\(n - y \geq 0\)</span>, and <span class="math inline">\(y\)</span> and <span class="math inline">\(n - y\)</span> are not both zero, <span class="math inline">\(\ell''(\pi; y) &lt; 0\)</span> for every <span class="math inline">\(\pi\in (0,1)\)</span>. So <span class="math inline">\(\ell\)</span> is strictly concave, and its critical point <span class="math inline">\(\hat{\pi}_{ML} = y/n\)</span> is its global maximum.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-gauss-iid-lik" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 19 (Gaussian log-likelihood (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>, Chapter 5))</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{N}(\mu, \sigma^2)\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 19 (Gaussian log-likelihood (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>, Chapter 5))</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{N}(\mu, \sigma^2)\)</span>.</p>
 <p><strong>(a)</strong> Write the likelihood <span class="math inline">\(\mathcal{L}(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> for the observed data <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_n)\)</span>.</p>
 <p><strong>(b)</strong> Write the log-likelihood <span class="math inline">\(\ell(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> in simplified form, as the sum of a term that depends on the data only through <span class="math inline">\(n\)</span> and a term that depends on the data only through <span class="math inline">\(\sum_{i=1}^n(x_i- \mu)^2\)</span>.</p>
 <p><strong>(c)</strong> Derive the MLE <span class="math inline">\(\hat{\mu}_{ML}\)</span> and <span class="math inline">\(\hat{\sigma}^2_{ML}\)</span>.</p>
@@ -2113,13 +2245,17 @@ I(\hat\mu_{ML}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}
 <div class="csl-left-margin">[2] </div>
 <div class="csl-right-inline">A. J. Dobson and A. G. Barnett, <em>An introduction to generalized linear models</em>, 4th ed. CRC press, 2018. doi: <a href="https://doi.org/10.1201/9781315182780">10.1201/9781315182780</a>.</div>
 </div>
-<div id="ref-CaseBerg01" class="csl-entry" role="listitem">
+<div id="ref-hosmer1989applied" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">D. W. Hosmer and S. Lemeshow, <em>Applied logistic regression</em>. New York: Wiley, 1989.</div>
+</div>
+<div id="ref-CaseBerg01" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
 <div class="csl-right-inline">G. Casella and R. Berger, <em>Statistical inference</em>, 2nd ed. Cengage Learning, 2002. Available: <a href="https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/">https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/</a>
 </div>
 </div>
 <div id="ref-kleinbaum2014applied" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div>
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">D. G. Kleinbaum, L. L. Kupper, A. Nizam, K. Muller, and E. Rosenberg, <em>Applied regression analysis and other multivariable methods</em>, 5th ed. Cengage Learning, 2014. Available: <a href="https://www.cengage.com/c/applied-regression-analysis-and-other-multivariable-methods-5e-kleinbaum/9781285051086/">https://www.cengage.com/c/applied-regression-analysis-and-other-multivariable-methods-5e-kleinbaum/9781285051086/</a>
 </div>
 </div>
@@ -2756,6 +2892,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         panes[index].insertBefore(fold, panes[index].firstChild);
       });
     });
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
@@ -2986,7 +3157,38 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
 
 
 </body></html>
