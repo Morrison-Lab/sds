@@ -1,8 +1,8 @@
 ::: {#sol-chi-square-sum-integral}
 
-Both variables are positive with [probability](@pds:def-probability) one,
-so the [sum](@mds:def-summation) is at most $\rvar$ when $\Chisqvar_1$ is between $0$ and $\rvar$
-and $\Chisqvar_2$ is between $0$ and $\rvar - \Chisqvar_1$:
+The chi-square variables $\Chisqvar_1$ and $\Chisqvar_2$ are positive with [probability](@pds:def-probability) one.
+Their [sum](@mds:def-summation) is at most $\rvar$ exactly for
+$\Chisqvar_1$ between $0$ and $\rvar$ and $\Chisqvar_2$ between $0$ and $\rvar - \Chisqvar_1$:
 
 $$
 \ba

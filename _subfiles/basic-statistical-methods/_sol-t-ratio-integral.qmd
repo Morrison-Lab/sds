@@ -1,7 +1,7 @@
 ::: {#sol-t-ratio-integral}
 
-$\Chisqvar$ is positive with [probability](@pds:def-probability) one,
-so $\Rvar \le \rvar$ when $\Stdgauss \le \rvar \sqrt{\Chisqvar}$:
+The chi-square variable $\Chisqvar$ in the [ratio](@mds:def-ratio) $\Rvar$ is positive with [probability](@pds:def-probability) one.
+The [events](@pds:def-event) $\Rvar \le \rvar$ and $\Stdgauss \le \rvar \sqrt{\Chisqvar}$ then have the same probability:
 
 $$
 \ba

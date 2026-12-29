@@ -1,7 +1,7 @@
 ::: {#sol-f-ratio-integral}
 
-$\Chisqvar_2$ is positive with [probability](@pds:def-probability) one,
-so $\Rvar \le \rvar$ when $\Chisqvar_1 \le \rvar \Chisqvar_2$:
+The [denominator](@mds:def-denominator) $\Chisqvar_2$ of the [ratio](@mds:def-ratio) $\Rvar$ is positive with [probability](@pds:def-probability) one.
+The [events](@pds:def-event) $\Rvar \le \rvar$ and $\Chisqvar_1 \le \rvar \Chisqvar_2$ then have the same probability:
 
 $$
 \ba
