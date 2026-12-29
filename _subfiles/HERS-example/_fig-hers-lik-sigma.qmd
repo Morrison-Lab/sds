@@ -1,0 +1,63 @@
+In @fig-hers-lik-sigma, both curves peak at $\esdpar_{\text{ML}}$.
+@fig-hers-lik-sigma-lik is the [graph](@mcs:def-graph) of the [likelihood](#def-lik),
+and @fig-hers-lik-sigma-llik is the graph of the [log-likelihood](#def-loglik).
+Both fix $\mean$ at $\emean_{\text{ML}}$.
+
+```{r}
+#| code-fold: true
+sd_args <- list(mu = mu_hat, x = glucose_data)
+sd_label <- quote("Standard deviation," ~ sigma)
+# the horizontal range of both panels
+sd_limits <- sigma_hat * c(0.9, 1.1)
+sd_limits
+```
+
+::: {#fig-hers-lik-sigma layout-ncol="2"}
+
+::: {#fig-hers-lik-sigma-lik}
+
+```{r}
+ggplot2::ggplot() +
+  ggplot2::geom_function(
+    fun = lik,
+    args = sd_args
+  ) +
+  ggplot2::xlim(sd_limits) +
+  ggplot2::xlab(sd_label) +
+  ggplot2::ylab(lik_label) +
+  ggplot2::geom_vline(
+    xintercept = sigma_hat,
+    col = "red"
+  )
+```
+
+Likelihood
+
+:::
+
+::: {#fig-hers-lik-sigma-llik}
+
+```{r}
+ggplot2::ggplot() +
+  ggplot2::geom_function(
+    fun = loglik,
+    args = sd_args
+  ) +
+  ggplot2::xlim(sd_limits) +
+  ggplot2::xlab(sd_label) +
+  ggplot2::ylab(loglik_label) +
+  ggplot2::geom_vline(
+    xintercept = sigma_hat,
+    col = "red"
+  )
+```
+
+Log-likelihood
+
+:::
+
+Likelihood and log-likelihood of the HERS glucose data as functions of $\sdpar$,
+with $\mean = \emean_{\text{ML}}$.
+The red line marks $\esdpar_{\text{ML}}$.
+
+:::
