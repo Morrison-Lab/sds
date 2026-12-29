@@ -32,9 +32,10 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
   after checkout, before invoking lintr, so its directory walk never sees the
   symlink at all.
 - `_extensions/` --- vendored Quarto extensions.
-  `_extensions/Morrison-Lab/qwx/` holds the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;
-  fix them in qwx and run `quarto update Morrison-Lab/qwx`).
-  The PDF format uses its `breakable-code-figures.lua`, which [lets a figure that shows its code break across pages](https://github.com/Morrison-Lab/sds/issues/764).
+  `_extensions/Morrison-Lab/qwx/` holds the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx).
+  Do not edit them here: fix them in qwx, and the weekly file sync (`.github/workflows/sync-site-scaffolding.yml`) brings the change here.
+  The sync also updates this site's copy of each other extension in gha's [`quarto-extensions.csv`](https://github.com/Morrison-Lab/gha/blob/main/vendor-shared-files/bundles/quarto-extensions.csv), which the workflow does not name.
+  The PDF format uses qwx's `breakable-code-figures.lua`, which [lets a figure that shows its code break across pages](https://github.com/Morrison-Lab/sds/issues/764).
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
 - `references.bib` --- BibTeX bibliography
