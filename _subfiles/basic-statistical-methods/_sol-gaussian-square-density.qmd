@@ -5,10 +5,10 @@ For every $\rvar > 0$:
 
 $$
 \ba
-\Prf{\Stdgauss^2 \le \rvar}
-&= \Prf{\Stdgauss \in \sb{-\sqrt{\rvar}, \sqrt{\rvar}}}
+&\Prf{\Stdgauss^2 \le \rvar} \\
+&\quad = \Prf{\Stdgauss \in \sb{-\sqrt{\rvar}, \sqrt{\rvar}}}
 && \text{(take square roots)} \\
-&= \Prf{\Stdgauss \le \sqrt{\rvar}} - \Prf{\Stdgauss \le -\sqrt{\rvar}}
+&\quad = \Prf{\Stdgauss \le \sqrt{\rvar}} - \Prf{\Stdgauss \le -\sqrt{\rvar}}
 && \text{(} \Stdgauss \text{ is continuous)}
 \ea
 $$ {#eq-gaussian-square-cdf}
@@ -18,20 +18,20 @@ The derivative of the cumulative distribution function is the [density](@pds:def
 
 $$
 \ba
-\pf{\Stdgauss^2 = \rvar}
-&= \deriv{\rvar} \Prf{\Stdgauss \le \sqrt{\rvar}} - \deriv{\rvar} \Prf{\Stdgauss \le -\sqrt{\rvar}}
+&\pf{\Stdgauss^2 = \rvar} \\
+&\quad = \deriv{\rvar} \Prf{\Stdgauss \le \sqrt{\rvar}} - \deriv{\rvar} \Prf{\Stdgauss \le -\sqrt{\rvar}}
 && \text{(derivative of a difference)} \\
-&= \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} - \pf{\Stdgauss = -\sqrt{\rvar}} \cd \frac{-1}{2\sqrt{\rvar}}
+&\quad = \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} - \pf{\Stdgauss = -\sqrt{\rvar}} \cd \frac{-1}{2\sqrt{\rvar}}
 && \text{(chain rule)} \\
-&= \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} + \pf{\Stdgauss = -\sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}}
+&\quad = \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} + \pf{\Stdgauss = -\sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}}
 && \text{(subtracting a negative)} \\
-&= \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} + \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}}
+&\quad = \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} + \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}}
 && \text{(the density is even)} \\
-&= \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{\sqrt{\rvar}}
+&\quad = \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{\sqrt{\rvar}}
 && \text{(add the two halves)} \\
-&= \frac{1}{\sqrt{2\circconst}} \, \e{-\rvar/2} \cd \frac{1}{\sqrt{\rvar}}
+&\quad = \frac{1}{\sqrt{2\circconst}} \, \e{-\rvar/2} \cd \frac{1}{\sqrt{\rvar}}
 && \text{(standard Gaussian density)} \\
-&= \frac{1}{\sqrt{2\circconst}} \, \rvar^{1/2 - 1} \e{-\rvar/2}
+&\quad = \frac{1}{\sqrt{2\circconst}} \, \rvar^{1/2 - 1} \e{-\rvar/2}
 && \text{(} \tfrac{1}{\sqrt{\rvar}} = \rvar^{1/2 - 1} \text{)}
 \ea
 $$ {#eq-gaussian-square-density}
