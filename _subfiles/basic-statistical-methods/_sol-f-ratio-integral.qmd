@@ -13,7 +13,7 @@ $$
 &= \int_{0}^{\infty} \int_{0}^{\rvar} \pf{\Chisqvar_1 = \intvar \chisqvar_2} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \chisqvar_2 \, \diffl\intvar \, \diffl\chisqvar_2
 && \text{(substitute } \chisqvar_1 = \intvar \chisqvar_2 \text{, } \diffl\chisqvar_1 = \chisqvar_2 \, \diffl\intvar \text{)} \\
 &= \int_{0}^{\rvar} \int_{0}^{\infty} \pf{\Chisqvar_1 = \intvar \chisqvar_2} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \chisqvar_2 \, \diffl\chisqvar_2 \, \diffl\intvar
-&& \text{(change the order of integration)}
+&& \text{(Tonelli)}
 \ea
 $$ {#eq-f-ratio-two-cdf}
 
@@ -28,4 +28,5 @@ $$
 \pf{\Rvar = \rvar} = \int_{0}^{\infty} \pf{\Chisqvar_1 = \rvar \chisqvar_2} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \chisqvar_2 \, \diffl\chisqvar_2
 $$ {#eq-f-ratio-two-density}
 
+<!-- restated-ok: a special case; the F construction theorem states the general result and its proof derives it -->
 :::

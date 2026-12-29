@@ -11,7 +11,7 @@ $$
 &= \int_{0}^{\infty} \frac{\e{-\rvar^2 \chisqvar/2}}{\sqrt{2\circconst}} \cd \frac{\e{-\chisqvar/2}}{\sqrt{2} \, \gammafn(1/2) \sqrt{\chisqvar}} \cd \sqrt{\chisqvar} \, \diffl\chisqvar
 && \text{(the two densities)} \\
 &= \int_{0}^{\infty} \frac{\e{-\rvar^2 \chisqvar/2}}{\sqrt{2\circconst}} \cd \frac{\e{-\chisqvar/2}}{\sqrt{2} \, \gammafn(1/2)} \, \diffl\chisqvar
-&& \text{(cancel } \sqrt{\chisqvar} \text{)} \\
+&& \text{(} \sqrt{\chisqvar} / \sqrt{\chisqvar} = 1 \text{)} \\
 &= \frac{1}{\sqrt{2\circconst} \sqrt{2} \, \gammafn(1/2)} \int_{0}^{\infty} \e{-\rvar^2 \chisqvar/2} \e{-\chisqvar/2} \, \diffl\chisqvar
 && \text{(factor out the constants)} \\
 &= \frac{1}{2 \sqrt{\circconst} \, \gammafn(1/2)} \int_{0}^{\infty} \e{-\rvar^2 \chisqvar/2} \e{-\chisqvar/2} \, \diffl\chisqvar

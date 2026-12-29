@@ -13,8 +13,8 @@ $$
 \ea
 $$ {#eq-gaussian-square-cdf}
 
-Differentiate both sides.
-The [derivative](@mds:def-derivative) of the cumulative distribution function is the [density](@pds:def-pdf):
+Take the [derivative](@mds:def-derivative) of both sides.
+The derivative of the cumulative distribution function is the [density](@pds:def-pdf):
 
 $$
 \ba

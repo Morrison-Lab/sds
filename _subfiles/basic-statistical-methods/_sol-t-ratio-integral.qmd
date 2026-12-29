@@ -13,7 +13,7 @@ $$
 &= \int_{0}^{\infty} \int_{-\infty}^{\rvar} \pf{\Stdgauss = \intvar \sqrt{\chisqvar}} \, \pf{\Chisqvar = \chisqvar} \, \sqrt{\chisqvar} \, \diffl\intvar \, \diffl\chisqvar
 && \text{(substitute } \stdgauss = \intvar \sqrt{\chisqvar} \text{, } \diffl\stdgauss = \sqrt{\chisqvar} \, \diffl\intvar \text{)} \\
 &= \int_{-\infty}^{\rvar} \int_{0}^{\infty} \pf{\Stdgauss = \intvar \sqrt{\chisqvar}} \, \pf{\Chisqvar = \chisqvar} \, \sqrt{\chisqvar} \, \diffl\chisqvar \, \diffl\intvar
-&& \text{(change the order of integration)}
+&& \text{(Tonelli)}
 \ea
 $$ {#eq-t-ratio-one-cdf}
 
@@ -28,4 +28,5 @@ $$
 \pf{\Rvar = \rvar} = \int_{0}^{\infty} \pf{\Stdgauss = \rvar \sqrt{\chisqvar}} \, \pf{\Chisqvar = \chisqvar} \, \sqrt{\chisqvar} \, \diffl\chisqvar
 $$ {#eq-t-ratio-one-density}
 
+<!-- restated-ok: a special case; the t construction theorem states the general result and its proof derives it -->
 :::

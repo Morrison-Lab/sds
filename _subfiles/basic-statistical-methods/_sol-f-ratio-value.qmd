@@ -9,7 +9,7 @@ $$
 \ba
 \pf{\Rvar = \rvar}
 &= \int_{0}^{\infty} \frac{\e{-\rvar \chisqvar_2/2}}{2 \gammafn(1)} \cd \frac{\e{-\chisqvar_2/2}}{2 \gammafn(1)} \cd \chisqvar_2 \, \diffl\chisqvar_2
-&& \text{(definition of the chi-square density)} \\
+&& \text{(chi-square densities)} \\
 &= \frac{1}{4 \gammafn(1)^2} \int_{0}^{\infty} \chisqvar_2 \, \e{-\rvar \chisqvar_2/2} \e{-\chisqvar_2/2} \, \diffl\chisqvar_2
 && \text{(factor out the constants)} \\
 &= \frac{1}{4 \gammafn(1)^2} \int_{0}^{\infty} \chisqvar_2 \, \e{-\rvar \chisqvar_2/2 - \chisqvar_2/2} \, \diffl\chisqvar_2
