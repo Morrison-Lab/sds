@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 12:17:21 (PST)
+Last modified: 2026-12-29 14:23:26 (PST)
 
 [Estimation](estimation.llms.md) defines the accuracy of an estimator at one sample size, through its bias, variance and population mean squared error. This page asks two further questions: what happens to an estimator as the sample size grows, and how small can the variance of an unbiased estimator be?
 
@@ -314,10 +314,14 @@ Last modified: 2026-12-29 12:17:21 (PST)
 
 > **NOTE:**
 >
-> - Hogg et al. [\[8, Sec. 6.6\]](#ref-hoggtanis2015), pp. 285–289 covers asymptotic distributions of maximum likelihood estimators.
+> Stats with Brian [\[8\]](#ref-statswithbrian_videos) explains the [Cramér–Rao lower bound](https://www.youtube.com/watch?v=cd-1fYpAzSg).
+
+> **NOTE:**
+>
+> - Hogg et al. [\[9, Sec. 6.6\]](#ref-hoggtanis2015), pp. 285–289 covers asymptotic distributions of maximum likelihood estimators.
 > - Casella and Berger [\[1, Sec. 7.3.2\]](#ref-CaseBerg01), pp. 334–341 covers best unbiased estimators and the Cramér–Rao bound.
-> - Rice [\[9, Sec. 8.5.2\]](#ref-rice2007mathematical), pp. 274–278 covers large-sample theory for maximum likelihood estimators.
-> - Rice [\[9, Sec. 8.7\]](#ref-rice2007mathematical), pp. 298–304 covers efficiency and the Cramér–Rao lower bound.
+> - Rice [\[10, Sec. 8.5.2\]](#ref-rice2007mathematical), pp. 274–278 covers large-sample theory for maximum likelihood estimators.
+> - Rice [\[10, Sec. 8.7\]](#ref-rice2007mathematical), pp. 298–304 covers efficiency and the Cramér–Rao lower bound.
 
 # 4 Further reading
 
@@ -361,9 +365,13 @@ Wikipedia contributors, “Cramér–rao bound — Wikipedia, the free encyclope
 
 \[8\]
 
-R. V. Hogg, E. A. Tanis, and D. L. Zimmerman, *Probability and statistical inference*, Tenth edition. Boston: Pearson, 2019.
+Stats with Brian, “Statistics videos.” Video channel on YouTube. Accessed: Dec. 29, 2026. \[Online\]. Available: <https://www.youtube.com/@statswithbrian>
 
 \[9\]
+
+R. V. Hogg, E. A. Tanis, and D. L. Zimmerman, *Probability and statistical inference*, Tenth edition. Boston: Pearson, 2019.
+
+\[10\]
 
 J. A. Rice, *Mathematical statistics and data analysis*, 3rd ed. Belmont, CA: Cengage Learning, 2007.
 

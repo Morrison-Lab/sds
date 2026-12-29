@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 12:17:21 (PST)
+Last modified: 2026-12-29 14:23:26 (PST)
 
 # 1 Inference
 
@@ -783,7 +783,8 @@ The tests on this page compare a test statistic with one of three families of [d
 
 > **NOTE:**
 >
-> 5MinuteAI explains [confidence intervals](https://www.youtube.com/watch?v=XdaAhYUqWsg) in five minutes, following the University of Washington’s CSE 312 [\[9\]](#ref-fiveminuteai_probstat).
+> - 5MinuteAI explains [confidence intervals](https://www.youtube.com/watch?v=XdaAhYUqWsg) in five minutes, following the University of Washington’s CSE 312 [\[9\]](#ref-fiveminuteai_probstat).
+> - Stats with Brian [\[17\]](#ref-statswithbrian_videos) explains [what a confidence interval means](https://www.youtube.com/watch?v=JyByW8YURGU).
 
 > **NOTE:**
 >
@@ -847,7 +848,7 @@ Conversely, even statistically significant evidence of a non-null value does not
 >
 > Figure 6: Interpretations of hypothetical 95% confidence intervals for a ratio (such as an odds ratio), relative to the null value 1 (dashed line). Adapted from a whiteboard sketch made in office hours.
 
-See also [\[17, Sec. 3.7\]](#ref-vittinghoff2e).
+See also [\[18, Sec. 3.7\]](#ref-vittinghoff2e).
 
 # Definitions on this page
 
@@ -938,6 +939,10 @@ Wikipedia contributors, “F-distribution — Wikipedia, the free encyclopedia.�
 Wikipedia contributors, “Margin of error — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Margin_of_error>
 
 \[17\]
+
+Stats with Brian, “Statistics videos.” Video channel on YouTube. Accessed: Dec. 29, 2026. \[Online\]. Available: <https://www.youtube.com/@statswithbrian>
+
+\[18\]
 
 E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression methods in biostatistics: Linear, logistic, survival, and repeated measures models*, 2nd ed. Springer, 2012. doi: [10.1007/978-1-4614-1353-0](https://doi.org/10.1007/978-1-4614-1353-0).
 

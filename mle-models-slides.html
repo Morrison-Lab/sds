@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 12:17:21 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 14:23:26 (PST)</p>
 </section><section id="sec-bernoulli-mle" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Maximum likelihood for a Bernoulli model without covariates</h2>
 </section><section class="slide level2"><style>
@@ -1117,7 +1117,7 @@ Figure&nbsp;1: <a href="intro-MLEs.html#def-loglik">Log-likelihood</a> of the <c
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="mle-models_files/figure-html/birthwt-loglik-curve-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Log-likelihood of the birthwt data against the probability of a low birth weight.  The dashed line marks the sample mean."><img data-src="mle-models_files/figure-html/birthwt-loglik-curve-1.png" alt="A curve of the log-likelihood against the probability of low weight. It climbs to a single peak and falls on the other side. A dashed vertical line at the sample proportion goes through the peak." width="672"></a></p>
+<figure><p><a href="mle-models_files/figure-revealjs/birthwt-loglik-curve-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Log-likelihood of the birthwt data against the probability of a low birth weight.  The dashed line marks the sample mean."><img data-src="mle-models_files/figure-revealjs/birthwt-loglik-curve-1.png" alt="A curve of the log-likelihood against the probability of low weight. It climbs to a single peak and falls on the other side. A dashed vertical line at the sample proportion goes through the peak." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1125,6 +1125,9 @@ Figure&nbsp;1: <a href="intro-MLEs.html#def-loglik">Log-likelihood</a> of the <c
 </div>
 </figure>
 </div>
+</div>
+<div class="videos">
+<p><span class="citation" data-cites="statswithbrian_videos">Stats with Brian <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> explains <a href="https://www.youtube.com/watch?v=66FqSpf1trA">maximum likelihood estimation</a>.</p>
 </div>
 </section><section id="sec-gaussian-mle" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> Maximum likelihood for univariate Gaussian models</h2>
@@ -1453,7 +1456,7 @@ I(\hat{\mu}, \hat{\sigma}^2) =
 \end{bmatrix}
 \]</span></span></p>
 <p>By <a href="./intro-MLEs.html#thm-dist-mle">the asymptotic distribution of the MLE</a>, the estimated standard errors are <span class="math inline">\({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}\right)\mathclose{}} = \hat{\sigma}/\sqrt{n}\)</span> and <span class="math inline">\({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\sigma}^2\right)\mathclose{}} = \hat{\sigma}^2\sqrt{2/n}\)</span>, and the two estimates are approximately uncorrelated in large samples.</p>
-<aside class="notes"><p>See also <span class="citation" data-cites="CaseBerg01"><a href="#/references" role="doc-biblioref" onclick="">[4]</a>, Example 7.2.12</span>.</p>
+<aside class="notes"><p>See also <span class="citation" data-cites="CaseBerg01"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, Example 7.2.12</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1615,7 +1618,7 @@ y &amp;= n\pi
 <p>Since <span class="math inline">\(y \geq 0\)</span>, <span class="math inline">\(n - y \geq 0\)</span>, and <span class="math inline">\(y\)</span> and <span class="math inline">\(n - y\)</span> are not both zero, <span class="math inline">\(\ell''(\pi; y) &lt; 0\)</span> for every <span class="math inline">\(\pi\in (0,1)\)</span>. So <span class="math inline">\(\ell\)</span> is strictly concave, and its critical point <span class="math inline">\(\hat{\pi}_{ML} = y/n\)</span> is its global maximum.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-gauss-iid-lik" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 19 (Gaussian log-likelihood (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>, Chapter 5))</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{N}(\mu, \sigma^2)\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 19 (Gaussian log-likelihood (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, Chapter 5))</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{N}(\mu, \sigma^2)\)</span>.</p>
 <p><strong>(a)</strong> Write the likelihood <span class="math inline">\(\mathcal{L}(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> for the observed data <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_n)\)</span>.</p>
 <p><strong>(b)</strong> Write the log-likelihood <span class="math inline">\(\ell(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> in simplified form, as the sum of a term that depends on the data only through <span class="math inline">\(n\)</span> and a term that depends on the data only through <span class="math inline">\(\sum_{i=1}^n(x_i- \mu)^2\)</span>.</p>
 <p><strong>(c)</strong> Derive the MLE <span class="math inline">\(\hat{\mu}_{ML}\)</span> and <span class="math inline">\(\hat{\sigma}^2_{ML}\)</span>.</p>
@@ -2254,13 +2257,18 @@ I(\hat\mu_{ML}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}
 <div class="csl-left-margin">[3] </div>
 <div class="csl-right-inline">D. W. Hosmer and S. Lemeshow, <em>Applied logistic regression</em>. New York: Wiley, 1989.</div>
 </div>
-<div id="ref-CaseBerg01" class="csl-entry" role="listitem">
+<div id="ref-statswithbrian_videos" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Stats with Brian, <span>“Statistics videos.”</span> Video channel on YouTube. Accessed: Dec. 29, 2026. [Online]. Available: <a href="https://www.youtube.com/@statswithbrian">https://www.youtube.com/@statswithbrian</a>
+</div>
+</div>
+<div id="ref-CaseBerg01" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">G. Casella and R. Berger, <em>Statistical inference</em>, 2nd ed. Cengage Learning, 2002. Available: <a href="https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/">https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/</a>
 </div>
 </div>
 <div id="ref-kleinbaum2014applied" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">D. G. Kleinbaum, L. L. Kupper, A. Nizam, K. Muller, and E. Rosenberg, <em>Applied regression analysis and other multivariable methods</em>, 5th ed. Cengage Learning, 2014. Available: <a href="https://www.cengage.com/c/applied-regression-analysis-and-other-multivariable-methods-5e-kleinbaum/9781285051086/">https://www.cengage.com/c/applied-regression-analysis-and-other-multivariable-methods-5e-kleinbaum/9781285051086/</a>
 </div>
 </div>
@@ -2968,6 +2976,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

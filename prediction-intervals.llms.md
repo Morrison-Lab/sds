@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 12:17:21 (PST)
+Last modified: 2026-12-29 14:23:26 (PST)
 
 # 1 Covering the next observation
 
@@ -62,6 +62,10 @@ Last modified: 2026-12-29 12:17:21 (PST)
 > **NOTE:**
 >
 > *Remark 1* (Prediction intervals versus confidence intervals). A [confidence interval](inference.llms.md#def-confidence-interval) covers a fixed parameter, such as the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu$, while a [prediction interval](#def-prediction-interval) covers a random quantity, such as the next [observation](exploratory-descriptive.llms.md#def-observation). A confidence interval for the mean cholesterol of a [population](exploratory-descriptive.llms.md#def-population) says nothing direct about one man’s cholesterol, because men differ from the mean of their population. The same contrast holds in regression, between [a confidence interval for the mean response](linear-regression-inference.llms.md#def-mean-confidence-interval) and [a prediction interval for one new response](linear-regression-inference.llms.md#def-regression-prediction-interval).
+
+> **NOTE:**
+>
+> Stats with Brian [\[2\]](#ref-statswithbrian_videos) compares [prediction intervals with confidence intervals](https://www.youtube.com/watch?v=nA0BnTm_bU0).
 
 # 2 Gaussian observations with a known variance
 
@@ -163,7 +167,7 @@ Last modified: 2026-12-29 12:17:21 (PST)
 > $$Z= \frac{{\bar{Y_{*}}} - {\bar{Y}}}{\sigma\sqrt{\frac{1}{m} + \frac{1}{n}}}
 > \tag{7}$$
 >
-> For a [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) sample, $V= {\mathopen{}\left(n - 1\right)\mathclose{}} \hat{\sigma}^2/ \sigma^2$ has the [chi-square distribution](inference.llms.md#def-chi-square-dist) with $n- 1$ degrees of freedom and is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of ${\bar{Y}}$ [\[2, Sec. 5.5\]](#ref-hoggtanis2015). The other $m$ [observations](exploratory-descriptive.llms.md#def-observation) are independent of the first $n$, so $V$ is independent of the pair $\mathopen{}\left({\bar{Y}}, {\bar{Y_{*}}}\right)\mathclose{}$, and so of $Z$. Then [the t-ratio theorem](inference.llms.md#thm-t-ratio) gives a ratio with the $\operatorname{t}_{n- 1}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution):
+> For a [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) sample, $V= {\mathopen{}\left(n - 1\right)\mathclose{}} \hat{\sigma}^2/ \sigma^2$ has the [chi-square distribution](inference.llms.md#def-chi-square-dist) with $n- 1$ degrees of freedom and is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of ${\bar{Y}}$ [\[3, Sec. 5.5\]](#ref-hoggtanis2015). The other $m$ [observations](exploratory-descriptive.llms.md#def-observation) are independent of the first $n$, so $V$ is independent of the pair $\mathopen{}\left({\bar{Y}}, {\bar{Y_{*}}}\right)\mathclose{}$, and so of $Z$. Then [the t-ratio theorem](inference.llms.md#thm-t-ratio) gives a ratio with the $\operatorname{t}_{n- 1}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution):
 >
 > $$\begin{aligned}
 > \frac{Z}{\sqrt{V/ {\mathopen{}\left(n - 1\right)\mathclose{}}}}
@@ -394,6 +398,10 @@ Last modified: 2026-12-29 12:17:21 (PST)
 Wikipedia contributors, “Prediction interval — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Prediction_interval>
 
 \[2\]
+
+Stats with Brian, “Statistics videos.” Video channel on YouTube. Accessed: Dec. 29, 2026. \[Online\]. Available: <https://www.youtube.com/@statswithbrian>
+
+\[3\]
 
 R. V. Hogg, E. A. Tanis, and D. L. Zimmerman, *Probability and statistical inference*, Tenth edition. Boston: Pearson, 2019.
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 12:17:21 (PST)
+Last modified: 2026-12-29 14:23:26 (PST)
 
 # 1 Maximum likelihood for a Bernoulli model without covariates
 
@@ -835,6 +835,10 @@ $$\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operator
 > >
 > > Figure 1: [Log-likelihood](intro-MLEs.llms.md#def-loglik) of the `birthwt` [data](model-validation.llms.md#def-data-set) against the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a low birth weight. The dashed line marks the [sample mean](exploratory-descriptive.llms.md#def-sample-mean).
 
+> **NOTE:**
+>
+> Stats with Brian [\[4\]](#ref-statswithbrian_videos) explains [maximum likelihood estimation](https://www.youtube.com/watch?v=66FqSpf1trA).
+
 # 2 Maximum likelihood for univariate Gaussian models
 
 Suppose $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$, and let $x_1, \ldots, x_n$ be the observed values. The parameter vector is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}= (\mu, \sigma^2)$. We treat $\sigma^2$, rather than $\sigma$, as the second parameter, and differentiate with respect to $\sigma^2$ directly.
@@ -1172,7 +1176,7 @@ $${\mathopen{}\left(I(\hat{\mu}, \hat{\sigma}^2)\right)\mathclose{}}^{-1} =
 
 By [the asymptotic distribution of the MLE](intro-MLEs.llms.md#thm-dist-mle), the estimated standard errors are ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}\right)\mathclose{}} = \hat{\sigma}/\sqrt{n}$ and ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\sigma}^2\right)\mathclose{}} = \hat{\sigma}^2\sqrt{2/n}$, and the two estimates are approximately uncorrelated in large samples.
 
-See also [\[4\]](#ref-CaseBerg01), Example 7.2.12.
+See also [\[5\]](#ref-CaseBerg01), Example 7.2.12.
 
 # 3 Practice exercises
 
@@ -1334,7 +1338,7 @@ See also [\[4\]](#ref-CaseBerg01), Example 7.2.12.
 
 > **NOTE:**
 >
-> **Exercise 19 (Gaussian log-likelihood (adapted from Kleinbaum et al. [\[5\]](#ref-kleinbaum2014applied), Chapter 5))** Let $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{N}(\mu, \sigma^2)$.
+> **Exercise 19 (Gaussian log-likelihood (adapted from Kleinbaum et al. [\[6\]](#ref-kleinbaum2014applied), Chapter 5))** Let $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{N}(\mu, \sigma^2)$.
 >
 > **(a)** Write the likelihood $\mathcal{L}(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ for the observed data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_n)$.
 >
@@ -2010,9 +2014,13 @@ D. W. Hosmer and S. Lemeshow, *Applied logistic regression*. New York: Wiley, 19
 
 \[4\]
 
-G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
+Stats with Brian, “Statistics videos.” Video channel on YouTube. Accessed: Dec. 29, 2026. \[Online\]. Available: <https://www.youtube.com/@statswithbrian>
 
 \[5\]
+
+G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
+
+\[6\]
 
 D. G. Kleinbaum, L. L. Kupper, A. Nizam, K. Muller, and E. Rosenberg, *Applied regression analysis and other multivariable methods*, 5th ed. Cengage Learning, 2014. Available: <https://www.cengage.com/c/applied-regression-analysis-and-other-multivariable-methods-5e-kleinbaum/9781285051086/>
 
