@@ -1,4 +1,5 @@
-The remaining second derivatives are:
+The remaining [second derivatives](@mds:def-second-derivative) both come from the [score](#def-score) for $\varpar$.
+First, [differentiate](@mds:def-derivative) that score in $\varpar$:
 
 $$
 \begin{aligned}
@@ -24,7 +25,14 @@ $$
 &= \frac{n}{2}\paren{\varpar}^{-2} - \sumin (\rvar_\iobs - \mean)^2 \paren{\varpar}^{-3}
 && \text{(multiply the constants)}\\
 &= \frac{n}{2}\paren{\varpar}^{-2} - \paren{\varpar}^{-3}\sumin (\rvar_\iobs - \mean)^2
-&& \text{(reorder the factors)}\\
+&& \text{(reorder the factors)}
+\end{aligned}
+$$ {#eq-gaussian-llik-d2-variance}
+
+Next, differentiate the score for $\varpar$ in $\mean$:
+
+$$
+\begin{aligned}
 \xderivf{\llik}{\mean}{\varpar}
 &= \deriv{\mean}\paren{-\frac{n}{2}\paren{\varpar}^{-1}
  + \frac{1}{2}\paren{\varpar}^{-2}\sumin (\rvar_\iobs - \mean)^2}
@@ -47,7 +55,7 @@ $$
 &= -\paren{\varpar}^{-2}\sumin (\rvar_\iobs - \mean)
 && \text{(multiply the constants)}
 \end{aligned}
-$$
+$$ {#eq-gaussian-llik-d2-mixed}
 
 At the MLE, $\sumin (\rvar_\iobs - \bar x) = 0$
 and $\sumin (\rvar_\iobs - \bar x)^2 = n\hvarpar$

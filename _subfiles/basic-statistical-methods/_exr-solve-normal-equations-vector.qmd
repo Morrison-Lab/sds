@@ -102,7 +102,7 @@ Now compute the solution:
 
 $$
 \begin{aligned}
-A^{-1} \v{c}
+\invn{A} \v{c}
 &= \frac{1}{\det A}
   \begin{pmatrix} \sumin \predvar_\iobs^2 & -n\predbar \\ -n\predbar & n \end{pmatrix}
   \v{c}
@@ -144,7 +144,15 @@ A^{-1} \v{c}
   \outbar \sumin \predvar_\iobs^2 - \predbar \sumin \predvar_\iobs \outvar_\iobs \\
   \sumin \predvar_\iobs \outvar_\iobs - n \predbar \outbar
   \end{pmatrix}
-&& \text{(reorder the terms of the second entry)}\\
+&& \text{(reorder the terms of the second entry)}
+\end{aligned}
+$$ {#eq-normal-solution-uncentered}
+
+Then substitute the two expansions, and simplify each entry:
+
+$$
+\begin{aligned}
+\invn{A} \v{c}
 &= \frac{1}{\sspred}
   \begin{pmatrix}
   \outbar \paren{\sspred + n\predbar^2} - \predbar \sumin \predvar_\iobs \outvar_\iobs \\
@@ -198,9 +206,10 @@ A^{-1} \v{c}
   \end{pmatrix}
 && \text{(cancel $\sspred$)}
 \end{aligned}
-$$
+$$ {#eq-normal-solution-centered}
 
 Its entries are $\intcoef = \outbar - \coef{x} \predbar$ and $\coef{x} = \sspredout / \sspred$,
 the same solution as @exr-solve-normal-equations.
 
+<!-- check-literal-math-letters: ignore-file: A and c are the matrix and vector that exr-normal-equations-vector names; the macros file has no macro for them -->
 :::

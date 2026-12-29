@@ -56,7 +56,15 @@ $$
 &= \sumin \E{\Rvar_\iobs^2} - \E{n \bar X^2}
 && \text{(linearity of expectation)}\\
 &= \sumin \E{\Rvar_\iobs^2} - n \E{\bar X^2}
-&& \text{(factor the constant $n$ out of the expectation)}\\
+&& \text{(factor the constant $n$ out of the expectation)}
+\end{aligned}
+$$ {#eq-expected-ss-moments}
+
+Then substitute the two expectations, and simplify:
+
+$$
+\begin{aligned}
+\E{\sumin (\Rvar_\iobs - \bar X)^2}
 &= \sumin (\varpar + \mean^2) - n \E{\bar X^2}
 && \text{(substitute $\E{\Rvar_\iobs^2}$)}\\
 &= n(\varpar + \mean^2) - n \E{\bar X^2}
@@ -76,7 +84,7 @@ $$
 &= (n - 1)\varpar
 && \text{(factor out $\varpar$)}
 \end{aligned}
-$$
+$$ {#eq-expected-ss}
 
 So
 
@@ -115,4 +123,54 @@ $$
 This estimator is biased:
 on average it underestimates $\varpar$,
 by an amount that shrinks to zero as $n$ grows.
+@fig-biased-variance-mle shows both [expected values](@pds:def-expectation).
+
+::: {#fig-biased-variance-mle}
+
+```{r}
+#| label: biased-variance-mle
+#| code-fold: true
+#| code-summary: "Show the plotting code"
+#| echo: !expr knitr::is_html_output()
+#| fig-alt: >-
+#|   Two series of points against the sample size, from 2 to 20. The sample
+#|   variance's points all lie at 1. The divide-by-n estimator's points start
+#|   at one half and rise toward 1 without reaching it.
+#| fig-height: 3
+expected_values <- tibble::tibble(n = 2:20) |>
+  dplyr::mutate(
+    `Divide by n` = (n - 1) / n,
+    `Sample variance` = 1
+  ) |>
+  tidyr::pivot_longer(
+    cols = !n,
+    names_to = "estimator",
+    values_to = "expected_ratio"
+  ) |>
+  labelled::set_variable_labels(
+    n = "Sample size",
+    estimator = "Estimator",
+    expected_ratio = "Expected value / true variance"
+  )
+
+expected_values |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = n,
+    y = expected_ratio,
+    color = estimator,
+    shape = estimator
+  ) +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::expand_limits(y = 0) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [expected value](@pds:def-expectation) of each [estimator](#def-estimator), divided by the true [variance](@pds:def-variance) $\varpar$, at [sample](#def-sample) sizes from 2 to 20.
+The dots of the [sample variance](#def-sample-variance) stay at 1.
+The dots of the divide-by-$n$ estimator have height $\frac{n-1}{n}$, which is below 1 at every sample size.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: X-bar and S are the usual symbols of the sample mean and the sample variance in this example -->
 :::
