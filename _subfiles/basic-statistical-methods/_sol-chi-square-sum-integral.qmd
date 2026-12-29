@@ -24,7 +24,10 @@ so that integrand is a [density](@pds:def-pdf) of the sum.
 At $\intvar = \rvar$, it is:
 
 $$
-\pf{\Chisqvar_1 + \Chisqvar_2 = \rvar} = \int_{0}^{\rvar} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \rvar - \chisqvar_1} \, \diffl\chisqvar_1
+\ba
+&\pf{\Chisqvar_1 + \Chisqvar_2 = \rvar} \\
+&\quad = \int_{0}^{\rvar} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \rvar - \chisqvar_1} \, \diffl\chisqvar_1
+\ea
 $$ {#eq-chi-square-sum-density}
 
 :::

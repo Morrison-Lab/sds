@@ -25,7 +25,10 @@ so that integrand is a [density](@pds:def-pdf) of $\Rvar$.
 At $\intvar = \rvar$, it is:
 
 $$
-\pf{\Rvar = \rvar} = \int_{0}^{\infty} \pf{\Chisqvar_1 = \rvar \chisqvar_2} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \chisqvar_2 \, \diffl\chisqvar_2
+\ba
+&\pf{\Rvar = \rvar} \\
+&\quad = \int_{0}^{\infty} \pf{\Chisqvar_1 = \rvar \chisqvar_2} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \chisqvar_2 \, \diffl\chisqvar_2
+\ea
 $$ {#eq-f-ratio-two-density}
 
 <!-- restated-ok: a special case; the F construction theorem states the general result and its proof derives it -->

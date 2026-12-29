@@ -25,7 +25,10 @@ so that integrand is a [density](@pds:def-pdf) of $\Rvar$.
 At $\intvar = \rvar$, it is:
 
 $$
-\pf{\Rvar = \rvar} = \int_{0}^{\infty} \pf{\Stdgauss = \rvar \sqrt{\chisqvar}} \, \pf{\Chisqvar = \chisqvar} \, \sqrt{\chisqvar} \, \diffl\chisqvar
+\ba
+&\pf{\Rvar = \rvar} \\
+&\quad = \int_{0}^{\infty} \pf{\Stdgauss = \rvar \sqrt{\chisqvar}} \, \pf{\Chisqvar = \chisqvar} \, \sqrt{\chisqvar} \, \diffl\chisqvar
+\ea
 $$ {#eq-t-ratio-one-density}
 
 <!-- restated-ok: a special case; the t construction theorem states the general result and its proof derives it -->
