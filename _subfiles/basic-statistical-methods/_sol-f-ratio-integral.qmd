@@ -1,0 +1,35 @@
+::: {#sol-f-ratio-integral}
+
+The [denominator](@mds:def-denominator) $\Chisqvar_2$ of the [ratio](@mds:def-ratio) $\Rvar$ is positive with [probability](@pds:def-probability) one.
+The [events](@pds:def-event) $\Rvar \le \rvar$ and $\Chisqvar_1 \le \rvar \Chisqvar_2$ then have the same probability:
+
+$$
+\ba
+&\Prf{\Rvar \le \rvar} \\
+&\quad = \Prf{\Chisqvar_1 \le \rvar \Chisqvar_2} \\
+&\qquad \text{(multiply by } \Chisqvar_2 > 0 \text{)} \\
+&\quad = \int_{0}^{\infty} \int_{0}^{\rvar \chisqvar_2} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \diffl\chisqvar_1 \, \diffl\chisqvar_2 \\
+&\qquad \text{(independence)} \\
+&\quad = \int_{0}^{\infty} \int_{0}^{\rvar} \pf{\Chisqvar_1 = \intvar \chisqvar_2} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \chisqvar_2 \, \diffl\intvar \, \diffl\chisqvar_2 \\
+&\qquad \text{(substitute } \chisqvar_1 = \intvar \chisqvar_2 \text{)} \\
+&\quad = \int_{0}^{\rvar} \int_{0}^{\infty} \pf{\Chisqvar_1 = \intvar \chisqvar_2} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \chisqvar_2 \, \diffl\chisqvar_2 \, \diffl\intvar \\
+&\qquad \text{(Tonelli)}
+\ea
+$$ {#eq-f-ratio-two-cdf}
+
+The second step uses the [product of the two densities as the joint density](@pds:thm-indpt-density).
+The last step is [Tonelli's theorem](@mds:thm-tonelli-measure).
+The last line is an [integral](@mds:def-integral) over $\intvar$ from $0$ to $\rvar$,
+and its [integrand](@mds:def-integrand) is never negative,
+so that integrand is a [density](@pds:def-pdf) of $\Rvar$.
+At $\intvar = \rvar$, it is:
+
+$$
+\ba
+&\pf{\Rvar = \rvar} \\
+&\quad = \int_{0}^{\infty} \pf{\Chisqvar_1 = \rvar \chisqvar_2} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \chisqvar_2 \, \diffl\chisqvar_2
+\ea
+$$ {#eq-f-ratio-two-density}
+
+<!-- restated-ok: a special case; the F construction theorem states the general result and its proof derives it -->
+:::

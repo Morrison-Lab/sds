@@ -1,0 +1,41 @@
+::: {#sol-gaussian-square-density}
+
+Start from the [cumulative distribution function](@pds:def-cdf) of $\Stdgauss^2$.
+For every $\rvar > 0$:
+
+$$
+\ba
+&\Prf{\Stdgauss^2 \le \rvar} \\
+&\quad = \Prf{\Stdgauss \in \sb{-\sqrt{\rvar}, \sqrt{\rvar}}} \\
+&\qquad \text{(take square roots)} \\
+&\quad = \Prf{\Stdgauss \le \sqrt{\rvar}} - \Prf{\Stdgauss \le -\sqrt{\rvar}} \\
+&\qquad \text{(} \Stdgauss \text{ is continuous)}
+\ea
+$$ {#eq-gaussian-square-cdf}
+
+Take the [derivative](@mds:def-derivative) of both sides.
+The derivative of the cumulative distribution function is the [density](@pds:def-pdf):
+
+$$
+\ba
+&\pf{\Stdgauss^2 = \rvar} \\
+&\quad = \deriv{\rvar} \Prf{\Stdgauss \le \sqrt{\rvar}} - \deriv{\rvar} \Prf{\Stdgauss \le -\sqrt{\rvar}} \\
+&\qquad \text{(derivative of a difference)} \\
+&\quad = \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} - \pf{\Stdgauss = -\sqrt{\rvar}} \cd \frac{-1}{2\sqrt{\rvar}} \\
+&\qquad \text{(chain rule)} \\
+&\quad = \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} + \pf{\Stdgauss = -\sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} \\
+&\qquad \text{(subtracting a negative)} \\
+&\quad = \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} + \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} \\
+&\qquad \text{(the density is even)} \\
+&\quad = \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{\sqrt{\rvar}} \\
+&\qquad \text{(add the two halves)} \\
+&\quad = \frac{1}{\sqrt{2\circconst}} \, \e{-\rvar/2} \cd \frac{1}{\sqrt{\rvar}} \\
+&\qquad \text{(standard Gaussian density)} \\
+&\quad = \frac{1}{\sqrt{2\circconst}} \, \rvar^{1/2 - 1} \e{-\rvar/2} \\
+&\qquad \text{(} \tfrac{1}{\sqrt{\rvar}} = \rvar^{1/2 - 1} \text{)}
+\ea
+$$ {#eq-gaussian-square-density}
+
+The second step is the [chain rule](@mds:thm-chain-rule),
+with $\sqrt{\rvar}$ and $-\sqrt{\rvar}$ as the [inner functions](@mcs:def-inner-function).
+:::

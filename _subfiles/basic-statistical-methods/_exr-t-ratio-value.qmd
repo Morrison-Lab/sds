@@ -1,0 +1,5 @@
+::: {#exr-t-ratio-value}
+#### Value of the integral for the t ratio
+
+Evaluate the [integral](@mds:def-integral) in @eq-t-ratio-one-density.
+:::

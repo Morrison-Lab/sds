@@ -1,0 +1,7 @@
+::: {#exr-gaussian-square-density}
+#### Density of the square of a standard Gaussian
+
+Let $\Stdgauss$ have the [standard Gaussian distribution](@pds:def-std-normal).
+
+Find the [density](@pds:def-pdf) of $\Stdgauss^2$ at every $\rvar > 0$.
+:::

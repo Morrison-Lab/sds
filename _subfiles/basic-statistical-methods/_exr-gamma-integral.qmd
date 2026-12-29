@@ -1,0 +1,13 @@
+::: {#exr-gamma-integral}
+#### An integral with a rate in the exponent
+
+Express $\int_{0}^{\infty} \rvar^{2} \e{-3\rvar} \, \diffl\rvar$
+as a value of the [gamma function](@mds:def-gamma-function) divided by a number.
+
+::: {.callout-tip collapse="true"}
+##### Hint
+
+Substitute $\intvar = 3 \rvar$.
+:::
+
+:::

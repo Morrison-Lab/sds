@@ -1,0 +1,9 @@
+::: {#exr-f-ratio-integral}
+#### Density of a ratio of two chi-square variables
+
+Let $\Chisqvar_1$ and $\Chisqvar_2$ be [independent](@pds:def-indpt),
+and let each have the [chi-square distribution](#def-chi-square-dist) with $2$ degrees of freedom. <!-- check-term-links: allow: degrees of freedom here, not angle degrees -->
+
+Express the [density](@pds:def-pdf) of $\Rvar = \Chisqvar_1 / \Chisqvar_2$ at $\rvar > 0$
+as an [integral](@mds:def-integral) over the values $\chisqvar_2$ of $\Chisqvar_2$.
+:::

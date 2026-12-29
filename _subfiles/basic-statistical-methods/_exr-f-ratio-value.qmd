@@ -1,0 +1,5 @@
+::: {#exr-f-ratio-value}
+#### Value of the integral for the F ratio
+
+Evaluate the [integral](@mds:def-integral) in @eq-f-ratio-two-density.
+:::
