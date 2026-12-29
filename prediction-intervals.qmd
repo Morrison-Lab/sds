@@ -25,6 +25,10 @@ format:
 
 {{< include sds/_subfiles/prediction-intervals/_rem-prediction-vs-confidence-interval.qmd >}}
 
+::: {.videos}
+@statswithbrian_videos compares [prediction intervals with confidence intervals](https://www.youtube.com/watch?v=nA0BnTm_bU0).
+:::
+
 # Gaussian observations with a known variance {#sec-prediction-interval-known-variance}
 
 {{< include sds/_subfiles/prediction-intervals/_thm-prediction-interval-known-variance.qmd >}}

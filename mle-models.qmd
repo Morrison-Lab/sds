@@ -209,6 +209,10 @@ resources:
 
 {{< include sds/_subfiles/intro-MLEs/_exm-bernoulli-mle.qmd >}}
 
+::: {.videos}
+@statswithbrian_videos explains [maximum likelihood estimation](https://www.youtube.com/watch?v=66FqSpf1trA).
+:::
+
 {{< slidebreak >}}
 
 # Maximum likelihood for univariate Gaussian models {#sec-gaussian-mle}

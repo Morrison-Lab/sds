@@ -85,6 +85,10 @@ and how small can the variance of an unbiased estimator be?
 
 {{< include sds/_subfiles/estimator-properties/_rem-cramer-rao-scope.qmd >}}
 
+::: {.videos}
+@statswithbrian_videos explains the [Cramér--Rao lower bound](https://www.youtube.com/watch?v=cd-1fYpAzSg).
+:::
+
 ::: {.reading}
 - @hoggtanis2015 [Sec. 6.6, pp. 285--289] covers asymptotic distributions of maximum likelihood estimators.
 - @CaseBerg01 [Sec. 7.3.2, pp. 334--341] covers best unbiased estimators and the Cramér--Rao bound.
