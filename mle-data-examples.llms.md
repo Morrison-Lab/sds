@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 09:01:37 (PST)
+Last modified: 2026-12-29 12:17:21 (PST)
 
 # 1 Example: maximum likelihood for tropical cyclones in Australia
 
@@ -1102,7 +1102,21 @@ loglik(mu = mu_hat, sigma = sigma_hat, x = glucose_data)
 #> [1] -374.47
 ```
 
-[Figure 18](#fig-hers-lik-mu) graphs the likelihood and log-likelihood as functions of $\mu$, with $\sigma$ fixed at $\hat{\sigma}_{\text{ML}}$.
+In [Figure 18](#fig-hers-lik-mu), both curves peak at $\hat{\mu}_{\text{ML}}$. [Figure 18 (a)](#fig-likelihood-mu) is the [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) of the [likelihood](intro-MLEs.llms.md#def-lik), and [Figure 18 (b)](#fig-loglik-mu) is the graph of the [log-likelihood](intro-MLEs.llms.md#def-loglik). Both fix $\sigma$ at $\hat{\sigma}_{\text{ML}}$.
+
+Show code
+
+``` downlit
+mean_args <- list(sigma = sigma_hat, x = glucose_data)
+# plotmath draws the Greek letter in every output format
+mean_label <- quote("Mean," ~ mu)
+lik_label <- "Likelihood"
+loglik_label <- "Log-likelihood"
+# the horizontal range of both panels
+mean_limits <- mu_hat + c(-1, 1) * sigma_hat
+mean_limits
+#> [1]  88.4255 108.8945
+```
 
 > **NOTE:**
 >
@@ -1112,15 +1126,18 @@ loglik(mu = mu_hat, sigma = sigma_hat, x = glucose_data)
 > ggplot2::ggplot() +
 >   ggplot2::geom_function(
 >     fun = lik,
->     args = list(sigma = sigma_hat, x = glucose_data)
+>     args = mean_args
 >   ) +
->   ggplot2::xlim(mu_hat + c(-1, 1) * sigma_hat) +
->   ggplot2::xlab("Mean, μ") +
->   ggplot2::ylab("likelihood") +
->   ggplot2::geom_vline(xintercept = mu_hat, col = "red")
+>   ggplot2::xlim(mean_limits) +
+>   ggplot2::xlab(mean_label) +
+>   ggplot2::ylab(lik_label) +
+>   ggplot2::geom_vline(
+>     xintercept = mu_hat,
+>     col = "red"
+>   )
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-27-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-27-1.png "Figure 18 (a): Likelihood")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-28-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-28-1.png "Figure 18 (a): Likelihood")
 >
 > \(a\) Likelihood
 >
@@ -1130,21 +1147,35 @@ loglik(mu = mu_hat, sigma = sigma_hat, x = glucose_data)
 > ggplot2::ggplot() +
 >   ggplot2::geom_function(
 >     fun = loglik,
->     args = list(sigma = sigma_hat, x = glucose_data)
+>     args = mean_args
 >   ) +
->   ggplot2::xlim(mu_hat + c(-1, 1) * sigma_hat) +
->   ggplot2::xlab("Mean, μ") +
->   ggplot2::ylab("log-likelihood") +
->   ggplot2::geom_vline(xintercept = mu_hat, col = "red")
+>   ggplot2::xlim(mean_limits) +
+>   ggplot2::xlab(mean_label) +
+>   ggplot2::ylab(loglik_label) +
+>   ggplot2::geom_vline(
+>     xintercept = mu_hat,
+>     col = "red"
+>   )
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-28-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-28-1.png "Figure 18 (b): Log-likelihood")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-29-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-29-1.png "Figure 18 (b): Log-likelihood")
 >
 > \(b\) Log-likelihood
 >
-> Figure 18: Likelihood and log-likelihood of the HERS glucose data as functions of $\mu$, with $\sigma= \hat{\sigma}_{\text{ML}}$; the red line marks $\hat{\mu}_{\text{ML}}$
+> Figure 18: Likelihood and log-likelihood of the HERS glucose data as functions of $\mu$, with $\sigma= \hat{\sigma}_{\text{ML}}$. The red line marks $\hat{\mu}_{\text{ML}}$.
 
-[Figure 19](#fig-hers-lik-sigma) graphs them as functions of $\sigma$, with $\mu$ fixed at $\hat{\mu}_{\text{ML}}$.
+In [Figure 19](#fig-hers-lik-sigma), both curves peak at $\hat{\sigma}_{\text{ML}}$. [Figure 19 (a)](#fig-hers-lik-sigma-lik) is the [graph](https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph) of the [likelihood](intro-MLEs.llms.md#def-lik), and [Figure 19 (b)](#fig-hers-lik-sigma-llik) is the graph of the [log-likelihood](intro-MLEs.llms.md#def-loglik). Both fix $\mu$ at $\hat{\mu}_{\text{ML}}$.
+
+Show code
+
+``` downlit
+sd_args <- list(mu = mu_hat, x = glucose_data)
+sd_label <- quote("Standard deviation," ~ sigma)
+# the horizontal range of both panels
+sd_limits <- sigma_hat * c(0.9, 1.1)
+sd_limits
+#> [1]  9.21102 11.25792
+```
 
 > **NOTE:**
 >
@@ -1154,15 +1185,18 @@ loglik(mu = mu_hat, sigma = sigma_hat, x = glucose_data)
 > ggplot2::ggplot() +
 >   ggplot2::geom_function(
 >     fun = lik,
->     args = list(mu = mu_hat, x = glucose_data)
+>     args = sd_args
 >   ) +
->   ggplot2::xlim(sigma_hat * c(0.9, 1.1)) +
->   ggplot2::geom_vline(xintercept = sigma_hat, col = "red") +
->   ggplot2::xlab("sigma") +
->   ggplot2::ylab("likelihood")
+>   ggplot2::xlim(sd_limits) +
+>   ggplot2::xlab(sd_label) +
+>   ggplot2::ylab(lik_label) +
+>   ggplot2::geom_vline(
+>     xintercept = sigma_hat,
+>     col = "red"
+>   )
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-29-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-29-1.png "Figure 19 (a): Likelihood")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-31-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-31-1.png "Figure 19 (a): Likelihood")
 >
 > \(a\) Likelihood
 >
@@ -1172,19 +1206,22 @@ loglik(mu = mu_hat, sigma = sigma_hat, x = glucose_data)
 > ggplot2::ggplot() +
 >   ggplot2::geom_function(
 >     fun = loglik,
->     args = list(mu = mu_hat, x = glucose_data)
+>     args = sd_args
 >   ) +
->   ggplot2::xlim(sigma_hat * c(0.9, 1.1)) +
->   ggplot2::geom_vline(xintercept = sigma_hat, col = "red") +
->   ggplot2::xlab("sigma") +
->   ggplot2::ylab("log-likelihood")
+>   ggplot2::xlim(sd_limits) +
+>   ggplot2::xlab(sd_label) +
+>   ggplot2::ylab(loglik_label) +
+>   ggplot2::geom_vline(
+>     xintercept = sigma_hat,
+>     col = "red"
+>   )
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-30-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-30-1.png "Figure 19 (b): Log-likelihood")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-32-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-32-1.png "Figure 19 (b): Log-likelihood")
 >
 > \(b\) Log-likelihood
 >
-> Figure 19: Likelihood and log-likelihood of the HERS glucose data as functions of $\sigma$, with $\mu= \hat{\mu}_{\text{ML}}$; the red line marks $\hat{\sigma}_{\text{ML}}$
+> Figure 19: Likelihood and log-likelihood of the HERS glucose data as functions of $\sigma$, with $\mu= \hat{\mu}_{\text{ML}}$. The red line marks $\hat{\sigma}_{\text{ML}}$.
 
 ### 2.0.4 Log-likelihood surface
 
@@ -1251,7 +1288,7 @@ which shrinks in proportion to $1/\sqrt{n}$ ([Figure 21](#fig-hers-se-by-n)).
 >   ggplot2::ylab("Standard error of mu-hat (mg/dL)")
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-33-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-33-1.png "Figure 21: Standard error of \hat{\mu}_{\text{ML}} as a function of sample size, with \sigma= \hat{\sigma}_{\text{ML}}")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-35-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-35-1.png "Figure 21: Standard error of \hat{\mu}_{\text{ML}} as a function of sample size, with \sigma= \hat{\sigma}_{\text{ML}}")
 >
 > Figure 21: Standard error of $\hat{\mu}_{\text{ML}}$ as a function of sample size, with $\sigma= \hat{\sigma}_{\text{ML}}$
 
@@ -1316,7 +1353,7 @@ power(n = n_obs, null = mu0, alt = mu1, sigma = sigma_hat)
 >   ggplot2::xlab("Sample size, n")
 > ```
 >
-> [![](mle-data-examples_files/figure-html/unnamed-chunk-36-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-36-1.png "Figure 22: Power of the test of H_0: \mu= 95 against \mu_1 = 100 mg/dL, by sample size")
+> [![](mle-data-examples_files/figure-html/unnamed-chunk-38-1.png)](mle-data-examples_files/figure-html/unnamed-chunk-38-1.png "Figure 22: Power of the test of H_0: \mu= 95 against \mu_1 = 100 mg/dL, by sample size")
 >
 > Figure 22: Power of the test of $H_0: \mu= 95$ against $\mu_1 = 100$ mg/dL, by sample size
 
