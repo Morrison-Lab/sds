@@ -48,7 +48,9 @@ jobs:
       # Each format renders in its own Quarto process, so slide decks are built
       # in every preview. Never leave this empty: empty selects a legacy branch
       # that renders html plus only the formats requested by `preview:*` labels.
-      formats: 'html revealjs docx'
+      # Keep html last, as in publish.yml: each pass rewrites sitemap.xml and
+      # llms.txt from its own output.
+      formats: 'docx revealjs html'
       # With the `preview:pdf` label, the handouts render one page at a time.
       # One render of all four formats ran out of Quarto's 12 GB of memory
       # on page 29 of 34 (sds#813).
