@@ -86,7 +86,7 @@ and how small can the variance of an unbiased estimator be?
 {{< include sds/_subfiles/estimator-properties/_rem-cramer-rao-scope.qmd >}}
 
 ::: {.videos}
-Stats with Brian explains the [Cramér--Rao lower bound](https://www.youtube.com/watch?v=cd-1fYpAzSg) [@statswithbrian_videos].
+@statswithbrian_videos explains the [Cramér--Rao lower bound](https://www.youtube.com/watch?v=cd-1fYpAzSg).
 :::
 
 ::: {.reading}

@@ -206,7 +206,7 @@ following the University of Washington's CSE 312 [@fiveminuteai_probstat].
 ::: {.videos}
 - 5MinuteAI explains [confidence intervals](https://www.youtube.com/watch?v=XdaAhYUqWsg) in five minutes,
   following the University of Washington's CSE 312 [@fiveminuteai_probstat].
-- Stats with Brian explains [what a confidence interval means](https://www.youtube.com/watch?v=JyByW8YURGU) [@statswithbrian_videos].
+- @statswithbrian_videos explains [what a confidence interval means](https://www.youtube.com/watch?v=JyByW8YURGU).
 :::
 
 ::: {.reading}
