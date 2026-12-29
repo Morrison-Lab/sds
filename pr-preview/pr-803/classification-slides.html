@@ -9,9 +9,10 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="site_libs/quarto-contrib/qwx-a11y-0.11.2/a11y.js"></script>
-<link href="site_libs/quarto-contrib/qwx-a11y-0.11.2/a11y.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/qwx-a11y-0.17.1/a11y.js"></script>
+<link href="site_libs/quarto-contrib/qwx-a11y-0.17.1/a11y.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/qwx-slide-room-0.17.1/slide-room.js"></script>
+<link href="site_libs/quarto-contrib/code-language-labels-1.2.1/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
@@ -359,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 16:27:40 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 19:12:39 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -1390,18 +1391,59 @@ p_o
 \tag{56}\]</span></span></p>
 <p>This <a href="./estimation.html#def-estimate">estimate</a> equals the <a href="#/def-overall-agreement">overall agreement</a> <span class="math inline">\(p_o = 0.99\)</span> of <a href="#/exm-overall-agreement" class="quarto-xref">Example&nbsp;17</a>, because the table’s cell <a href="./exploratory-descriptive.html#def-sample-proportion">sample proportions</a> <span class="math inline">\(a / n = 0.0693\)</span> and <span class="math inline">\(d / n = 0.9207\)</span> equal the joint <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\({\Pr\mathopen{}\left({+}\cap D\right)\mathclose{}}\)</span> and <span class="math inline">\({\Pr\mathopen{}\left({-}\cap \neg D\right)\mathclose{}}\)</span>.</p>
 </div>
-</section><section class="slide level2"><div id="def-positive-agreement" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 22 (Positive agreement)</strong></span> The <strong>positive agreement</strong> (also called the <em>average positive agreement</em>) of an agreement table (<a href="#/def-agreement-table" class="quarto-xref">Definition&nbsp;19</a>) with <span class="math inline">\(2a + b + c &gt; 0\)</span> is the number of <a href="#/def-positive-classification">positive classifications</a> the agent and the reference share, counted once for each classifier, as a proportion of all their positive classifications:</p>
-<p><span id="eq-positive-agreement"><span class="math display">\[p_{\text{pos}} \stackrel{\text{def}}{=}\frac{2a}{2a + b + c} \tag{57}\]</span></span></p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page --><div id="def-positive-agreement" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 22 (Positive agreement)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: a term of the agreement literature, with the source cited or the parts linked in this definition -->
+<p>Let:</p>
+<ul>
+<li>
+<span class="math inline">\(A\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> that the agent makes a <a href="#/def-positive-classification">positive classification</a> for an <a href="exploratory-descriptive.html#def-observation">observation</a> drawn from a <a href="exploratory-descriptive.html#def-population">population</a>, with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-complement" class="cross-site-xref">complement</a> <span class="math inline">\(\neg A\)</span>.</li>
+<li>
+<span class="math inline">\(R\)</span> be the event that the reference makes a positive classification for the same observation, with complement <span class="math inline">\(\neg R\)</span>.</li>
+</ul>
+<p>Suppose <span class="math inline">\({\Pr\mathopen{}\left(A\right)\mathclose{}} + {\Pr\mathopen{}\left(R\right)\mathclose{}} &gt; 0\)</span>. The <strong>positive agreement</strong> (also called the <em>average positive agreement</em>) of the agent and the reference on that population is twice the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\({\Pr\mathopen{}\left(A \cap R\right)\mathclose{}}\)</span> that both of them make a <a href="#/def-positive-classification">positive classification</a>, divided by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the probabilities <span class="math inline">\({\Pr\mathopen{}\left(A\right)\mathclose{}}\)</span> and <span class="math inline">\({\Pr\mathopen{}\left(R\right)\mathclose{}}\)</span> that each of them makes one:</p>
+<p><span id="eq-positive-agreement"><span class="math display">\[p_{\text{pos}} \stackrel{\text{def}}{=}\frac{2 {\Pr\mathopen{}\left(A \cap R\right)\mathclose{}}}{{\Pr\mathopen{}\left(A\right)\mathclose{}} + {\Pr\mathopen{}\left(R\right)\mathclose{}}} \tag{57}\]</span></span></p>
 <p>Source: <span class="citation" data-cites="cicchetti1990high">Cicchetti and Feinstein <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
 </div>
-</section><section class="slide level2"><div id="exm-positive-agreement" class="theorem example">
-<p><span class="theorem-title"><strong>Example 19 (Positive agreement for the COVID-19 test)</strong></span> For the agreement table of <a href="#/exm-agreement-table-covid" class="quarto-xref">Example&nbsp;16</a>, the positive agreement (<a href="#/def-positive-agreement" class="quarto-xref">Definition&nbsp;22</a>) is:</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page --><div id="exm-positive-agreement" class="theorem example">
+<p><span class="theorem-title"><strong>Example 19 (Positive agreement for the COVID-19 test)</strong></span> &nbsp;</p>
+<!-- no-figure: the example computes one number from two or three given ones -->
+<p>Apply the COVID-19 <a href="#/def-diagnostic-test">test</a> of <a href="#/exm-overall-agreement" class="quarto-xref">Example&nbsp;17</a> to the <a href="exploratory-descriptive.html#def-population">population</a> there, with the test as the agent (<span class="math inline">\(A = {+}\)</span>) and the disease status as the reference (<span class="math inline">\(R = D\)</span>). By <a href="#/exm-overall-agreement" class="quarto-xref">Example&nbsp;17</a>, <span class="math inline">\({\Pr\mathopen{}\left({+}\cap D\right)\mathclose{}} = 0.0693\)</span>. By <a href="#/exm-npv" class="quarto-xref">Example&nbsp;11</a>, <span class="math inline">\({\Pr\mathopen{}\left({-}\right)\mathclose{}} = 0.9214\)</span>. <a href="#/thm-negative-classification-complement">A negative classification is the complement of a positive one</a>. The <a href="https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg0" class="cross-site-xref">complement rule</a> then gives <span class="math inline">\({\Pr\mathopen{}\left({+}\right)\mathclose{}} = 1 - 0.9214\)</span>. The difference is <span class="math inline">\(0.0786\)</span>. By <a href="#/exm-prevalence" class="quarto-xref">Example&nbsp;8</a>, <span class="math inline">\({\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07\)</span>. Then the <a href="#/def-positive-agreement">positive agreement</a> is:</p>
 <p><span id="eq-exm-positive-agreement"><span class="math display">\[
 \begin{aligned}
 p_{\text{pos}}
+&amp;= \frac{2 {\Pr\mathopen{}\left({+}\cap D\right)\mathclose{}}}{{\Pr\mathopen{}\left({+}\right)\mathclose{}} + {\Pr\mathopen{}\left(D\right)\mathclose{}}}
+&amp;&amp; \text{(definition of } p_{\text{pos}} \text{)} \\
+&amp;= \frac{2 \cdot 0.0693}{{\Pr\mathopen{}\left({+}\right)\mathclose{}} + {\Pr\mathopen{}\left(D\right)\mathclose{}}}
+&amp;&amp; \text{(probability of both calls)} \\
+&amp;= \frac{2 \cdot 0.0693}{0.0786 + 0.07}
+&amp;&amp; \text{(probabilities of each call)} \\
+&amp;= \frac{0.1386}{0.0786 + 0.07}
+&amp;&amp; \text{(multiply)} \\
+&amp;= \frac{0.1386}{0.1486}
+&amp;&amp; \text{(add)} \\
+&amp;\approx 0.933
+&amp;&amp; \text{(divide)}
+\end{aligned}
+\tag{58}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page --><div id="def-estimated-positive-agreement" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 23 (Estimated positive agreement)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: a term of the agreement literature, with the source cited or the parts linked in this definition -->
+<!-- no-figure: the definition is one ratio of cell counts, and the agreement table shows the cells -->
+<p>The <strong>estimated positive agreement</strong> of an <a href="#/def-agreement-table">agreement table</a> with <span class="math inline">\(2a + b + c &gt; 0\)</span> is the number of <a href="#/def-positive-classification">positive classifications</a> the agent and the reference share, counted once for each classifier, as a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportion</a> of all their positive classifications. It <a href="estimation.html#def-estimate">estimates</a> the <a href="#/def-positive-agreement">positive agreement</a> <span class="math inline">\(p_{\text{pos}}\)</span>:</p>
+<p><span id="eq-estimated-positive-agreement"><span class="math display">\[\widehat{p}_{\text{pos}} \stackrel{\text{def}}{=}\frac{2a}{2a + b + c} \tag{59}\]</span></span></p>
+<p>Source: <span class="citation" data-cites="cicchetti1990high">Cicchetti and Feinstein <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page --><div id="exm-estimated-positive-agreement" class="theorem example">
+<p><span class="theorem-title"><strong>Example 20 (Estimated positive agreement for the COVID-19 test)</strong></span> &nbsp;</p>
+<!-- no-figure: the example computes one number from two or three given ones -->
+<p>For the agreement table of <a href="#/exm-agreement-table-covid" class="quarto-xref">Example&nbsp;16</a>, the <a href="#/def-estimated-positive-agreement">estimated positive agreement</a> is:</p>
+<p><span id="eq-exm-estimated-positive-agreement"><span class="math display">\[
+\begin{aligned}
+\widehat{p}_{\text{pos}}
 &amp;= \frac{2 \times 693}{2 \times 693 + 93 + 7}
-&amp;&amp; \text{(definition of } p_{\text{pos}} \text{, with the table's counts)} \\
+&amp;&amp; \text{(definition of } \widehat{p}_{\text{pos}} \text{, with the table's counts)} \\
 &amp;= \frac{1{,}386}{1{,}386 + 93 + 7}
 &amp;&amp; \text{(multiply)} \\
 &amp;= \frac{1{,}386}{1{,}486}
@@ -1409,21 +1451,62 @@ p_{\text{pos}}
 &amp;\approx 0.933
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{58}\]</span></span></p>
-<p>The positive agreement is lower than the overall agreement (<a href="#/exm-overall-agreement" class="quarto-xref">Example&nbsp;17</a>), because the 93 <a href="#/def-false-positive">false positives</a> are large relative to the 693 <a href="#/def-true-positive">true positives</a>.</p>
+\tag{60}\]</span></span></p>
+<p>The estimated positive agreement is less than the <a href="#/def-estimated-overall-agreement">estimated overall agreement</a> (<a href="#/exm-estimated-overall-agreement" class="quarto-xref">Example&nbsp;18</a>), because the 93 <a href="#/def-false-positive">false positives</a> are large relative to the 693 <a href="#/def-true-positive">true positives</a>.</p>
 </div>
-</section><section class="slide level2"><div id="def-negative-agreement" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 23 (Negative agreement)</strong></span> The <strong>negative agreement</strong> (also called the <em>average negative agreement</em>) of an agreement table (<a href="#/def-agreement-table" class="quarto-xref">Definition&nbsp;19</a>) with <span class="math inline">\(2d + b + c &gt; 0\)</span> is the number of <a href="#/def-negative-classification">negative classifications</a> the agent and the reference share, counted once for each classifier, as a proportion of all their negative classifications:</p>
-<p><span id="eq-negative-agreement"><span class="math display">\[p_{\text{neg}} \stackrel{\text{def}}{=}\frac{2d}{2d + b + c} \tag{59}\]</span></span></p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page --><div id="def-negative-agreement" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 24 (Negative agreement)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: a term of the agreement literature, with the source cited or the parts linked in this definition -->
+<p>Let:</p>
+<ul>
+<li>
+<span class="math inline">\(A\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> that the agent makes a <a href="#/def-positive-classification">positive classification</a> for an <a href="exploratory-descriptive.html#def-observation">observation</a> drawn from a <a href="exploratory-descriptive.html#def-population">population</a>, with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-complement" class="cross-site-xref">complement</a> <span class="math inline">\(\neg A\)</span>.</li>
+<li>
+<span class="math inline">\(R\)</span> be the event that the reference makes a positive classification for the same observation, with complement <span class="math inline">\(\neg R\)</span>.</li>
+</ul>
+<p>Suppose <span class="math inline">\({\Pr\mathopen{}\left(\neg A\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg R\right)\mathclose{}} &gt; 0\)</span>. The <strong>negative agreement</strong> (also called the <em>average negative agreement</em>) of the agent and the reference on that population is twice the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\({\Pr\mathopen{}\left(\neg A \cap \neg R\right)\mathclose{}}\)</span> that both of them make a <a href="#/def-negative-classification">negative classification</a>, divided by the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the probabilities <span class="math inline">\({\Pr\mathopen{}\left(\neg A\right)\mathclose{}}\)</span> and <span class="math inline">\({\Pr\mathopen{}\left(\neg R\right)\mathclose{}}\)</span> that each of them makes one:</p>
+<p><span id="eq-negative-agreement"><span class="math display">\[p_{\text{neg}} \stackrel{\text{def}}{=}\frac{2 {\Pr\mathopen{}\left(\neg A \cap \neg R\right)\mathclose{}}}{{\Pr\mathopen{}\left(\neg A\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg R\right)\mathclose{}}} \tag{61}\]</span></span></p>
 <p>Source: <span class="citation" data-cites="cicchetti1990high">Cicchetti and Feinstein <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
 </div>
-</section><section class="slide level2"><div id="exm-negative-agreement" class="theorem example">
-<p><span class="theorem-title"><strong>Example 20 (Negative agreement for the COVID-19 test)</strong></span> For the agreement table of <a href="#/exm-agreement-table-covid" class="quarto-xref">Example&nbsp;16</a>, the negative agreement (<a href="#/def-negative-agreement" class="quarto-xref">Definition&nbsp;23</a>) is:</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page --><div id="exm-negative-agreement" class="theorem example">
+<p><span class="theorem-title"><strong>Example 21 (Negative agreement for the COVID-19 test)</strong></span> &nbsp;</p>
+<!-- no-figure: the example computes one number from two or three given ones -->
+<p>Apply the COVID-19 <a href="#/def-diagnostic-test">test</a> of <a href="#/exm-overall-agreement" class="quarto-xref">Example&nbsp;17</a> to the <a href="exploratory-descriptive.html#def-population">population</a> there, with the test as the agent (<span class="math inline">\(A = {+}\)</span>) and the disease status as the reference (<span class="math inline">\(R = D\)</span>). By <a href="#/exm-overall-agreement" class="quarto-xref">Example&nbsp;17</a>, <span class="math inline">\({\Pr\mathopen{}\left({-}\cap \neg D\right)\mathclose{}} = 0.9207\)</span>. By <a href="#/exm-npv" class="quarto-xref">Example&nbsp;11</a>, <span class="math inline">\({\Pr\mathopen{}\left({-}\right)\mathclose{}} = 0.9214\)</span>. By <a href="#/exm-prevalence" class="quarto-xref">Example&nbsp;8</a>, <span class="math inline">\({\Pr\mathopen{}\left(\neg D\right)\mathclose{}} = 0.93\)</span>. Then the <a href="#/def-negative-agreement">negative agreement</a> is:</p>
 <p><span id="eq-exm-negative-agreement"><span class="math display">\[
 \begin{aligned}
 p_{\text{neg}}
+&amp;= \frac{2 {\Pr\mathopen{}\left({-}\cap \neg D\right)\mathclose{}}}{{\Pr\mathopen{}\left({-}\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg D\right)\mathclose{}}}
+&amp;&amp; \text{(definition of } p_{\text{neg}} \text{)} \\
+&amp;= \frac{2 \cdot 0.9207}{{\Pr\mathopen{}\left({-}\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg D\right)\mathclose{}}}
+&amp;&amp; \text{(probability of both calls)} \\
+&amp;= \frac{2 \cdot 0.9207}{0.9214 + 0.93}
+&amp;&amp; \text{(probabilities of each call)} \\
+&amp;= \frac{1.8414}{0.9214 + 0.93}
+&amp;&amp; \text{(multiply)} \\
+&amp;= \frac{1.8414}{1.8514}
+&amp;&amp; \text{(add)} \\
+&amp;\approx 0.995
+&amp;&amp; \text{(divide)}
+\end{aligned}
+\tag{62}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page --><div id="def-estimated-negative-agreement" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 25 (Estimated negative agreement)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: a term of the agreement literature, with the source cited or the parts linked in this definition -->
+<!-- no-figure: the definition is one ratio of cell counts, and the agreement table shows the cells -->
+<p>The <strong>estimated negative agreement</strong> of an <a href="#/def-agreement-table">agreement table</a> with <span class="math inline">\(2d + b + c &gt; 0\)</span> is the number of <a href="#/def-negative-classification">negative classifications</a> the agent and the reference share, counted once for each classifier, as a <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion" class="cross-site-xref">proportion</a> of all their negative classifications. It <a href="estimation.html#def-estimate">estimates</a> the <a href="#/def-negative-agreement">negative agreement</a> <span class="math inline">\(p_{\text{neg}}\)</span>:</p>
+<p><span id="eq-estimated-negative-agreement"><span class="math display">\[\widehat{p}_{\text{neg}} \stackrel{\text{def}}{=}\frac{2d}{2d + b + c} \tag{63}\]</span></span></p>
+<p>Source: <span class="citation" data-cites="cicchetti1990high">Cicchetti and Feinstein <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page --><div id="exm-estimated-negative-agreement" class="theorem example">
+<p><span class="theorem-title"><strong>Example 22 (Estimated negative agreement for the COVID-19 test)</strong></span> &nbsp;</p>
+<!-- no-figure: the example computes one number from two or three given ones -->
+<p>For the agreement table of <a href="#/exm-agreement-table-covid" class="quarto-xref">Example&nbsp;16</a>, the <a href="#/def-estimated-negative-agreement">estimated negative agreement</a> is:</p>
+<p><span id="eq-exm-estimated-negative-agreement"><span class="math display">\[
+\begin{aligned}
+\widehat{p}_{\text{neg}}
 &amp;= \frac{2 \times 9{,}207}{2 \times 9{,}207 + 93 + 7}
-&amp;&amp; \text{(definition of } p_{\text{neg}} \text{, with the table's counts)} \\
+&amp;&amp; \text{(definition of } \widehat{p}_{\text{neg}} \text{, with the table's counts)} \\
 &amp;= \frac{18{,}414}{18{,}414 + 93 + 7}
 &amp;&amp; \text{(multiply)} \\
 &amp;= \frac{18{,}414}{18{,}514}
@@ -1431,28 +1514,65 @@ p_{\text{neg}}
 &amp;\approx 0.995
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{60}\]</span></span></p>
-<p>The negative agreement is even higher than the overall agreement (<a href="#/exm-overall-agreement" class="quarto-xref">Example&nbsp;17</a>), because the 100 disagreements are small relative to the 9,207 shared negative calls.</p>
+\tag{64}\]</span></span></p>
+<p>The estimated negative agreement is even higher than the <a href="#/def-estimated-overall-agreement">estimated overall agreement</a> (<a href="#/exm-estimated-overall-agreement" class="quarto-xref">Example&nbsp;18</a>), because the 100 disagreements are small relative to the 9,207 shared negative calls.</p>
 </div>
-</section><section class="slide level2"><div id="def-agent-only-rate" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 24 (Agent-only rate)</strong></span> The <strong>agent-only rate</strong> of an agreement table (<a href="#/def-agreement-table" class="quarto-xref">Definition&nbsp;19</a>) is the proportion of observations that the agent assigns a <a href="#/def-positive-classification">positive classification</a> and the reference assigns a <a href="#/def-negative-classification">negative classification</a>:</p>
-<p><span id="eq-agent-only-rate"><span class="math display">\[p_{\text{agent}} \stackrel{\text{def}}{=}\frac{b}{n} \tag{61}\]</span></span></p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page --><div id="def-agent-only-rate" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 26 (Agent-only rate)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: a term of the agreement literature, with the source cited or the parts linked in this definition -->
+<p>Let:</p>
+<ul>
+<li>
+<span class="math inline">\(A\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event" class="cross-site-xref">event</a> that the agent makes a <a href="#/def-positive-classification">positive classification</a> for an <a href="exploratory-descriptive.html#def-observation">observation</a> drawn from a <a href="exploratory-descriptive.html#def-population">population</a>, with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-complement" class="cross-site-xref">complement</a> <span class="math inline">\(\neg A\)</span>.</li>
+<li>
+<span class="math inline">\(R\)</span> be the event that the reference makes a positive classification for the same observation, with complement <span class="math inline">\(\neg R\)</span>.</li>
+</ul>
+<p>The <strong>agent-only rate</strong> of the agent and the reference on that population is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\({\Pr\mathopen{}\left(A \cap \neg R\right)\mathclose{}}\)</span> that the agent makes a positive classification and the reference makes a <a href="#/def-negative-classification">negative classification</a>:</p>
+<p><span id="eq-agent-only-rate"><span class="math display">\[p_{\text{agent}} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(A \cap \neg R\right)\mathclose{}} \tag{65}\]</span></span></p>
 </div>
-</section><section class="slide level2"><div id="exm-agent-only-rate" class="theorem example">
-<p><span class="theorem-title"><strong>Example 21 (Agent-only rate for the COVID-19 test)</strong></span> For the agreement table of <a href="#/exm-agreement-table-covid" class="quarto-xref">Example&nbsp;16</a>, the agent-only rate (<a href="#/def-agent-only-rate" class="quarto-xref">Definition&nbsp;24</a>) is:</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page --><div id="exm-agent-only-rate" class="theorem example">
+<p><span class="theorem-title"><strong>Example 23 (Agent-only rate for the COVID-19 test)</strong></span> &nbsp;</p>
+<!-- no-figure: the example computes one number from two or three given ones -->
+<p>Apply the COVID-19 <a href="#/def-diagnostic-test">test</a> of <a href="#/exm-overall-agreement" class="quarto-xref">Example&nbsp;17</a> to the <a href="exploratory-descriptive.html#def-population">population</a> there, with the test as the agent (<span class="math inline">\(A = {+}\)</span>) and the disease status as the reference (<span class="math inline">\(R = D\)</span>). By <a href="#/exm-overall-agreement" class="quarto-xref">Example&nbsp;17</a>, <span class="math inline">\({\Pr\mathopen{}\left({+}\cap D\right)\mathclose{}} = 0.0693\)</span>. By <a href="#/exm-npv" class="quarto-xref">Example&nbsp;11</a>, <span class="math inline">\({\Pr\mathopen{}\left({-}\right)\mathclose{}} = 0.9214\)</span>. <a href="#/thm-negative-classification-complement">A negative classification is the complement of a positive one</a>. The <a href="https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg0" class="cross-site-xref">complement rule</a> then gives <span class="math inline">\({\Pr\mathopen{}\left({+}\right)\mathclose{}} = 1 - 0.9214\)</span>. The difference is <span class="math inline">\(0.0786\)</span>. The <a href="https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob" class="cross-site-xref">law of total probability</a> gives <span class="math inline">\({\Pr\mathopen{}\left({+}\right)\mathclose{}} = {\Pr\mathopen{}\left({+}\cap D\right)\mathclose{}} + {\Pr\mathopen{}\left({+}\cap \neg D\right)\mathclose{}}\)</span>. Then the <a href="#/def-agent-only-rate">agent-only rate</a> is:</p>
 <p><span id="eq-exm-agent-only-rate"><span class="math display">\[
 \begin{aligned}
 p_{\text{agent}}
+&amp;= {\Pr\mathopen{}\left({+}\cap \neg D\right)\mathclose{}}
+&amp;&amp; \text{(definition of } p_{\text{agent}} \text{)} \\
+&amp;= {\Pr\mathopen{}\left({+}\right)\mathclose{}} - {\Pr\mathopen{}\left({+}\cap D\right)\mathclose{}}
+&amp;&amp; \text{(law of total probability, solved for the second term)} \\
+&amp;= 0.0786 - 0.0693
+&amp;&amp; \text{(substitute the two probabilities)} \\
+&amp;= 0.0093
+&amp;&amp; \text{(subtract)}
+\end{aligned}
+\tag{66}\]</span></span></p>
+<p>so about 9 of every 1,000 people in that population would be called positive by the test and negative by the reference.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page --><div id="def-estimated-agent-only-rate" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 27 (Estimated agent-only rate)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: a term of the agreement literature, with the source cited or the parts linked in this definition -->
+<!-- no-figure: the definition is one ratio of cell counts, and the agreement table shows the cells -->
+<p>The <strong>estimated agent-only rate</strong> of an <a href="#/def-agreement-table">agreement table</a> is the <a href="exploratory-descriptive.html#def-sample-proportion">sample proportion</a> of <a href="exploratory-descriptive.html#def-observation">observations</a> that the agent assigns a <a href="#/def-positive-classification">positive classification</a> and the reference assigns a <a href="#/def-negative-classification">negative classification</a>. It <a href="estimation.html#def-estimate">estimates</a> the <a href="#/def-agent-only-rate">agent-only rate</a> <span class="math inline">\(p_{\text{agent}}\)</span>:</p>
+<p><span id="eq-estimated-agent-only-rate"><span class="math display">\[\widehat{p}_{\text{agent}} \stackrel{\text{def}}{=}\frac{b}{n} \tag{67}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page --><div id="exm-estimated-agent-only-rate" class="theorem example">
+<p><span class="theorem-title"><strong>Example 24 (Estimated agent-only rate for the COVID-19 test)</strong></span> &nbsp;</p>
+<!-- no-figure: the example computes one number from two or three given ones -->
+<p>For the agreement table of <a href="#/exm-agreement-table-covid" class="quarto-xref">Example&nbsp;16</a>, the <a href="#/def-estimated-agent-only-rate">estimated agent-only rate</a> is:</p>
+<p><span id="eq-exm-estimated-agent-only-rate"><span class="math display">\[
+\begin{aligned}
+\widehat{p}_{\text{agent}}
 &amp;= \frac{93}{10{,}000}
-&amp;&amp; \text{(definition of } p_{\text{agent}} \text{, with the table's counts)} \\
+&amp;&amp; \text{(definition of } \widehat{p}_{\text{agent}} \text{, with the table's counts)} \\
 &amp;= 0.0093
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{62}\]</span></span></p>
-<p>so about 9 of every 1,000 people tested are called positive by the test and negative by the reference.</p>
+\tag{68}\]</span></span></p>
+<p>so about 9 of every 1,000 people in the table were called positive by the <a href="#/def-diagnostic-test">test</a> and negative by the reference.</p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a, b, c and d are the four cells of the agreement table of @def-agreement-table --><div id="def-agreement-test-measures" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 25 (Test measures estimated from an agreement table)</strong></span> Treating the reference as the truth, an agreement table (<a href="#/def-agreement-table" class="quarto-xref">Definition&nbsp;19</a>) estimates four measures of the agent:</p>
+<p><span class="theorem-title"><strong>Definition 28 (Test measures estimated from an agreement table)</strong></span> Treating the reference as the truth, an agreement table (<a href="#/def-agreement-table" class="quarto-xref">Definition&nbsp;19</a>) estimates four measures of the agent:</p>
 <ul>
 <li>its <a href="#/def-sensitivity">sensitivity</a>;</li>
 <li>its <a href="#/def-specificity">specificity</a>;</li>
@@ -1470,10 +1590,10 @@ p_{\text{agent}}
 \\
 \widehat{\mathrm{NPV}} &amp;\stackrel{\text{def}}{=}\frac{d}{c + d}.
 \end{aligned}
-\tag{63}\]</span></span></p>
+\tag{69}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-agreement-test-measures" class="theorem example">
-<p><span class="theorem-title"><strong>Example 22 (Test measures for the COVID-19 test)</strong></span> For the agreement table of <a href="#/exm-agreement-table-covid" class="quarto-xref">Example&nbsp;16</a>, <a href="#/def-agreement-test-measures" class="quarto-xref">Definition&nbsp;25</a> gives:</p>
+<p><span class="theorem-title"><strong>Example 25 (Test measures for the COVID-19 test)</strong></span> For the agreement table of <a href="#/exm-agreement-table-covid" class="quarto-xref">Example&nbsp;16</a>, <a href="#/def-agreement-test-measures" class="quarto-xref">Definition&nbsp;28</a> gives:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>test_measures <span class="ot">&lt;-</span> <span class="fu">with</span>(<span class="fu">as.list</span>(agree_covid), <span class="fu">c</span>(</span>
 <span id="cb9-2"><a aria-label="2"></a>  <span class="at">sensitivity =</span> a <span class="sc">/</span> (a <span class="sc">+</span> c),</span>
@@ -1488,11 +1608,12 @@ p_{\text{agent}}
 <p>These estimates match the test’s sensitivity (0.99) and specificity (0.99), its positive predictive value (about 0.88, <a href="#/exm-ppv" class="quarto-xref">Example&nbsp;9</a>), and its negative predictive value (about 0.999, <a href="#/exm-npv" class="quarto-xref">Example&nbsp;11</a>), because the table’s counts are the expected counts for those values.</p>
 </div>
 </section><section class="slide level2"><h3 data-number="3.2" id="positive-and-negative-agreement-as-harmonic-means">
-<span class="header-section-number">3.2</span> Positive and negative agreement as harmonic means</h3>
+<span class="header-section-number">3.2</span> Estimated positive and negative agreement as harmonic means</h3>
 <!-- No slidebreak here: the heading shares its slide with the exr-pos-agreement-harmonic div. -->
 <!-- check-literal-math-letters: ignore-file: a, b, c and d are the four cells of the agreement table of @def-agreement-table, H is the harmonic mean and p_pos the positive agreement -->
 <div id="exr-pos-agreement-harmonic" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9 (Positive agreement from PPV and sensitivity)</strong></span> For an agreement table (<a href="#/def-agreement-table" class="quarto-xref">Definition&nbsp;19</a>) with <span class="math inline">\(a &gt; 0\)</span>, write the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean">harmonic mean</a> of the estimated positive predictive value and sensitivity (<a href="#/def-agreement-test-measures" class="quarto-xref">Definition&nbsp;25</a>) in terms of the table’s cells.</p>
+<p><span class="theorem-title"><strong>Exercise 9 (Estimated positive agreement from PPV and sensitivity)</strong></span> Suppose that cell <span class="math inline">\(a\)</span> of an <a href="#/def-agreement-table">agreement table</a> is positive.</p>
+<p>Express the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean" class="cross-site-xref">harmonic mean</a> of the estimated positive predictive value and sensitivity (<a href="#/def-agreement-test-measures" class="quarto-xref">Definition&nbsp;28</a>) in terms of the table’s cells.</p>
 </div>
 </section><section class="slide level2"><div id="sol-pos-agreement-harmonic" class="proof solution">
 <p><span class="proof-title"><em>Solution 9</em>. </span>Because <span class="math inline">\(a &gt; 0\)</span>, both <span class="math inline">\(a + b\)</span> and <span class="math inline">\(a + c\)</span> are positive, so both estimates are defined and positive:</p>
@@ -1522,24 +1643,24 @@ H\mathopen{}\left(\widehat{\mathrm{PPV}}, \widehat{\text{sensitivity}}\right)\ma
 &amp;= \frac{2a}{2a + b + c}
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{64}\]</span></span></p>
+\tag{70}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a, b, c and d are the four cells of the agreement table of @def-agreement-table, H is the harmonic mean and p_pos the positive agreement --><div id="thm-pos-agreement-harmonic" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7 (Positive agreement is a harmonic mean)</strong></span> For an <a href="#/def-agreement-table">agreement table</a> whose count of positives from both the agent and the reference is positive, <span class="math inline">\(a &gt; 0\)</span>, the positive agreement (<a href="#/def-positive-agreement" class="quarto-xref">Definition&nbsp;22</a>) is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean">harmonic mean</a> of the estimated positive predictive value and sensitivity (<a href="#/def-agreement-test-measures" class="quarto-xref">Definition&nbsp;25</a>):</p>
+<p><span class="theorem-title"><strong>Theorem 7 (Estimated positive agreement is a harmonic mean)</strong></span> For an <a href="#/def-agreement-table">agreement table</a> with a positive number <span class="math inline">\(a\)</span> of <a href="exploratory-descriptive.html#def-observation">observations</a> that both the agent and the reference classify as <a href="#/def-positive-classification">positive</a>, the <a href="#/def-estimated-positive-agreement">estimated positive agreement</a> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean" class="cross-site-xref">harmonic mean</a> of the estimated positive predictive value and sensitivity (<a href="#/def-agreement-test-measures" class="quarto-xref">Definition&nbsp;28</a>):</p>
 <p><span id="eq-pos-agreement-harmonic"><span class="math display">\[
-p_{\text{pos}} = H\mathopen{}\left(\widehat{\mathrm{PPV}}, \widehat{\text{sensitivity}}\right)\mathclose{}
-\tag{65}\]</span></span></p>
+\widehat{p}_{\text{pos}} = H\mathopen{}\left(\widehat{\mathrm{PPV}}, \widehat{\text{sensitivity}}\right)\mathclose{}
+\tag{71}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/exr-pos-agreement-harmonic" class="quarto-xref">Exercise&nbsp;9</a>, the harmonic mean equals <span class="math inline">\(2a / (2a + b + c)\)</span>, which is <span class="math inline">\(p_{\text{pos}}\)</span> by <a href="#/def-positive-agreement" class="quarto-xref">Definition&nbsp;22</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/exr-pos-agreement-harmonic" class="quarto-xref">Exercise&nbsp;9</a>, the harmonic mean equals <span class="math inline">\(2a / (2a + b + c)\)</span>, which is <span class="math inline">\(\widehat{p}_{\text{pos}}\)</span> by <a href="#/def-estimated-positive-agreement" class="quarto-xref">Definition&nbsp;23</a>.</p>
 </div>
-</section><section class="slide level2"><div id="exm-pos-agreement-harmonic" class="theorem example">
-<p><span class="theorem-title"><strong>Example 23 (Positive agreement of the COVID-19 test as a harmonic mean)</strong></span> &nbsp;</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page --><div id="exm-pos-agreement-harmonic" class="theorem example">
+<p><span class="theorem-title"><strong>Example 26 (Estimated positive agreement of the COVID-19 test as a harmonic mean)</strong></span> &nbsp;</p>
 <!-- no-figure: the example computes one harmonic mean from two numbers in the agreement table -->
-<p>For the agreement table of <a href="#/exm-agreement-table-covid" class="quarto-xref">Example&nbsp;16</a>, the estimated positive predictive value is <span class="math inline">\(693 / 786\)</span> and the estimated sensitivity is <span class="math inline">\(693 / 700\)</span> (<a href="#/exm-agreement-test-measures" class="quarto-xref">Example&nbsp;22</a>). <a href="#/thm-pos-agreement-harmonic" class="quarto-xref">Theorem&nbsp;7</a> gives:</p>
+<p>For the agreement table of <a href="#/exm-agreement-table-covid" class="quarto-xref">Example&nbsp;16</a>, the estimated positive predictive value is <span class="math inline">\(693 / 786\)</span> and the estimated sensitivity is <span class="math inline">\(693 / 700\)</span> (<a href="#/exm-agreement-test-measures" class="quarto-xref">Example&nbsp;25</a>). <a href="#/thm-pos-agreement-harmonic" class="quarto-xref">Theorem&nbsp;7</a> gives:</p>
 <p><span id="eq-exm-pos-agreement-harmonic"><span class="math display">\[
 \begin{aligned}
-p_{\text{pos}}
+\widehat{p}_{\text{pos}}
 &amp;= \frac{2}{\frac{1}{693 / 786} + \frac{1}{693 / 700}}
 &amp;&amp; \text{(harmonic mean of the two estimates)} \\
 &amp;= \frac{2}{\frac{786}{693} + \frac{1}{693 / 700}}
@@ -1555,11 +1676,12 @@ p_{\text{pos}}
 &amp;\approx 0.933
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{66}\]</span></span></p>
-<p>which matches <a href="#/exm-positive-agreement" class="quarto-xref">Example&nbsp;19</a>. The lower positive predictive value (about 0.88) pulls the positive agreement down from the sensitivity (0.99), as in <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#exm-harmonic-mean">the harmonic mean of 0.5 and 1</a>.</p>
+\tag{72}\]</span></span></p>
+<p>which matches <a href="#/exm-estimated-positive-agreement" class="quarto-xref">Example&nbsp;20</a>. The lower positive predictive value (about 0.88) pulls the <a href="#/def-estimated-positive-agreement">estimated positive agreement</a> down from the sensitivity (0.99), as in <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#exm-harmonic-mean">the harmonic mean of 0.5 and 1</a>.</p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a, b, c and d are the four cells of the agreement table of @def-agreement-table, H is the harmonic mean and p_neg the negative agreement --><div id="exr-neg-agreement-harmonic" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 10 (Negative agreement from NPV and specificity)</strong></span> For an agreement table (<a href="#/def-agreement-table" class="quarto-xref">Definition&nbsp;19</a>) with <span class="math inline">\(d &gt; 0\)</span>, write the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean">harmonic mean</a> of the estimated negative predictive value and specificity (<a href="#/def-agreement-test-measures" class="quarto-xref">Definition&nbsp;25</a>) in terms of the table’s cells.</p>
+<p><span class="theorem-title"><strong>Exercise 10 (Estimated negative agreement from NPV and specificity)</strong></span> Suppose that cell <span class="math inline">\(d\)</span> of an <a href="#/def-agreement-table">agreement table</a> is positive.</p>
+<p>Express the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean" class="cross-site-xref">harmonic mean</a> of the estimated negative predictive value and specificity (<a href="#/def-agreement-test-measures" class="quarto-xref">Definition&nbsp;28</a>) in terms of the table’s cells.</p>
 </div>
 </section><section class="slide level2"><div id="sol-neg-agreement-harmonic" class="proof solution">
 <p><span class="proof-title"><em>Solution 10</em>. </span>Because <span class="math inline">\(d &gt; 0\)</span>, both <span class="math inline">\(c + d\)</span> and <span class="math inline">\(b + d\)</span> are positive, so both estimates are defined and positive:</p>
@@ -1589,22 +1711,24 @@ H\mathopen{}\left(\widehat{\mathrm{NPV}}, \widehat{\text{specificity}}\right)\ma
 &amp;= \frac{2d}{2d + b + c}
 &amp;&amp; \text{(multiply)}
 \end{aligned}
-\tag{67}\]</span></span></p>
+\tag{73}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: a, b, c and d are the four cells of the agreement table of @def-agreement-table, H is the harmonic mean and p_neg the negative agreement --><div id="thm-neg-agreement-harmonic" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 8 (Negative agreement is a harmonic mean)</strong></span> For an <a href="#/def-agreement-table">agreement table</a> whose count of negatives from both the agent and the reference is positive, <span class="math inline">\(d &gt; 0\)</span>, the negative agreement (<a href="#/def-negative-agreement" class="quarto-xref">Definition&nbsp;23</a>) is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean">harmonic mean</a> of the estimated negative predictive value and specificity (<a href="#/def-agreement-test-measures" class="quarto-xref">Definition&nbsp;25</a>):</p>
+<p><span class="theorem-title"><strong>Theorem 8 (Estimated negative agreement is a harmonic mean)</strong></span> For an <a href="#/def-agreement-table">agreement table</a> with a positive number <span class="math inline">\(d\)</span> of <a href="exploratory-descriptive.html#def-observation">observations</a> that both the agent and the reference classify as <a href="#/def-negative-classification">negative</a>, the <a href="#/def-estimated-negative-agreement">estimated negative agreement</a> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean" class="cross-site-xref">harmonic mean</a> of the estimated negative predictive value and specificity (<a href="#/def-agreement-test-measures" class="quarto-xref">Definition&nbsp;28</a>):</p>
 <p><span id="eq-neg-agreement-harmonic"><span class="math display">\[
-p_{\text{neg}} = H\mathopen{}\left(\widehat{\mathrm{NPV}}, \widehat{\text{specificity}}\right)\mathclose{}
-\tag{68}\]</span></span></p>
+\widehat{p}_{\text{neg}} = H\mathopen{}\left(\widehat{\mathrm{NPV}}, \widehat{\text{specificity}}\right)\mathclose{}
+\tag{74}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/exr-neg-agreement-harmonic" class="quarto-xref">Exercise&nbsp;10</a>, the harmonic mean equals <span class="math inline">\(2d / (2d + b + c)\)</span>, which is <span class="math inline">\(p_{\text{neg}}\)</span> by <a href="#/def-negative-agreement" class="quarto-xref">Definition&nbsp;23</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/exr-neg-agreement-harmonic" class="quarto-xref">Exercise&nbsp;10</a>, the harmonic mean equals <span class="math inline">\(2d / (2d + b + c)\)</span>, which is <span class="math inline">\(\widehat{p}_{\text{neg}}\)</span> by <a href="#/def-estimated-negative-agreement" class="quarto-xref">Definition&nbsp;25</a>.</p>
 </div>
-</section><section class="slide level2"><div id="exm-neg-agreement-harmonic" class="theorem example">
-<p><span class="theorem-title"><strong>Example 24 (Negative agreement of the COVID-19 test as a harmonic mean)</strong></span> For the agreement table of <a href="#/exm-agreement-table-covid" class="quarto-xref">Example&nbsp;16</a>, the estimated negative predictive value is <span class="math inline">\(9{,}207 / 9{,}214\)</span> and the estimated specificity is <span class="math inline">\(9{,}207 / 9{,}300\)</span> (<a href="#/exm-agreement-test-measures" class="quarto-xref">Example&nbsp;22</a>). <a href="#/thm-neg-agreement-harmonic" class="quarto-xref">Theorem&nbsp;8</a> gives:</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page --><div id="exm-neg-agreement-harmonic" class="theorem example">
+<p><span class="theorem-title"><strong>Example 27 (Estimated negative agreement of the COVID-19 test as a harmonic mean)</strong></span> &nbsp;</p>
+<!-- no-figure: the example computes one number from two or three given ones -->
+<p>For the agreement table of <a href="#/exm-agreement-table-covid" class="quarto-xref">Example&nbsp;16</a>, the estimated negative predictive value is <span class="math inline">\(9{,}207 / 9{,}214\)</span> and the estimated specificity is <span class="math inline">\(9{,}207 / 9{,}300\)</span> (<a href="#/exm-agreement-test-measures" class="quarto-xref">Example&nbsp;25</a>). <a href="#/thm-neg-agreement-harmonic" class="quarto-xref">Theorem&nbsp;8</a> gives:</p>
 <p><span id="eq-exm-neg-agreement-harmonic"><span class="math display">\[
 \begin{aligned}
-p_{\text{neg}}
+\widehat{p}_{\text{neg}}
 &amp;= \frac{2}{\frac{1}{9{,}207 / 9{,}214} + \frac{1}{9{,}207 / 9{,}300}}
 &amp;&amp; \text{(harmonic mean of the two estimates)} \\
 &amp;= \frac{2}{\frac{9{,}214}{9{,}207} + \frac{1}{9{,}207 / 9{,}300}}
@@ -1620,14 +1744,14 @@ p_{\text{neg}}
 &amp;\approx 0.995
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{69}\]</span></span></p>
-<p>which matches <a href="#/exm-negative-agreement" class="quarto-xref">Example&nbsp;20</a>.</p>
+\tag{75}\]</span></span></p>
+<p>which matches <a href="#/exm-estimated-negative-agreement" class="quarto-xref">Example&nbsp;22</a>.</p>
 </div>
 </section><section class="slide level2"><h3 data-number="3.3" id="cohens-kappa">
 <span class="header-section-number">3.3</span> Cohen’s kappa</h3>
 <!-- No slidebreak here: the heading shares its slide with the def-chance-agreement div. -->
 <div id="def-chance-agreement" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 26 (Chance agreement)</strong></span> Let:</p>
+<p><span class="theorem-title"><strong>Definition 29 (Chance agreement)</strong></span> Let:</p>
 <ul>
 <li>
 <span class="math inline">\(A\)</span> be the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-event">event</a> that the agent makes a <a href="#/def-positive-classification">positive classification</a> for an observation drawn from a <a href="./exploratory-descriptive.html#def-population">population</a>, with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-complement">complement</a> <span class="math inline">\(\neg A\)</span>.</li>
@@ -1635,11 +1759,11 @@ p_{\text{neg}}
 <span class="math inline">\(R\)</span> be the event that the reference makes a positive classification for the same observation, with complement <span class="math inline">\(\neg R\)</span>.</li>
 </ul>
 <p>The <strong>chance agreement</strong> of the agent and the reference on that population is the <a href="#/def-overall-agreement">overall agreement</a> they would have if <span class="math inline">\(A\)</span> and <span class="math inline">\(R\)</span> were <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">statistically independent</a> with their marginal <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\({\Pr\mathopen{}\left(A\right)\mathclose{}}\)</span> and <span class="math inline">\({\Pr\mathopen{}\left(R\right)\mathclose{}}\)</span>:</p>
-<p><span id="eq-chance-agreement"><span class="math display">\[p_e \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(A\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(R\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg A\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(\neg R\right)\mathclose{}} \tag{70}\]</span></span></p>
+<p><span id="eq-chance-agreement"><span class="math display">\[p_e \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(A\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(R\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg A\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(\neg R\right)\mathclose{}} \tag{76}\]</span></span></p>
 <p>Source: <span class="citation" data-cites="cohen1960coefficient">Cohen <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-chance-agreement" class="theorem example">
-<p><span class="theorem-title"><strong>Example 25 (Chance agreement for the COVID-19 test)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 28 (Chance agreement for the COVID-19 test)</strong></span> &nbsp;</p>
 <!-- no-figure: the example computes three single probabilities from three given values, so there is no data, curve or table to plot -->
 <p>Apply the COVID-19 test of <a href="#/exm-sensitivity" class="quarto-xref">Example&nbsp;6</a> and <a href="#/exm-specificity" class="quarto-xref">Example&nbsp;7</a> to the <a href="./exploratory-descriptive.html#def-population">population</a> of <a href="#/exm-prevalence" class="quarto-xref">Example&nbsp;8</a>, with the test as the agent (<span class="math inline">\(A = {+}\)</span>) and the disease status as the reference (<span class="math inline">\(R = D\)</span>). By <a href="#/thm-prob-positive" class="quarto-xref">Theorem&nbsp;2</a>, with <a href="#/def-sensitivity">sensitivity</a> <span class="math inline">\(\mathrm{sens}= 0.99\)</span>, <a href="#/def-specificity">specificity</a> <span class="math inline">\(\mathrm{spec}= 0.99\)</span>, and <a href="#/def-prevalence">prevalence</a> <span class="math inline">\(\pi= {\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07\)</span>, the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of a <a href="#/def-positive-classification">positive</a> test is:</p>
 <p><span id="eq-exm-chance-agreement-prob-pos"><span class="math display">\[
@@ -1656,7 +1780,7 @@ p_{\text{neg}}
 &amp;= 0.0786
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{71}\]</span></span></p>
+\tag{77}\]</span></span></p>
 <p>By the <a href="https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg0">complement rule</a> and <a href="#/thm-negative-classification-complement" class="quarto-xref">Theorem&nbsp;1</a>, the probability of a <a href="#/def-negative-classification">negative</a> test is:</p>
 <p><span id="eq-exm-chance-agreement-prob-neg"><span class="math display">\[
 \begin{aligned}
@@ -1670,7 +1794,7 @@ p_{\text{neg}}
 &amp;= 0.9214
 &amp;&amp; \text{(subtract)}
 \end{aligned}
-\tag{72}\]</span></span></p>
+\tag{78}\]</span></span></p>
 <p>With <span class="math inline">\({\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07\)</span> and <span class="math inline">\({\Pr\mathopen{}\left(\neg D\right)\mathclose{}} = 0.93\)</span> (<a href="#/exm-prevalence" class="quarto-xref">Example&nbsp;8</a>), the <a href="#/def-chance-agreement">chance agreement</a> is:</p>
 <p><span id="eq-exm-chance-agreement"><span class="math display">\[
 \begin{aligned}
@@ -1684,16 +1808,16 @@ p_e
 &amp;= 0.862404
 &amp;&amp; \text{(add)}
 \end{aligned}
-\tag{73}\]</span></span></p>
+\tag{79}\]</span></span></p>
 <p>Because nearly everyone tests negative and does not have COVID-19, two <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> classifiers with <span class="math inline">\({\Pr\mathopen{}\left({+}\right)\mathclose{}} = 0.0786\)</span> and <span class="math inline">\({\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07\)</span> would agree on about 86% of people by chance alone.</p>
 </div>
 </section><section class="slide level2"><div id="def-estimated-chance-agreement" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 27 (Estimated chance agreement)</strong></span> The <strong>estimated chance agreement</strong> of an <a href="#/def-agreement-table">agreement table</a> <a href="./estimation.html#def-estimate">estimates</a> the <a href="#/def-chance-agreement">chance agreement</a> <span class="math inline">\(p_e\)</span> by replacing the marginal <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\({\Pr\mathopen{}\left(A\right)\mathclose{}}\)</span>, <span class="math inline">\({\Pr\mathopen{}\left(R\right)\mathclose{}}\)</span>, <span class="math inline">\({\Pr\mathopen{}\left(\neg A\right)\mathclose{}}\)</span>, and <span class="math inline">\({\Pr\mathopen{}\left(\neg R\right)\mathclose{}}\)</span> with the table’s marginal <a href="./exploratory-descriptive.html#def-sample-proportion">sample proportions</a> <span class="math inline">\((a + b) / n\)</span>, <span class="math inline">\((a + c) / n\)</span>, <span class="math inline">\((c + d) / n\)</span>, and <span class="math inline">\((b + d) / n\)</span>:</p>
-<p><span id="eq-estimated-chance-agreement"><span class="math display">\[\widehat{p}_e \stackrel{\text{def}}{=}\frac{(a + b)(a + c) + (c + d)(b + d)}{n^2} \tag{74}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 30 (Estimated chance agreement)</strong></span> The <strong>estimated chance agreement</strong> of an <a href="#/def-agreement-table">agreement table</a> <a href="./estimation.html#def-estimate">estimates</a> the <a href="#/def-chance-agreement">chance agreement</a> <span class="math inline">\(p_e\)</span> by replacing the marginal <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\({\Pr\mathopen{}\left(A\right)\mathclose{}}\)</span>, <span class="math inline">\({\Pr\mathopen{}\left(R\right)\mathclose{}}\)</span>, <span class="math inline">\({\Pr\mathopen{}\left(\neg A\right)\mathclose{}}\)</span>, and <span class="math inline">\({\Pr\mathopen{}\left(\neg R\right)\mathclose{}}\)</span> with the table’s marginal <a href="./exploratory-descriptive.html#def-sample-proportion">sample proportions</a> <span class="math inline">\((a + b) / n\)</span>, <span class="math inline">\((a + c) / n\)</span>, <span class="math inline">\((c + d) / n\)</span>, and <span class="math inline">\((b + d) / n\)</span>:</p>
+<p><span id="eq-estimated-chance-agreement"><span class="math display">\[\widehat{p}_e \stackrel{\text{def}}{=}\frac{(a + b)(a + c) + (c + d)(b + d)}{n^2} \tag{80}\]</span></span></p>
 <p>Source: <span class="citation" data-cites="cohen1960coefficient">Cohen <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-estimated-chance-agreement" class="theorem example">
-<p><span class="theorem-title"><strong>Example 26 (Estimated chance agreement for the COVID-19 test)</strong></span> For the <a href="#/def-agreement-table">agreement table</a> of <a href="#/exm-agreement-table-covid" class="quarto-xref">Example&nbsp;16</a>, the <a href="#/def-estimated-chance-agreement">estimated chance agreement</a> is:</p>
+<p><span class="theorem-title"><strong>Example 29 (Estimated chance agreement for the COVID-19 test)</strong></span> For the <a href="#/def-agreement-table">agreement table</a> of <a href="#/exm-agreement-table-covid" class="quarto-xref">Example&nbsp;16</a>, the <a href="#/def-estimated-chance-agreement">estimated chance agreement</a> is:</p>
 <p><span id="eq-exm-estimated-chance-agreement"><span class="math display">\[
 \begin{aligned}
 \widehat{p}_e
@@ -1708,16 +1832,16 @@ p_e
 &amp;= 0.862404
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{75}\]</span></span></p>
-<p>This <a href="./estimation.html#def-estimate">estimate</a> equals the <a href="#/def-chance-agreement">chance agreement</a> <span class="math inline">\(p_e = 0.862404\)</span> of <a href="#/exm-chance-agreement" class="quarto-xref">Example&nbsp;25</a>, because the table’s marginal <a href="./exploratory-descriptive.html#def-sample-proportion">sample proportions</a> equal the marginal <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\({\Pr\mathopen{}\left({+}\right)\mathclose{}}\)</span>, <span class="math inline">\({\Pr\mathopen{}\left(D\right)\mathclose{}}\)</span>, <span class="math inline">\({\Pr\mathopen{}\left({-}\right)\mathclose{}}\)</span>, and <span class="math inline">\({\Pr\mathopen{}\left(\neg D\right)\mathclose{}}\)</span>.</p>
+\tag{81}\]</span></span></p>
+<p>This <a href="./estimation.html#def-estimate">estimate</a> equals the <a href="#/def-chance-agreement">chance agreement</a> <span class="math inline">\(p_e = 0.862404\)</span> of <a href="#/exm-chance-agreement" class="quarto-xref">Example&nbsp;28</a>, because the table’s marginal <a href="./exploratory-descriptive.html#def-sample-proportion">sample proportions</a> equal the marginal <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probabilities</a> <span class="math inline">\({\Pr\mathopen{}\left({+}\right)\mathclose{}}\)</span>, <span class="math inline">\({\Pr\mathopen{}\left(D\right)\mathclose{}}\)</span>, <span class="math inline">\({\Pr\mathopen{}\left({-}\right)\mathclose{}}\)</span>, and <span class="math inline">\({\Pr\mathopen{}\left(\neg D\right)\mathclose{}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-cohen-kappa" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 28 (Cohen’s kappa)</strong></span> For an agent and a reference with <a href="#/def-chance-agreement">chance agreement</a> <span class="math inline">\(p_e &lt; 1\)</span>, <strong>Cohen’s kappa</strong> is the agreement beyond chance, as a fraction of the largest possible agreement beyond chance, built from the <a href="#/def-overall-agreement">overall agreement</a> <span class="math inline">\(p_o\)</span> and the chance agreement <span class="math inline">\(p_e\)</span>:</p>
-<p><span id="eq-cohen-kappa"><span class="math display">\[\kappa \stackrel{\text{def}}{=}\frac{p_o - p_e}{1 - p_e} \tag{76}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 31 (Cohen’s kappa)</strong></span> For an agent and a reference with <a href="#/def-chance-agreement">chance agreement</a> <span class="math inline">\(p_e &lt; 1\)</span>, <strong>Cohen’s kappa</strong> is the agreement beyond chance, as a fraction of the largest possible agreement beyond chance, built from the <a href="#/def-overall-agreement">overall agreement</a> <span class="math inline">\(p_o\)</span> and the chance agreement <span class="math inline">\(p_e\)</span>:</p>
+<p><span id="eq-cohen-kappa"><span class="math display">\[\kappa \stackrel{\text{def}}{=}\frac{p_o - p_e}{1 - p_e} \tag{82}\]</span></span></p>
 <p>Source: <span class="citation" data-cites="cohen1960coefficient">Cohen <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>; <span class="citation" data-cites="wikipedia_cohens_kappa">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-cohen-kappa-covid" class="theorem example">
-<p><span class="theorem-title"><strong>Example 27 (Cohen’s kappa for the COVID-19 test)</strong></span> For the COVID-19 test of <a href="#/exm-sensitivity" class="quarto-xref">Example&nbsp;6</a> and <a href="#/exm-specificity" class="quarto-xref">Example&nbsp;7</a> in the <a href="./exploratory-descriptive.html#def-population">population</a> of <a href="#/exm-prevalence" class="quarto-xref">Example&nbsp;8</a>, the <a href="#/def-overall-agreement">overall agreement</a> is <span class="math inline">\(p_o = 0.99\)</span> (<a href="#/exm-overall-agreement" class="quarto-xref">Example&nbsp;17</a>) and the <a href="#/def-chance-agreement">chance agreement</a> is <span class="math inline">\(p_e = 0.862404\)</span> (<a href="#/exm-chance-agreement" class="quarto-xref">Example&nbsp;25</a>), so <a href="#/def-cohen-kappa">Cohen’s kappa</a> is:</p>
+<p><span class="theorem-title"><strong>Example 30 (Cohen’s kappa for the COVID-19 test)</strong></span> For the COVID-19 test of <a href="#/exm-sensitivity" class="quarto-xref">Example&nbsp;6</a> and <a href="#/exm-specificity" class="quarto-xref">Example&nbsp;7</a> in the <a href="./exploratory-descriptive.html#def-population">population</a> of <a href="#/exm-prevalence" class="quarto-xref">Example&nbsp;8</a>, the <a href="#/def-overall-agreement">overall agreement</a> is <span class="math inline">\(p_o = 0.99\)</span> (<a href="#/exm-overall-agreement" class="quarto-xref">Example&nbsp;17</a>) and the <a href="#/def-chance-agreement">chance agreement</a> is <span class="math inline">\(p_e = 0.862404\)</span> (<a href="#/exm-chance-agreement" class="quarto-xref">Example&nbsp;28</a>), so <a href="#/def-cohen-kappa">Cohen’s kappa</a> is:</p>
 <p><span id="eq-exm-cohen-kappa"><span class="math display">\[
 \begin{aligned}
 \kappa
@@ -1730,15 +1854,15 @@ p_e
 &amp;\approx 0.927
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{77}\]</span></span></p>
+\tag{83}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-estimated-cohen-kappa" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 29 (Estimated Cohen’s kappa)</strong></span> For an <a href="#/def-agreement-table">agreement table</a> with <a href="#/def-estimated-chance-agreement">estimated chance agreement</a> <span class="math inline">\(\widehat{p}_e &lt; 1\)</span>, the <strong>estimated Cohen’s kappa</strong> <a href="./estimation.html#def-estimate">estimates</a> <a href="#/def-cohen-kappa">Cohen’s kappa</a> <span class="math inline">\(\kappa\)</span> from the <a href="#/def-estimated-overall-agreement">estimated overall agreement</a> <span class="math inline">\(\widehat{p}_o\)</span> and the estimated chance agreement <span class="math inline">\(\widehat{p}_e\)</span>:</p>
-<p><span id="eq-estimated-cohen-kappa"><span class="math display">\[\hat{\kappa}\stackrel{\text{def}}{=}\frac{\widehat{p}_o - \widehat{p}_e}{1 - \widehat{p}_e} \tag{78}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 32 (Estimated Cohen’s kappa)</strong></span> For an <a href="#/def-agreement-table">agreement table</a> with <a href="#/def-estimated-chance-agreement">estimated chance agreement</a> <span class="math inline">\(\widehat{p}_e &lt; 1\)</span>, the <strong>estimated Cohen’s kappa</strong> <a href="./estimation.html#def-estimate">estimates</a> <a href="#/def-cohen-kappa">Cohen’s kappa</a> <span class="math inline">\(\kappa\)</span> from the <a href="#/def-estimated-overall-agreement">estimated overall agreement</a> <span class="math inline">\(\widehat{p}_o\)</span> and the estimated chance agreement <span class="math inline">\(\widehat{p}_e\)</span>:</p>
+<p><span id="eq-estimated-cohen-kappa"><span class="math display">\[\hat{\kappa}\stackrel{\text{def}}{=}\frac{\widehat{p}_o - \widehat{p}_e}{1 - \widehat{p}_e} \tag{84}\]</span></span></p>
 <p>Source: <span class="citation" data-cites="cohen1960coefficient">Cohen <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>; <span class="citation" data-cites="wikipedia_cohens_kappa">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-estimated-cohen-kappa" class="theorem example">
-<p><span class="theorem-title"><strong>Example 28 (Estimated Cohen’s kappa for the COVID-19 test)</strong></span> For the <a href="#/def-agreement-table">agreement table</a> of <a href="#/exm-agreement-table-covid" class="quarto-xref">Example&nbsp;16</a>, the <a href="#/def-estimated-overall-agreement">estimated overall agreement</a> is <span class="math inline">\(\widehat{p}_o = 0.99\)</span> (<a href="#/exm-estimated-overall-agreement" class="quarto-xref">Example&nbsp;18</a>) and the <a href="#/def-estimated-chance-agreement">estimated chance agreement</a> is <span class="math inline">\(\widehat{p}_e = 0.862404\)</span> (<a href="#/exm-estimated-chance-agreement" class="quarto-xref">Example&nbsp;26</a>), so the <a href="#/def-estimated-cohen-kappa">estimated Cohen’s kappa</a> is:</p>
+<p><span class="theorem-title"><strong>Example 31 (Estimated Cohen’s kappa for the COVID-19 test)</strong></span> For the <a href="#/def-agreement-table">agreement table</a> of <a href="#/exm-agreement-table-covid" class="quarto-xref">Example&nbsp;16</a>, the <a href="#/def-estimated-overall-agreement">estimated overall agreement</a> is <span class="math inline">\(\widehat{p}_o = 0.99\)</span> (<a href="#/exm-estimated-overall-agreement" class="quarto-xref">Example&nbsp;18</a>) and the <a href="#/def-estimated-chance-agreement">estimated chance agreement</a> is <span class="math inline">\(\widehat{p}_e = 0.862404\)</span> (<a href="#/exm-estimated-chance-agreement" class="quarto-xref">Example&nbsp;29</a>), so the <a href="#/def-estimated-cohen-kappa">estimated Cohen’s kappa</a> is:</p>
 <p><span id="eq-exm-estimated-cohen-kappa"><span class="math display">\[
 \begin{aligned}
 \hat{\kappa}
@@ -1751,7 +1875,7 @@ p_e
 &amp;\approx 0.927
 &amp;&amp; \text{(divide)}
 \end{aligned}
-\tag{79}\]</span></span></p>
+\tag{85}\]</span></span></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>kappa_from_table <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b, c, d) {</span>
 <span id="cb10-2"><a aria-label="2"></a>  n <span class="ot">&lt;-</span> a <span class="sc">+</span> b <span class="sc">+</span> c <span class="sc">+</span> d</span>
@@ -1762,10 +1886,12 @@ p_e
 <span id="cb10-7"><a aria-label="7"></a><span class="fu">do.call</span>(kappa_from_table, <span class="fu">as.list</span>(agree_covid))</span>
 <span id="cb10-8"><a aria-label="8"></a><span class="co">#&gt; [1] 0.927323</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>This <a href="./estimation.html#def-estimate">estimate</a> equals <a href="#/def-cohen-kappa">Cohen’s kappa</a> <span class="math inline">\(\kappa \approx 0.927\)</span> of <a href="#/exm-cohen-kappa-covid" class="quarto-xref">Example&nbsp;27</a>, because <span class="math inline">\(\widehat{p}_o = p_o\)</span> and <span class="math inline">\(\widehat{p}_e = p_e\)</span>.</p>
+<p>This <a href="./estimation.html#def-estimate">estimate</a> equals <a href="#/def-cohen-kappa">Cohen’s kappa</a> <span class="math inline">\(\kappa \approx 0.927\)</span> of <a href="#/exm-cohen-kappa-covid" class="quarto-xref">Example&nbsp;30</a>, because <span class="math inline">\(\widehat{p}_o = p_o\)</span> and <span class="math inline">\(\widehat{p}_e = p_e\)</span>.</p>
 </div>
-</section><section class="slide level2"><div id="exm-kappa-paradox" class="theorem example">
-<p><span class="theorem-title"><strong>Example 29 (High agreement but low kappa)</strong></span> Now apply the same test to <span class="math inline">\(n = 100{,}000\)</span> people in a <a href="./exploratory-descriptive.html#def-population">population</a> where the <a href="#/def-prevalence">prevalence</a> is only 0.5%. Then:</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page --><div id="exm-kappa-paradox" class="theorem example">
+<p><span class="theorem-title"><strong>Example 32 (High agreement but low kappa)</strong></span> &nbsp;</p>
+<!-- no-figure: the example works out four cell counts and prints four proportions from them -->
+<p>Now apply the same test to <span class="math inline">\(n = 100{,}000\)</span> people in a <a href="./exploratory-descriptive.html#def-population">population</a> where the <a href="#/def-prevalence">prevalence</a> is only 0.5%. Then:</p>
 <ul>
 <li>
 <span class="math inline">\(0.005 \times 100{,}000 = 500\)</span> people have COVID-19 and <span class="math inline">\(100{,}000 - 500 = 99{,}500\)</span> do not;</li>
@@ -1784,11 +1910,13 @@ p_e
 <span id="cb11-9"><a aria-label="9"></a><span class="co">#&gt;  overall positive negative    kappa </span></span>
 <span id="cb11-10"><a aria-label="10"></a><span class="co">#&gt;   0.9900   0.4975   0.9949   0.4937</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The <a href="#/def-estimated-overall-agreement">estimated overall agreement</a> is still 0.99, but the <a href="#/def-estimated-cohen-kappa">estimated Cohen’s kappa</a> drops to about 0.49 and the <a href="#/def-positive-agreement">positive agreement</a> to about 0.50, while the <a href="#/def-negative-agreement">negative agreement</a> stays at about 0.995. The positive and negative agreements show where the classifiers disagree: the test and the reference agree on negatives and disagree on about half of the positive calls.</p>
+<p>The <a href="#/def-estimated-overall-agreement">estimated overall agreement</a> is still 0.99, but the <a href="#/def-estimated-cohen-kappa">estimated Cohen’s kappa</a> drops to about 0.49 and the <a href="#/def-estimated-positive-agreement">estimated positive agreement</a> to about 0.50, while the <a href="#/def-estimated-negative-agreement">estimated negative agreement</a> stays at about 0.995. Comparing the last two <a href="estimation.html#def-estimate">estimates</a> shows where the classifiers disagree: the test and the reference agree on negatives and disagree on about half of the positive calls.</p>
 <p>Source: <span class="citation" data-cites="feinstein1990high">Feinstein and Cicchetti <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span> (the first paradox).</p>
 </div>
-</section><section class="slide level2"><div id="rem-kappa-prevalence" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Kappa depends on prevalence). </span>When both classifiers call one <a href="#/def-class">class</a> rarely, the <a href="#/def-chance-agreement">chance agreement</a> <span class="math inline">\(p_e\)</span> is close to 1, so the same <a href="#/def-overall-agreement">overall agreement</a> leaves little room for agreement beyond chance, and <a href="#/def-cohen-kappa">Cohen’s kappa</a> can be low even when the overall agreement is high, as <a href="#/exm-kappa-paradox" class="quarto-xref">Example&nbsp;29</a> shows. <span class="citation" data-cites="cicchetti1990high">Cicchetti and Feinstein <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> recommend reporting the <a href="#/def-positive-agreement">positive agreement</a> and <a href="#/def-negative-agreement">negative agreement</a> alongside Cohen’s kappa, so that poor agreement on the rarer class is not hidden.</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page --><div id="rem-kappa-prevalence" class="proof remark">
+<p><span class="proof-title"><em>Remark 3</em> (Kappa depends on prevalence). </span></p>
+<!-- one-point-remark-ok: the second paragraph is only the source line -->
+<p>When both classifiers call one <a href="#/def-class">class</a> rarely, the <a href="#/def-chance-agreement">chance agreement</a> <span class="math inline">\(p_e\)</span> is close to 1, so the same <a href="#/def-overall-agreement">overall agreement</a> leaves little room for agreement beyond chance, and <a href="#/def-cohen-kappa">Cohen’s kappa</a> can be low even when the overall agreement is high, as <a href="#/exm-kappa-paradox" class="quarto-xref">Example&nbsp;32</a> shows. <span class="citation" data-cites="cicchetti1990high">Cicchetti and Feinstein <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> recommend reporting the <a href="#/def-estimated-positive-agreement">estimated positive agreement</a> and <a href="#/def-estimated-negative-agreement">estimated negative agreement</a> alongside Cohen’s kappa, so that poor agreement on the rarer class is not hidden.</p>
 <p>Source: <span class="citation" data-cites="feinstein1990high">Feinstein and Cicchetti <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>; <span class="citation" data-cites="cicchetti1990high">Cicchetti and Feinstein <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
 </div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>

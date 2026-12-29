@@ -290,16 +290,6 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product"
   },
   {
-   "id": "lads/linear-algebra-vectors#def-harmonic-mean",
-   "site": "lads",
-   "page": "linear-algebra-vectors",
-   "div": "def-harmonic-mean",
-   "kind": "def",
-   "title": "harmonic mean",
-   "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean"
-  },
-  {
    "id": "lads/linear-algebra-vectors#def-mean",
    "site": "lads",
    "page": "linear-algebra-vectors",
@@ -1837,7 +1827,7 @@
    "kind": "def",
    "title": "Agent-only rate",
    "external": false,
-   "position": 29
+   "position": 31
   },
   {
    "id": "sds/classification#def-agreement-table",
@@ -1857,7 +1847,7 @@
    "kind": "def",
    "title": "Test measures estimated from an agreement table",
    "external": false,
-   "position": 30
+   "position": 33
   },
   {
    "id": "sds/classification#def-binary-classification",
@@ -1877,7 +1867,7 @@
    "kind": "def",
    "title": "Chance agreement",
    "external": false,
-   "position": 33
+   "position": 36
   },
   {
    "id": "sds/classification#def-class",
@@ -1917,7 +1907,7 @@
    "kind": "def",
    "title": "Cohen's kappa",
    "external": false,
-   "position": 35
+   "position": 38
   },
   {
    "id": "sds/classification#def-diagnostic-test",
@@ -1930,6 +1920,16 @@
    "position": 5
   },
   {
+   "id": "sds/classification#def-estimated-agent-only-rate",
+   "site": "sds",
+   "page": "classification",
+   "div": "def-estimated-agent-only-rate",
+   "kind": "def",
+   "title": "Estimated agent-only rate",
+   "external": false,
+   "position": 32
+  },
+  {
    "id": "sds/classification#def-estimated-chance-agreement",
    "site": "sds",
    "page": "classification",
@@ -1937,7 +1937,7 @@
    "kind": "def",
    "title": "Estimated chance agreement",
    "external": false,
-   "position": 34
+   "position": 37
   },
   {
    "id": "sds/classification#def-estimated-cohen-kappa",
@@ -1947,7 +1947,17 @@
    "kind": "def",
    "title": "Estimated Cohen's kappa",
    "external": false,
-   "position": 36
+   "position": 39
+  },
+  {
+   "id": "sds/classification#def-estimated-negative-agreement",
+   "site": "sds",
+   "page": "classification",
+   "div": "def-estimated-negative-agreement",
+   "kind": "def",
+   "title": "Estimated negative agreement",
+   "external": false,
+   "position": 30
   },
   {
    "id": "sds/classification#def-estimated-overall-agreement",
@@ -1958,6 +1968,16 @@
    "title": "Estimated overall agreement",
    "external": false,
    "position": 26
+  },
+  {
+   "id": "sds/classification#def-estimated-positive-agreement",
+   "site": "sds",
+   "page": "classification",
+   "div": "def-estimated-positive-agreement",
+   "kind": "def",
+   "title": "Estimated positive agreement",
+   "external": false,
+   "position": 28
   },
   {
    "id": "sds/classification#def-false-negative",
@@ -1987,7 +2007,7 @@
    "kind": "def",
    "title": "Negative agreement",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "sds/classification#def-negative-classification",
@@ -2125,9 +2145,9 @@
    "page": "classification",
    "div": "thm-neg-agreement-harmonic",
    "kind": "thm",
-   "title": "Negative agreement is a harmonic mean",
+   "title": "Estimated negative agreement is a harmonic mean",
    "external": false,
-   "position": 32
+   "position": 35
   },
   {
    "id": "sds/classification#thm-negative-classification-complement",
@@ -2165,9 +2185,9 @@
    "page": "classification",
    "div": "thm-pos-agreement-harmonic",
    "kind": "thm",
-   "title": "Positive agreement is a harmonic mean",
+   "title": "Estimated positive agreement is a harmonic mean",
    "external": false,
-   "position": 31
+   "position": 34
   },
   {
    "id": "sds/classification#thm-ppv-bayes",
@@ -6953,10 +6973,6 @@
   ],
   [
    "sds/classification#def-agent-only-rate",
-   "sds/classification#def-agreement-table"
-  ],
-  [
-   "sds/classification#def-agent-only-rate",
    "sds/classification#def-negative-classification"
   ],
   [
@@ -7052,6 +7068,22 @@
    "sds/classification#def-classification-rule"
   ],
   [
+   "sds/classification#def-estimated-agent-only-rate",
+   "sds/classification#def-agent-only-rate"
+  ],
+  [
+   "sds/classification#def-estimated-agent-only-rate",
+   "sds/classification#def-agreement-table"
+  ],
+  [
+   "sds/classification#def-estimated-agent-only-rate",
+   "sds/classification#def-negative-classification"
+  ],
+  [
+   "sds/classification#def-estimated-agent-only-rate",
+   "sds/classification#def-positive-classification"
+  ],
+  [
    "sds/classification#def-estimated-chance-agreement",
    "pds/probability-basics#def-probability"
   ],
@@ -7092,6 +7124,18 @@
    "sds/estimation#def-estimate"
   ],
   [
+   "sds/classification#def-estimated-negative-agreement",
+   "sds/classification#def-agreement-table"
+  ],
+  [
+   "sds/classification#def-estimated-negative-agreement",
+   "sds/classification#def-negative-agreement"
+  ],
+  [
+   "sds/classification#def-estimated-negative-agreement",
+   "sds/classification#def-negative-classification"
+  ],
+  [
    "sds/classification#def-estimated-overall-agreement",
    "sds/classification#def-agreement-table"
   ],
@@ -7112,6 +7156,18 @@
    "sds/exploratory-descriptive#def-sample-proportion"
   ],
   [
+   "sds/classification#def-estimated-positive-agreement",
+   "sds/classification#def-agreement-table"
+  ],
+  [
+   "sds/classification#def-estimated-positive-agreement",
+   "sds/classification#def-positive-agreement"
+  ],
+  [
+   "sds/classification#def-estimated-positive-agreement",
+   "sds/classification#def-positive-classification"
+  ],
+  [
    "sds/classification#def-false-negative",
    "sds/classification#def-diagnostic-test"
   ],
@@ -7129,11 +7185,11 @@
   ],
   [
    "sds/classification#def-negative-agreement",
-   "sds/classification#def-agreement-table"
+   "sds/classification#def-negative-classification"
   ],
   [
    "sds/classification#def-negative-agreement",
-   "sds/classification#def-negative-classification"
+   "sds/classification#def-positive-classification"
   ],
   [
    "sds/classification#def-negative-classification",
@@ -7190,10 +7246,6 @@
   [
    "sds/classification#def-overall-agreement",
    "sds/exploratory-descriptive#def-population"
-  ],
-  [
-   "sds/classification#def-positive-agreement",
-   "sds/classification#def-agreement-table"
   ],
   [
    "sds/classification#def-positive-agreement",
@@ -7285,10 +7337,6 @@
   ],
   [
    "sds/classification#thm-neg-agreement-harmonic",
-   "lads/linear-algebra-vectors#def-harmonic-mean"
-  ],
-  [
-   "sds/classification#thm-neg-agreement-harmonic",
    "sds/classification#def-agreement-table"
   ],
   [
@@ -7297,7 +7345,11 @@
   ],
   [
    "sds/classification#thm-neg-agreement-harmonic",
-   "sds/classification#def-negative-agreement"
+   "sds/classification#def-estimated-negative-agreement"
+  ],
+  [
+   "sds/classification#thm-neg-agreement-harmonic",
+   "sds/classification#def-negative-classification"
   ],
   [
    "sds/classification#thm-negative-classification-complement",
@@ -7377,10 +7429,6 @@
   ],
   [
    "sds/classification#thm-pos-agreement-harmonic",
-   "lads/linear-algebra-vectors#def-harmonic-mean"
-  ],
-  [
-   "sds/classification#thm-pos-agreement-harmonic",
    "sds/classification#def-agreement-table"
   ],
   [
@@ -7389,7 +7437,11 @@
   ],
   [
    "sds/classification#thm-pos-agreement-harmonic",
-   "sds/classification#def-positive-agreement"
+   "sds/classification#def-estimated-positive-agreement"
+  ],
+  [
+   "sds/classification#thm-pos-agreement-harmonic",
+   "sds/classification#def-positive-classification"
   ],
   [
    "sds/classification#thm-ppv-bayes",
