@@ -1,8 +1,11 @@
-# Keep the site scaffolding files byte-identical to Morrison-Lab/qwt.
+# Keep the site scaffolding files byte-identical to Morrison-Lab/qwt, and this
+# site's copies of the lab's Quarto extensions, such as qwx, current.
+# gha's notes-site list names the files (gha#3009).
 # The weekly run (or a manual dispatch) vendors each file at its pinned
 # upstream commit, records the commits and sha256 hashes in the manifest,
 # and opens a PR only when something changed (gha#1796).
-# Do not hand-edit these files here; edit them in qwt.
+# Do not hand-edit these files here; edit them in
+# the repository the manifest names.
 name: Sync site scaffolding
 
 on:
@@ -17,14 +20,7 @@ jobs:
       pull-requests: write
     uses: Morrison-Lab/gha/.github/workflows/sync-shared-fragments.yml@v3
     with:
-      source-repo: Morrison-Lab/qwt
-      dest-files: |
-        offwhite.scss=offwhite.scss
-        theme-picker.html=theme-picker.html
-        anchor-landing.html=anchor-landing.html
-        anchor-index.py=anchor-index.py
-        revealjs-html-links.lua=revealjs-html-links.lua
-        qwt-reveal-toggle.html=qwt-reveal-toggle.html
+      bundles: notes-site
       manifest-path: .github/site-scaffolding.json
       pr-branch: automated/sync-site-scaffolding
     secrets:
