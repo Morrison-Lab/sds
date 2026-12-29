@@ -1,9 +1,10 @@
 <!-- check-literal-math-letters: ignore-file: a, b, c and d are the four cells of the agreement table of @def-agreement-table, H is the harmonic mean and p_neg the negative agreement -->
 :::{#exr-neg-agreement-harmonic}
-#### Negative agreement from NPV and specificity
+#### Estimated negative agreement from NPV and specificity
 
-For an agreement table (@def-agreement-table) with $d > 0$,
-write the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean)
+Suppose that cell $d$ of an [agreement table](#def-agreement-table) is positive.
+
+Express the [harmonic mean](@lads:def-harmonic-mean)
 of the estimated negative predictive value and specificity
 (@def-agreement-test-measures)
 in terms of the table's cells.

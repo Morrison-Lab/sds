@@ -1,15 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page -->
 :::{#def-positive-agreement}
 #### Positive agreement
 
+<!-- wiktionary-link: allow: a term of the agreement literature, with the source cited or the parts linked in this definition -->
+
+Let:
+
+- $A$ be the [event](@pds:def-event) that the agent makes a [positive classification](#def-positive-classification)
+  for an [observation](#def-observation) drawn from a [population](#def-population),
+  with [complement](@pds:def-complement) $\neg A$.
+- $R$ be the event that the reference makes a positive classification for the same observation, with complement $\neg R$.
+
+Suppose $\Prf{A} + \Prf{R} > 0$.
 The **positive agreement**
 (also called the *average positive agreement*)
-of an agreement table (@def-agreement-table)
-with $2a + b + c > 0$
-is the number of [positive classifications](#def-positive-classification) the agent and the reference share,
-counted once for each classifier,
-as a proportion of all their positive classifications:
+of the agent and the reference on that population
+is twice the [probability](@pds:def-probability) $\Prf{A \cap R}$ that both of them make a [positive classification](#def-positive-classification),
+divided by the [sum](@mds:def-summation) of the probabilities $\Prf{A}$ and $\Prf{R}$ that each of them makes one:
 
-$$p_{\text{pos}} \eqdef \frac{2a}{2a + b + c}$$ {#eq-positive-agreement}
+$$p_{\text{pos}} \eqdef \frac{2 \Prf{A \cap R}}{\Prf{A} + \Prf{R}}$$ {#eq-positive-agreement}
 
 Source: @cicchetti1990high.
 

@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page -->
+:::{#def-estimated-agent-only-rate}
+#### Estimated agent-only rate
+
+<!-- wiktionary-link: allow: a term of the agreement literature, with the source cited or the parts linked in this definition -->
+<!-- no-figure: the definition is one ratio of cell counts, and the agreement table shows the cells -->
+
+The **estimated agent-only rate** of an [agreement table](#def-agreement-table)
+is the [sample proportion](#def-sample-proportion) of [observations](#def-observation)
+that the agent assigns a [positive classification](#def-positive-classification)
+and the reference assigns a [negative classification](#def-negative-classification).
+It [estimates](#def-estimate) the [agent-only rate](#def-agent-only-rate) $p_{\text{agent}}$:
+
+$$\Est{p}_{\text{agent}} \eqdef \frac{b}{n}$$ {#eq-estimated-agent-only-rate}
+
+:::

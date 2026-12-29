@@ -1,15 +1,17 @@
 <!-- check-literal-math-letters: ignore-file: a, b, c and d are the four cells of the agreement table of @def-agreement-table, H is the harmonic mean and p_neg the negative agreement -->
 :::{#thm-neg-agreement-harmonic}
-#### Negative agreement is a harmonic mean
+#### Estimated negative agreement is a harmonic mean
 
-For an [agreement table](#def-agreement-table) whose count of negatives from both the agent and the reference is positive, $d > 0$,
-the negative agreement (@def-negative-agreement)
-is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean)
+For an [agreement table](#def-agreement-table)
+with a positive number $d$ of [observations](#def-observation)
+that both the agent and the reference classify as [negative](#def-negative-classification),
+the [estimated negative agreement](#def-estimated-negative-agreement)
+is the [harmonic mean](@lads:def-harmonic-mean)
 of the estimated negative predictive value and specificity
 (@def-agreement-test-measures):
 
 $$
-p_{\text{neg}} = H\paren{\Est{\NPV}, \Est{\text{specificity}}}
+\Est{p}_{\text{neg}} = H\paren{\Est{\NPV}, \Est{\text{specificity}}}
 $$ {#eq-neg-agreement-harmonic}
 
 :::
@@ -18,6 +20,6 @@ $$ {#eq-neg-agreement-harmonic}
 
 By @exr-neg-agreement-harmonic,
 the harmonic mean equals $2d / (2d + b + c)$,
-which is $p_{\text{neg}}$ by @def-negative-agreement.
+which is $\Est{p}_{\text{neg}}$ by @def-estimated-negative-agreement.
 
 :::

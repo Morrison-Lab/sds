@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page -->
+:::{#def-estimated-negative-agreement}
+#### Estimated negative agreement
+
+<!-- wiktionary-link: allow: a term of the agreement literature, with the source cited or the parts linked in this definition -->
+<!-- no-figure: the definition is one ratio of cell counts, and the agreement table shows the cells -->
+
+The **estimated negative agreement**
+of an [agreement table](#def-agreement-table)
+with $2d + b + c > 0$
+is the number of [negative classifications](#def-negative-classification) the agent and the reference share,
+counted once for each classifier,
+as a [proportion](@mds:def-proportion) of all their negative classifications.
+It [estimates](#def-estimate) the [negative agreement](#def-negative-agreement) $p_{\text{neg}}$:
+
+$$\Est{p}_{\text{neg}} \eqdef \frac{2d}{2d + b + c}$$ {#eq-estimated-negative-agreement}
+
+Source: @cicchetti1990high.
+
+:::

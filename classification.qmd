@@ -267,11 +267,27 @@ format:
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/classification/_def-estimated-positive-agreement.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_exm-estimated-positive-agreement.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/classification/_def-negative-agreement.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include sds/_subfiles/classification/_exm-negative-agreement.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_def-estimated-negative-agreement.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_exm-estimated-negative-agreement.qmd >}}
 
 {{< slidebreak >}}
 
@@ -283,6 +299,14 @@ format:
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/classification/_def-estimated-agent-only-rate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/classification/_exm-estimated-agent-only-rate.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/classification/_def-agreement-test-measures.qmd >}}
 
 {{< slidebreak >}}
@@ -291,7 +315,7 @@ format:
 
 {{< slidebreak >}}
 
-## Positive and negative agreement as harmonic means
+## Estimated positive and negative agreement as harmonic means {#positive-and-negative-agreement-as-harmonic-means}
 
 <!-- No slidebreak here: the heading shares its slide with the exr-pos-agreement-harmonic div. -->
 

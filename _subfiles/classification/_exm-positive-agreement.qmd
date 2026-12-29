@@ -1,25 +1,35 @@
+<!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page -->
 :::{#exm-positive-agreement}
 #### Positive agreement for the COVID-19 test
 
-For the agreement table of @exm-agreement-table-covid,
-the positive agreement (@def-positive-agreement) is:
+<!-- no-figure: the example computes one number from two or three given ones -->
+
+Apply the COVID-19 [test](#def-diagnostic-test) of @exm-overall-agreement to the [population](#def-population) there,
+with the test as the agent ($A = \posclass$) and the disease status as the reference ($R = D$).
+By @exm-overall-agreement, $\Prf{\posclass \cap D} = 0.0693$.
+By @exm-npv, $\Prf{\negclass} = 0.9214$.
+[A negative classification is the complement of a positive one](#thm-negative-classification-complement).
+The [complement rule](@pds:cor-p-neg0) then gives $\Prf{\posclass} = 1 - 0.9214$.
+The difference is $0.0786$.
+By @exm-prevalence, $\Prf{D} = 0.07$.
+Then the [positive agreement](#def-positive-agreement) is:
 
 $$
 \ba
 p_{\text{pos}}
-&= \frac{2 \times 693}{2 \times 693 + 93 + 7}
-&& \text{(definition of } p_{\text{pos}} \text{, with the table's counts)} \\
-&= \frac{1{,}386}{1{,}386 + 93 + 7}
+&= \frac{2 \Prf{\posclass \cap D}}{\Prf{\posclass} + \Prf{D}}
+&& \text{(definition of } p_{\text{pos}} \text{)} \\
+&= \frac{2 \cd 0.0693}{\Prf{\posclass} + \Prf{D}}
+&& \text{(probability of both calls)} \\
+&= \frac{2 \cd 0.0693}{0.0786 + 0.07}
+&& \text{(probabilities of each call)} \\
+&= \frac{0.1386}{0.0786 + 0.07}
 && \text{(multiply)} \\
-&= \frac{1{,}386}{1{,}486}
+&= \frac{0.1386}{0.1486}
 && \text{(add)} \\
 &\approx 0.933
 && \text{(divide)}
 \ea
 $$ {#eq-exm-positive-agreement}
-
-The positive agreement is lower than the overall agreement (@exm-overall-agreement),
-because the 93 [false positives](#def-false-positive) are large
-relative to the 693 [true positives](#def-true-positive).
 
 :::
