@@ -11,7 +11,10 @@
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/quarto-contrib/qwx-a11y-0.11.2/a11y.js"></script>
 <link href="site_libs/quarto-contrib/qwx-a11y-0.11.2/a11y.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Statistics for Data Science – Estimation</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -37,6 +40,72 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -290,7 +359,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 09:22:44 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 16:27:40 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -478,19 +547,208 @@ text-align: center;
 <!-- The explicit {#residuals} keeps the anchor this section had when its heading was "Residuals". -->
 <!-- No slidebreak here: the heading shares its slide with the prose. -->
 <p>Predictions, fitted values, residuals, prediction errors and the sample mean squared error of predictions have their own page in the lds course notes, <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#sec-predictions">Course overview</a>. That page also contrasts them with the estimation quantities defined here: <a href="#/def-estimation-error">estimation error</a> and the <a href="#/mean-squared-error">population mean squared error of an estimator</a>. Its <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#rem-estimation-vs-prediction">remark on estimation and prediction</a> states the contrast.</p>
+</section><section class="slide level2"><p><a href="https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise" class="cross-site-xref">Noise</a>, an <a href="#/def-estimation-error">estimation error</a>, a <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual" class="cross-site-xref">residual</a>, and a <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">prediction error</a> are each a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation" class="cross-site-xref">deviation</a>: <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> the difference between a value and a reference value. <a href="#/tbl-error-terms" class="quarto-xref">Table&nbsp;1</a> compares them for one <a href="exploratory-descriptive.html#def-observation">observation</a> <span class="math inline">\(i\)</span>, with <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> <span class="math inline">\(y_i\)</span>, <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected value</a> <span class="math inline">\(\mu_i\)</span>, and <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value" class="cross-site-xref">fitted value</a> <span class="math inline">\(\hat{y}_i\)</span>. <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> The fitted value is the <a href="#/def-estimate">estimate</a> of the expected value: <span class="math inline">\(\hat{y}_i= \hat{\mu}_i\)</span>. When the outcome has <a href="model-validation.html#def-covariate">covariates</a>, <!-- check-forward-crossrefs: allow: the link says where covariates are defined; the comparison holds without them --> <span class="math inline">\(\mu_i\)</span> is its <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">expected value given those covariates</a>. The prediction error of a fitted value is <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#thm-prediction-error-residual" class="cross-site-xref">the negative of its residual</a>. <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --></p>
+</section><section class="slide level2"><div id="tbl-error-terms" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-error-terms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Four <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation" class="cross-site-xref">deviations</a> that involve an outcome, its expected value, or its fitted value
+</figcaption><div aria-describedby="tbl-error-terms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Value</th>
+<th style="text-align: left;">Reference</th>
+<th style="text-align: left;">Definition</th>
+<th style="text-align: left;">Can we compute it?</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise" class="cross-site-xref">Noise</a></td>
+<td style="text-align: left;">
+<a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> <span class="math inline">\(y_i\)</span>
+</td>
+<td style="text-align: left;">its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected value</a> <span class="math inline">\(\mu_i\)</span>
+</td>
+<td style="text-align: left;"><span class="math inline">\(\varepsilon_i= y_i- \mu_i\)</span></td>
+<td style="text-align: left;">No: <span class="math inline">\(\mu_i\)</span> is unknown</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#/def-estimation-error">Estimation error</a></td>
+<td style="text-align: left;">
+<a href="#/def-estimate">estimated</a> mean <span class="math inline">\(\hat{\mu}_i\)</span>
+</td>
+<td style="text-align: left;">expected value <span class="math inline">\(\mu_i\)</span>
+</td>
+<td style="text-align: left;"><span class="math inline">\({\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}} = \hat{\mu}_i- \mu_i\)</span></td>
+<td style="text-align: left;">No: <span class="math inline">\(\mu_i\)</span> is unknown</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual" class="cross-site-xref">Residual</a></td>
+<td style="text-align: left;">outcome <span class="math inline">\(y_i\)</span>
+</td>
+<td style="text-align: left;">
+<a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value" class="cross-site-xref">fitted value</a> <span class="math inline">\(\hat{y}_i\)</span>
+</td>
+<td style="text-align: left;"><span class="math inline">\(\hat{\varepsilon}_i= y_i- \hat{y}_i\)</span></td>
+<td style="text-align: left;">Yes <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->
+</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">Prediction error</a></td>
+<td style="text-align: left;">
+<a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">prediction</a> <span class="math inline">\(\hat{y}_i\)</span>
+</td>
+<td style="text-align: left;">outcome <span class="math inline">\(y_i\)</span>
+</td>
+<td style="text-align: left;"><span class="math inline">\({{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}} = \hat{y}_i- y_i\)</span></td>
+<td style="text-align: left;">Yes, once the outcome is observed</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section><section class="slide level2"><div id="exr-residual-noise" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (The residual in terms of the noise)</strong></span> The <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value" class="cross-site-xref">fitted value</a> of <a href="exploratory-descriptive.html#def-observation">observation</a> <span class="math inline">\(i\)</span> is its <a href="#/def-estimate">estimated</a> mean: <span class="math inline">\(\hat{y}_i= \hat{\mu}_i\)</span>. <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --></p>
+<p>Express the <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual" class="cross-site-xref">residual</a> <span class="math inline">\(\hat{\varepsilon}_i\)</span> <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> in terms of the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise" class="cross-site-xref">noise</a> <span class="math inline">\(\varepsilon_i\)</span> and the <a href="#/def-estimation-error">estimation error</a> <span class="math inline">\({\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-residual-noise" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span>Solving the definitions of the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise" class="cross-site-xref">noise</a> and of the <a href="#/def-estimation-error">estimation error</a> for their first terms gives <span class="math inline">\(y_i= \mu_i+ \varepsilon_i\)</span> and <span class="math inline">\(\hat{\mu}_i= \mu_i+ {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}\)</span>. Substitute both into the <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual" class="cross-site-xref">residual</a> <span class="math inline">\(\hat{\varepsilon}_i= y_i- \hat{y}_i\)</span>: <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --></p>
+<p><span id="eq-residual-noise-steps"><span class="math display">\[
+\begin{aligned}
+\hat{\varepsilon}_i
+&amp;= y_i- \hat{y}_i
+&amp;&amp; \text{(definition of the residual)}
+\\
+&amp;= y_i- \hat{\mu}_i
+&amp;&amp; \text{(} \hat{y}_i= \hat{\mu}_i\text{)}
+\\
+&amp;= \mathopen{}\left(\mu_i+ \varepsilon_i\right)\mathclose{} - \mathopen{}\left(\mu_i+ {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}\right)\mathclose{}
+&amp;&amp; \text{(substitute both)}
+\\
+&amp;= \mu_i+ \varepsilon_i- \mu_i- {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}
+&amp;&amp; \text{(distribute the minus sign)}
+\\
+&amp;= \mu_i- \mu_i+ \varepsilon_i- {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}
+&amp;&amp; \text{(reorder)}
+\\
+&amp;= \mathopen{}\left(\mu_i- \mu_i\right)\mathclose{} + \varepsilon_i- {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}
+&amp;&amp; \text{(group)}
+\\
+&amp;= 0 + \varepsilon_i- {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}
+&amp;&amp; \text{(subtract)}
+\\
+&amp;= \varepsilon_i- {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}
+&amp;&amp; \text{(add } 0 \text{)}
+\end{aligned}
+\tag{1}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="thm-residual-noise" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (A residual is the noise minus the estimation error of the estimated mean)</strong></span> Let <a href="exploratory-descriptive.html#def-observation">observation</a> <span class="math inline">\(i\)</span> have <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> <span class="math inline">\(y_i\)</span> with <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected value</a> <span class="math inline">\(\mu_i\)</span> (given its <a href="model-validation.html#def-covariate">covariates</a>, if it has any), <!-- check-forward-crossrefs: allow: the link says where covariates are defined; the comparison holds without them --> and let the <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value" class="cross-site-xref">fitted value</a> <span class="math inline">\(\hat{y}_i\)</span> be an <a href="#/def-estimate">estimate</a> <span class="math inline">\(\hat{\mu}_i\)</span> of <span class="math inline">\(\mu_i\)</span>. <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> Then the <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual" class="cross-site-xref">residual</a> <span class="math inline">\(\hat{\varepsilon}_i\)</span> equals the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise" class="cross-site-xref">noise</a> <span class="math inline">\(\varepsilon_i\)</span> minus the <a href="#/def-estimation-error">estimation error</a> <span class="math inline">\({\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}\)</span> of <span class="math inline">\(\hat{\mu}_i\)</span>: <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --></p>
+<p><span id="eq-residual-noise"><span class="math display">\[\hat{\varepsilon}_i= \varepsilon_i- {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}} \tag{2}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/sol-residual-noise" class="quarto-xref">Solution&nbsp;1</a>. <!-- check-solution-citations: allow --></p>
+</div>
+</section><section class="slide level2"><div id="exm-residual-noise" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (Residuals and noise of three heights)</strong></span> Three students from the school in <a href="#/exm-estimation-error" class="quarto-xref">Example&nbsp;6</a>, whose <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">population mean</a> height is <span class="math inline">\(\mu= 172\)</span> cm, are <span class="math inline">\(170\)</span>, <span class="math inline">\(176\)</span>, and <span class="math inline">\(179\)</span> cm tall. The <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value" class="cross-site-xref">fitted value</a> of each height is the <a href="exploratory-descriptive.html#def-sample-mean">sample mean</a> of the three heights, <span class="math inline">\(175\)</span> cm, <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> which is also the <a href="#/def-estimate">estimated</a> mean <span class="math inline">\(\hat{\mu}\)</span>. The <a href="#/def-estimation-error">estimation error</a> of <span class="math inline">\(\hat{\mu}\)</span> is <span class="math inline">\(175 - 172 = 3\)</span> cm.</p>
+<div id="tbl-residual-noise" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-residual-noise-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise" class="cross-site-xref">noise</a> and <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual" class="cross-site-xref">residual</a> of each height, in centimeters <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->
+</figcaption><div aria-describedby="tbl-residual-noise-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: right;">Height</th>
+<th style="text-align: right;"><a href="https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise" class="cross-site-xref">Noise</a></th>
+<th style="text-align: right;"><a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual" class="cross-site-xref">Residual</a></th>
+<th style="text-align: right;">Noise minus <a href="#/def-estimation-error">estimation error</a> <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->
+</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(170\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(170 - 172 = -2\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(170 - 175 = -5\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2 - 3 = -5\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\(176\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(176 - 172 = 4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(176 - 175 = 1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(4 - 3 = 1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\(179\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(179 - 172 = 7\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(179 - 175 = 4\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(7 - 3 = 4\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>For each height in <a href="#/tbl-residual-noise" class="quarto-xref">Table&nbsp;2</a>, the <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual" class="cross-site-xref">residual</a> equals the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise" class="cross-site-xref">noise</a> minus the estimation error, <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> as <a href="#/thm-residual-noise" class="quarto-xref">Theorem&nbsp;1</a> says. The residuals add up to <span class="math inline">\(0\)</span>, but the noise terms add up to <span class="math inline">\(9\)</span>. <a href="#/fig-residual-noise" class="quarto-xref">Figure&nbsp;1</a> draws both sets of <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation" class="cross-site-xref">deviations</a>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>heights <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb1-2"><a aria-label="2"></a>  <span class="sc">~</span>student, <span class="sc">~</span>height,</span>
+<span id="cb1-3"><a aria-label="3"></a>  <span class="st">"A"</span>, <span class="dv">170</span>,</span>
+<span id="cb1-4"><a aria-label="4"></a>  <span class="st">"B"</span>, <span class="dv">176</span>,</span>
+<span id="cb1-5"><a aria-label="5"></a>  <span class="st">"C"</span>, <span class="dv">179</span></span>
+<span id="cb1-6"><a aria-label="6"></a>)</span>
+<span id="cb1-7"><a aria-label="7"></a>references <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb1-8"><a aria-label="8"></a>  <span class="sc">~</span>deviation, <span class="sc">~</span>reference,</span>
+<span id="cb1-9"><a aria-label="9"></a>  <span class="st">"Noise: from the population mean"</span>, <span class="dv">172</span>,</span>
+<span id="cb1-10"><a aria-label="10"></a>  <span class="st">"Residual: from the sample mean"</span>, <span class="dv">175</span></span>
+<span id="cb1-11"><a aria-label="11"></a>)</span>
+<span id="cb1-12"><a aria-label="12"></a>height_deviations <span class="ot">&lt;-</span> heights <span class="sc">|&gt;</span></span>
+<span id="cb1-13"><a aria-label="13"></a>  dplyr<span class="sc">::</span><span class="fu">cross_join</span>(references) <span class="sc">|&gt;</span></span>
+<span id="cb1-14"><a aria-label="14"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb1-15"><a aria-label="15"></a>    <span class="at">student =</span> <span class="st">"Student"</span>,</span>
+<span id="cb1-16"><a aria-label="16"></a>    <span class="at">height =</span> <span class="st">"Height (cm)"</span></span>
+<span id="cb1-17"><a aria-label="17"></a>  )</span>
+<span id="cb1-18"><a aria-label="18"></a></span>
+<span id="cb1-19"><a aria-label="19"></a>height_deviations <span class="sc">|&gt;</span></span>
+<span id="cb1-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> height, <span class="at">y =</span> student) <span class="sc">+</span></span>
+<span id="cb1-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xintercept =</span> reference)) <span class="sc">+</span></span>
+<span id="cb1-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb1-24"><a aria-label="24"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> reference, <span class="at">yend =</span> student),</span>
+<span id="cb1-25"><a aria-label="25"></a>    <span class="at">color =</span> <span class="st">"firebrick"</span>,</span>
+<span id="cb1-26"><a aria-label="26"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb1-27"><a aria-label="27"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb1-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(deviation))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-residual-noise" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-residual-noise-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise" class="cross-site-xref">noise</a> (left) and <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual" class="cross-site-xref">residuals</a> (right) of three heights are the dashed segments. <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> Each segment starts at the reference value, the solid vertical line.
+</figcaption><div aria-describedby="fig-residual-noise-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="estimation_files/figure-html/residual-noise-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The noise (left) and residuals (right) of three heights are the dashed segments.  Each segment starts at the reference value, the solid vertical line."><img data-src="estimation_files/figure-html/residual-noise-1.png" alt="Two panels show the heights of three students, 170, 176 and 179 cm, as points. In the left panel, segments run from a vertical line at the population mean, 172, to the points. In the right panel, segments run from a vertical line at the sample mean, 175, to the same points." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-error-names" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (“Error” alone is ambiguous). </span>Many texts call the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise" class="cross-site-xref">noise</a> the “error”, the “statistical error”, or the “disturbance” <span class="citation" data-cites="wikipedia_errors_and_residuals"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>. These notes use the full names, such as <a href="#/def-estimation-error">estimation error</a> or <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">prediction error</a>.</p>
+</div>
 </section><section class="slide level2"><h3 data-number="3.4" id="bias">
 <span class="header-section-number">3.4</span> Bias</h3>
 <!-- No slidebreak here: the heading shares its slide with the def-bias div. -->
 <div id="def-bias" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Bias)</strong></span> The <strong>bias</strong> of an estimator <span class="math inline">\(\hat{\theta}\)</span> for an estimand <span class="math inline">\(\theta\)</span> is the expected value of the <a href="#/def-estimation-error">estimation error</a>:</p>
-<p><span id="eq-bias-def"><span class="math display">\[{\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right]\mathclose{}} \tag{1}\]</span></span></p>
-<p>Source: <span class="citation" data-cites="wikipedia_bias_of_an_estimator">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[12]</a></span>.</p>
+<p><span id="eq-bias-def"><span class="math display">\[{\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right]\mathclose{}} \tag{3}\]</span></span></p>
+<p>Source: <span class="citation" data-cites="wikipedia_bias_of_an_estimator">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-bias-exprs" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Bias in terms of the expectation)</strong></span> Derive an expression for the <a href="#/def-bias">bias</a> <span class="math inline">\({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\)</span> of an <a href="#/def-estimator">estimator</a> <span class="math inline">\(\hat{\theta}\)</span> in terms of its expected value <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\)</span> and the estimand <span class="math inline">\(\theta\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 2 (Bias in terms of the expectation)</strong></span> Derive an expression for the <a href="#/def-bias">bias</a> <span class="math inline">\({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\)</span> of an <a href="#/def-estimator">estimator</a> <span class="math inline">\(\hat{\theta}\)</span> in terms of its expected value <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\)</span> and the estimand <span class="math inline">\(\theta\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-bias-exprs" class="proof solution">
-<p><span class="proof-title"><em>Solution 1</em>. </span><span id="eqn-978b2f00" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 2</em>. </span><span id="eqn-978b2f00" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
 &amp;\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right]\mathclose{}}
@@ -505,13 +763,13 @@ text-align: center;
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-bias-exprs" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (Bias equals expectation minus truth)</strong></span> <span id="eqn-1692d1ad" class="equation-anchor-auto"><span class="math display">\[{\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}} - \theta\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 2 (Bias equals expectation minus truth)</strong></span> <span id="eqn-1692d1ad" class="equation-anchor-auto"><span class="math display">\[{\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}} - \theta\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-bias-exprs" class="quarto-xref">Exercise&nbsp;1</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-bias-exprs" class="quarto-xref">Exercise&nbsp;2</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-bias-sample-mean" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Bias of two estimators of a population mean)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> each have expectation <span class="math inline">\({\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}} = \mu\)</span>, as in <a href="#/exm-estimator" class="quarto-xref">Example&nbsp;4</a>. By <a href="#/thm-bias-exprs" class="quarto-xref">Theorem&nbsp;1</a>, the bias of the sample mean <span class="math inline">\(\bar X\)</span> is:</p>
+<p><span class="theorem-title"><strong>Example 8 (Bias of two estimators of a population mean)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> each have expectation <span class="math inline">\({\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}} = \mu\)</span>, as in <a href="#/exm-estimator" class="quarto-xref">Example&nbsp;4</a>. By <a href="#/thm-bias-exprs" class="quarto-xref">Theorem&nbsp;2</a>, the bias of the sample mean <span class="math inline">\(\bar X\)</span> is:</p>
 <p><span id="eqn-4af2ff33" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Bias}\mathopen{}\left(\bar X\right)\mathclose{}}
@@ -553,13 +811,13 @@ text-align: center;
 <div id="def-mse" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Mean squared error)</strong></span> The <strong>population mean squared error (pMSE)</strong> of an estimator <span class="math inline">\(\hat{\theta}\)</span>, also called its <strong>mean squared error</strong> or its <strong>expected squared estimation error (ESEE)</strong>, denoted <span class="math inline">\({\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\)</span> or <span class="math inline">\({\operatorname{ESEE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\)</span>, is the expectation of the square of the <a href="#/def-estimation-error">estimation error</a>:</p>
 <p><span id="eqn-eadf36df" class="equation-anchor-auto"><span class="math display">\[{\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}\]</span></span></p>
-<p>Source: <span class="citation" data-cites="wikipedia_mean_squared_error">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_mean_squared_error">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-sq-bias-expand" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Expanding the squared bias)</strong></span> Using <a href="#/thm-bias-exprs" class="quarto-xref">Theorem&nbsp;1</a>, expand the squared <a href="#/def-bias">bias</a> <span class="math inline">\({\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}\)</span> in terms of <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\)</span> and the estimand <span class="math inline">\(\theta\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 3 (Expanding the squared bias)</strong></span> Using <a href="#/thm-bias-exprs" class="quarto-xref">Theorem&nbsp;2</a>, expand the squared <a href="#/def-bias">bias</a> <span class="math inline">\({\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}\)</span> in terms of <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\)</span> and the estimand <span class="math inline">\(\theta\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-sq-bias-expand" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span><span id="eqn-40352645" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 3</em>. </span><span id="eqn-40352645" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}
 &amp;= {\mathopen{}\left({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}} - \theta\right)\mathclose{}}^{2}
@@ -570,19 +828,19 @@ text-align: center;
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-sq-bias-expand" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (Expanded squared bias)</strong></span> For any one-dimensional estimator <span class="math inline">\(\hat{\theta}\)</span> of an estimand <span class="math inline">\(\theta\)</span>, the squared <a href="#/def-bias">bias</a> is:</p>
+<p><span class="theorem-title"><strong>Theorem 3 (Expanded squared bias)</strong></span> For any one-dimensional estimator <span class="math inline">\(\hat{\theta}\)</span> of an estimand <span class="math inline">\(\theta\)</span>, the squared <a href="#/def-bias">bias</a> is:</p>
 <p><span id="eqn-905a0e08" class="equation-anchor-auto"><span class="math display">\[{\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} = {\mathopen{}\left({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\right)\mathclose{}}^{2} - 2{\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\theta+ \theta^2\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-sq-bias-expand" class="quarto-xref">Exercise&nbsp;2</a>, worked in <a href="#/sol-sq-bias-expand" class="quarto-xref">Solution&nbsp;2</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-sq-bias-expand" class="quarto-xref">Exercise&nbsp;3</a>, worked in <a href="#/sol-sq-bias-expand" class="quarto-xref">Solution&nbsp;3</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-bias-sq-plus-var" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Squared bias plus variance)</strong></span> Using <a href="#/exr-sq-bias-expand" class="quarto-xref">Exercise&nbsp;2</a>, write <span class="math inline">\({\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\)</span> in terms of <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}}\)</span>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\)</span>, and the estimand <span class="math inline">\(\theta\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Squared bias plus variance)</strong></span> Using <a href="#/exr-sq-bias-expand" class="quarto-xref">Exercise&nbsp;3</a>, write <span class="math inline">\({\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\)</span> in terms of <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}}\)</span>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\)</span>, and the estimand <span class="math inline">\(\theta\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-bias-sq-plus-var" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>The variance is (<a href="https://morrison-lab.github.io/pds/variance-covariance.html#thm-variance">simplified expression for variance</a>):</p>
-<p><span id="eq-bias-sq-plus-var-exr"><span class="math display">\[{\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\right)\mathclose{}}^{2} \tag{2}\]</span></span></p>
-<p>Let the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">population mean</a> of the <a href="#/def-estimator">estimator</a> <span class="math inline">\(\hat{\theta}\)</span> be <span class="math inline">\(\mu_{\hat{\theta}} = {\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\)</span>. Then the variance of <span class="math inline">\(\hat{\theta}\)</span> is <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - {\mathopen{}\left(\mu_{\hat{\theta}}\right)\mathclose{}}^{2}\)</span>, and the squared <a href="#/def-bias">bias</a> of <span class="math inline">\(\hat{\theta}\)</span> for the <a href="#/def-estimand">estimand</a> <span class="math inline">\(\theta\)</span> from <a href="#/exr-sq-bias-expand" class="quarto-xref">Exercise&nbsp;2</a> is <span class="math inline">\({\mathopen{}\left(\mu_{\hat{\theta}}\right)\mathclose{}}^{2} - 2\mu_{\hat{\theta}}\theta+ \theta^2\)</span>. Add them and simplify:</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span>The variance is (<a href="https://morrison-lab.github.io/pds/variance-covariance.html#thm-variance">simplified expression for variance</a>):</p>
+<p><span id="eq-bias-sq-plus-var-exr"><span class="math display">\[{\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\right)\mathclose{}}^{2} \tag{4}\]</span></span></p>
+<p>Let the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">population mean</a> of the <a href="#/def-estimator">estimator</a> <span class="math inline">\(\hat{\theta}\)</span> be <span class="math inline">\(\mu_{\hat{\theta}} = {\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\)</span>. Then the variance of <span class="math inline">\(\hat{\theta}\)</span> is <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - {\mathopen{}\left(\mu_{\hat{\theta}}\right)\mathclose{}}^{2}\)</span>, and the squared <a href="#/def-bias">bias</a> of <span class="math inline">\(\hat{\theta}\)</span> for the <a href="#/def-estimand">estimand</a> <span class="math inline">\(\theta\)</span> from <a href="#/exr-sq-bias-expand" class="quarto-xref">Exercise&nbsp;3</a> is <span class="math inline">\({\mathopen{}\left(\mu_{\hat{\theta}}\right)\mathclose{}}^{2} - 2\mu_{\hat{\theta}}\theta+ \theta^2\)</span>. Add them and simplify:</p>
 <p><span id="eq-bias-sq-plus-var-exr-2"><span class="math display">\[
 \begin{aligned}
 {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
@@ -599,20 +857,20 @@ text-align: center;
 &amp;= {\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - 2\mu_{\hat{\theta}}\theta+ \theta^2
 &amp;&amp; \text{($a + 0 = a$)}
 \end{aligned}
-\tag{3}\]</span></span></p>
+\tag{5}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-bias-sq-plus-var" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (Expanded squared bias plus variance)</strong></span> For any one-dimensional estimator <span class="math inline">\(\hat{\theta}\)</span> of an estimand <span class="math inline">\(\theta\)</span>, the squared bias plus the variance is:</p>
+<p><span class="theorem-title"><strong>Theorem 4 (Expanded squared bias plus variance)</strong></span> For any one-dimensional estimator <span class="math inline">\(\hat{\theta}\)</span> of an estimand <span class="math inline">\(\theta\)</span>, the squared bias plus the variance is:</p>
 <p><span id="eqn-4893f223" class="equation-anchor-auto"><span class="math display">\[{\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - 2{\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\theta+ \theta^2\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-bias-sq-plus-var" class="quarto-xref">Exercise&nbsp;3</a>, worked in <a href="#/sol-bias-sq-plus-var" class="quarto-xref">Solution&nbsp;3</a>. It adds the variance to the squared bias of <a href="#/thm-sq-bias-expand" class="quarto-xref">Theorem&nbsp;2</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-bias-sq-plus-var" class="quarto-xref">Exercise&nbsp;4</a>, worked in <a href="#/sol-bias-sq-plus-var" class="quarto-xref">Solution&nbsp;4</a>. It adds the variance to the squared bias of <a href="#/thm-sq-bias-expand" class="quarto-xref">Theorem&nbsp;3</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-mse-expand" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (Expanding the population mean squared error)</strong></span> Derive an expression for the <a href="#/def-mse">pMSE</a> <span class="math inline">\({\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\)</span> in terms of <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}}\)</span>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\)</span>, and the estimand <span class="math inline">\(\theta\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 5 (Expanding the population mean squared error)</strong></span> Derive an expression for the <a href="#/def-mse">pMSE</a> <span class="math inline">\({\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\)</span> in terms of <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}}\)</span>, <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\)</span>, and the estimand <span class="math inline">\(\theta\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-mse-expand" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span><span id="eqn-2a84f12c" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 5</em>. </span><span id="eqn-2a84f12c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
 &amp;\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
@@ -631,15 +889,15 @@ text-align: center;
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-mse-expand" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4 (Expanded population mean squared error)</strong></span> For any one-dimensional estimator <span class="math inline">\(\hat{\theta}\)</span> of an estimand <span class="math inline">\(\theta\)</span>, the <a href="#/def-mse">pMSE</a> is:</p>
+<p><span class="theorem-title"><strong>Theorem 5 (Expanded population mean squared error)</strong></span> For any one-dimensional estimator <span class="math inline">\(\hat{\theta}\)</span> of an estimand <span class="math inline">\(\theta\)</span>, the <a href="#/def-mse">pMSE</a> is:</p>
 <p><span id="eqn-91cfde24" class="equation-anchor-auto"><span class="math display">\[{\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - 2{\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\theta+ \theta^2\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-mse-expand" class="quarto-xref">Exercise&nbsp;4</a>, worked in <a href="#/sol-mse-expand" class="quarto-xref">Solution&nbsp;4</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-mse-expand" class="quarto-xref">Exercise&nbsp;5</a>, worked in <a href="#/sol-mse-expand" class="quarto-xref">Solution&nbsp;5</a>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-mse-bias-variance" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5 (Population mean squared error equals bias squared plus variance)</strong></span> For any one-dimensional estimator <span class="math inline">\(\hat{\theta}\)</span>:</p>
-<p><span id="eq-mse"><span class="math display">\[{\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \tag{4}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 6 (Population mean squared error equals bias squared plus variance)</strong></span> For any one-dimensional estimator <span class="math inline">\(\hat{\theta}\)</span>:</p>
+<p><span id="eq-mse"><span class="math display">\[{\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \tag{6}\]</span></span></p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em> (Shorter proof). </span>Apply the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#lem-second-moment-variance">second moment is variance plus squared mean</a> lemma to the <a href="#/def-estimation-error">estimation error</a> <span class="math inline">\(Z = {\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\)</span>:</p>
@@ -659,22 +917,22 @@ text-align: center;
 \end{aligned}
 \]</span></span></p>
 <p>Unlike the <a href="#/thm-mse-expand">expansion route</a>, this proof never expands the square.</p>
-<p>Source: <span class="citation" data-cites="wikipedia_mean_squared_error">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_mean_squared_error">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-mse-expand" class="quarto-xref">Theorem&nbsp;4</a> and <a href="#/thm-bias-sq-plus-var" class="quarto-xref">Theorem&nbsp;3</a>, <span class="math inline">\({\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\)</span> and <span class="math inline">\({\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\)</span> both equal <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - 2{\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\theta+ \theta^2\)</span>, so they are equal to each other.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-mse-expand" class="quarto-xref">Theorem&nbsp;5</a> and <a href="#/thm-bias-sq-plus-var" class="quarto-xref">Theorem&nbsp;4</a>, <span class="math inline">\({\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\)</span> and <span class="math inline">\({\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\)</span> both equal <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - 2{\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\theta+ \theta^2\)</span>, so they are equal to each other.</p>
 </div>
 <div id="rem-mse-bias-variance-prediction" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Estimation versus prediction). </span>The squared-error split has two forms, and they differ in what the estimate is compared with.</p>
+<p><span class="proof-title"><em>Remark 2</em> (Estimation versus prediction). </span>The squared-error split has two forms, and they differ in what the estimate is compared with.</p>
 <ul>
 <li>
-<strong>Estimation.</strong> <a href="#/thm-mse-bias-variance" class="quarto-xref">Theorem&nbsp;5</a> compares an estimator <span class="math inline">\(\hat{\theta}\)</span> with a fixed parameter <span class="math inline">\(\theta\)</span>. The target is a constant, so the expected squared error is squared bias plus variance, with no other term.</li>
+<strong>Estimation.</strong> <a href="#/thm-mse-bias-variance" class="quarto-xref">Theorem&nbsp;6</a> compares an estimator <span class="math inline">\(\hat{\theta}\)</span> with a fixed parameter <span class="math inline">\(\theta\)</span>. The target is a constant, so the expected squared error is squared bias plus variance, with no other term.</li>
 <li>
 <strong>Prediction.</strong> The target is a new outcome, which is itself random. The model validation notes prove that <a href="./model-validation.html#thm-epe-decomposition">expected squared prediction error</a> equals squared bias plus variance plus the noise variance, the <a href="./model-validation.html#def-irreducible-error">residual variance</a> of that outcome. No choice of prediction using the same <a href="./model-validation.html#def-covariate">covariates</a> can remove the extra term.</li>
 </ul>
 </div>
 </section><section class="slide level2"><div id="exm-mse-sample-mean" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Population mean squared error of two estimators of a population mean)</strong></span> Continuing <a href="#/exm-bias-sample-mean" class="quarto-xref">Example&nbsp;7</a>, suppose also that <span class="math inline">\(X_1, \ldots, X_n\)</span> are mutually independent, each with variance <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X_i\right)\mathclose{}} = \sigma^2\)</span>. Both <span class="math inline">\(\bar X\)</span> and <span class="math inline">\(X_1\)</span> have zero bias, so by <a href="#/thm-mse-bias-variance" class="quarto-xref">Theorem&nbsp;5</a> each estimator’s pMSE equals its variance.</p>
+<p><span class="theorem-title"><strong>Example 9 (Population mean squared error of two estimators of a population mean)</strong></span> Continuing <a href="#/exm-bias-sample-mean" class="quarto-xref">Example&nbsp;8</a>, suppose also that <span class="math inline">\(X_1, \ldots, X_n\)</span> are mutually independent, each with variance <span class="math inline">\({\operatorname{Var}\mathopen{}\left(X_i\right)\mathclose{}} = \sigma^2\)</span>. Both <span class="math inline">\(\bar X\)</span> and <span class="math inline">\(X_1\)</span> have zero bias, so by <a href="#/thm-mse-bias-variance" class="quarto-xref">Theorem&nbsp;6</a> each estimator’s pMSE equals its variance.</p>
 <p>For <span class="math inline">\(X_1\)</span>,</p>
 <p><span id="eqn-74b4b962" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -718,13 +976,13 @@ text-align: center;
 </section><section class="slide level2"><div id="def-rmse" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 9 (Root mean squared error)</strong></span> The <strong>population root mean squared error (pRMSE)</strong> of an estimator <span class="math inline">\(\hat{\theta}\)</span>, also called its <strong>root mean squared error</strong>, is the square root of its <a href="#/def-mse">pMSE</a>:</p>
 <p><span id="eqn-9f970f06" class="equation-anchor-auto"><span class="math display">\[{\operatorname{pRMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}\sqrt{{\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}}\]</span></span></p>
-<p>Source: <span class="citation" data-cites="wikipedia_root_mean_square_deviation">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_root_mean_square_deviation">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-rmse-sample-mean" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (Population root mean squared error of the sample mean)</strong></span> In <a href="#/exm-mse-sample-mean" class="quarto-xref">Example&nbsp;8</a>, the pRMSE of <span class="math inline">\(\bar X\)</span> is <span class="math inline">\(\sigma/\sqrt{n}\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 10 (Population root mean squared error of the sample mean)</strong></span> In <a href="#/exm-mse-sample-mean" class="quarto-xref">Example&nbsp;9</a>, the pRMSE of <span class="math inline">\(\bar X\)</span> is <span class="math inline">\(\sigma/\sqrt{n}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-rmse-units" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Units of the population root mean squared error). </span>The pRMSE has the same units as the estimand.</p>
+<p><span class="proof-title"><em>Remark 3</em> (Units of the population root mean squared error). </span>The pRMSE has the same units as the estimand.</p>
 </div>
 <div class="reading">
 <p><span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[10, Sec. 7.3.1]</a>, pp.&nbsp;330–333</span> covers mean squared error.</p>
@@ -745,10 +1003,10 @@ text-align: center;
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-unbiased-sample-mean" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (The sample mean is unbiased)</strong></span> By <a href="#/exm-bias-sample-mean" class="quarto-xref">Example&nbsp;7</a>, <span class="math inline">\({\operatorname{Bias}\mathopen{}\left(\bar X\right)\mathclose{}} = 0\)</span> and <span class="math inline">\({\operatorname{Bias}\mathopen{}\left(X_1\right)\mathclose{}} = 0\)</span>, so both the sample mean <span class="math inline">\(\bar X\)</span> and the single-observation estimator <span class="math inline">\(X_1\)</span> are <a href="#/def-unbiased">unbiased</a> estimators of <span class="math inline">\(\mu\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 11 (The sample mean is unbiased)</strong></span> By <a href="#/exm-bias-sample-mean" class="quarto-xref">Example&nbsp;8</a>, <span class="math inline">\({\operatorname{Bias}\mathopen{}\left(\bar X\right)\mathclose{}} = 0\)</span> and <span class="math inline">\({\operatorname{Bias}\mathopen{}\left(X_1\right)\mathclose{}} = 0\)</span>, so both the sample mean <span class="math inline">\(\bar X\)</span> and the single-observation estimator <span class="math inline">\(X_1\)</span> are <a href="#/def-unbiased">unbiased</a> estimators of <span class="math inline">\(\mu\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-biased-variance-mle" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (A biased estimator of the variance)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be mutually independent, each with expectation <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\sigma^2\)</span>, and let <span class="math inline">\(n \ge 2\)</span>. Consider two estimators of <span class="math inline">\(\sigma^2\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 12 (A biased estimator of the variance)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be mutually independent, each with expectation <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\sigma^2\)</span>, and let <span class="math inline">\(n \ge 2\)</span>. Consider two estimators of <span class="math inline">\(\sigma^2\)</span>:</p>
 <ul>
 <li>the <a href="./exploratory-descriptive.html#def-sample-variance">sample variance</a> <span class="math inline">\(S^2 \stackrel{\text{def}}{=}\frac{1}{n-1} \sum_{i=1}^n(X_i- \bar X)^2\)</span>;</li>
 <li>the divide-by-<span class="math inline">\(n\)</span> estimator <span class="math inline">\(\hat{\sigma}^2\stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n(X_i- \bar X)^2\)</span>.</li>
@@ -767,7 +1025,7 @@ text-align: center;
   &amp;= \sigma^2/n + \mu^2
 \end{aligned}
 \]</span></span></p>
-<p>(by <a href="#/exm-mse-sample-mean" class="quarto-xref">Example&nbsp;8</a> and <a href="#/exm-bias-sample-mean" class="quarto-xref">Example&nbsp;7</a>):</p>
+<p>(by <a href="#/exm-mse-sample-mean" class="quarto-xref">Example&nbsp;9</a> and <a href="#/exm-bias-sample-mean" class="quarto-xref">Example&nbsp;8</a>):</p>
 <p><span id="eqn-980fc60c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\mathbb{E}\mathopen{}\left[\sum_{i=1}^n(X_i- \bar X)^2\right]\mathclose{}}
@@ -818,7 +1076,7 @@ text-align: center;
   &amp;= \sigma^2,
 \end{aligned}
 \]</span></span></p>
-<p>and by <a href="#/thm-bias-exprs" class="quarto-xref">Theorem&nbsp;1</a>, <span class="math inline">\({\operatorname{Bias}\mathopen{}\left(S^2\right)\mathclose{}} = 0\)</span>: the sample variance is <a href="#/def-unbiased">unbiased</a>.</p>
+<p>and by <a href="#/thm-bias-exprs" class="quarto-xref">Theorem&nbsp;2</a>, <span class="math inline">\({\operatorname{Bias}\mathopen{}\left(S^2\right)\mathclose{}} = 0\)</span>: the sample variance is <a href="#/def-unbiased">unbiased</a>.</p>
 <p>For the divide-by-<span class="math inline">\(n\)</span> estimator, <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\sigma}^2\right]\mathclose{}} = \frac{1}{n}(n-1)\sigma^2\)</span>, so:</p>
 <p><span id="eqn-de188d69" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -840,10 +1098,10 @@ text-align: center;
 <p>This estimator is biased: on average it underestimates <span class="math inline">\(\sigma^2\)</span>, by an amount that shrinks to zero as <span class="math inline">\(n\)</span> grows.</p>
 </div>
 </section><section class="slide level2"><div id="exr-unbiased-exp" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Expected value of an unbiased estimator)</strong></span> Using <a href="#/thm-bias-exprs" class="quarto-xref">Theorem&nbsp;1</a>, find <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\)</span> for an <a href="#/def-unbiased">unbiased</a> estimator <span class="math inline">\(\hat{\theta}\)</span> of <span class="math inline">\(\theta\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 6 (Expected value of an unbiased estimator)</strong></span> Using <a href="#/thm-bias-exprs" class="quarto-xref">Theorem&nbsp;2</a>, find <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\)</span> for an <a href="#/def-unbiased">unbiased</a> estimator <span class="math inline">\(\hat{\theta}\)</span> of <span class="math inline">\(\theta\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-unbiased-exp" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span><span id="eqn-6d065d2a" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 6</em>. </span><span id="eqn-6d065d2a" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 0 &amp;= {\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
 &amp;&amp; \text{(definition of unbiased)}\\
@@ -854,10 +1112,10 @@ text-align: center;
 <p>Adding <span class="math inline">\(\theta\)</span> to both sides gives <span class="math inline">\({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}} = \theta\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-unbiased-mse" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6 (Population mean squared error of an unbiased estimator)</strong></span> Using <a href="#/thm-mse-bias-variance" class="quarto-xref">Theorem&nbsp;5</a>, write the <a href="#/def-mse">pMSE</a> of an <a href="#/def-unbiased">unbiased</a> estimator <span class="math inline">\(\hat{\theta}\)</span> in terms of its variance.</p>
+<p><span class="theorem-title"><strong>Exercise 7 (Population mean squared error of an unbiased estimator)</strong></span> Using <a href="#/thm-mse-bias-variance" class="quarto-xref">Theorem&nbsp;6</a>, write the <a href="#/def-mse">pMSE</a> of an <a href="#/def-unbiased">unbiased</a> estimator <span class="math inline">\(\hat{\theta}\)</span> in terms of its variance.</p>
 </div>
 </section><section class="slide level2"><div id="sol-unbiased-mse" class="proof solution">
-<p><span class="proof-title"><em>Solution 6</em>. </span><span id="eqn-0794a464" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 7</em>. </span><span id="eqn-0794a464" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
 &amp;= {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
@@ -870,15 +1128,15 @@ text-align: center;
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-unbiased-props" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6 (Properties of unbiased estimators)</strong></span> If <span class="math inline">\(\hat{\theta}\)</span> is an <a href="#/def-unbiased">unbiased</a> estimator of <span class="math inline">\(\theta\)</span>, then:</p>
-<p><span id="eq-unbiased-exp"><span class="math display">\[{\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}} = \theta \tag{5}\]</span></span></p>
-<p><span id="eq-unbiased-mse"><span class="math display">\[{\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \tag{6}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 7 (Properties of unbiased estimators)</strong></span> If <span class="math inline">\(\hat{\theta}\)</span> is an <a href="#/def-unbiased">unbiased</a> estimator of <span class="math inline">\(\theta\)</span>, then:</p>
+<p><span id="eq-unbiased-exp"><span class="math display">\[{\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}} = \theta \tag{7}\]</span></span></p>
+<p><span id="eq-unbiased-mse"><span class="math display">\[{\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \tag{8}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span><a href="#/eq-unbiased-exp" class="quarto-xref">Equation&nbsp;5</a> is the solution to <a href="#/exr-unbiased-exp" class="quarto-xref">Exercise&nbsp;5</a>, and <a href="#/eq-unbiased-mse" class="quarto-xref">Equation&nbsp;6</a> is the solution to <a href="#/exr-unbiased-mse" class="quarto-xref">Exercise&nbsp;6</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span><a href="#/eq-unbiased-exp" class="quarto-xref">Equation&nbsp;7</a> is the solution to <a href="#/exr-unbiased-exp" class="quarto-xref">Exercise&nbsp;6</a>, and <a href="#/eq-unbiased-mse" class="quarto-xref">Equation&nbsp;8</a> is the solution to <a href="#/exr-unbiased-mse" class="quarto-xref">Exercise&nbsp;7</a>.</p>
 </div>
 <div class="videos">
-<p>5MinuteAI covers the <a href="https://www.youtube.com/watch?v=sUFpzYNDn3Q">properties of estimators</a>, including bias, following the University of Washington’s CSE 312 <span class="citation" data-cites="fiveminuteai_probstat"><a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>.</p>
+<p>5MinuteAI covers the <a href="https://www.youtube.com/watch?v=sUFpzYNDn3Q">properties of estimators</a>, including bias, following the University of Washington’s CSE 312 <span class="citation" data-cites="fiveminuteai_probstat"><a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>.</p>
 </div>
 </section><section class="slide level2"><h3 data-number="3.7" id="mean-absolute-error">
 <span class="header-section-number">3.7</span> Population mean absolute error</h3>
@@ -888,10 +1146,10 @@ text-align: center;
 <p><span id="eqn-2ac6e817" class="equation-anchor-auto"><span class="math display">\[
 {\operatorname{MAE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\mathopen{}\left|{\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right|\mathclose{}\right]\mathclose{}}
 \]</span></span></p>
-<p>Source: <span class="citation" data-cites="wikipedia_mean_absolute_error">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_mean_absolute_error">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-mae-gaussian" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (Population mean absolute error of a Gaussian estimator)</strong></span> Suppose an estimator <span class="math inline">\(\hat{\theta}\)</span> has a Gaussian distribution with mean <span class="math inline">\(\theta\)</span> and standard deviation <span class="math inline">\(\tau\)</span>, so that its estimation error <span class="math inline">\({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = \hat{\theta}- \theta\)</span> has the same distribution as <span class="math inline">\(\tau Z\)</span>, where <span class="math inline">\(Z\)</span> has a standard Gaussian distribution with density <span class="math inline">\(\phi(z) = (2\pi)^{-1/2} e^{-z^2/2}\)</span>. Then:</p>
+<p><span class="theorem-title"><strong>Example 13 (Population mean absolute error of a Gaussian estimator)</strong></span> Suppose an estimator <span class="math inline">\(\hat{\theta}\)</span> has a Gaussian distribution with mean <span class="math inline">\(\theta\)</span> and standard deviation <span class="math inline">\(\tau\)</span>, so that its estimation error <span class="math inline">\({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = \hat{\theta}- \theta\)</span> has the same distribution as <span class="math inline">\(\tau Z\)</span>, where <span class="math inline">\(Z\)</span> has a standard Gaussian distribution with density <span class="math inline">\(\phi(z) = (2\pi)^{-1/2} e^{-z^2/2}\)</span>. Then:</p>
 <p><span id="eqn-dad94e6e" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{MAE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
@@ -931,7 +1189,7 @@ text-align: center;
 &amp;&amp; \text{(cancel the common factor 2 in $4/(2\pi)$)}
 \end{aligned}
 \]</span></span></p>
-<p>So for an <a href="#/def-unbiased">unbiased</a> Gaussian estimator, the pMAE is about <span class="math inline">\(0.80\)</span> times the standard deviation <span class="math inline">\(\tau\)</span>, while the <a href="#/def-rmse">pRMSE</a> is <span class="math inline">\(\tau\)</span> itself (<a href="#/thm-unbiased-props" class="quarto-xref">Theorem&nbsp;6</a>).</p>
+<p>So for an <a href="#/def-unbiased">unbiased</a> Gaussian estimator, the pMAE is about <span class="math inline">\(0.80\)</span> times the standard deviation <span class="math inline">\(\tau\)</span>, while the <a href="#/def-rmse">pRMSE</a> is <span class="math inline">\(\tau\)</span> itself (<a href="#/thm-unbiased-props" class="quarto-xref">Theorem&nbsp;7</a>).</p>
 </div>
 </section><section class="slide level2"><h3 data-number="3.8" id="standard-error">
 <span class="header-section-number">3.8</span> Standard error</h3>
@@ -939,10 +1197,10 @@ text-align: center;
 <div id="def-SE" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 13 (Standard error)</strong></span> The <strong>standard error</strong> of an estimator <span class="math inline">\(\hat{\theta}\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> of <span class="math inline">\(\hat{\theta}\)</span>:</p>
 <p><span id="eqn-cfba3462" class="equation-anchor-auto"><span class="math display">\[{\operatorname{SE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{SD}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\]</span></span></p>
-<p>Source: <span class="citation" data-cites="wikipedia_standard_error">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_standard_error">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[18]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-SE-sample-mean" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (Standard error of the sample mean)</strong></span> In <a href="#/exm-mse-sample-mean" class="quarto-xref">Example&nbsp;8</a>, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\bar X\right)\mathclose{}} = \sigma^2/ n\)</span>, so</p>
+<p><span class="theorem-title"><strong>Example 14 (Standard error of the sample mean)</strong></span> In <a href="#/exm-mse-sample-mean" class="quarto-xref">Example&nbsp;9</a>, <span class="math inline">\({\operatorname{Var}\mathopen{}\left(\bar X\right)\mathclose{}} = \sigma^2/ n\)</span>, so</p>
 <p><span id="eqn-8f699708" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
   {\operatorname{SE}\mathopen{}\left(\bar X\right)\mathclose{}} &amp;= \sqrt{\sigma^2 / n} \\
@@ -952,10 +1210,10 @@ text-align: center;
 <p>With <span class="math inline">\(n = 50\)</span> students, the standard error of the sample mean height is <span class="math inline">\(\sigma/ \sqrt{50} \approx 0.14\sigma\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-se-error-sd" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 7 (Spread of the estimation error)</strong></span> Find the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> of the <a href="#/def-estimation-error">estimation error</a> <span class="math inline">\({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\)</span> in terms of the <a href="#/def-SE">standard error</a> of <span class="math inline">\(\hat{\theta}\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 8 (Spread of the estimation error)</strong></span> Find the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> of the <a href="#/def-estimation-error">estimation error</a> <span class="math inline">\({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\)</span> in terms of the <a href="#/def-SE">standard error</a> of <span class="math inline">\(\hat{\theta}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-se-error-sd" class="proof solution">
-<p><span class="proof-title"><em>Solution 7</em>. </span><span id="eqn-6ff8e1d5" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 8</em>. </span><span id="eqn-6ff8e1d5" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{Var}\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}
 &amp;= {\operatorname{Var}\mathopen{}\left(\hat{\theta}- \theta\right)\mathclose{}}
@@ -973,19 +1231,19 @@ text-align: center;
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-se-error-sd" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7 (Standard error is the spread of the estimation error)</strong></span> <span id="eqn-1e3584ad" class="equation-anchor-auto"><span class="math display">\[{\operatorname{SE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\operatorname{SD}\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}\]</span></span></p>
+<p><span class="theorem-title"><strong>Theorem 8 (Standard error is the spread of the estimation error)</strong></span> <span id="eqn-1e3584ad" class="equation-anchor-auto"><span class="math display">\[{\operatorname{SE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\operatorname{SD}\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-se-error-sd" class="quarto-xref">Exercise&nbsp;7</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-se-error-sd" class="quarto-xref">Exercise&nbsp;8</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-standard-error-name" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (The name “standard error”). </span>“Standard error” is a confusing name in two ways. It is defined through the estimator’s own spread, not through the <a href="#/def-estimation-error">estimation error</a> (although <a href="#/thm-se-error-sd" class="quarto-xref">Theorem&nbsp;7</a> shows that the two spreads are equal). It is also a synonym for the standard deviation of an estimator, so it can look redundant. The name persists because standard errors are the building blocks of p-values and confidence intervals, so they come up often enough to deserve their own name.</p>
+<p><span class="proof-title"><em>Remark 4</em> (The name “standard error”). </span>“Standard error” is a confusing name in two ways. It is defined through the estimator’s own spread, not through the <a href="#/def-estimation-error">estimation error</a> (although <a href="#/thm-se-error-sd" class="quarto-xref">Theorem&nbsp;8</a> shows that the two spreads are equal). It is also a synonym for the standard deviation of an estimator, so it can look redundant. The name persists because standard errors are the building blocks of p-values and confidence intervals, so they come up often enough to deserve their own name.</p>
 </div>
 </section><section class="slide level2"><div id="exr-var-mse-bias" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 8 (Squared standard error from pMSE and bias)</strong></span> Using <a href="#/thm-mse-bias-variance" class="quarto-xref">Theorem&nbsp;5</a>, write the squared <a href="#/def-SE">standard error</a> <span class="math inline">\({\mathopen{}\left({\operatorname{SE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}\)</span> in terms of the <a href="#/def-mse">pMSE</a> and the <a href="#/def-bias">bias</a> of <span class="math inline">\(\hat{\theta}\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 9 (Squared standard error from pMSE and bias)</strong></span> Using <a href="#/thm-mse-bias-variance" class="quarto-xref">Theorem&nbsp;6</a>, write the squared <a href="#/def-SE">standard error</a> <span class="math inline">\({\mathopen{}\left({\operatorname{SE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}\)</span> in terms of the <a href="#/def-mse">pMSE</a> and the <a href="#/def-bias">bias</a> of <span class="math inline">\(\hat{\theta}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-var-mse-bias" class="proof solution">
-<p><span class="proof-title"><em>Solution 8</em>. </span><span id="eqn-1c16f121" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 9</em>. </span><span id="eqn-1c16f121" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 {\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} &amp;= {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
 &amp;&amp; \text{(MSE equals bias squared plus variance)}\\
@@ -1003,13 +1261,13 @@ text-align: center;
 <p><span id="eqn-fdb722e1" class="equation-anchor-auto"><span class="math display">\[{\mathopen{}\left({\operatorname{SE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} = {\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} - {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-var-mse-bias" class="quarto-xref">Exercise&nbsp;8</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-var-mse-bias" class="quarto-xref">Exercise&nbsp;9</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-se-rmse-unbiased" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 9 (Standard error of an unbiased estimator)</strong></span> Using <a href="#/eq-unbiased-mse" class="quarto-xref">Equation&nbsp;6</a>, write the <a href="#/def-SE">standard error</a> of an <a href="#/def-unbiased">unbiased</a> estimator <span class="math inline">\(\hat{\theta}\)</span> in terms of its <a href="#/def-mse">pMSE</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 10 (Standard error of an unbiased estimator)</strong></span> Using <a href="#/eq-unbiased-mse" class="quarto-xref">Equation&nbsp;8</a>, write the <a href="#/def-SE">standard error</a> of an <a href="#/def-unbiased">unbiased</a> estimator <span class="math inline">\(\hat{\theta}\)</span> in terms of its <a href="#/def-mse">pMSE</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-se-rmse-unbiased" class="proof solution">
-<p><span class="proof-title"><em>Solution 9</em>. </span>By <a href="#/eq-unbiased-mse" class="quarto-xref">Equation&nbsp;6</a>, <span class="math inline">\({\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\)</span>. Taking square roots of both sides,</p>
+<p><span class="proof-title"><em>Solution 10</em>. </span>By <a href="#/eq-unbiased-mse" class="quarto-xref">Equation&nbsp;8</a>, <span class="math inline">\({\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\)</span>. Taking square roots of both sides,</p>
 <p><span id="eqn-5f2c72a6" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
   \sqrt{{\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}} &amp;= {\operatorname{SD}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \\
@@ -1022,7 +1280,7 @@ text-align: center;
 <p><span id="eqn-5f1b4ef4" class="equation-anchor-auto"><span class="math display">\[{\operatorname{SE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = \sqrt{{\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-se-rmse-unbiased" class="quarto-xref">Exercise&nbsp;9</a>.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-se-rmse-unbiased" class="quarto-xref">Exercise&nbsp;10</a>.</p>
 </div>
 </section><section id="further-reading" class="slide level2" data-number="4"><h2>
 <span class="header-section-number">4</span> Further reading</h2>
@@ -1035,31 +1293,31 @@ text-align: center;
 <p><strong>Another explanation</strong></p>
 </div>
 <div class="callout-content">
-<p>Evans and Rosenthal’s free textbook <span class="citation" data-cites="evans2010probability"><a href="#/references" role="doc-biblioref" onclick="">[18]</a></span> covers <a href="./inference.html#def-inference">statistical inference</a> in Chapter 5 and <a href="./intro-MLEs.html#def-lik">likelihood</a> inference in Chapter 6.</p>
+<p>Evans and Rosenthal’s free textbook <span class="citation" data-cites="evans2010probability"><a href="#/references" role="doc-biblioref" onclick="">[19]</a></span> covers <a href="./inference.html#def-inference">statistical inference</a> in Chapter 5 and <a href="./intro-MLEs.html#def-lik">likelihood</a> inference in Chapter 6.</p>
 </div>
 </div>
 </div>
 <p>Texts for computer scientists and data scientists:</p>
 <ul>
 <li>
-<span class="citation" data-cites="baron2019probability">Baron <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span>, with Monte Carlo methods in R and Python;</li>
+<span class="citation" data-cites="baron2019probability">Baron <a href="#/references" role="doc-biblioref" onclick="">[20]</a></span>, with Monte Carlo methods in R and Python;</li>
 <li>
-<span class="citation" data-cites="forsyth2018probability">Forsyth <a href="#/references" role="doc-biblioref" onclick="">[20]</a></span>, with data representation, exploratory plots, and machine learning tools;</li>
+<span class="citation" data-cites="forsyth2018probability">Forsyth <a href="#/references" role="doc-biblioref" onclick="">[21]</a></span>, with data representation, exploratory plots, and machine learning tools;</li>
 <li>
-<span class="citation" data-cites="johnson2003probability">Johnson <a href="#/references" role="doc-biblioref" onclick="">[21]</a></span>, with simulation and decision theory;</li>
+<span class="citation" data-cites="johnson2003probability">Johnson <a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>, with simulation and decision theory;</li>
 <li>
-<span class="citation" data-cites="wasserman2004all">Wasserman <a href="#/references" role="doc-biblioref" onclick="">[22]</a></span>, a concise course in <a href="./inference.html#def-inference">statistical inference</a>;</li>
+<span class="citation" data-cites="wasserman2004all">Wasserman <a href="#/references" role="doc-biblioref" onclick="">[23]</a></span>, a concise course in <a href="./inference.html#def-inference">statistical inference</a>;</li>
 <li>
-<span class="citation" data-cites="bruce2020practical">Bruce et al. <a href="#/references" role="doc-biblioref" onclick="">[23]</a></span>, a practical survey of exploratory analysis, sampling, experiments, regression, and <a href="./classification.html#def-classification">classification</a>;</li>
+<span class="citation" data-cites="bruce2020practical">Bruce et al. <a href="#/references" role="doc-biblioref" onclick="">[24]</a></span>, a practical survey of exploratory analysis, sampling, experiments, regression, and <a href="./classification.html#def-classification">classification</a>;</li>
 <li>
-<span class="citation" data-cites="downey2025think">Downey <a href="#/references" role="doc-biblioref" onclick="">[24]</a></span>, a free online text with Python simulation;</li>
+<span class="citation" data-cites="downey2025think">Downey <a href="#/references" role="doc-biblioref" onclick="">[25]</a></span>, a free online text with Python simulation;</li>
 <li>
-<span class="citation" data-cites="efron2016computer">Efron and Hastie <a href="#/references" role="doc-biblioref" onclick="">[25]</a></span>, a survey of modern computer-age methods, from the bootstrap to large-scale testing.</li>
+<span class="citation" data-cites="efron2016computer">Efron and Hastie <a href="#/references" role="doc-biblioref" onclick="">[26]</a></span>, a survey of modern computer-age methods, from the bootstrap to large-scale testing.</li>
 </ul>
 <p>Graduate texts on the mathematical theory of <a href="#/def-estimator">estimation</a> and testing:</p>
 <ul>
 <li>
-<span class="citation" data-cites="bickel2015mathematical">Bickel and Doksum <a href="#/references" role="doc-biblioref" onclick="">[26]</a></span> and <span class="citation" data-cites="bickel2015mathematicalII">Bickel and Doksum <a href="#/references" role="doc-biblioref" onclick="">[27]</a></span>, the two volumes of one text;</li>
+<span class="citation" data-cites="bickel2015mathematical">Bickel and Doksum <a href="#/references" role="doc-biblioref" onclick="">[27]</a></span> and <span class="citation" data-cites="bickel2015mathematicalII">Bickel and Doksum <a href="#/references" role="doc-biblioref" onclick="">[28]</a></span>, the two volumes of one text;</li>
 <li><ol class="example" type="1">
 <li></li>
 </ol></li>
@@ -1114,78 +1372,83 @@ text-align: center;
 <div class="csl-left-margin">[11] </div>
 <div class="csl-right-inline">J. A. Rice, <em>Mathematical statistics and data analysis</em>, 3rd ed. Belmont, CA: Cengage Learning, 2007.</div>
 </div>
-<div id="ref-wikipedia_bias_of_an_estimator" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_errors_and_residuals" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[12] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Errors and residuals — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Errors_and_residuals">https://en.wikipedia.org/wiki/Errors_and_residuals</a>
+</div>
+</div>
+<div id="ref-wikipedia_bias_of_an_estimator" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[13] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Bias of an estimator — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Bias_of_an_estimator">https://en.wikipedia.org/wiki/Bias_of_an_estimator</a>
 </div>
 </div>
 <div id="ref-wikipedia_mean_squared_error" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[13] </div>
+<div class="csl-left-margin">[14] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Mean squared error — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Mean_squared_error">https://en.wikipedia.org/wiki/Mean_squared_error</a>
 </div>
 </div>
 <div id="ref-wikipedia_root_mean_square_deviation" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[14] </div>
+<div class="csl-left-margin">[15] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Root mean square deviation — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Root_mean_square_deviation">https://en.wikipedia.org/wiki/Root_mean_square_deviation</a>
 </div>
 </div>
 <div id="ref-fiveminuteai_probstat" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[15] </div>
+<div class="csl-left-margin">[16] </div>
 <div class="csl-right-inline">5MinuteAI, <span>“Probability &amp; statistics.”</span> Video playlist on YouTube. Accessed: Oct. 12, 2026. [Online]. Available: <a href="https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK">https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK</a>
 </div>
 </div>
 <div id="ref-wikipedia_mean_absolute_error" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[16] </div>
+<div class="csl-left-margin">[17] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Mean absolute error — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Mean_absolute_error">https://en.wikipedia.org/wiki/Mean_absolute_error</a>
 </div>
 </div>
 <div id="ref-wikipedia_standard_error" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[17] </div>
+<div class="csl-left-margin">[18] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Standard error — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Standard_error">https://en.wikipedia.org/wiki/Standard_error</a>
 </div>
 </div>
 <div id="ref-evans2010probability" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[18] </div>
+<div class="csl-left-margin">[19] </div>
 <div class="csl-right-inline">M. J. Evans and J. S. Rosenthal, <em>Probability and statistics: The science of uncertainty</em>, 2nd ed. Freeman, 2010. Available: <a href="https://utstat.utoronto.ca/mikevans/jeffrosenthal/">https://utstat.utoronto.ca/mikevans/jeffrosenthal/</a>
 </div>
 </div>
 <div id="ref-baron2019probability" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[19] </div>
+<div class="csl-left-margin">[20] </div>
 <div class="csl-right-inline">M. Baron, <em>Probability and statistics for computer scientists</em>, 3rd ed. <span>Chapman and Hall/CRC</span>, 2019. doi: <a href="https://doi.org/10.1201/9781315172286">10.1201/9781315172286</a>.</div>
 </div>
 <div id="ref-forsyth2018probability" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[20] </div>
+<div class="csl-left-margin">[21] </div>
 <div class="csl-right-inline">D. Forsyth, <em>Probability and statistics for computer science</em>. Springer, 2018. doi: <a href="https://doi.org/10.1007/978-3-319-64410-3">10.1007/978-3-319-64410-3</a>.</div>
 </div>
 <div id="ref-johnson2003probability" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[21] </div>
+<div class="csl-left-margin">[22] </div>
 <div class="csl-right-inline">J. L. Johnson, <em>Probability and statistics for computer science</em>. Wiley-Interscience, 2003. Available: <a href="https://www.wiley.com/en-us/Probability+and+Statistics+for+Computer+Science-p-9780471326724">https://www.wiley.com/en-us/Probability+and+Statistics+for+Computer+Science-p-9780471326724</a>
 </div>
 </div>
 <div id="ref-wasserman2004all" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[22] </div>
+<div class="csl-left-margin">[23] </div>
 <div class="csl-right-inline">L. Wasserman, <em>All of statistics: A concise course in statistical inference</em>. Springer, 2004. doi: <a href="https://doi.org/10.1007/978-0-387-21736-9">10.1007/978-0-387-21736-9</a>.</div>
 </div>
 <div id="ref-bruce2020practical" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[23] </div>
+<div class="csl-left-margin">[24] </div>
 <div class="csl-right-inline">P. Bruce, A. Bruce, and P. Gedeck, <em>Practical statistics for data scientists: 50+ essential concepts using <span>R</span> and <span>Python</span></em>, 2nd ed. O’Reilly Media, 2020. Available: <a href="https://www.oreilly.com/library/view/practical-statistics-for/9781492072935/">https://www.oreilly.com/library/view/practical-statistics-for/9781492072935/</a>
 </div>
 </div>
 <div id="ref-downey2025think" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[24] </div>
+<div class="csl-left-margin">[25] </div>
 <div class="csl-right-inline">A. B. Downey, <em>Think stats: Exploratory data analysis</em>, 3rd ed. O’Reilly Media, 2025. Available: <a href="https://allendowney.github.io/ThinkStats/">https://allendowney.github.io/ThinkStats/</a>
 </div>
 </div>
 <div id="ref-efron2016computer" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[25] </div>
+<div class="csl-left-margin">[26] </div>
 <div class="csl-right-inline">B. Efron and T. Hastie, <em>Computer age statistical inference: Algorithms, evidence, and data science</em>. Cambridge University Press, 2016. doi: <a href="https://doi.org/10.1017/CBO9781316576533">10.1017/CBO9781316576533</a>.</div>
 </div>
 <div id="ref-bickel2015mathematical" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[26] </div>
+<div class="csl-left-margin">[27] </div>
 <div class="csl-right-inline">P. J. Bickel and K. A. Doksum, <em>Mathematical statistics: Basic ideas and selected topics, volume <span>I</span></em>, 2nd ed. <span>Chapman and Hall/CRC</span>, 2015. doi: <a href="https://doi.org/10.1201/b18312">10.1201/b18312</a>.</div>
 </div>
 <div id="ref-bickel2015mathematicalII" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[27] </div>
+<div class="csl-left-margin">[28] </div>
 <div class="csl-right-inline">P. J. Bickel and K. A. Doksum, <em>Mathematical statistics: Basic ideas and selected topics, volume <span>II</span></em>. <span>Chapman and Hall/CRC</span>, 2015. doi: <a href="https://doi.org/10.1201/b19822">10.1201/b19822</a>.</div>
 </div>
 </div>
@@ -2051,7 +2314,38 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
 
 
 </body></html>

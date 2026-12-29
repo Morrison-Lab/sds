@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 09:22:44 (PST)
+Last modified: 2026-12-28 16:27:40 (PST)
 
 This page introduces the Bayesian approach to statistical inference: it contrasts the frequentist and Bayesian paradigms, states Bayes’ theorem as a rule for updating beliefs about parameters, discusses how to choose a prior, and outlines hierarchical models [\[1, Ch. 12\]](#ref-dobson4e). For a video introduction, see Richard McElreath’s lecture [*Introduction to Bayesian Workflow*](https://www.youtube.com/watch?v=ztbYkBPDOgU) (Statistical Rethinking 2026, Lecture A01).
 
@@ -1645,9 +1645,21 @@ The following resources cover Bayesian inference in more depth.
 
 ### 6.0.2 Western Washington University courses
 
-- [MATH 457, Bayesian Statistics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165979) covers [prior and posterior distributions](bayesian-inference.llms.md#def-posterior), [conjugate priors](bayesian-inference.llms.md#def-conjugate-prior), summarizing the [posterior](bayesian-inference.llms.md#def-posterior) and making [predictions](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value), [hierarchical models](bayesian-inference.llms.md#def-hierarchical-model) and [linear regression models](correlation-regression.llms.md#def-linear-regression), and Monte Carlo methods, including [Gibbs sampling](mcmc.llms.md#def-gibbs-sampler).
+- [MATH 457, Bayesian Statistics](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=165979) covers [prior and posterior distributions](bayesian-inference.llms.md#def-posterior), [conjugate priors](#def-conjugate-prior), summarizing the [posterior](bayesian-inference.llms.md#def-posterior) and making [predictions](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value), [hierarchical models](bayesian-inference.llms.md#def-hierarchical-model) and [linear regression models](correlation-regression.llms.md#def-linear-regression), and Monte Carlo methods, including [Gibbs sampling](mcmc.llms.md#def-gibbs-sampler).
 
-### 6.0.3 Books
+### 6.0.3 Courses with public materials
+
+- [Biostat 202C, *Bayesian Theory*](https://ucla-biostats-202c.github.io/schedule/schedule.html) at UCLA, by Andrew Holbrook, has notes, slides, and code on [conjugate priors](#def-conjugate-prior), variational inference, and [Markov chain Monte Carlo](mcmc.llms.md), including Hamiltonian Monte Carlo.
+- [Biostat 285](https://ucla-biostats-285.github.io/syllabus/syllabus.html) at UCLA, also by Andrew Holbrook, covers recent developments in [Markov chain Monte Carlo](mcmc.llms.md). It also teaches the software Stan and NIMBLE.
+- [Bayesian Data Analysis](https://avehtari.github.io/BDA_course_Aalto/) at Aalto University, by Aki Vehtari, follows Gelman et al. [\[16\]](#ref-gelman2013bda). Its site links to the book as a free download. It has slides, assignments, and code demonstrations in R and Python.
+
+### 6.0.4 Video courses
+
+- [Bayesian Data Analysis](https://www.youtube.com/playlist?list=PLBqnAso5Dy7O0IVoVn2b-WtetXQk5CDk6), by Aki Vehtari: lectures for the Aalto course.
+- [Bayesian statistics: a comprehensive course](https://www.youtube.com/playlist?list=PLFDbGp5YzjqXQ4oE4w9GVWdiokWB9gEpm) has short videos that assume little background. They go from [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) through [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes) to [conjugate priors](#def-conjugate-prior).
+- [Statistical Rethinking](https://www.youtube.com/@rmcelreath/playlists), by Richard McElreath: lectures for his book, listed in the [“Books” section](#sec-bayes-resources-books).
+
+### 6.0.5 Books
 
 - Ross [\[21\]](#ref-rossbayes), a free online textbook
 - Hoff [\[22\]](#ref-hoff2009first), a first course with R code

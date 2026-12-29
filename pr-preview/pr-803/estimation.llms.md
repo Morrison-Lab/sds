@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 09:22:44 (PST)
+Last modified: 2026-12-28 16:27:40 (PST)
 
 # 1 Scientific models
 
@@ -170,23 +170,144 @@ The accuracy of an estimator has no single, agreed formal definition. The usual 
 
 Predictions, fitted values, residuals, prediction errors and the sample mean squared error of predictions have their own page in the lds course notes, [Course overview](https://morrison-lab.github.io/lds/chapters/course-overview.html#sec-predictions). That page also contrasts them with the estimation quantities defined here: [estimation error](#def-estimation-error) and the [population mean squared error of an estimator](#mean-squared-error). Its [remark on estimation and prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#rem-estimation-vs-prediction) states the contrast.
 
+[Noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise), an [estimation error](#def-estimation-error), a [residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual), and a [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) are each a [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation): the difference between a value and a reference value. [Table 1](#tbl-error-terms) compares them for one [observation](exploratory-descriptive.llms.md#def-observation) $i$, with [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y_i$, [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_i$, and [fitted value](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value) $\hat{y}_i$. The fitted value is the [estimate](#def-estimate) of the expected value: $\hat{y}_i= \hat{\mu}_i$. When the outcome has [covariates](model-validation.llms.md#def-covariate), $\mu_i$ is its [expected value given those covariates](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation). The prediction error of a fitted value is [the negative of its residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#thm-prediction-error-residual).
+
+> **NOTE:**
+>
+> | Name | Value | Reference | Definition | Can we compute it? |
+> |:---|:---|:---|:---|:---|
+> | [Noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) | [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y_i$ | its [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_i$ | $\varepsilon_i= y_i- \mu_i$ | No: $\mu_i$ is unknown |
+> | [Estimation error](#def-estimation-error) | [estimated](#def-estimate) mean $\hat{\mu}_i$ | expected value $\mu_i$ | ${\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}} = \hat{\mu}_i- \mu_i$ | No: $\mu_i$ is unknown |
+> | [Residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) | outcome $y_i$ | [fitted value](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value) $\hat{y}_i$ | $\hat{\varepsilon}_i= y_i- \hat{y}_i$ | Yes |
+> | [Prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) | [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) $\hat{y}_i$ | outcome $y_i$ | ${{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}} = \hat{y}_i- y_i$ | Yes, once the outcome is observed |
+>
+> Table 1: Four [deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) that involve an outcome, its expected value, or its fitted value
+
+> **NOTE:**
+>
+> **Exercise 1 (The residual in terms of the noise)** The [fitted value](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value) of [observation](exploratory-descriptive.llms.md#def-observation) $i$ is its [estimated](#def-estimate) mean: $\hat{y}_i= \hat{\mu}_i$.
+>
+> Express the [residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) $\hat{\varepsilon}_i$ in terms of the [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) $\varepsilon_i$ and the [estimation error](#def-estimation-error) ${\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}$.
+
+> **NOTE:**
+>
+> *Solution 1*. Solving the definitions of the [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) and of the [estimation error](#def-estimation-error) for their first terms gives $y_i= \mu_i+ \varepsilon_i$ and $\hat{\mu}_i= \mu_i+ {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}$. Substitute both into the [residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) $\hat{\varepsilon}_i= y_i- \hat{y}_i$:
+>
+> $$\begin{aligned}
+> \hat{\varepsilon}_i
+> &= y_i- \hat{y}_i
+> && \text{(definition of the residual)}
+> \\
+> &= y_i- \hat{\mu}_i
+> && \text{(} \hat{y}_i= \hat{\mu}_i\text{)}
+> \\
+> &= \mathopen{}\left(\mu_i+ \varepsilon_i\right)\mathclose{} - \mathopen{}\left(\mu_i+ {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}\right)\mathclose{}
+> && \text{(substitute both)}
+> \\
+> &= \mu_i+ \varepsilon_i- \mu_i- {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}
+> && \text{(distribute the minus sign)}
+> \\
+> &= \mu_i- \mu_i+ \varepsilon_i- {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}
+> && \text{(reorder)}
+> \\
+> &= \mathopen{}\left(\mu_i- \mu_i\right)\mathclose{} + \varepsilon_i- {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}
+> && \text{(group)}
+> \\
+> &= 0 + \varepsilon_i- {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}
+> && \text{(subtract)}
+> \\
+> &= \varepsilon_i- {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}
+> && \text{(add } 0 \text{)}
+> \end{aligned}
+> \tag{1}$$
+
+> **NOTE:**
+>
+> **Theorem 1 (A residual is the noise minus the estimation error of the estimated mean)** Let [observation](exploratory-descriptive.llms.md#def-observation) $i$ have [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y_i$ with [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_i$ (given its [covariates](model-validation.llms.md#def-covariate), if it has any), and let the [fitted value](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value) $\hat{y}_i$ be an [estimate](#def-estimate) $\hat{\mu}_i$ of $\mu_i$. Then the [residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) $\hat{\varepsilon}_i$ equals the [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) $\varepsilon_i$ minus the [estimation error](#def-estimation-error) ${\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}$ of $\hat{\mu}_i$:
+>
+> $$\hat{\varepsilon}_i= \varepsilon_i- {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}} \tag{2}$$
+
+> **NOTE:**
+>
+> *Proof*. By [Solution 1](#sol-residual-noise).
+
+> **NOTE:**
+>
+> **Example 7 (Residuals and noise of three heights)** Three students from the school in [Example 6](#exm-estimation-error), whose [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) height is $\mu= 172$ cm, are $170$, $176$, and $179$ cm tall. The [fitted value](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value) of each height is the [sample mean](exploratory-descriptive.llms.md#def-sample-mean) of the three heights, $175$ cm, which is also the [estimated](#def-estimate) mean $\hat{\mu}$. The [estimation error](#def-estimation-error) of $\hat{\mu}$ is $175 - 172 = 3$ cm.
+>
+> > **NOTE:**
+> >
+> > | Height | [Noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) | [Residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) | Noise minus [estimation error](#def-estimation-error) |
+> > |---:|---:|---:|---:|
+> > | $170$ | $170 - 172 = -2$ | $170 - 175 = -5$ | $-2 - 3 = -5$ |
+> > | $176$ | $176 - 172 = 4$ | $176 - 175 = 1$ | $4 - 3 = 1$ |
+> > | $179$ | $179 - 172 = 7$ | $179 - 175 = 4$ | $7 - 3 = 4$ |
+> >
+> > Table 2: The [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) and [residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) of each height, in centimeters
+>
+> For each height in [Table 2](#tbl-residual-noise), the [residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) equals the [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) minus the estimation error, as [Theorem 1](#thm-residual-noise) says. The residuals add up to $0$, but the noise terms add up to $9$. [Figure 1](#fig-residual-noise) draws both sets of [deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > heights <- tibble::tribble(
+> >   ~student, ~height,
+> >   "A", 170,
+> >   "B", 176,
+> >   "C", 179
+> > )
+> > references <- tibble::tribble(
+> >   ~deviation, ~reference,
+> >   "Noise: from the population mean", 172,
+> >   "Residual: from the sample mean", 175
+> > )
+> > height_deviations <- heights |>
+> >   dplyr::cross_join(references) |>
+> >   labelled::set_variable_labels(
+> >     student = "Student",
+> >     height = "Height (cm)"
+> >   )
+> >
+> > height_deviations |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = height, y = student) +
+> >   ggplot2::geom_vline(ggplot2::aes(xintercept = reference)) +
+> >   ggplot2::geom_segment(
+> >     ggplot2::aes(xend = reference, yend = student),
+> >     color = "firebrick",
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_point(size = 3) +
+> >   ggplot2::facet_wrap(ggplot2::vars(deviation))
+> > ```
+> >
+> > [![Two panels show the heights of three students, 170, 176 and 179 cm, as points. In the left panel, segments run from a vertical line at the population mean, 172, to the points. In the right panel, segments run from a vertical line at the sample mean, 175, to the same points.](estimation_files/figure-html/residual-noise-1.png)](estimation_files/figure-html/residual-noise-1.png "Figure 1: The noise (left) and residuals (right) of three heights are the dashed segments.  Each segment starts at the reference value, the solid vertical line.")
+> >
+> > Figure 1: The [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) (left) and [residuals](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) (right) of three heights are the dashed segments. Each segment starts at the reference value, the solid vertical line.
+
+> **NOTE:**
+>
+> *Remark 1* (“Error” alone is ambiguous). Many texts call the [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) the “error”, the “statistical error”, or the “disturbance” [\[12\]](#ref-wikipedia_errors_and_residuals). These notes use the full names, such as [estimation error](#def-estimation-error) or [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error).
+
 ## 3.4 Bias
 
 > **NOTE:**
 >
 > **Definition 7 (Bias)** The **bias** of an estimator $\hat{\theta}$ for an estimand $\theta$ is the expected value of the [estimation error](#def-estimation-error):
 >
-> $${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right]\mathclose{}} \tag{1}$$
+> $${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right]\mathclose{}} \tag{3}$$
 >
-> Source: Wikipedia contributors [\[12\]](#ref-wikipedia_bias_of_an_estimator).
+> Source: Wikipedia contributors [\[13\]](#ref-wikipedia_bias_of_an_estimator).
 
 > **NOTE:**
 >
-> **Exercise 1 (Bias in terms of the expectation)** Derive an expression for the [bias](#def-bias) ${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$ of an [estimator](#def-estimator) $\hat{\theta}$ in terms of its expected value ${\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}$ and the estimand $\theta$.
+> **Exercise 2 (Bias in terms of the expectation)** Derive an expression for the [bias](#def-bias) ${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$ of an [estimator](#def-estimator) $\hat{\theta}$ in terms of its expected value ${\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}$ and the estimand $\theta$.
 
 > **NOTE:**
 >
-> *Solution 1*. $$\begin{aligned}
+> *Solution 2*. $$\begin{aligned}
 > {\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
 > &\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right]\mathclose{}}
 > && \text{(definition of bias)}\\
@@ -200,15 +321,15 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 
 > **NOTE:**
 >
-> **Theorem 1 (Bias equals expectation minus truth)** $${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}} - \theta$$
+> **Theorem 2 (Bias equals expectation minus truth)** $${\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}} - \theta$$
 
 > **NOTE:**
 >
-> *Proof*. This is the solution to [Exercise 1](#exr-bias-exprs).
+> *Proof*. This is the solution to [Exercise 2](#exr-bias-exprs).
 
 > **NOTE:**
 >
-> **Example 7 (Bias of two estimators of a population mean)** Let $X_1, \ldots, X_n$ each have expectation ${\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}} = \mu$, as in [Example 4](#exm-estimator). By [Theorem 1](#thm-bias-exprs), the bias of the sample mean $\bar X$ is:
+> **Example 8 (Bias of two estimators of a population mean)** Let $X_1, \ldots, X_n$ each have expectation ${\mathbb{E}\mathopen{}\left[X_i\right]\mathclose{}} = \mu$, as in [Example 4](#exm-estimator). By [Theorem 2](#thm-bias-exprs), the bias of the sample mean $\bar X$ is:
 >
 > $$\begin{aligned}
 > {\operatorname{Bias}\mathopen{}\left(\bar X\right)\mathclose{}}
@@ -252,15 +373,15 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 >
 > $${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}$$
 >
-> Source: Wikipedia contributors [\[13\]](#ref-wikipedia_mean_squared_error).
+> Source: Wikipedia contributors [\[14\]](#ref-wikipedia_mean_squared_error).
 
 > **NOTE:**
 >
-> **Exercise 2 (Expanding the squared bias)** Using [Theorem 1](#thm-bias-exprs), expand the squared [bias](#def-bias) ${\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}$ in terms of ${\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}$ and the estimand $\theta$.
+> **Exercise 3 (Expanding the squared bias)** Using [Theorem 2](#thm-bias-exprs), expand the squared [bias](#def-bias) ${\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}$ in terms of ${\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}$ and the estimand $\theta$.
 
 > **NOTE:**
 >
-> *Solution 2*. $$\begin{aligned}
+> *Solution 3*. $$\begin{aligned}
 > {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}
 > &= {\mathopen{}\left({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}} - \theta\right)\mathclose{}}^{2}
 > && \text{(bias equals expectation minus truth)}\\
@@ -270,25 +391,25 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 
 > **NOTE:**
 >
-> **Theorem 2 (Expanded squared bias)** For any one-dimensional estimator $\hat{\theta}$ of an estimand $\theta$, the squared [bias](#def-bias) is:
+> **Theorem 3 (Expanded squared bias)** For any one-dimensional estimator $\hat{\theta}$ of an estimand $\theta$, the squared [bias](#def-bias) is:
 >
 > $${\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} = {\mathopen{}\left({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\right)\mathclose{}}^{2} - 2{\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\theta+ \theta^2$$
 
 > **NOTE:**
 >
-> *Proof*. This is the solution to [Exercise 2](#exr-sq-bias-expand), worked in [Solution 2](#sol-sq-bias-expand).
+> *Proof*. This is the solution to [Exercise 3](#exr-sq-bias-expand), worked in [Solution 3](#sol-sq-bias-expand).
 
 > **NOTE:**
 >
-> **Exercise 3 (Squared bias plus variance)** Using [Exercise 2](#exr-sq-bias-expand), write ${\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$ in terms of ${\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}}$, ${\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}$, and the estimand $\theta$.
+> **Exercise 4 (Squared bias plus variance)** Using [Exercise 3](#exr-sq-bias-expand), write ${\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$ in terms of ${\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}}$, ${\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}$, and the estimand $\theta$.
 
 > **NOTE:**
 >
-> *Solution 3*. The variance is ([simplified expression for variance](https://morrison-lab.github.io/pds/variance-covariance.html#thm-variance)):
+> *Solution 4*. The variance is ([simplified expression for variance](https://morrison-lab.github.io/pds/variance-covariance.html#thm-variance)):
 >
-> $${\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\right)\mathclose{}}^{2} \tag{2}$$
+> $${\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\right)\mathclose{}}^{2} \tag{4}$$
 >
-> Let the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [estimator](#def-estimator) $\hat{\theta}$ be $\mu_{\hat{\theta}} = {\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}$. Then the variance of $\hat{\theta}$ is ${\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - {\mathopen{}\left(\mu_{\hat{\theta}}\right)\mathclose{}}^{2}$, and the squared [bias](#def-bias) of $\hat{\theta}$ for the [estimand](#def-estimand) $\theta$ from [Exercise 2](#exr-sq-bias-expand) is ${\mathopen{}\left(\mu_{\hat{\theta}}\right)\mathclose{}}^{2} - 2\mu_{\hat{\theta}}\theta+ \theta^2$. Add them and simplify:
+> Let the [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [estimator](#def-estimator) $\hat{\theta}$ be $\mu_{\hat{\theta}} = {\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}$. Then the variance of $\hat{\theta}$ is ${\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - {\mathopen{}\left(\mu_{\hat{\theta}}\right)\mathclose{}}^{2}$, and the squared [bias](#def-bias) of $\hat{\theta}$ for the [estimand](#def-estimand) $\theta$ from [Exercise 3](#exr-sq-bias-expand) is ${\mathopen{}\left(\mu_{\hat{\theta}}\right)\mathclose{}}^{2} - 2\mu_{\hat{\theta}}\theta+ \theta^2$. Add them and simplify:
 >
 > $$\begin{aligned}
 > {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
@@ -305,25 +426,25 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 > &= {\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - 2\mu_{\hat{\theta}}\theta+ \theta^2
 > && \text{($a + 0 = a$)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{5}$$
 
 > **NOTE:**
 >
-> **Theorem 3 (Expanded squared bias plus variance)** For any one-dimensional estimator $\hat{\theta}$ of an estimand $\theta$, the squared bias plus the variance is:
+> **Theorem 4 (Expanded squared bias plus variance)** For any one-dimensional estimator $\hat{\theta}$ of an estimand $\theta$, the squared bias plus the variance is:
 >
 > $${\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - 2{\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\theta+ \theta^2$$
 
 > **NOTE:**
 >
-> *Proof*. This is the solution to [Exercise 3](#exr-bias-sq-plus-var), worked in [Solution 3](#sol-bias-sq-plus-var). It adds the variance to the squared bias of [Theorem 2](#thm-sq-bias-expand).
+> *Proof*. This is the solution to [Exercise 4](#exr-bias-sq-plus-var), worked in [Solution 4](#sol-bias-sq-plus-var). It adds the variance to the squared bias of [Theorem 3](#thm-sq-bias-expand).
 
 > **NOTE:**
 >
-> **Exercise 4 (Expanding the population mean squared error)** Derive an expression for the [pMSE](#def-mse) ${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$ in terms of ${\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}}$, ${\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}$, and the estimand $\theta$.
+> **Exercise 5 (Expanding the population mean squared error)** Derive an expression for the [pMSE](#def-mse) ${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$ in terms of ${\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}}$, ${\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}$, and the estimand $\theta$.
 
 > **NOTE:**
 >
-> *Solution 4*. $$\begin{aligned}
+> *Solution 5*. $$\begin{aligned}
 > {\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
 > &\stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[{\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
 > && \text{(definition of MSE)}\\
@@ -341,19 +462,19 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 
 > **NOTE:**
 >
-> **Theorem 4 (Expanded population mean squared error)** For any one-dimensional estimator $\hat{\theta}$ of an estimand $\theta$, the [pMSE](#def-mse) is:
+> **Theorem 5 (Expanded population mean squared error)** For any one-dimensional estimator $\hat{\theta}$ of an estimand $\theta$, the [pMSE](#def-mse) is:
 >
 > $${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - 2{\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\theta+ \theta^2$$
 
 > **NOTE:**
 >
-> *Proof*. This is the solution to [Exercise 4](#exr-mse-expand), worked in [Solution 4](#sol-mse-expand).
+> *Proof*. This is the solution to [Exercise 5](#exr-mse-expand), worked in [Solution 5](#sol-mse-expand).
 
 > **NOTE:**
 >
-> **Theorem 5 (Population mean squared error equals bias squared plus variance)** For any one-dimensional estimator $\hat{\theta}$:
+> **Theorem 6 (Population mean squared error equals bias squared plus variance)** For any one-dimensional estimator $\hat{\theta}$:
 >
-> $${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \tag{4}$$
+> $${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \tag{6}$$
 
 > **NOTE:**
 >
@@ -375,22 +496,22 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 >
 > Unlike the [expansion route](#thm-mse-expand), this proof never expands the square.
 >
-> Source: Wikipedia contributors [\[13\]](#ref-wikipedia_mean_squared_error).
+> Source: Wikipedia contributors [\[14\]](#ref-wikipedia_mean_squared_error).
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 4](#thm-mse-expand) and [Theorem 3](#thm-bias-sq-plus-var), ${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$ and ${\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$ both equal ${\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - 2{\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\theta+ \theta^2$, so they are equal to each other.
+> *Proof*. By [Theorem 5](#thm-mse-expand) and [Theorem 4](#thm-bias-sq-plus-var), ${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$ and ${\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$ both equal ${\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - 2{\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}\theta+ \theta^2$, so they are equal to each other.
 
 > **NOTE:**
 >
-> *Remark 1* (Estimation versus prediction). The squared-error split has two forms, and they differ in what the estimate is compared with.
+> *Remark 2* (Estimation versus prediction). The squared-error split has two forms, and they differ in what the estimate is compared with.
 >
-> - **Estimation.** [Theorem 5](#thm-mse-bias-variance) compares an estimator $\hat{\theta}$ with a fixed parameter $\theta$. The target is a constant, so the expected squared error is squared bias plus variance, with no other term.
+> - **Estimation.** [Theorem 6](#thm-mse-bias-variance) compares an estimator $\hat{\theta}$ with a fixed parameter $\theta$. The target is a constant, so the expected squared error is squared bias plus variance, with no other term.
 > - **Prediction.** The target is a new outcome, which is itself random. The model validation notes prove that [expected squared prediction error](model-validation.llms.md#thm-epe-decomposition) equals squared bias plus variance plus the noise variance, the [residual variance](model-validation.llms.md#def-irreducible-error) of that outcome. No choice of prediction using the same [covariates](model-validation.llms.md#def-covariate) can remove the extra term.
 
 > **NOTE:**
 >
-> **Example 8 (Population mean squared error of two estimators of a population mean)** Continuing [Example 7](#exm-bias-sample-mean), suppose also that $X_1, \ldots, X_n$ are mutually independent, each with variance ${\operatorname{Var}\mathopen{}\left(X_i\right)\mathclose{}} = \sigma^2$. Both $\bar X$ and $X_1$ have zero bias, so by [Theorem 5](#thm-mse-bias-variance) each estimator’s pMSE equals its variance.
+> **Example 9 (Population mean squared error of two estimators of a population mean)** Continuing [Example 8](#exm-bias-sample-mean), suppose also that $X_1, \ldots, X_n$ are mutually independent, each with variance ${\operatorname{Var}\mathopen{}\left(X_i\right)\mathclose{}} = \sigma^2$. Both $\bar X$ and $X_1$ have zero bias, so by [Theorem 6](#thm-mse-bias-variance) each estimator’s pMSE equals its variance.
 >
 > For $X_1$,
 >
@@ -439,15 +560,15 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 >
 > $${\operatorname{pRMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}\sqrt{{\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}}$$
 >
-> Source: Wikipedia contributors [\[14\]](#ref-wikipedia_root_mean_square_deviation).
+> Source: Wikipedia contributors [\[15\]](#ref-wikipedia_root_mean_square_deviation).
 
 > **NOTE:**
 >
-> **Example 9 (Population root mean squared error of the sample mean)** In [Example 8](#exm-mse-sample-mean), the pRMSE of $\bar X$ is $\sigma/\sqrt{n}$.
+> **Example 10 (Population root mean squared error of the sample mean)** In [Example 9](#exm-mse-sample-mean), the pRMSE of $\bar X$ is $\sigma/\sqrt{n}$.
 
 > **NOTE:**
 >
-> *Remark 2* (Units of the population root mean squared error). The pRMSE has the same units as the estimand.
+> *Remark 3* (Units of the population root mean squared error). The pRMSE has the same units as the estimand.
 
 > **NOTE:**
 >
@@ -469,11 +590,11 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 
 > **NOTE:**
 >
-> **Example 10 (The sample mean is unbiased)** By [Example 7](#exm-bias-sample-mean), ${\operatorname{Bias}\mathopen{}\left(\bar X\right)\mathclose{}} = 0$ and ${\operatorname{Bias}\mathopen{}\left(X_1\right)\mathclose{}} = 0$, so both the sample mean $\bar X$ and the single-observation estimator $X_1$ are [unbiased](#def-unbiased) estimators of $\mu$.
+> **Example 11 (The sample mean is unbiased)** By [Example 8](#exm-bias-sample-mean), ${\operatorname{Bias}\mathopen{}\left(\bar X\right)\mathclose{}} = 0$ and ${\operatorname{Bias}\mathopen{}\left(X_1\right)\mathclose{}} = 0$, so both the sample mean $\bar X$ and the single-observation estimator $X_1$ are [unbiased](#def-unbiased) estimators of $\mu$.
 
 > **NOTE:**
 >
-> **Example 11 (A biased estimator of the variance)** Let $X_1, \ldots, X_n$ be mutually independent, each with expectation $\mu$ and variance $\sigma^2$, and let $n \ge 2$. Consider two estimators of $\sigma^2$:
+> **Example 12 (A biased estimator of the variance)** Let $X_1, \ldots, X_n$ be mutually independent, each with expectation $\mu$ and variance $\sigma^2$, and let $n \ge 2$. Consider two estimators of $\sigma^2$:
 >
 > - the [sample variance](exploratory-descriptive.llms.md#def-sample-variance) $S^2 \stackrel{\text{def}}{=}\frac{1}{n-1} \sum_{i=1}^n(X_i- \bar X)^2$;
 > - the divide-by-$n$ estimator $\hat{\sigma}^2\stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^n(X_i- \bar X)^2$.
@@ -492,7 +613,7 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 >   &= \sigma^2/n + \mu^2
 > \end{aligned}$$
 >
-> (by [Example 8](#exm-mse-sample-mean) and [Example 7](#exm-bias-sample-mean)):
+> (by [Example 9](#exm-mse-sample-mean) and [Example 8](#exm-bias-sample-mean)):
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\sum_{i=1}^n(X_i- \bar X)^2\right]\mathclose{}}
@@ -543,7 +664,7 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 >   &= \sigma^2,
 > \end{aligned}$$
 >
-> and by [Theorem 1](#thm-bias-exprs), ${\operatorname{Bias}\mathopen{}\left(S^2\right)\mathclose{}} = 0$: the sample variance is [unbiased](#def-unbiased).
+> and by [Theorem 2](#thm-bias-exprs), ${\operatorname{Bias}\mathopen{}\left(S^2\right)\mathclose{}} = 0$: the sample variance is [unbiased](#def-unbiased).
 >
 > For the divide-by-$n$ estimator, ${\mathbb{E}\mathopen{}\left[\hat{\sigma}^2\right]\mathclose{}} = \frac{1}{n}(n-1)\sigma^2$, so:
 >
@@ -567,11 +688,11 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 
 > **NOTE:**
 >
-> **Exercise 5 (Expected value of an unbiased estimator)** Using [Theorem 1](#thm-bias-exprs), find ${\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}$ for an [unbiased](#def-unbiased) estimator $\hat{\theta}$ of $\theta$.
+> **Exercise 6 (Expected value of an unbiased estimator)** Using [Theorem 2](#thm-bias-exprs), find ${\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}}$ for an [unbiased](#def-unbiased) estimator $\hat{\theta}$ of $\theta$.
 
 > **NOTE:**
 >
-> *Solution 5*. $$\begin{aligned}
+> *Solution 6*. $$\begin{aligned}
 > 0 &= {\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
 > && \text{(definition of unbiased)}\\
 > &= {\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}} - \theta
@@ -582,11 +703,11 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 
 > **NOTE:**
 >
-> **Exercise 6 (Population mean squared error of an unbiased estimator)** Using [Theorem 5](#thm-mse-bias-variance), write the [pMSE](#def-mse) of an [unbiased](#def-unbiased) estimator $\hat{\theta}$ in terms of its variance.
+> **Exercise 7 (Population mean squared error of an unbiased estimator)** Using [Theorem 6](#thm-mse-bias-variance), write the [pMSE](#def-mse) of an [unbiased](#def-unbiased) estimator $\hat{\theta}$ in terms of its variance.
 
 > **NOTE:**
 >
-> *Solution 6*. $$\begin{aligned}
+> *Solution 7*. $$\begin{aligned}
 > {\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
 > &= {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
 > && \text{(MSE equals bias squared plus variance)}\\
@@ -598,19 +719,19 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 
 > **NOTE:**
 >
-> **Theorem 6 (Properties of unbiased estimators)** If $\hat{\theta}$ is an [unbiased](#def-unbiased) estimator of $\theta$, then:
+> **Theorem 7 (Properties of unbiased estimators)** If $\hat{\theta}$ is an [unbiased](#def-unbiased) estimator of $\theta$, then:
 >
-> $${\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}} = \theta \tag{5}$$
+> $${\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}} = \theta \tag{7}$$
 >
-> $${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \tag{6}$$
+> $${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \tag{8}$$
 
 > **NOTE:**
 >
-> *Proof*. [Equation 5](#eq-unbiased-exp) is the solution to [Exercise 5](#exr-unbiased-exp), and [Equation 6](#eq-unbiased-mse) is the solution to [Exercise 6](#exr-unbiased-mse).
+> *Proof*. [Equation 7](#eq-unbiased-exp) is the solution to [Exercise 6](#exr-unbiased-exp), and [Equation 8](#eq-unbiased-mse) is the solution to [Exercise 7](#exr-unbiased-mse).
 
 > **NOTE:**
 >
-> 5MinuteAI covers the [properties of estimators](https://www.youtube.com/watch?v=sUFpzYNDn3Q), including bias, following the University of Washington’s CSE 312 [\[15\]](#ref-fiveminuteai_probstat).
+> 5MinuteAI covers the [properties of estimators](https://www.youtube.com/watch?v=sUFpzYNDn3Q), including bias, following the University of Washington’s CSE 312 [\[16\]](#ref-fiveminuteai_probstat).
 
 ## 3.7 Population mean absolute error
 
@@ -620,11 +741,11 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 >
 > $${\operatorname{MAE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[\mathopen{}\left|{\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right|\mathclose{}\right]\mathclose{}}$$
 >
-> Source: Wikipedia contributors [\[16\]](#ref-wikipedia_mean_absolute_error).
+> Source: Wikipedia contributors [\[17\]](#ref-wikipedia_mean_absolute_error).
 
 > **NOTE:**
 >
-> **Example 12 (Population mean absolute error of a Gaussian estimator)** Suppose an estimator $\hat{\theta}$ has a Gaussian distribution with mean $\theta$ and standard deviation $\tau$, so that its estimation error ${\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = \hat{\theta}- \theta$ has the same distribution as $\tau Z$, where $Z$ has a standard Gaussian distribution with density $\phi(z) = (2\pi)^{-1/2} e^{-z^2/2}$. Then:
+> **Example 13 (Population mean absolute error of a Gaussian estimator)** Suppose an estimator $\hat{\theta}$ has a Gaussian distribution with mean $\theta$ and standard deviation $\tau$, so that its estimation error ${\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = \hat{\theta}- \theta$ has the same distribution as $\tau Z$, where $Z$ has a standard Gaussian distribution with density $\phi(z) = (2\pi)^{-1/2} e^{-z^2/2}$. Then:
 >
 > $$\begin{aligned}
 > {\operatorname{MAE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
@@ -664,7 +785,7 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 > && \text{(cancel the common factor 2 in $4/(2\pi)$)}
 > \end{aligned}$$
 >
-> So for an [unbiased](#def-unbiased) Gaussian estimator, the pMAE is about $0.80$ times the standard deviation $\tau$, while the [pRMSE](#def-rmse) is $\tau$ itself ([Theorem 6](#thm-unbiased-props)).
+> So for an [unbiased](#def-unbiased) Gaussian estimator, the pMAE is about $0.80$ times the standard deviation $\tau$, while the [pRMSE](#def-rmse) is $\tau$ itself ([Theorem 7](#thm-unbiased-props)).
 
 ## 3.8 Standard error
 
@@ -674,11 +795,11 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 >
 > $${\operatorname{SE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}{\operatorname{SD}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$$
 >
-> Source: Wikipedia contributors [\[17\]](#ref-wikipedia_standard_error).
+> Source: Wikipedia contributors [\[18\]](#ref-wikipedia_standard_error).
 
 > **NOTE:**
 >
-> **Example 13 (Standard error of the sample mean)** In [Example 8](#exm-mse-sample-mean), ${\operatorname{Var}\mathopen{}\left(\bar X\right)\mathclose{}} = \sigma^2/ n$, so
+> **Example 14 (Standard error of the sample mean)** In [Example 9](#exm-mse-sample-mean), ${\operatorname{Var}\mathopen{}\left(\bar X\right)\mathclose{}} = \sigma^2/ n$, so
 >
 > $$\begin{aligned}
 >   {\operatorname{SE}\mathopen{}\left(\bar X\right)\mathclose{}} &= \sqrt{\sigma^2 / n} \\
@@ -689,11 +810,11 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 
 > **NOTE:**
 >
-> **Exercise 7 (Spread of the estimation error)** Find the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the [estimation error](#def-estimation-error) ${\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$ in terms of the [standard error](#def-SE) of $\hat{\theta}$.
+> **Exercise 8 (Spread of the estimation error)** Find the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of the [estimation error](#def-estimation-error) ${\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$ in terms of the [standard error](#def-SE) of $\hat{\theta}$.
 
 > **NOTE:**
 >
-> *Solution 7*. $$\begin{aligned}
+> *Solution 8*. $$\begin{aligned}
 > {\operatorname{Var}\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}
 > &= {\operatorname{Var}\mathopen{}\left(\hat{\theta}- \theta\right)\mathclose{}}
 > && \text{(definition of estimation error)}\\
@@ -710,23 +831,23 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 
 > **NOTE:**
 >
-> **Theorem 7 (Standard error is the spread of the estimation error)** $${\operatorname{SE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\operatorname{SD}\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}$$
+> **Theorem 8 (Standard error is the spread of the estimation error)** $${\operatorname{SE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\operatorname{SD}\mathopen{}\left({\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}$$
 
 > **NOTE:**
 >
-> *Proof*. This is the solution to [Exercise 7](#exr-se-error-sd).
+> *Proof*. This is the solution to [Exercise 8](#exr-se-error-sd).
 
 > **NOTE:**
 >
-> *Remark 3* (The name “standard error”). “Standard error” is a confusing name in two ways. It is defined through the estimator’s own spread, not through the [estimation error](#def-estimation-error) (although [Theorem 7](#thm-se-error-sd) shows that the two spreads are equal). It is also a synonym for the standard deviation of an estimator, so it can look redundant. The name persists because standard errors are the building blocks of p-values and confidence intervals, so they come up often enough to deserve their own name.
+> *Remark 4* (The name “standard error”). “Standard error” is a confusing name in two ways. It is defined through the estimator’s own spread, not through the [estimation error](#def-estimation-error) (although [Theorem 8](#thm-se-error-sd) shows that the two spreads are equal). It is also a synonym for the standard deviation of an estimator, so it can look redundant. The name persists because standard errors are the building blocks of p-values and confidence intervals, so they come up often enough to deserve their own name.
 
 > **NOTE:**
 >
-> **Exercise 8 (Squared standard error from pMSE and bias)** Using [Theorem 5](#thm-mse-bias-variance), write the squared [standard error](#def-SE) ${\mathopen{}\left({\operatorname{SE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}$ in terms of the [pMSE](#def-mse) and the [bias](#def-bias) of $\hat{\theta}$.
+> **Exercise 9 (Squared standard error from pMSE and bias)** Using [Theorem 6](#thm-mse-bias-variance), write the squared [standard error](#def-SE) ${\mathopen{}\left({\operatorname{SE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}$ in terms of the [pMSE](#def-mse) and the [bias](#def-bias) of $\hat{\theta}$.
 
 > **NOTE:**
 >
-> *Solution 8*. $$\begin{aligned}
+> *Solution 9*. $$\begin{aligned}
 > {\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} &= {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2} + {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
 > && \text{(MSE equals bias squared plus variance)}\\
 > {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} &= {\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} - {\mathopen{}\left({\operatorname{Bias}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}\right)\mathclose{}}^{2}
@@ -745,15 +866,15 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 
 > **NOTE:**
 >
-> *Proof*. This is the solution to [Exercise 8](#exr-var-mse-bias).
+> *Proof*. This is the solution to [Exercise 9](#exr-var-mse-bias).
 
 > **NOTE:**
 >
-> **Exercise 9 (Standard error of an unbiased estimator)** Using [Equation 6](#eq-unbiased-mse), write the [standard error](#def-SE) of an [unbiased](#def-unbiased) estimator $\hat{\theta}$ in terms of its [pMSE](#def-mse).
+> **Exercise 10 (Standard error of an unbiased estimator)** Using [Equation 8](#eq-unbiased-mse), write the [standard error](#def-SE) of an [unbiased](#def-unbiased) estimator $\hat{\theta}$ in terms of its [pMSE](#def-mse).
 
 > **NOTE:**
 >
-> *Solution 9*. By [Equation 6](#eq-unbiased-mse), ${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$. Taking square roots of both sides,
+> *Solution 10*. By [Equation 8](#eq-unbiased-mse), ${\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}$. Taking square roots of both sides,
 >
 > $$\begin{aligned}
 >   \sqrt{{\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}} &= {\operatorname{SD}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \\
@@ -768,27 +889,27 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 
 > **NOTE:**
 >
-> *Proof*. This is the solution to [Exercise 9](#exr-se-rmse-unbiased).
+> *Proof*. This is the solution to [Exercise 10](#exr-se-rmse-unbiased).
 
 # 4 Further reading
 
 > **TIP:**
 >
-> Evans and Rosenthal’s free textbook [\[18\]](#ref-evans2010probability) covers [statistical inference](inference.llms.md#def-inference) in Chapter 5 and [likelihood](intro-MLEs.llms.md#def-lik) inference in Chapter 6.
+> Evans and Rosenthal’s free textbook [\[19\]](#ref-evans2010probability) covers [statistical inference](inference.llms.md#def-inference) in Chapter 5 and [likelihood](intro-MLEs.llms.md#def-lik) inference in Chapter 6.
 
 Texts for computer scientists and data scientists:
 
-- Baron [\[19\]](#ref-baron2019probability), with Monte Carlo methods in R and Python;
-- Forsyth [\[20\]](#ref-forsyth2018probability), with data representation, exploratory plots, and machine learning tools;
-- Johnson [\[21\]](#ref-johnson2003probability), with simulation and decision theory;
-- Wasserman [\[22\]](#ref-wasserman2004all), a concise course in [statistical inference](inference.llms.md#def-inference);
-- Bruce et al. [\[23\]](#ref-bruce2020practical), a practical survey of exploratory analysis, sampling, experiments, regression, and [classification](classification.llms.md#def-classification);
-- Downey [\[24\]](#ref-downey2025think), a free online text with Python simulation;
-- Efron and Hastie [\[25\]](#ref-efron2016computer), a survey of modern computer-age methods, from the bootstrap to large-scale testing.
+- Baron [\[20\]](#ref-baron2019probability), with Monte Carlo methods in R and Python;
+- Forsyth [\[21\]](#ref-forsyth2018probability), with data representation, exploratory plots, and machine learning tools;
+- Johnson [\[22\]](#ref-johnson2003probability), with simulation and decision theory;
+- Wasserman [\[23\]](#ref-wasserman2004all), a concise course in [statistical inference](inference.llms.md#def-inference);
+- Bruce et al. [\[24\]](#ref-bruce2020practical), a practical survey of exploratory analysis, sampling, experiments, regression, and [classification](classification.llms.md#def-classification);
+- Downey [\[25\]](#ref-downey2025think), a free online text with Python simulation;
+- Efron and Hastie [\[26\]](#ref-efron2016computer), a survey of modern computer-age methods, from the bootstrap to large-scale testing.
 
 Graduate texts on the mathematical theory of [estimation](#def-estimator) and testing:
 
-- Bickel and Doksum [\[26\]](#ref-bickel2015mathematical) and Bickel and Doksum [\[27\]](#ref-bickel2015mathematicalII), the two volumes of one text;
+- Bickel and Doksum [\[27\]](#ref-bickel2015mathematical) and Bickel and Doksum [\[28\]](#ref-bickel2015mathematicalII), the two volumes of one text;
 - 1.  
 
 # Definitions on this page
@@ -855,65 +976,69 @@ J. A. Rice, *Mathematical statistics and data analysis*, 3rd ed. Belmont, CA: Ce
 
 \[12\]
 
-Wikipedia contributors, “Bias of an estimator — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bias_of_an_estimator>
+Wikipedia contributors, “Errors and residuals — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Errors_and_residuals>
 
 \[13\]
 
-Wikipedia contributors, “Mean squared error — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Mean_squared_error>
+Wikipedia contributors, “Bias of an estimator — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Bias_of_an_estimator>
 
 \[14\]
 
-Wikipedia contributors, “Root mean square deviation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Root_mean_square_deviation>
+Wikipedia contributors, “Mean squared error — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Mean_squared_error>
 
 \[15\]
 
-5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
+Wikipedia contributors, “Root mean square deviation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Root_mean_square_deviation>
 
 \[16\]
 
-Wikipedia contributors, “Mean absolute error — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Mean_absolute_error>
+5MinuteAI, “Probability & statistics.” Video playlist on YouTube. Accessed: Oct. 12, 2026. \[Online\]. Available: <https://www.youtube.com/playlist?list=PLeB45KifGiuHesi4PALNZSYZFhViVGQJK>
 
 \[17\]
 
-Wikipedia contributors, “Standard error — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Standard_error>
+Wikipedia contributors, “Mean absolute error — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Mean_absolute_error>
 
 \[18\]
 
-M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
+Wikipedia contributors, “Standard error — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Standard_error>
 
 \[19\]
 
-M. Baron, *Probability and statistics for computer scientists*, 3rd ed. Chapman and Hall/CRC, 2019. doi: [10.1201/9781315172286](https://doi.org/10.1201/9781315172286).
+M. J. Evans and J. S. Rosenthal, *Probability and statistics: The science of uncertainty*, 2nd ed. Freeman, 2010. Available: <https://utstat.utoronto.ca/mikevans/jeffrosenthal/>
 
 \[20\]
 
-D. Forsyth, *Probability and statistics for computer science*. Springer, 2018. doi: [10.1007/978-3-319-64410-3](https://doi.org/10.1007/978-3-319-64410-3).
+M. Baron, *Probability and statistics for computer scientists*, 3rd ed. Chapman and Hall/CRC, 2019. doi: [10.1201/9781315172286](https://doi.org/10.1201/9781315172286).
 
 \[21\]
 
-J. L. Johnson, *Probability and statistics for computer science*. Wiley-Interscience, 2003. Available: <https://www.wiley.com/en-us/Probability+and+Statistics+for+Computer+Science-p-9780471326724>
+D. Forsyth, *Probability and statistics for computer science*. Springer, 2018. doi: [10.1007/978-3-319-64410-3](https://doi.org/10.1007/978-3-319-64410-3).
 
 \[22\]
 
-L. Wasserman, *All of statistics: A concise course in statistical inference*. Springer, 2004. doi: [10.1007/978-0-387-21736-9](https://doi.org/10.1007/978-0-387-21736-9).
+J. L. Johnson, *Probability and statistics for computer science*. Wiley-Interscience, 2003. Available: <https://www.wiley.com/en-us/Probability+and+Statistics+for+Computer+Science-p-9780471326724>
 
 \[23\]
 
-P. Bruce, A. Bruce, and P. Gedeck, *Practical statistics for data scientists: 50+ essential concepts using R and Python*, 2nd ed. O’Reilly Media, 2020. Available: <https://www.oreilly.com/library/view/practical-statistics-for/9781492072935/>
+L. Wasserman, *All of statistics: A concise course in statistical inference*. Springer, 2004. doi: [10.1007/978-0-387-21736-9](https://doi.org/10.1007/978-0-387-21736-9).
 
 \[24\]
 
-A. B. Downey, *Think stats: Exploratory data analysis*, 3rd ed. O’Reilly Media, 2025. Available: <https://allendowney.github.io/ThinkStats/>
+P. Bruce, A. Bruce, and P. Gedeck, *Practical statistics for data scientists: 50+ essential concepts using R and Python*, 2nd ed. O’Reilly Media, 2020. Available: <https://www.oreilly.com/library/view/practical-statistics-for/9781492072935/>
 
 \[25\]
 
-B. Efron and T. Hastie, *Computer age statistical inference: Algorithms, evidence, and data science*. Cambridge University Press, 2016. doi: [10.1017/CBO9781316576533](https://doi.org/10.1017/CBO9781316576533).
+A. B. Downey, *Think stats: Exploratory data analysis*, 3rd ed. O’Reilly Media, 2025. Available: <https://allendowney.github.io/ThinkStats/>
 
 \[26\]
 
-P. J. Bickel and K. A. Doksum, *Mathematical statistics: Basic ideas and selected topics, volume I*, 2nd ed. Chapman and Hall/CRC, 2015. doi: [10.1201/b18312](https://doi.org/10.1201/b18312).
+B. Efron and T. Hastie, *Computer age statistical inference: Algorithms, evidence, and data science*. Cambridge University Press, 2016. doi: [10.1017/CBO9781316576533](https://doi.org/10.1017/CBO9781316576533).
 
 \[27\]
+
+P. J. Bickel and K. A. Doksum, *Mathematical statistics: Basic ideas and selected topics, volume I*, 2nd ed. Chapman and Hall/CRC, 2015. doi: [10.1201/b18312](https://doi.org/10.1201/b18312).
+
+\[28\]
 
 P. J. Bickel and K. A. Doksum, *Mathematical statistics: Basic ideas and selected topics, volume II*. Chapman and Hall/CRC, 2015. doi: [10.1201/b19822](https://doi.org/10.1201/b19822).
 
