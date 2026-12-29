@@ -6,10 +6,10 @@ For every $\rvar > 0$:
 $$
 \ba
 &\Prf{\Stdgauss^2 \le \rvar} \\
-&\quad = \Prf{\Stdgauss \in \sb{-\sqrt{\rvar}, \sqrt{\rvar}}}
-&& \text{(take square roots)} \\
-&\quad = \Prf{\Stdgauss \le \sqrt{\rvar}} - \Prf{\Stdgauss \le -\sqrt{\rvar}}
-&& \text{(} \Stdgauss \text{ is continuous)}
+&\quad = \Prf{\Stdgauss \in \sb{-\sqrt{\rvar}, \sqrt{\rvar}}} \\
+&\qquad \text{(take square roots)} \\
+&\quad = \Prf{\Stdgauss \le \sqrt{\rvar}} - \Prf{\Stdgauss \le -\sqrt{\rvar}} \\
+&\qquad \text{(} \Stdgauss \text{ is continuous)}
 \ea
 $$ {#eq-gaussian-square-cdf}
 
@@ -19,20 +19,20 @@ The derivative of the cumulative distribution function is the [density](@pds:def
 $$
 \ba
 &\pf{\Stdgauss^2 = \rvar} \\
-&\quad = \deriv{\rvar} \Prf{\Stdgauss \le \sqrt{\rvar}} - \deriv{\rvar} \Prf{\Stdgauss \le -\sqrt{\rvar}}
-&& \text{(derivative of a difference)} \\
-&\quad = \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} - \pf{\Stdgauss = -\sqrt{\rvar}} \cd \frac{-1}{2\sqrt{\rvar}}
-&& \text{(chain rule)} \\
-&\quad = \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} + \pf{\Stdgauss = -\sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}}
-&& \text{(subtracting a negative)} \\
-&\quad = \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} + \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}}
-&& \text{(the density is even)} \\
-&\quad = \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{\sqrt{\rvar}}
-&& \text{(add the two halves)} \\
-&\quad = \frac{1}{\sqrt{2\circconst}} \, \e{-\rvar/2} \cd \frac{1}{\sqrt{\rvar}}
-&& \text{(standard Gaussian density)} \\
-&\quad = \frac{1}{\sqrt{2\circconst}} \, \rvar^{1/2 - 1} \e{-\rvar/2}
-&& \text{(} \tfrac{1}{\sqrt{\rvar}} = \rvar^{1/2 - 1} \text{)}
+&\quad = \deriv{\rvar} \Prf{\Stdgauss \le \sqrt{\rvar}} - \deriv{\rvar} \Prf{\Stdgauss \le -\sqrt{\rvar}} \\
+&\qquad \text{(derivative of a difference)} \\
+&\quad = \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} - \pf{\Stdgauss = -\sqrt{\rvar}} \cd \frac{-1}{2\sqrt{\rvar}} \\
+&\qquad \text{(chain rule)} \\
+&\quad = \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} + \pf{\Stdgauss = -\sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} \\
+&\qquad \text{(subtracting a negative)} \\
+&\quad = \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} + \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{2\sqrt{\rvar}} \\
+&\qquad \text{(the density is even)} \\
+&\quad = \pf{\Stdgauss = \sqrt{\rvar}} \cd \frac{1}{\sqrt{\rvar}} \\
+&\qquad \text{(add the two halves)} \\
+&\quad = \frac{1}{\sqrt{2\circconst}} \, \e{-\rvar/2} \cd \frac{1}{\sqrt{\rvar}} \\
+&\qquad \text{(standard Gaussian density)} \\
+&\quad = \frac{1}{\sqrt{2\circconst}} \, \rvar^{1/2 - 1} \e{-\rvar/2} \\
+&\qquad \text{(} \tfrac{1}{\sqrt{\rvar}} = \rvar^{1/2 - 1} \text{)}
 \ea
 $$ {#eq-gaussian-square-density}
 

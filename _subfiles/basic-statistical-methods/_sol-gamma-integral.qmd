@@ -3,18 +3,18 @@
 $$
 \ba
 &\int_{0}^{\infty} \chisqvar^{2} \e{-3\chisqvar} \, \diffl\chisqvar \\
-&\quad = \int_{0}^{\infty} \powf{\frac{\intvar}{3}}{2} \e{-\intvar} \, \frac{1}{3} \, \diffl\intvar
-&& \text{(substitute } \chisqvar = \tfrac{\intvar}{3} \text{)} \\
-&\quad = \int_{0}^{\infty} \frac{\intvar^{2}}{9} \, \e{-\intvar} \, \frac{1}{3} \, \diffl\intvar
-&& \text{(square of a quotient)} \\
-&\quad = \int_{0}^{\infty} \frac{\intvar^{2}}{27} \, \e{-\intvar} \, \diffl\intvar
-&& \text{(} 9 \cd 3 = 27 \text{)} \\
-&\quad = \frac{1}{27} \int_{0}^{\infty} \intvar^{2} \e{-\intvar} \, \diffl\intvar
-&& \text{(factor out the constant)} \\
-&\quad = \frac{1}{27} \int_{0}^{\infty} \intvar^{3 - 1} \e{-\intvar} \, \diffl\intvar
-&& \text{(} 2 = 3 - 1 \text{)} \\
-&\quad = \frac{\gammafn(3)}{27}
-&& \text{(definition of the gamma function)}
+&\quad = \int_{0}^{\infty} \powf{\frac{\intvar}{3}}{2} \e{-\intvar} \, \frac{1}{3} \, \diffl\intvar \\
+&\qquad \text{(substitute } \chisqvar = \tfrac{\intvar}{3} \text{)} \\
+&\quad = \int_{0}^{\infty} \frac{\intvar^{2}}{9} \, \e{-\intvar} \, \frac{1}{3} \, \diffl\intvar \\
+&\qquad \text{(square of a quotient)} \\
+&\quad = \int_{0}^{\infty} \frac{\intvar^{2}}{27} \, \e{-\intvar} \, \diffl\intvar \\
+&\qquad \text{(} 9 \cd 3 = 27 \text{)} \\
+&\quad = \frac{1}{27} \int_{0}^{\infty} \intvar^{2} \e{-\intvar} \, \diffl\intvar \\
+&\qquad \text{(factor out the constant)} \\
+&\quad = \frac{1}{27} \int_{0}^{\infty} \intvar^{3 - 1} \e{-\intvar} \, \diffl\intvar \\
+&\qquad \text{(} 2 = 3 - 1 \text{)} \\
+&\quad = \frac{\gammafn(3)}{27} \\
+&\qquad \text{(definition of the gamma function)}
 \ea
 $$ {#eq-gamma-integral-exercise}
 

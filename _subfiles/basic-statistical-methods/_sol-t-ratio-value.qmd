@@ -8,22 +8,22 @@ So:
 $$
 \ba
 &\pf{\Rvar = \rvar} \\
-&\quad = \int_{0}^{\infty} \frac{\e{-\rvar^2 \chisqvar/2}}{\sqrt{2\circconst}} \cd \frac{\e{-\chisqvar/2}}{\sqrt{2} \, \gammafn(1/2) \sqrt{\chisqvar}} \cd \sqrt{\chisqvar} \, \diffl\chisqvar
-&& \text{(the two densities)} \\
-&\quad = \int_{0}^{\infty} \frac{\e{-\rvar^2 \chisqvar/2}}{\sqrt{2\circconst}} \cd \frac{\e{-\chisqvar/2}}{\sqrt{2} \, \gammafn(1/2)} \, \diffl\chisqvar
-&& \text{(} \sqrt{\chisqvar} / \sqrt{\chisqvar} = 1 \text{)} \\
-&\quad = \frac{1}{\sqrt{2\circconst} \sqrt{2} \, \gammafn(1/2)} \int_{0}^{\infty} \e{-\rvar^2 \chisqvar/2} \e{-\chisqvar/2} \, \diffl\chisqvar
-&& \text{(factor out the constants)} \\
-&\quad = \frac{1}{2 \sqrt{\circconst} \, \gammafn(1/2)} \int_{0}^{\infty} \e{-\rvar^2 \chisqvar/2} \e{-\chisqvar/2} \, \diffl\chisqvar
-&& \text{(} \sqrt{2\circconst} \sqrt{2} = 2 \sqrt{\circconst} \text{)} \\
-&\quad = \frac{1}{2 \sqrt{\circconst} \, \gammafn(1/2)} \int_{0}^{\infty} \e{-\rvar^2 \chisqvar/2 - \chisqvar/2} \, \diffl\chisqvar
-&& \text{(add the exponents of } \euler \text{)} \\
-&\quad = \frac{1}{2 \sqrt{\circconst} \, \gammafn(1/2)} \int_{0}^{\infty} \e{-\frac{1}{2} \paren{1 + \rvar^2} \chisqvar} \, \diffl\chisqvar
-&& \text{(factor out } -\chisqvar/2 \text{)} \\
-&\quad = \frac{1}{2 \sqrt{\circconst} \, \gammafn(1/2)} \cd \frac{\gammafn(1)}{\frac{1}{2} \paren{1 + \rvar^2}}
-&& \text{(gamma integral)} \\
-&\quad = \frac{\gammafn(1)}{\sqrt{\circconst} \, \gammafn(1/2)} \cd \frac{1}{1 + \rvar^2}
-&& \text{(multiply } \tfrac{1}{2} \text{ by } 2 \text{)}
+&\quad = \int_{0}^{\infty} \frac{\e{-\rvar^2 \chisqvar/2}}{\sqrt{2\circconst}} \cd \frac{\e{-\chisqvar/2}}{\sqrt{2} \, \gammafn(1/2) \sqrt{\chisqvar}} \cd \sqrt{\chisqvar} \, \diffl\chisqvar \\
+&\qquad \text{(the two densities)} \\
+&\quad = \int_{0}^{\infty} \frac{\e{-\rvar^2 \chisqvar/2}}{\sqrt{2\circconst}} \cd \frac{\e{-\chisqvar/2}}{\sqrt{2} \, \gammafn(1/2)} \, \diffl\chisqvar \\
+&\qquad \text{(} \sqrt{\chisqvar} / \sqrt{\chisqvar} = 1 \text{)} \\
+&\quad = \frac{1}{\sqrt{2\circconst} \sqrt{2} \, \gammafn(1/2)} \int_{0}^{\infty} \e{-\rvar^2 \chisqvar/2} \e{-\chisqvar/2} \, \diffl\chisqvar \\
+&\qquad \text{(factor out the constants)} \\
+&\quad = \frac{1}{2 \sqrt{\circconst} \, \gammafn(1/2)} \int_{0}^{\infty} \e{-\rvar^2 \chisqvar/2} \e{-\chisqvar/2} \, \diffl\chisqvar \\
+&\qquad \text{(} \sqrt{2\circconst} \sqrt{2} = 2 \sqrt{\circconst} \text{)} \\
+&\quad = \frac{1}{2 \sqrt{\circconst} \, \gammafn(1/2)} \int_{0}^{\infty} \e{-\rvar^2 \chisqvar/2 - \chisqvar/2} \, \diffl\chisqvar \\
+&\qquad \text{(add the exponents of } \euler \text{)} \\
+&\quad = \frac{1}{2 \sqrt{\circconst} \, \gammafn(1/2)} \int_{0}^{\infty} \e{-\frac{1}{2} \paren{1 + \rvar^2} \chisqvar} \, \diffl\chisqvar \\
+&\qquad \text{(factor out } -\chisqvar/2 \text{)} \\
+&\quad = \frac{1}{2 \sqrt{\circconst} \, \gammafn(1/2)} \cd \frac{\gammafn(1)}{\frac{1}{2} \paren{1 + \rvar^2}} \\
+&\qquad \text{(gamma integral)} \\
+&\quad = \frac{\gammafn(1)}{\sqrt{\circconst} \, \gammafn(1/2)} \cd \frac{1}{1 + \rvar^2} \\
+&\qquad \text{(multiply } \tfrac{1}{2} \text{ by } 2 \text{)}
 \ea
 $$ {#eq-t-ratio-one-value}
 

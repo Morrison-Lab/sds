@@ -6,14 +6,14 @@ so $\Rvar \le \rvar$ when $\Stdgauss \le \rvar \sqrt{\Chisqvar}$:
 $$
 \ba
 &\Prf{\Rvar \le \rvar} \\
-&\quad = \Prf{\Stdgauss \le \rvar \sqrt{\Chisqvar}}
-&& \text{(multiply by } \sqrt{\Chisqvar} > 0 \text{)} \\
-&\quad = \int_{0}^{\infty} \int_{-\infty}^{\rvar \sqrt{\chisqvar}} \pf{\Stdgauss = \stdgauss} \, \pf{\Chisqvar = \chisqvar} \, \diffl\stdgauss \, \diffl\chisqvar
-&& \text{(independence)} \\
-&\quad = \int_{0}^{\infty} \int_{-\infty}^{\rvar} \pf{\Stdgauss = \intvar \sqrt{\chisqvar}} \, \pf{\Chisqvar = \chisqvar} \, \sqrt{\chisqvar} \, \diffl\intvar \, \diffl\chisqvar
-&& \text{(substitute } \stdgauss = \intvar \sqrt{\chisqvar} \text{)} \\
-&\quad = \int_{-\infty}^{\rvar} \int_{0}^{\infty} \pf{\Stdgauss = \intvar \sqrt{\chisqvar}} \, \pf{\Chisqvar = \chisqvar} \, \sqrt{\chisqvar} \, \diffl\chisqvar \, \diffl\intvar
-&& \text{(Tonelli)}
+&\quad = \Prf{\Stdgauss \le \rvar \sqrt{\Chisqvar}} \\
+&\qquad \text{(multiply by } \sqrt{\Chisqvar} > 0 \text{)} \\
+&\quad = \int_{0}^{\infty} \int_{-\infty}^{\rvar \sqrt{\chisqvar}} \pf{\Stdgauss = \stdgauss} \, \pf{\Chisqvar = \chisqvar} \, \diffl\stdgauss \, \diffl\chisqvar \\
+&\qquad \text{(independence)} \\
+&\quad = \int_{0}^{\infty} \int_{-\infty}^{\rvar} \pf{\Stdgauss = \intvar \sqrt{\chisqvar}} \, \pf{\Chisqvar = \chisqvar} \, \sqrt{\chisqvar} \, \diffl\intvar \, \diffl\chisqvar \\
+&\qquad \text{(substitute } \stdgauss = \intvar \sqrt{\chisqvar} \text{)} \\
+&\quad = \int_{-\infty}^{\rvar} \int_{0}^{\infty} \pf{\Stdgauss = \intvar \sqrt{\chisqvar}} \, \pf{\Chisqvar = \chisqvar} \, \sqrt{\chisqvar} \, \diffl\chisqvar \, \diffl\intvar \\
+&\qquad \text{(Tonelli)}
 \ea
 $$ {#eq-t-ratio-one-cdf}
 

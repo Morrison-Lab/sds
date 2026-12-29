@@ -7,12 +7,12 @@ and $\Chisqvar_2$ is between $0$ and $\rvar - \Chisqvar_1$:
 $$
 \ba
 &\Prf{\Chisqvar_1 + \Chisqvar_2 \le \rvar} \\
-&\quad = \int_{0}^{\rvar} \int_{0}^{\rvar - \chisqvar_1} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \diffl\chisqvar_2 \, \diffl\chisqvar_1
-&& \text{(independence)} \\
-&\quad = \int_{0}^{\rvar} \int_{\chisqvar_1}^{\rvar} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \intvar - \chisqvar_1} \, \diffl\intvar \, \diffl\chisqvar_1
-&& \text{(substitute } \chisqvar_2 = \intvar - \chisqvar_1 \text{)} \\
-&\quad = \int_{0}^{\rvar} \int_{0}^{\intvar} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \intvar - \chisqvar_1} \, \diffl\chisqvar_1 \, \diffl\intvar
-&& \text{(Tonelli)}
+&\quad = \int_{0}^{\rvar} \int_{0}^{\rvar - \chisqvar_1} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \chisqvar_2} \, \diffl\chisqvar_2 \, \diffl\chisqvar_1 \\
+&\qquad \text{(independence)} \\
+&\quad = \int_{0}^{\rvar} \int_{\chisqvar_1}^{\rvar} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \intvar - \chisqvar_1} \, \diffl\intvar \, \diffl\chisqvar_1 \\
+&\qquad \text{(substitute } \chisqvar_2 = \intvar - \chisqvar_1 \text{)} \\
+&\quad = \int_{0}^{\rvar} \int_{0}^{\intvar} \pf{\Chisqvar_1 = \chisqvar_1} \, \pf{\Chisqvar_2 = \intvar - \chisqvar_1} \, \diffl\chisqvar_1 \, \diffl\intvar \\
+&\qquad \text{(Tonelli)}
 \ea
 $$ {#eq-chi-square-sum-cdf}
 

@@ -8,20 +8,20 @@ So:
 $$
 \ba
 &\pf{\Rvar = \rvar} \\
-&\quad = \int_{0}^{\infty} \frac{\e{-\rvar \chisqvar_2/2}}{2 \gammafn(1)} \cd \frac{\e{-\chisqvar_2/2}}{2 \gammafn(1)} \cd \chisqvar_2 \, \diffl\chisqvar_2
-&& \text{(chi-square densities)} \\
-&\quad = \frac{1}{4 \gammafn(1)^2} \int_{0}^{\infty} \chisqvar_2 \, \e{-\rvar \chisqvar_2/2} \e{-\chisqvar_2/2} \, \diffl\chisqvar_2
-&& \text{(factor out the constants)} \\
-&\quad = \frac{1}{4 \gammafn(1)^2} \int_{0}^{\infty} \chisqvar_2 \, \e{-\rvar \chisqvar_2/2 - \chisqvar_2/2} \, \diffl\chisqvar_2
-&& \text{(add the exponents of } \euler \text{)} \\
-&\quad = \frac{1}{4 \gammafn(1)^2} \int_{0}^{\infty} \chisqvar_2^{2 - 1} \e{-\frac{1}{2} \paren{1 + \rvar} \chisqvar_2} \, \diffl\chisqvar_2
-&& \text{(factor out } -\chisqvar_2/2 \text{)} \\
-&\quad = \frac{1}{4 \gammafn(1)^2} \cd \frac{\gammafn(2)}{\powf{\frac{1}{2} \paren{1 + \rvar}}{2}}
-&& \text{(gamma integral)} \\
-&\quad = \frac{1}{4 \gammafn(1)^2} \cd \frac{4 \, \gammafn(2)}{\powf{1 + \rvar}{2}}
-&& \text{(} \powf{\tfrac{1}{2}}{2} = \tfrac{1}{4} \text{)} \\
-&\quad = \frac{\gammafn(2)}{\gammafn(1)^2} \cd \frac{1}{\powf{1 + \rvar}{2}}
-&& \text{(multiply } \tfrac{1}{4} \text{ by } 4 \text{)}
+&\quad = \int_{0}^{\infty} \frac{\e{-\rvar \chisqvar_2/2}}{2 \gammafn(1)} \cd \frac{\e{-\chisqvar_2/2}}{2 \gammafn(1)} \cd \chisqvar_2 \, \diffl\chisqvar_2 \\
+&\qquad \text{(chi-square densities)} \\
+&\quad = \frac{1}{4 \gammafn(1)^2} \int_{0}^{\infty} \chisqvar_2 \, \e{-\rvar \chisqvar_2/2} \e{-\chisqvar_2/2} \, \diffl\chisqvar_2 \\
+&\qquad \text{(factor out the constants)} \\
+&\quad = \frac{1}{4 \gammafn(1)^2} \int_{0}^{\infty} \chisqvar_2 \, \e{-\rvar \chisqvar_2/2 - \chisqvar_2/2} \, \diffl\chisqvar_2 \\
+&\qquad \text{(add the exponents of } \euler \text{)} \\
+&\quad = \frac{1}{4 \gammafn(1)^2} \int_{0}^{\infty} \chisqvar_2^{2 - 1} \e{-\frac{1}{2} \paren{1 + \rvar} \chisqvar_2} \, \diffl\chisqvar_2 \\
+&\qquad \text{(factor out } -\chisqvar_2/2 \text{)} \\
+&\quad = \frac{1}{4 \gammafn(1)^2} \cd \frac{\gammafn(2)}{\powf{\frac{1}{2} \paren{1 + \rvar}}{2}} \\
+&\qquad \text{(gamma integral)} \\
+&\quad = \frac{1}{4 \gammafn(1)^2} \cd \frac{4 \, \gammafn(2)}{\powf{1 + \rvar}{2}} \\
+&\qquad \text{(} \powf{\tfrac{1}{2}}{2} = \tfrac{1}{4} \text{)} \\
+&\quad = \frac{\gammafn(2)}{\gammafn(1)^2} \cd \frac{1}{\powf{1 + \rvar}{2}} \\
+&\qquad \text{(multiply } \tfrac{1}{4} \text{ by } 4 \text{)}
 \ea
 $$ {#eq-f-ratio-two-value}
 
