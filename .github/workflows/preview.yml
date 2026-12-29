@@ -45,11 +45,14 @@ jobs:
       tinytex: true
       # `_quarto.yml` already selects the `website` profile by default.
       render-profile: ''
-      # One bare `quarto render` of every format the project declares (html,
-      # revealjs, pdf, docx), so slide decks are built in every preview. Never
-      # leave this empty: empty selects a legacy branch that renders html plus
-      # only the formats requested by `preview:*` labels.
-      formats: default
+      # Each format renders in its own Quarto process, so slide decks are built
+      # in every preview. Never leave this empty: empty selects a legacy branch
+      # that renders html plus only the formats requested by `preview:*` labels.
+      formats: 'html revealjs docx'
+      # With the `preview:pdf` label, the handouts render one page at a time.
+      # One render of all four formats ran out of Quarto's 12 GB of memory
+      # on page 29 of 34 (sds#813).
+      per-file-formats: pdf
       # The full render (every page in html, revealjs, pdf and docx) outgrew the
       # reusable workflow's 45-minute default on PRs that edit many pages.
       timeout-minutes: 120
