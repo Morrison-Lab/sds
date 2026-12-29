@@ -33,8 +33,8 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
   symlink at all.
 - `_extensions/` --- vendored Quarto extensions.
   `_extensions/Morrison-Lab/qwx/` holds the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx) (do not edit them here;
-  fix them in qwx, and the weekly file sync (`.github/workflows/sync-site-scaffolding.yml`) brings the change here:
-  each gha list it names also updates the lab extensions that this site has).
+  fix them in qwx, and the weekly file sync (`.github/workflows/sync-site-scaffolding.yml`) brings the change here.
+  The sync updates every lab extension that this site has a copy of, even though the workflow does not name them).
   The PDF format uses its `breakable-code-figures.lua`, which [lets a figure that shows its code break across pages](https://github.com/Morrison-Lab/sds/issues/764).
 - `latex-macros/` --- git submodule for shortcode/macro definitions (see `.gitmodules`)
 - `R/`, `man/`, `DESCRIPTION`, `NAMESPACE` --- the project is also a small R package
