@@ -1,0 +1,6 @@
+# Statistics for Data Science
+
+> Statistics prerequisites for data science courses
+
+## Pages
+
