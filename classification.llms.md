@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 15:08:01 (PST)
+Last modified: 2026-12-28 18:19:35 (PST)
 
 # 1 Introduction
 
@@ -1121,20 +1121,62 @@ So far, we have compared a test with the true disease status. The same tools app
 
 > **NOTE:**
 >
-> **Definition 22 (Positive agreement)** The **positive agreement** (also called the *average positive agreement*) of an agreement table ([Definition 19](#def-agreement-table)) with $2a + b + c > 0$ is the number of [positive classifications](#def-positive-classification) the agent and the reference share, counted once for each classifier, as a proportion of all their positive classifications:
+> **Definition 22 (Positive agreement)**
 >
-> $$p_{\text{pos}} \stackrel{\text{def}}{=}\frac{2a}{2a + b + c} \tag{57}$$
+> Let:
+>
+> - $A$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that the agent makes a [positive classification](#def-positive-classification) for an [observation](exploratory-descriptive.llms.md#def-observation) drawn from a [population](exploratory-descriptive.llms.md#def-population), with [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement) $\neg A$.
+> - $R$ be the event that the reference makes a positive classification for the same observation, with complement $\neg R$.
+>
+> Suppose ${\Pr\mathopen{}\left(A\right)\mathclose{}} + {\Pr\mathopen{}\left(R\right)\mathclose{}} > 0$. The **positive agreement** (also called the *average positive agreement*) of the agent and the reference on that population is twice the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(A \cap R\right)\mathclose{}}$ that both of them make a [positive classification](#def-positive-classification), divided by the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the probabilities ${\Pr\mathopen{}\left(A\right)\mathclose{}}$ and ${\Pr\mathopen{}\left(R\right)\mathclose{}}$ that each of them makes one:
+>
+> $$p_{\text{pos}} \stackrel{\text{def}}{=}\frac{2 {\Pr\mathopen{}\left(A \cap R\right)\mathclose{}}}{{\Pr\mathopen{}\left(A\right)\mathclose{}} + {\Pr\mathopen{}\left(R\right)\mathclose{}}} \tag{57}$$
 >
 > Source: Cicchetti and Feinstein [\[14\]](#ref-cicchetti1990high).
 
 > **NOTE:**
 >
-> **Example 19 (Positive agreement for the COVID-19 test)** For the agreement table of [Example 16](#exm-agreement-table-covid), the positive agreement ([Definition 22](#def-positive-agreement)) is:
+> **Example 19 (Positive agreement for the COVID-19 test)**
+>
+> Apply the COVID-19 [test](#def-diagnostic-test) of [Example 17](#exm-overall-agreement) to the [population](exploratory-descriptive.llms.md#def-population) there, with the test as the agent ($A = {+}$) and the disease status as the reference ($R = D$). By [Example 17](#exm-overall-agreement), ${\Pr\mathopen{}\left({+}\cap D\right)\mathclose{}} = 0.0693$. By [Example 11](#exm-npv), ${\Pr\mathopen{}\left({-}\right)\mathclose{}} = 0.9214$. [A negative classification is the complement of a positive one](#thm-negative-classification-complement). The [complement rule](https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg0) then gives ${\Pr\mathopen{}\left({+}\right)\mathclose{}} = 1 - 0.9214$. The difference is $0.0786$. By [Example 8](#exm-prevalence), ${\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07$. Then the [positive agreement](#def-positive-agreement) is:
 >
 > $$\begin{aligned}
 > p_{\text{pos}}
+> &= \frac{2 {\Pr\mathopen{}\left({+}\cap D\right)\mathclose{}}}{{\Pr\mathopen{}\left({+}\right)\mathclose{}} + {\Pr\mathopen{}\left(D\right)\mathclose{}}}
+> && \text{(definition of } p_{\text{pos}} \text{)} \\
+> &= \frac{2 \cdot 0.0693}{{\Pr\mathopen{}\left({+}\right)\mathclose{}} + {\Pr\mathopen{}\left(D\right)\mathclose{}}}
+> && \text{(probability of both calls)} \\
+> &= \frac{2 \cdot 0.0693}{0.0786 + 0.07}
+> && \text{(probabilities of each call)} \\
+> &= \frac{0.1386}{0.0786 + 0.07}
+> && \text{(multiply)} \\
+> &= \frac{0.1386}{0.1486}
+> && \text{(add)} \\
+> &\approx 0.933
+> && \text{(divide)}
+> \end{aligned}
+> \tag{58}$$
+
+> **NOTE:**
+>
+> **Definition 23 (Estimated positive agreement)**
+>
+> The **estimated positive agreement** of an [agreement table](#def-agreement-table) with $2a + b + c > 0$ is the number of [positive classifications](#def-positive-classification) the agent and the reference share, counted once for each classifier, as a [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of all their positive classifications. It [estimates](estimation.llms.md#def-estimate) the [positive agreement](#def-positive-agreement) $p_{\text{pos}}$:
+>
+> $$\widehat{p}_{\text{pos}} \stackrel{\text{def}}{=}\frac{2a}{2a + b + c} \tag{59}$$
+>
+> Source: Cicchetti and Feinstein [\[14\]](#ref-cicchetti1990high).
+
+> **NOTE:**
+>
+> **Example 20 (Estimated positive agreement for the COVID-19 test)**
+>
+> For the agreement table of [Example 16](#exm-agreement-table-covid), the [estimated positive agreement](#def-estimated-positive-agreement) is:
+>
+> $$\begin{aligned}
+> \widehat{p}_{\text{pos}}
 > &= \frac{2 \times 693}{2 \times 693 + 93 + 7}
-> && \text{(definition of } p_{\text{pos}} \text{, with the table's counts)} \\
+> && \text{(definition of } \widehat{p}_{\text{pos}} \text{, with the table's counts)} \\
 > &= \frac{1{,}386}{1{,}386 + 93 + 7}
 > && \text{(multiply)} \\
 > &= \frac{1{,}386}{1{,}486}
@@ -1142,26 +1184,68 @@ So far, we have compared a test with the true disease status. The same tools app
 > &\approx 0.933
 > && \text{(divide)}
 > \end{aligned}
-> \tag{58}$$
+> \tag{60}$$
 >
-> The positive agreement is lower than the overall agreement ([Example 17](#exm-overall-agreement)), because the 93 [false positives](#def-false-positive) are large relative to the 693 [true positives](#def-true-positive).
+> The estimated positive agreement is less than the [estimated overall agreement](#def-estimated-overall-agreement) ([Example 18](#exm-estimated-overall-agreement)), because the 93 [false positives](#def-false-positive) are large relative to the 693 [true positives](#def-true-positive).
 
 > **NOTE:**
 >
-> **Definition 23 (Negative agreement)** The **negative agreement** (also called the *average negative agreement*) of an agreement table ([Definition 19](#def-agreement-table)) with $2d + b + c > 0$ is the number of [negative classifications](#def-negative-classification) the agent and the reference share, counted once for each classifier, as a proportion of all their negative classifications:
+> **Definition 24 (Negative agreement)**
 >
-> $$p_{\text{neg}} \stackrel{\text{def}}{=}\frac{2d}{2d + b + c} \tag{59}$$
+> Let:
+>
+> - $A$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that the agent makes a [positive classification](#def-positive-classification) for an [observation](exploratory-descriptive.llms.md#def-observation) drawn from a [population](exploratory-descriptive.llms.md#def-population), with [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement) $\neg A$.
+> - $R$ be the event that the reference makes a positive classification for the same observation, with complement $\neg R$.
+>
+> Suppose ${\Pr\mathopen{}\left(\neg A\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg R\right)\mathclose{}} > 0$. The **negative agreement** (also called the *average negative agreement*) of the agent and the reference on that population is twice the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(\neg A \cap \neg R\right)\mathclose{}}$ that both of them make a [negative classification](#def-negative-classification), divided by the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the probabilities ${\Pr\mathopen{}\left(\neg A\right)\mathclose{}}$ and ${\Pr\mathopen{}\left(\neg R\right)\mathclose{}}$ that each of them makes one:
+>
+> $$p_{\text{neg}} \stackrel{\text{def}}{=}\frac{2 {\Pr\mathopen{}\left(\neg A \cap \neg R\right)\mathclose{}}}{{\Pr\mathopen{}\left(\neg A\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg R\right)\mathclose{}}} \tag{61}$$
 >
 > Source: Cicchetti and Feinstein [\[14\]](#ref-cicchetti1990high).
 
 > **NOTE:**
 >
-> **Example 20 (Negative agreement for the COVID-19 test)** For the agreement table of [Example 16](#exm-agreement-table-covid), the negative agreement ([Definition 23](#def-negative-agreement)) is:
+> **Example 21 (Negative agreement for the COVID-19 test)**
+>
+> Apply the COVID-19 [test](#def-diagnostic-test) of [Example 17](#exm-overall-agreement) to the [population](exploratory-descriptive.llms.md#def-population) there, with the test as the agent ($A = {+}$) and the disease status as the reference ($R = D$). By [Example 17](#exm-overall-agreement), ${\Pr\mathopen{}\left({-}\cap \neg D\right)\mathclose{}} = 0.9207$. By [Example 11](#exm-npv), ${\Pr\mathopen{}\left({-}\right)\mathclose{}} = 0.9214$. By [Example 8](#exm-prevalence), ${\Pr\mathopen{}\left(\neg D\right)\mathclose{}} = 0.93$. Then the [negative agreement](#def-negative-agreement) is:
 >
 > $$\begin{aligned}
 > p_{\text{neg}}
+> &= \frac{2 {\Pr\mathopen{}\left({-}\cap \neg D\right)\mathclose{}}}{{\Pr\mathopen{}\left({-}\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg D\right)\mathclose{}}}
+> && \text{(definition of } p_{\text{neg}} \text{)} \\
+> &= \frac{2 \cdot 0.9207}{{\Pr\mathopen{}\left({-}\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg D\right)\mathclose{}}}
+> && \text{(probability of both calls)} \\
+> &= \frac{2 \cdot 0.9207}{0.9214 + 0.93}
+> && \text{(probabilities of each call)} \\
+> &= \frac{1.8414}{0.9214 + 0.93}
+> && \text{(multiply)} \\
+> &= \frac{1.8414}{1.8514}
+> && \text{(add)} \\
+> &\approx 0.995
+> && \text{(divide)}
+> \end{aligned}
+> \tag{62}$$
+
+> **NOTE:**
+>
+> **Definition 25 (Estimated negative agreement)**
+>
+> The **estimated negative agreement** of an [agreement table](#def-agreement-table) with $2d + b + c > 0$ is the number of [negative classifications](#def-negative-classification) the agent and the reference share, counted once for each classifier, as a [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of all their negative classifications. It [estimates](estimation.llms.md#def-estimate) the [negative agreement](#def-negative-agreement) $p_{\text{neg}}$:
+>
+> $$\widehat{p}_{\text{neg}} \stackrel{\text{def}}{=}\frac{2d}{2d + b + c} \tag{63}$$
+>
+> Source: Cicchetti and Feinstein [\[14\]](#ref-cicchetti1990high).
+
+> **NOTE:**
+>
+> **Example 22 (Estimated negative agreement for the COVID-19 test)**
+>
+> For the agreement table of [Example 16](#exm-agreement-table-covid), the [estimated negative agreement](#def-estimated-negative-agreement) is:
+>
+> $$\begin{aligned}
+> \widehat{p}_{\text{neg}}
 > &= \frac{2 \times 9{,}207}{2 \times 9{,}207 + 93 + 7}
-> && \text{(definition of } p_{\text{neg}} \text{, with the table's counts)} \\
+> && \text{(definition of } \widehat{p}_{\text{neg}} \text{, with the table's counts)} \\
 > &= \frac{18{,}414}{18{,}414 + 93 + 7}
 > && \text{(multiply)} \\
 > &= \frac{18{,}414}{18{,}514}
@@ -1169,34 +1253,72 @@ So far, we have compared a test with the true disease status. The same tools app
 > &\approx 0.995
 > && \text{(divide)}
 > \end{aligned}
-> \tag{60}$$
+> \tag{64}$$
 >
-> The negative agreement is even higher than the overall agreement ([Example 17](#exm-overall-agreement)), because the 100 disagreements are small relative to the 9,207 shared negative calls.
+> The estimated negative agreement is even higher than the [estimated overall agreement](#def-estimated-overall-agreement) ([Example 18](#exm-estimated-overall-agreement)), because the 100 disagreements are small relative to the 9,207 shared negative calls.
 
 > **NOTE:**
 >
-> **Definition 24 (Agent-only rate)** The **agent-only rate** of an agreement table ([Definition 19](#def-agreement-table)) is the proportion of observations that the agent assigns a [positive classification](#def-positive-classification) and the reference assigns a [negative classification](#def-negative-classification):
+> **Definition 26 (Agent-only rate)**
 >
-> $$p_{\text{agent}} \stackrel{\text{def}}{=}\frac{b}{n} \tag{61}$$
+> Let:
+>
+> - $A$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that the agent makes a [positive classification](#def-positive-classification) for an [observation](exploratory-descriptive.llms.md#def-observation) drawn from a [population](exploratory-descriptive.llms.md#def-population), with [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement) $\neg A$.
+> - $R$ be the event that the reference makes a positive classification for the same observation, with complement $\neg R$.
+>
+> The **agent-only rate** of the agent and the reference on that population is the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(A \cap \neg R\right)\mathclose{}}$ that the agent makes a positive classification and the reference makes a [negative classification](#def-negative-classification):
+>
+> $$p_{\text{agent}} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(A \cap \neg R\right)\mathclose{}} \tag{65}$$
 
 > **NOTE:**
 >
-> **Example 21 (Agent-only rate for the COVID-19 test)** For the agreement table of [Example 16](#exm-agreement-table-covid), the agent-only rate ([Definition 24](#def-agent-only-rate)) is:
+> **Example 23 (Agent-only rate for the COVID-19 test)**
+>
+> Apply the COVID-19 [test](#def-diagnostic-test) of [Example 17](#exm-overall-agreement) to the [population](exploratory-descriptive.llms.md#def-population) there, with the test as the agent ($A = {+}$) and the disease status as the reference ($R = D$). By [Example 17](#exm-overall-agreement), ${\Pr\mathopen{}\left({+}\cap D\right)\mathclose{}} = 0.0693$. By [Example 11](#exm-npv), ${\Pr\mathopen{}\left({-}\right)\mathclose{}} = 0.9214$. [A negative classification is the complement of a positive one](#thm-negative-classification-complement). The [complement rule](https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg0) then gives ${\Pr\mathopen{}\left({+}\right)\mathclose{}} = 1 - 0.9214$. The difference is $0.0786$. The [law of total probability](https://morrison-lab.github.io/pds/probability-basics.html#thm-total-prob) gives ${\Pr\mathopen{}\left({+}\right)\mathclose{}} = {\Pr\mathopen{}\left({+}\cap D\right)\mathclose{}} + {\Pr\mathopen{}\left({+}\cap \neg D\right)\mathclose{}}$. Then the [agent-only rate](#def-agent-only-rate) is:
 >
 > $$\begin{aligned}
 > p_{\text{agent}}
-> &= \frac{93}{10{,}000}
-> && \text{(definition of } p_{\text{agent}} \text{, with the table's counts)} \\
+> &= {\Pr\mathopen{}\left({+}\cap \neg D\right)\mathclose{}}
+> && \text{(definition of } p_{\text{agent}} \text{)} \\
+> &= {\Pr\mathopen{}\left({+}\right)\mathclose{}} - {\Pr\mathopen{}\left({+}\cap D\right)\mathclose{}}
+> && \text{(law of total probability, solved for the second term)} \\
+> &= 0.0786 - 0.0693
+> && \text{(substitute the two probabilities)} \\
 > &= 0.0093
-> && \text{(divide)}
+> && \text{(subtract)}
 > \end{aligned}
-> \tag{62}$$
+> \tag{66}$$
 >
-> so about 9 of every 1,000 people tested are called positive by the test and negative by the reference.
+> so about 9 of every 1,000 people in that population would be called positive by the test and negative by the reference.
 
 > **NOTE:**
 >
-> **Definition 25 (Test measures estimated from an agreement table)** Treating the reference as the truth, an agreement table ([Definition 19](#def-agreement-table)) estimates four measures of the agent:
+> **Definition 27 (Estimated agent-only rate)**
+>
+> The **estimated agent-only rate** of an [agreement table](#def-agreement-table) is the [sample proportion](exploratory-descriptive.llms.md#def-sample-proportion) of [observations](exploratory-descriptive.llms.md#def-observation) that the agent assigns a [positive classification](#def-positive-classification) and the reference assigns a [negative classification](#def-negative-classification). It [estimates](estimation.llms.md#def-estimate) the [agent-only rate](#def-agent-only-rate) $p_{\text{agent}}$:
+>
+> $$\widehat{p}_{\text{agent}} \stackrel{\text{def}}{=}\frac{b}{n} \tag{67}$$
+
+> **NOTE:**
+>
+> **Example 24 (Estimated agent-only rate for the COVID-19 test)**
+>
+> For the agreement table of [Example 16](#exm-agreement-table-covid), the [estimated agent-only rate](#def-estimated-agent-only-rate) is:
+>
+> $$\begin{aligned}
+> \widehat{p}_{\text{agent}}
+> &= \frac{93}{10{,}000}
+> && \text{(definition of } \widehat{p}_{\text{agent}} \text{, with the table's counts)} \\
+> &= 0.0093
+> && \text{(divide)}
+> \end{aligned}
+> \tag{68}$$
+>
+> so about 9 of every 1,000 people in the table were called positive by the [test](#def-diagnostic-test) and negative by the reference.
+
+> **NOTE:**
+>
+> **Definition 28 (Test measures estimated from an agreement table)** Treating the reference as the truth, an agreement table ([Definition 19](#def-agreement-table)) estimates four measures of the agent:
 >
 > - its [sensitivity](#def-sensitivity);
 > - its [specificity](#def-specificity);
@@ -1214,11 +1336,11 @@ So far, we have compared a test with the true disease status. The same tools app
 > \\
 > \widehat{\mathrm{NPV}} &\stackrel{\text{def}}{=}\frac{d}{c + d}.
 > \end{aligned}
-> \tag{63}$$
+> \tag{69}$$
 
 > **NOTE:**
 >
-> **Example 22 (Test measures for the COVID-19 test)** For the agreement table of [Example 16](#exm-agreement-table-covid), [Definition 25](#def-agreement-test-measures) gives:
+> **Example 25 (Test measures for the COVID-19 test)** For the agreement table of [Example 16](#exm-agreement-table-covid), [Definition 28](#def-agreement-test-measures) gives:
 >
 > ``` downlit
 > test_measures <- with(as.list(agree_covid), c(
@@ -1234,11 +1356,13 @@ So far, we have compared a test with the true disease status. The same tools app
 >
 > These estimates match the test’s sensitivity (0.99) and specificity (0.99), its positive predictive value (about 0.88, [Example 9](#exm-ppv)), and its negative predictive value (about 0.999, [Example 11](#exm-npv)), because the table’s counts are the expected counts for those values.
 
-## 3.2 Positive and negative agreement as harmonic means
+## 3.2 Estimated positive and negative agreement as harmonic means
 
 > **NOTE:**
 >
-> **Exercise 9 (Positive agreement from PPV and sensitivity)** For an agreement table ([Definition 19](#def-agreement-table)) with $a > 0$, write the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated positive predictive value and sensitivity ([Definition 25](#def-agreement-test-measures)) in terms of the table’s cells.
+> **Exercise 9 (Estimated positive agreement from PPV and sensitivity)** Suppose that cell $a$ of an [agreement table](#def-agreement-table) is positive.
+>
+> Express the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated positive predictive value and sensitivity ([Definition 28](#def-agreement-test-measures)) in terms of the table’s cells.
 
 > **NOTE:**
 >
@@ -1269,27 +1393,27 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= \frac{2a}{2a + b + c}
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{64}$$
+> \tag{70}$$
 
 > **NOTE:**
 >
-> **Theorem 7 (Positive agreement is a harmonic mean)** For an [agreement table](#def-agreement-table) whose count of positives from both the agent and the reference is positive, $a > 0$, the positive agreement ([Definition 22](#def-positive-agreement)) is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated positive predictive value and sensitivity ([Definition 25](#def-agreement-test-measures)):
+> **Theorem 7 (Estimated positive agreement is a harmonic mean)** For an [agreement table](#def-agreement-table) with a positive number $a$ of [observations](exploratory-descriptive.llms.md#def-observation) that both the agent and the reference classify as [positive](#def-positive-classification), the [estimated positive agreement](#def-estimated-positive-agreement) is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated positive predictive value and sensitivity ([Definition 28](#def-agreement-test-measures)):
 >
-> $$p_{\text{pos}} = H\mathopen{}\left(\widehat{\mathrm{PPV}}, \widehat{\text{sensitivity}}\right)\mathclose{}
-> \tag{65}$$
+> $$\widehat{p}_{\text{pos}} = H\mathopen{}\left(\widehat{\mathrm{PPV}}, \widehat{\text{sensitivity}}\right)\mathclose{}
+> \tag{71}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Exercise 9](#exr-pos-agreement-harmonic), the harmonic mean equals $2a / (2a + b + c)$, which is $p_{\text{pos}}$ by [Definition 22](#def-positive-agreement).
+> *Proof*. By [Exercise 9](#exr-pos-agreement-harmonic), the harmonic mean equals $2a / (2a + b + c)$, which is $\widehat{p}_{\text{pos}}$ by [Definition 23](#def-estimated-positive-agreement).
 
 > **NOTE:**
 >
-> **Example 23 (Positive agreement of the COVID-19 test as a harmonic mean)**
+> **Example 26 (Estimated positive agreement of the COVID-19 test as a harmonic mean)**
 >
-> For the agreement table of [Example 16](#exm-agreement-table-covid), the estimated positive predictive value is $693 / 786$ and the estimated sensitivity is $693 / 700$ ([Example 22](#exm-agreement-test-measures)). [Theorem 7](#thm-pos-agreement-harmonic) gives:
+> For the agreement table of [Example 16](#exm-agreement-table-covid), the estimated positive predictive value is $693 / 786$ and the estimated sensitivity is $693 / 700$ ([Example 25](#exm-agreement-test-measures)). [Theorem 7](#thm-pos-agreement-harmonic) gives:
 >
 > $$\begin{aligned}
-> p_{\text{pos}}
+> \widehat{p}_{\text{pos}}
 > &= \frac{2}{\frac{1}{693 / 786} + \frac{1}{693 / 700}}
 > && \text{(harmonic mean of the two estimates)} \\
 > &= \frac{2}{\frac{786}{693} + \frac{1}{693 / 700}}
@@ -1305,13 +1429,15 @@ So far, we have compared a test with the true disease status. The same tools app
 > &\approx 0.933
 > && \text{(divide)}
 > \end{aligned}
-> \tag{66}$$
+> \tag{72}$$
 >
-> which matches [Example 19](#exm-positive-agreement). The lower positive predictive value (about 0.88) pulls the positive agreement down from the sensitivity (0.99), as in [the harmonic mean of 0.5 and 1](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#exm-harmonic-mean).
+> which matches [Example 20](#exm-estimated-positive-agreement). The lower positive predictive value (about 0.88) pulls the [estimated positive agreement](#def-estimated-positive-agreement) down from the sensitivity (0.99), as in [the harmonic mean of 0.5 and 1](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#exm-harmonic-mean).
 
 > **NOTE:**
 >
-> **Exercise 10 (Negative agreement from NPV and specificity)** For an agreement table ([Definition 19](#def-agreement-table)) with $d > 0$, write the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated negative predictive value and specificity ([Definition 25](#def-agreement-test-measures)) in terms of the table’s cells.
+> **Exercise 10 (Estimated negative agreement from NPV and specificity)** Suppose that cell $d$ of an [agreement table](#def-agreement-table) is positive.
+>
+> Express the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated negative predictive value and specificity ([Definition 28](#def-agreement-test-measures)) in terms of the table’s cells.
 
 > **NOTE:**
 >
@@ -1342,25 +1468,27 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= \frac{2d}{2d + b + c}
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{67}$$
+> \tag{73}$$
 
 > **NOTE:**
 >
-> **Theorem 8 (Negative agreement is a harmonic mean)** For an [agreement table](#def-agreement-table) whose count of negatives from both the agent and the reference is positive, $d > 0$, the negative agreement ([Definition 23](#def-negative-agreement)) is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated negative predictive value and specificity ([Definition 25](#def-agreement-test-measures)):
+> **Theorem 8 (Estimated negative agreement is a harmonic mean)** For an [agreement table](#def-agreement-table) with a positive number $d$ of [observations](exploratory-descriptive.llms.md#def-observation) that both the agent and the reference classify as [negative](#def-negative-classification), the [estimated negative agreement](#def-estimated-negative-agreement) is the [harmonic mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean) of the estimated negative predictive value and specificity ([Definition 28](#def-agreement-test-measures)):
 >
-> $$p_{\text{neg}} = H\mathopen{}\left(\widehat{\mathrm{NPV}}, \widehat{\text{specificity}}\right)\mathclose{}
-> \tag{68}$$
+> $$\widehat{p}_{\text{neg}} = H\mathopen{}\left(\widehat{\mathrm{NPV}}, \widehat{\text{specificity}}\right)\mathclose{}
+> \tag{74}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Exercise 10](#exr-neg-agreement-harmonic), the harmonic mean equals $2d / (2d + b + c)$, which is $p_{\text{neg}}$ by [Definition 23](#def-negative-agreement).
+> *Proof*. By [Exercise 10](#exr-neg-agreement-harmonic), the harmonic mean equals $2d / (2d + b + c)$, which is $\widehat{p}_{\text{neg}}$ by [Definition 25](#def-estimated-negative-agreement).
 
 > **NOTE:**
 >
-> **Example 24 (Negative agreement of the COVID-19 test as a harmonic mean)** For the agreement table of [Example 16](#exm-agreement-table-covid), the estimated negative predictive value is $9{,}207 / 9{,}214$ and the estimated specificity is $9{,}207 / 9{,}300$ ([Example 22](#exm-agreement-test-measures)). [Theorem 8](#thm-neg-agreement-harmonic) gives:
+> **Example 27 (Estimated negative agreement of the COVID-19 test as a harmonic mean)**
+>
+> For the agreement table of [Example 16](#exm-agreement-table-covid), the estimated negative predictive value is $9{,}207 / 9{,}214$ and the estimated specificity is $9{,}207 / 9{,}300$ ([Example 25](#exm-agreement-test-measures)). [Theorem 8](#thm-neg-agreement-harmonic) gives:
 >
 > $$\begin{aligned}
-> p_{\text{neg}}
+> \widehat{p}_{\text{neg}}
 > &= \frac{2}{\frac{1}{9{,}207 / 9{,}214} + \frac{1}{9{,}207 / 9{,}300}}
 > && \text{(harmonic mean of the two estimates)} \\
 > &= \frac{2}{\frac{9{,}214}{9{,}207} + \frac{1}{9{,}207 / 9{,}300}}
@@ -1376,28 +1504,28 @@ So far, we have compared a test with the true disease status. The same tools app
 > &\approx 0.995
 > && \text{(divide)}
 > \end{aligned}
-> \tag{69}$$
+> \tag{75}$$
 >
-> which matches [Example 20](#exm-negative-agreement).
+> which matches [Example 22](#exm-estimated-negative-agreement).
 
 ## 3.3 Cohen’s kappa
 
 > **NOTE:**
 >
-> **Definition 26 (Chance agreement)** Let:
+> **Definition 29 (Chance agreement)** Let:
 >
 > - $A$ be the [event](https://morrison-lab.github.io/pds/probability-basics.html#def-event) that the agent makes a [positive classification](#def-positive-classification) for an observation drawn from a [population](exploratory-descriptive.llms.md#def-population), with [complement](https://morrison-lab.github.io/pds/probability-basics.html#def-complement) $\neg A$.
 > - $R$ be the event that the reference makes a positive classification for the same observation, with complement $\neg R$.
 >
 > The **chance agreement** of the agent and the reference on that population is the [overall agreement](#def-overall-agreement) they would have if $A$ and $R$ were [statistically independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) with their marginal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(A\right)\mathclose{}}$ and ${\Pr\mathopen{}\left(R\right)\mathclose{}}$:
 >
-> $$p_e \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(A\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(R\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg A\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(\neg R\right)\mathclose{}} \tag{70}$$
+> $$p_e \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(A\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(R\right)\mathclose{}} + {\Pr\mathopen{}\left(\neg A\right)\mathclose{}} \cdot{\Pr\mathopen{}\left(\neg R\right)\mathclose{}} \tag{76}$$
 >
 > Source: Cohen [\[13\]](#ref-cohen1960coefficient).
 
 > **NOTE:**
 >
-> **Example 25 (Chance agreement for the COVID-19 test)**
+> **Example 28 (Chance agreement for the COVID-19 test)**
 >
 > Apply the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity) to the [population](exploratory-descriptive.llms.md#def-population) of [Example 8](#exm-prevalence), with the test as the agent ($A = {+}$) and the disease status as the reference ($R = D$). By [Theorem 2](#thm-prob-positive), with [sensitivity](#def-sensitivity) $\mathrm{sens}= 0.99$, [specificity](#def-specificity) $\mathrm{spec}= 0.99$, and [prevalence](#def-prevalence) $\pi= {\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07$, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of a [positive](#def-positive-classification) test is:
 >
@@ -1414,7 +1542,7 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.0786
 > && \text{(add)}
 > \end{aligned}
-> \tag{71}$$
+> \tag{77}$$
 >
 > By the [complement rule](https://morrison-lab.github.io/pds/probability-basics.html#cor-p-neg0) and [Theorem 1](#thm-negative-classification-complement), the probability of a [negative](#def-negative-classification) test is:
 >
@@ -1429,7 +1557,7 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.9214
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{72}$$
+> \tag{78}$$
 >
 > With ${\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07$ and ${\Pr\mathopen{}\left(\neg D\right)\mathclose{}} = 0.93$ ([Example 8](#exm-prevalence)), the [chance agreement](#def-chance-agreement) is:
 >
@@ -1444,21 +1572,21 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.862404
 > && \text{(add)}
 > \end{aligned}
-> \tag{73}$$
+> \tag{79}$$
 >
 > Because nearly everyone tests negative and does not have COVID-19, two [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) classifiers with ${\Pr\mathopen{}\left({+}\right)\mathclose{}} = 0.0786$ and ${\Pr\mathopen{}\left(D\right)\mathclose{}} = 0.07$ would agree on about 86% of people by chance alone.
 
 > **NOTE:**
 >
-> **Definition 27 (Estimated chance agreement)** The **estimated chance agreement** of an [agreement table](#def-agreement-table) [estimates](estimation.llms.md#def-estimate) the [chance agreement](#def-chance-agreement) $p_e$ by replacing the marginal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(A\right)\mathclose{}}$, ${\Pr\mathopen{}\left(R\right)\mathclose{}}$, ${\Pr\mathopen{}\left(\neg A\right)\mathclose{}}$, and ${\Pr\mathopen{}\left(\neg R\right)\mathclose{}}$ with the table’s marginal [sample proportions](exploratory-descriptive.llms.md#def-sample-proportion) $(a + b) / n$, $(a + c) / n$, $(c + d) / n$, and $(b + d) / n$:
+> **Definition 30 (Estimated chance agreement)** The **estimated chance agreement** of an [agreement table](#def-agreement-table) [estimates](estimation.llms.md#def-estimate) the [chance agreement](#def-chance-agreement) $p_e$ by replacing the marginal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left(A\right)\mathclose{}}$, ${\Pr\mathopen{}\left(R\right)\mathclose{}}$, ${\Pr\mathopen{}\left(\neg A\right)\mathclose{}}$, and ${\Pr\mathopen{}\left(\neg R\right)\mathclose{}}$ with the table’s marginal [sample proportions](exploratory-descriptive.llms.md#def-sample-proportion) $(a + b) / n$, $(a + c) / n$, $(c + d) / n$, and $(b + d) / n$:
 >
-> $$\widehat{p}_e \stackrel{\text{def}}{=}\frac{(a + b)(a + c) + (c + d)(b + d)}{n^2} \tag{74}$$
+> $$\widehat{p}_e \stackrel{\text{def}}{=}\frac{(a + b)(a + c) + (c + d)(b + d)}{n^2} \tag{80}$$
 >
 > Source: Cohen [\[13\]](#ref-cohen1960coefficient).
 
 > **NOTE:**
 >
-> **Example 26 (Estimated chance agreement for the COVID-19 test)** For the [agreement table](#def-agreement-table) of [Example 16](#exm-agreement-table-covid), the [estimated chance agreement](#def-estimated-chance-agreement) is:
+> **Example 29 (Estimated chance agreement for the COVID-19 test)** For the [agreement table](#def-agreement-table) of [Example 16](#exm-agreement-table-covid), the [estimated chance agreement](#def-estimated-chance-agreement) is:
 >
 > $$\begin{aligned}
 > \widehat{p}_e
@@ -1473,21 +1601,21 @@ So far, we have compared a test with the true disease status. The same tools app
 > &= 0.862404
 > && \text{(divide)}
 > \end{aligned}
-> \tag{75}$$
+> \tag{81}$$
 >
-> This [estimate](estimation.llms.md#def-estimate) equals the [chance agreement](#def-chance-agreement) $p_e = 0.862404$ of [Example 25](#exm-chance-agreement), because the table’s marginal [sample proportions](exploratory-descriptive.llms.md#def-sample-proportion) equal the marginal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left({+}\right)\mathclose{}}$, ${\Pr\mathopen{}\left(D\right)\mathclose{}}$, ${\Pr\mathopen{}\left({-}\right)\mathclose{}}$, and ${\Pr\mathopen{}\left(\neg D\right)\mathclose{}}$.
+> This [estimate](estimation.llms.md#def-estimate) equals the [chance agreement](#def-chance-agreement) $p_e = 0.862404$ of [Example 28](#exm-chance-agreement), because the table’s marginal [sample proportions](exploratory-descriptive.llms.md#def-sample-proportion) equal the marginal [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\Pr\mathopen{}\left({+}\right)\mathclose{}}$, ${\Pr\mathopen{}\left(D\right)\mathclose{}}$, ${\Pr\mathopen{}\left({-}\right)\mathclose{}}$, and ${\Pr\mathopen{}\left(\neg D\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> **Definition 28 (Cohen’s kappa)** For an agent and a reference with [chance agreement](#def-chance-agreement) $p_e < 1$, **Cohen’s kappa** is the agreement beyond chance, as a fraction of the largest possible agreement beyond chance, built from the [overall agreement](#def-overall-agreement) $p_o$ and the chance agreement $p_e$:
+> **Definition 31 (Cohen’s kappa)** For an agent and a reference with [chance agreement](#def-chance-agreement) $p_e < 1$, **Cohen’s kappa** is the agreement beyond chance, as a fraction of the largest possible agreement beyond chance, built from the [overall agreement](#def-overall-agreement) $p_o$ and the chance agreement $p_e$:
 >
-> $$\kappa \stackrel{\text{def}}{=}\frac{p_o - p_e}{1 - p_e} \tag{76}$$
+> $$\kappa \stackrel{\text{def}}{=}\frac{p_o - p_e}{1 - p_e} \tag{82}$$
 >
 > Source: Cohen [\[13\]](#ref-cohen1960coefficient); Wikipedia contributors [\[15\]](#ref-wikipedia_cohens_kappa).
 
 > **NOTE:**
 >
-> **Example 27 (Cohen’s kappa for the COVID-19 test)** For the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity) in the [population](exploratory-descriptive.llms.md#def-population) of [Example 8](#exm-prevalence), the [overall agreement](#def-overall-agreement) is $p_o = 0.99$ ([Example 17](#exm-overall-agreement)) and the [chance agreement](#def-chance-agreement) is $p_e = 0.862404$ ([Example 25](#exm-chance-agreement)), so [Cohen’s kappa](#def-cohen-kappa) is:
+> **Example 30 (Cohen’s kappa for the COVID-19 test)** For the COVID-19 test of [Example 6](#exm-sensitivity) and [Example 7](#exm-specificity) in the [population](exploratory-descriptive.llms.md#def-population) of [Example 8](#exm-prevalence), the [overall agreement](#def-overall-agreement) is $p_o = 0.99$ ([Example 17](#exm-overall-agreement)) and the [chance agreement](#def-chance-agreement) is $p_e = 0.862404$ ([Example 28](#exm-chance-agreement)), so [Cohen’s kappa](#def-cohen-kappa) is:
 >
 > $$\begin{aligned}
 > \kappa
@@ -1500,19 +1628,19 @@ So far, we have compared a test with the true disease status. The same tools app
 > &\approx 0.927
 > && \text{(divide)}
 > \end{aligned}
-> \tag{77}$$
+> \tag{83}$$
 
 > **NOTE:**
 >
-> **Definition 29 (Estimated Cohen’s kappa)** For an [agreement table](#def-agreement-table) with [estimated chance agreement](#def-estimated-chance-agreement) $\widehat{p}_e < 1$, the **estimated Cohen’s kappa** [estimates](estimation.llms.md#def-estimate) [Cohen’s kappa](#def-cohen-kappa) $\kappa$ from the [estimated overall agreement](#def-estimated-overall-agreement) $\widehat{p}_o$ and the estimated chance agreement $\widehat{p}_e$:
+> **Definition 32 (Estimated Cohen’s kappa)** For an [agreement table](#def-agreement-table) with [estimated chance agreement](#def-estimated-chance-agreement) $\widehat{p}_e < 1$, the **estimated Cohen’s kappa** [estimates](estimation.llms.md#def-estimate) [Cohen’s kappa](#def-cohen-kappa) $\kappa$ from the [estimated overall agreement](#def-estimated-overall-agreement) $\widehat{p}_o$ and the estimated chance agreement $\widehat{p}_e$:
 >
-> $$\hat{\kappa}\stackrel{\text{def}}{=}\frac{\widehat{p}_o - \widehat{p}_e}{1 - \widehat{p}_e} \tag{78}$$
+> $$\hat{\kappa}\stackrel{\text{def}}{=}\frac{\widehat{p}_o - \widehat{p}_e}{1 - \widehat{p}_e} \tag{84}$$
 >
 > Source: Cohen [\[13\]](#ref-cohen1960coefficient); Wikipedia contributors [\[15\]](#ref-wikipedia_cohens_kappa).
 
 > **NOTE:**
 >
-> **Example 28 (Estimated Cohen’s kappa for the COVID-19 test)** For the [agreement table](#def-agreement-table) of [Example 16](#exm-agreement-table-covid), the [estimated overall agreement](#def-estimated-overall-agreement) is $\widehat{p}_o = 0.99$ ([Example 18](#exm-estimated-overall-agreement)) and the [estimated chance agreement](#def-estimated-chance-agreement) is $\widehat{p}_e = 0.862404$ ([Example 26](#exm-estimated-chance-agreement)), so the [estimated Cohen’s kappa](#def-estimated-cohen-kappa) is:
+> **Example 31 (Estimated Cohen’s kappa for the COVID-19 test)** For the [agreement table](#def-agreement-table) of [Example 16](#exm-agreement-table-covid), the [estimated overall agreement](#def-estimated-overall-agreement) is $\widehat{p}_o = 0.99$ ([Example 18](#exm-estimated-overall-agreement)) and the [estimated chance agreement](#def-estimated-chance-agreement) is $\widehat{p}_e = 0.862404$ ([Example 29](#exm-estimated-chance-agreement)), so the [estimated Cohen’s kappa](#def-estimated-cohen-kappa) is:
 >
 > $$\begin{aligned}
 > \hat{\kappa}
@@ -1525,7 +1653,7 @@ So far, we have compared a test with the true disease status. The same tools app
 > &\approx 0.927
 > && \text{(divide)}
 > \end{aligned}
-> \tag{79}$$
+> \tag{85}$$
 >
 > ``` downlit
 > kappa_from_table <- function(a, b, c, d) {
@@ -1538,11 +1666,13 @@ So far, we have compared a test with the true disease status. The same tools app
 > #> [1] 0.927323
 > ```
 >
-> This [estimate](estimation.llms.md#def-estimate) equals [Cohen’s kappa](#def-cohen-kappa) $\kappa \approx 0.927$ of [Example 27](#exm-cohen-kappa-covid), because $\widehat{p}_o = p_o$ and $\widehat{p}_e = p_e$.
+> This [estimate](estimation.llms.md#def-estimate) equals [Cohen’s kappa](#def-cohen-kappa) $\kappa \approx 0.927$ of [Example 30](#exm-cohen-kappa-covid), because $\widehat{p}_o = p_o$ and $\widehat{p}_e = p_e$.
 
 > **NOTE:**
 >
-> **Example 29 (High agreement but low kappa)** Now apply the same test to $n = 100{,}000$ people in a [population](exploratory-descriptive.llms.md#def-population) where the [prevalence](#def-prevalence) is only 0.5%. Then:
+> **Example 32 (High agreement but low kappa)**
+>
+> Now apply the same test to $n = 100{,}000$ people in a [population](exploratory-descriptive.llms.md#def-population) where the [prevalence](#def-prevalence) is only 0.5%. Then:
 >
 > - $0.005 \times 100{,}000 = 500$ people have COVID-19 and $100{,}000 - 500 = 99{,}500$ do not;
 > - with 99% [sensitivity](#def-sensitivity), the test is positive for $a = 0.99 \times 500 = 495$ people with COVID-19 and negative for $c = 500 - 495 = 5$;
@@ -1561,13 +1691,15 @@ So far, we have compared a test with the true disease status. The same tools app
 > #>   0.9900   0.4975   0.9949   0.4937
 > ```
 >
-> The [estimated overall agreement](#def-estimated-overall-agreement) is still 0.99, but the [estimated Cohen’s kappa](#def-estimated-cohen-kappa) drops to about 0.49 and the [positive agreement](#def-positive-agreement) to about 0.50, while the [negative agreement](#def-negative-agreement) stays at about 0.995. The positive and negative agreements show where the classifiers disagree: the test and the reference agree on negatives and disagree on about half of the positive calls.
+> The [estimated overall agreement](#def-estimated-overall-agreement) is still 0.99, but the [estimated Cohen’s kappa](#def-estimated-cohen-kappa) drops to about 0.49 and the [estimated positive agreement](#def-estimated-positive-agreement) to about 0.50, while the [estimated negative agreement](#def-estimated-negative-agreement) stays at about 0.995. Comparing the last two [estimates](estimation.llms.md#def-estimate) shows where the classifiers disagree: the test and the reference agree on negatives and disagree on about half of the positive calls.
 >
 > Source: Feinstein and Cicchetti [\[16\]](#ref-feinstein1990high) (the first paradox).
 
 > **NOTE:**
 >
-> *Remark 3* (Kappa depends on prevalence). When both classifiers call one [class](#def-class) rarely, the [chance agreement](#def-chance-agreement) $p_e$ is close to 1, so the same [overall agreement](#def-overall-agreement) leaves little room for agreement beyond chance, and [Cohen’s kappa](#def-cohen-kappa) can be low even when the overall agreement is high, as [Example 29](#exm-kappa-paradox) shows. Cicchetti and Feinstein [\[14\]](#ref-cicchetti1990high) recommend reporting the [positive agreement](#def-positive-agreement) and [negative agreement](#def-negative-agreement) alongside Cohen’s kappa, so that poor agreement on the rarer class is not hidden.
+> *Remark 3* (Kappa depends on prevalence).
+>
+> When both classifiers call one [class](#def-class) rarely, the [chance agreement](#def-chance-agreement) $p_e$ is close to 1, so the same [overall agreement](#def-overall-agreement) leaves little room for agreement beyond chance, and [Cohen’s kappa](#def-cohen-kappa) can be low even when the overall agreement is high, as [Example 32](#exm-kappa-paradox) shows. Cicchetti and Feinstein [\[14\]](#ref-cicchetti1990high) recommend reporting the [estimated positive agreement](#def-estimated-positive-agreement) and [estimated negative agreement](#def-estimated-negative-agreement) alongside Cohen’s kappa, so that poor agreement on the rarer class is not hidden.
 >
 > Source: Feinstein and Cicchetti [\[16\]](#ref-feinstein1990high); Cicchetti and Feinstein [\[14\]](#ref-cicchetti1990high).
 
@@ -1595,13 +1727,16 @@ So far, we have compared a test with the true disease status. The same tools app
 - [Definition 20 (Overall agreement)](#def-overall-agreement)
 - [Definition 21 (Estimated overall agreement)](#def-estimated-overall-agreement)
 - [Definition 22 (Positive agreement)](#def-positive-agreement)
-- [Definition 23 (Negative agreement)](#def-negative-agreement)
-- [Definition 24 (Agent-only rate)](#def-agent-only-rate)
-- [Definition 25 (Test measures estimated from an agreement table)](#def-agreement-test-measures)
-- [Definition 26 (Chance agreement)](#def-chance-agreement)
-- [Definition 27 (Estimated chance agreement)](#def-estimated-chance-agreement)
-- [Definition 28 (Cohen’s kappa)](#def-cohen-kappa)
-- [Definition 29 (Estimated Cohen’s kappa)](#def-estimated-cohen-kappa)
+- [Definition 23 (Estimated positive agreement)](#def-estimated-positive-agreement)
+- [Definition 24 (Negative agreement)](#def-negative-agreement)
+- [Definition 25 (Estimated negative agreement)](#def-estimated-negative-agreement)
+- [Definition 26 (Agent-only rate)](#def-agent-only-rate)
+- [Definition 27 (Estimated agent-only rate)](#def-estimated-agent-only-rate)
+- [Definition 28 (Test measures estimated from an agreement table)](#def-agreement-test-measures)
+- [Definition 29 (Chance agreement)](#def-chance-agreement)
+- [Definition 30 (Estimated chance agreement)](#def-estimated-chance-agreement)
+- [Definition 31 (Cohen’s kappa)](#def-cohen-kappa)
+- [Definition 32 (Estimated Cohen’s kappa)](#def-estimated-cohen-kappa)
 
 # References
 
