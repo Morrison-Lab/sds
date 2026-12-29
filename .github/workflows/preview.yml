@@ -52,6 +52,9 @@ jobs:
       # llms.txt from its own output.
       formats: 'docx revealjs html'
       # With the `preview:pdf` label, the handouts render one page at a time.
+      # gha runs this pass apart from `formats`, so `pdf` is not listed there,
+      # and skips it when the PR lacks that label (its input
+      # `per-file-without-label` is false unless a caller sets it).
       # One render of all four formats ran out of Quarto's 12 GB of memory
       # on page 29 of 34 (sds#813).
       per-file-formats: pdf
