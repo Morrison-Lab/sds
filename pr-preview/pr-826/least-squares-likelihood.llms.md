@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 08:25:00 (PST)
+Last modified: 2026-12-30 09:46:30 (PST)
 
 Fitting a regression by [least squares](correlation-regression.llms.md#def-ols), by the smallest [mean squared error](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse), and by [maximum likelihood](intro-MLEs.llms.md#def-mle) under [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) errors all give the same [estimate](estimation.llms.md#def-estimate) of the parameters of the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation).
 
@@ -558,7 +558,7 @@ slope_curve
 > &= \frac{\operatorname{RSS}_0 - \operatorname{RSS}_1}{2} \cdot\frac{16}{\operatorname{RSS}_1}
 > && \text{(invert)}\\
 > &= \frac{16}{2} \cdot\frac{\operatorname{RSS}_0 - \operatorname{RSS}_1}{\operatorname{RSS}_1}
-> && \text{(reorder)}\\
+> && \text{(order)}\\
 > &= 8 \cdot\frac{\operatorname{RSS}_0 - \operatorname{RSS}_1}{\operatorname{RSS}_1}
 > && \text{(divide)}\\
 > \frac{F}{8}
@@ -567,13 +567,9 @@ slope_curve
 > \end{aligned}
 > \tag{17}$$
 >
-> [Equation 13](#eq-nested-lrt) gives $\Lambda$ from that relative drop:
+> [Equation 13](#eq-nested-lrt) gives $\Lambda$ as $20 {\operatorname{log}\mathopen{}\left\{1 + d\right\}\mathclose{}}$ for a relative drop $d$, and [Equation 17](#eq-lrt-partial-f-exercise-drop) says that $d$ is $F / 8$:
 >
-> $$\begin{aligned}
-> \Lambda
-> &= 20 {\operatorname{log}\mathopen{}\left\{1 + \frac{\operatorname{RSS}_0 - \operatorname{RSS}_1}{\operatorname{RSS}_1}\right\}\mathclose{}}\\
-> &= 20 {\operatorname{log}\mathopen{}\left\{1 + \frac{F}{8}\right\}\mathclose{}}.
-> \end{aligned}
+> $$\Lambda= 20 {\operatorname{log}\mathopen{}\left\{1 + \frac{F}{8}\right\}\mathclose{}}
 > \tag{18}$$
 
 > **NOTE:**
@@ -635,7 +631,7 @@ slope_curve
 
 > **NOTE:**
 >
-> **Corollary 3 (For a fixed partial F-statistic, the likelihood ratio statistic approaches** $\operatorname{df}$ times it) Hold $\operatorname{df}$, $p$, and the [partial F-statistic](r-squared-nested-models.llms.md#def-partial-f-test) $F$ fixed. As the number of [observations](exploratory-descriptive.llms.md#def-observation) grows, the [likelihood ratio statistic](intro-MLEs.llms.md#def-lrt-stat) of [Theorem 4](#thm-lrt-partial-f) has the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit)
+> **Corollary 3 (For a fixed partial F-statistic, the likelihood ratio statistic approaches** $\operatorname{df}$ times it) In the setting of [Theorem 4](#thm-lrt-partial-f), hold $\operatorname{df}$, $p$, and the [partial F-statistic](r-squared-nested-models.llms.md#def-partial-f-test) $F$ fixed. As the number of [observations](exploratory-descriptive.llms.md#def-observation) $n$ grows, the [likelihood ratio statistic](intro-MLEs.llms.md#def-lrt-stat) has the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit)
 >
 > $$\lim_{n\to \infty} n{\operatorname{log}\mathopen{}\left\{1 + \frac{\operatorname{df}\cdot F}{n- p- 1}\right\}\mathclose{}} = \operatorname{df}\cdot F \tag{22}$$
 
@@ -711,13 +707,13 @@ slope_curve
 > >   ggplot2::scale_color_viridis_d(end = 0.85)
 > > ```
 > >
-> > [![Four curves that rise from 0 and bend down, one per sample size, beside a dashed straight line of slope 2. Each curve starts above the line, meets it near a partial F-statistic of 5, and ends below it. The curve for 10 observations bends the most, and the curve for 200 observations nearly lies on the line.](least-squares-likelihood_files/figure-html/lrt-partial-f-limit-1.png)](least-squares-likelihood_files/figure-html/lrt-partial-f-limit-1.png "Figure 6: The likelihood ratio statistic of two nested Gaussian regressions as a function of their partial F-statistic, for p= 3 and \operatorname{df}= 2. The dashed line is \operatorname{df}\cdot F, the limit in Corollary 3.")
+> > [![Four curves that rise from 0 and bend down, one per sample size, beside a dashed straight line of slope 2. Each curve starts above the line, meets it at a partial F-statistic between 4 and 5, and ends below it. The curve for 10 observations bends the most, and the curve for 200 observations nearly lies on the line.](least-squares-likelihood_files/figure-html/lrt-partial-f-limit-1.png)](least-squares-likelihood_files/figure-html/lrt-partial-f-limit-1.png "Figure 6: The likelihood ratio statistic of two nested Gaussian regressions as a function of their partial F-statistic, for p= 3 and \operatorname{df}= 2. The dashed line is \operatorname{df}\cdot F, the limit in Corollary 3.")
 > >
 > > Figure 6: The [likelihood ratio statistic](intro-MLEs.llms.md#def-lrt-stat) of two [nested](r-squared-nested-models.llms.md#def-nested-regression-models) [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) regressions as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of their [partial F-statistic](r-squared-nested-models.llms.md#def-partial-f-test), for $p= 3$ and $\operatorname{df}= 2$. The dashed line is $\operatorname{df}\cdot F$, the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) in [Corollary 3](#cor-lrt-partial-f-limit).
 
 > **NOTE:**
 >
-> **Theorem 5 (The distribution of** $\operatorname{df}$ times the partial F-statistic converges to a chi-square distribution) Let the [errors](model-validation.llms.md#def-noise) $\varepsilon$ of the [larger model](r-squared-nested-models.llms.md#def-nested-regression-models) be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and a common [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$, and let the [null hypothesis](inference.llms.md#def-null-hypothesis) that the smaller model is correct hold. Let $V_1$ have the [chi-square distribution](inference.llms.md#def-chi-square-dist) $\chi^{2}_{\operatorname{df}}$, and hold $\operatorname{df}$ and $p$ fixed. Then for every positive number $v$, the [partial F-statistic](r-squared-nested-models.llms.md#def-partial-f-test) $F$ satisfies
+> **Theorem 5 (The distribution of** $\operatorname{df}$ times the partial F-statistic converges to a chi-square distribution) Let two [nested linear regression models](r-squared-nested-models.llms.md#def-nested-regression-models) describe the same $n$ [observations](exploratory-descriptive.llms.md#def-observation). Let the [larger model](r-squared-nested-models.llms.md#def-nested-regression-models) have $p$ [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) besides the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and let the smaller one have $\operatorname{df}$ fewer, where $\operatorname{df}$ is a [positive integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-positive-integer). Let the [errors](model-validation.llms.md#def-noise) $\varepsilon_1, \ldots, \varepsilon_{n}$ of the larger model be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and a common [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$, and let the [null hypothesis](inference.llms.md#def-null-hypothesis) that the smaller model is correct hold. Let $V_1$ have the [chi-square distribution](inference.llms.md#def-chi-square-dist) $\chi^{2}_{\operatorname{df}}$, and hold $\operatorname{df}$ and $p$ fixed as $n$ grows. Then for every positive number $v$, the [partial F-statistic](r-squared-nested-models.llms.md#def-partial-f-test) $F$ of the two models satisfies
 >
 > $$\lim_{n\to \infty} {\Pr\mathopen{}\left(\operatorname{df}\cdot F \le v\right)\mathclose{}} = {\Pr\mathopen{}\left(V_1 \le v\right)\mathclose{}} \tag{26}$$
 
@@ -729,8 +725,12 @@ slope_curve
 > &{\Pr\mathopen{}\left(\operatorname{df}\cdot F \le v\right)\mathclose{}}\\
 > &\quad= {\Pr\mathopen{}\left(\operatorname{df}\cdot\frac{V_1 / \operatorname{df}}{R} \le v\right)\mathclose{}}
 > && \text{(replace)}\\
+> &\quad= {\Pr\mathopen{}\left(\frac{\operatorname{df}}{\operatorname{df}} \cdot\frac{V_1}{R} \le v\right)\mathclose{}}
+> && \text{(group)}\\
+> &\quad= {\Pr\mathopen{}\left(1 \cdot\frac{V_1}{R} \le v\right)\mathclose{}}
+> && \text{(divide)}\\
 > &\quad= {\Pr\mathopen{}\left(\frac{V_1}{R} \le v\right)\mathclose{}}
-> && \text{(cancel $\operatorname{df}$)}\\
+> && \text{(multiply)}\\
 > &\quad= {\Pr\mathopen{}\left(V_1 \le vR\right)\mathclose{}}
 > && \text{(times $R$)}
 > \end{aligned}
@@ -740,7 +740,22 @@ slope_curve
 >
 > $$\lim_{n\to \infty} {\Pr\mathopen{}\left(\mathopen{}\left|R - 1\right|\mathclose{} > \delta\right)\mathclose{}} = 0 \tag{28}$$
 >
-> Fix a number $\delta$ between $0$ and $1$. When $R$ lies between $1 - \delta$ and $1 + \delta$, the product $vR$ lies between $v(1 - \delta)$ and $v(1 + \delta)$. So [Equation 27](#eq-partial-f-large-sample-ratio) gives
+> Fix a number $\delta$ between $0$ and $1$. If $\mathopen{}\left|R - 1\right|\mathclose{} > \delta$ does not hold, then the product $vR$ lies between $v(1 - \delta)$ and $v(1 + \delta)$, because $v$ is positive. Two facts about [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) follow:
+>
+> - If $V_1 \le v(1 - \delta)$, then $V_1 \le vR$ or $\mathopen{}\left|R - 1\right|\mathclose{} > \delta$.
+> - If $V_1 \le vR$, then $V_1 \le v(1 + \delta)$ or $\mathopen{}\left|R - 1\right|\mathclose{} > \delta$.
+>
+> The probability that at least one of two events happens is at most the sum of their probabilities:
+>
+> $$\begin{aligned}
+> &{\Pr\mathopen{}\left(V_1 \le v(1 - \delta)\right)\mathclose{}}\\
+> &\quad\le {\Pr\mathopen{}\left(V_1 \le vR\right)\mathclose{}} + {\Pr\mathopen{}\left(\mathopen{}\left|R - 1\right|\mathclose{} > \delta\right)\mathclose{}}\\
+> &{\Pr\mathopen{}\left(V_1 \le vR\right)\mathclose{}}\\
+> &\quad\le {\Pr\mathopen{}\left(V_1 \le v(1 + \delta)\right)\mathclose{}} + {\Pr\mathopen{}\left(\mathopen{}\left|R - 1\right|\mathclose{} > \delta\right)\mathclose{}}
+> \end{aligned}
+> \tag{29}$$
+>
+> By [Equation 27](#eq-partial-f-large-sample-ratio), ${\Pr\mathopen{}\left(V_1 \le vR\right)\mathclose{}}$ is ${\Pr\mathopen{}\left(\operatorname{df}\cdot F \le v\right)\mathclose{}}$. Put that into both lines of [Equation 29](#eq-partial-f-large-sample-events), and subtract ${\Pr\mathopen{}\left(\mathopen{}\left|R - 1\right|\mathclose{} > \delta\right)\mathclose{}}$ from both sides of the first line:
 >
 > $$\begin{aligned}
 > &{\Pr\mathopen{}\left(\operatorname{df}\cdot F \le v\right)\mathclose{}}\\
@@ -748,9 +763,9 @@ slope_curve
 > &{\Pr\mathopen{}\left(\operatorname{df}\cdot F \le v\right)\mathclose{}}\\
 > &\quad\le {\Pr\mathopen{}\left(V_1 \le v(1 + \delta)\right)\mathclose{}} + {\Pr\mathopen{}\left(\mathopen{}\left|R - 1\right|\mathclose{} > \delta\right)\mathclose{}}
 > \end{aligned}
-> \tag{29}$$
+> \tag{30}$$
 >
-> Let $\gamma$ be any positive number. The [cumulative distribution function](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) of $V_1$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), since $V_1$ has a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf). So for a small enough $\delta$, ${\Pr\mathopen{}\left(V_1 \le v(1 - \delta)\right)\mathclose{}}$ and ${\Pr\mathopen{}\left(V_1 \le v(1 + \delta)\right)\mathclose{}}$ are both within $\gamma / 2$ of ${\Pr\mathopen{}\left(V_1 \le v\right)\mathclose{}}$. With that $\delta$, [Equation 28](#eq-partial-f-large-sample-lln) makes ${\Pr\mathopen{}\left(\mathopen{}\left|R - 1\right|\mathclose{} > \delta\right)\mathclose{}}$ less than $\gamma / 2$ for every large enough $n$. Then [Equation 29](#eq-partial-f-large-sample-bounds) puts ${\Pr\mathopen{}\left(\operatorname{df}\cdot F \le v\right)\mathclose{}}$ within $\gamma$ of ${\Pr\mathopen{}\left(V_1 \le v\right)\mathclose{}}$, which is the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) in [Equation 26](#eq-partial-f-large-sample).
+> Let $\gamma$ be any positive number. The [cumulative distribution function](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) of $V_1$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), since $V_1$ has a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf). So for a small enough $\delta$, ${\Pr\mathopen{}\left(V_1 \le v(1 - \delta)\right)\mathclose{}}$ and ${\Pr\mathopen{}\left(V_1 \le v(1 + \delta)\right)\mathclose{}}$ are both within $\gamma / 2$ of ${\Pr\mathopen{}\left(V_1 \le v\right)\mathclose{}}$. With that $\delta$, [Equation 28](#eq-partial-f-large-sample-lln) makes ${\Pr\mathopen{}\left(\mathopen{}\left|R - 1\right|\mathclose{} > \delta\right)\mathclose{}}$ less than $\gamma / 2$ for every large enough $n$. Then [Equation 30](#eq-partial-f-large-sample-bounds) puts ${\Pr\mathopen{}\left(\operatorname{df}\cdot F \le v\right)\mathclose{}}$ within $\gamma$ of ${\Pr\mathopen{}\left(V_1 \le v\right)\mathclose{}}$, which is the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) in [Equation 26](#eq-partial-f-large-sample).
 
 > **NOTE:**
 >

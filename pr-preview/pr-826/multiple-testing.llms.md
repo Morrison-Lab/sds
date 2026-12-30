@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 08:25:00 (PST)
+Last modified: 2026-12-30 09:46:30 (PST)
 
 A [p-value](inference.llms.md#def-p-value) answers a question about one hypothesis. Many studies ask the question many times: a gene expression study tests every gene for a difference between two tumor types, and a screening study tests every candidate drug. Each test that uses the usual [significance level](inference.llms.md#def-significance-level) has a small chance of flagging a null hypothesis that is true, and those chances add up over thousands of tests [\[1\]](#ref-wikipedia_multiple_comparisons_problem).
 
@@ -911,7 +911,7 @@ table(tumor_class = khan_pair$tumor_class)
 
 > **NOTE:**
 >
-> **Exercise 5 (Distribution of the standardized range of the group means)** Let there be $k$ groups with $r$ [observations](exploratory-descriptive.llms.md#def-observation) each. Let both $k$ and $r$ be at least two. Let all the observations be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_j$ in group $j$ and the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ in every group. Let $n = kr$ be the number of observations, and let $\sigma= \sqrt{\sigma^2}$. The observations and these [parameters](bayesian-inference.llms.md#def-parameter-space) give three variables:
+> **Exercise 5 (Distribution of the standardized range of the group means)** Let there be $k$ groups with $r$ [observations](exploratory-descriptive.llms.md#def-observation) each. Let both $k$ and $r$ be at least two. Let all the observations be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_j$ in group $j$ and the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ in every group. Let $n = kr$ be the number of observations, and let $\sigma= \sqrt{\sigma^2}$. The observations and these [parameters](exploratory-descriptive.llms.md#def-population-parameter) give three variables:
 >
 > $$\begin{aligned}
 > Z_j &\stackrel{\text{def}}{=}\sqrt{r} ({\bar{y}}_j - \mu_j) / \sigma\\
