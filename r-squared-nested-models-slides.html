@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 15:46:49 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 19:40:50 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -402,13 +402,121 @@ text-align: center;
 \end{aligned}
 \]</span></span></p>
 </div>
+</section><section class="slide level2"><div id="def-explained-sum-of-squares" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Explained sum of squares)</strong></span> Let a <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-statistical-model" class="cross-site-xref">fitted model</a> with parameter <a href="estimation.html#def-estimate">estimate</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\)</span> <!-- check-prose-symbols: allow: the model enters only through its fitted values --> <!-- check-forward-crossrefs: allow: lds holds the definition of a fitted model, and every regression page here uses it --> have the <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value" class="cross-site-xref">fitted value</a> <span class="math inline">\(\hat{y}_i\)</span> for <a href="exploratory-descriptive.html#def-observation">observation</a> <span class="math inline">\(i\)</span>, <!-- check-forward-crossrefs: allow: lds holds the definition of a fitted value, and every regression page here uses it --> and let <span class="math inline">\({\bar{y}}\)</span> be the <a href="exploratory-descriptive.html#def-sample-mean">sample mean</a> of the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcomes</a> <span class="math inline">\(y_1, \ldots, y_n\)</span>. The <strong>explained sum of squares</strong> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squared</a> differences between the fitted values <span class="math inline">\(\hat{y}_i\)</span> and <span class="math inline">\({\bar{y}}\)</span>:</p>
+<p><span id="eq-explained-sum-of-squares"><span class="math display">\[
+\operatorname{ESS}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}) \stackrel{\text{def}}{=}\sum_{i=1}^n{\mathopen{}\left(\hat{y}_i- {\bar{y}}\right)\mathclose{}}^{2}.
+\tag{1}\]</span></span></p>
+<p>Source: <span class="citation" data-cites="wikipedia_explained_sum_of_squares">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-explained-sum-of-squares" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Explained sum of squares of a line through three points)</strong></span> Consider the three <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcomes</a> of <a href="#/exm-tss" class="quarto-xref">Example&nbsp;1</a>, <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, and <span class="math inline">\(2\)</span>. Let their <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input" class="cross-site-xref">predictor</a> values be <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, and <span class="math inline">\(2\)</span>. The <a href="exploratory-descriptive.html#def-sample-mean">sample mean</a> of the outcomes is <span class="math inline">\({\bar{y}}= 5/3\)</span>. The <a href="correlation-regression.html#def-ols">OLS</a> line has <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a> <span class="math inline">\(\hat{\beta}_{0}= 7/6\)</span> and <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> <span class="math inline">\(\hat{\beta}_{x} = 1/2\)</span>. The <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value" class="cross-site-xref">fitted values</a> are <span class="math inline">\(7/6\)</span>, <span class="math inline">\(5/3\)</span>, and <span class="math inline">\(13/6\)</span>. <!-- check-forward-crossrefs: allow: lds holds the definition of a fitted value, and every regression page here uses it --> <a href="#/fig-explained-sum-of-squares" class="quarto-xref">Figure&nbsp;1</a> draws their differences from <span class="math inline">\({\bar{y}}\)</span>.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code: draw the fitted values and the mean</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>predictor_values <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb2-2"><a aria-label="2"></a>outcome_values <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">2</span>)</span>
+<span id="cb2-3"><a aria-label="3"></a>three_points <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb2-4"><a aria-label="4"></a>  <span class="at">x =</span> predictor_values,</span>
+<span id="cb2-5"><a aria-label="5"></a>  <span class="at">y =</span> outcome_values</span>
+<span id="cb2-6"><a aria-label="6"></a>)</span>
+<span id="cb2-7"><a aria-label="7"></a>three_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x, <span class="at">data =</span> three_points)</span>
+<span id="cb2-8"><a aria-label="8"></a>three_sums <span class="ot">&lt;-</span> three_fit <span class="sc">|&gt;</span></span>
+<span id="cb2-9"><a aria-label="9"></a>  broom<span class="sc">::</span><span class="fu">augment</span>() <span class="sc">|&gt;</span></span>
+<span id="cb2-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">y_mean =</span> <span class="fu">mean</span>(y)) <span class="sc">|&gt;</span></span>
+<span id="cb2-11"><a aria-label="11"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(<span class="at">x =</span> <span class="st">"Predictor"</span>, <span class="at">y =</span> <span class="st">"Outcome"</span>)</span>
+<span id="cb2-12"><a aria-label="12"></a></span>
+<span id="cb2-13"><a aria-label="13"></a>three_sums <span class="sc">|&gt;</span></span>
+<span id="cb2-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb2-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y) <span class="sc">+</span></span>
+<span id="cb2-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">shape =</span> <span class="dv">1</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb2-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb2-18"><a aria-label="18"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> .fitted),</span>
+<span id="cb2-19"><a aria-label="19"></a>    <span class="at">color =</span> <span class="st">"steelblue"</span></span>
+<span id="cb2-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb2-22"><a aria-label="22"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> y_mean),</span>
+<span id="cb2-23"><a aria-label="23"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb2-24"><a aria-label="24"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb2-26"><a aria-label="26"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> x, <span class="at">y =</span> y_mean, <span class="at">yend =</span> .fitted),</span>
+<span id="cb2-27"><a aria-label="27"></a>    <span class="at">color =</span> <span class="st">"firebrick"</span>,</span>
+<span id="cb2-28"><a aria-label="28"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb2-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb2-31"><a aria-label="31"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> .fitted),</span>
+<span id="cb2-32"><a aria-label="32"></a>    <span class="at">color =</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb2-33"><a aria-label="33"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb2-34"><a aria-label="34"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-explained-sum-of-squares" class="quarto-float quarto-figure quarto-figure-center" alt="Plot of outcome against predictor. The open circles are at (0, 1), (1, 2), and (2, 2). A line rises from 1.17 at 0 to 2.17 at 2. A dashed horizontal line is at 1.67. Red vertical segments of length 0.5 join the two lines at 0 and at 2, and the lines cross at 1.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-explained-sum-of-squares-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Three outcomes (open circles), the OLS line, and the fitted values (filled circles). The dashed line is the sample mean of the outcomes. Each red segment runs from the sample mean to a fitted value.
+</figcaption><div aria-describedby="fig-explained-sum-of-squares-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="r-squared-nested-models_files/figure-revealjs/fig-explained-sum-of-squares-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Three outcomes (open circles), the OLS line, and the fitted values (filled circles). The dashed line is the sample mean of the outcomes. Each red segment runs from the sample mean to a fitted value."><img data-src="r-squared-nested-models_files/figure-revealjs/fig-explained-sum-of-squares-1.png" alt="Plot of outcome against predictor. The open circles are at (0, 1), (1, 2), and (2, 2). A line rises from 1.17 at 0 to 2.17 at 2. A dashed horizontal line is at 1.67. Red vertical segments of length 0.5 join the two lines at 0 and at 2, and the lines cross at 1." width="480"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>The <a href="#/def-explained-sum-of-squares">explained sum of squares</a> is</p>
+<p><span id="eq-explained-sum-of-squares-exm"><span class="math display">\[
+\begin{aligned}
+\operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x})
+&amp;= {\mathopen{}\left(\tfrac{7}{6} - \tfrac{5}{3}\right)\mathclose{}}^{2} + {\mathopen{}\left(\tfrac{5}{3} - \tfrac{5}{3}\right)\mathclose{}}^{2} + {\mathopen{}\left(\tfrac{13}{6} - \tfrac{5}{3}\right)\mathclose{}}^{2}
+&amp;&amp; \text{(definition of the ESS)}\\
+&amp;= {\mathopen{}\left(-\tfrac{1}{2}\right)\mathclose{}}^{2} + {\mathopen{}\left(0\right)\mathclose{}}^{2} + {\mathopen{}\left(\tfrac{1}{2}\right)\mathclose{}}^{2}
+&amp;&amp; \text{(subtract)}\\
+&amp;= \tfrac{1}{4} + 0 + \tfrac{1}{4}
+&amp;&amp; \text{(square)}\\
+&amp;= \tfrac{1}{2}
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{2}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="rem-sum-of-squares-names" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (Names of the three sums of squares). </span>Books and software use several names for the three <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sums</a> of <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a> of a <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-statistical-model" class="cross-site-xref">fitted model</a>. <!-- check-forward-crossrefs: allow: lds holds the definition of a fitted model, and every regression page here uses it --> <a href="#/tbl-sum-of-squares-names" class="quarto-xref">Table&nbsp;1</a> lists the names <span class="citation" data-cites="wikipedia_explained_sum_of_squares wikipedia_residual_sum_of_squares wikipedia_total_sum_of_squares"><a href="#/references" role="doc-biblioref" onclick="">[2]</a>, <a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
+<div id="tbl-sum-of-squares-names" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sum-of-squares-names-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Names of the three sums of squares, in these notes and in other sources
+</figcaption><div aria-describedby="tbl-sum-of-squares-names-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<thead><tr class="header">
+<th>These notes</th>
+<th>Definition</th>
+<th>Other names</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><a href="#/def-tss">TSS</a></td>
+<td><span class="math inline">\(\operatorname{TSS}= \sum_{i=1}^n{\mathopen{}\left(y_i- {\bar{y}}\right)\mathclose{}}^{2}\)</span></td>
+<td>SST</td>
+</tr>
+<tr class="even">
+<td><a href="#/def-explained-sum-of-squares">ESS</a></td>
+<td><span class="math inline">\(\operatorname{ESS}= \sum_{i=1}^n{\mathopen{}\left(\hat{y}_i- {\bar{y}}\right)\mathclose{}}^{2}\)</span></td>
+<td>SSR, <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a> due to regression</td>
+</tr>
+<tr class="odd">
+<td><a href="correlation-regression.html#def-rss">RSS</a></td>
+<td><span class="math inline">\(\operatorname{RSS}= \sum_{i=1}^n{\mathopen{}\left(y_i- \hat{y}_i\right)\mathclose{}}^{2}\)</span></td>
+<td>SSR, sum of <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squared</a> <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual" class="cross-site-xref">residuals</a>; SSE, sum of <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss" class="cross-site-xref">squared errors</a> <!-- check-forward-crossrefs: allow: lds holds the definition of a residual, and every regression page here uses it -->
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-ssr-two-meanings" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (SSR has two meanings). </span>SSR can abbreviate either the <a href="#/def-explained-sum-of-squares">explained sum of squares</a> or the <a href="correlation-regression.html#def-rss">residual sum of squares</a>, since “regression” and “<a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual" class="cross-site-xref">residual</a>” start with the same letter. <!-- check-forward-crossrefs: allow: lds holds the definition of a residual, and every regression page here uses it --> These notes use <a href="#/def-explained-sum-of-squares">ESS</a> and <a href="correlation-regression.html#def-rss">RSS</a> instead of SSR.</p>
+</div>
 </section><section class="slide level2"><div id="def-r-squared" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Coefficient of determination)</strong></span> The <strong>coefficient of determination</strong> of a model fitted with parameter estimate <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\)</span> is one minus the ratio of its <a href="./correlation-regression.html#def-rss">residual sum of squares</a> at <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\)</span> to the <a href="#/def-tss">total sum of squares</a> of its outcomes:</p>
+<p><span class="theorem-title"><strong>Definition 3 (Coefficient of determination)</strong></span> The <strong>coefficient of determination</strong> of a model fitted with parameter estimate <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\)</span> is one minus the ratio of its <a href="./correlation-regression.html#def-rss">residual sum of squares</a> at <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\)</span> to the <a href="#/def-tss">total sum of squares</a> of its outcomes:</p>
 <p><span id="eqn-5e77d74d" class="equation-anchor-auto"><span class="math display">\[R^2 \stackrel{\text{def}}{=}1 - \frac{\text{RSS}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}})}{\text{TSS}}.\]</span></span></p>
-<p>Source: <span class="citation" data-cites="wikipedia_coefficient_of_determination">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_coefficient_of_determination">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-r-squared-interpretation" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Interpreting the coefficient of determination). </span><span class="math inline">\(R^2\)</span> is often described as the proportion of the variation in <span class="math inline">\(Y\)</span> explained by the regression on <span class="math inline">\(X\)</span>.</p>
+<p><span class="proof-title"><em>Remark 3</em> (Interpreting the coefficient of determination). </span><span class="math inline">\(R^2\)</span> is often described as the proportion of the variation in <span class="math inline">\(Y\)</span> explained by the regression on <span class="math inline">\(X\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-rss-ols-fit" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 1 (Residual sum of squares of the OLS fit)</strong></span> Let the <a href="https://morrison-lab.github.io/pds/expectation.html#def-input">predictor</a>’s <a href="./correlation-regression.html#def-centered-sums">centered sum of squares</a> <span class="math inline">\(S_{xx}\)</span> be positive.</p>
@@ -478,12 +586,129 @@ text-align: center;
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-rss-ols-fit" class="quarto-xref">Exercise&nbsp;1</a>.</p>
 </div>
+</section><section class="slide level2"><div id="exr-ess-ols-fit" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (Explained sum of squares of the OLS fit)</strong></span> Consider a <a href="correlation-regression.html#def-linear-regression">simple linear regression</a> whose <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input" class="cross-site-xref">predictor</a> has a positive <a href="correlation-regression.html#def-centered-sums">centered sum of squares</a> <span class="math inline">\(S_{xx}\)</span>.</p>
+<p>Express the <a href="#/def-explained-sum-of-squares">explained sum of squares</a> <span class="math inline">\(\operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x})\)</span> at the <a href="correlation-regression.html#thm-ols-slr">OLS estimates</a> in terms of <span class="math inline">\(S_{xx}\)</span> and the <a href="correlation-regression.html#def-centered-cross-product">centered sum of cross-products</a> <span class="math inline">\(S_{xy}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-ess-ols-fit" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span>The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> and the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a> are <span class="math inline">\(\hat{\beta}_{x} = S_{xy}/ S_{xx}\)</span> and <span class="math inline">\(\hat{\beta}_{0}= {\bar{y}}- \hat{\beta}_{x} {\bar{x}}\)</span>, by the <a href="correlation-regression.html#thm-ols-slr">theorem on OLS estimates</a>. So the difference between a <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value" class="cross-site-xref">fitted value</a> and <span class="math inline">\({\bar{y}}\)</span> is <!-- check-forward-crossrefs: allow: lds holds the definition of a fitted value, and every regression page here uses it --></p>
+<p><span id="eq-ess-ols-fit-difference-sol"><span class="math display">\[
+\begin{aligned}
+\hat{y}_i- {\bar{y}}
+&amp;= \hat{\beta}_{0}+ \hat{\beta}_{x} x_i- {\bar{y}}
+&amp;&amp; \text{(definition of a fitted value)}\\
+&amp;= {\bar{y}}- \hat{\beta}_{x} {\bar{x}}+ \hat{\beta}_{x} x_i- {\bar{y}}
+&amp;&amp; \text{(substitute $\hat{\beta}_{0}$)}\\
+&amp;= \hat{\beta}_{x} x_i- \hat{\beta}_{x} {\bar{x}}+ {\bar{y}}- {\bar{y}}
+&amp;&amp; \text{(reorder the terms)}\\
+&amp;= \hat{\beta}_{x} x_i- \hat{\beta}_{x} {\bar{x}}+ 0
+&amp;&amp; \text{(subtract ${\bar{y}}$ from itself)}\\
+&amp;= \hat{\beta}_{x} x_i- \hat{\beta}_{x} {\bar{x}}
+&amp;&amp; \text{(drop the 0)}\\
+&amp;= \hat{\beta}_{x} \mathopen{}\left(x_i- {\bar{x}}\right)\mathclose{}
+&amp;&amp; \text{(factor out $\hat{\beta}_{x}$)}
+\end{aligned}
+\tag{3}\]</span></span></p>
+<p>We <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> these differences and add them:</p>
+<p><span id="eq-ess-ols-fit-sol"><span class="math display">\[
+\begin{aligned}
+\operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x})
+&amp;= \sum_{i=1}^n{\mathopen{}\left(\hat{\beta}_{x} \mathopen{}\left(x_i- {\bar{x}}\right)\mathclose{}\right)\mathclose{}}^{2}
+&amp;&amp; \text{(substitute the differences)}\\
+&amp;= \sum_{i=1}^n\hat{\beta}_{x}^2 {\mathopen{}\left(x_i- {\bar{x}}\right)\mathclose{}}^{2}
+&amp;&amp; \text{(square of a product)}\\
+&amp;= \hat{\beta}_{x}^2 \sum_{i=1}^n{\mathopen{}\left(x_i- {\bar{x}}\right)\mathclose{}}^{2}
+&amp;&amp; \text{(constant factor out of the sum)}\\
+&amp;= \hat{\beta}_{x}^2 S_{xx}
+&amp;&amp; \text{(definition of $S_{xx}$)}\\
+&amp;= {\mathopen{}\left(\frac{S_{xy}}{S_{xx}}\right)\mathclose{}}^{2} S_{xx}
+&amp;&amp; \text{(substitute $\hat{\beta}_{x}$)}\\
+&amp;= \frac{S_{xy}^2}{S_{xx}^2} S_{xx}
+&amp;&amp; \text{(square of a quotient)}\\
+&amp;= \frac{S_{xy}^2}{S_{xx}} \cdot \frac{S_{xx}}{S_{xx}}
+&amp;&amp; \text{(split the denominator)}\\
+&amp;= \frac{S_{xy}^2}{S_{xx}} \cdot 1
+&amp;&amp; \text{(divide $S_{xx}$ by itself)}\\
+&amp;= \frac{S_{xy}^2}{S_{xx}}
+&amp;&amp; \text{(multiply by 1)}
+\end{aligned}
+\tag{4}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="lem-ess-ols-fit" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 2 (The explained sum of squares of the OLS fit is a ratio of centered sums)</strong></span> For a <a href="correlation-regression.html#def-linear-regression">simple linear regression</a> whose <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input" class="cross-site-xref">predictor</a> has a positive <a href="correlation-regression.html#def-centered-sums">centered sum of squares</a> <span class="math inline">\(S_{xx}\)</span>, the <a href="#/def-explained-sum-of-squares">explained sum of squares</a> at the <a href="correlation-regression.html#thm-ols-slr">OLS estimates</a> <span class="math inline">\(\hat{\beta}_{0}\)</span> and <span class="math inline">\(\hat{\beta}_{x}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> of the <a href="correlation-regression.html#def-centered-cross-product">centered sum of cross-products</a> <span class="math inline">\(S_{xy}\)</span>, divided by <span class="math inline">\(S_{xx}\)</span>:</p>
+<p><span id="eq-ess-ols-fit"><span class="math display">\[
+\operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x}) = \frac{S_{xy}^2}{S_{xx}}.
+\tag{5}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>This result is the solution to <a href="#/exr-ess-ols-fit" class="quarto-xref">Exercise&nbsp;2</a>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-tss-decomposition" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (The explained and residual sums of squares of the OLS fit)</strong></span> Consider a <a href="correlation-regression.html#def-linear-regression">simple linear regression</a> whose <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input" class="cross-site-xref">predictor</a> has a positive <a href="correlation-regression.html#def-centered-sums">centered sum of squares</a> <span class="math inline">\(S_{xx}\)</span>.</p>
+<p>Show that the <a href="#/def-explained-sum-of-squares">explained sum of squares</a> and the <a href="correlation-regression.html#def-rss">residual sum of squares</a> of the <a href="correlation-regression.html#def-ols">OLS</a> line add up to the <a href="#/def-tss">total sum of squares</a>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-tss-decomposition" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span>The <a href="#/def-tss">total sum of squares</a> is <span class="math inline">\(S_{yy}\)</span>, by the <a href="correlation-regression.html#def-centered-sums">definition of <span class="math inline">\(S_{yy}\)</span></a>. We add the <a href="correlation-regression.html#def-rss">residual sum of squares</a> from <a href="#/lem-rss-ols-fit" class="quarto-xref">Lemma&nbsp;1</a> to the <a href="#/def-explained-sum-of-squares">explained sum of squares</a> from <a href="#/lem-ess-ols-fit" class="quarto-xref">Lemma&nbsp;2</a>:</p>
+<p><span id="eq-tss-decomposition-sol"><span class="math display">\[
+\begin{aligned}
+\operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x}) + \operatorname{RSS}(\hat{\beta}_{0}, \hat{\beta}_{x})
+&amp;= \frac{S_{xy}^2}{S_{xx}} + S_{yy}- \frac{S_{xy}^2}{S_{xx}}
+&amp;&amp; \text{(substitute both sums)}\\
+&amp;= S_{yy}+ \frac{S_{xy}^2}{S_{xx}} - \frac{S_{xy}^2}{S_{xx}}
+&amp;&amp; \text{(reorder the terms)}\\
+&amp;= S_{yy}+ 0
+&amp;&amp; \text{(subtract)}\\
+&amp;= S_{yy}
+&amp;&amp; \text{(drop the 0)}\\
+&amp;= \operatorname{TSS}
+&amp;&amp; \text{(definition of the TSS)}
+\end{aligned}
+\tag{6}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="thm-tss-decomposition" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (The total sum of squares is the explained plus the residual sum of squares)</strong></span> For the <a href="correlation-regression.html#def-ols">OLS</a> fit of a <a href="correlation-regression.html#def-linear-regression">simple linear regression</a> with a positive <a href="correlation-regression.html#def-centered-sums">centered sum of squares</a> <span class="math inline">\(S_{xx}\)</span> of the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input" class="cross-site-xref">predictor</a>, the <a href="#/def-tss">total sum of squares</a> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <a href="#/def-explained-sum-of-squares">explained sum of squares</a> and the <a href="correlation-regression.html#def-rss">residual sum of squares</a>:</p>
+<p><span id="eq-tss-decomposition"><span class="math display">\[
+\operatorname{TSS}= \operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x}) + \operatorname{RSS}(\hat{\beta}_{0}, \hat{\beta}_{x}).
+\tag{7}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>This result is the solution to <a href="#/exr-tss-decomposition" class="quarto-xref">Exercise&nbsp;3</a>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: R^2 is the usual symbol of the coefficient of determination, as in its definition on this page --><div id="exr-r-squared-explained" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (<span class="math inline">\(R^2\)</span> from the explained sum of squares)</strong></span> Consider a <a href="correlation-regression.html#def-linear-regression">simple linear regression</a> whose <a href="correlation-regression.html#def-centered-sums">centered sums of squares</a> <span class="math inline">\(S_{xx}\)</span> and <span class="math inline">\(S_{yy}\)</span> are positive.</p>
+<p>Express the <a href="#/def-r-squared">coefficient of determination</a> <span class="math inline">\(R^2\)</span> of the <a href="correlation-regression.html#def-ols">OLS</a> fit in terms of the <a href="#/def-explained-sum-of-squares">explained sum of squares</a> and the <a href="#/def-tss">total sum of squares</a>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: R^2 is the usual symbol of the coefficient of determination, as in its definition on this page --><div id="sol-r-squared-explained" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span>By <a href="#/thm-tss-decomposition" class="quarto-xref">Theorem&nbsp;1</a>:</p>
+<p><span id="eq-r-squared-explained-sol"><span class="math display">\[
+\begin{aligned}
+R^2
+&amp;= 1 - \frac{\operatorname{RSS}(\hat{\beta}_{0}, \hat{\beta}_{x})}{\operatorname{TSS}}
+&amp;&amp; \text{(definition of $R^2$)}\\
+&amp;= \frac{\operatorname{TSS}}{\operatorname{TSS}} - \frac{\operatorname{RSS}(\hat{\beta}_{0}, \hat{\beta}_{x})}{\operatorname{TSS}}
+&amp;&amp; \text{(write 1 as a quotient)}\\
+&amp;= \frac{\operatorname{TSS}- \operatorname{RSS}(\hat{\beta}_{0}, \hat{\beta}_{x})}{\operatorname{TSS}}
+&amp;&amp; \text{(subtract the quotients)}\\
+&amp;= \frac{\operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x})}{\operatorname{TSS}}
+&amp;&amp; \text{(the TSS is the ESS plus the RSS)}
+\end{aligned}
+\tag{8}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: R^2 is the usual symbol of the coefficient of determination, as in its definition on this page --><div id="cor-r-squared-explained" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 1 (<span class="math inline">\(R^2\)</span> is the explained share of the total sum of squares)</strong></span> For the <a href="correlation-regression.html#def-ols">OLS</a> fit of a <a href="correlation-regression.html#def-linear-regression">simple linear regression</a> with positive <a href="correlation-regression.html#def-centered-sums">centered sums of squares</a> <span class="math inline">\(S_{xx}\)</span> and <span class="math inline">\(S_{yy}\)</span>, the <a href="#/def-r-squared">coefficient of determination</a> <span class="math inline">\(R^2\)</span> is the <a href="#/def-explained-sum-of-squares">explained sum of squares</a> divided by the <a href="#/def-tss">total sum of squares</a>:</p>
+<p><span id="eq-r-squared-explained"><span class="math display">\[
+R^2 = \frac{\operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x})}{\operatorname{TSS}}.
+\tag{9}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>This result follows from <a href="#/thm-tss-decomposition" class="quarto-xref">Theorem&nbsp;1</a>. The steps are the solution to <a href="#/exr-r-squared-explained" class="quarto-xref">Exercise&nbsp;4</a>.</p>
+</div>
 </section><section class="slide level2"><div id="exr-r-squared-slr" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (<span class="math inline">\(R^2\)</span> and the correlation)</strong></span> Let the <a href="./correlation-regression.html#def-centered-sums">centered sums of squares</a> <span class="math inline">\(S_{xx}\)</span> and <span class="math inline">\(S_{yy}\)</span> be positive.</p>
+<p><span class="theorem-title"><strong>Exercise 5 (<span class="math inline">\(R^2\)</span> and the correlation)</strong></span> Let the <a href="./correlation-regression.html#def-centered-sums">centered sums of squares</a> <span class="math inline">\(S_{xx}\)</span> and <span class="math inline">\(S_{yy}\)</span> be positive.</p>
 <p>Express the <a href="#/def-r-squared">coefficient of determination</a> <span class="math inline">\(R^2\)</span> of the OLS fit in terms of the <a href="./exploratory-descriptive.html#def-pearson-r">Pearson correlation coefficient</a> <span class="math inline">\(r\)</span>, using <a href="#/exr-rss-ols-fit" class="quarto-xref">Exercise&nbsp;1</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-r-squared-slr" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span></p>
+<p><span class="proof-title"><em>Solution 5</em>. </span></p>
 <!-- restated-ok: thm-r-squared-slr restates it, after the exercise on its range -->
 <p>The <a href="#/def-tss">total sum of squares</a> is <span class="math inline">\(S_{yy}\)</span>, by the <a href="./correlation-regression.html#def-centered-sums">definition of <span class="math inline">\(S_{yy}\)</span></a>, and <a href="#/exr-rss-ols-fit" class="quarto-xref">Exercise&nbsp;1</a> gives the residual sum of squares, so:</p>
 <p><span id="eqn-8cc2ca5d" class="equation-anchor-auto"><span class="math display">\[
@@ -515,14 +740,14 @@ R^2
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-r-squared-range" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (Range of the coefficient of determination)</strong></span> Let the <a href="./correlation-regression.html#def-centered-sums">centered sums of squares</a> <span class="math inline">\(S_{xx}\)</span> and <span class="math inline">\(S_{yy}\)</span> be positive.</p>
-<p>Show that the <a href="#/def-r-squared">coefficient of determination</a> of the <a href="./correlation-regression.html#def-ols">OLS</a> fit is in <span class="math inline">\([0, 1]\)</span>, using <a href="#/exr-r-squared-slr" class="quarto-xref">Exercise&nbsp;2</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 6 (Range of the coefficient of determination)</strong></span> Let the <a href="./correlation-regression.html#def-centered-sums">centered sums of squares</a> <span class="math inline">\(S_{xx}\)</span> and <span class="math inline">\(S_{yy}\)</span> be positive.</p>
+<p>Show that the <a href="#/def-r-squared">coefficient of determination</a> of the <a href="./correlation-regression.html#def-ols">OLS</a> fit is in <span class="math inline">\([0, 1]\)</span>, using <a href="#/exr-r-squared-slr" class="quarto-xref">Exercise&nbsp;5</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-r-squared-range" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span>By <a href="#/exr-r-squared-slr" class="quarto-xref">Exercise&nbsp;2</a>, the <a href="#/def-r-squared">coefficient of determination</a> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a> of the <a href="./exploratory-descriptive.html#def-pearson-r">Pearson correlation coefficient</a>. That coefficient is in <span class="math inline">\([-1, 1]\)</span> (<a href="./exploratory-descriptive.html#thm-pearson-r-range">range of the correlation coefficient</a>), so its square is at most 1. A square is never negative, so the coefficient of determination is in <span class="math inline">\([0, 1]\)</span>.</p>
+<p><span class="proof-title"><em>Solution 6</em>. </span>By <a href="#/exr-r-squared-slr" class="quarto-xref">Exercise&nbsp;5</a>, the <a href="#/def-r-squared">coefficient of determination</a> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">square</a> of the <a href="./exploratory-descriptive.html#def-pearson-r">Pearson correlation coefficient</a>. That coefficient is in <span class="math inline">\([-1, 1]\)</span> (<a href="./exploratory-descriptive.html#thm-pearson-r-range">range of the correlation coefficient</a>), so its square is at most 1. A square is never negative, so the coefficient of determination is in <span class="math inline">\([0, 1]\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="thm-r-squared-slr" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (<span class="math inline">\(R^2\)</span> of a simple linear regression)</strong></span> For the OLS fit of a simple linear regression, with positive <a href="./correlation-regression.html#def-centered-sums">centered sums of squares</a> <span class="math inline">\(S_{xx}\)</span> and <span class="math inline">\(S_{yy}\)</span>, <span class="math inline">\(R^2\)</span> is the square of the <a href="./exploratory-descriptive.html#def-pearson-r">Pearson correlation coefficient</a> <span class="math inline">\(r\)</span> of the <span class="math inline">\(x_i\)</span> and <span class="math inline">\(y_i\)</span>, and so lies between 0 and 1:</p>
+<p><span class="theorem-title"><strong>Theorem 2 (<span class="math inline">\(R^2\)</span> of a simple linear regression)</strong></span> For the OLS fit of a simple linear regression, with positive <a href="./correlation-regression.html#def-centered-sums">centered sums of squares</a> <span class="math inline">\(S_{xx}\)</span> and <span class="math inline">\(S_{yy}\)</span>, <span class="math inline">\(R^2\)</span> is the square of the <a href="./exploratory-descriptive.html#def-pearson-r">Pearson correlation coefficient</a> <span class="math inline">\(r\)</span> of the <span class="math inline">\(x_i\)</span> and <span class="math inline">\(y_i\)</span>, and so lies between 0 and 1:</p>
 <p><span id="eqn-27a1c7e6" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 R^2 &amp;= r^2, &amp;
@@ -531,72 +756,132 @@ R^2 &amp;= r^2, &amp;
 \]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The solution to <a href="#/exr-r-squared-slr" class="quarto-xref">Exercise&nbsp;2</a> proves the first statement, using <a href="#/lem-rss-ols-fit" class="quarto-xref">Lemma&nbsp;1</a>, and the solution to <a href="#/exr-r-squared-range" class="quarto-xref">Exercise&nbsp;3</a> proves the second.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>The solution to <a href="#/exr-r-squared-slr" class="quarto-xref">Exercise&nbsp;5</a> proves the first statement, using <a href="#/lem-rss-ols-fit" class="quarto-xref">Lemma&nbsp;1</a>, and the solution to <a href="#/exr-r-squared-range" class="quarto-xref">Exercise&nbsp;6</a> proves the second.</p>
 </div>
 </section><section class="slide level2"><div id="exm-hers-r-squared" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (<span class="math inline">\(R^2\)</span> for the regression of glucose on BMI in HERS)</strong></span> For the <a href="./correlation-regression.html#exm-hers-slr">fit of glucose on BMI</a>, <span class="math inline">\(R^2\)</span> computed from <a href="#/def-r-squared" class="quarto-xref">Definition&nbsp;2</a>, the square of the Pearson correlation, and <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code>’s value agree:</p>
+<p><span class="theorem-title"><strong>Example 3 (<span class="math inline">\(R^2\)</span> for the regression of glucose on BMI in HERS)</strong></span> For the <a href="./correlation-regression.html#exm-hers-slr">fit of glucose on BMI</a>, <span class="math inline">\(R^2\)</span> computed from <a href="#/def-r-squared" class="quarto-xref">Definition&nbsp;3</a>, the square of the Pearson correlation, and <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code>’s value agree:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(glucose <span class="sc">~</span> BMI, <span class="at">data =</span> hers)</span>
-<span id="cb2-2"><a aria-label="2"></a>y <span class="ot">&lt;-</span> fit<span class="sc">$</span>model<span class="sc">$</span>glucose</span>
-<span id="cb2-3"><a aria-label="3"></a><span class="fu">c</span>(</span>
-<span id="cb2-4"><a aria-label="4"></a>  <span class="at">r_squared =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>(<span class="fu">residuals</span>(fit)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="fu">sum</span>((y <span class="sc">-</span> <span class="fu">mean</span>(y))<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb2-5"><a aria-label="5"></a>  <span class="at">cor_squared =</span> <span class="fu">cor</span>(fit<span class="sc">$</span>model<span class="sc">$</span>BMI, y)<span class="sc">^</span><span class="dv">2</span>,</span>
-<span id="cb2-6"><a aria-label="6"></a>  <span class="at">lm =</span> <span class="fu">summary</span>(fit)<span class="sc">$</span>r.squared</span>
-<span id="cb2-7"><a aria-label="7"></a>)</span>
-<span id="cb2-8"><a aria-label="8"></a><span class="co">#&gt;   r_squared cor_squared          lm </span></span>
-<span id="cb2-9"><a aria-label="9"></a><span class="co">#&gt;   0.0743455   0.0743455   0.0743455</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(glucose <span class="sc">~</span> BMI, <span class="at">data =</span> hers)</span>
+<span id="cb3-2"><a aria-label="2"></a>y <span class="ot">&lt;-</span> fit<span class="sc">$</span>model<span class="sc">$</span>glucose</span>
+<span id="cb3-3"><a aria-label="3"></a><span class="fu">c</span>(</span>
+<span id="cb3-4"><a aria-label="4"></a>  <span class="at">r_squared =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>(<span class="fu">residuals</span>(fit)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="fu">sum</span>((y <span class="sc">-</span> <span class="fu">mean</span>(y))<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb3-5"><a aria-label="5"></a>  <span class="at">cor_squared =</span> <span class="fu">cor</span>(fit<span class="sc">$</span>model<span class="sc">$</span>BMI, y)<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb3-6"><a aria-label="6"></a>  <span class="at">lm =</span> <span class="fu">summary</span>(fit)<span class="sc">$</span>r.squared</span>
+<span id="cb3-7"><a aria-label="7"></a>)</span>
+<span id="cb3-8"><a aria-label="8"></a><span class="co">#&gt;   r_squared cor_squared          lm </span></span>
+<span id="cb3-9"><a aria-label="9"></a><span class="co">#&gt;   0.0743455   0.0743455   0.0743455</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>BMI accounts for only about 7% of the variation in baseline fasting glucose. <a href="#/fig-hers-r-squared" class="quarto-xref">Figure&nbsp;1</a> shows why: the <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-residual">residuals</a> of the <a href="./correlation-regression.html#def-ols">OLS</a> line are spread almost as widely as the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean">deviations from the mean</a>.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>y_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(y)</span>
-<span id="cb3-2"><a aria-label="2"></a>centers <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"From the mean"</span>, <span class="st">"From the OLS line"</span>)</span>
-<span id="cb3-3"><a aria-label="3"></a>about_mean <span class="ot">&lt;-</span> fit<span class="sc">$</span>model <span class="sc">|&gt;</span></span>
-<span id="cb3-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">center =</span> centers[<span class="dv">1</span>], <span class="at">deviation =</span> glucose <span class="sc">-</span> y_mean)</span>
-<span id="cb3-5"><a aria-label="5"></a>about_line <span class="ot">&lt;-</span> fit<span class="sc">$</span>model <span class="sc">|&gt;</span></span>
-<span id="cb3-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">center =</span> centers[<span class="dv">2</span>], <span class="at">deviation =</span> fit<span class="sc">$</span>residuals)</span>
-<span id="cb3-7"><a aria-label="7"></a>deviations <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(about_mean, about_line) <span class="sc">|&gt;</span></span>
-<span id="cb3-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">center =</span> <span class="fu">factor</span>(center, <span class="at">levels =</span> centers)) <span class="sc">|&gt;</span></span>
-<span id="cb3-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(</span>
-<span id="cb3-10"><a aria-label="10"></a>    <span class="st">`</span><span class="at">BMI (kg/m^2)</span><span class="st">`</span> <span class="ot">=</span> BMI,</span>
-<span id="cb3-11"><a aria-label="11"></a>    <span class="st">`</span><span class="at">Deviation of glucose (mg/dL)</span><span class="st">`</span> <span class="ot">=</span> deviation</span>
-<span id="cb3-12"><a aria-label="12"></a>  )</span>
-<span id="cb3-13"><a aria-label="13"></a>deviations <span class="sc">|&gt;</span></span>
-<span id="cb3-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb3-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">BMI (kg/m^2)</span><span class="st">`</span>, <span class="at">y =</span> <span class="st">`</span><span class="at">Deviation of glucose (mg/dL)</span><span class="st">`</span>) <span class="sc">+</span></span>
-<span id="cb3-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb3-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">"firebrick"</span>) <span class="sc">+</span></span>
-<span id="cb3-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>center)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>BMI accounts for only about 7% of the variation in baseline fasting glucose. <a href="#/fig-hers-r-squared" class="quarto-xref">Figure&nbsp;2</a> shows why: the <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-residual">residuals</a> of the <a href="./correlation-regression.html#def-ols">OLS</a> line are spread almost as widely as the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean">deviations from the mean</a>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>y_mean <span class="ot">&lt;-</span> <span class="fu">mean</span>(y)</span>
+<span id="cb4-2"><a aria-label="2"></a>centers <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"From the mean"</span>, <span class="st">"From the OLS line"</span>)</span>
+<span id="cb4-3"><a aria-label="3"></a>about_mean <span class="ot">&lt;-</span> fit<span class="sc">$</span>model <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">center =</span> centers[<span class="dv">1</span>], <span class="at">deviation =</span> glucose <span class="sc">-</span> y_mean)</span>
+<span id="cb4-5"><a aria-label="5"></a>about_line <span class="ot">&lt;-</span> fit<span class="sc">$</span>model <span class="sc">|&gt;</span></span>
+<span id="cb4-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">center =</span> centers[<span class="dv">2</span>], <span class="at">deviation =</span> fit<span class="sc">$</span>residuals)</span>
+<span id="cb4-7"><a aria-label="7"></a>deviations <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(about_mean, about_line) <span class="sc">|&gt;</span></span>
+<span id="cb4-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">center =</span> <span class="fu">factor</span>(center, <span class="at">levels =</span> centers)) <span class="sc">|&gt;</span></span>
+<span id="cb4-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(</span>
+<span id="cb4-10"><a aria-label="10"></a>    <span class="st">`</span><span class="at">BMI (kg/m^2)</span><span class="st">`</span> <span class="ot">=</span> BMI,</span>
+<span id="cb4-11"><a aria-label="11"></a>    <span class="st">`</span><span class="at">Deviation of glucose (mg/dL)</span><span class="st">`</span> <span class="ot">=</span> deviation</span>
+<span id="cb4-12"><a aria-label="12"></a>  )</span>
+<span id="cb4-13"><a aria-label="13"></a>deviations <span class="sc">|&gt;</span></span>
+<span id="cb4-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb4-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">BMI (kg/m^2)</span><span class="st">`</span>, <span class="at">y =</span> <span class="st">`</span><span class="at">Deviation of glucose (mg/dL)</span><span class="st">`</span>) <span class="sc">+</span></span>
+<span id="cb4-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb4-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">"firebrick"</span>) <span class="sc">+</span></span>
+<span id="cb4-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>center)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-hers-r-squared" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-hers-r-squared-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean">Deviations</a> of fasting glucose in HERS from its mean and from the <a href="./correlation-regression.html#def-ols">OLS</a> line, by BMI. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">squares</a> of the deviations on the left add up to the <a href="#/def-tss">TSS</a>, and those on the right to the <a href="./correlation-regression.html#def-rss">RSS</a>.
+Figure&nbsp;2: <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean">Deviations</a> of fasting glucose in HERS from its mean and from the <a href="./correlation-regression.html#def-ols">OLS</a> line, by BMI. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square">squares</a> of the deviations on the left add up to the <a href="#/def-tss">TSS</a>, and those on the right to the <a href="./correlation-regression.html#def-rss">RSS</a>.
 </figcaption><div aria-describedby="fig-hers-r-squared-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="r-squared-nested-models_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Deviations of fasting glucose in HERS from its mean and from the OLS line, by BMI. The squares of the deviations on the left add up to the TSS, and those on the right to the RSS."><img data-src="r-squared-nested-models_files/figure-html/unnamed-chunk-2-1.png" width="672"></a></p>
+<figure><p><a href="r-squared-nested-models_files/figure-revealjs/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Deviations of fasting glucose in HERS from its mean and from the OLS line, by BMI. The squares of the deviations on the left add up to the TSS, and those on the right to the RSS."><img data-src="r-squared-nested-models_files/figure-revealjs/unnamed-chunk-2-1.png" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
 </figure>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: R^2 is the usual symbol of the coefficient of determination, as in its definition on this page --><div id="exm-hers-tss-decomposition" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (The three sums of squares for glucose and BMI in HERS)</strong></span> Consider the <a href="correlation-regression.html#exm-hers-slr">fit of glucose on BMI</a>. We compute three <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sums</a> from their definitions:</p>
+<ul>
+<li>the <a href="#/def-tss">total sum of squares</a>
+</li>
+<li>the <a href="#/def-explained-sum-of-squares">explained sum of squares</a>
+</li>
+<li>the <a href="correlation-regression.html#def-rss">residual sum of squares</a>
+</li>
+</ul>
+<p>We then compare the first with the sum of the other two:</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>glucose_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(glucose <span class="sc">~</span> BMI, <span class="at">data =</span> hers)</span>
+<span id="cb5-2"><a aria-label="2"></a>sums_data <span class="ot">&lt;-</span> broom<span class="sc">::</span><span class="fu">augment</span>(glucose_fit) <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">explained =</span> .fitted <span class="sc">-</span> <span class="fu">mean</span>(glucose))</span>
+<span id="cb5-4"><a aria-label="4"></a></span>
+<span id="cb5-5"><a aria-label="5"></a>hers_sums <span class="ot">&lt;-</span> sums_data <span class="sc">|&gt;</span></span>
+<span id="cb5-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(</span>
+<span id="cb5-7"><a aria-label="7"></a>    <span class="at">TSS =</span> <span class="fu">sum</span>((glucose <span class="sc">-</span> <span class="fu">mean</span>(glucose))<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb5-8"><a aria-label="8"></a>    <span class="at">ESS =</span> <span class="fu">sum</span>(explained<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb5-9"><a aria-label="9"></a>    <span class="at">RSS =</span> <span class="fu">sum</span>((glucose <span class="sc">-</span> .fitted)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb5-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="st">`</span><span class="at">ESS + RSS</span><span class="st">`</span> <span class="ot">=</span> ESS <span class="sc">+</span> RSS, <span class="st">`</span><span class="at">ESS / TSS</span><span class="st">`</span> <span class="ot">=</span> ESS <span class="sc">/</span> TSS)</span>
+<span id="cb5-12"><a aria-label="12"></a>hers_sums</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["TSS"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["ESS"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["RSS"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["ESS + RSS"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["ESS / TSS"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"3748799","2":"278706","3":"3470092","4":"3748799","5":"0.0743455"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p><a href="#/cor-r-squared-explained">The share <code>ESS / TSS</code> is <span class="math inline">\(R^2\)</span></a>. The computed share matches the <span class="math inline">\(R^2\)</span> of <a href="#/exm-hers-r-squared" class="quarto-xref">Example&nbsp;3</a>. <a href="#/fig-hers-explained-differences" class="quarto-xref">Figure&nbsp;3</a> shows the differences in the <a href="#/def-explained-sum-of-squares">ESS</a>. Its vertical scale is the one that <a href="#/fig-hers-r-squared" class="quarto-xref">Figure&nbsp;2</a> uses for the differences in the <a href="#/def-tss">TSS</a> and the <a href="correlation-regression.html#def-rss">RSS</a>.</p>
+<div class="cell">
+<details class="code-fold"><summary>Code: plot the fitted values minus the mean glucose</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>residual_range <span class="ot">&lt;-</span> <span class="fu">range</span>(glucose_fit<span class="sc">$</span>residuals)</span>
+<span id="cb6-2"><a aria-label="2"></a>sums_data <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(</span>
+<span id="cb6-4"><a aria-label="4"></a>    <span class="st">`</span><span class="at">BMI (kg/m^2)</span><span class="st">`</span> <span class="ot">=</span> BMI,</span>
+<span id="cb6-5"><a aria-label="5"></a>    <span class="st">`</span><span class="at">Fitted value minus mean (mg/dL)</span><span class="st">`</span> <span class="ot">=</span> explained</span>
+<span id="cb6-6"><a aria-label="6"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb6-7"><a aria-label="7"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb6-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb6-9"><a aria-label="9"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">BMI (kg/m^2)</span><span class="st">`</span>,</span>
+<span id="cb6-10"><a aria-label="10"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">Fitted value minus mean (mg/dL)</span><span class="st">`</span></span>
+<span id="cb6-11"><a aria-label="11"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb6-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">"firebrick"</span>) <span class="sc">+</span></span>
+<span id="cb6-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> residual_range)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-hers-explained-differences" class="quarto-float quarto-figure quarto-figure-center" alt="Scatterplot of the fitted value minus the mean against BMI. The points lie on a straight line that rises from about -24 mg/dL at a BMI of 15 to 47 mg/dL at a BMI of 54, on a vertical axis from about -95 to 205 mg/dL.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-hers-explained-differences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Fitted value of fasting glucose minus mean glucose, by BMI, for the HERS participants with a BMI measurement. The horizontal line marks a difference of zero. The differences stay much closer to zero than the residuals do.
+</figcaption><div aria-describedby="fig-hers-explained-differences-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="r-squared-nested-models_files/figure-revealjs/fig-hers-explained-differences-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Fitted value of fasting glucose minus mean glucose, by BMI, for the HERS participants with a BMI measurement. The horizontal line marks a difference of zero. The differences stay much closer to zero than the residuals do."><img data-src="r-squared-nested-models_files/figure-revealjs/fig-hers-explained-differences-1.png" alt="Scatterplot of the fitted value minus the mean against BMI. The points lie on a straight line that rises from about -24 mg/dL at a BMI of 15 to 47 mg/dL at a BMI of 54, on a vertical axis from about -95 to 205 mg/dL." width="480"></a>
+</div>
+</figure>
+</div>
+</div>
 </div>
 </div>
 <div class="reading">
 <ul>
 <li>
-<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[4, Sec. 7.6]</a>, pp.&nbsp;344–352</span> covers more regression.</li>
+<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[6, Sec. 7.6]</a>, pp.&nbsp;344–352</span> covers more regression.</li>
 <li>
-<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 14.2.2]</a>, pp.&nbsp;550–559</span> covers assessing the fit of a regression line.</li>
+<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 14.2.2]</a>, pp.&nbsp;550–559</span> covers assessing the fit of a regression line.</li>
 </ul>
 </div>
 </section><section id="sec-partial-f" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Comparing nested regression models</h2>
 </section><section class="slide level2"><div id="def-nested-regression-models" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Nested linear regression models)</strong></span> Let a <a href="./correlation-regression.html#def-linear-regression">linear regression model</a> have <span class="math inline">\(p\)</span> features and an <a href="./correlation-regression.html#def-slr-intercept">intercept</a>. A second linear regression model is <strong>nested</strong> in it if it uses the same outcome and the same observations and is the special case in which <span class="math inline">\(q\)</span> of the <span class="math inline">\(p\)</span> coefficients equal <span class="math inline">\(0\)</span>. The first model is the <em>larger</em> model, and the second is the <em>smaller</em> model; the smaller model has <span class="math inline">\(p - q\)</span> features.</p>
+<p><span class="theorem-title"><strong>Definition 4 (Nested linear regression models)</strong></span> Let a <a href="./correlation-regression.html#def-linear-regression">linear regression model</a> have <span class="math inline">\(p\)</span> features and an <a href="./correlation-regression.html#def-slr-intercept">intercept</a>. A second linear regression model is <strong>nested</strong> in it if it uses the same outcome and the same observations and is the special case in which <span class="math inline">\(q\)</span> of the <span class="math inline">\(p\)</span> coefficients equal <span class="math inline">\(0\)</span>. The first model is the <em>larger</em> model, and the second is the <em>smaller</em> model; the smaller model has <span class="math inline">\(p - q\)</span> features.</p>
 <p>Source: <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 4.3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-hers-nested-models" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Nested models for fasting glucose in HERS)</strong></span> In the HERS data, take the linear regression of <code>glucose</code> on <code>BMI</code> as the smaller model. The <a href="#/def-nested-regression-models">larger model</a> adds <code>age</code> and <code>exercise</code>, so <span class="math inline">\(q = 2\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 5 (Nested models for fasting glucose in HERS)</strong></span> In the HERS data, take the linear regression of <code>glucose</code> on <code>BMI</code> as the smaller model. The <a href="#/def-nested-regression-models">larger model</a> adds <code>age</code> and <code>exercise</code>, so <span class="math inline">\(q = 2\)</span>:</p>
 <p><span id="eqn-ce6517ac" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
   \text{smaller:}\quad \mu(\text{glucose})
@@ -609,58 +894,58 @@ Figure&nbsp;1: <a href="https://morrison-lab.github.io/pds/variance-covariance.h
 \]</span></span></p>
 <p>Both models must be fitted to the same HERS participants, so keep the participants with all four variables measured:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>hers_nested <span class="ot">&lt;-</span> hers <span class="sc">|&gt;</span></span>
-<span id="cb4-2"><a aria-label="2"></a>  tidyr<span class="sc">::</span><span class="fu">drop_na</span>(glucose, BMI, age, exercise)</span>
-<span id="cb4-3"><a aria-label="3"></a>fit_smaller <span class="ot">&lt;-</span> <span class="fu">lm</span>(glucose <span class="sc">~</span> BMI, <span class="at">data =</span> hers_nested)</span>
-<span id="cb4-4"><a aria-label="4"></a>fit_larger <span class="ot">&lt;-</span> <span class="fu">lm</span>(glucose <span class="sc">~</span> BMI <span class="sc">+</span> age <span class="sc">+</span> exercise, <span class="at">data =</span> hers_nested)</span>
-<span id="cb4-5"><a aria-label="5"></a><span class="fu">nrow</span>(hers_nested)</span>
-<span id="cb4-6"><a aria-label="6"></a><span class="co">#&gt; [1] 2758</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>hers_nested <span class="ot">&lt;-</span> hers <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a aria-label="2"></a>  tidyr<span class="sc">::</span><span class="fu">drop_na</span>(glucose, BMI, age, exercise)</span>
+<span id="cb7-3"><a aria-label="3"></a>fit_smaller <span class="ot">&lt;-</span> <span class="fu">lm</span>(glucose <span class="sc">~</span> BMI, <span class="at">data =</span> hers_nested)</span>
+<span id="cb7-4"><a aria-label="4"></a>fit_larger <span class="ot">&lt;-</span> <span class="fu">lm</span>(glucose <span class="sc">~</span> BMI <span class="sc">+</span> age <span class="sc">+</span> exercise, <span class="at">data =</span> hers_nested)</span>
+<span id="cb7-5"><a aria-label="5"></a><span class="fu">nrow</span>(hers_nested)</span>
+<span id="cb7-6"><a aria-label="6"></a><span class="co">#&gt; [1] 2758</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The smaller model sets <span class="math inline">\(\beta_{\text{age}} = \beta_{\text{exercise}} = 0\)</span> in the larger one. <a href="#/fig-hers-nested-models" class="quarto-xref">Figure&nbsp;2</a> draws both fits.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>mean_age <span class="ot">&lt;-</span> <span class="fu">mean</span>(hers_nested<span class="sc">$</span>age)</span>
-<span id="cb5-2"><a aria-label="2"></a>exercise_levels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"no"</span>, <span class="st">"yes"</span>)</span>
-<span id="cb5-3"><a aria-label="3"></a>nested_grid <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
-<span id="cb5-4"><a aria-label="4"></a>  <span class="at">BMI =</span> <span class="dv">15</span><span class="sc">:</span><span class="dv">50</span>,</span>
-<span id="cb5-5"><a aria-label="5"></a>  <span class="at">age =</span> mean_age,</span>
-<span id="cb5-6"><a aria-label="6"></a>  <span class="at">exercise =</span> exercise_levels</span>
-<span id="cb5-7"><a aria-label="7"></a>)</span>
-<span id="cb5-8"><a aria-label="8"></a>nested_lines <span class="ot">&lt;-</span> nested_grid <span class="sc">|&gt;</span></span>
-<span id="cb5-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb5-10"><a aria-label="10"></a>    <span class="at">larger =</span> <span class="fu">predict</span>(fit_larger, <span class="at">newdata =</span> nested_grid),</span>
-<span id="cb5-11"><a aria-label="11"></a>    <span class="at">smaller =</span> <span class="fu">predict</span>(fit_smaller, <span class="at">newdata =</span> nested_grid)</span>
-<span id="cb5-12"><a aria-label="12"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb5-13"><a aria-label="13"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
-<span id="cb5-14"><a aria-label="14"></a>    larger<span class="sc">:</span>smaller,</span>
-<span id="cb5-15"><a aria-label="15"></a>    <span class="at">names_to =</span> <span class="st">"model"</span>,</span>
-<span id="cb5-16"><a aria-label="16"></a>    <span class="at">values_to =</span> <span class="st">"Mean glucose (mg/dL)"</span></span>
-<span id="cb5-17"><a aria-label="17"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb5-18"><a aria-label="18"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb5-19"><a aria-label="19"></a>    <span class="at">Model =</span> dplyr<span class="sc">::</span><span class="fu">case_when</span>(</span>
-<span id="cb5-20"><a aria-label="20"></a>      model <span class="sc">==</span> <span class="st">"smaller"</span> <span class="sc">~</span> <span class="st">"smaller"</span>,</span>
-<span id="cb5-21"><a aria-label="21"></a>      exercise <span class="sc">==</span> <span class="st">"yes"</span> <span class="sc">~</span> <span class="st">"larger, exercises"</span>,</span>
-<span id="cb5-22"><a aria-label="22"></a>      <span class="at">.default =</span> <span class="st">"larger, does not exercise"</span></span>
-<span id="cb5-23"><a aria-label="23"></a>    )</span>
-<span id="cb5-24"><a aria-label="24"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb5-25"><a aria-label="25"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(<span class="st">`</span><span class="at">Body mass index (kg/m^2)</span><span class="st">`</span> <span class="ot">=</span> BMI)</span>
-<span id="cb5-26"><a aria-label="26"></a></span>
-<span id="cb5-27"><a aria-label="27"></a>nested_lines <span class="sc">|&gt;</span></span>
-<span id="cb5-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb5-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb5-30"><a aria-label="30"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">Body mass index (kg/m^2)</span><span class="st">`</span>,</span>
-<span id="cb5-31"><a aria-label="31"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">Mean glucose (mg/dL)</span><span class="st">`</span>,</span>
-<span id="cb5-32"><a aria-label="32"></a>    <span class="at">color =</span> Model,</span>
-<span id="cb5-33"><a aria-label="33"></a>    <span class="at">linetype =</span> Model</span>
-<span id="cb5-34"><a aria-label="34"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb5-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The smaller model sets <span class="math inline">\(\beta_{\text{age}} = \beta_{\text{exercise}} = 0\)</span> in the larger one. <a href="#/fig-hers-nested-models" class="quarto-xref">Figure&nbsp;4</a> draws both fits.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>mean_age <span class="ot">&lt;-</span> <span class="fu">mean</span>(hers_nested<span class="sc">$</span>age)</span>
+<span id="cb8-2"><a aria-label="2"></a>exercise_levels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"no"</span>, <span class="st">"yes"</span>)</span>
+<span id="cb8-3"><a aria-label="3"></a>nested_grid <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb8-4"><a aria-label="4"></a>  <span class="at">BMI =</span> <span class="dv">15</span><span class="sc">:</span><span class="dv">50</span>,</span>
+<span id="cb8-5"><a aria-label="5"></a>  <span class="at">age =</span> mean_age,</span>
+<span id="cb8-6"><a aria-label="6"></a>  <span class="at">exercise =</span> exercise_levels</span>
+<span id="cb8-7"><a aria-label="7"></a>)</span>
+<span id="cb8-8"><a aria-label="8"></a>nested_lines <span class="ot">&lt;-</span> nested_grid <span class="sc">|&gt;</span></span>
+<span id="cb8-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb8-10"><a aria-label="10"></a>    <span class="at">larger =</span> <span class="fu">predict</span>(fit_larger, <span class="at">newdata =</span> nested_grid),</span>
+<span id="cb8-11"><a aria-label="11"></a>    <span class="at">smaller =</span> <span class="fu">predict</span>(fit_smaller, <span class="at">newdata =</span> nested_grid)</span>
+<span id="cb8-12"><a aria-label="12"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-13"><a aria-label="13"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb8-14"><a aria-label="14"></a>    larger<span class="sc">:</span>smaller,</span>
+<span id="cb8-15"><a aria-label="15"></a>    <span class="at">names_to =</span> <span class="st">"model"</span>,</span>
+<span id="cb8-16"><a aria-label="16"></a>    <span class="at">values_to =</span> <span class="st">"Mean glucose (mg/dL)"</span></span>
+<span id="cb8-17"><a aria-label="17"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-18"><a aria-label="18"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb8-19"><a aria-label="19"></a>    <span class="at">Model =</span> dplyr<span class="sc">::</span><span class="fu">case_when</span>(</span>
+<span id="cb8-20"><a aria-label="20"></a>      model <span class="sc">==</span> <span class="st">"smaller"</span> <span class="sc">~</span> <span class="st">"smaller"</span>,</span>
+<span id="cb8-21"><a aria-label="21"></a>      exercise <span class="sc">==</span> <span class="st">"yes"</span> <span class="sc">~</span> <span class="st">"larger, exercises"</span>,</span>
+<span id="cb8-22"><a aria-label="22"></a>      <span class="at">.default =</span> <span class="st">"larger, does not exercise"</span></span>
+<span id="cb8-23"><a aria-label="23"></a>    )</span>
+<span id="cb8-24"><a aria-label="24"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-25"><a aria-label="25"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(<span class="st">`</span><span class="at">Body mass index (kg/m^2)</span><span class="st">`</span> <span class="ot">=</span> BMI)</span>
+<span id="cb8-26"><a aria-label="26"></a></span>
+<span id="cb8-27"><a aria-label="27"></a>nested_lines <span class="sc">|&gt;</span></span>
+<span id="cb8-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb8-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb8-30"><a aria-label="30"></a>    <span class="at">x =</span> <span class="st">`</span><span class="at">Body mass index (kg/m^2)</span><span class="st">`</span>,</span>
+<span id="cb8-31"><a aria-label="31"></a>    <span class="at">y =</span> <span class="st">`</span><span class="at">Mean glucose (mg/dL)</span><span class="st">`</span>,</span>
+<span id="cb8-32"><a aria-label="32"></a>    <span class="at">color =</span> Model,</span>
+<span id="cb8-33"><a aria-label="33"></a>    <span class="at">linetype =</span> Model</span>
+<span id="cb8-34"><a aria-label="34"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb8-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-hers-nested-models" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-hers-nested-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Mean fasting glucose against body mass index in the two models for HERS. The <a href="#/def-nested-regression-models">larger model</a> has one line for participants who exercise and one for those who do not, both drawn at the mean age.
+Figure&nbsp;4: Mean fasting glucose against body mass index in the two models for HERS. The <a href="#/def-nested-regression-models">larger model</a> has one line for participants who exercise and one for those who do not, both drawn at the mean age.
 </figcaption><div aria-describedby="fig-hers-nested-models-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="r-squared-nested-models_files/figure-html/hers-nested-models-lines-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Mean fasting glucose against body mass index in the two models for HERS. The larger model has one line for participants who exercise and one for those who do not, both drawn at the mean age."><img data-src="r-squared-nested-models_files/figure-html/hers-nested-models-lines-1.png" alt="Three rising lines of mean glucose against BMI, close together. In the larger model, the line for participants who exercise runs about 3 mg/dL below the parallel line for those who do not. The line of the smaller model is slightly steeper and starts between them." width="672"></a></p>
+<figure><p><a href="r-squared-nested-models_files/figure-revealjs/hers-nested-models-lines-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Mean fasting glucose against body mass index in the two models for HERS. The larger model has one line for participants who exercise and one for those who do not, both drawn at the mean age."><img data-src="r-squared-nested-models_files/figure-revealjs/hers-nested-models-lines-1.png" alt="Three rising lines of mean glucose against BMI, close together. In the larger model, the line for participants who exercise runs about 3 mg/dL below the parallel line for those who do not. The line of the smaller model is slightly steeper and starts between them." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -670,7 +955,7 @@ Figure&nbsp;2: Mean fasting glucose against body mass index in the two models fo
 </div>
 </div>
 </section><section class="slide level2"><div id="def-partial-f-test" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Partial F-test)</strong></span> Let a smaller <a href="./correlation-regression.html#def-linear-regression">linear regression model</a> be <a href="#/def-nested-regression-models">nested</a> in a <a href="#/def-nested-regression-models">larger model</a> with <span class="math inline">\(p\)</span> features, so that they differ by <span class="math inline">\(q\)</span> coefficients, and let both be fitted by <a href="./correlation-regression.html#def-ols">ordinary least squares</a> to <span class="math inline">\(n\)</span> observations. Write <span class="math inline">\(\text{RSS}_0\)</span> and <span class="math inline">\(\text{RSS}_1\)</span> for the <a href="./correlation-regression.html#def-rss">residual sums of squares</a> of the smaller and the larger fit. The <strong>partial F-test</strong> of</p>
+<p><span class="theorem-title"><strong>Definition 5 (Partial F-test)</strong></span> Let a smaller <a href="./correlation-regression.html#def-linear-regression">linear regression model</a> be <a href="#/def-nested-regression-models">nested</a> in a <a href="#/def-nested-regression-models">larger model</a> with <span class="math inline">\(p\)</span> features, so that they differ by <span class="math inline">\(q\)</span> coefficients, and let both be fitted by <a href="./correlation-regression.html#def-ols">ordinary least squares</a> to <span class="math inline">\(n\)</span> observations. Write <span class="math inline">\(\text{RSS}_0\)</span> and <span class="math inline">\(\text{RSS}_1\)</span> for the <a href="./correlation-regression.html#def-rss">residual sums of squares</a> of the smaller and the larger fit. The <strong>partial F-test</strong> of</p>
 <p><span id="eqn-c765ed04" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
   H_0: \text{the } q \text{ coefficients are all } 0
@@ -681,21 +966,21 @@ Figure&nbsp;2: Mean fasting glucose against body mass index in the two models fo
 F \stackrel{\text{def}}{=}\frac{(\text{RSS}_0 - \text{RSS}_1) / q}{\text{RSS}_1 / (n - p - 1)}.
 \]</span></span></p>
 <p>Its <a href="./inference.html#def-p-value">p-value</a> is <span class="math inline">\(\Pr(F^* \ge F)\)</span>, where <span class="math inline">\(F^*\)</span> has the <span class="math inline">\(F_{q,\, n-p-1}\)</span> distribution (<a href="./inference.html#def-f-dist">F-distribution</a>).</p>
-<p>Source: <span class="citation" data-cites="vittinghoff2e dobson4e wikipedia_f_test wiktionary_partial"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 4.3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6, Sec. 6.3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>. <!-- def-equiv-ok: the first display states the null hypothesis; only F is defined by an equation --></p>
+<p>Source: <span class="citation" data-cites="vittinghoff2e dobson4e wikipedia_f_test wiktionary_partial"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 4.3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8, Sec. 6.3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[9]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>. <!-- def-equiv-ok: the first display states the null hypothesis; only F is defined by an equation --></p>
 </div>
 </section><section class="slide level2"><div id="thm-partial-f-null" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (Null distribution of the partial F statistic)</strong></span> Let the errors of the <a href="#/def-nested-regression-models">larger model</a> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> and Gaussian with mean <span class="math inline">\(0\)</span> and the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a>. If <span class="math inline">\(H_0\)</span> of <a href="#/def-partial-f-test" class="quarto-xref">Definition&nbsp;4</a> holds, then <span class="math inline">\(F\)</span> has the <span class="math inline">\(F_{q,\, n-p-1}\)</span> distribution for every number of observations <span class="math inline">\(n &gt; p + 1\)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 3 (Null distribution of the partial F statistic)</strong></span> Let the errors of the <a href="#/def-nested-regression-models">larger model</a> be <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a> and Gaussian with mean <span class="math inline">\(0\)</span> and the same <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a>. If <span class="math inline">\(H_0\)</span> of <a href="#/def-partial-f-test" class="quarto-xref">Definition&nbsp;5</a> holds, then <span class="math inline">\(F\)</span> has the <span class="math inline">\(F_{q,\, n-p-1}\)</span> distribution for every number of observations <span class="math inline">\(n &gt; p + 1\)</span>.</p>
 <p>Source: <span class="citation" data-cites="vittinghoff2e">Vittinghoff et al. <a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 4.3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>Under <span class="math inline">\(H_0\)</span>, <span class="math inline">\((\text{RSS}_0 - \text{RSS}_1) / \sigma^2\)</span> has the <span class="math inline">\(\chi^2_q\)</span> distribution and <span class="math inline">\(\text{RSS}_1 / \sigma^2\)</span> has the <span class="math inline">\(\chi^2_{n-p-1}\)</span> distribution, where <span class="math inline">\(\sigma^2\)</span> is the error <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">variance</a>. The two are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">independent</a>, because <span class="math inline">\(\text{RSS}_1\)</span> is the squared length of the part of the <a href="./model-validation.html#def-outcome-vector">outcome vector</a> orthogonal to the <a href="#/def-nested-regression-models">larger model</a>’s <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value">fitted values</a>, while <span class="math inline">\(\text{RSS}_0 - \text{RSS}_1\)</span> is the squared length of the part in the larger model but orthogonal to the smaller one. Dividing each by its degrees of freedom, <span class="math inline">\(\sigma^2\)</span> cancels from the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-quotient">quotient</a>. A <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratio</a> of independent scaled chi-squares <a href="./inference.html#thm-f-ratio">has an F-distribution</a>, so the <a href="./sufficiency.html#def-statistic">statistic</a> has the stated distribution.</p>
 </div>
 </section><section class="slide level2"><div id="exm-hers-partial-f" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Partial F-test of age and exercise in HERS)</strong></span> For the models of <a href="#/exm-hers-nested-models" class="quarto-xref">Example&nbsp;3</a>, <code><a href="https://rdrr.io/r/stats/anova.html">anova()</a></code> gives the <a href="#/def-partial-f-test">partial F-test</a>:</p>
+<p><span class="theorem-title"><strong>Example 6 (Partial F-test of age and exercise in HERS)</strong></span> For the models of <a href="#/exm-hers-nested-models" class="quarto-xref">Example&nbsp;5</a>, <code><a href="https://rdrr.io/r/stats/anova.html">anova()</a></code> gives the <a href="#/def-partial-f-test">partial F-test</a>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">anova</span>(fit_smaller, fit_larger) <span class="sc">|&gt;</span></span>
-<span id="cb6-2"><a aria-label="2"></a>  parameters<span class="sc">::</span><span class="fu">parameters</span>() <span class="sc">|&gt;</span></span>
-<span id="cb6-3"><a aria-label="3"></a>  parameters<span class="sc">::</span><span class="fu">print_md</span>(<span class="at">digits =</span> <span class="dv">3</span>, <span class="at">footer =</span> <span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">anova</span>(fit_smaller, fit_larger) <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a aria-label="2"></a>  parameters<span class="sc">::</span><span class="fu">parameters</span>() <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a aria-label="3"></a>  parameters<span class="sc">::</span><span class="fu">print_md</span>(<span class="at">digits =</span> <span class="dv">3</span>, <span class="at">footer =</span> <span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <table class="caption-top">
 <colgroup>
@@ -745,18 +1030,18 @@ F \stackrel{\text{def}}{=}\frac{(\text{RSS}_0 - \text{RSS}_1) / q}{\text{RSS}_1 
 </div>
 <p>The definition gives the same <a href="./sufficiency.html#def-statistic">statistic</a>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>rss0 <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">residuals</span>(fit_smaller)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb7-2"><a aria-label="2"></a>rss1 <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">residuals</span>(fit_larger)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb7-3"><a aria-label="3"></a>n <span class="ot">&lt;-</span> <span class="fu">nobs</span>(fit_larger)</span>
-<span id="cb7-4"><a aria-label="4"></a>p <span class="ot">&lt;-</span> <span class="fu">length</span>(<span class="fu">coef</span>(fit_larger)) <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb7-5"><a aria-label="5"></a>q <span class="ot">&lt;-</span> p <span class="sc">-</span> (<span class="fu">length</span>(<span class="fu">coef</span>(fit_smaller)) <span class="sc">-</span> <span class="dv">1</span>)</span>
-<span id="cb7-6"><a aria-label="6"></a>f_stat <span class="ot">&lt;-</span> ((rss0 <span class="sc">-</span> rss1) <span class="sc">/</span> q) <span class="sc">/</span> (rss1 <span class="sc">/</span> (n <span class="sc">-</span> p <span class="sc">-</span> <span class="dv">1</span>))</span>
-<span id="cb7-7"><a aria-label="7"></a><span class="fu">c</span>(</span>
-<span id="cb7-8"><a aria-label="8"></a>  <span class="at">f =</span> f_stat,</span>
-<span id="cb7-9"><a aria-label="9"></a>  <span class="at">p_value =</span> <span class="fu">pf</span>(f_stat, q, n <span class="sc">-</span> p <span class="sc">-</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb7-10"><a aria-label="10"></a>)</span>
-<span id="cb7-11"><a aria-label="11"></a><span class="co">#&gt;         f   p_value </span></span>
-<span id="cb7-12"><a aria-label="12"></a><span class="co">#&gt; 3.6558211 0.0259658</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>rss0 <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">residuals</span>(fit_smaller)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb10-2"><a aria-label="2"></a>rss1 <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">residuals</span>(fit_larger)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb10-3"><a aria-label="3"></a>n <span class="ot">&lt;-</span> <span class="fu">nobs</span>(fit_larger)</span>
+<span id="cb10-4"><a aria-label="4"></a>p <span class="ot">&lt;-</span> <span class="fu">length</span>(<span class="fu">coef</span>(fit_larger)) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb10-5"><a aria-label="5"></a>q <span class="ot">&lt;-</span> p <span class="sc">-</span> (<span class="fu">length</span>(<span class="fu">coef</span>(fit_smaller)) <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb10-6"><a aria-label="6"></a>f_stat <span class="ot">&lt;-</span> ((rss0 <span class="sc">-</span> rss1) <span class="sc">/</span> q) <span class="sc">/</span> (rss1 <span class="sc">/</span> (n <span class="sc">-</span> p <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb10-7"><a aria-label="7"></a><span class="fu">c</span>(</span>
+<span id="cb10-8"><a aria-label="8"></a>  <span class="at">f =</span> f_stat,</span>
+<span id="cb10-9"><a aria-label="9"></a>  <span class="at">p_value =</span> <span class="fu">pf</span>(f_stat, q, n <span class="sc">-</span> p <span class="sc">-</span> <span class="dv">1</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb10-10"><a aria-label="10"></a>)</span>
+<span id="cb10-11"><a aria-label="11"></a><span class="co">#&gt;         f   p_value </span></span>
+<span id="cb10-12"><a aria-label="12"></a><span class="co">#&gt; 3.6558211 0.0259658</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>With <span class="math inline">\(q = 2\)</span> and <span class="math inline">\(n - p - 1 = 2754\)</span>, <span class="math inline">\(F = 3.66\)</span>, so the data reject <span class="math inline">\(H_0\)</span> at the 5% level.</p>
 </div>
@@ -784,30 +1069,40 @@ F \stackrel{\text{def}}{=}\frac{(\text{RSS}_0 - \text{RSS}_1) / q}{\text{RSS}_1 
 <div class="csl-right-inline">Wikipedia contributors, <span>“Total sum of squares — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Total_sum_of_squares">https://en.wikipedia.org/wiki/Total_sum_of_squares</a>
 </div>
 </div>
-<div id="ref-wikipedia_coefficient_of_determination" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_explained_sum_of_squares" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Explained sum of squares — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Explained_sum_of_squares">https://en.wikipedia.org/wiki/Explained_sum_of_squares</a>
+</div>
+</div>
+<div id="ref-wikipedia_residual_sum_of_squares" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Residual sum of squares — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Residual_sum_of_squares">https://en.wikipedia.org/wiki/Residual_sum_of_squares</a>
+</div>
+</div>
+<div id="ref-wikipedia_coefficient_of_determination" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Coefficient of determination — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Coefficient_of_determination">https://en.wikipedia.org/wiki/Coefficient_of_determination</a>
 </div>
 </div>
 <div id="ref-hoggtanis2015" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div>
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">R. V. Hogg, E. A. Tanis, and D. L. Zimmerman, <em>Probability and statistical inference</em>, Tenth edition. Boston: Pearson, 2019.</div>
 </div>
 <div id="ref-rice2007mathematical" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">J. A. Rice, <em>Mathematical statistics and data analysis</em>, 3rd ed. Belmont, CA: Cengage Learning, 2007.</div>
 </div>
 <div id="ref-dobson4e" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">A. J. Dobson and A. G. Barnett, <em>An introduction to generalized linear models</em>, 4th ed. CRC press, 2018. doi: <a href="https://doi.org/10.1201/9781315182780">10.1201/9781315182780</a>.</div>
 </div>
 <div id="ref-wikipedia_f_test" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“F-test — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/F-test">https://en.wikipedia.org/wiki/F-test</a>
 </div>
 </div>
 <div id="ref-wiktionary_partial" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Partial — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/partial">https://en.wiktionary.org/wiki/partial</a>
 </div>
 </div>
@@ -1515,6 +1810,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

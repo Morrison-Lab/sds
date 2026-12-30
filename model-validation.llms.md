@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 15:46:49 (PST)
+Last modified: 2026-12-29 19:40:50 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -92,17 +92,17 @@ Last modified: 2026-12-29 15:46:49 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Mean-function model family)** A **mean-function model family** $\mathcal{H}$ is a set of functions, each of which maps a [covariate](#def-covariate) value $x$ to a candidate for the value ${\mu\mathopen{}\left(x\right)\mathclose{}}$ of the [mean function](#def-mean-function) at $x$.
+> **Definition 6 (Mean-function model family)** A **mean-function model family** $\mathcal{M}$ is a set of functions, each of which maps a [covariate](#def-covariate) value $x$ to a candidate for the value ${\mu\mathopen{}\left(x\right)\mathclose{}}$ of the [mean function](#def-mean-function) at $x$.
 
 > **NOTE:**
 >
-> **Example 3 (Polynomials of degree at most** $d$) The polynomials of degree at most $d$ form a [mean-function model family](#def-model-family) $\mathcal{H}$: each polynomial maps a [covariate](#def-covariate) value $x$ to a candidate for the value of the [mean function](#def-mean-function) at $x$, and the members differ in their coefficients.
+> **Example 3 (Polynomials of degree at most** $d$) The polynomials of degree at most $d$ form a [mean-function model family](#def-model-family) $\mathcal{M}$: each polynomial maps a [covariate](#def-covariate) value $x$ to a candidate for the value of the [mean function](#def-mean-function) at $x$, and the members differ in their coefficients.
 
 > **NOTE:**
 >
-> **Definition 7 (Objective function)** An **objective function** $\mathcal{J}$ is a rule that gives each member $m$ of a [model family](#def-model-family) $\mathcal{H}$ a number computed from a [data set](#def-data-set) $\mathcal{D}$, where a smaller number means a better fit to the data:
+> **Definition 7 (Objective function)** An **objective function** $\mathcal{J}$ is a rule that gives each member $m$ of a [model family](#def-model-family) $\mathcal{M}$ a number computed from a [data set](#def-data-set) $\mathcal{D}$, where a smaller number means a better fit to the data:
 >
-> $$m\mapsto {\mathcal{J}\mathopen{}\left(m; \mathcal{D}\right)\mathclose{}}, \quad m\in \mathcal{H}.
+> $$m\mapsto {\mathcal{J}\mathopen{}\left(m; \mathcal{D}\right)\mathclose{}}, \quad m\in \mathcal{M}.
 > \tag{5}$$
 
 > **NOTE:**
@@ -183,7 +183,7 @@ Last modified: 2026-12-29 15:46:49 (PST)
 
 > **NOTE:**
 >
-> **Definition 13 (Fitted model)** A **fitted model** $\hat{m}$ is a member of a [model family](#def-model-family) $\mathcal{H}$ that has been chosen to describe a [data set](#def-data-set) $\mathcal{D}$.
+> **Definition 13 (Fitted model)** A **fitted model** $\hat{m}$ is a member of a [model family](#def-model-family) $\mathcal{M}$ that has been chosen to describe a [data set](#def-data-set) $\mathcal{D}$.
 
 > **NOTE:**
 >
@@ -213,7 +213,7 @@ Last modified: 2026-12-29 15:46:49 (PST)
 >
 > A fitting procedure is specified by these inputs:
 >
-> - [model family](#def-model-family) $\mathcal{H}$;
+> - [model family](#def-model-family) $\mathcal{M}$;
 > - [objective function](#def-objective-function) $\mathcal{J}$;
 > - [optimization algorithm](https://morrison-lab.github.io/vcods/optimization-constrained.html#def-optimization-algorithm) $\mathcal{A}$;
 > - [random seed](#def-random-seed) $\mathfrak{s}$;
@@ -224,7 +224,7 @@ Last modified: 2026-12-29 15:46:49 (PST)
 >
 > **Example 13 (Inputs of least-squares polynomial fitting)** The least-squares [fitting procedure](#def-fitting-procedure) $g$ for polynomials of degree $d$ is specified by these inputs:
 >
-> - [model family](#def-model-family) $\mathcal{H}$: the polynomials of degree at most $d$;
+> - [model family](#def-model-family) $\mathcal{M}$: the polynomials of degree at most $d$;
 > - [objective function](#def-objective-function) $\mathcal{J}$: the [residual sum of squares](correlation-regression.llms.md#def-rss);
 > - [optimization algorithm](https://morrison-lab.github.io/vcods/optimization-constrained.html#def-optimization-algorithm) $\mathcal{A}$: solving the [normal equations](correlation-regression.llms.md#def-normal-equations);
 > - [random seed](#def-random-seed) $\mathfrak{s}$: none, since nothing is random;
@@ -257,7 +257,7 @@ Last modified: 2026-12-29 15:46:49 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (Polynomials as prediction functions)** Predicting the outcome at a covariate value $x$ by the value at $x$ of a polynomial of degree at most $d$ makes the polynomials of [Example 3](#exm-model-family) a [prediction function family](#def-prediction-function-family) $\mathcal{Y}$. The same functions are the members of a [mean-function model family](#def-model-family) $\mathcal{H}$ when each one is a candidate for the mean function, and the members of $\mathcal{Y}$ when each one is a candidate for how to predict.
+> **Example 14 (Polynomials as prediction functions)** Predicting the outcome at a covariate value $x$ by the value at $x$ of a polynomial of degree at most $d$ makes the polynomials of [Example 3](#exm-model-family) a [prediction function family](#def-prediction-function-family) $\mathcal{Y}$. The same functions are the members of a [mean-function model family](#def-model-family) $\mathcal{M}$ when each one is a candidate for the mean function, and the members of $\mathcal{Y}$ when each one is a candidate for how to predict.
 
 > **NOTE:**
 >
@@ -2550,10 +2550,10 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 >   mtcars_loocv$degree[which.min(mtcars_loocv$formula)]
 > c(max_difference = loocv_max_diff, best_degree = mtcars_best_loocv)
 > #> max_difference    best_degree 
-> #>    1.06581e-14    2.00000e+00
+> #>    8.88178e-15    2.00000e+00
 > ```
 >
-> The two columns differ by at most 1.1e-14, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
+> The two columns differ by at most 8.9e-15, which is rounding error. The single-fit formula needs one fit per model instead of 32. LOOCV picks degree 2, and because LOOCV is not random ([Lemma 1](#lem-loocv-not-random)), rerunning it always gives the same choice.
 
 > **NOTE:**
 >
@@ -2581,7 +2581,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 >
 > **Example 42 (Inputs of the cross-validation choice procedure)** The [cross-validation choice procedure](#def-cv-choice) $g$ over polynomials of several degrees is specified by these inputs:
 >
-> - [model family](#def-model-family) $\mathcal{H}$: the polynomials of every candidate degree;
+> - [model family](#def-model-family) $\mathcal{M}$: the polynomials of every candidate degree;
 > - [objective function](#def-objective-function) $\mathcal{J}$: the residual sum of squares within each candidate, and the [cross-validation estimate](#def-cv-estimate-indexed) between candidates;
 > - [optimization algorithm](https://morrison-lab.github.io/vcods/optimization-constrained.html#def-optimization-algorithm) $\mathcal{A}$: the [normal equations](correlation-regression.llms.md#def-normal-equations) for each candidate, then keeping the candidate with the smallest cross-validation estimate of its [expected generalization error](#def-expected-generalization-error) ${\operatorname{Err}^{g_{d}}\mathopen{}\left(n\right)\mathclose{}}$;
 > - [random seed](#def-random-seed) $\mathfrak{s}$: fixes the random [fold assignment](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment);

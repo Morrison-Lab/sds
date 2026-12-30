@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 15:46:49 (PST)
+Last modified: 2026-12-29 19:40:50 (PST)
 
 # 1 The Chapter 13 lab of *An Introduction to Statistical Learning*
 
@@ -592,7 +592,7 @@ fund_preview |>
 >     rng=1,
 > )
 > float(khan_t.statistic), float(khan_t.pvalue), float(khan_perm.pvalue)
-> #> (-1.6879380827853139, 0.10033846519298392, 0.09359064093590641)
+> #> (-1.6879380827853139, 0.10033846519298395, 0.09359064093590641)
 > ```
 >
 > ## R
