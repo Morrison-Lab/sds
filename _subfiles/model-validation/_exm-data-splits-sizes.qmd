@@ -1,0 +1,68 @@
+::: {#exm-data-splits-sizes}
+#### Split sizes for 32 cars
+
+In @exr-data-splits,
+a rule of 60% / 20% / 20% on $\nobs = 32$ cars
+gives sets of 19, 6, and 7 cars,
+and the 7 test cars are used only once, after the model is chosen.
+@fig-data-splits-sizes shows one random split with those sizes.
+
+::: {#fig-data-splits-sizes}
+
+```{r}
+#| label: data-splits-sizes-plot
+#| fig-height: 7
+#| fig-alt: A table of the 32 cars in the mtcars data, one row per car, with
+#|   its fuel economy, weight and horsepower. Each row is shaded by the set it
+#|   is assigned to, 19 training, 6 validation and 7 test. The three colors are
+#|   mixed through the table, because the assignment is random.
+set_sizes <- c(training = 19, validation = 6, test = 7)
+set_names <- names(set_sizes)
+set.seed(1)
+split_cars <-
+  datasets::mtcars |>
+  tibble::rownames_to_column("car") |>
+  dplyr::mutate(
+    row = dplyr::row_number(),
+    `assigned to` = set_names |>
+      rep(times = set_sizes) |>
+      sample() |>
+      factor(levels = set_names)
+  ) |>
+  dplyr::select(row, `assigned to`, car, mpg, wt, hp)
+split_cells <-
+  split_cars |>
+  dplyr::mutate(dplyr::across(mpg:hp, as.character)) |>
+  tidyr::pivot_longer(
+    car:hp,
+    names_to = "variable",
+    values_to = "value"
+  ) |>
+  dplyr::mutate(variable = forcats::fct_inorder(variable))
+set_colors <- c(training = "#9ECAE9", validation = "#F2C14E", test = "#E8A0BF")
+no_gap <- ggplot2::expansion()
+blank <- ggplot2::element_blank()
+
+split_cells |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = variable, y = row, fill = `assigned to`) +
+  ggplot2::geom_tile(color = "white") +
+  ggplot2::geom_text(ggplot2::aes(label = value), size = 3) +
+  ggplot2::scale_x_discrete(position = "top") +
+  ggplot2::scale_y_reverse(breaks = split_cars$row, expand = no_gap) +
+  ggplot2::scale_fill_manual(values = set_colors) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(
+    legend.position = "bottom",
+    axis.title.x = blank,
+    panel.grid = blank
+  )
+```
+
+The [rows](@lads:def-matrix-row) of the `mtcars` [data set](#def-data-set), colored by the set that each car is assigned to.
+A different random assignment would color different rows,
+but the three sets would keep their sizes.
+
+:::
+
+:::

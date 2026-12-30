@@ -27,14 +27,3 @@ $$ {#eq-data-splits}
 Source: @james2021islr2e [pp.\ 198--201];
 @wikipedia_training_validation_and_test_data_sets.
 :::
-
-{{< slidebreak >}}
-
-::: {#exm-data-splits-sizes}
-#### Split sizes for 32 cars
-
-In @exr-data-splits,
-a rule of 60% / 20% / 20% on $\nobs = 32$ cars
-gives sets of 19, 6, and 7 cars,
-and the 7 test cars are used only once, after the model is chosen.
-:::
