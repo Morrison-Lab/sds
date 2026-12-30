@@ -280,6 +280,14 @@ following the University of Washington's CSE 312 [@fiveminuteai_probstat].
 
 {{< include sds/_subfiles/inference/_prose-negative-findings.qmd >}}
 
+::: {.reading}
+[Lecture 4](https://artowen.su.domains/courses/305a-2627/lec04_onesample.pdf)
+of [Art Owen](https://artowen.su.domains/)'s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/)
+compares statistical with practical significance,
+and shows why a [significant](#def-statistically-significant) result from a low-power study
+tends to exaggerate the size of the effect. <!-- check-term-links: allow: "tends to" means "usually does" here, not a limit -->
+:::
+
 # References {.unnumbered}
 
 ::: {#refs}

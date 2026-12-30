@@ -134,6 +134,10 @@ format:
 - Chapter 24 of Lange's textbook [@lange2010numerical]
   covers permutation tests and the bootstrap,
   with an emphasis on computation.
+- [Lecture 12](https://artowen.su.domains/courses/305a-2627/lec12_bootstrapandrobustvariance.pdf)
+  of [Art Owen](https://artowen.su.domains/)'s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/)
+  covers ways to bootstrap a regression,
+  including the wild bootstrap and the Bayesian bootstrap.
 
 
 # References {.unnumbered}

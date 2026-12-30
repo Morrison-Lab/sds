@@ -61,6 +61,16 @@ format:
 
 {{< include sds/_subfiles/prediction-intervals/_sol-prediction-interval-range-size.qmd >}}
 
+# Further reading {#sec-prediction-interval-reading}
+
+- [Lecture 17](https://artowen.su.domains/courses/305a-2627/lec17_quantileregression.pdf)
+  of [Art Owen](https://artowen.su.domains/)'s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/)
+  covers [quantile](@pds:def-quantile-function) regression.
+  It also shows how conformal prediction <!-- check-term-links: allow: "conformal prediction" names a method that builds intervals, not a single predicted value -->
+  adjusts [prediction intervals](#def-prediction-interval) built from two quantile regressions,
+  so that a [new observation](@pds:def-new-observation) falls inside with at least the chosen [probability](@pds:def-probability)
+  when the observed [data](#def-data-set) and the new observation are [exchangeable](#def-exchangeable). <!-- check-forward-crossrefs: allow: "data set" is defined on the later model-validation page and "exchangeable" on the later permutation-tests page; this note is further reading, so the links lead ahead -->
+
 # References {.unnumbered}
 
 ::: {#refs}
