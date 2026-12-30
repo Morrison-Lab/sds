@@ -1,13 +1,13 @@
 ::: {#def-explained-sum-of-squares}
 #### Explained sum of squares
 
-Let a [fitted model](@lds:def-fitted-statistical-model) with parameter [estimate](estimation.qmd#def-estimate) $\evparam$ <!-- check-prose-symbols: allow: the model enters only through its fitted values -->
-have the [fitted value](@lds:def-fitted-value) $\fitted_\iobs$ for [observation](exploratory-descriptive.qmd#def-observation) $\iobs$,
-and let $\outbar$ be the [sample mean](exploratory-descriptive.qmd#def-sample-mean) of the [outcomes](@pds:def-outcome) $\dsn{\outvar}$.
-The **explained sum of squares** is the [sum](@mds:def-summation) of the [squared](@mds:def-square) differences between the fitted values $\fitted_\iobs$ and that mean:
+Let a [fitted model](@lds:def-fitted-statistical-model) with parameter [estimate](#def-estimate) $\evparam$ <!-- check-prose-symbols: allow: the model enters only through its fitted values --> <!-- check-forward-crossrefs: allow: lds holds the definition of a fitted value, and every regression page here uses it -->
+have the [fitted value](@lds:def-fitted-value) $\fitted_\iobs$ for [observation](#def-observation) $\iobs$, <!-- check-forward-crossrefs: allow: lds holds the definition of a fitted value, and every regression page here uses it -->
+and let $\outbar$ be the [sample mean](#def-sample-mean) of the [outcomes](@pds:def-outcome) $\dsn{\outvar}$.
+The **explained sum of squares** is the [sum](@mds:def-summation) of the [squared](@mds:def-square) differences between the fitted values $\fitted_\iobs$ and $\outbar$:
 
 $$
-\text{ESS}(\evparam) \eqdef \sumin \sqf{\fitted_\iobs - \outbar}.
+\operatorname{ESS}(\evparam) \eqdef \sumin \sqf{\fitted_\iobs - \outbar}.
 $$ {#eq-explained-sum-of-squares}
 
 Source: @wikipedia_explained_sum_of_squares.

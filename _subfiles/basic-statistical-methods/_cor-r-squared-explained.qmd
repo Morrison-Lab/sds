@@ -3,11 +3,11 @@
 ::: {#cor-r-squared-explained}
 #### $R^2$ is the explained share of the total sum of squares
 
-For the [OLS](correlation-regression.qmd#def-ols) fit of a [simple linear regression](correlation-regression.qmd#def-linear-regression) with positive [centered sums of squares](correlation-regression.qmd#def-centered-sums) $\sspred$ and $\ssout$,
+For the [OLS](#def-ols) fit of a [simple linear regression](#def-linear-regression) with positive [centered sums of squares](#def-centered-sums) $\sspred$ and $\ssout$,
 the [coefficient of determination](#def-r-squared) $R^2$ is the [explained sum of squares](#def-explained-sum-of-squares) divided by the [total sum of squares](#def-tss):
 
 $$
-R^2 = \frac{\text{ESS}(\hintcoef, \hcoef{\predvar})}{\TSS}.
+R^2 = \frac{\operatorname{ESS}(\eintcoef, \ecoef{\predvar})}{\TSS}.
 $$ {#eq-r-squared-explained}
 :::
 
@@ -18,13 +18,13 @@ By @thm-tss-decomposition:
 $$
 \begin{aligned}
 R^2
-&= 1 - \frac{\RSS(\hintcoef, \hcoef{\predvar})}{\TSS}
+&= 1 - \frac{\RSS(\eintcoef, \ecoef{\predvar})}{\TSS}
 && \text{(definition of $R^2$)}\\
-&= \frac{\TSS}{\TSS} - \frac{\RSS(\hintcoef, \hcoef{\predvar})}{\TSS}
+&= \frac{\TSS}{\TSS} - \frac{\RSS(\eintcoef, \ecoef{\predvar})}{\TSS}
 && \text{(write 1 as a quotient)}\\
-&= \frac{\TSS - \RSS(\hintcoef, \hcoef{\predvar})}{\TSS}
+&= \frac{\TSS - \RSS(\eintcoef, \ecoef{\predvar})}{\TSS}
 && \text{(subtract the quotients)}\\
-&= \frac{\text{ESS}(\hintcoef, \hcoef{\predvar})}{\TSS}
+&= \frac{\operatorname{ESS}(\eintcoef, \ecoef{\predvar})}{\TSS}
 && \text{(the TSS is the ESS plus the RSS)}
 \end{aligned}
 $$ {#eq-r-squared-explained-proof}
