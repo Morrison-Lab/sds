@@ -1,0 +1,39 @@
+<!-- check-literal-math-letters: ignore-file: t is a running time -->
+
+::: {#exm-pump-model}
+#### Failures of ten pumps
+
+Ten pumps at the Farley 1 nuclear plant ran for between 1,050 and 126,000 hours,
+and each failed at least once [@gaver1987robust].
+@tbl-pump-failures shows the [data](#def-data-set),
+and @fig-pump-failures shows how far apart the failure [rates](@pds:def-event-rate) are.
+
+{{< include /sds/_subfiles/laplace-inla/_tbl-pump-failures.qmd >}}
+
+{{< include /sds/_subfiles/laplace-inla/_fig-pump-failures.qmd >}}
+
+Let $\outvar_\iobs$ be the number of failures of pump $\iobs$, $t_\iobs$ its time in thousands of hours,
+and $\latent_\iobs$ the [log](@mds:def-natural-log) of its unknown failure rate.
+Our [latent Gaussian model](#def-latent-gaussian-model) is
+
+$$
+\ba
+\outvar_\iobs \given \latent_\iobs &\sim \Poisson\paren{t_\iobs \expf{\latent_\iobs}}
+&& \text{(data)}
+\\
+\latent_\iobs \given \mean, \sdpar &\siid \ndist{\mean, \varpar}
+&& \text{(rates)}
+\\
+\mean &\sim \ndist{0, 2^2}
+&& \text{(prior)}
+\\
+\p(\sdpar) &= \expf{-\sdpar}, \quad \sdpar > 0
+&& \text{(prior)}
+\ea
+$$ {#eq-pump-model}
+
+with [hyperparameters](#def-hyperparameter) $\vparam = (\mean, \sdpar)$.
+The two [priors](#def-prior) are our choice.
+The one for $\sdpar$ is an [exponential distribution](@pds:def-exponential) with rate 1.
+
+:::

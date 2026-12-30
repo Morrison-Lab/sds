@@ -1,0 +1,36 @@
+<!-- check-literal-math-letters: ignore-file: r counts the successes in n trials, as in the example before it -->
+
+::: {#exm-laplace-marginal-likelihood}
+#### The approximate marginal likelihood for a proportion
+
+In @exm-laplace-proportion, the [marginal likelihood](#def-marginal-likelihood) of the $n$ [outcomes](@pds:def-outcome) is
+$\int_0^1 \prob^{r} (1 - \prob)^{n - r}\, d\prob$, a Beta function,
+and @thm-laplace-marginal-likelihood approximates it by $\hprob^{r} (1 - \hprob)^{n - r} \sqrt{2 \pi\, \hprob (1 - \hprob) / n}$,
+where $\hprob = r / n$.
+The approximation is the [integral](@mds:def-integral) of a multiple of a [Gaussian density](@pds:def-normal) over all [real numbers](@mcs:def-real-numbers), including those outside $(0, 1)$.
+The [ratio](@mds:def-ratio) of the approximation to the [exact marginal likelihood](#def-marginal-likelihood) is $1.14$ for the small [sample](#def-sample) and $1.01$ for the larger one:
+
+```{r}
+#| label: laplace-marginal-likelihood
+#| code-fold: show
+tibble::tribble(
+  ~successes, ~trials,
+  3, 5,
+  55, 91
+) |>
+  dplyr::mutate(
+    map_estimate = successes / trials,
+    laplace_variance = map_estimate * (1 - map_estimate) / trials,
+    likelihood = map_estimate^successes *
+      (1 - map_estimate)^(trials - successes),
+    approximate = likelihood * sqrt(2 * pi * laplace_variance),
+    exact = beta(successes + 1, trials - successes + 1),
+    ratio = approximate / exact
+  ) |>
+  dplyr::select(successes, trials, ratio) |>
+  dplyr::mutate(ratio = round(ratio, 3))
+```
+
+<!-- no-figure: the example compares one ratio for two samples -->
+
+:::

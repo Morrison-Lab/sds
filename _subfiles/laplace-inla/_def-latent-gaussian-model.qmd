@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: m counts the unobserved variables -->
+
+:::{#def-latent-gaussian-model}
+#### Latent Gaussian model
+
+A **latent Gaussian model** is a [hierarchical model](#def-hierarchical-model) for [observations](#def-observation) $\vy$
+with [hyperparameters](#def-hyperparameter) $\vparam$
+and unobserved variables $\vz = (\latent_1, \ldots, \latent_m)$, $m \geq n$,
+that have the [multivariate Gaussian distribution](@pds:def-mvn) $\ndist{\vecf{\mean}(\vparam),\, \covmat(\vparam)}$ given $\vparam$ [@rue2009inla]:
+
+$$
+\ba
+&\p(\vy, \vz, \vparam)\\
+&\quad\eqdef \p(\vparam)\, \p(\vz \given \vparam) \prodin \p(\outvar_\iobs \given \latent_\iobs, \vparam)
+\ea
+$$ {#eq-latent-gaussian-model}
+
+<!-- wiktionary-link: allow: Wikipedia sends the phrase to a section of its article on the Laplace approximation -->
+
+:::

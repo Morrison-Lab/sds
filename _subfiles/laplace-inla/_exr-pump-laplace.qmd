@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: t is the pump's running time, as in the pump model -->
+
+:::{#exr-pump-laplace}
+#### The Laplace variance of one log rate
+
+Fix the [hyperparameters](#def-hyperparameter) $\mean$ and $\sdpar$ of the model in @exm-pump-model,
+and let $\hat{\latent}_\iobs$ be the [mode](@pds:def-mode) of $\p(\latent_\iobs \given \outvar_\iobs, \mean, \sdpar)$.
+
+Express the [variance](@pds:def-variance) $\varpar_{\text{LA}}$ of the [Laplace approximation](#def-laplace-approximation) of that [density](@pds:def-pdf)
+in terms of $t_\iobs$, $\hat{\latent}_\iobs$, and $\sdpar$.
+
+:::

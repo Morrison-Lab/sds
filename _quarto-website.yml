@@ -120,6 +120,8 @@ website:
             href: bayesian-inference.qmd
           - text: "Markov Chain Monte Carlo"
             href: mcmc.qmd
+          - text: "Laplace Approximation and INLA"
+            href: laplace-inla.qmd
           - text: "Fitting Models with JAGS"
             href: bayesian-examples.qmd
       - text: "Dependency Tree"
@@ -205,6 +207,8 @@ website:
             href: bayesian-inference.qmd
           - text: "Markov Chain Monte Carlo"
             href: mcmc.qmd
+          - text: "Laplace Approximation and INLA"
+            href: laplace-inla.qmd
           - text: "Fitting Models with JAGS"
             href: bayesian-examples.qmd
       - text: "Dependency Tree"

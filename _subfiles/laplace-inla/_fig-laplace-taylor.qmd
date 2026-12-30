@@ -1,0 +1,56 @@
+::: {#fig-laplace-taylor}
+
+```{r}
+#| label: laplace-taylor
+#| code-fold: true
+#| fig-alt: >-
+#|   Two curves against the proportion from 0 to 1. The log posterior density
+#|   and a downward parabola touch at their common peak at 0.6, where a
+#|   dotted vertical line stands. Toward 0 and toward 1, the log posterior
+#|   density falls below the parabola.
+#| fig-height: 4
+map_estimate <- 0.6
+laplace_variance <- map_estimate * (1 - map_estimate) / 5
+log_density_peak <- stats::dbeta(map_estimate, 4, 3, log = TRUE)
+inner_proportions <- seq(0.01, 0.99, by = 0.01)
+curve_names <- c("Log posterior density", "Quadratic approximation")
+curve_colors <- c("#0072B2", "#D55E00")
+
+quadratic_curves <- tibble::tibble(proportion = inner_proportions) |>
+  dplyr::mutate(
+    "Log posterior density" = stats::dbeta(
+      proportion, 4, 3,
+      log = TRUE
+    ),
+    "Quadratic approximation" = log_density_peak -
+      (proportion - map_estimate)^2 / (2 * laplace_variance)
+  ) |>
+  tidyr::pivot_longer(
+    cols = tidyselect::all_of(curve_names),
+    names_to = "curve",
+    values_to = "log_density"
+  ) |>
+  labelled::set_variable_labels(
+    proportion = "Proportion",
+    log_density = "Log density",
+    curve = "Curve"
+  )
+
+quadratic_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = proportion,
+    y = log_density,
+    color = curve,
+    linetype = curve
+  ) +
+  ggplot2::geom_vline(xintercept = map_estimate, linetype = "dotted") +
+  ggplot2::geom_line() +
+  ggplot2::scale_color_manual(values = curve_colors) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [log](@mds:def-natural-log) [posterior density](#def-posterior) of a [proportion](@mds:def-proportion) after 3 successes in 5 trials,
+and its second-degree [Taylor polynomial](@mds:def-taylor-polynomial) at the [MAP estimate](#def-map) (dotted line)
+
+:::

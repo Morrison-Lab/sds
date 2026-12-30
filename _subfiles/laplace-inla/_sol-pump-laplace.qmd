@@ -1,0 +1,38 @@
+<!-- check-literal-math-letters: ignore-file: t is the pump's running time, as in the pump model -->
+
+:::{#sol-pump-laplace}
+
+By [Bayes' theorem](#def-posterior) and then the [distributions](@pds:def-pdf) in @eq-pump-model,
+the [log](@mds:def-natural-log) [density](@pds:def-pdf) of $\latent_\iobs$ given $(\outvar_\iobs, \mean, \sdpar)$ is as follows,
+where the constants do not depend on $\latent_\iobs$:
+
+$$
+\ba
+&\logf{\p(\latent_\iobs \given \outvar_\iobs, \mean, \sdpar)}\\
+&\quad= \logf{\p(\outvar_\iobs \given \latent_\iobs)} + \logf{\p(\latent_\iobs \given \mean, \sdpar)}\\
+&\qquad + \text{constant}
+\\
+&\quad= \outvar_\iobs \latent_\iobs - t_\iobs \expf{\latent_\iobs} - \frac{\sqf{\latent_\iobs - \mean}}{2 \varpar}\\
+&\qquad + \text{constant}
+\ea
+$$ {#eq-pump-log-density}
+
+The first two [derivatives](@mds:def-derivative) of that log density are
+
+$$
+\ba
+&\deriv{\latent_\iobs} \logf{\p(\latent_\iobs \given \outvar_\iobs, \mean, \sdpar)}\\
+&\quad= \outvar_\iobs - t_\iobs \expf{\latent_\iobs} - \frac{\latent_\iobs - \mean}{\varpar}
+\\
+&\dderivf{}{\latent_\iobs} \logf{\p(\latent_\iobs \given \outvar_\iobs, \mean, \sdpar)}\\
+&\quad= - t_\iobs \expf{\latent_\iobs} - \frac{1}{\varpar}
+\ea
+$$ {#eq-pump-derivatives}
+
+Substituting the [second derivative](@mds:def-second-derivative) at the [mode](@pds:def-mode) $\hat{\latent}_\iobs$ into @eq-laplace-approximation gives
+
+$$\varpar_{\text{LA}} = \frac{1}{t_\iobs \expf{\hat{\latent}_\iobs} + 1 / \varpar}$$ {#eq-pump-laplace-variance}
+
+<!-- restated-ok: the result holds for this one model, and the next example uses it by its equation number -->
+
+:::

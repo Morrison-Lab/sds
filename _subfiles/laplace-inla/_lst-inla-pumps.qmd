@@ -1,0 +1,51 @@
+<!-- check-silent-chunks: allow: the next figure draws what this chunk computes -->
+
+```{r}
+#| label: inla-pumps
+#| code-fold: show
+#| code-summary: "Code: INLA by hand"
+mean_grid <- seq(-5, 3, length.out = 41)
+sd_grid <- seq(0.1, 5, length.out = 50)
+hyperparameters <- tidyr::expand_grid(mean = mean_grid, sd = sd_grid)
+
+laplace_fits <- hyperparameters |>
+  tidyr::expand_grid(pumps) |>
+  dplyr::mutate(log_rate = log((failures + 0.5) / hours))
+
+# Newton's method, on every pump and grid value at once;
+# no step may be longer than 1
+for (iteration in 1:50) {
+  laplace_fits <- laplace_fits |>
+    dplyr::mutate(
+      expected = hours * exp(log_rate),
+      slope = failures - expected - (log_rate - mean) / sd^2,
+      laplace_variance = 1 / (expected + 1 / sd^2),
+      newton_step = slope * laplace_variance,
+      log_rate = log_rate + pmin(pmax(newton_step, -1), 1)
+    )
+}
+
+# the approximate log marginal likelihood of each pump
+laplace_fits <- laplace_fits |>
+  dplyr::mutate(
+    log_likelihood = stats::dpois(failures, expected, log = TRUE),
+    log_latent = stats::dnorm(log_rate, mean, sd, log = TRUE),
+    log_marginal = log_likelihood + log_latent +
+      0.5 * log(2 * pi * laplace_variance)
+  )
+
+# the weight of each grid value
+grid_weights <- laplace_fits |>
+  dplyr::summarise(
+    log_marginal = sum(log_marginal),
+    .by = c("mean", "sd")
+  ) |>
+  dplyr::mutate(
+    log_prior = stats::dnorm(mean, 0, 2, log = TRUE) +
+      stats::dexp(sd, 1, log = TRUE),
+    log_weight = log_marginal + log_prior,
+    unscaled = exp(log_weight - max(log_weight)),
+    weight = unscaled / sum(unscaled)
+  ) |>
+  dplyr::select("mean", "sd", "weight")
+```

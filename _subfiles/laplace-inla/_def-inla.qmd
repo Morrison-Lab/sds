@@ -1,0 +1,25 @@
+<!-- check-literal-math-letters: ignore-file: K counts the grid values -->
+
+:::{#def-inla}
+#### Integrated nested Laplace approximation, INLA
+
+Take a [latent Gaussian model](#def-latent-gaussian-model)
+and an evenly spaced grid of [hyperparameter](#def-hyperparameter) values $\vparam_1, \ldots, \vparam_K$.
+At each one, use [Laplace approximations](#def-laplace-approximation) to get
+an approximate [posterior density](#def-posterior) $\tilde{\p}(\latent_\iobs \given \vy, \vparam_k)$ of $\latent_\iobs$
+and an approximate [marginal likelihood](#def-marginal-likelihood) $\tilde{\p}(\vy \given \vparam_k)$.
+The **integrated nested Laplace approximation**, or **INLA**,
+of the [posterior density](#def-posterior) of $\latent_\iobs$
+is the following [weighted average](@lads:def-weighted-average) [@rue2009inla;
+@wikipedia_inla]:
+
+$$
+\ba
+\tilde{\p}(\latent_\iobs \given \vy) &\eqdef \sumkK w_k\, \tilde{\p}(\latent_\iobs \given \vy, \vparam_k)\\
+w_k &\eqdef \frac{\tilde{\p}(\vy \given \vparam_k)\, \p(\vparam_k)}{\sumto{j}{K} \tilde{\p}(\vy \given \vparam_j)\, \p(\vparam_j)}
+\ea
+$$ {#eq-inla}
+
+<!-- wiktionary-link: allow: the Wikipedia article on the whole phrase is cited, and the entries for its single words are not about it -->
+
+:::

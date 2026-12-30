@@ -1,0 +1,39 @@
+<!-- check-literal-math-letters: ignore-file: g is a generic function -->
+
+:::{#thm-laplace-taylor}
+#### The Laplace approximation is a quadratic approximation of the log posterior density
+
+Let $g(\param) \eqdef \logf{\p(\param \given \vy)}$ be twice [differentiable at](@mds:def-differentiable) the [MAP estimate](#def-map) $\eparam_{\text{MAP}}$,
+with $g'(\eparam_{\text{MAP}}) = 0$ and $g''(\eparam_{\text{MAP}}) < 0$.
+Let $\tilde{g}$ be the second-degree [Taylor polynomial](@mds:def-taylor-polynomial) of $g$ at $\eparam_{\text{MAP}}$.
+Then, up to an added constant that does not depend on the parameter,
+this [Taylor polynomial](@mds:def-taylor-polynomial) $\tilde{g}$ is the [log](@mds:def-natural-log) [density](@pds:def-pdf) of the [Laplace approximation](#def-laplace-approximation).
+It is
+
+$$\tilde{g}(\param) = g(\eparam_{\text{MAP}}) - \frac{\sqf{\param - \eparam_{\text{MAP}}}}{2 \varpar_{\text{LA}}}$$ {#eq-laplace-taylor}
+
+:::
+
+::: proof
+
+A second-degree [Taylor polynomial](@mds:def-taylor-polynomial) has three terms.
+The [slope](@mds:def-derivative) $g'(\eparam_{\text{MAP}})$ is $0$,
+and the [second derivative](@mds:def-second-derivative) $g''(\eparam_{\text{MAP}})$ is $-1 / \varpar_{\text{LA}}$ by @eq-laplace-approximation:
+
+$$
+\ba
+&\tilde{g}(\param)\\
+&\quad= g(\eparam_{\text{MAP}}) + g'(\eparam_{\text{MAP}}) \devof{\param}{\eparam_{\text{MAP}}}\\
+&\qquad + \frac{g''(\eparam_{\text{MAP}})}{2} \sqf{\param - \eparam_{\text{MAP}}}\\
+&\quad= g(\eparam_{\text{MAP}}) - \frac{\sqf{\param - \eparam_{\text{MAP}}}}{2 \varpar_{\text{LA}}}
+\ea
+$$ {#eq-laplace-taylor-steps}
+
+The [log](@mds:def-natural-log) [density](@pds:def-pdf) of $\ndist{\eparam_{\text{MAP}},\, \varpar_{\text{LA}}}$ is
+
+$$-\frac{1}{2} \logf{2 \pi \varpar_{\text{LA}}} - \frac{\sqf{\param - \eparam_{\text{MAP}}}}{2 \varpar_{\text{LA}}}$$ {#eq-laplace-log-density}
+
+It differs from $\tilde{g}(\param)$ by $g(\eparam_{\text{MAP}}) + \frac{1}{2} \logf{2 \pi \varpar_{\text{LA}}}$,
+and that difference does not depend on $\param$.
+
+:::

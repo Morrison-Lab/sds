@@ -1,0 +1,81 @@
+---
+title: "Laplace Approximation and INLA"
+format:
+  html: default
+  revealjs:
+    output-file: laplace-inla-slides.html
+    shift-heading-level-by: 1
+  pdf:
+    output-file: laplace-inla-handout.pdf
+  docx:
+    output-file: laplace-inla-handout.docx
+---
+
+{{< include sds/_subfiles/shared-config.qmd >}}
+
+{{< include sds/_subfiles/laplace-inla/_prose-overview.qmd >}}
+
+# The Laplace approximation {#sec-laplace-approximation}
+
+{{< include sds/_subfiles/laplace-inla/_def-laplace-approximation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/laplace-inla/_exm-laplace-proportion.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/laplace-inla/_thm-laplace-taylor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/laplace-inla/_exm-laplace-taylor.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/laplace-inla/_thm-laplace-marginal-likelihood.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/laplace-inla/_exm-laplace-marginal-likelihood.qmd >}}
+
+# Integrated nested Laplace approximation {#sec-inla}
+
+{{< include sds/_subfiles/laplace-inla/_def-latent-gaussian-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/laplace-inla/_exm-pump-model.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/laplace-inla/_exr-pump-laplace.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/laplace-inla/_sol-pump-laplace.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/laplace-inla/_def-inla.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/laplace-inla/_rem-inla-name.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/laplace-inla/_exm-inla-pumps.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/laplace-inla/_prose-inla-software.qmd >}}
+
+# Further reading {#sec-inla-reading}
+
+{{< include sds/_subfiles/laplace-inla/_prose-reading.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
