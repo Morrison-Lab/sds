@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 19:40:50 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 21:16:48 (PST)</p>
 </section><section id="empirical-distribution" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Empirical distribution</h2>
 </section><section class="slide level2"><style>
@@ -368,16 +368,37 @@
 text-align: center;
 }
 </style>
-<!-- No slidebreak here: the heading shares its slide with the def-empirical-distribution div. --><div id="def-empirical-distribution" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Empirical distribution)</strong></span> For observed values <span class="math inline">\(x_1, \ldots, x_n\)</span>, the <strong>empirical distribution</strong> is the distribution of a value <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice">chosen at random</a> from the sample, each of the <span class="math inline">\(n\)</span> observations being equally likely: the probability that the value falls in a set <span class="math inline">\(A\)</span> is</p>
-<p><span id="eqn-889b9e62" class="equation-anchor-auto"><span class="math display">\[\frac{1}{n}\sum_{j=1}^n{\mathbb{1}\mathopen{}\left(x_j \in A\right)\mathclose{}}.\]</span></span></p>
-<p>Source: <span class="citation" data-cites="wikipedia_empirical_measure">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>.</p>
+<!-- No slidebreak here: the heading shares its slide with the def-frequency div. --><div id="def-frequency" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Frequency, absolute frequency)</strong></span> For <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed values</a> <span class="math inline">\(x_1, \ldots, x_n\)</span> and a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> <span class="math inline">\(A\)</span>, the <strong>frequency</strong> (or <strong>absolute frequency</strong>) of <span class="math inline">\(A\)</span> in the <a href="exploratory-descriptive.html#def-sample">sample</a> <!-- check-forward-crossrefs: allow: sds defines a sample on the exploratory-data page, which comes after this one --> is the number of observed values that lie in <span class="math inline">\(A\)</span> <span class="citation" data-cites="wiktionary_frequency wiktionary_absolute_frequency"><a href="#/references" role="doc-biblioref" onclick="">[1]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>:</p>
+<p><span id="eq-frequency"><span class="math display">\[{n_{A}} \stackrel{\text{def}}{=}\sum_{i=1}^{n} {\mathbb{1}\mathopen{}\left(x_{i} \in A\right)\mathclose{}}. \tag{1}\]</span></span></p>
+<!-- no-figure: a count of values, with nothing to plot -->
+<p>Source: <span class="citation" data-cites="wikipedia_frequency">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
 </div>
-<div id="exm-empirical-distribution" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Numerical example: empirical distribution)</strong></span> Suppose the observed values are <span class="math inline">\(4, 1, 7, 3\)</span>, so <span class="math inline">\(n = 4\)</span>, and let <span class="math inline">\(A = [2, 5)\)</span>. Two of the four values (4 and 3) lie in <span class="math inline">\(A\)</span>, so the empirical distribution gives <span class="math inline">\(A\)</span> probability <span class="math inline">\(2/4 = 0.5\)</span>. Each observed value has probability <span class="math inline">\(1/4\)</span>, and any set containing none of them has probability <span class="math inline">\(0\)</span>.</p>
+</section><section class="slide level2"><div id="exm-frequency" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (Frequency)</strong></span> Suppose the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed values</a> are <span class="math inline">\(4, 1, 7, 3\)</span>, and let <span class="math inline">\(A= [2, 5)\)</span>. Two of the four values lie in the set: 4 and 3. So the <a href="#/def-frequency">frequency</a> of the set is <span class="math inline">\({n_{A}} = 2\)</span>.</p>
+<!-- no-figure: a count of four numbers, with nothing to plot -->
+</div>
+</section><section class="slide level2"><div id="def-relative-frequency" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Relative frequency)</strong></span> The <strong>relative frequency</strong> of a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> <span class="math inline">\(A\)</span> in a <a href="exploratory-descriptive.html#def-sample">sample</a> <!-- check-forward-crossrefs: allow: sds defines a sample on the exploratory-data page, which comes after this one --> of <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed values</a> is its <a href="#/def-frequency">frequency</a> divided by the sample size <span class="citation" data-cites="wiktionary_relative_frequency"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. We <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> it by <span class="math inline">\({f_{A}}\)</span>:</p>
+<p><span id="eq-relative-frequency"><span class="math display">\[{f_{A}} \stackrel{\text{def}}{=}\frac{{n_{A}}}{n}. \tag{2}\]</span></span></p>
+<!-- no-figure: a ratio of two counts, with nothing to plot -->
+<p>Source: <span class="citation" data-cites="wikipedia_frequency">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-relative-frequency" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Relative frequency)</strong></span> In the setting of <a href="#/exm-frequency" class="quarto-xref">Example&nbsp;1</a>, with <span class="math inline">\(n= 4\)</span> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed values</a>, the <a href="#/def-relative-frequency">relative frequency</a> of the set is <span class="math inline">\({f_{A}} = 2/4\)</span>, or <span class="math inline">\(0.5\)</span>.</p>
+<!-- no-figure: a ratio of two counts, with nothing to plot -->
+</div>
+</section><section class="slide level2"><div id="def-empirical-distribution" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Empirical distribution)</strong></span> For <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed values</a> <span class="math inline">\(x_1, \ldots, x_n\)</span>, the <strong>empirical distribution</strong> is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">probability distribution</a> of a value <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice" class="cross-site-xref">chosen at random</a> from the <a href="exploratory-descriptive.html#def-sample">sample</a>, <!-- check-forward-crossrefs: allow: sds defines a sample on the exploratory-data page, which comes after this one --> each of the <span class="math inline">\(n\)</span> <a href="exploratory-descriptive.html#def-observation">observations</a> being equally likely: <!-- check-forward-crossrefs: allow: sds defines an observation on the exploratory-data page, which comes after this one --> the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\({\mathop{\widehat{\Pr}}\nolimits\mathopen{}\left(A\right)\mathclose{}}\)</span> that the value falls in a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-set" class="cross-site-xref">set</a> <span class="math inline">\(A\)</span> is the <a href="#/def-relative-frequency">relative frequency</a> of <span class="math inline">\(A\)</span> in the sample:</p>
+<p><span id="eq-empirical-distribution"><span class="math display">\[{\mathop{\widehat{\Pr}}\nolimits\mathopen{}\left(A\right)\mathclose{}} \stackrel{\text{def}}{=}{f_{A}}. \tag{3}\]</span></span></p>
+<p>Source: <span class="citation" data-cites="wikipedia_empirical_measure">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>. <!-- removed-content-ok: the numerical example moved to _exm-empirical-distribution.qmd and now names the frequency --></p>
+</div>
+</section><section class="slide level2"><div id="exm-empirical-distribution" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Empirical distribution)</strong></span> Suppose the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed values</a> are <span class="math inline">\(4, 1, 7, 3\)</span>, so <span class="math inline">\(n= 4\)</span>, and let <span class="math inline">\(A= [2, 5)\)</span>. The <a href="#/def-relative-frequency">relative frequency</a> of the set is <span class="math inline">\({f_{A}} = 0.5\)</span>. So the <a href="#/def-empirical-distribution">empirical distribution</a> gives it <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\({\mathop{\widehat{\Pr}}\nolimits\mathopen{}\left(A\right)\mathclose{}} = 0.5\)</span>. Each observed value has probability <span class="math inline">\(1/4\)</span>, and any set containing none of them has probability <span class="math inline">\(0\)</span>.</p>
+<!-- no-figure: a count of four numbers, with nothing to plot -->
 </div>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em> (What “empirical” means). </span>“Empirical” means computed from the observed data, not from a model or a population. An empirical quantity is the matching population quantity with the <a href="./exploratory-descriptive.html#def-population-distribution">population distribution</a> replaced by the empirical distribution. For example, the mean of the empirical distribution is the <a href="./exploratory-descriptive.html#def-sample-mean">sample mean</a>, and its CDF is the <a href="#/def-empirical-cdf">empirical CDF</a>. Machine learning uses the same replacement to turn the risk of a prediction model into its <em>empirical risk</em>.</p>
-<p>Because it needs only the data in hand, an empirical quantity can always be computed, and it serves as an estimate of the population quantity it mimics. The bootstrap rests on this replacement: it estimates the variability of a statistic by sampling from the empirical distribution <span class="citation" data-cites="hastie2009elements efron1993introduction"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 7.11]</a>, p.&nbsp;250, <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
+<p>Because it needs only the data in hand, an empirical quantity can always be computed, and it serves as an estimate of the population quantity it mimics. The bootstrap rests on this replacement: it estimates the variability of a statistic by sampling from the empirical distribution <span class="citation" data-cites="hastie2009elements efron1993introduction"><a href="#/references" role="doc-biblioref" onclick="">[6, Sec. 7.11]</a>, p.&nbsp;250, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -391,13 +412,14 @@ text-align: center;
       }</style></aside></section><section id="empirical-cdf" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> Empirical CDF</h2>
 </section><section class="slide level2"><div id="def-empirical-cdf" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Empirical CDF)</strong></span> For observed values <span class="math inline">\(x_1, \ldots, x_n\)</span>, the <strong>empirical cumulative distribution function</strong> (<strong>empirical CDF</strong>) is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-cdf">CDF</a> of the <a href="#/def-empirical-distribution">empirical distribution</a>, the <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a></p>
+<p><span class="theorem-title"><strong>Definition 4 (Empirical CDF)</strong></span> For observed values <span class="math inline">\(x_1, \ldots, x_n\)</span>, the <strong>empirical cumulative distribution function</strong> (<strong>empirical CDF</strong>) is the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-cdf">CDF</a> of the <a href="#/def-empirical-distribution">empirical distribution</a>, the <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a></p>
 <p><span id="eqn-e5b96bd9" class="equation-anchor-auto"><span class="math display">\[{\mathop{\hat{\mathbb{F}}}\nolimits\mathopen{}\left(t\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{n}\sum_{j=1}^nI(x_j \le t), \quad t \in \mathbb{R},\]</span></span></p>
-<p>where <span class="math inline">\(I(A)\)</span> is the indicator function: <span class="math inline">\(I(A) = 1\)</span> if <span class="math inline">\(A\)</span> holds, and <span class="math inline">\(I(A) = 0\)</span> otherwise.</p>
-<p>Source: <span class="citation" data-cites="wikipedia_empirical_distribution_function">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>.</p>
+<p>where <span class="math inline">\(I(A)\)</span> is the indicator function: <span class="math inline">\(I(A) = 1\)</span> if <span class="math inline">\(A\)</span> holds, and <span class="math inline">\(I(A) = 0\)</span> otherwise. So its value at any <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> is the <a href="#/def-relative-frequency">relative frequency</a> of the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> of values at or below that number.</p>
+<!-- no-graph: @fig-ecdf-sample-quantile-example on this page graphs an empirical CDF -->
+<p>Source: <span class="citation" data-cites="wikipedia_empirical_distribution_function">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-empirical-cdf" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (Numerical example: empirical CDF)</strong></span> Suppose the observed values are <span class="math inline">\(4, 1, 7, 3\)</span>, so <span class="math inline">\(n = 4\)</span>. Two of the four values (1 and 3) are at most 3.5, so:</p>
+<p><span class="theorem-title"><strong>Example 4 (Numerical example: empirical CDF)</strong></span> Suppose the observed values are <span class="math inline">\(4, 1, 7, 3\)</span>, so <span class="math inline">\(n = 4\)</span>. Two of the four values (1 and 3) are at most 3.5, so:</p>
 <p><span id="eqn-c3a04eae" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \hat F(3.5)
@@ -412,36 +434,36 @@ text-align: center;
 <p>Similarly, <span class="math inline">\(\hat F(0) = 0\)</span>, because no value is at most 0, and <span class="math inline">\(\hat F(7) = 1\)</span>, because every value is at most 7.</p>
 </div>
 <div class="reading">
-<p><span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 10.2.1]</a>, pp.&nbsp;378–379</span> covers the empirical CDF.</p>
+<p><span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[9, Sec. 10.2.1]</a>, pp.&nbsp;378–379</span> covers the empirical CDF.</p>
 </div>
 </section><section id="order-statistics" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Order statistics</h2>
 </section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-order-statistics div. --><div id="def-order-statistics" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Order statistics)</strong></span> For observed values <span class="math inline">\(x_1, \ldots, x_n\)</span>, the <strong>order statistics</strong> are the same values sorted in increasing order, written</p>
+<p><span class="theorem-title"><strong>Definition 5 (Order statistics)</strong></span> For observed values <span class="math inline">\(x_1, \ldots, x_n\)</span>, the <strong>order statistics</strong> are the same values sorted in increasing order, written</p>
 <p><span id="eqn-30b883bd" class="equation-anchor-auto"><span class="math display">\[x_{(1)} \le x_{(2)} \le \cdots \le x_{(n)}.\]</span></span></p>
 <p>So <span class="math inline">\(x_{(1)}\)</span> is the smallest value and <span class="math inline">\(x_{(n)}\)</span> is the largest.</p>
-<p>Source: <span class="citation" data-cites="wikipedia_order_statistic">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_order_statistic">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-order-statistics" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Numerical example: order statistics)</strong></span> If the observed values are <span class="math inline">\(4, 1, 7, 3\)</span>, then the order statistics are <span class="math inline">\(x_{(1)} = 1\)</span>, <span class="math inline">\(x_{(2)} = 3\)</span>, <span class="math inline">\(x_{(3)} = 4\)</span>, and <span class="math inline">\(x_{(4)} = 7\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 5 (Numerical example: order statistics)</strong></span> If the observed values are <span class="math inline">\(4, 1, 7, 3\)</span>, then the order statistics are <span class="math inline">\(x_{(1)} = 1\)</span>, <span class="math inline">\(x_{(2)} = 3\)</span>, <span class="math inline">\(x_{(3)} = 4\)</span>, and <span class="math inline">\(x_{(4)} = 7\)</span>.</p>
 </div>
 <div class="reading">
 <ul>
 <li>
-<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 6.3]</a>, pp.&nbsp;256–263</span> covers order statistics.</li>
+<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[11, Sec. 6.3]</a>, pp.&nbsp;256–263</span> covers order statistics.</li>
 <li>
-<span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[8, Sec. 5.4]</a>, pp.&nbsp;226–231</span> covers order statistics.</li>
+<span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[12, Sec. 5.4]</a>, pp.&nbsp;226–231</span> covers order statistics.</li>
 </ul>
 </div>
 </section><section id="sample-quantiles" class="slide level2" data-number="4"><h2>
 <span class="header-section-number">4</span> Sample quantiles</h2>
 </section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-sample-quantile div. --><div id="def-sample-quantile" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Sample quantile function (empirical quantile function))</strong></span> Given an <a href="#/def-empirical-cdf">empirical CDF</a> <span class="math inline">\(\hat F\)</span>, the <strong>sample quantile function</strong> (also called the <strong>empirical quantile function</strong>) is</p>
+<p><span class="theorem-title"><strong>Definition 6 (Sample quantile function (empirical quantile function))</strong></span> Given an <a href="#/def-empirical-cdf">empirical CDF</a> <span class="math inline">\(\hat F\)</span>, the <strong>sample quantile function</strong> (also called the <strong>empirical quantile function</strong>) is</p>
 <p><span id="eqn-f59f4877" class="equation-anchor-auto"><span class="math display">\[\hat Q(p) \stackrel{\text{def}}{=}\inf\mathopen{}\left\{t : \hat F(t) \ge p\right\}\mathclose{}, \quad 0 &lt; p \le 1.\]</span></span></p>
-<p>Source: <span class="citation" data-cites="wikipedia_quantile">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_quantile">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-sample-p-quantile" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Sample <span class="math inline">\(p\)</span> quantile (sample <span class="math inline">\(100p\)</span>th percentile))</strong></span> For a given <span class="math inline">\(p\)</span>, the value <span class="math inline">\(\hat Q(p)\)</span> of the <a href="#/def-sample-quantile">sample quantile function</a> is the <strong>sample <span class="math inline">\(p\)</span> quantile</strong>, also called the <strong>sample <span class="math inline">\(100p\)</span>th percentile</strong>.</p>
+<p><span class="theorem-title"><strong>Definition 7 (Sample <span class="math inline">\(p\)</span> quantile (sample <span class="math inline">\(100p\)</span>th percentile))</strong></span> For a given <span class="math inline">\(p\)</span>, the value <span class="math inline">\(\hat Q(p)\)</span> of the <a href="#/def-sample-quantile">sample quantile function</a> is the <strong>sample <span class="math inline">\(p\)</span> quantile</strong>, also called the <strong>sample <span class="math inline">\(100p\)</span>th percentile</strong>.</p>
 </div>
 <p>The <a href="https://morrison-lab.github.io/pds/random-variables.html#def-cdf">CDF</a> <span class="math inline">\(F\)</span> and the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-quantile-function">quantile function</a> <span class="math inline">\(Q\)</span> describe a probability distribution, while <span class="math inline">\(\hat F\)</span> and <span class="math inline">\(\hat Q\)</span> describe a sample, and serve as estimates of <span class="math inline">\(F\)</span> and <span class="math inline">\(Q\)</span>.</p>
 </section><section class="slide level2"><div id="thm-sample-quantile-order-statistics" class="theorem">
@@ -473,7 +495,7 @@ text-align: center;
 <p>So <span class="math inline">\(x_{(i)}\)</span> belongs to the set, and it is the smallest member of the set, because no smaller <span class="math inline">\(t\)</span> belongs to it. Therefore <span class="math inline">\(\hat Q(p) = x_{(i)}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-sample-quantile" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Numerical example: sample quantiles)</strong></span> Using the same data <span class="math inline">\(4, 1, 7, 3\)</span>, with order statistics <span class="math inline">\(1, 3, 4, 7\)</span>, <a href="#/thm-sample-quantile-order-statistics" class="quarto-xref">Theorem&nbsp;1</a> says the sample quantile function is a step function:</p>
+<p><span class="theorem-title"><strong>Example 6 (Numerical example: sample quantiles)</strong></span> Using the same data <span class="math inline">\(4, 1, 7, 3\)</span>, with order statistics <span class="math inline">\(1, 3, 4, 7\)</span>, <a href="#/thm-sample-quantile-order-statistics" class="quarto-xref">Theorem&nbsp;1</a> says the sample quantile function is a step function:</p>
 <ul>
 <li>
 <span class="math inline">\(\hat Q(p) = 1\)</span> for <span class="math inline">\(0 &lt; p \le 1/4\)</span>;</li>
@@ -492,10 +514,10 @@ text-align: center;
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-quantile-conventions" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Quantile conventions). </span>Other sources, and other software defaults, define sample quantiles differently, mostly by interpolating between order statistics. R’s <code><a href="https://rdrr.io/r/stats/quantile.html">quantile()</a></code> offers nine definitions through its <code>type</code> argument, and its default (<code>type = 7</code>) interpolates, so <code>quantile(c(4, 1, 7, 3), 0.5)</code> returns 3.5, not 3. The usual sample median is another interpolated quantile: for an even number of observations, it averages the two middle order statistics. These notes use <a href="#/def-sample-quantile" class="quarto-xref">Definition&nbsp;4</a>, which always returns one of the observed values.</p>
+<p><span class="proof-title"><em>Remark 1</em> (Quantile conventions). </span>Other sources, and other software defaults, define sample quantiles differently, mostly by interpolating between order statistics. R’s <code><a href="https://rdrr.io/r/stats/quantile.html">quantile()</a></code> offers nine definitions through its <code>type</code> argument, and its default (<code>type = 7</code>) interpolates, so <code>quantile(c(4, 1, 7, 3), 0.5)</code> returns 3.5, not 3. The usual sample median is another interpolated quantile: for an even number of observations, it averages the two middle order statistics. These notes use <a href="#/def-sample-quantile" class="quarto-xref">Definition&nbsp;6</a>, which always returns one of the observed values.</p>
 </div>
 <div class="reading">
-<p><span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 7.5]</a>, pp.&nbsp;337–343</span> covers distribution-free confidence intervals for percentiles.</p>
+<p><span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[11, Sec. 7.5]</a>, pp.&nbsp;337–343</span> covers distribution-free confidence intervals for percentiles.</p>
 </div>
 </section><section id="the-empirical-cdf-and-quantile-function-as-generalized-inverses" class="slide level2" data-number="5"><h2>
 <span class="header-section-number">5</span> The empirical CDF and quantile function as generalized inverses</h2>
@@ -603,55 +625,75 @@ Figure&nbsp;1: The empirical CDF and the sample quantile function for the data 4
 <p>These readings look ahead from the empirical CDF to distribution-free tests, which this page does not cover:</p>
 <ul>
 <li>
-<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 8.5]</a>, pp.&nbsp;392–402</span> covers some distribution-free tests.</li>
+<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[11, Sec. 8.5]</a>, pp.&nbsp;392–402</span> covers some distribution-free tests.</li>
 <li>
-<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 11.2.3]</a>, pp.&nbsp;435–442</span> covers the Mann–Whitney test.</li>
+<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[9, Sec. 11.2.3]</a>, pp.&nbsp;435–442</span> covers the Mann–Whitney test.</li>
 <li>
-<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 11.3.2]</a>, pp.&nbsp;448–449</span> covers the signed rank test.</li>
+<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[9, Sec. 11.3.2]</a>, pp.&nbsp;448–449</span> covers the signed rank test.</li>
 <li>
-<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[5, Sec. 12.2.3]</a>, p.&nbsp;488</span> covers the Kruskal–Wallis test.</li>
+<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[9, Sec. 12.2.3]</a>, p.&nbsp;488</span> covers the Kruskal–Wallis test.</li>
 </ul>
 </div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
-<div id="ref-wikipedia_empirical_measure" class="csl-entry" role="listitem">
+<div id="ref-wiktionary_frequency" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Frequency — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/frequency">https://en.wiktionary.org/wiki/frequency</a>
+</div>
+</div>
+<div id="ref-wiktionary_absolute_frequency" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Absolute frequency — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/absolute_frequency">https://en.wiktionary.org/wiki/absolute_frequency</a>
+</div>
+</div>
+<div id="ref-wikipedia_frequency" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Frequency (statistics) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Frequency_(statistics)">https://en.wikipedia.org/wiki/Frequency_(statistics)</a>
+</div>
+</div>
+<div id="ref-wiktionary_relative_frequency" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Relative frequency — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2026. Available: <a href="https://en.wiktionary.org/wiki/relative_frequency">https://en.wiktionary.org/wiki/relative_frequency</a>
+</div>
+</div>
+<div id="ref-wikipedia_empirical_measure" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Empirical measure — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Empirical_measure">https://en.wikipedia.org/wiki/Empirical_measure</a>
 </div>
 </div>
 <div id="ref-hastie2009elements" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div>
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">T. Hastie, R. Tibshirani, and J. Friedman, <em>The elements of statistical learning: Data mining, inference, and prediction</em>, 2nd ed. Springer, 2009. doi: <a href="https://doi.org/10.1007/978-0-387-84858-7">10.1007/978-0-387-84858-7</a>.</div>
 </div>
 <div id="ref-efron1993introduction" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div>
+<div class="csl-left-margin">[7] </div>
 <div class="csl-right-inline">B. Efron and R. J. Tibshirani, <em>An introduction to the bootstrap</em>. in Monographs on statistics and applied probability, no. 57. New York: Chapman &amp; Hall/CRC, 1993. doi: <a href="https://doi.org/10.1201/9780429246593">10.1201/9780429246593</a>.</div>
 </div>
 <div id="ref-wikipedia_empirical_distribution_function" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div>
+<div class="csl-left-margin">[8] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Empirical distribution function — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Empirical_distribution_function">https://en.wikipedia.org/wiki/Empirical_distribution_function</a>
 </div>
 </div>
 <div id="ref-rice2007mathematical" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">J. A. Rice, <em>Mathematical statistics and data analysis</em>, 3rd ed. Belmont, CA: Cengage Learning, 2007.</div>
 </div>
 <div id="ref-wikipedia_order_statistic" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Order statistic — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Order_statistic">https://en.wikipedia.org/wiki/Order_statistic</a>
 </div>
 </div>
 <div id="ref-hoggtanis2015" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[7] </div>
+<div class="csl-left-margin">[11] </div>
 <div class="csl-right-inline">R. V. Hogg, E. A. Tanis, and D. L. Zimmerman, <em>Probability and statistical inference</em>, Tenth edition. Boston: Pearson, 2019.</div>
 </div>
 <div id="ref-CaseBerg01" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[8] </div>
+<div class="csl-left-margin">[12] </div>
 <div class="csl-right-inline">G. Casella and R. Berger, <em>Statistical inference</em>, 2nd ed. Cengage Learning, 2002. Available: <a href="https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/">https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/</a>
 </div>
 </div>
 <div id="ref-wikipedia_quantile" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
+<div class="csl-left-margin">[13] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Quantile — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Quantile">https://en.wikipedia.org/wiki/Quantile</a>
 </div>
 </div>

@@ -5937,7 +5937,7 @@
    "kind": "def",
    "title": "Empirical CDF",
    "external": false,
-   "position": 1
+   "position": 3
   },
   {
    "id": "sds/nonparametric-models#def-empirical-distribution",
@@ -5946,6 +5946,16 @@
    "div": "def-empirical-distribution",
    "kind": "def",
    "title": "Empirical distribution",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "sds/nonparametric-models#def-frequency",
+   "site": "sds",
+   "page": "nonparametric-models",
+   "div": "def-frequency",
+   "kind": "def",
+   "title": "Frequency, absolute frequency",
    "external": false,
    "position": 0
   },
@@ -5957,7 +5967,17 @@
    "kind": "def",
    "title": "Order statistics",
    "external": false,
-   "position": 2
+   "position": 4
+  },
+  {
+   "id": "sds/nonparametric-models#def-relative-frequency",
+   "site": "sds",
+   "page": "nonparametric-models",
+   "div": "def-relative-frequency",
+   "kind": "def",
+   "title": "Relative frequency",
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/nonparametric-models#def-sample-p-quantile",
@@ -5967,7 +5987,7 @@
    "kind": "def",
    "title": "Sample $p$ quantile (sample $100p$th percentile)",
    "external": false,
-   "position": 4
+   "position": 6
   },
   {
    "id": "sds/nonparametric-models#def-sample-quantile",
@@ -5977,7 +5997,7 @@
    "kind": "def",
    "title": "Sample quantile function (empirical quantile function)",
    "external": false,
-   "position": 3
+   "position": 5
   },
   {
    "id": "sds/nonparametric-models#thm-sample-quantile-order-statistics",
@@ -5987,7 +6007,7 @@
    "kind": "thm",
    "title": "Order-statistics form of the sample quantile",
    "external": false,
-   "position": 5
+   "position": 7
   },
   {
    "id": "sds/permutation-tests#def-exchangeable",
@@ -11156,8 +11176,16 @@
    "sds/nonparametric-models#def-empirical-distribution"
   ],
   [
+   "sds/nonparametric-models#def-empirical-cdf",
+   "sds/nonparametric-models#def-relative-frequency"
+  ],
+  [
    "sds/nonparametric-models#def-empirical-distribution",
-   "pds/probability-basics#def-random-choice"
+   "sds/nonparametric-models#def-relative-frequency"
+  ],
+  [
+   "sds/nonparametric-models#def-relative-frequency",
+   "sds/nonparametric-models#def-frequency"
   ],
   [
    "sds/nonparametric-models#def-sample-p-quantile",
