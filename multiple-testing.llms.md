@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 21:16:48 (PST)
+Last modified: 2026-12-30 08:15:15 (PST)
 
 A [p-value](inference.llms.md#def-p-value) answers a question about one hypothesis. Many studies ask the question many times: a gene expression study tests every gene for a difference between two tumor types, and a screening study tests every candidate drug. Each test that uses the usual [significance level](inference.llms.md#def-significance-level) has a small chance of flagging a null hypothesis that is true, and those chances add up over thousands of tests [\[1\]](#ref-wikipedia_multiple_comparisons_problem).
 
@@ -693,10 +693,675 @@ table(tumor_class = khan_pair$tumor_class)
 >
 > The estimated FWER, 0.04, is below $\alpha= 0.05$, up to simulation error. Holm’s power is 0.146, against 0.146 for the Bonferroni correction: Holm’s procedure can only reject more, but here the extra rejections are rare.
 
+## 4.3 Tukey’s method
+
 > **NOTE:**
 >
-> - Casella and Berger [\[11, Sec. 11.2.5\]](#ref-CaseBerg01), pp. 534–535 covers simultaneous estimation of contrasts.
-> - Rice [\[12, Sec. 12.2.2\]](#ref-rice2007mathematical), pp. 485–487 covers multiple comparisons.
+> **Example 12 (Five fund managers)** [Figure 2](#fig-fund-five) shows simulated monthly excess returns of five fund managers over 50 months. They are the first five managers in the `Fund` [data](model-validation.llms.md#def-data-set) [\[11\]](#ref-james2022islr2), as in Section 13.3 of James et al. [\[4\]](#ref-james2021islr2e). A manager’s excess return is the manager’s return minus a benchmark’s. The examples on this page treat the five managers as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) groups. That assumption is an approximation, because the managers share the same 50 months. No two of the managers have a [sample correlation](correlation-regression.llms.md#sec-correlation) beyond 0.18 in size. When returns do move together, a [paired t-test](basic-statistical-methods.llms.md#def-paired-t-test) allows for the shared months.
+>
+> Code: load and summarize the five managers’ returns
+>
+> ``` downlit
+> fund_five <- ISLR2::Fund |>
+>   tibble::as_tibble() |>
+>   dplyr::select(Manager1:Manager5) |>
+>   tidyr::pivot_longer(
+>     dplyr::everything(),
+>     names_to = "manager",
+>     names_prefix = "Manager",
+>     values_to = "excess_return"
+>   ) |>
+>   labelled::set_variable_labels(
+>     manager = "Manager",
+>     excess_return = "Monthly excess return (percent)"
+>   )
+> fund_means <- fund_five |>
+>   dplyr::summarize(
+>     .by = manager,
+>     n = dplyr::n(),
+>     mean = mean(excess_return),
+>     sd = sd(excess_return)
+>   ) |>
+>   labelled::set_variable_labels(
+>     manager = "Manager",
+>     n = "Months",
+>     mean = "Mean",
+>     sd = "Standard deviation"
+>   )
+> fund_headers <- fund_means |>
+>   labelled::var_label(unlist = TRUE) |>
+>   unname()
+>
+> fund_means |>
+>   knitr::kable(
+>     digits = 1,
+>     col.names = fund_headers
+>   )
+> ```
+>
+> > **NOTE:**
+> >
+> > | Manager | Months | Mean | Standard deviation |
+> > |:--------|-------:|-----:|-------------------:|
+> > | 1       |     50 |  3.0 |                7.4 |
+> > | 2       |     50 | -0.1 |                6.9 |
+> > | 3       |     50 |  2.8 |                7.5 |
+> > | 4       |     50 |  0.5 |                6.7 |
+> > | 5       |     50 |  0.3 |                6.8 |
+> >
+> > Table 2: Months, mean, and standard deviation of the excess returns (percent) of five fund managers.
+>
+> Code: draw the five managers’ returns
+>
+> ``` downlit
+> fund_five |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = manager, y = excess_return) +
+>   ggplot2::geom_point(color = "gray60", size = 1) +
+>   ggplot2::stat_summary(
+>     fun = mean,
+>     geom = "crossbar",
+>     width = 0.5,
+>     linewidth = 0.4
+>   )
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Five columns of gray points, one per manager, each spread between about -14 and 17 percent. The black mean bars for managers 1 and 3 are near 3 percent, and those for managers 2, 4, and 5 are near 0.](multiple-testing_files/figure-html/fig-fund-five-1.png)](multiple-testing_files/figure-html/fig-fund-five-1.png "Figure 2: Monthly excess returns of five fund managers. Each gray point is one month, and each black bar is a manager’s mean.")
+> >
+> > Figure 2: Monthly excess returns of five fund managers. Each gray point is one month, and each black bar is a manager’s mean.
+>
+> There are ten ways to choose two of the five managers. [Testing each choice](inference.llms.md#sec-hypothesis-tests) makes a family of ten hypotheses. [Table 2](#tbl-fund-five) gives the [sample means](exploratory-descriptive.llms.md#def-sample-mean) to compare.
+
+> **NOTE:**
+>
+> **Definition 11 (Studentized range distribution)** Let $Z_1, \ldots, Z_k$ be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) variables, at least two in number. Let $V$ have the [chi-square distribution](inference.llms.md#def-chi-square-dist) with $\nu$ degrees of freedom, and let $V$ be independent of all of the $Z_j$. The **studentized range distribution** for $k$ groups and $\nu$ degrees of freedom is the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of
+>
+> $$\text{Q} \stackrel{\text{def}}{=}\frac{\max_j Z_j - \min_j Z_j}{\sqrt{V/ \nu}}.
+> \tag{1}$$
+>
+> We [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) its [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) at $1 - \alpha$ by $\text{q}_{1 - \alpha}(k, \nu)$.
+>
+> Source: Wikipedia contributors [\[12\]](#ref-wikipedia_studentized_range_distribution).
+
+> **NOTE:**
+>
+> **Example 13 (The studentized range with more groups)** With more groups, the largest and smallest of the $Z_j$ in [Equation 1](#eq-studentized-range) tend to be farther apart. [Figure 3](#fig-studentized-range) shows the [studentized range distributions](#def-studentized-range) for four numbers of groups. The $k = 5$ managers in [Example 12](#exm-fund-five) have $n = 250$ returns in all, so the figure takes $n - k = 245$ for $\nu$.
+>
+> Code: draw the studentized range distributions
+>
+> ``` downlit
+> range_groups <- c(2, 3, 5, 10)
+> range_grid <- seq(0, 6, by = 0.05)
+> range_curves <- tidyr::expand_grid(
+>   groups = range_groups,
+>   studentized_range = range_grid
+> ) |>
+>   dplyr::mutate(
+>     cdf = ptukey(studentized_range, nmeans = groups, df = 245),
+>     groups = factor(groups)
+>   ) |>
+>   labelled::set_variable_labels(
+>     groups = "Groups",
+>     studentized_range = "Studentized range",
+>     cdf = "Cumulative probability"
+>   )
+> range_curves |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = studentized_range, y = cdf, color = groups) +
+>   ggplot2::geom_hline(yintercept = 0.95, linetype = "dashed") +
+>   ggplot2::geom_line(linewidth = 0.8) +
+>   ggplot2::scale_color_viridis_d(end = 0.85)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Four S-shaped curves that rise from 0 to 1 as the studentized range goes from 0 to 6. The curve for 2 groups is farthest left and the curve for 10 groups is farthest right. They cross the dashed line at 0.95 at about 2.8, 3.3, 3.9, and 4.5.](multiple-testing_files/figure-html/fig-studentized-range-1.png)](multiple-testing_files/figure-html/fig-studentized-range-1.png "Figure 3: Cumulative distribution functions of the studentized range for 2, 3, 5, and 10 groups, with 245 degrees of freedom. Each curve crosses the dashed line at its 95% quantile.")
+> >
+> > Figure 3: Cumulative distribution functions of the studentized range for 2, 3, 5, and 10 groups, with 245 degrees of freedom. Each curve crosses the dashed line at its 95% quantile.
+>
+> The 95% [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) rises from 2.79 for two groups to 3.89 for five groups and 4.52 for ten.
+
+> **NOTE:**
+>
+> **Definition 12 (Tukey’s method)** Let $k \ge 2$ groups have $r \ge 2$ [observations](exploratory-descriptive.llms.md#def-observation) each, and let $n = kr$ be the number of observations in all. Let $H_{jl} : \mu_j = \mu_l$ be the [null hypothesis](inference.llms.md#def-null-hypothesis) that the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_j$ and $\mu_l$ of groups $j$ and $l$ are equal. **Tukey’s method** at [level](inference.llms.md#def-significance-level) $\alpha$ rejects $H_{jl}$ when the [sample means](exploratory-descriptive.llms.md#def-sample-mean) ${\bar{y}}_j$ and ${\bar{y}}_l$ are at least a fixed margin apart:
+>
+> $$\text{reject } H_{jl} \iff \mathopen{}\left(\mathopen{}\left|{\bar{y}}_j - {\bar{y}}_l\right|\mathclose{} \ge \text{q}_{1 - \alpha}(k, n - k) \sqrt{\frac{\text{MS}_\text{within}}{r}}\right)\mathclose{}.
+> \tag{2}$$
+>
+> Here $\text{MS}_\text{within}$ is the [within-group mean square](basic-statistical-methods.llms.md#def-mean-squares), and $\text{q}_{1 - \alpha}(k, n - k)$ is a [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of the [studentized range distribution](#def-studentized-range).
+>
+> Source: James et al. [\[4, Sec. 13.3.2\]](#ref-james2021islr2e), Wiktionary contributors [\[13\]](#ref-wiktionary_tukey_s_method), and Wikipedia contributors [\[14\]](#ref-wikipedia_tukeys_range_test).
+
+> **NOTE:**
+>
+> **Example 14 (Tukey’s method for five fund managers)** The managers of [Example 12](#exm-fund-five) make these group counts and sizes:
+>
+> $$\begin{aligned}
+> k &= 5\\
+> r &= 50\\
+> n - k &= 245
+> \end{aligned}
+> \tag{3}$$
+>
+> The code computes the margin of [Equation 2](#eq-tukey-rule) at [level](inference.llms.md#def-significance-level) 0.05. It also computes two margins to compare with it. One is the margin of a [t-test](basic-statistical-methods.llms.md#def-pooled-t-test) of one difference alone at level 0.05, changed so that it uses the same $\text{MS}_\text{within}$ and the same 245 degrees of freedom. The other is the margin that results when the [Bonferroni correction](#def-bonferroni) divides 0.05 among the ten [tests](inference.llms.md#sec-hypothesis-tests).
+>
+> Show code
+>
+> ``` downlit
+> fund_fit <- aov(excess_return ~ manager, data = fund_five)
+> fund_df <- df.residual(fund_fit)
+> ms_within <- deviance(fund_fit) / fund_df
+> se_difference <- sqrt(2 * ms_within / 50)
+> tukey_quantile <- qtukey(0.95, nmeans = 5, df = fund_df)
+> pair_margins <- c(
+>   "One test" = qt(1 - 0.05 / 2, df = fund_df) * se_difference,
+>   "Tukey" = tukey_quantile * sqrt(ms_within / 50),
+>   "Bonferroni" = qt(1 - 0.05 / 20, df = fund_df) * se_difference
+> )
+> round(pair_margins, 2)
+> #>   One test      Tukey Bonferroni 
+> #>       2.79       3.89       4.01
+> ```
+>
+> Code: draw the ten differences and the three margins
+>
+> ``` downlit
+> pair_differences <- fund_means |>
+>   dplyr::cross_join(fund_means) |>
+>   dplyr::filter(manager.x < manager.y) |>
+>   dplyr::mutate(
+>     pair = paste(manager.x, "and", manager.y),
+>     difference = abs(mean.x - mean.y)
+>   ) |>
+>   dplyr::arrange(difference) |>
+>   dplyr::mutate(pair = forcats::fct_inorder(pair)) |>
+>   labelled::set_variable_labels(
+>     pair = "Managers",
+>     difference = "Difference in mean excess return (percent)"
+>   )
+> margin_lines <- pair_margins |>
+>   tibble::enframe(name = "rule", value = "margin") |>
+>   dplyr::mutate(rule = forcats::fct_inorder(rule)) |>
+>   labelled::set_variable_labels(rule = "Margin")
+> pair_differences |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = difference, y = pair) +
+>   ggplot2::geom_vline(
+>     data = margin_lines,
+>     mapping = ggplot2::aes(
+>       xintercept = margin, color = rule, linetype = rule
+>     ),
+>     linewidth = 0.8
+>   ) +
+>   ggplot2::geom_point(size = 2) +
+>   ggplot2::scale_color_viridis_d(end = 0.8) +
+>   ggplot2::expand_limits(x = 0) +
+>   ggplot2::theme(legend.position = "bottom")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Ten points, one for each two managers, at differences from 3.1 percent for managers 1 and 2 down to 0.2 percent. Three vertical lines mark the margins: one test at 2.79, Tukey at 3.89, and Bonferroni at 4.01. The top two points, 3.1 and 2.9, are to the right of the one-test line. No point reaches the other two lines.](multiple-testing_files/figure-html/fig-tukey-1.png)](multiple-testing_files/figure-html/fig-tukey-1.png "Figure 4: The ten differences between two managers’ mean returns, largest first, against the margins that three rules at level 0.05 need for a rejection.")
+> >
+> > Figure 4: The ten differences between two managers’ mean returns, largest first, against the margins that three rules at level 0.05 need for a rejection.
+>
+> In [Figure 4](#fig-tukey), testing each difference alone would reject two of the ten [null hypotheses](inference.llms.md#def-null-hypothesis): the one for managers 1 and 2 and the one for managers 2 and 3. [Tukey’s method](#def-tukey) rejects none, because no difference reaches 3.89. Its margin is smaller than the Bonferroni margin of 4.01, so it can find differences that the Bonferroni correction misses.
+
+> **NOTE:**
+>
+> **Exercise 5 (Distribution of the standardized range of the group means)** Let there be $k$ groups with $r$ [observations](exploratory-descriptive.llms.md#def-observation) each. Let both $k$ and $r$ be at least two. Let all the observations be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_j$ in group $j$ and the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ in every group. Let $n = kr$ be the number of observations, and let $\sigma= \sqrt{\sigma^2}$. Three variables are built from them:
+>
+> $$\begin{aligned}
+> Z_j &\stackrel{\text{def}}{=}\sqrt{r} ({\bar{y}}_j - \mu_j) / \sigma\\
+> V&\stackrel{\text{def}}{=}(n - k) \, \text{MS}_\text{within} / \sigma^2\\
+> \text{Q} &\stackrel{\text{def}}{=}\frac{\max_j Z_j - \min_j Z_j}{\sqrt{V/ (n - k)}}.
+> \end{aligned}
+> \tag{4}$$
+>
+> Show that $\text{Q}$ has the [studentized range distribution](#def-studentized-range) for $k$ groups and $n - k$ degrees of freedom.
+
+> **NOTE:**
+>
+> *Solution 5*. In each group, the [sample mean](exploratory-descriptive.llms.md#def-sample-mean) and the [sample variance](exploratory-descriptive.llms.md#def-sample-variance) are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt), the sample mean is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_j$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2/ r$, and the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) differences from the sample mean, divided by $\sigma^2$, has the $\chi^{2}_{r - 1}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) [\[15, Theorem 5.3.1\]](#ref-CaseBerg01). The groups are independent. So the $Z_j$ are independent [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) variables, and $V$ is independent of them.
+>
+> $V$ adds up one such sum from each group, by the definitions of $V$, $\text{MS}_\text{within}$, and $\text{SS}_\text{within}$:
+>
+> $$\begin{aligned}
+> V
+> &= \frac{(n - k) \, \text{MS}_\text{within}}{\sigma^2}
+> && \text{(definition)}\\
+> &= \frac{\text{SS}_\text{within}}{\sigma^2}
+> && \text{(definition)}\\
+> &= \sum_{j=1}^{k} \frac{\sum_{i=1}^{r} {\mathopen{}\left(y_{ji} - {\bar{y}}_j\right)\mathclose{}}^{2}}{\sigma^2}
+> && \text{(definition)}
+> \end{aligned}
+> \tag{5}$$
+>
+> Here $\text{SS}_\text{within}$ is the [within-group sum of squares](basic-statistical-methods.llms.md#def-ss-within), and $\text{MS}_\text{within}$ is the [within-group mean square](basic-statistical-methods.llms.md#def-mean-squares). So $V$ is a sum of $k$ independent $\chi^{2}_{r - 1}$ variables. Each of the $k$ variables [has the distribution of a sum of](inference.llms.md#thm-chi-square-sum-squares) $r - 1$ squared independent standard Gaussian variables. So $V$ has the distribution of a sum of $k(r - 1) = n - k$ such squared variables, which is the $\chi^{2}_{n - k}$ distribution for the same reason.
+>
+> So $\text{Q}$ meets the conditions of [Definition 11](#def-studentized-range) with $\nu = n - k$.
+
+> **NOTE:**
+>
+> **Lemma 5 (The standardized range of the group means has a studentized range distribution)** Let there be $k$ groups with $r$ [observations](exploratory-descriptive.llms.md#def-observation) each. Let both $k$ and $r$ be at least two. Let all the observations be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_j$ in group $j$ and the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ in every group. Let $n = kr$. Then the variable $\text{Q}$ of [Equation 4](#eq-tukey-standardized) has the [studentized range distribution](#def-studentized-range) for $k$ groups and $n - k$ degrees of freedom. In symbols, for every $\alpha$ between zero and one:
+>
+> $${\Pr\mathopen{}\left(\text{Q} \ge \text{q}_{1 - \alpha}(k, n - k)\right)\mathclose{}} = \alpha.
+> \tag{6}$$
+
+> **NOTE:**
+>
+> *Proof*. The $Z_j$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) variables, because the groups are independent and each ${\bar{y}}_j$ is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2/ r$. By [Equation 5](#eq-tukey-chisq), $V$ adds up $k$ independent $\chi^{2}_{r - 1}$ variables, one from each group, so it has the $\chi^{2}_{n - k}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). In each group the [sample mean](exploratory-descriptive.llms.md#def-sample-mean) and the [sample variance](exploratory-descriptive.llms.md#def-sample-variance) are independent [\[15, Theorem 5.3.1\]](#ref-CaseBerg01), so $V$ is independent of the $Z_j$. So the $Z_j$ and $V$ meet the conditions of [Definition 11](#def-studentized-range).
+>
+> For [Equation 6](#eq-tukey-q), no single value of $\text{Q}$ may have positive [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability). If $\text{Q} = u$, then two of the $Z_j$ differ by exactly $u \sqrt{V/ (n - k)}$. Whatever the value of $V$, the difference between two independent standard Gaussian variables is Gaussian, so it equals that one number with probability zero. So ${\Pr\mathopen{}\left(\text{Q} = u\right)\mathclose{}} = 0$ for every $u$, and the probability that $\text{Q}$ is at least its $1 - \alpha$ [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) is $\alpha$.
+
+> **NOTE:**
+>
+> **Exercise 6 (Probability of a false positive under Tukey’s method)** Let there be $k$ groups with $r$ [observations](exploratory-descriptive.llms.md#def-observation) each. Let both $k$ and $r$ be at least two. Let all the observations be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_j$ in group $j$ and the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ in every group. [Tukey’s method](#def-tukey) at [level](inference.llms.md#def-significance-level) $\alpha$ [tests](inference.llms.md#sec-hypothesis-tests) every [null hypothesis](inference.llms.md#def-null-hypothesis) $H_{jl} : \mu_j = \mu_l$. A [false positive](#def-rejection-counts) is a rejection of a true null hypothesis.
+>
+> Show that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of at least one false positive is at most $\alpha$.
+
+> **NOTE:**
+>
+> *Solution 6*. Take $\sigma$, $Z_j$, $V$, and $\text{Q}$ from [Equation 4](#eq-tukey-standardized). Suppose that [Tukey’s method](#def-tukey) rejects a true [null hypothesis](inference.llms.md#def-null-hypothesis) $H_{jl}$. Then $\mu_j = \mu_l$, and
+>
+> $$\begin{aligned}
+> &\text{q}_{1 - \alpha}(k, n - k) \sqrt{\frac{\text{MS}_\text{within}}{r}}\\
+> &\quad\le \mathopen{}\left|{\bar{y}}_j - {\bar{y}}_l\right|\mathclose{}
+> && \text{(rejection)}\\
+> &\quad= \mathopen{}\left|({\bar{y}}_j - \mu_j) - ({\bar{y}}_l - \mu_l)\right|\mathclose{}
+> && \text{($\mu_j = \mu_l$)}\\
+> &\quad= \frac{\sigma}{\sqrt{r}} \mathopen{}\left|Z_j - Z_l\right|\mathclose{}
+> && \text{(definition)}\\
+> &\quad\le \frac{\sigma}{\sqrt{r}} \mathopen{}\left(\max_i Z_i - \min_i Z_i\right)\mathclose{}
+> && \text{(widest)}\\
+> &\quad= \frac{\sigma}{\sqrt{r}} \, \text{Q} \sqrt{\frac{V}{n - k}}
+> && \text{(definition)}\\
+> &\quad= \text{Q} \sqrt{\frac{\text{MS}_\text{within}}{r}}
+> && \text{(definition)}
+> \end{aligned}
+> \tag{7}$$
+>
+> Dividing the first and last [expressions](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) by $\sqrt{\text{MS}_\text{within} / r}$, which is positive with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) one, gives $\text{Q} \ge \text{q}_{1 - \alpha}(k, n - k)$. So a [false positive](#def-rejection-counts) happens only when $\text{Q}$ is at least that large. [Lemma 5](#lem-tukey-q) gives the probability of that:
+>
+> $$\begin{aligned}
+> &{\Pr\mathopen{}\left(\text{at least one false positive}\right)\mathclose{}}\\
+> &\quad\le {\Pr\mathopen{}\left(\text{Q} \ge \text{q}_{1 - \alpha}(k, n - k)\right)\mathclose{}}\\
+> &\quad= \alpha.
+> \end{aligned}
+> \tag{8}$$
+
+> **NOTE:**
+>
+> **Theorem 5 (The family-wise error rate of Tukey’s method is at most its level)** Let there be $k$ groups with $r$ [observations](exploratory-descriptive.llms.md#def-observation) each. Let both $k$ and $r$ be at least two. Let all the observations be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_j$ in group $j$ and the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ in every group. Then the [family-wise error rate](#def-fwer) of [Tukey’s method](#def-tukey) at [level](inference.llms.md#def-significance-level) $\alpha$, applied to every two groups, is at most $\alpha$. A [false positive](#def-rejection-counts) is a rejection of a true [null hypothesis](inference.llms.md#def-null-hypothesis). In symbols:
+>
+> $${\Pr\mathopen{}\left(\text{at least one false positive}\right)\mathclose{}} \le \alpha.
+> \tag{9}$$
+
+> **NOTE:**
+>
+> *Proof*. Define $\text{Q}$ by [Equation 4](#eq-tukey-standardized). Whenever [Tukey’s method](#def-tukey) rejects a true [null hypothesis](inference.llms.md#def-null-hypothesis) $H_{jl}$, [Equation 7](#eq-tukey-bound) gives $\text{Q} \ge \text{q}_{1 - \alpha}(k, n - k)$, because $Z_j$ and $Z_l$ are no farther apart than the largest and smallest of the $Z_i$. [Lemma 5](#lem-tukey-q) gives the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that $\text{Q}$ is that large:
+>
+> $$\begin{aligned}
+> &{\Pr\mathopen{}\left(\text{at least one false positive}\right)\mathclose{}}\\
+> &\quad\le {\Pr\mathopen{}\left(\text{Q} \ge \text{q}_{1 - \alpha}(k, n - k)\right)\mathclose{}}\\
+> &\quad= \alpha.
+> \end{aligned}
+> \tag{10}$$
+>
+> Nothing here depends on which null hypotheses are true.
+
+> **NOTE:**
+>
+> **Example 15 (False positives when all five managers are the same)** Suppose that the returns of the five managers of [Example 12](#exm-fund-five) were [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with the same [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) and the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) for every manager. Every rejection would then be a [false positive](#def-rejection-counts). Each margin in [Example 14](#exm-tukey) is a fixed multiple of $\sqrt{\text{MS}_\text{within} / r}$, where $\text{MS}_\text{within}$ is the [within-group mean square](basic-statistical-methods.llms.md#def-mean-squares). A rule with such a margin would give a false positive whenever the largest and smallest [sample means](exploratory-descriptive.llms.md#def-sample-mean) are at least that far apart. So [`ptukey()`](https://rdrr.io/r/stats/Tukey.html) gives the [family-wise error rate](#def-fwer) of each margin in [Example 14](#exm-tukey):
+>
+> Show code
+>
+> ``` downlit
+> standardized_margins <- pair_margins / sqrt(ms_within / 50)
+> pair_fwer <- ptukey(
+>   standardized_margins,
+>   nmeans = 5,
+>   df = fund_df,
+>   lower.tail = FALSE
+> )
+> round(pair_fwer, 3)
+> #>   One test      Tukey Bonferroni 
+> #>      0.284      0.050      0.040
+> ```
+>
+> Code: draw the family-wise error rate by number of groups
+>
+> ``` downlit
+> fwer_curves <- tibble::tibble(groups = 2:10) |>
+>   dplyr::mutate(
+>     df = 49 * groups,
+>     pairs = choose(groups, 2),
+>     Separate = sqrt(2) * qt(1 - 0.05 / 2, df = df),
+>     Tukey = qtukey(0.95, nmeans = groups, df = df),
+>     Bonferroni = sqrt(2) * qt(1 - 0.05 / (2 * pairs), df = df)
+>   ) |>
+>   tidyr::pivot_longer(
+>     Separate:Bonferroni,
+>     names_to = "rule",
+>     values_to = "margin"
+>   ) |>
+>   dplyr::mutate(
+>     fwer = ptukey(margin, nmeans = groups, df = df, lower.tail = FALSE),
+>     rule = forcats::fct_inorder(rule)
+>   ) |>
+>   labelled::set_variable_labels(
+>     groups = "Number of groups",
+>     fwer = "Family-wise error rate",
+>     rule = "Margin"
+>   )
+> fwer_curves |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = groups, y = fwer, color = rule, linetype = rule) +
+>   ggplot2::geom_line(linewidth = 0.8) +
+>   ggplot2::geom_point() +
+>   ggplot2::scale_color_viridis_d(end = 0.8) +
+>   ggplot2::expand_limits(y = 0)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Three lines against 2 to 10 groups. All start at 0.05 for 2 groups. The line for separate tests climbs to about 0.6 at 10 groups. The line for Tukey stays flat at 0.05, and the line for Bonferroni falls slightly below it.](multiple-testing_files/figure-html/fig-tukey-fwer-1.png)](multiple-testing_files/figure-html/fig-tukey-fwer-1.png "Figure 5: Probability of at least one false positive when every two of the groups are compared and all the groups have the same mean, with 50 observations per group.")
+> >
+> > Figure 5: Probability of at least one false positive when every two of the groups are compared and all the groups have the same mean, with 50 observations per group.
+>
+> Ten [separate tests](inference.llms.md#sec-hypothesis-tests) at [level](inference.llms.md#def-significance-level) 0.05 give at least one false positive with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.28. [Tukey’s method](#def-tukey) brings the probability to 0.05, the largest value that [Theorem 5](#thm-tukey-fwer) allows. The [Bonferroni correction](#def-bonferroni) brings it to 0.04, which is smaller than it needs to be. [Figure 5](#fig-tukey-fwer) shows how fast the [family-wise error rate](#def-fwer) of the separate tests grows with the number of groups.
+
+## 4.4 Scheffé’s method
+
+> **NOTE:**
+>
+> **Definition 13 (Contrast)**
+>
+> Let $\mu_1, \ldots, \mu_k$ be the [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $k$ groups, and let $c_1, \ldots, c_k$ be numbers, not all zero, whose [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is zero. The **contrast** of the means with [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) $c_1, \ldots, c_k$ is
+>
+> $$\psi \stackrel{\text{def}}{=}\sum_{j=1}^{k} c_j \mu_j.
+> \tag{11}$$
+>
+> Source: Wikipedia contributors [\[16\]](#ref-wikipedia_contrast_statistics).
+
+> **NOTE:**
+>
+> **Example 16 (A contrast of five fund managers)** In [Figure 2](#fig-fund-five), managers 1 and 3 seem to do better than managers 2, 4, and 5. Take the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the first two [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) minus the average of the other three:
+>
+> $$\psi = \frac{\mu_1 + \mu_3}{2} - \frac{\mu_2 + \mu_4 + \mu_5}{3}.
+> \tag{12}$$
+>
+> Its [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) are $\frac{1}{2}, -\frac{1}{3}, \frac{1}{2}, -\frac{1}{3}, -\frac{1}{3}$. Their [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) is zero, so $\psi$ is a [contrast](#def-contrast).
+>
+> A difference between two means, $\mu_j - \mu_l$, is a contrast too. Its coefficients are $1$, $-1$, and zeros.
+
+> **NOTE:**
+>
+> **Definition 14 (Scheffé’s method)** Let $k \ge 2$ groups have $n_1, \ldots, n_k$ [observations](exploratory-descriptive.llms.md#def-observation), with $n > k$ in all, and let $H_\psi : \psi = 0$ be the [null hypothesis](inference.llms.md#def-null-hypothesis) that the [contrast](#def-contrast) $\psi = \sum_{j=1}^{k} c_j \mu_j$ is zero. **Scheffé’s method** at [level](inference.llms.md#def-significance-level) $\alpha$ rejects $H_\psi$ when the [estimate](estimation.llms.md#def-estimate) $\sum_{j=1}^{k} c_j {\bar{y}}_j$ of the contrast is at least a margin away from zero. The margin is the last line here:
+>
+> $$\begin{aligned}
+> &\text{reject } H_\psi \iff\\
+> &\quad \mathopen{}\left|\sum_{j=1}^{k} c_j {\bar{y}}_j\right|\mathclose{}\\
+> &\qquad \ge \sqrt{(k - 1) \, \text{f}_{1 - \alpha}} \sqrt{\text{MS}_\text{within} \sum_{j=1}^{k} \frac{c_j^2}{n_j}}.
+> \end{aligned}
+> \tag{13}$$
+>
+> Here $\text{MS}_\text{within}$ is the [within-group mean square](basic-statistical-methods.llms.md#def-mean-squares), and $\text{f}_{1 - \alpha}$ is the [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) at $1 - \alpha$ of the [F-distribution](inference.llms.md#def-f-dist) with $k - 1$ and $n - k$ degrees of freedom.
+>
+> Source: James et al. [\[4, Sec. 13.3.2\]](#ref-james2021islr2e) and Wikipedia contributors [\[17\]](#ref-wikipedia_scheffes_method).
+
+> **NOTE:**
+>
+> **Example 17 (Scheffé’s method for a contrast chosen from the data)** The [contrast](#def-contrast) of [Example 16](#exm-contrast) was chosen after looking at the returns, so a [t-test](basic-statistical-methods.llms.md#def-pooled-t-test) of it that ignores the choice is misleading. The code computes the [estimate](estimation.llms.md#def-estimate) of the contrast and the margin of [Equation 13](#eq-scheffe-rule) at [level](inference.llms.md#def-significance-level) 0.05. It also computes the margin of a t-test of this contrast alone. That t-test extends the two-group one: the estimate of the contrast replaces the difference between two [sample means](exploratory-descriptive.llms.md#def-sample-mean), and $\text{MS}_\text{within}$ replaces the [pooled variance](basic-statistical-methods.llms.md#def-pooled-variance). It rejects when
+>
+> $$\mathopen{}\left|\sum_{j=1}^{k} c_j {\bar{y}}_j\right|\mathclose{} \ge \text{t}_{1 - \alpha/ 2} \sqrt{\text{MS}_\text{within} \sum_{j=1}^{k} \frac{c_j^2}{n_j}},
+> \tag{14}$$
+>
+> where $\text{t}_{1 - \alpha/ 2}$ is a [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of the [t-distribution](inference.llms.md#def-t-dist) with $n - k$ degrees of freedom.
+>
+> Show code
+>
+> ``` downlit
+> coefficients <- c(1 / 2, -1 / 3, 1 / 2, -1 / 3, -1 / 3)
+> contrast_estimate <- sum(coefficients * fund_means$mean)
+> se_contrast <- sqrt(ms_within * sum(coefficients^2) / 50)
+> f_quantile <- qf(0.95, df1 = 4, df2 = fund_df)
+> contrast_margins <- c(
+>   "One test" = qt(1 - 0.05 / 2, df = fund_df) * se_contrast,
+>   "Scheffé" = sqrt(4 * f_quantile) * se_contrast
+> )
+> round(contrast_estimate, 2)
+> #> [1] 2.67
+> round(contrast_margins, 2)
+> #> One test  Scheffé 
+> #>     1.80     2.83
+> ```
+>
+> Code: draw the estimate with both margins
+>
+> ``` downlit
+> contrast_intervals <- contrast_margins |>
+>   tibble::enframe(name = "rule", value = "margin") |>
+>   dplyr::mutate(
+>     estimate = contrast_estimate,
+>     lower = estimate - margin,
+>     upper = estimate + margin
+>   ) |>
+>   labelled::set_variable_labels(
+>     rule = "Margin",
+>     estimate = "Contrast of mean excess returns (percent)"
+>   )
+> contrast_intervals |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(x = estimate, y = rule, xmin = lower, xmax = upper) +
+>   ggplot2::geom_vline(xintercept = 0, linetype = "dashed") +
+>   ggplot2::geom_pointrange(linewidth = 0.8)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Two horizontal intervals around the same estimate of 2.67 percent. The interval for one test runs from 0.87 to 4.46 and stays right of zero. The Scheffé interval runs from -0.17 to 5.50 and covers zero.](multiple-testing_files/figure-html/fig-scheffe-1.png)](multiple-testing_files/figure-html/fig-scheffe-1.png "Figure 6: The estimated contrast between managers 1 and 3 and managers 2, 4, and 5, plus or minus the margin of each rule at level 0.05.")
+> >
+> > Figure 6: The estimated contrast between managers 1 and 3 and managers 2, 4, and 5, plus or minus the margin of each rule at level 0.05.
+>
+> [Figure 6](#fig-scheffe) shows an [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) for each rule. A rule rejects when its interval does not cover zero. The t-test of this contrast alone rejects, because the estimate of 2.67 is more than 1.8. [Scheffé’s method](#def-scheffe) does not reject, because the estimate is less than 2.83. So these [data](model-validation.llms.md#def-data-set) do not show that managers 1 and 3 do better than the others once the choice among all contrasts is counted.
+
+> **NOTE:**
+>
+> **Exercise 7 (Distribution of an F statistic with the group means removed)** Let there be at least two groups, $k$ in number, with $n_1, \ldots, n_k$ [observations](exploratory-descriptive.llms.md#def-observation) each, and let the number of observations in all, $n$, be more than $k$. Let all the observations be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_j$ in group $j$ and the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ in every group.
+>
+> Take these three definitions:
+>
+> $$\begin{aligned}
+> D_j &\stackrel{\text{def}}{=}{\bar{y}}_j - \mu_j\\
+> \bar D &\stackrel{\text{def}}{=}\frac{1}{n} \sum_{j=1}^{k} n_j D_j\\
+> F_0 &\stackrel{\text{def}}{=}\frac{\sum_{j=1}^{k} n_j {\mathopen{}\left(D_j - \bar D\right)\mathclose{}}^{2} / (k - 1)}{\text{MS}_\text{within}}.
+> \end{aligned}
+> \tag{15}$$
+>
+> Show that $F_0$ has the $\operatorname{F}_{k - 1,\, n - k}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution).
+
+> **NOTE:**
+>
+> *Solution 7*. Shift each [observation](exploratory-descriptive.llms.md#def-observation) $y_{ji}$ by the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of its group, to $y_{ji} - \mu_j$. The shifted observations are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt). Each one is [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with mean zero and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$.
+>
+> The $D_j$ are the [sample means](exploratory-descriptive.llms.md#def-sample-mean) of the shifted observations, and $\bar D$ is their overall [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean). So $\sum_{j=1}^{k} n_j {\mathopen{}\left(D_j - \bar D\right)\mathclose{}}^{2} / (k - 1)$ is the [between-group mean square](basic-statistical-methods.llms.md#def-mean-squares) of the shifted observations. Shifting a whole group does not change how far its observations are from their own average, so $\text{MS}_\text{within}$ is the same for the shifted observations.
+>
+> So $F_0$ is the F [statistic](sufficiency.llms.md#def-statistic) of a [one-way analysis of variance](basic-statistical-methods.llms.md#def-one-way-anova) on groups that all have mean zero, and it [has the](basic-statistical-methods.llms.md#thm-anova-null) $\operatorname{F}_{k - 1,\, n - k}$ distribution.
+
+> **NOTE:**
+>
+> **Lemma 6 (The F statistic with the group means removed has an F-distribution)** Let there be at least two groups, $k$ in number, with $n_1, \ldots, n_k$ [observations](exploratory-descriptive.llms.md#def-observation) each, and let the number of observations in all, $n$, be more than $k$. Let all the observations be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_j$ in group $j$ and the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ in every group. Then the variable $F_0$ of [Equation 15](#eq-scheffe-f) has the F-distribution with $k - 1$ and $n - k$ degrees of freedom:
+>
+> $$F_0 \sim \operatorname{F}_{k - 1,\, n - k}.
+> \tag{16}$$
+
+> **NOTE:**
+>
+> *Proof*. $F_0$ is the F [statistic](sufficiency.llms.md#def-statistic) of a [one-way analysis of variance](basic-statistical-methods.llms.md#def-one-way-anova) on the shifted [observations](exploratory-descriptive.llms.md#def-observation) $y_{ji} - \mu_j$. In every group the shifted observations have [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) zero, so $F_0$ [has the](basic-statistical-methods.llms.md#thm-anova-null) $\operatorname{F}_{k - 1,\, n - k}$ distribution.
+
+> **NOTE:**
+>
+> **Exercise 8 (Probability of a false positive under Scheffé’s method)** Let there be at least two groups, $k$ in number, with $n_1, \ldots, n_k$ [observations](exploratory-descriptive.llms.md#def-observation) each, and let the number of observations in all, $n$, be more than $k$. Let all the observations be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_j$ in group $j$ and the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ in every group. [Scheffé’s method](#def-scheffe) at [level](inference.llms.md#def-significance-level) $\alpha$ [tests](inference.llms.md#sec-hypothesis-tests) the [null hypothesis](inference.llms.md#def-null-hypothesis) $H_\psi : \psi = 0$ for every [contrast](#def-contrast) $\psi$. A [false positive](#def-rejection-counts) is a rejection of a true null hypothesis.
+>
+> Show that the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of at least one false positive is at most $\alpha$.
+
+> **NOTE:**
+>
+> *Solution 8*. Take $D_j$, $\bar D$, and $F_0$ from [Equation 15](#eq-scheffe-f). Suppose that $H_\psi$ is true. Then $\sum_{j=1}^{k} c_j \mu_j = 0$. The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the $c_j$ is zero, so subtracting $\bar D$ from every $D_j$ changes nothing:
+>
+> $$\begin{aligned}
+> &\sum_{j=1}^{k} c_j (D_j - \bar D)\\
+> &\quad= \sum_{j=1}^{k} c_j D_j - \bar D \sum_{j=1}^{k} c_j\\
+> &\quad= \sum_{j=1}^{k} c_j D_j.
+> \end{aligned}
+> \tag{17}$$
+>
+> So the [estimate](estimation.llms.md#def-estimate) of the [contrast](#def-contrast) depends only on the differences $D_j - \bar D$:
+>
+> $$\begin{aligned}
+> &\sum_{j=1}^{k} c_j {\bar{y}}_j\\
+> &\quad= \sum_{j=1}^{k} c_j (D_j + \mu_j)
+> && \text{(definition)}\\
+> &\quad= \sum_{j=1}^{k} c_j D_j
+> && \text{($H_\psi$ is true)}\\
+> &\quad= \sum_{j=1}^{k} c_j (D_j - \bar D)
+> && \text{(center)}
+> \end{aligned}
+> \tag{18}$$
+>
+> Define two sums:
+>
+> $$\begin{aligned}
+> A_\psi &\stackrel{\text{def}}{=}\sum_{j=1}^{k} \frac{c_j^2}{n_j}\\
+> B &\stackrel{\text{def}}{=}\sum_{j=1}^{k} n_j {\mathopen{}\left(D_j - \bar D\right)\mathclose{}}^{2}.
+> \end{aligned}
+> \tag{19}$$
+>
+> The [Cauchy–Schwarz inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz) for the numbers $c_j / \sqrt{n_j}$ and $\sqrt{n_j} (D_j - \bar D)$ gives
+>
+> $$\begin{aligned}
+> &\mathopen{}\left(\sum_{j=1}^{k} c_j {\bar{y}}_j\right)\mathclose{}^2\\
+> &\quad= \mathopen{}\left(\sum_{j=1}^{k} \frac{c_j}{\sqrt{n_j}} \cdot\sqrt{n_j} (D_j - \bar D)\right)\mathclose{}^2\\
+> &\quad\le A_\psi B.
+> \end{aligned}
+> \tag{20}$$
+>
+> If [Scheffé’s method](#def-scheffe) rejects $H_\psi$, then [Equation 20](#eq-scheffe-cauchy-schwarz) gives
+>
+> $$\begin{aligned}
+> &(k - 1) \, \text{f}_{1 - \alpha} \, \text{MS}_\text{within} \, A_\psi\\
+> &\quad\le \mathopen{}\left(\sum_{j=1}^{k} c_j {\bar{y}}_j\right)\mathclose{}^2
+> && \text{(rejection)}\\
+> &\quad\le A_\psi B
+> && \text{(bound)}
+> \end{aligned}
+> \tag{21}$$
+>
+> [Equation 15](#eq-scheffe-f) gives $B = (k - 1) \, \text{MS}_\text{within} \, F_0$. The first and last [expressions](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression) in [Equation 21](#eq-scheffe-bound) share the factors $k - 1$, $\text{MS}_\text{within}$, and $A_\psi$, which are positive with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) one. Dividing by them gives $F_0 \ge \text{f}_{1 - \alpha}$. $F_0$ does not depend on the $c_j$. So a [false positive](#def-rejection-counts) for any [contrast](#def-contrast) at all happens only when $F_0$ is at least that large. [Lemma 6](#lem-scheffe-f) makes $\text{f}_{1 - \alpha}$ the $1 - \alpha$ [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) of $F_0$. $F_0$ is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), so
+>
+> $$\begin{aligned}
+> &{\Pr\mathopen{}\left(\text{at least one false positive}\right)\mathclose{}}\\
+> &\quad\le {\Pr\mathopen{}\left(F_0 \ge \text{f}_{1 - \alpha}\right)\mathclose{}}\\
+> &\quad= \alpha.
+> \end{aligned}
+> \tag{22}$$
+
+> **NOTE:**
+>
+> **Theorem 6 (The family-wise error rate of Scheffé’s method is at most its level)** Let there be at least two groups, $k$ in number, with $n_1, \ldots, n_k$ [observations](exploratory-descriptive.llms.md#def-observation) each, and let the number of observations in all, $n$, be more than $k$. Let all the observations be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_j$ in group $j$ and the same [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ in every group. Then the [family-wise error rate](#def-fwer) of [Scheffé’s method](#def-scheffe) at [level](inference.llms.md#def-significance-level) $\alpha$, applied to every [contrast](#def-contrast) of the groups, is at most $\alpha$. A [false positive](#def-rejection-counts) is a rejection of a true [null hypothesis](inference.llms.md#def-null-hypothesis). In symbols:
+>
+> $${\Pr\mathopen{}\left(\text{at least one false positive}\right)\mathclose{}} \le \alpha.
+> \tag{23}$$
+
+> **NOTE:**
+>
+> *Proof*. Define $F_0$ by [Equation 15](#eq-scheffe-f). Whenever [Scheffé’s method](#def-scheffe) rejects a true [null hypothesis](inference.llms.md#def-null-hypothesis) $H_\psi$, [Equation 21](#eq-scheffe-bound) gives $F_0 \ge \text{f}_{1 - \alpha}$, by the [Cauchy–Schwarz inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz). $F_0$ is the same variable for every [contrast](#def-contrast), so one value of $F_0$ covers all of them, although there are infinitely many. [Lemma 6](#lem-scheffe-f) gives $F_0$ the $\operatorname{F}_{k - 1,\, n - k}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), so it is a [continuous random variable](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), and $\text{f}_{1 - \alpha}$ is its $1 - \alpha$ [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function). So
+>
+> $$\begin{aligned}
+> &{\Pr\mathopen{}\left(\text{at least one false positive}\right)\mathclose{}}\\
+> &\quad\le {\Pr\mathopen{}\left(F_0 \ge \text{f}_{1 - \alpha}\right)\mathclose{}}\\
+> &\quad= \alpha.
+> \end{aligned}
+> \tag{24}$$
+
+> **NOTE:**
+>
+> **Example 18 (False positives of Scheffé’s method for two managers)** [Theorem 6](#thm-scheffe-fwer) covers every [contrast](#def-contrast) at once, so it also covers one chosen after looking at the [data](model-validation.llms.md#def-data-set). In return, the margin of [Scheffé’s method](#def-scheffe) is larger. For the difference between two of the five managers of [Example 14](#exm-tukey), the [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) are $1$ and $-1$, so the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) in [Equation 13](#eq-scheffe-rule) is $2/50$:
+>
+> Show code
+>
+> ``` downlit
+> scheffe_pair_margin <- sqrt(4 * f_quantile) * se_difference
+> round(scheffe_pair_margin, 2)
+> #> [1] 4.39
+> scheffe_pair_fwer <- ptukey(
+>   scheffe_pair_margin / sqrt(ms_within / 50),
+>   nmeans = 5,
+>   df = fund_df,
+>   lower.tail = FALSE
+> )
+> round(scheffe_pair_fwer, 3)
+> #> [1] 0.018
+> ```
+>
+> Suppose that all five managers had the same [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation), as in [Example 15](#exm-tukey-fwer). Suppose also that we compare every two of them with Scheffé’s margin, computed anew from the returns each time. We would then get at least one [false positive](#def-rejection-counts) with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) 0.018. This probability is well under 0.05, because [Theorem 6](#thm-scheffe-fwer) must also cover the false positives of every other contrast.
+>
+> [Tukey’s method](#def-tukey) needs a difference of only 3.89. [Figure 7](#fig-scheffe-pairs) shows that the gap between the two margins widens as the number of groups grows.
+>
+> Code: draw both margins by number of groups
+>
+> ``` downlit
+> method_labels <- c(Tukey = "Tukey", Scheffe = "Scheffé")
+> margin_curves <- tibble::tibble(groups = 2:10) |>
+>   dplyr::mutate(
+>     df = 49 * groups,
+>     f_quantile = qf(0.95, df1 = groups - 1, df2 = df),
+>     Tukey = qtukey(0.95, nmeans = groups, df = df) / sqrt(2),
+>     Scheffe = sqrt((groups - 1) * f_quantile)
+>   ) |>
+>   tidyr::pivot_longer(
+>     Tukey:Scheffe,
+>     names_to = "method",
+>     values_to = "margin"
+>   ) |>
+>   dplyr::mutate(
+>     method = method_labels[method] |>
+>       forcats::fct_inorder()
+>   ) |>
+>   labelled::set_variable_labels(
+>     groups = "Number of groups",
+>     margin = "Margin (standard errors)",
+>     method = "Method"
+>   )
+> margin_curves |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(
+>     x = groups,
+>     y = margin,
+>     color = method,
+>     linetype = method
+>   ) +
+>   ggplot2::geom_line(linewidth = 0.8) +
+>   ggplot2::geom_point() +
+>   ggplot2::scale_color_viridis_d(end = 0.7) +
+>   ggplot2::expand_limits(y = 0)
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Two rising curves against 2 to 10 groups. Both start near 2 standard errors for 2 groups. At 10 groups the Tukey margin is about 3.2 and the Scheffé margin is about 4.1.](multiple-testing_files/figure-html/fig-scheffe-pairs-1.png)](multiple-testing_files/figure-html/fig-scheffe-pairs-1.png "Figure 7: Margin for the difference between two sample means, in standard errors of that difference, at level 0.05 with 50 observations per group.")
+> >
+> > Figure 7: Margin for the difference between two sample means, in standard errors of that difference, at level 0.05 with 50 observations per group.
+>
+> So Tukey’s method is the better choice for comparing groups two at a time, and [Scheffé’s method](#def-scheffe) is for other contrasts.
+
+> **NOTE:**
+>
+> - Casella and Berger [\[15, Sec. 11.2.5\]](#ref-CaseBerg01), pp. 534–535 covers simultaneous estimation of contrasts.
+> - Rice [\[18, Sec. 12.2.2\]](#ref-rice2007mathematical), pp. 485–487 covers multiple comparisons.
 
 # 5 Controlling the false discovery rate
 
@@ -704,7 +1369,7 @@ table(tumor_class = khan_pair$tumor_class)
 
 > **NOTE:**
 >
-> **Definition 11 (Benjamini–Hochberg cutoff rank)** Given $m$ null hypotheses with ordered p-values $p_{(1)} \le \cdots \le p_{(m)}$ (as in [Definition 9](#def-holm-cutoff)) and a level $q$, the **Benjamini–Hochberg cutoff rank** $\hat k$ is the largest rank whose p-value is at most $k q / m$, with $\hat k \stackrel{\text{def}}{=}0$ if there is no such rank:
+> **Definition 15 (Benjamini–Hochberg cutoff rank)** Given $m$ null hypotheses with ordered p-values $p_{(1)} \le \cdots \le p_{(m)}$ (as in [Definition 9](#def-holm-cutoff)) and a level $q$, the **Benjamini–Hochberg cutoff rank** $\hat k$ is the largest rank whose p-value is at most $k q / m$, with $\hat k \stackrel{\text{def}}{=}0$ if there is no such rank:
 >
 > $$\hat k \stackrel{\text{def}}{=}\max {\mathopen{}\left\{k : p_{(k)} \le \frac{k q}{m}\right\}\mathclose{}}.$$
 >
@@ -712,7 +1377,7 @@ table(tumor_class = khan_pair$tumor_class)
 
 > **NOTE:**
 >
-> **Definition 12 (Benjamini–Hochberg procedure)** Given the cutoff rank $\hat k$ of [Definition 11](#def-bh-cutoff), the **Benjamini–Hochberg procedure** (BH) rejects $H_{(1)}, \ldots, H_{(\hat k)}$ and no others.
+> **Definition 16 (Benjamini–Hochberg procedure)** Given the cutoff rank $\hat k$ of [Definition 15](#def-bh-cutoff), the **Benjamini–Hochberg procedure** (BH) rejects $H_{(1)}, \ldots, H_{(\hat k)}$ and no others.
 >
 > Source: Benjamini and Hochberg [\[3\]](#ref-benjamini1995controlling); Wikipedia contributors [\[7\]](#ref-wikipedia_false_discovery_rate).
 
@@ -722,7 +1387,7 @@ table(tumor_class = khan_pair$tumor_class)
 
 > **NOTE:**
 >
-> **Example 12 (The BH procedure for the Khan genes)**
+> **Example 19 (The BH procedure for the Khan genes)**
 >
 > ``` downlit
 > bh_reject <- function(p, q) {
@@ -787,7 +1452,7 @@ table(tumor_class = khan_pair$tumor_class)
 
 > **NOTE:**
 >
-> **Theorem 5 (The BH procedure controls the FDR under independence)** Suppose the $m$ p-values are independent and each true null hypothesis has a p-value that is uniform on $[0, 1]$. Then the [BH procedure](#def-bh) at level $q$ satisfies
+> **Theorem 7 (The BH procedure controls the FDR under independence)** Suppose the $m$ p-values are independent and each true null hypothesis has a p-value that is uniform on $[0, 1]$. Then the [BH procedure](#def-bh) at level $q$ satisfies
 >
 > $$\text{FDR} = \frac{m_0}{m} q \le q.$$
 
@@ -797,7 +1462,7 @@ table(tumor_class = khan_pair$tumor_class)
 
 > **NOTE:**
 >
-> **Example 13 (FDR of the BH procedure in the simulated family)** In the simulated family of [Example 3](#exm-rejection-counts) the p-values are independent and $m_0 / m = 0.9$, so [Theorem 5](#thm-bh-fdr) gives $\text{FDR} = 0.9 \times 0.05 =$ 0.045 at $q = 0.05$. Repeating the simulation 2000 times with BH:
+> **Example 20 (FDR of the BH procedure in the simulated family)** In the simulated family of [Example 3](#exm-rejection-counts) the p-values are independent and $m_0 / m = 0.9$, so [Theorem 7](#thm-bh-fdr) gives $\text{FDR} = 0.9 \times 0.05 =$ 0.045 at $q = 0.05$. Repeating the simulation 2000 times with BH:
 >
 > ``` downlit
 > set.seed(576)
@@ -811,13 +1476,13 @@ table(tumor_class = khan_pair$tumor_class)
 
 > **NOTE:**
 >
-> *Remark 8* (BH under dependence). Gene expression levels are usually correlated, and [Theorem 5](#thm-bh-fdr) assumes independence. Benjamini and Yekutieli [\[13\]](#ref-benjamini2001control) proved that BH still controls the FDR at level $q$ under a form of positive dependence among the p-values, and that the procedure run at level $q / \sum_{k=1}^m (1/k)$ controls it under any dependence. James et al. [\[4, Ch. 13\]](#ref-james2021islr2e) and Efron and Hastie [\[14, Ch. 15\]](#ref-efron2016computer) discuss the procedure in practice.
+> *Remark 8* (BH under dependence). Gene expression levels are usually correlated, and [Theorem 7](#thm-bh-fdr) assumes independence. Benjamini and Yekutieli [\[19\]](#ref-benjamini2001control) proved that BH still controls the FDR at level $q$ under a form of positive dependence among the p-values, and that the procedure run at level $q / \sum_{k=1}^m (1/k)$ controls it under any dependence. James et al. [\[4, Ch. 13\]](#ref-james2021islr2e) and Efron and Hastie [\[20, Ch. 15\]](#ref-efron2016computer) discuss the procedure in practice.
 
 # 6 Adjusted p-values and q-values
 
 > **NOTE:**
 >
-> **Definition 13 (Adjusted p-value)** For a multiple testing procedure that takes a level $c$ ($\alpha$ for an FWER procedure, $q$ for an FDR procedure), the **adjusted p-value** $\tilde p_j$ of $H_j$ is the smallest level at which the procedure rejects $H_j$, or $1$ if there is none:
+> **Definition 17 (Adjusted p-value)** For a multiple testing procedure that takes a level $c$ ($\alpha$ for an FWER procedure, $q$ for an FDR procedure), the **adjusted p-value** $\tilde p_j$ of $H_j$ is the smallest level at which the procedure rejects $H_j$, or $1$ if there is none:
 >
 > $$\tilde p_j \stackrel{\text{def}}{=}\min {\mathopen{}\left\{c \in [0, 1] : \text{the procedure at level } c \text{ rejects } H_j\right\}\mathclose{}}.$$
 
@@ -827,7 +1492,7 @@ table(tumor_class = khan_pair$tumor_class)
 
 > **NOTE:**
 >
-> **Example 14 (Adjusted p-values for the Khan genes)** For the Bonferroni correction, $H_j$ is rejected at level $c$ exactly when $m p_j \le c$, so $\tilde p_j = \min{\mathopen{}\left\{1, m p_j\right\}\mathclose{}}$. For Holm’s procedure and BH the adjusted p-values are
+> **Example 21 (Adjusted p-values for the Khan genes)** For the Bonferroni correction, $H_j$ is rejected at level $c$ exactly when $m p_j \le c$, so $\tilde p_j = \min{\mathopen{}\left\{1, m p_j\right\}\mathclose{}}$. For Holm’s procedure and BH the adjusted p-values are
 >
 > $$\tilde p_{(i)}^{\text{Holm}} = \max_{k \le i} \min{\mathopen{}\left\{1, (m - k + 1)\, p_{(k)}\right\}\mathclose{}},
 > \qquad
@@ -888,13 +1553,13 @@ table(tumor_class = khan_pair$tumor_class)
 
 > **NOTE:**
 >
-> *Remark 10* (q-values). The BH adjusted p-value of a hypothesis is the smallest FDR level $q$ at which BH rejects it. Some authors call this a *q-value*. Storey [\[15\]](#ref-storey2002direct) defines the q-value with the same meaning, but estimates the fraction $m_0 / m$ of true null hypotheses from the p-values and multiplies by the estimate, $\hat\pi_0$, which is usually below 1. BH is the case $\hat\pi_0 = 1$, so Storey’s q-values are smaller, and reject more, when many null hypotheses are false.
+> *Remark 10* (q-values). The BH adjusted p-value of a hypothesis is the smallest FDR level $q$ at which BH rejects it. Some authors call this a *q-value*. Storey [\[21\]](#ref-storey2002direct) defines the q-value with the same meaning, but estimates the fraction $m_0 / m$ of true null hypotheses from the p-values and multiplies by the estimate, $\hat\pi_0$, which is usually below 1. BH is the case $\hat\pi_0 = 1$, so Storey’s q-values are smaller, and reject more, when many null hypotheses are false.
 
 # 7 Comparing the procedures
 
 > **NOTE:**
 >
-> **Example 15 (Comparing the procedures in the simulated family)** Each procedure was run on the same simulated family of [Example 3](#exm-rejection-counts) in 2000 repetitions. The table collects the estimated FWER, FDR and power:
+> **Example 22 (Comparing the procedures in the simulated family)** Each procedure was run on the same simulated family of [Example 3](#exm-rejection-counts) in 2000 repetitions. The table collects the estimated FWER, FDR and power:
 >
 > ``` downlit
 > comparison <- t(sapply(sim_counts, summarize_counts))
@@ -920,7 +1585,7 @@ table(tumor_class = khan_pair$tumor_class)
 # 8 Further reading
 
 - Chapter 13 of James et al. [\[4\]](#ref-james2021islr2e) covers the same procedures, with labs. The [multiple testing lab](multiple-testing-lab.llms.md) works the book’s Chapter 13 lab in Python and in R.
-- Chapter 15 of Efron and Hastie [\[14\]](#ref-efron2016computer) treats large-scale testing and the false discovery rate.
+- Chapter 15 of Efron and Hastie [\[20\]](#ref-efron2016computer) treats large-scale testing and the false discovery rate.
 - Andrew Lin’s [notes on Stanford STATS 300C](https://web.stanford.edu/~lindrew/stats300C.pdf) (Emmanuel Candès, Spring 2025) are student-written and cover global testing, the false discovery rate, e-values and conformal inference.
 - Will Fithian’s [Stat 212A, *Topics in Selective Inference*](https://www.stat.berkeley.edu/~wfithian/courses/stat212a/) (UC Berkeley, Fall 2015) has a syllabus, references and homework with solutions on inference after selection, including multiple testing.
 - The [permutation tests](permutation-tests.llms.md) page computes valid p-values by relabeling the data, without a distributional model for the test statistic.
@@ -937,9 +1602,13 @@ table(tumor_class = khan_pair$tumor_class)
 - [Definition 8 (Bonferroni correction)](#def-bonferroni)
 - [Definition 9 (Holm cutoff rank)](#def-holm-cutoff)
 - [Definition 10 (Holm’s step-down procedure)](#def-holm)
-- [Definition 11 (Benjamini–Hochberg cutoff rank)](#def-bh-cutoff)
-- [Definition 12 (Benjamini–Hochberg procedure)](#def-bh)
-- [Definition 13 (Adjusted p-value)](#def-adjusted-p-value)
+- [Definition 11 (Studentized range distribution)](#def-studentized-range)
+- [Definition 12 (Tukey’s method)](#def-tukey)
+- [Definition 13 (Contrast)](#def-contrast)
+- [Definition 14 (Scheffé’s method)](#def-scheffe)
+- [Definition 15 (Benjamini–Hochberg cutoff rank)](#def-bh-cutoff)
+- [Definition 16 (Benjamini–Hochberg procedure)](#def-bh)
+- [Definition 17 (Adjusted p-value)](#def-adjusted-p-value)
 
 # References
 
@@ -985,21 +1654,45 @@ Wikipedia contributors, “Holm–bonferroni method — Wikipedia, the free ency
 
 \[11\]
 
-G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
+G. James, D. Witten, T. Hastie, and R. Tibshirani, *ISLR2: Introduction to statistical learning, second edition*. 2022. doi: [10.32614/CRAN.package.ISLR2](https://doi.org/10.32614/CRAN.package.ISLR2).
 
 \[12\]
 
-J. A. Rice, *Mathematical statistics and data analysis*, 3rd ed. Belmont, CA: Cengage Learning, 2007.
+Wikipedia contributors, “Studentized range distribution — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Studentized_range_distribution>
 
 \[13\]
 
-Y. Benjamini and D. Yekutieli, “The control of the false discovery rate in multiple testing under dependency,” *The Annals of Statistics*, vol. 29, no. 4, 2001, doi: [10.1214/aos/1013699998](https://doi.org/10.1214/aos/1013699998).
+Wiktionary contributors, “Tukey’s method — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/Tukey%27s_method>
 
 \[14\]
 
-B. Efron and T. Hastie, *Computer age statistical inference: Algorithms, evidence, and data science*. Cambridge University Press, 2016. doi: [10.1017/CBO9781316576533](https://doi.org/10.1017/CBO9781316576533).
+Wikipedia contributors, “Tukey’s range test — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Tukey%27s_range_test>
 
 \[15\]
+
+G. Casella and R. Berger, *Statistical inference*, 2nd ed. Cengage Learning, 2002. Available: <https://www.cengage.com/c/statistical-inference-2e-casella-berger/9780534243128/>
+
+\[16\]
+
+Wikipedia contributors, “Contrast (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Contrast_(statistics)>
+
+\[17\]
+
+Wikipedia contributors, “Scheffé’s method — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Scheff%C3%A9%27s_method>
+
+\[18\]
+
+J. A. Rice, *Mathematical statistics and data analysis*, 3rd ed. Belmont, CA: Cengage Learning, 2007.
+
+\[19\]
+
+Y. Benjamini and D. Yekutieli, “The control of the false discovery rate in multiple testing under dependency,” *The Annals of Statistics*, vol. 29, no. 4, 2001, doi: [10.1214/aos/1013699998](https://doi.org/10.1214/aos/1013699998).
+
+\[20\]
+
+B. Efron and T. Hastie, *Computer age statistical inference: Algorithms, evidence, and data science*. Cambridge University Press, 2016. doi: [10.1017/CBO9781316576533](https://doi.org/10.1017/CBO9781316576533).
+
+\[21\]
 
 J. D. Storey, “A direct approach to false discovery rates,” *Journal of the Royal Statistical Society: Series B (Statistical Methodology)*, vol. 64, no. 3, pp. 479–498, 2002, doi: [10.1111/1467-9868.00346](https://doi.org/10.1111/1467-9868.00346).
 

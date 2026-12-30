@@ -5717,7 +5717,7 @@
    "kind": "def",
    "title": "Adjusted p-value",
    "external": false,
-   "position": 21
+   "position": 29
   },
   {
    "id": "sds/multiple-testing#def-bh",
@@ -5727,7 +5727,7 @@
    "kind": "def",
    "title": "Benjamini--Hochberg procedure",
    "external": false,
-   "position": 19
+   "position": 27
   },
   {
    "id": "sds/multiple-testing#def-bh-cutoff",
@@ -5737,7 +5737,7 @@
    "kind": "def",
    "title": "Benjamini--Hochberg cutoff rank",
    "external": false,
-   "position": 18
+   "position": 26
   },
   {
    "id": "sds/multiple-testing#def-bonferroni",
@@ -5748,6 +5748,16 @@
    "title": "Bonferroni correction",
    "external": false,
    "position": 9
+  },
+  {
+   "id": "sds/multiple-testing#def-contrast",
+   "site": "sds",
+   "page": "multiple-testing",
+   "div": "def-contrast",
+   "kind": "def",
+   "title": "Contrast",
+   "external": false,
+   "position": 22
   },
   {
    "id": "sds/multiple-testing#def-fdp",
@@ -5830,6 +5840,36 @@
    "position": 2
   },
   {
+   "id": "sds/multiple-testing#def-scheffe",
+   "site": "sds",
+   "page": "multiple-testing",
+   "div": "def-scheffe",
+   "kind": "def",
+   "title": "Scheff\u00e9's method",
+   "external": false,
+   "position": 23
+  },
+  {
+   "id": "sds/multiple-testing#def-studentized-range",
+   "site": "sds",
+   "page": "multiple-testing",
+   "div": "def-studentized-range",
+   "kind": "def",
+   "title": "Studentized range distribution",
+   "external": false,
+   "position": 18
+  },
+  {
+   "id": "sds/multiple-testing#def-tukey",
+   "site": "sds",
+   "page": "multiple-testing",
+   "div": "def-tukey",
+   "kind": "def",
+   "title": "Tukey's method",
+   "external": false,
+   "position": 19
+  },
+  {
    "id": "sds/multiple-testing#def-valid-p-value",
    "site": "sds",
    "page": "multiple-testing",
@@ -5880,6 +5920,26 @@
    "position": 0
   },
   {
+   "id": "sds/multiple-testing#lem-scheffe-f",
+   "site": "sds",
+   "page": "multiple-testing",
+   "div": "lem-scheffe-f",
+   "kind": "lem",
+   "title": "The F statistic with the group means removed has an F-distribution",
+   "external": false,
+   "position": 24
+  },
+  {
+   "id": "sds/multiple-testing#lem-tukey-q",
+   "site": "sds",
+   "page": "multiple-testing",
+   "div": "lem-tukey-q",
+   "kind": "lem",
+   "title": "The standardized range of the group means has a studentized range distribution",
+   "external": false,
+   "position": 20
+  },
+  {
    "id": "sds/multiple-testing#thm-bh-fdr",
    "site": "sds",
    "page": "multiple-testing",
@@ -5887,7 +5947,7 @@
    "kind": "thm",
    "title": "The BH procedure controls the FDR under independence",
    "external": false,
-   "position": 20
+   "position": 28
   },
   {
    "id": "sds/multiple-testing#thm-bonferroni-fwer",
@@ -5918,6 +5978,26 @@
    "title": "Holm's procedure controls the FWER",
    "external": false,
    "position": 17
+  },
+  {
+   "id": "sds/multiple-testing#thm-scheffe-fwer",
+   "site": "sds",
+   "page": "multiple-testing",
+   "div": "thm-scheffe-fwer",
+   "kind": "thm",
+   "title": "The family-wise error rate of Scheff\u00e9's method is at most its level",
+   "external": false,
+   "position": 25
+  },
+  {
+   "id": "sds/multiple-testing#thm-tukey-fwer",
+   "site": "sds",
+   "page": "multiple-testing",
+   "div": "thm-tukey-fwer",
+   "kind": "thm",
+   "title": "The family-wise error rate of Tukey's method is at most its level",
+   "external": false,
+   "position": 21
   },
   {
    "id": "sds/multiple-testing#thm-union-bound",
@@ -11092,6 +11172,14 @@
    "sds/multiple-testing#def-holm-cutoff"
   ],
   [
+   "sds/multiple-testing#def-scheffe",
+   "sds/multiple-testing#def-contrast"
+  ],
+  [
+   "sds/multiple-testing#def-tukey",
+   "sds/multiple-testing#def-studentized-range"
+  ],
+  [
    "sds/multiple-testing#def-valid-p-value",
    "sds/inference#def-p-value"
   ],
@@ -11114,6 +11202,10 @@
   [
    "sds/multiple-testing#lem-no-rejection-prob",
    "sds/inference#def-significance-level"
+  ],
+  [
+   "sds/multiple-testing#lem-tukey-q",
+   "sds/multiple-testing#def-studentized-range"
   ],
   [
    "sds/multiple-testing#thm-bh-fdr",
@@ -11154,6 +11246,42 @@
   [
    "sds/multiple-testing#thm-holm-fwer",
    "sds/multiple-testing#thm-union-bound"
+  ],
+  [
+   "sds/multiple-testing#thm-scheffe-fwer",
+   "sds/multiple-testing#def-contrast"
+  ],
+  [
+   "sds/multiple-testing#thm-scheffe-fwer",
+   "sds/multiple-testing#def-fwer"
+  ],
+  [
+   "sds/multiple-testing#thm-scheffe-fwer",
+   "sds/multiple-testing#def-rejection-counts"
+  ],
+  [
+   "sds/multiple-testing#thm-scheffe-fwer",
+   "sds/multiple-testing#def-scheffe"
+  ],
+  [
+   "sds/multiple-testing#thm-scheffe-fwer",
+   "sds/multiple-testing#lem-scheffe-f"
+  ],
+  [
+   "sds/multiple-testing#thm-tukey-fwer",
+   "sds/multiple-testing#def-fwer"
+  ],
+  [
+   "sds/multiple-testing#thm-tukey-fwer",
+   "sds/multiple-testing#def-rejection-counts"
+  ],
+  [
+   "sds/multiple-testing#thm-tukey-fwer",
+   "sds/multiple-testing#def-tukey"
+  ],
+  [
+   "sds/multiple-testing#thm-tukey-fwer",
+   "sds/multiple-testing#lem-tukey-q"
   ],
   [
    "sds/multiple-testing#thm-union-bound",
