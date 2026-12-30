@@ -1,7 +1,8 @@
 :::{#exm-frequency}
 #### Numerical example: frequency and relative frequency
 
-Suppose the [observed values](@pds:def-realization) are $4, 1, 7, 3$, so $\nobs = 4$,
+Suppose the [observed values](@pds:def-realization) are $4, 1, 7, 3$,
+so $\nobs = 4$,
 and let $\rvset = [2, 5)$.
 Two of the four values lie in the set: 4 and 3.
 So the [frequency](#def-frequency) of the set is $\groupsize{\rvset} = 2$.

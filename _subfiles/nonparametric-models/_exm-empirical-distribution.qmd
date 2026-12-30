@@ -1,7 +1,8 @@
 :::{#exm-empirical-distribution}
 #### Numerical example: empirical distribution
 
-Suppose the [observed values](@pds:def-realization) are $4, 1, 7, 3$, so $\nobs = 4$,
+Suppose the [observed values](@pds:def-realization) are $4, 1, 7, 3$,
+so $\nobs = 4$,
 and let $\rvset = [2, 5)$.
 The [frequency](#def-frequency) of the set is $\groupsize{\rvset} = 2$.
 So the [empirical distribution](#def-empirical-distribution) gives it [probability](@pds:def-probability) $\ePr{\rvset} = 0.5$.
