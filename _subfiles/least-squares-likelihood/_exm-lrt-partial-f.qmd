@@ -1,0 +1,28 @@
+<!-- check-literal-math-letters: ignore-file: F is the name the partial F-test definition gives the statistic -->
+
+::: {#exm-lrt-partial-f}
+#### The likelihood ratio statistic of age and exercise from its partial F-statistic
+<!-- no-figure: the example checks one number against another; the next example plots the function -->
+
+For the [nested models for fasting glucose](#exm-hers-nested-models),
+@eq-lrt-partial-f turns the [partial F-statistic](#def-partial-f-test) from `anova()`
+into the [likelihood ratio statistic](#def-lrt-stat) of @exm-nested-lrt:
+
+```{r}
+#| label: hers-lrt-partial-f
+#| code-fold: show
+nested_anova <- anova(fit_smaller, fit_larger)
+f_nested <- nested_anova$F[2]
+df_nested <- nested_anova$Df[2]
+residual_df <- df.residual(fit_larger)
+c(
+  partial_f = f_nested,
+  df_times_f = df_nested * f_nested,
+  lr_from_f = n_nested * log(1 + df_nested * f_nested / residual_df),
+  lr_from_rss = lr_stat
+)
+```
+
+The two values of the likelihood ratio statistic agree,
+and `df_times_f` is close to them.
+:::

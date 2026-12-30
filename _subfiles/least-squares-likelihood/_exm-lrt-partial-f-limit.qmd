@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: F is the name the partial F-test definition gives the statistic -->
+
+::: {#exm-lrt-partial-f-limit}
+#### The likelihood ratio statistic for 10 to 200 observations
+
+Let the [larger model](#def-nested-regression-models) have $\ninputvars = 3$ [coefficients](@lads:def-lincom-coefficient) besides the [intercept term](@mds:def-intercept-term),
+as in @exr-lrt-partial-f,
+and let the smaller one have $\df = 2$ fewer.
+@fig-lrt-partial-f-limit plots @eq-lrt-partial-f for $\nobs = 10$, $20$, $50$, and $200$ [observations](#def-observation).
+A [partial F-statistic](#def-partial-f-test) of 10 puts the dashed line at 20.
+There the [likelihood ratio statistic](#def-lrt-stat) is about
+`r round(10 * log(1 + 20 / 6), 1)` for a fit to 10 observations
+and `r round(200 * log(1 + 20 / 196), 1)` for a fit to 200.
+
+{{< include sds/_subfiles/least-squares-likelihood/_fig-lrt-partial-f-limit.qmd >}}
+:::

@@ -1,0 +1,43 @@
+<!-- check-literal-math-letters: ignore-file: F is the name the partial F-test definition gives the statistic -->
+
+::: {#thm-lrt-partial-f}
+#### The likelihood ratio statistic of nested Gaussian regressions is a function of the partial F-statistic
+
+In the setting of @thm-nested-lrt,
+let the [larger model](#def-nested-regression-models) have $\ninputvars$ [coefficients](@lads:def-lincom-coefficient) besides the [intercept term](@mds:def-intercept-term),
+let the smaller one have $\df$ fewer,
+and let the number of [observations](#def-observation) $\nobs$ exceed $\ninputvars + 1$.
+Let $F$ be the [partial F-statistic](#def-partial-f-test) of the two models.
+Then
+
+$$\lrstat = \nobs \logf{1 + \frac{\df \cd F}{\nobs - \ninputvars - 1}}$$ {#eq-lrt-partial-f}
+:::
+
+::: proof
+Let $m = \nobs - \ninputvars - 1$.
+Then
+
+$$
+\begin{aligned}
+F
+&= \frac{(\RSS_0 - \RSS_1) / \df}{\RSS_1 / m}
+&& \text{(define)}\\
+&= \frac{\RSS_0 - \RSS_1}{\df} \cd \frac{m}{\RSS_1}
+&& \text{(invert)}\\
+&= \frac{m}{\df} \cd \frac{\RSS_0 - \RSS_1}{\RSS_1}
+&& \text{(reorder)}
+\end{aligned}
+$$ {#eq-lrt-partial-f-drop}
+
+So $\df \cd F / m$ is $(\RSS_0 - \RSS_1) / \RSS_1$.
+
+@thm-nested-lrt gives $\lrstat$ as a [function](@mcs:def-function) of that [ratio](@mds:def-ratio):
+
+$$
+\begin{aligned}
+\lrstat
+&= \nobs \logf{1 + \frac{\RSS_0 - \RSS_1}{\RSS_1}}\\
+&= \nobs \logf{1 + \frac{\df \cd F}{\nobs - \ninputvars - 1}}.
+\end{aligned}
+$$ {#eq-lrt-partial-f-proof}
+:::

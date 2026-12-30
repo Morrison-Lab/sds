@@ -1,0 +1,70 @@
+<!-- check-literal-math-letters: ignore-file: F is the name the partial F-test definition gives the statistic -->
+
+::: {#thm-partial-f-large-sample}
+#### The distribution of $\df$ times the partial F-statistic converges to a chi-square distribution
+
+Let the [errors](#def-noise) $\noise$ of the [larger model](#def-nested-regression-models) be [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal)
+with [mean](@pds:def-expectation) $0$ and a common [variance](@pds:def-variance) $\varpar$,
+and let the [null hypothesis](#def-null-hypothesis) that the smaller model is correct hold.
+Let $\Chisqvar_1$ have the [chi-square distribution](#def-chi-square-dist) $\dchisq_{\df}$,
+and hold $\df$ and $\ninputvars$ fixed.
+Then for every positive number $\chisqvar$,
+the [partial F-statistic](#def-partial-f-test) $F$ satisfies
+
+$$\lim_{\nobs \to \infty} \Prf{\df \cd F \le \chisqvar} = \Prf{\Chisqvar_1 \le \chisqvar}$$ {#eq-partial-f-large-sample}
+:::
+
+::: proof
+Let $\Chisqvar_2$ have the [chi-square distribution](#def-chi-square-dist) $\dchisq_{\nobs - \ninputvars - 1}$
+and be [independent](@pds:def-indpt) of $\Chisqvar_1$,
+and let $R = \Chisqvar_2 / (\nobs - \ninputvars - 1)$.
+[Under the null hypothesis, the partial F-statistic has an F-distribution](#thm-partial-f-null),
+which is [the distribution of a ratio of independent scaled chi-square variables](#thm-f-ratio).
+So $F$ and $(\Chisqvar_1 / \df) / R$ have the same [distribution](@pds:def-distribution),
+and with [probability](@pds:def-probability) one $R$ is positive:
+
+$$
+\begin{aligned}
+&\Prf{\df \cd F \le \chisqvar}\\
+&\quad= \Prf{\df \cd \frac{\Chisqvar_1 / \df}{R} \le \chisqvar}
+&& \text{(replace)}\\
+&\quad= \Prf{\frac{\Chisqvar_1}{R} \le \chisqvar}
+&& \text{(cancel $\df$)}\\
+&\quad= \Prf{\Chisqvar_1 \le \chisqvar R}
+&& \text{(times $R$)}
+\end{aligned}
+$$ {#eq-partial-f-large-sample-ratio}
+
+Let $Z_1, Z_2, \ldots$ be independent [standard Gaussian](@pds:def-std-normal) variables.
+[The sum of the first $\nobs - \ninputvars - 1$ of their squares](#thm-chi-square-sum-squares) has the distribution of $\Chisqvar_2$,
+so the [average](@lads:def-mean) of those squares has the distribution of $R$.
+The squares are [independent and identically distributed](@pds:def-iid),
+with [mean](@pds:def-expectation) $1$ and [variance](@pds:def-variance) $2$,
+so [the theorem on averages of such variables](@pds:thm-wlln) applies.
+For every number $\delta > 0$,
+
+$$\lim_{\nobs \to \infty} \Prf{\abs{R - 1} > \delta} = 0$$ {#eq-partial-f-large-sample-lln}
+
+Fix a number $\delta$ between $0$ and $1$.
+When $R$ lies between $1 - \delta$ and $1 + \delta$,
+the product $\chisqvar R$ lies between $\chisqvar (1 - \delta)$ and $\chisqvar (1 + \delta)$.
+So @eq-partial-f-large-sample-ratio gives
+
+$$
+\begin{aligned}
+&\Prf{\df \cd F \le \chisqvar}\\
+&\quad\ge \Prf{\Chisqvar_1 \le \chisqvar (1 - \delta)} - \Prf{\abs{R - 1} > \delta}\\
+&\Prf{\df \cd F \le \chisqvar}\\
+&\quad\le \Prf{\Chisqvar_1 \le \chisqvar (1 + \delta)} + \Prf{\abs{R - 1} > \delta}
+\end{aligned}
+$$ {#eq-partial-f-large-sample-bounds}
+
+Let $\gamma$ be any positive number.
+The [cumulative distribution function](@pds:def-cdf) of $\Chisqvar_1$ is [continuous](@mds:def-continuous),
+since $\Chisqvar_1$ has a [density](@pds:def-pdf).
+So for a small enough $\delta$,
+$\Prf{\Chisqvar_1 \le \chisqvar (1 - \delta)}$ and $\Prf{\Chisqvar_1 \le \chisqvar (1 + \delta)}$ are both within $\gamma / 2$ of $\Prf{\Chisqvar_1 \le \chisqvar}$.
+With that $\delta$, @eq-partial-f-large-sample-lln makes $\Prf{\abs{R - 1} > \delta}$ less than $\gamma / 2$ for every large enough $\nobs$.
+Then @eq-partial-f-large-sample-bounds puts $\Prf{\df \cd F \le \chisqvar}$ within $\gamma$ of $\Prf{\Chisqvar_1 \le \chisqvar}$,
+which is the [limit](@mds:def-sequence-limit) in @eq-partial-f-large-sample.
+:::

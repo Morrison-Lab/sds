@@ -1,0 +1,59 @@
+<!-- check-literal-math-letters: ignore-file: F is the name the partial F-test definition gives the statistic -->
+
+::: {#cor-lrt-partial-f-limit}
+#### For a fixed partial F-statistic, the likelihood ratio statistic approaches $\df$ times it
+
+Hold $\df$, $\ninputvars$, and the [partial F-statistic](#def-partial-f-test) $F$ fixed.
+As the number of [observations](#def-observation) grows,
+the [likelihood ratio statistic](#def-lrt-stat) of @thm-lrt-partial-f has the [limit](@mds:def-sequence-limit)
+
+$$\lim_{\nobs \to \infty} \nobs \logf{1 + \frac{\df \cd F}{\nobs - \ninputvars - 1}} = \df \cd F$$ {#eq-lrt-partial-f-limit}
+:::
+
+::: proof
+A [partial F-statistic](#def-partial-f-test) is never negative.
+If $F = 0$, both sides are $0$,
+since $\logf{1} = 0$.
+
+Suppose instead that $F > 0$,
+and let $r_{\nobs} = \df \cd F / (\nobs - \ninputvars - 1)$ for $\nobs > \ninputvars + 1$.
+This [ratio](@mds:def-ratio) is positive,
+and it approaches $0$ as the number of [observations](#def-observation) grows,
+since its [numerator](@mds:def-numerator) stays fixed while its [denominator](@mds:def-denominator) grows to infinity.
+
+The [derivative of the logarithm](@mds:thm-deriv-log) at $1$ is $1 / 1 = 1$,
+so the [definition of the derivative](@mds:def-derivative) gives
+
+$$
+\lim_{\nobs \to \infty} \frac{\logf{1 + r_{\nobs}} - \logf{1}}{r_{\nobs}} = 1.
+$$ {#eq-lrt-partial-f-limit-log}
+
+Since $\logf{1} = 0$, this result says that $\logf{1 + r_{\nobs}} / r_{\nobs}$ approaches $1$.
+
+Multiplied by the number of observations, the ratio is
+
+$$
+\begin{aligned}
+&\nobs \cd r_{\nobs}\\
+&\quad= \nobs \cd \frac{\df \cd F}{\nobs - \ninputvars - 1}
+&& \text{(define)}\\
+&\quad= \df \cd F \cd \frac{\nobs}{\nobs - \ninputvars - 1}
+&& \text{(reorder)}\\
+&\quad= \df \cd F \cd \frac{1}{1 - (\ninputvars + 1) / \nobs}
+&& \text{(divide)}
+\end{aligned}
+$$ {#eq-lrt-partial-f-limit-factor}
+
+and $(\ninputvars + 1) / \nobs$ approaches $0$,
+so $\nobs \cd r_{\nobs}$ approaches $\df \cd F$.
+$\nobs \logf{1 + r_{\nobs}}$ is the product of $\nobs \cd r_{\nobs}$ and $\logf{1 + r_{\nobs}} / r_{\nobs}$,
+and the [limit](@mds:def-sequence-limit) of a product is the product of the limits:
+
+$$
+\begin{aligned}
+\lim_{\nobs \to \infty} \nobs \logf{1 + r_{\nobs}}
+&= \df \cd F \cd 1\\
+&= \df \cd F.
+\end{aligned}
+$$ {#eq-lrt-partial-f-limit-proof}
+:::
