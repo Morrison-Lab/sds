@@ -2,7 +2,7 @@
 #### Empirical distribution
 
 For [observed values](@pds:def-realization) $\dsn{\rvar}$,
-the **empirical distribution** is the distribution of a value
+the **empirical distribution** is the [probability distribution](@pds:def-distribution) of a value
 [chosen at random](@pds:def-random-choice)
 from the [sample](#def-sample), <!-- check-forward-crossrefs: allow: sds defines a sample on the exploratory-data page, which comes after this one -->
 each of the $\nobs$ [observations](#def-observation) being equally likely: <!-- check-forward-crossrefs: allow: sds defines an observation on the exploratory-data page, which comes after this one -->
@@ -10,7 +10,7 @@ the [probability](@pds:def-probability) $\ePr{\rvset}$
 that the value falls in a [set](@mcs:def-set) $\rvset$
 is the [relative frequency](#def-relative-frequency) of $\rvset$ in the sample:
 
-$$\ePr{\rvset} \eqdef \frac{\groupsize{\rvset}}{\nobs}.$$ {#eq-empirical-distribution}
+$$\ePr{\rvset} \eqdef \relfreq{\rvset}.$$ {#eq-empirical-distribution}
 
 Source: @wikipedia_empirical_measure.
 <!-- removed-content-ok: the numerical example moved to _exm-empirical-distribution.qmd and now names the frequency -->

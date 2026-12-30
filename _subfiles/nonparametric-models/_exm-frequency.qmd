@@ -6,7 +6,7 @@ so $\nobs = 4$,
 and let $\rvset = [2, 5)$.
 Two of the four values lie in the set: 4 and 3.
 So the [frequency](#def-frequency) of the set is $\groupsize{\rvset} = 2$.
-Its [relative frequency](#def-relative-frequency) is $2/4$, or $0.5$.
+Its [relative frequency](#def-relative-frequency) is $\relfreq{\rvset} = 2/4$, or $0.5$.
 
 <!-- no-figure: a count of four numbers, with nothing to plot -->
 :::

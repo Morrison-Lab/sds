@@ -5,11 +5,11 @@ The **relative frequency** of a [set](@mcs:def-set) $\rvset$
 in a [sample](#def-sample) <!-- check-forward-crossrefs: allow: sds defines a sample on the exploratory-data page, which comes after this one -->
 of $\nobs$ [observed values](@pds:def-realization)
 is its [frequency](#def-frequency) divided by the sample size
-[@wiktionary_relative_frequency]:
+[@wiktionary_relative_frequency].
+We [denote](@mcs:def-denotes) it by $\relfreq{\rvset}$:
 
-$$\frac{\groupsize{\rvset}}{\nobs}.$$ {#eq-relative-frequency}
+$$\relfreq{\rvset} \eqdef \frac{\groupsize{\rvset}}{\nobs}.$$ {#eq-relative-frequency}
 
-<!-- def-lhs-ok: the relative frequency has no symbol of its own -->
 <!-- no-figure: a ratio of two counts, with nothing to plot -->
 
 Source: @wikipedia_frequency.
