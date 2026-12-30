@@ -1,0 +1,13 @@
+:::{#exm-empirical-distribution}
+#### Empirical distribution
+
+Suppose the [observed values](@pds:def-realization) are $4, 1, 7, 3$,
+so $\nobs = 4$,
+and let $\rvset = [2, 5)$.
+The [relative frequency](#def-relative-frequency) of the set is $\relfreq{\rvset} = 0.5$.
+So the [empirical distribution](#def-empirical-distribution) gives it [probability](@pds:def-probability) $\ePr{\rvset} = 0.5$.
+Each observed value has probability $1/4$,
+and any set containing none of them has probability $0$.
+
+<!-- no-figure: a count of four numbers, with nothing to plot -->
+:::

@@ -1,0 +1,10 @@
+:::{#exm-frequency}
+#### Frequency
+
+Suppose the [observed values](@pds:def-realization) are $4, 1, 7, 3$,
+and let $\rvset = [2, 5)$.
+Two of the four values lie in the set: 4 and 3.
+So the [frequency](#def-frequency) of the set is $\groupsize{\rvset} = 2$.
+
+<!-- no-figure: a count of four numbers, with nothing to plot -->
+:::
