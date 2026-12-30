@@ -1,0 +1,16 @@
+::: {#thm-tss-decomposition}
+#### The total sum of squares is the explained plus the residual sum of squares
+
+For the [OLS](#def-ols) fit of a [simple linear regression](#def-linear-regression) with a positive [centered sum of squares](#def-centered-sums) $\sspred$ of the [predictor](@pds:def-input),
+the [total sum of squares](#def-tss) is the [sum](@mds:def-summation) of the [explained sum of squares](#def-explained-sum-of-squares) and the [residual sum of squares](#def-rss):
+
+$$
+\TSS = \ESS(\eintcoef, \ecoef{\predvar}) + \RSS(\eintcoef, \ecoef{\predvar}).
+$$ {#eq-tss-decomposition}
+:::
+
+::: proof
+
+This result is the solution to @exr-tss-decomposition.
+
+:::

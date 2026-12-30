@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: R^2 is the usual symbol of the coefficient of determination, as in its definition on this page -->
+
+::: {#cor-r-squared-explained}
+#### $R^2$ is the explained share of the total sum of squares
+
+For the [OLS](#def-ols) fit of a [simple linear regression](#def-linear-regression) with positive [centered sums of squares](#def-centered-sums) $\sspred$ and $\ssout$,
+the [coefficient of determination](#def-r-squared) $R^2$ is the [explained sum of squares](#def-explained-sum-of-squares) divided by the [total sum of squares](#def-tss):
+
+$$
+R^2 = \frac{\ESS(\eintcoef, \ecoef{\predvar})}{\TSS}.
+$$ {#eq-r-squared-explained}
+:::
+
+::: proof
+
+This result follows from @thm-tss-decomposition.
+The steps are the solution to @exr-r-squared-explained.
+
+:::

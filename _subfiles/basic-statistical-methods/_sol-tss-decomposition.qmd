@@ -1,0 +1,22 @@
+::: {#sol-tss-decomposition}
+
+The [total sum of squares](#def-tss) is $\ssout$, by the [definition of $\ssout$](#def-centered-sums).
+We add the [residual sum of squares](#def-rss) from @lem-rss-ols-fit to the [explained sum of squares](#def-explained-sum-of-squares) from @lem-ess-ols-fit:
+
+$$
+\begin{aligned}
+\ESS(\eintcoef, \ecoef{\predvar}) + \RSS(\eintcoef, \ecoef{\predvar})
+&= \frac{\sspredout^2}{\sspred} + \ssout - \frac{\sspredout^2}{\sspred}
+&& \text{(substitute both sums)}\\
+&= \ssout + \frac{\sspredout^2}{\sspred} - \frac{\sspredout^2}{\sspred}
+&& \text{(reorder the terms)}\\
+&= \ssout + 0
+&& \text{(subtract)}\\
+&= \ssout
+&& \text{(drop the 0)}\\
+&= \TSS
+&& \text{(definition of the TSS)}
+\end{aligned}
+$$ {#eq-tss-decomposition-sol}
+
+:::

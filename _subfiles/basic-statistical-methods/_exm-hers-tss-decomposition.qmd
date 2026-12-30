@@ -1,0 +1,68 @@
+<!-- check-literal-math-letters: ignore-file: R^2 is the usual symbol of the coefficient of determination, as in its definition on this page -->
+
+::: {#exm-hers-tss-decomposition}
+#### The three sums of squares for glucose and BMI in HERS
+
+Consider the [fit of glucose on BMI](#exm-hers-slr).
+We compute three [sums](@mds:def-summation) from their definitions:
+
+- the [total sum of squares](#def-tss)
+- the [explained sum of squares](#def-explained-sum-of-squares)
+- the [residual sum of squares](#def-rss)
+
+We then compare the first with the sum of the other two:
+
+```{r}
+#| label: hers-tss-decomposition
+#| code-fold: show
+glucose_fit <- lm(glucose ~ BMI, data = hers)
+sums_data <- broom::augment(glucose_fit) |>
+  dplyr::mutate(explained = .fitted - mean(glucose))
+
+hers_sums <- sums_data |>
+  dplyr::summarise(
+    TSS = sum((glucose - mean(glucose))^2),
+    ESS = sum(explained^2),
+    RSS = sum((glucose - .fitted)^2)
+  ) |>
+  dplyr::mutate(`ESS + RSS` = ESS + RSS, `ESS / TSS` = ESS / TSS)
+hers_sums
+```
+
+[The share `ESS / TSS` is $R^2$](#cor-r-squared-explained).
+The computed share matches the $R^2$ of @exm-hers-r-squared.
+@fig-hers-explained-differences shows the differences in the [ESS](#def-explained-sum-of-squares).
+Its vertical scale is the one that @fig-hers-r-squared uses for the differences in the [TSS](#def-tss) and the [RSS](#def-rss).
+
+```{r}
+#| label: fig-hers-explained-differences
+#| code-fold: true
+#| code-summary: "Code: plot the fitted values minus the mean glucose"
+#| fig-cap: >-
+#|   Fitted value of fasting glucose minus mean glucose, by BMI, for the
+#|   HERS participants with a BMI measurement.
+#|   The horizontal line marks a difference of zero.
+#|   The differences stay much closer to zero than the residuals do.
+#| fig-alt: >-
+#|   Scatterplot of the fitted value minus the mean against BMI. The points
+#|   lie on a straight line that rises from about -24 mg/dL at a BMI of 15 to
+#|   47 mg/dL at a BMI of 54, on a vertical axis from about -95 to 205 mg/dL.
+#| fig-width: 5
+#| fig-height: 4
+residual_range <- range(glucose_fit$residuals)
+sums_data |>
+  dplyr::rename(
+    `BMI (kg/m^2)` = BMI,
+    `Fitted value minus mean (mg/dL)` = explained
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = `BMI (kg/m^2)`,
+    y = `Fitted value minus mean (mg/dL)`
+  ) +
+  ggplot2::geom_point(alpha = 0.2) +
+  ggplot2::geom_hline(yintercept = 0, color = "firebrick") +
+  ggplot2::expand_limits(y = residual_range)
+```
+
+:::

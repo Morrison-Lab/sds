@@ -1,0 +1,17 @@
+::: {#lem-ess-ols-fit}
+#### The explained sum of squares of the OLS fit is a ratio of centered sums
+
+For a [simple linear regression](#def-linear-regression) whose [predictor](@pds:def-input) has a positive [centered sum of squares](#def-centered-sums) $\sspred$,
+the [explained sum of squares](#def-explained-sum-of-squares) at the [OLS estimates](#thm-ols-slr) $\eintcoef$ and $\ecoef{\predvar}$
+is the [square](@mds:def-square) of the [centered sum of cross-products](#def-centered-cross-product) $\sspredout$, divided by $\sspred$:
+
+$$
+\ESS(\eintcoef, \ecoef{\predvar}) = \frac{\sspredout^2}{\sspred}.
+$$ {#eq-ess-ols-fit}
+:::
+
+::: proof
+
+This result is the solution to @exr-ess-ols-fit.
+
+:::

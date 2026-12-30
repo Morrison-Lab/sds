@@ -1,0 +1,7 @@
+::: {#exr-tss-decomposition}
+#### The explained and residual sums of squares of the OLS fit
+
+Consider a [simple linear regression](#def-linear-regression) whose [predictor](@pds:def-input) has a positive [centered sum of squares](#def-centered-sums) $\sspred$.
+
+Show that the [explained sum of squares](#def-explained-sum-of-squares) and the [residual sum of squares](#def-rss) of the [OLS](#def-ols) line add up to the [total sum of squares](#def-tss).
+:::
