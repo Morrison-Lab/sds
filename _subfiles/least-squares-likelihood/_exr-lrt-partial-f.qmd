@@ -26,7 +26,7 @@ F
 &= \frac{\RSS_0 - \RSS_1}{2} \cd \frac{16}{\RSS_1}
 && \text{(invert)}\\
 &= \frac{16}{2} \cd \frac{\RSS_0 - \RSS_1}{\RSS_1}
-&& \text{(reorder)}\\
+&& \text{(order)}\\
 &= 8 \cd \frac{\RSS_0 - \RSS_1}{\RSS_1}
 && \text{(divide)}\\
 \frac{F}{8}
@@ -35,15 +35,10 @@ F
 \end{aligned}
 $$ {#eq-lrt-partial-f-exercise-drop}
 
-@eq-nested-lrt gives $\lrstat$ from that relative drop:
+@eq-nested-lrt gives $\lrstat$ as $20 \logf{1 + d}$ for a relative drop $d$,
+and @eq-lrt-partial-f-exercise-drop says that $d$ is $F / 8$:
 
 $$
-\begin{aligned}
-\lrstat
-&= 20 \logf{1 + \frac{\RSS_0 - \RSS_1}{\RSS_1}}
-&& \text{(formula)}\\
-&= 20 \logf{1 + \frac{F}{8}}
-&& \text{(insert)}
-\end{aligned}
+\lrstat = 20 \logf{1 + \frac{F}{8}}
 $$ {#eq-lrt-partial-f-exercise}
 :::
