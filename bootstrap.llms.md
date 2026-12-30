@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 11:58:04 (PST)
+Last modified: 2026-12-30 13:19:44 (PST)
 
 This page reviews the bootstrap, a resampling method for standard errors and confidence intervals that does not need a formula for the [sampling distribution](estimation.llms.md#def-sampling-distribution) of a statistic. Its HERS example bootstraps the slope of a [simple linear regression](correlation-regression.llms.md#sec-simple-linear-regression). This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Section 3.6.
 
@@ -305,6 +305,7 @@ The `boot` package [\[11\]](#ref-davison1997bootstrap), a recommended package di
 # 3 Further reading
 
 - Chapter 24 of Lange’s textbook [\[12\]](#ref-lange2010numerical) covers permutation tests and the bootstrap, with an emphasis on computation.
+- [Lecture 12](https://artowen.su.domains/courses/305a-2627/lec12_bootstrapandrobustvariance.pdf) of [Art Owen](https://artowen.su.domains/)’s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/) covers ways to bootstrap a regression, including the wild bootstrap and the Bayesian bootstrap.
 
 # Definitions on this page
 

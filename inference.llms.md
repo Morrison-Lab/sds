@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 11:58:04 (PST)
+Last modified: 2026-12-30 13:19:44 (PST)
 
 # 1 Inference
 
@@ -1071,6 +1071,10 @@ Conversely, even statistically significant evidence of a non-null value does not
 > Figure 6: Interpretations of hypothetical 95% confidence intervals for a ratio (such as an odds ratio), relative to the null value 1 (dashed line). Adapted from a whiteboard sketch made in office hours.
 
 See also [\[18, Sec. 3.7\]](#ref-vittinghoff2e).
+
+> **NOTE:**
+>
+> [Lecture 4](https://artowen.su.domains/courses/305a-2627/lec04_onesample.pdf) of [Art Owen](https://artowen.su.domains/)’s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/) compares statistical with practical significance, and shows why a [significant](#def-statistically-significant) result from a low-power study tends to exaggerate the size of the effect.
 
 # Definitions on this page
 

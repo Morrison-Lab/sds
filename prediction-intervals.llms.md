@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 11:58:04 (PST)
+Last modified: 2026-12-30 13:19:44 (PST)
 
 # 1 Covering the next observation
 
@@ -386,6 +386,10 @@ Last modified: 2026-12-30 11:58:04 (PST)
 > \tag{13}$$
 >
 > The probability rises with $n$, so $199$ adults are the fewest that are enough.
+
+# 5 Further reading
+
+- [Lecture 17](https://artowen.su.domains/courses/305a-2627/lec17_quantileregression.pdf) of [Art Owen](https://artowen.su.domains/)’s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/) covers [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) regression. It also shows how conformal prediction adjusts [prediction intervals](#def-prediction-interval) built from two quantile regressions, so that a [new observation](https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation) falls inside with at least the chosen [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) when the observed [data](model-validation.llms.md#def-data-set) and the new observation are [exchangeable](permutation-tests.llms.md#def-exchangeable).
 
 # Definitions on this page
 
