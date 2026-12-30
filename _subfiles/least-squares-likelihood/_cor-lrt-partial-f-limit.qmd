@@ -3,9 +3,10 @@
 ::: {#cor-lrt-partial-f-limit}
 #### For a fixed partial F-statistic, the likelihood ratio statistic approaches $\df$ times it
 
-Hold $\df$, $\ninputvars$, and the [partial F-statistic](#def-partial-f-test) $F$ fixed.
-As the number of [observations](#def-observation) grows,
-the [likelihood ratio statistic](#def-lrt-stat) of @thm-lrt-partial-f has the [limit](@mds:def-sequence-limit)
+In the setting of @thm-lrt-partial-f,
+hold $\df$, $\ninputvars$, and the [partial F-statistic](#def-partial-f-test) $F$ fixed.
+As the number of [observations](#def-observation) $\nobs$ grows,
+the [likelihood ratio statistic](#def-lrt-stat) has the [limit](@mds:def-sequence-limit)
 
 $$\lim_{\nobs \to \infty} \nobs \logf{1 + \frac{\df \cd F}{\nobs - \ninputvars - 1}} = \df \cd F$$ {#eq-lrt-partial-f-limit}
 :::

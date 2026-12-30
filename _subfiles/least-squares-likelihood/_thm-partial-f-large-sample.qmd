@@ -3,13 +3,17 @@
 ::: {#thm-partial-f-large-sample}
 #### The distribution of $\df$ times the partial F-statistic converges to a chi-square distribution
 
-Let the [errors](#def-noise) $\noise$ of the [larger model](#def-nested-regression-models) be [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal) <!-- check-forward-crossrefs: allow: the definition of noise needs the model validation page, and every regression page here uses the word -->
+Let two [nested linear regression models](#def-nested-regression-models) describe the same $\nobs$ [observations](#def-observation).
+Let the [larger model](#def-nested-regression-models) have $\ninputvars$ [coefficients](@lads:def-lincom-coefficient) besides the [intercept term](@mds:def-intercept-term),
+and let the smaller one have $\df$ fewer,
+where $\df$ is a [positive integer](@mcs:def-positive-integer).
+Let the [errors](#def-noise) $\noise_1, \ldots, \noise_{\nobs}$ of the larger model be [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal) <!-- check-forward-crossrefs: allow: the definition of noise needs the model validation page, and every regression page here uses the word -->
 with [mean](@pds:def-expectation) $0$ and a common [variance](@pds:def-variance) $\varpar$,
 and let the [null hypothesis](#def-null-hypothesis) that the smaller model is correct hold.
 Let $\Chisqvar_1$ have the [chi-square distribution](#def-chi-square-dist) $\dchisq_{\df}$,
-and hold $\df$ and $\ninputvars$ fixed.
+and hold $\df$ and $\ninputvars$ fixed as $\nobs$ grows.
 Then for every positive number $\chisqvar$,
-the [partial F-statistic](#def-partial-f-test) $F$ satisfies
+the [partial F-statistic](#def-partial-f-test) $F$ of the two models satisfies
 
 $$\lim_{\nobs \to \infty} \Prf{\df \cd F \le \chisqvar} = \Prf{\Chisqvar_1 \le \chisqvar}$$ {#eq-partial-f-large-sample}
 :::
@@ -50,9 +54,30 @@ For every number $\delta > 0$,
 $$\lim_{\nobs \to \infty} \Prf{\abs{R - 1} > \delta} = 0$$ {#eq-partial-f-large-sample-lln}
 
 Fix a number $\delta$ between $0$ and $1$.
-When $R$ lies between $1 - \delta$ and $1 + \delta$,
-the product $\chisqvar R$ lies between $\chisqvar (1 - \delta)$ and $\chisqvar (1 + \delta)$.
-So @eq-partial-f-large-sample-ratio gives
+If $\abs{R - 1} > \delta$ does not hold,
+then the product $\chisqvar R$ lies between $\chisqvar (1 - \delta)$ and $\chisqvar (1 + \delta)$,
+because $\chisqvar$ is positive.
+Two facts about [events](@pds:def-event) follow:
+
+- If $\Chisqvar_1 \le \chisqvar (1 - \delta)$,
+  then $\Chisqvar_1 \le \chisqvar R$ or $\abs{R - 1} > \delta$.
+- If $\Chisqvar_1 \le \chisqvar R$,
+  then $\Chisqvar_1 \le \chisqvar (1 + \delta)$ or $\abs{R - 1} > \delta$.
+
+The probability that at least one of two events happens is at most the sum of their probabilities:
+
+$$
+\begin{aligned}
+&\Prf{\Chisqvar_1 \le \chisqvar (1 - \delta)}\\
+&\quad\le \Prf{\Chisqvar_1 \le \chisqvar R} + \Prf{\abs{R - 1} > \delta}\\
+&\Prf{\Chisqvar_1 \le \chisqvar R}\\
+&\quad\le \Prf{\Chisqvar_1 \le \chisqvar (1 + \delta)} + \Prf{\abs{R - 1} > \delta}
+\end{aligned}
+$$ {#eq-partial-f-large-sample-events}
+
+By @eq-partial-f-large-sample-ratio, $\Prf{\Chisqvar_1 \le \chisqvar R}$ is $\Prf{\df \cd F \le \chisqvar}$.
+Put that into both lines of @eq-partial-f-large-sample-events,
+and subtract $\Prf{\abs{R - 1} > \delta}$ from both sides of the first line:
 
 $$
 \begin{aligned}

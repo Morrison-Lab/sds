@@ -8,7 +8,7 @@
 #| fig-alt: >-
 #|   Four curves that rise from 0 and bend down, one per sample size, beside a
 #|   dashed straight line of slope 2. Each curve starts above the line, meets
-#|   it near a partial F-statistic of 5, and ends below it. The curve for 10
+#|   it at a partial F-statistic between 4 and 5, and ends below it. The curve for 10
 #|   observations bends the most, and the curve for 200 observations nearly
 #|   lies on the line.
 #| fig-height: 4
