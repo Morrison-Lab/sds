@@ -18,7 +18,10 @@ pumps |>
     observed_rate = "Failures per thousand hours (log scale)"
   ) |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = observed_rate, y = pump) +
+  ggplot2::aes(
+    x = observed_rate,
+    y = pump
+  ) +
   ggplot2::geom_point(size = 2) +
   ggplot2::scale_x_log10()
 ```

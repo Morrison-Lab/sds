@@ -34,7 +34,10 @@ conditional_densities <- laplace_fits |>
 # the exact weights: each marginal likelihood integrated numerically
 exact_weights <- conditional_densities |>
   dplyr::distinct(pump, mean, sd, marginal) |>
-  dplyr::summarise(likelihood = prod(marginal), .by = c("mean", "sd")) |>
+  dplyr::summarise(
+    likelihood = prod(marginal),
+    .by = c("mean", "sd")
+  ) |>
   dplyr::mutate(
     prior = stats::dnorm(mean, 0, 2) * stats::dexp(sd, 1),
     unscaled = likelihood * prior,
@@ -46,11 +49,13 @@ pump_densities <- conditional_densities |>
   dplyr::filter(pump %in% c(7, 10)) |>
   dplyr::left_join(
     grid_weights,
-    by = grid_keys, relationship = "many-to-one"
+    by = grid_keys,
+    relationship = "many-to-one"
   ) |>
   dplyr::left_join(
     exact_weights,
-    by = grid_keys, relationship = "many-to-one"
+    by = grid_keys,
+    relationship = "many-to-one"
   ) |>
   dplyr::summarise(
     Exact = sum(exact_weight * joint / marginal),

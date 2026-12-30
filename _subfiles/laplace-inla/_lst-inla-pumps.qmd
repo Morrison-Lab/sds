@@ -6,7 +6,10 @@
 #| code-summary: "Code: INLA by hand"
 mean_grid <- seq(-5, 3, length.out = 41)
 sd_grid <- seq(0.1, 5, length.out = 50)
-hyperparameters <- tidyr::expand_grid(mean = mean_grid, sd = sd_grid)
+hyperparameters <- tidyr::expand_grid(
+  mean = mean_grid,
+  sd = sd_grid
+)
 
 laplace_fits <- hyperparameters |>
   tidyr::expand_grid(pumps) |>

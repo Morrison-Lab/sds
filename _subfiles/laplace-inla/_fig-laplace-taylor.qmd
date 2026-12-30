@@ -44,7 +44,10 @@ quadratic_curves |>
     color = curve,
     linetype = curve
   ) +
-  ggplot2::geom_vline(xintercept = map_estimate, linetype = "dotted") +
+  ggplot2::geom_vline(
+    xintercept = map_estimate,
+    linetype = "dotted"
+  ) +
   ggplot2::geom_line() +
   ggplot2::scale_color_manual(values = curve_colors) +
   ggplot2::theme(legend.position = "bottom")
