@@ -6,7 +6,7 @@ a larger [likelihood ratio statistic](#def-lrt-stat)
 for a fixed number of [observations](#def-observation) and fixed numbers of [coefficients](@lads:def-lincom-coefficient) in the two models.
 What separates the [partial F-test](#def-partial-f-test) from the [likelihood ratio test](#def-lrt-stat)
 is the [distribution](@pds:def-distribution) that turns each [statistic](#def-statistic) into a [p-value](#def-p-value).
-The partial F-test uses the [exact null distribution](#thm-partial-f-null) for [Gaussian](@pds:def-normal) [errors](#def-noise),
+The partial F-test uses the [exact null distribution](#thm-partial-f-null) for [Gaussian](@pds:def-normal) [errors](#def-noise), <!-- check-forward-crossrefs: allow: the definition of noise needs the model validation page, and every regression page here uses the word -->
 whatever the [sample](#def-sample) size.
 The likelihood ratio test uses the $\dchisq_{\df}$ distribution of [Wilks's theorem](#thm-wilks),
 which @thm-partial-f-large-sample shows is also the large-sample distribution of $\df$ times the partial F-statistic.

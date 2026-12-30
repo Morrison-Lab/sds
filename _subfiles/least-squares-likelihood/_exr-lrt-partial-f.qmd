@@ -3,7 +3,7 @@
 ::: {#exr-lrt-partial-f}
 #### Likelihood ratio statistic from a partial F-statistic
 
-Two [nested linear regression models](#def-nested-regression-models) have [Gaussian](@pds:def-normal) [errors](#def-noise),
+Two [nested linear regression models](#def-nested-regression-models) have [Gaussian](@pds:def-normal) [errors](#def-noise), <!-- check-forward-crossrefs: allow: the definition of noise needs the model validation page, and every regression page here uses the word -->
 and both use the same $\nobs = 20$ [observations](#def-observation).
 The larger one has $\ninputvars = 3$ [coefficients](@lads:def-lincom-coefficient) besides the [intercept term](@mds:def-intercept-term),
 and the smaller one has $\df = 2$ fewer.

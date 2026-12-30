@@ -3,7 +3,7 @@
 ::: {#thm-partial-f-large-sample}
 #### The distribution of $\df$ times the partial F-statistic converges to a chi-square distribution
 
-Let the [errors](#def-noise) $\noise$ of the [larger model](#def-nested-regression-models) be [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal)
+Let the [errors](#def-noise) $\noise$ of the [larger model](#def-nested-regression-models) be [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal) <!-- check-forward-crossrefs: allow: the definition of noise needs the model validation page, and every regression page here uses the word -->
 with [mean](@pds:def-expectation) $0$ and a common [variance](@pds:def-variance) $\varpar$,
 and let the [null hypothesis](#def-null-hypothesis) that the smaller model is correct hold.
 Let $\Chisqvar_1$ have the [chi-square distribution](#def-chi-square-dist) $\dchisq_{\df}$,
