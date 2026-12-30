@@ -15,7 +15,8 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/lint-changed-lines.yml@v3
     with:
       file-pattern: '[.]([Rr]|[Rr]md|[Qq]md)$'
-      lms-ref: 67ab11a4dcfbd93684353d0a2e10c26a9d41e77f
+      # lms-v0.5.0
+      lms-ref: c28f96f46f4ee368ca20dd4c219ec3f24e76303e
       # rjags 5-5 (CRAN, 2026-11-21) needs JAGS 5, but Ubuntu's jags package
       # is 4.3.2, so pin the last 4.x release until it is not.
       extra-packages: rjags@4-18
