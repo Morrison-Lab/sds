@@ -1,0 +1,40 @@
+<!-- check-literal-math-letters: ignore-file: d is a step, s a step length, and h the function of s -->
+::: {#thm-fisher-scoring-uphill}
+#### A short enough step in the Fisher scoring direction increases the log-likelihood
+
+Let the [log-likelihood](#def-loglik) $\llikf{\vparam}$ of a parameter [vector](@lads:def-column-vector) $\vparam$ have [continuous](@vcods:def-continuous-on) first [partial derivatives](@vcods:def-partial-derivative).
+Suppose the [score](#def-score) $\scoref{\esttmp{\vparam}}$ is not $\vzero$
+and the [expected information](#def-einf) $\einff{\esttmp{\vparam}}$ [is positive definite](@lads:def-positive-definite).
+Let $\vecf{d}$ be the step that [Fisher scoring](#def-fisher-scoring) takes:
+
+$$\vecf{d} = \inv{\einff{\esttmp{\vparam}}} \scoref{\esttmp{\vparam}}$$ {#eq-fisher-scoring-direction}
+
+Then there is a positive number $s_0$ such that, for every $s \in (0, s_0)$,
+
+$$\llikf{\esttmp{\vparam} + s \vecf{d}} > \llikf{\esttmp{\vparam}}$$ {#eq-fisher-scoring-uphill}
+:::
+
+::: proof
+The score is $\einff{\esttmp{\vparam}} \vecf{d}$ by @eq-fisher-scoring-direction.
+The score is not $\vzero$,
+so $\vecf{d}$ is not $\vzero$ either.
+Let $h(s) = \llikf{\esttmp{\vparam} + s \vecf{d}}$.
+Its [derivative](@mds:def-derivative) at $0$ is
+
+$$
+\begin{aligned}
+&h'(0)\\
+&\quad= \ccprod{\vecf{d}}{\scoref{\esttmp{\vparam}}}
+&& \text{(chain rule)}\\
+&\quad= \qform{\einff{\esttmp{\vparam}}}{\vecf{d}}
+&& \text{(insert)}\\
+&\quad> 0
+&& \text{($\vecf{d} \ne \vzero$)}
+\end{aligned}
+$$ {#eq-fisher-scoring-slope}
+
+The derivative $h'(0)$ is the [limit](@mds:def-limit) of $(h(s) - h(0)) / s$ as $s$ approaches $0$,
+so there is a positive $s_0$ for which that [ratio](@mds:def-ratio) is positive for every $s \in (0, s_0)$.
+So $h(s)$ exceeds $h(0)$ for those $s$,
+as @eq-fisher-scoring-uphill says.
+:::

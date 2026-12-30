@@ -1,0 +1,55 @@
+::: {#fig-darwin-uphill}
+
+```{r}
+#| label: darwin-uphill-curve
+#| code-fold: true
+#| fig-alt: >-
+#|   The log-likelihood of the center of a Cauchy model for Darwin's 15 height
+#|   differences, a curve with one peak near 25. From the starting value of
+#|   -10, on the left slope, the Newton-Raphson step lands near -70, lower on
+#|   the curve, and the Fisher scoring step lands near 8, higher on it.
+#| fig-height: 4
+theta_grid <- seq(-90, 90, by = 0.5)
+step_ends <- dplyr::tribble(
+  ~point, ~theta,
+  "Start", theta_start,
+  "Newton-Raphson", nr_darwin,
+  "Fisher scoring", fs_darwin
+)
+theta_values <- union(theta_grid, step_ends$theta)
+cauchy_curve <- tidyr::expand_grid(
+  theta = theta_values,
+  difference = darwin_differences
+) |>
+  dplyr::summarise(
+    log_likelihood = sum(
+      dcauchy(difference, theta, cauchy_scale, log = TRUE)
+    ),
+    .by = theta
+  ) |>
+  labelled::set_variable_labels(
+    theta = "Center of the Cauchy model (eighths of an inch)",
+    log_likelihood = "Log-likelihood"
+  )
+step_points <- step_ends |>
+  dplyr::left_join(
+    cauchy_curve,
+    by = "theta", relationship = "one-to-one"
+  )
+
+cauchy_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = theta, y = log_likelihood) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(
+    data = step_points,
+    ggplot2::aes(color = point, shape = point),
+    size = 4
+  ) +
+  ggplot2::labs(color = NULL, shape = NULL)
+```
+
+One step of each method from $\esttmp{\param} = -10$ on the [log-likelihood](#def-loglik) of the Cauchy model for Darwin's height differences.
+[Newton-Raphson](#def-newton-raphson) moves down the curve and [Fisher scoring](#def-fisher-scoring) moves up.
+
+:::

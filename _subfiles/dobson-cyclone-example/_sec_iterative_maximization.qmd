@@ -7,6 +7,8 @@ we can search for its solution numerically [@dobson4e, Chapter 4].
 
 The second line of the update uses $\oinf = -\hess$
 ([observed information](intro-MLEs.qmd#def-oinf)).
+The algorithm is [Newton's method](@vcods:def-newton-method) from the [vector calculus](https://morrison-lab.github.io/vcods/) notes,
+applied to the negative of the [log-likelihood](#def-loglik).
 
 {{< slidebreak >}}
 
