@@ -68,8 +68,8 @@ format:
   covers [quantile](@pds:def-quantile-function) regression.
   It also shows how conformal prediction <!-- check-term-links: allow: "conformal prediction" names a method that builds intervals, not a single predicted value -->
   adjusts [prediction intervals](#def-prediction-interval) built from two quantile regressions,
-  so that a [new observation](#def-new-observation) falls inside with at least the chosen [probability](@pds:def-probability)
-  when the observed [data](#def-data-set) and the new observation are [exchangeable](#def-exchangeable).
+  so that a [new observation](@pds:def-new-observation) falls inside with at least the chosen [probability](@pds:def-probability)
+  when the observed [data](#def-data-set) and the new observation are [exchangeable](#def-exchangeable). <!-- check-forward-crossrefs: allow: "data set" is defined on the later model-validation page and "exchangeable" on the later permutation-tests page; this note is further reading, so the links lead ahead -->
 
 # References {.unnumbered}
 
