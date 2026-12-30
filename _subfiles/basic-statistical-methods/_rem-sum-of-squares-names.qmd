@@ -13,7 +13,7 @@ Books and software use several names for the three [sums](@mds:def-summation) of
 |---|---|---|
 | [TSS](#def-tss) | $\TSS = \sumin \sqf{\outvar_\iobs - \outbar}$ | SST |
 | [ESS](#def-explained-sum-of-squares) | $\ESS = \sumin \sqf{\fitted_\iobs - \outbar}$ | SSR, [sum](@mds:def-summation) of [squares](@mds:def-square) due to regression |
-| [RSS](#def-rss) | $\RSS = \sumin \sqf{\outvar_\iobs - \fitted_\iobs}$ | SSR, sum of [squared](@mds:def-square) residuals; SSE, sum of squared errors |
+| [RSS](#def-rss) | $\RSS = \sumin \sqf{\outvar_\iobs - \fitted_\iobs}$ | SSR, sum of [squared](@mds:def-square) [residuals](@lds:def-residual); SSE, sum of [squared errors](@pds:def-squared-error-loss) | <!-- check-forward-crossrefs: allow: lds holds the definition of a residual, and every regression page here uses it -->
 
 Names of the three sums of squares, in these notes and in other sources
 
