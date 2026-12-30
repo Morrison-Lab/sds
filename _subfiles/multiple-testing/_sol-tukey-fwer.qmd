@@ -27,7 +27,8 @@ $$ {#eq-tukey-bound}
 Dividing the first and last [expressions](@mcs:def-expression) by $\sqrt{\text{MS}_\text{within} / r}$,
 which is positive with [probability](@pds:def-probability) one,
 gives $\text{Q} \ge \text{q}_{1 - \siglevel}(k, n - k)$.
-So a [false positive](#def-rejection-counts) happens only when $\text{Q}$ is at least that large.
+So a [false positive](#def-rejection-counts) happens
+only when $\text{Q}$ is at least that large.
 @lem-tukey-q gives the probability of that:
 
 $$

@@ -5,7 +5,7 @@
 
 @thm-scheffe-fwer covers every [contrast](#def-contrast) at once,
 so it also covers one chosen after looking at the [data](#def-data-set).
-Its margin is larger in return.
+In return, the margin of [Scheffé's method](#def-scheffe) is larger.
 For the difference between two of the five managers of @exm-tukey,
 the [coefficients](@lads:def-lincom-coefficient) are $1$ and $-1$,
 so the [sum](@mds:def-summation) in @eq-scheffe-rule is $2/50$:

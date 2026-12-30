@@ -7,7 +7,9 @@ Let there be $k$ groups with $r$ [observations](#def-observation) each.
 Let both $k$ and $r$ be at least two.
 Let all the observations be [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal),
 with [mean](@pds:def-expectation) $\mean_j$ in group $j$ and the same [variance](@pds:def-variance) $\varpar$ in every group.
-Let $n = kr$ be the number of observations, let $\sdpar = \sqrt{\varpar}$, and define
+Let $n = kr$ be the number of observations,
+and let $\sdpar = \sqrt{\varpar}$.
+Define
 
 $$
 \begin{aligned}

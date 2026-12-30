@@ -67,7 +67,8 @@ The first and last [expressions](@mcs:def-expression) in @eq-scheffe-bound share
 which are positive with [probability](@pds:def-probability) one.
 Dividing by them gives $F_0 \ge \text{f}_{1 - \siglevel}$.
 $F_0$ does not depend on the $c_j$.
-So a [false positive](#def-rejection-counts) for any [contrast](#def-contrast) at all happens only when $F_0$ is at least that large.
+So a [false positive](#def-rejection-counts) for any [contrast](#def-contrast) at all happens
+only when $F_0$ is at least that large.
 @lem-scheffe-f makes $\text{f}_{1 - \siglevel}$ the $1 - \siglevel$ [quantile](@pds:def-quantile-function) of $F_0$.
 $F_0$ is a [continuous random variable](@pds:def-continuous-rv),
 so
