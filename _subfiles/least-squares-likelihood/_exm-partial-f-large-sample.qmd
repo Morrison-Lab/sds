@@ -1,0 +1,18 @@
+::: {#exm-partial-f-large-sample}
+#### Three p-values for age and exercise in HERS
+<!-- no-figure: the example compares three nearly equal numbers -->
+
+The [nested models for fasting glucose](#exm-hers-nested-models) have `r n_nested` [observations](#def-observation),
+so the [F-distribution of the partial F-statistic](#thm-partial-f-null) and the [chi-square distribution](#def-chi-square-dist) of @thm-partial-f-large-sample
+give nearly the same [p-value](#def-p-value),
+and so does the [likelihood ratio test](#def-lrt-stat) of @exm-nested-lrt:
+
+```{r}
+#| label: hers-three-p-values
+#| code-fold: show
+df_times_f <- df_nested * f_nested
+exact_p <- pf(f_nested, df_nested, residual_df, lower.tail = FALSE)
+chisq_p <- pchisq(df_times_f, df_nested, lower.tail = FALSE)
+c(exact_f = exact_p, chisq_f = chisq_p, likelihood_ratio = lr_p_value)
+```
+:::

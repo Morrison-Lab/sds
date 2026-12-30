@@ -1,0 +1,48 @@
+<!-- check-literal-math-letters: ignore-file: F is the name the partial F-test definition gives the statistic -->
+
+::: {#fig-lrt-partial-f-limit}
+
+```{r}
+#| label: lrt-partial-f-limit
+#| code-fold: true
+#| fig-alt: >-
+#|   Four curves that rise from 0 and bend down, one per sample size, beside a
+#|   dashed straight line of slope 2. Each curve starts above the line, meets
+#|   it at a partial F-statistic between 4 and 5, and ends below it. The curve
+#|   for 10 observations bends the most, and the curve for 200 observations
+#|   nearly lies on the line.
+#| fig-height: 4
+sample_sizes <- c(10, 20, 50, 200)
+f_grid <- seq(0, 10, by = 0.05)
+statistic_curves <- tidyr::expand_grid(
+  n_obs = sample_sizes,
+  partial_f = f_grid
+) |>
+  dplyr::mutate(
+    lr_statistic = n_obs * log(1 + 2 * partial_f / (n_obs - 4)),
+    sample_size = factor(n_obs)
+  ) |>
+  labelled::set_variable_labels(
+    partial_f = "Partial F-statistic",
+    lr_statistic = "Likelihood ratio statistic",
+    sample_size = "Observations"
+  )
+
+statistic_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = partial_f,
+    y = lr_statistic,
+    color = sample_size
+  ) +
+  ggplot2::geom_line(linewidth = 0.8) +
+  ggplot2::geom_abline(slope = 2, intercept = 0, linetype = "dashed") +
+  ggplot2::scale_color_viridis_d(end = 0.85)
+```
+
+The [likelihood ratio statistic](#def-lrt-stat) of two [nested](#def-nested-regression-models) [Gaussian](@pds:def-normal) regressions
+as a [function](@mcs:def-function) of their [partial F-statistic](#def-partial-f-test),
+for $\ninputvars = 3$ and $\df = 2$.
+The dashed line is $\df \cd F$, the [limit](@mds:def-sequence-limit) in @cor-lrt-partial-f-limit.
+
+:::

@@ -1,0 +1,44 @@
+<!-- check-literal-math-letters: ignore-file: F is the name the partial F-test definition gives the statistic -->
+
+::: {#exr-lrt-partial-f}
+#### Likelihood ratio statistic from a partial F-statistic
+
+Two [nested linear regression models](#def-nested-regression-models) have [Gaussian](@pds:def-normal) [errors](#def-noise), <!-- check-forward-crossrefs: allow: the definition of noise needs the model validation page, and every regression page here uses the word -->
+and both use the same $\nobs = 20$ [observations](#def-observation).
+The larger one has $\ninputvars = 3$ [coefficients](@lads:def-lincom-coefficient) besides the [intercept term](@mds:def-intercept-term),
+and the smaller one has $\df = 2$ fewer.
+Let $\RSS_0$ and $\RSS_1$ be the [residual sums of squares](#def-rss) of the smaller and the larger fit.
+
+Express the [likelihood ratio statistic](#def-lrt-stat) $\lrstat$ as a [function](@mcs:def-function) of the [partial F-statistic](#def-partial-f-test) $F$.
+:::
+
+{{< slidebreak >}}
+
+::: {#sol-lrt-partial-f}
+Here $\nobs - \ninputvars - 1$ is $20 - 3 - 1$, or 16.
+Solve [the formula for $F$](#def-partial-f-test) for the relative drop in the [residual sum of squares](#def-rss):
+
+$$
+\begin{aligned}
+F
+&= \frac{(\RSS_0 - \RSS_1) / 2}{\RSS_1 / 16}
+&& \text{(define)}\\
+&= \frac{\RSS_0 - \RSS_1}{2} \cd \frac{16}{\RSS_1}
+&& \text{(invert)}\\
+&= \frac{16}{2} \cd \frac{\RSS_0 - \RSS_1}{\RSS_1}
+&& \text{(order)}\\
+&= 8 \cd \frac{\RSS_0 - \RSS_1}{\RSS_1}
+&& \text{(divide)}\\
+\frac{F}{8}
+&= \frac{\RSS_0 - \RSS_1}{\RSS_1}
+&& \text{(divide)}
+\end{aligned}
+$$ {#eq-lrt-partial-f-exercise-drop}
+
+@eq-nested-lrt gives $\lrstat$ as $20 \logf{1 + d}$ for a relative drop $d$,
+and @eq-lrt-partial-f-exercise-drop says that $d$ is $F / 8$:
+
+$$
+\lrstat = 20 \logf{1 + \frac{F}{8}}
+$$ {#eq-lrt-partial-f-exercise}
+:::
