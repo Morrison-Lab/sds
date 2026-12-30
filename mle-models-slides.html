@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 13:19:44 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 13:54:40 (PST)</p>
 </section><section id="sec-bernoulli-mle" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Maximum likelihood for a Bernoulli model without covariates</h2>
 </section><section class="slide level2"><style>
@@ -1117,7 +1117,7 @@ Figure&nbsp;1: <a href="intro-MLEs.html#def-loglik">Log-likelihood</a> of the <c
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="mle-models_files/figure-html/birthwt-loglik-curve-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Log-likelihood of the birthwt data against the probability of a low birth weight.  The dashed line marks the sample mean."><img data-src="mle-models_files/figure-html/birthwt-loglik-curve-1.png" alt="A curve of the log-likelihood against the probability of low weight. It climbs to a single peak and falls on the other side. A dashed vertical line at the sample proportion goes through the peak." width="672"></a></p>
+<figure><p><a href="mle-models_files/figure-revealjs/birthwt-loglik-curve-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Log-likelihood of the birthwt data against the probability of a low birth weight.  The dashed line marks the sample mean."><img data-src="mle-models_files/figure-revealjs/birthwt-loglik-curve-1.png" alt="A curve of the log-likelihood against the probability of low weight. It climbs to a single peak and falls on the other side. A dashed vertical line at the sample proportion goes through the peak." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1618,92 +1618,107 @@ y &amp;= n\pi
 <p>Since <span class="math inline">\(y \geq 0\)</span>, <span class="math inline">\(n - y \geq 0\)</span>, and <span class="math inline">\(y\)</span> and <span class="math inline">\(n - y\)</span> are not both zero, <span class="math inline">\(\ell''(\pi; y) &lt; 0\)</span> for every <span class="math inline">\(\pi\in (0,1)\)</span>. So <span class="math inline">\(\ell\)</span> is strictly concave, and its critical point <span class="math inline">\(\hat{\pi}_{ML} = y/n\)</span> is its global maximum.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-gauss-iid-lik" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 19 (Gaussian log-likelihood (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, Chapter 5))</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{N}(\mu, \sigma^2)\)</span>.</p>
-<p><strong>(a)</strong> Write the likelihood <span class="math inline">\(\mathcal{L}(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> for the observed data <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_n)\)</span>.</p>
-<p><strong>(b)</strong> Write the log-likelihood <span class="math inline">\(\ell(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> in simplified form, as the sum of a term that depends on the data only through <span class="math inline">\(n\)</span> and a term that depends on the data only through <span class="math inline">\(\sum_{i=1}^n(x_i- \mu)^2\)</span>.</p>
-<p><strong>(c)</strong> Derive the MLE <span class="math inline">\(\hat{\mu}_{ML}\)</span> and <span class="math inline">\(\hat{\sigma}^2_{ML}\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 19 (Gaussian likelihood (adapted from <span class="citation" data-cites="kleinbaum2014applied">Kleinbaum et al. <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>, Chapter 21))</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{N}(\mu, \sigma^2)\)</span>.</p>
+<p>State the <a href="intro-MLEs.html#def-lik">likelihood</a> <span class="math inline">\(\mathcal{L}(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> for the observed data <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_n)\)</span>.</p>
 </div>
-<div id="sol-prac-gauss-iid-lik" class="proof solution">
-<p><span class="proof-title"><em>Solution 19</em>. </span><strong>(a)</strong></p>
-<p><span id="eqn-904806de" class="equation-anchor-auto"><span class="math display">\[
+</section><section class="slide level2"><div id="sol-prac-gauss-iid-lik" class="proof solution">
+<p><span class="proof-title"><em>Solution 19</em>. </span></p>
+<!-- restated-ok: practice exercise on the page's worked results; @thm-max-gaussian-loglik states the general result -->
+<p>The <a href="intro-MLEs.html#def-lik">likelihood</a> is:</p>
+<p><span id="eq-prac-gauss-iid-lik"><span class="math display">\[
 \begin{aligned}
 \mathcal{L}(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 &amp;= \prod_{i=1}^n(2\pi\sigma^2)^{-1/2}
   {\operatorname{exp}\mathopen{}\left\{-\frac{(x_i- \mu)^2}{2\sigma^2}\right\}\mathclose{}}
-&amp;&amp; \text{(likelihood of an $\operatorname{iid}$ sample)}
+\\ &amp;\quad \text{(likelihood of an $\operatorname{iid}$ sample)}
 \\
 &amp;= \mathopen{}\left(\prod_{i=1}^n(2\pi\sigma^2)^{-1/2}\right)\mathclose{}
   \mathopen{}\left(\prod_{i=1}^n{\operatorname{exp}\mathopen{}\left\{-\frac{(x_i- \mu)^2}{2\sigma^2}\right\}\mathclose{}}\right)\mathclose{}
-&amp;&amp; \text{(regroup the factors of the product)}
+\\ &amp;\quad \text{(regroup the factors of the product)}
 \\
 &amp;= (2\pi\sigma^2)^{-n/2}
   \prod_{i=1}^n{\operatorname{exp}\mathopen{}\left\{-\frac{(x_i- \mu)^2}{2\sigma^2}\right\}\mathclose{}}
-&amp;&amp; \text{(product of $n$ copies of a power)}
+\\ &amp;\quad \text{(product of $n$ copies of a power)}
 \\
 &amp;= (2\pi\sigma^2)^{-n/2}
   {\operatorname{exp}\mathopen{}\left\{\sum_{i=1}^n-\frac{(x_i- \mu)^2}{2\sigma^2}\right\}\mathclose{}}
-&amp;&amp; \text{(product of exponentials)}
+\\ &amp;\quad \text{(product of exponentials)}
 \\
 &amp;= (2\pi\sigma^2)^{-n/2}
   {\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2\right\}\mathclose{}}
-&amp;&amp; \text{(factor the constant out of the sum)}
+\\ &amp;\quad \text{(factor the constant out of the sum)}
 \end{aligned}
-\]</span></span></p>
-<p><strong>(b)</strong></p>
-<p><span id="eqn-05219b52" class="equation-anchor-auto"><span class="math display">\[
+\tag{4}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exr-prac-gauss-iid-loglik" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 20 (Gaussian log-likelihood)</strong></span> <a href="#/exr-prac-gauss-iid-lik" class="quarto-xref">Exercise&nbsp;19</a> describes the <a href="exploratory-descriptive.html#def-sample">sample</a>.</p>
+<p>Express the <a href="intro-MLEs.html#def-loglik">log-likelihood</a> <span class="math inline">\(\ell(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> in simplified form, as the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of a term that depends on the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed values</a> only through <span class="math inline">\(n\)</span> and a term that depends on the observed values only through <span class="math inline">\(\sum_{i=1}^n(x_i- \mu)^2\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-prac-gauss-iid-loglik" class="proof solution">
+<p><span class="proof-title"><em>Solution 20</em>. </span></p>
+<!-- restated-ok: practice exercise on the page's worked results; @thm-max-gaussian-loglik states the general result -->
+<p>The <a href="intro-MLEs.html#def-loglik">log-likelihood</a> is:</p>
+<p><span id="eq-prac-gauss-iid-loglik"><span class="math display">\[
 \begin{aligned}
 \ell(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 &amp;= {\operatorname{log}\mathopen{}\left\{\mathcal{L}(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}
-&amp;&amp; \text{(definition of the log-likelihood)}
+\\ &amp;\quad \text{(definition of the log-likelihood)}
 \\
 &amp;= {\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-n/2}
   {\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2\right\}\mathclose{}}\right\}\mathclose{}}
-&amp;&amp; \text{(likelihood from (a))}
+\\ &amp;\quad \text{(}\href{#eq-prac-gauss-iid-lik}{\text{Equation~4}}\text{)}
 \\
 &amp;= {\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-n/2}\right\}\mathclose{}}
   + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2\right\}\mathclose{}}\right\}\mathclose{}}
-&amp;&amp; \text{(log of a product)}
+\\ &amp;\quad \text{(log of a product)}
 \\
 &amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
   + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2\right\}\mathclose{}}\right\}\mathclose{}}
-&amp;&amp; \text{(log of a power)}
+\\ &amp;\quad \text{(log of a power)}
 \\
 &amp;= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
    - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2
-&amp;&amp; \text{($\operatorname{log}$ undoes $\operatorname{exp}$)}
+\\ &amp;\quad \text{($\operatorname{log}$ undoes $\operatorname{exp}$)}
 \end{aligned}
-\]</span></span></p>
-<p><strong>(c)</strong></p>
-<p><strong>Deriving <span class="math inline">\(\hat{\mu}_{ML}\)</span>:</strong></p>
-<p><span id="eqn-cf801c0f" class="equation-anchor-auto"><span class="math display">\[
+\tag{5}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exr-prac-gauss-iid-mean" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 21 (Maximum likelihood estimate of a Gaussian mean)</strong></span> <a href="#/exr-prac-gauss-iid-lik" class="quarto-xref">Exercise&nbsp;19</a> describes the <a href="exploratory-descriptive.html#def-sample">sample</a>.</p>
+<p>Derive the <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> <span class="math inline">\(\hat{\mu}_{ML}\)</span> of <span class="math inline">\(\mu\)</span> from the <a href="intro-MLEs.html#def-loglik">log-likelihood</a> in <a href="#/eq-prac-gauss-iid-loglik" class="quarto-xref">Equation&nbsp;5</a>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-prac-gauss-iid-mean" class="proof solution">
+<p><span class="proof-title"><em>Solution 21</em>. </span></p>
+<!-- restated-ok: practice exercise on the page's worked results; @thm-max-gaussian-loglik states the general result -->
+<p>The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the <a href="intro-MLEs.html#def-loglik">log-likelihood</a> with respect to <span class="math inline">\(\mu\)</span> is:</p>
+<p><span id="eq-prac-gauss-mean-outer"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial \mu}\ell
 &amp;= \frac{\partial}{\partial \mu}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
    - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-&amp;&amp; \text{(log-likelihood from (b))}
+\\ &amp;\quad \text{(}\href{#eq-prac-gauss-iid-loglik}{\text{Equation~5}}\text{)}
 \\
 &amp;= \frac{\partial}{\partial \mu}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right]\mathclose{}
    + \frac{\partial}{\partial \mu}\mathopen{}\left[-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-&amp;&amp; \text{(linearity of differentiation)}
+\\ &amp;\quad \text{(linearity of differentiation)}
 \\
 &amp;= 0 + \frac{\partial}{\partial \mu}\mathopen{}\left[-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-&amp;&amp; \text{(derivative of a constant)}
+\\ &amp;\quad \text{(derivative of a constant)}
 \\
 &amp;= \frac{\partial}{\partial \mu}\mathopen{}\left[-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-&amp;&amp; \text{(drop the zero term)}
+\\ &amp;\quad \text{(drop the zero term)}
 \\
 &amp;= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \mu}\sum_{i=1}^n(x_i- \mu)^2
-&amp;&amp; \text{(constant multiple rule)}
+\\ &amp;\quad \text{(constant multiple rule)}
 \\
 &amp;= -\frac{1}{2\sigma^2}\sum_{i=1}^n\frac{\partial}{\partial \mu}(x_i- \mu)^2
-&amp;&amp; \text{(derivative of a sum is the sum of derivatives)}
+\\ &amp;\quad \text{(derivative of a sum is the sum of derivatives)}
 \\
 &amp;= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(x_i- \mu)\frac{\partial}{\partial \mu}(x_i- \mu)
-&amp;&amp; \text{(chain rule, outer function $u^2$)}
+\\ &amp;\quad \text{(chain rule, outer function $u^2$)}
 \end{aligned}
-\]</span></span></p>
+\tag{6}\]</span></span></p>
 <p>The inner derivative is:</p>
-<p><span id="eqn-d2cee0f3" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-prac-gauss-mean-inner"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial \mu}(x_i- \mu)
 &amp;= \frac{\partial}{\partial \mu} x_i- \frac{\partial}{\partial \mu} \mu
@@ -1718,9 +1733,9 @@ y &amp;= n\pi
 &amp;= -1
 &amp;&amp; \text{(subtract)}
 \end{aligned}
-\]</span></span></p>
+\tag{7}\]</span></span></p>
 <p>Substituting the inner derivative back in:</p>
-<p><span id="eqn-e6db0d5e" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-prac-gauss-mean-score"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial \mu}\ell
 &amp;= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(x_i- \mu) \cdot (-1)
@@ -1741,80 +1756,112 @@ y &amp;= n\pi
 &amp;= \frac{1}{\sigma^2}\mathopen{}\left(\sum_{i=1}^nx_i- n\mu\right)\mathclose{}
 &amp;&amp; \text{(sum of $n$ copies of $\mu$)}
 \end{aligned}
-\]</span></span></p>
-<p>Setting this to zero: <span class="math inline">\(\hat{\mu}_{ML} = {\bar{x}}\stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nx_i\)</span>.</p>
-<p><strong>Deriving <span class="math inline">\(\hat{\sigma}^2_{ML}\)</span>:</strong></p>
-<p><span id="eqn-ff3013f8" class="equation-anchor-auto"><span class="math display">\[
+\tag{8}\]</span></span></p>
+<p>Setting this derivative to zero:</p>
+<p><span id="eq-prac-gauss-mean-mle"><span class="math display">\[
+\begin{aligned}
+0
+&amp;= \frac{1}{\sigma^2}\mathopen{}\left(\sum_{i=1}^nx_i- n\hat{\mu}_{ML}\right)\mathclose{}
+&amp;&amp; \text{(set the derivative to zero)}
+\\
+0
+&amp;= \sum_{i=1}^nx_i- n\hat{\mu}_{ML}
+&amp;&amp; \text{(multiply both sides by $\sigma^2$)}
+\\
+n\hat{\mu}_{ML}
+&amp;= \sum_{i=1}^nx_i
+&amp;&amp; \text{(add $n\hat{\mu}_{ML}$ to both sides)}
+\\
+\hat{\mu}_{ML}
+&amp;= \frac{1}{n}\sum_{i=1}^nx_i
+&amp;&amp; \text{(divide both sides by $n$)}
+\\
+&amp;= {\bar{x}}
+&amp;&amp; \text{(definition of the sample mean)}
+\end{aligned}
+\tag{9}\]</span></span></p>
+<p>The derivative in <a href="#/eq-prac-gauss-mean-score" class="quarto-xref">Equation&nbsp;8</a> is positive when <span class="math inline">\(\mu&lt; {\bar{x}}\)</span> and negative when <span class="math inline">\(\mu&gt; {\bar{x}}\)</span>, so the log-likelihood has its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a> at <span class="math inline">\(\hat{\mu}_{ML} = {\bar{x}}\)</span>. This maximum is at the same place for every value of <span class="math inline">\(\sigma^2\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exr-prac-gauss-iid-variance" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 22 (Maximum likelihood estimate of a Gaussian variance)</strong></span> <a href="#/exr-prac-gauss-iid-lik" class="quarto-xref">Exercise&nbsp;19</a> describes the <a href="exploratory-descriptive.html#def-sample">sample</a>.</p>
+<p>Derive the <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> <span class="math inline">\(\hat{\sigma}^2_{ML}\)</span> of <span class="math inline">\(\sigma^2\)</span> from the <a href="intro-MLEs.html#def-loglik">log-likelihood</a> in <a href="#/eq-prac-gauss-iid-loglik" class="quarto-xref">Equation&nbsp;5</a> and the <a href="estimation.html#def-estimate">estimate</a> <span class="math inline">\(\hat{\mu}_{ML} = {\bar{x}}\)</span> from <a href="#/eq-prac-gauss-mean-mle" class="quarto-xref">Equation&nbsp;9</a>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-prac-gauss-iid-variance" class="proof solution">
+<p><span class="proof-title"><em>Solution 22</em>. </span></p>
+<!-- restated-ok: practice exercise on the page's worked results; @thm-max-gaussian-loglik states the general result -->
+<p>The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of the <a href="intro-MLEs.html#def-loglik">log-likelihood</a> with respect to <span class="math inline">\(\sigma^2\)</span> is:</p>
+<p><span id="eq-prac-gauss-variance-score"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial \sigma^2}\ell
 &amp;= \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
    - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-&amp;&amp; \text{(log-likelihood from (b))}
+\\ &amp;\quad \text{(}\href{#eq-prac-gauss-iid-loglik}{\text{Equation~5}}\text{)}
 \\
 &amp;= \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}\mathopen{}\left({\operatorname{log}\mathopen{}\left\{2\pi\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}\right)\mathclose{}
    - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-&amp;&amp; \text{(log of a product)}
+\\ &amp;\quad \text{(log of a product)}
 \\
 &amp;= \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\right\}\mathclose{}} - \frac{n}{2}{\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}
    - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-&amp;&amp; \text{(distribute $-\tfrac{n}{2}$)}
+\\ &amp;\quad \text{(distribute $-\tfrac{n}{2}$)}
 \\
 &amp;= \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\right\}\mathclose{}} - \frac{n}{2}{\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}
    - \frac{1}{2}(\sigma^2)^{-1}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-&amp;&amp; \text{(write $\tfrac{1}{2\sigma^2}$ as $\tfrac{1}{2}(\sigma^2)^{-1}$)}
+\\ &amp;\quad \text{(write $\tfrac{1}{2\sigma^2}$ as $\tfrac{1}{2}(\sigma^2)^{-1}$)}
 \\
 &amp;= \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\right\}\mathclose{}}\right]\mathclose{}
    + \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}\right]\mathclose{}
+\\ &amp;\quad
    + \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{1}{2}(\sigma^2)^{-1}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-&amp;&amp; \text{(linearity of differentiation)}
+\\ &amp;\quad \text{(linearity of differentiation)}
 \\
 &amp;= 0 + \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}\right]\mathclose{}
    + \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{1}{2}(\sigma^2)^{-1}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-&amp;&amp; \text{(derivative of a constant)}
+\\ &amp;\quad \text{(derivative of a constant)}
 \\
 &amp;= \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}\right]\mathclose{}
    + \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{1}{2}(\sigma^2)^{-1}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-&amp;&amp; \text{(drop the zero term)}
+\\ &amp;\quad \text{(drop the zero term)}
 \\
 &amp;= \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}\right]\mathclose{}
    + \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{1}{2}\sum_{i=1}^n(x_i- \mu)^2 (\sigma^2)^{-1}\right]\mathclose{}
-&amp;&amp; \text{(reorder the factors)}
+\\ &amp;\quad \text{(reorder the factors)}
 \\
 &amp;= -\frac{n}{2}\frac{\partial}{\partial \sigma^2}{\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}
    - \frac{1}{2}\sum_{i=1}^n(x_i- \mu)^2 \frac{\partial}{\partial \sigma^2}(\sigma^2)^{-1}
-&amp;&amp; \text{(constant multiple rule)}
+\\ &amp;\quad \text{(constant multiple rule)}
 \\
 &amp;= -\frac{n}{2}(\sigma^2)^{-1}
    - \frac{1}{2}\sum_{i=1}^n(x_i- \mu)^2 \frac{\partial}{\partial \sigma^2}(\sigma^2)^{-1}
-&amp;&amp; \text{(derivative of $\log$)}
+\\ &amp;\quad \text{(derivative of $\log$)}
 \\
 &amp;= -\frac{n}{2}(\sigma^2)^{-1}
    - \frac{1}{2}\sum_{i=1}^n(x_i- \mu)^2 \mathopen{}\left(-(\sigma^2)^{-2}\right)\mathclose{}
-&amp;&amp; \text{(power rule)}
+\\ &amp;\quad \text{(power rule)}
 \\
 &amp;= -\frac{n}{2}(\sigma^2)^{-1}
    + \frac{1}{2}\sum_{i=1}^n(x_i- \mu)^2 (\sigma^2)^{-2}
-&amp;&amp; \text{(multiply)}
+\\ &amp;\quad \text{(multiply)}
 \\
 &amp;= -\frac{n}{2}(\sigma^2)^{-1}
    + \frac{1}{2}(\sigma^2)^{-2}\sum_{i=1}^n(x_i- \mu)^2
-&amp;&amp; \text{(reorder the factors)}
+\\ &amp;\quad \text{(reorder the factors)}
 \end{aligned}
-\]</span></span></p>
-<p>Setting this to zero and solving:</p>
-<p><span id="eqn-58fb6d7d" class="equation-anchor-auto"><span class="math display">\[
+\tag{10}\]</span></span></p>
+<p>Setting this derivative to zero and solving for <span class="math inline">\(\sigma^2\)</span>:</p>
+<p><span id="eq-prac-gauss-variance-solve"><span class="math display">\[
 \begin{aligned}
 0
 &amp;= -\frac{n}{2}(\sigma^2)^{-1} + \frac{1}{2}(\sigma^2)^{-2}\sum_{i=1}^n(x_i- \mu)^2
-&amp;&amp; \text{(set the derivative to zero)}
+&amp;&amp; \text{(set to zero)}
 \\
 \frac{n}{2}(\sigma^2)^{-1}
 &amp;= \frac{1}{2}(\sigma^2)^{-2}\sum_{i=1}^n(x_i- \mu)^2
-&amp;&amp; \text{(add $\tfrac{n}{2}(\sigma^2)^{-1}$ to both sides)}
+&amp;&amp; \text{(add $\tfrac{n}{2}(\sigma^2)^{-1}$)}
 \\
 n(\sigma^2)^{-1}(\sigma^2)^2
 &amp;= (\sigma^2)^{-2}(\sigma^2)^2\sum_{i=1}^n(x_i- \mu)^2
-&amp;&amp; \text{(multiply both sides by $2(\sigma^2)^2$)}
+&amp;&amp; \text{(multiply by $2(\sigma^2)^2$)}
 \\
 n\sigma^2
 &amp;= (\sigma^2)^{-2}(\sigma^2)^2\sum_{i=1}^n(x_i- \mu)^2
@@ -1826,24 +1873,25 @@ n\sigma^2
 \\
 \sigma^2
 &amp;= \frac{1}{n}\sum_{i=1}^n(x_i- \mu)^2
-&amp;&amp; \text{(divide both sides by $n$)}
+&amp;&amp; \text{(divide by $n$)}
 \end{aligned}
-\]</span></span></p>
-<p>Substituting <span class="math inline">\(\hat{\mu}_{ML} = {\bar{x}}\)</span>:</p>
-<p><span id="eqn-24559182" class="equation-anchor-auto"><span class="math display">\[
+\tag{11}\]</span></span></p>
+<p>This solution holds for each fixed value of <span class="math inline">\(\mu\)</span>. The log-likelihood is largest at <span class="math inline">\(\mu= \hat{\mu}_{ML}\)</span> for every value of <span class="math inline">\(\sigma^2\)</span>, since the <a href="estimation.html#def-estimate">estimate</a> in <a href="#/eq-prac-gauss-mean-mle" class="quarto-xref">Equation&nbsp;9</a> does not depend on it. Substituting <span class="math inline">\(\hat{\mu}_{ML} = {\bar{x}}\)</span>:</p>
+<p><span id="eq-prac-gauss-variance-mle"><span class="math display">\[
 \hat{\sigma}^2_{ML} = \frac{1}{n}\sum_{i=1}^n(x_i- {\bar{x}})^2
-\]</span></span></p>
-<p>Note: this maximum likelihood estimator is a biased estimator of <span class="math inline">\(\sigma^2\)</span>; the unbiased sample variance divides by <span class="math inline">\(n-1\)</span>.</p>
+\tag{12}\]</span></span></p>
+<p>When the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed values</a> are not all equal, the derivative in <a href="#/eq-prac-gauss-variance-score" class="quarto-xref">Equation&nbsp;10</a> is positive for every <span class="math inline">\(\sigma^2\)</span> below the solution and negative for every <span class="math inline">\(\sigma^2\)</span> above the solution, so the solution is a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a>.</p>
+<p>This <a href="intro-MLEs.html#def-mle">maximum likelihood</a> <a href="estimation.html#def-estimator">estimator</a> of <span class="math inline">\(\sigma^2\)</span> is <a href="estimation.html#def-bias">biased</a>, as <a href="estimation.html#exm-biased-variance-mle">Example: A biased estimator of the variance</a> shows. The <a href="estimation.html#def-unbiased">unbiased</a> <a href="exploratory-descriptive.html#def-sample-variance">sample variance</a> divides by <span class="math inline">\(n-1\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-score-zero" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 20 (Score at the MLE (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, Chapter 3))</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 23 (Score at the MLE (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, Chapter 3))</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})\)</span>.</p>
 <p><strong>(a)</strong> Write the log-likelihood <span class="math inline">\(\ell({\lambda}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>.</p>
 <p><strong>(b)</strong> Derive the score function <span class="math inline">\(\ell'({\lambda}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>.</p>
 <p><strong>(c)</strong> Find the MLE <span class="math inline">\(\hat{\lambda}_{ML}\)</span>, and evaluate the score at the MLE.</p>
 <p><strong>(d)</strong> Provide an intuitive interpretation of the value of the score at <span class="math inline">\(\hat{\lambda}_{ML}\)</span>.</p>
 </div>
 <div id="sol-prac-score-zero" class="proof solution">
-<p><span class="proof-title"><em>Solution 20</em>. </span><strong>(a)</strong></p>
+<p><span class="proof-title"><em>Solution 23</em>. </span><strong>(a)</strong></p>
 <p><span id="eqn-610c9218" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \ell({\lambda}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
@@ -1944,15 +1992,15 @@ n{\bar{x}}&amp;= n{\lambda}
 <p>The score measures the rate of change of the log-likelihood. When it equals zero, increasing or decreasing <span class="math inline">\({\lambda}\)</span> slightly would not improve the fit; we are at a “flat” point. Intuitively, <span class="math inline">\(\hat{\lambda}_{ML} = {\bar{x}}\)</span> is the value of <span class="math inline">\({\lambda}\)</span> that makes the expected count per observation (<span class="math inline">\({\lambda}\)</span>) exactly equal to the observed sample average count (<span class="math inline">\({\bar{x}}\)</span>).</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-mle-se" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 21 (Standard error of an MLE (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, Chapter 5))</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 24 (Standard error of an MLE (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, Chapter 5))</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})\)</span>.</p>
 <p><strong>(a)</strong> Derive the Hessian <span class="math inline">\(\ell''({\lambda}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \frac{\partial}{\partial [}2]{{\lambda}}\ell({\lambda};\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>.</p>
 <p><strong>(b)</strong> Derive the observed information <span class="math inline">\(I({\lambda}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = -\ell''({\lambda}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>.</p>
 <p><strong>(c)</strong> Evaluate <span class="math inline">\(I(\hat{\lambda}_{ML}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>.</p>
 <p><strong>(d)</strong> Give an approximate 95% confidence interval for <span class="math inline">\({\lambda}\)</span> using the asymptotic normal distribution of the MLE.</p>
 </div>
 <div id="sol-prac-mle-se" class="proof solution">
-<p><span class="proof-title"><em>Solution 21</em>. </span><strong>(a)</strong></p>
-<p>From <a href="#/exr-prac-score-zero" class="quarto-xref">Exercise&nbsp;20</a>, <span class="math inline">\(\ell'({\lambda}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \frac{n{\bar{x}}}{{\lambda}} - n\)</span>.</p>
+<p><span class="proof-title"><em>Solution 24</em>. </span><strong>(a)</strong></p>
+<p>From <a href="#/exr-prac-score-zero" class="quarto-xref">Exercise&nbsp;23</a>, <span class="math inline">\(\ell'({\lambda}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \frac{n{\bar{x}}}{{\lambda}} - n\)</span>.</p>
 <p><span id="eqn-7b3daea8" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \ell''({\lambda}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
@@ -2028,14 +2076,14 @@ I(\hat{\lambda}_{ML}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-exp-mle" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 22 (Exponential MLE (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, Chapter 3))</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \text{Exponential}(\mu)\)</span>, so that <span id="eqn-c4c3be6c" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Exercise 25 (Exponential MLE (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, Chapter 3))</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \text{Exponential}(\mu)\)</span>, so that <span id="eqn-c4c3be6c" class="equation-anchor-auto"><span class="math display">\[
 \mathbb{p}(X = x \mid \mu) = \frac{1}{\mu} e^{-x/\mu},
 \quad x &gt; 0, \quad \mu&gt; 0.
 \]</span></span></p>
 <p>Write the <a href="./intro-MLEs.html#def-loglik">log-likelihood</a> <span class="math inline">\(\ell(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> for the observed data <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_n)\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-prac-exp-mle" class="proof solution">
-<p><span class="proof-title"><em>Solution 22</em>. </span><span id="eqn-047095fb" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="proof-title"><em>Solution 25</em>. </span><span id="eqn-047095fb" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \ell(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 &amp;= {\operatorname{log}\mathopen{}\left\{\prod_{i=1}^n\frac{1}{\mu} e^{-x_i/\mu}\right\}\mathclose{}}
@@ -2068,10 +2116,10 @@ I(\hat{\lambda}_{ML}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-exp-mle-score" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 23 (Score function of the exponential)</strong></span> In the setting of <a href="#/exr-prac-exp-mle" class="quarto-xref">Exercise&nbsp;22</a>, derive the <a href="./intro-MLEs.html#def-score">score function</a> <span class="math inline">\(\ell'(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \frac{\partial}{\partial \mu}\ell(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 26 (Score function of the exponential)</strong></span> In the setting of <a href="#/exr-prac-exp-mle" class="quarto-xref">Exercise&nbsp;25</a>, derive the <a href="./intro-MLEs.html#def-score">score function</a> <span class="math inline">\(\ell'(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \frac{\partial}{\partial \mu}\ell(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-prac-exp-mle-score" class="proof solution">
-<p><span class="proof-title"><em>Solution 23</em>. </span></p>
+<p><span class="proof-title"><em>Solution 26</em>. </span></p>
 <!-- restated-ok: practice exercise moved unchanged from intro-MLEs in the page split (#743) -->
 <p><span id="eqn-f57eb9dc" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -2115,10 +2163,10 @@ I(\hat{\lambda}_{ML}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-exp-mle-mle" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 24 (Maximum likelihood estimate of the exponential mean)</strong></span> In the setting of <a href="#/exr-prac-exp-mle" class="quarto-xref">Exercise&nbsp;22</a>, solve the <a href="./intro-MLEs.html#def-score-equation">score equation</a> <span class="math inline">\(\ell'(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0\)</span> with the <a href="./intro-MLEs.html#def-score">score</a> from <a href="#/exr-prac-exp-mle-score" class="quarto-xref">Exercise&nbsp;23</a>, to show that <span class="math inline">\(\hat\mu_{ML} = {\bar{x}}\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 27 (Maximum likelihood estimate of the exponential mean)</strong></span> In the setting of <a href="#/exr-prac-exp-mle" class="quarto-xref">Exercise&nbsp;25</a>, solve the <a href="./intro-MLEs.html#def-score-equation">score equation</a> <span class="math inline">\(\ell'(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0\)</span> with the <a href="./intro-MLEs.html#def-score">score</a> from <a href="#/exr-prac-exp-mle-score" class="quarto-xref">Exercise&nbsp;26</a>, to show that <span class="math inline">\(\hat\mu_{ML} = {\bar{x}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-prac-exp-mle-mle" class="proof solution">
-<p><span class="proof-title"><em>Solution 24</em>. </span></p>
+<p><span class="proof-title"><em>Solution 27</em>. </span></p>
 <!-- restated-ok: practice exercise moved unchanged from intro-MLEs in the page split (#743) -->
 <p>Setting <span class="math inline">\(\ell'(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0\)</span>:</p>
 <p><span id="eqn-07cecdb0" class="equation-anchor-auto"><span class="math display">\[
@@ -2135,10 +2183,10 @@ I(\hat{\lambda}_{ML}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-exp-mle-second-derivative" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 25 (Second derivative of the exponential log-likelihood)</strong></span> In the setting of <a href="#/exr-prac-exp-mle" class="quarto-xref">Exercise&nbsp;22</a>, compute the second derivative <span class="math inline">\(\ell''(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> of the <a href="./intro-MLEs.html#def-loglik">log-likelihood</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 28 (Second derivative of the exponential log-likelihood)</strong></span> In the setting of <a href="#/exr-prac-exp-mle" class="quarto-xref">Exercise&nbsp;25</a>, compute the second derivative <span class="math inline">\(\ell''(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> of the <a href="./intro-MLEs.html#def-loglik">log-likelihood</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-prac-exp-mle-second-derivative" class="proof solution">
-<p><span class="proof-title"><em>Solution 25</em>. </span>The second derivative is:</p>
+<p><span class="proof-title"><em>Solution 28</em>. </span>The second derivative is:</p>
 <p><span id="eqn-036c8ea2" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \ell''(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
@@ -2169,10 +2217,10 @@ I(\hat{\lambda}_{ML}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-exp-mle-maximum" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 26 (Check the critical point is a maximum)</strong></span> In the setting of <a href="#/exr-prac-exp-mle" class="quarto-xref">Exercise&nbsp;22</a>, use the second derivative from <a href="#/exr-prac-exp-mle-second-derivative" class="quarto-xref">Exercise&nbsp;25</a> to verify that the <a href="./intro-MLEs.html#def-critical-point">critical point</a> <span class="math inline">\(\hat\mu_{ML}\)</span> from <a href="#/exr-prac-exp-mle-mle" class="quarto-xref">Exercise&nbsp;24</a> is a maximum.</p>
+<p><span class="theorem-title"><strong>Exercise 29 (Check the critical point is a maximum)</strong></span> In the setting of <a href="#/exr-prac-exp-mle" class="quarto-xref">Exercise&nbsp;25</a>, use the second derivative from <a href="#/exr-prac-exp-mle-second-derivative" class="quarto-xref">Exercise&nbsp;28</a> to verify that the <a href="./intro-MLEs.html#def-critical-point">critical point</a> <span class="math inline">\(\hat\mu_{ML}\)</span> from <a href="#/exr-prac-exp-mle-mle" class="quarto-xref">Exercise&nbsp;27</a> is a maximum.</p>
 </div>
 </section><section class="slide level2"><div id="sol-prac-exp-mle-maximum" class="proof solution">
-<p><span class="proof-title"><em>Solution 26</em>. </span>Evaluated at <span class="math inline">\(\hat\mu_{ML} = {\bar{x}}\)</span>:</p>
+<p><span class="proof-title"><em>Solution 29</em>. </span>Evaluated at <span class="math inline">\(\hat\mu_{ML} = {\bar{x}}\)</span>:</p>
 <p><span id="eqn-03d7965c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \ell''({\bar{x}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
@@ -2189,10 +2237,10 @@ I(\hat{\lambda}_{ML}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle
 <p>Since <span class="math inline">\(n &gt; 0\)</span> and <span class="math inline">\({\bar{x}}^2 &gt; 0\)</span>, the second derivative is negative, so <span class="math inline">\(\hat\mu_{ML} = {\bar{x}}\)</span> is a maximum.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-exp-mle-oinf" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 27 (Observed information for the exponential mean)</strong></span> In the setting of <a href="#/exr-prac-exp-mle" class="quarto-xref">Exercise&nbsp;22</a>, use the second derivative from <a href="#/exr-prac-exp-mle-second-derivative" class="quarto-xref">Exercise&nbsp;25</a> to derive the <a href="./intro-MLEs.html#def-oinf">observed information</a> <span class="math inline">\(I(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = -\ell''(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 30 (Observed information for the exponential mean)</strong></span> In the setting of <a href="#/exr-prac-exp-mle" class="quarto-xref">Exercise&nbsp;25</a>, use the second derivative from <a href="#/exr-prac-exp-mle-second-derivative" class="quarto-xref">Exercise&nbsp;28</a> to derive the <a href="./intro-MLEs.html#def-oinf">observed information</a> <span class="math inline">\(I(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = -\ell''(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-prac-exp-mle-oinf" class="proof solution">
-<p><span class="proof-title"><em>Solution 27</em>. </span></p>
+<p><span class="proof-title"><em>Solution 30</em>. </span></p>
 <!-- restated-ok: practice exercise moved unchanged from intro-MLEs in the page split (#743) -->
 <p>The observed information is:</p>
 <p><span id="eqn-cd171975" class="equation-anchor-auto"><span class="math display">\[
@@ -2213,10 +2261,10 @@ I(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vph
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-exp-mle-oinf-at-mle" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 28 (Observed information at the MLE)</strong></span> In the setting of <a href="#/exr-prac-exp-mle" class="quarto-xref">Exercise&nbsp;22</a>, evaluate the <a href="./intro-MLEs.html#def-oinf">observed information</a> from <a href="#/exr-prac-exp-mle-oinf" class="quarto-xref">Exercise&nbsp;27</a> at <span class="math inline">\(\hat\mu_{ML}\)</span> from <a href="#/exr-prac-exp-mle-mle" class="quarto-xref">Exercise&nbsp;24</a>.</p>
+<p><span class="theorem-title"><strong>Exercise 31 (Observed information at the MLE)</strong></span> In the setting of <a href="#/exr-prac-exp-mle" class="quarto-xref">Exercise&nbsp;25</a>, evaluate the <a href="./intro-MLEs.html#def-oinf">observed information</a> from <a href="#/exr-prac-exp-mle-oinf" class="quarto-xref">Exercise&nbsp;30</a> at <span class="math inline">\(\hat\mu_{ML}\)</span> from <a href="#/exr-prac-exp-mle-mle" class="quarto-xref">Exercise&nbsp;27</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-prac-exp-mle-oinf-at-mle" class="proof solution">
-<p><span class="proof-title"><em>Solution 28</em>. </span>Evaluated at <span class="math inline">\(\hat\mu_{ML} = {\bar{x}}\)</span>:</p>
+<p><span class="proof-title"><em>Solution 31</em>. </span>Evaluated at <span class="math inline">\(\hat\mu_{ML} = {\bar{x}}\)</span>:</p>
 <p><span id="eqn-855beb44" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 I(\hat\mu_{ML}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
@@ -2233,10 +2281,10 @@ I(\hat\mu_{ML}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}
 <p>So <span class="math inline">\({\operatorname{SE}\mathopen{}\left(\hat\mu_{ML}\right)\mathclose{}} \approx \sqrt{I(\hat\mu_{ML}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})^{-1}} = \frac{{\bar{x}}}{\sqrt{n}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-exp-mle-ci" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 29 (Approximate confidence interval for the exponential mean)</strong></span> In the setting of <a href="#/exr-prac-exp-mle" class="quarto-xref">Exercise&nbsp;22</a>, use the <a href="./intro-MLEs.html#def-oinf">observed information</a> at the MLE from <a href="#/exr-prac-exp-mle-oinf-at-mle" class="quarto-xref">Exercise&nbsp;28</a> to give an <a href="./inference.html#def-approximate-ci">approximate 95% confidence interval</a> for <span class="math inline">\(\mu\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 32 (Approximate confidence interval for the exponential mean)</strong></span> In the setting of <a href="#/exr-prac-exp-mle" class="quarto-xref">Exercise&nbsp;25</a>, use the <a href="./intro-MLEs.html#def-oinf">observed information</a> at the MLE from <a href="#/exr-prac-exp-mle-oinf-at-mle" class="quarto-xref">Exercise&nbsp;31</a> to give an <a href="./inference.html#def-approximate-ci">approximate 95% confidence interval</a> for <span class="math inline">\(\mu\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-prac-exp-mle-ci" class="proof solution">
-<p><span class="proof-title"><em>Solution 29</em>. </span>An <a href="./inference.html#def-approximate-ci">approximate</a> 95% CI for <span class="math inline">\(\mu\)</span> is:</p>
+<p><span class="proof-title"><em>Solution 32</em>. </span>An <a href="./inference.html#def-approximate-ci">approximate</a> 95% CI for <span class="math inline">\(\mu\)</span> is:</p>
 <p><span id="eqn-a1743086" class="equation-anchor-auto"><span class="math display">\[
 \hat\mu_{ML} \pm 1.96 \times \frac{{\bar{x}}}{\sqrt{n}}
 = {\bar{x}}\pm \frac{1.96{\bar{x}}}{\sqrt{n}}
@@ -2976,6 +3024,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

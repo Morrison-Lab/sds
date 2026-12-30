@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 13:19:44 (PST)
+Last modified: 2026-12-30 13:54:40 (PST)
 
 # 1 Maximum likelihood for a Bernoulli model without covariates
 
@@ -1338,94 +1338,113 @@ See also [\[5\]](#ref-CaseBerg01), Example 7.2.12.
 
 > **NOTE:**
 >
-> **Exercise 19 (Gaussian log-likelihood (adapted from Kleinbaum et al. [\[6\]](#ref-kleinbaum2014applied), Chapter 5))** Let $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{N}(\mu, \sigma^2)$.
+> **Exercise 19 (Gaussian likelihood (adapted from Kleinbaum et al. [\[6\]](#ref-kleinbaum2014applied), Chapter 21))** Let $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{N}(\mu, \sigma^2)$.
 >
-> **(a)** Write the likelihood $\mathcal{L}(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ for the observed data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_n)$.
->
-> **(b)** Write the log-likelihood $\ell(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ in simplified form, as the sum of a term that depends on the data only through $n$ and a term that depends on the data only through $\sum_{i=1}^n(x_i- \mu)^2$.
->
-> **(c)** Derive the MLE $\hat{\mu}_{ML}$ and $\hat{\sigma}^2_{ML}$.
+> State the [likelihood](intro-MLEs.llms.md#def-lik) $\mathcal{L}(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ for the observed data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_n)$.
 
 > **NOTE:**
 >
-> *Solution 19*. **(a)**
+> *Solution 19*.
+>
+> The [likelihood](intro-MLEs.llms.md#def-lik) is:
 >
 > $$\begin{aligned}
 > \mathcal{L}(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > &= \prod_{i=1}^n(2\pi\sigma^2)^{-1/2}
 >   {\operatorname{exp}\mathopen{}\left\{-\frac{(x_i- \mu)^2}{2\sigma^2}\right\}\mathclose{}}
-> && \text{(likelihood of an $\operatorname{iid}$ sample)}
+> \\ &\quad \text{(likelihood of an $\operatorname{iid}$ sample)}
 > \\
 > &= \mathopen{}\left(\prod_{i=1}^n(2\pi\sigma^2)^{-1/2}\right)\mathclose{}
 >   \mathopen{}\left(\prod_{i=1}^n{\operatorname{exp}\mathopen{}\left\{-\frac{(x_i- \mu)^2}{2\sigma^2}\right\}\mathclose{}}\right)\mathclose{}
-> && \text{(regroup the factors of the product)}
+> \\ &\quad \text{(regroup the factors of the product)}
 > \\
 > &= (2\pi\sigma^2)^{-n/2}
 >   \prod_{i=1}^n{\operatorname{exp}\mathopen{}\left\{-\frac{(x_i- \mu)^2}{2\sigma^2}\right\}\mathclose{}}
-> && \text{(product of $n$ copies of a power)}
+> \\ &\quad \text{(product of $n$ copies of a power)}
 > \\
 > &= (2\pi\sigma^2)^{-n/2}
 >   {\operatorname{exp}\mathopen{}\left\{\sum_{i=1}^n-\frac{(x_i- \mu)^2}{2\sigma^2}\right\}\mathclose{}}
-> && \text{(product of exponentials)}
+> \\ &\quad \text{(product of exponentials)}
 > \\
 > &= (2\pi\sigma^2)^{-n/2}
 >   {\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2\right\}\mathclose{}}
-> && \text{(factor the constant out of the sum)}
-> \end{aligned}$$
+> \\ &\quad \text{(factor the constant out of the sum)}
+> \end{aligned}
+> \tag{4}$$
+
+> **NOTE:**
 >
-> **(b)**
+> **Exercise 20 (Gaussian log-likelihood)** [Exercise 19](#exr-prac-gauss-iid-lik) describes the [sample](exploratory-descriptive.llms.md#def-sample).
+>
+> Express the [log-likelihood](intro-MLEs.llms.md#def-loglik) $\ell(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ in simplified form, as the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of a term that depends on the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) only through $n$ and a term that depends on the observed values only through $\sum_{i=1}^n(x_i- \mu)^2$.
+
+> **NOTE:**
+>
+> *Solution 20*.
+>
+> The [log-likelihood](intro-MLEs.llms.md#def-loglik) is:
 >
 > $$\begin{aligned}
 > \ell(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > &= {\operatorname{log}\mathopen{}\left\{\mathcal{L}(\mu, \sigma^2; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\}\mathclose{}}
-> && \text{(definition of the log-likelihood)}
+> \\ &\quad \text{(definition of the log-likelihood)}
 > \\
 > &= {\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-n/2}
 >   {\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2\right\}\mathclose{}}\right\}\mathclose{}}
-> && \text{(likelihood from (a))}
+> \\ &\quad \text{(}\href{#eq-prac-gauss-iid-lik}{\text{Equation~4}}\text{)}
 > \\
 > &= {\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-n/2}\right\}\mathclose{}}
 >   + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2\right\}\mathclose{}}\right\}\mathclose{}}
-> && \text{(log of a product)}
+> \\ &\quad \text{(log of a product)}
 > \\
 > &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >   + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2\right\}\mathclose{}}\right\}\mathclose{}}
-> && \text{(log of a power)}
+> \\ &\quad \text{(log of a power)}
 > \\
 > &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >    - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2
-> && \text{($\operatorname{log}$ undoes $\operatorname{exp}$)}
-> \end{aligned}$$
+> \\ &\quad \text{($\operatorname{log}$ undoes $\operatorname{exp}$)}
+> \end{aligned}
+> \tag{5}$$
+
+> **NOTE:**
 >
-> **(c)**
+> **Exercise 21 (Maximum likelihood estimate of a Gaussian mean)** [Exercise 19](#exr-prac-gauss-iid-lik) describes the [sample](exploratory-descriptive.llms.md#def-sample).
 >
-> **Deriving** $\hat{\mu}_{ML}$:
+> Derive the [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) $\hat{\mu}_{ML}$ of $\mu$ from the [log-likelihood](intro-MLEs.llms.md#def-loglik) in [Equation 5](#eq-prac-gauss-iid-loglik).
+
+> **NOTE:**
+>
+> *Solution 21*.
+>
+> The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [log-likelihood](intro-MLEs.llms.md#def-loglik) with respect to $\mu$ is:
 >
 > $$\begin{aligned}
 > \frac{\partial}{\partial \mu}\ell
 > &= \frac{\partial}{\partial \mu}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >    - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-> && \text{(log-likelihood from (b))}
+> \\ &\quad \text{(}\href{#eq-prac-gauss-iid-loglik}{\text{Equation~5}}\text{)}
 > \\
 > &= \frac{\partial}{\partial \mu}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right]\mathclose{}
 >    + \frac{\partial}{\partial \mu}\mathopen{}\left[-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-> && \text{(linearity of differentiation)}
+> \\ &\quad \text{(linearity of differentiation)}
 > \\
 > &= 0 + \frac{\partial}{\partial \mu}\mathopen{}\left[-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-> && \text{(derivative of a constant)}
+> \\ &\quad \text{(derivative of a constant)}
 > \\
 > &= \frac{\partial}{\partial \mu}\mathopen{}\left[-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-> && \text{(drop the zero term)}
+> \\ &\quad \text{(drop the zero term)}
 > \\
 > &= -\frac{1}{2\sigma^2}\frac{\partial}{\partial \mu}\sum_{i=1}^n(x_i- \mu)^2
-> && \text{(constant multiple rule)}
+> \\ &\quad \text{(constant multiple rule)}
 > \\
 > &= -\frac{1}{2\sigma^2}\sum_{i=1}^n\frac{\partial}{\partial \mu}(x_i- \mu)^2
-> && \text{(derivative of a sum is the sum of derivatives)}
+> \\ &\quad \text{(derivative of a sum is the sum of derivatives)}
 > \\
 > &= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(x_i- \mu)\frac{\partial}{\partial \mu}(x_i- \mu)
-> && \text{(chain rule, outer function $u^2$)}
-> \end{aligned}$$
+> \\ &\quad \text{(chain rule, outer function $u^2$)}
+> \end{aligned}
+> \tag{6}$$
 >
 > The inner derivative is:
 >
@@ -1442,7 +1461,8 @@ See also [\[5\]](#ref-CaseBerg01), Example 7.2.12.
 > \\
 > &= -1
 > && \text{(subtract)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{7}$$
 >
 > Substituting the inner derivative back in:
 >
@@ -1465,82 +1485,119 @@ See also [\[5\]](#ref-CaseBerg01), Example 7.2.12.
 > \\
 > &= \frac{1}{\sigma^2}\mathopen{}\left(\sum_{i=1}^nx_i- n\mu\right)\mathclose{}
 > && \text{(sum of $n$ copies of $\mu$)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{8}$$
 >
-> Setting this to zero: $\hat{\mu}_{ML} = {\bar{x}}\stackrel{\text{def}}{=}\frac{1}{n}\sum_{i=1}^nx_i$.
+> Setting this derivative to zero:
 >
-> **Deriving** $\hat{\sigma}^2_{ML}$:
+> $$\begin{aligned}
+> 0
+> &= \frac{1}{\sigma^2}\mathopen{}\left(\sum_{i=1}^nx_i- n\hat{\mu}_{ML}\right)\mathclose{}
+> && \text{(set the derivative to zero)}
+> \\
+> 0
+> &= \sum_{i=1}^nx_i- n\hat{\mu}_{ML}
+> && \text{(multiply both sides by $\sigma^2$)}
+> \\
+> n\hat{\mu}_{ML}
+> &= \sum_{i=1}^nx_i
+> && \text{(add $n\hat{\mu}_{ML}$ to both sides)}
+> \\
+> \hat{\mu}_{ML}
+> &= \frac{1}{n}\sum_{i=1}^nx_i
+> && \text{(divide both sides by $n$)}
+> \\
+> &= {\bar{x}}
+> && \text{(definition of the sample mean)}
+> \end{aligned}
+> \tag{9}$$
+>
+> The derivative in [Equation 8](#eq-prac-gauss-mean-score) is positive when $\mu< {\bar{x}}$ and negative when $\mu> {\bar{x}}$, so the log-likelihood has its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) at $\hat{\mu}_{ML} = {\bar{x}}$. This maximum is at the same place for every value of $\sigma^2$.
+
+> **NOTE:**
+>
+> **Exercise 22 (Maximum likelihood estimate of a Gaussian variance)** [Exercise 19](#exr-prac-gauss-iid-lik) describes the [sample](exploratory-descriptive.llms.md#def-sample).
+>
+> Derive the [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) $\hat{\sigma}^2_{ML}$ of $\sigma^2$ from the [log-likelihood](intro-MLEs.llms.md#def-loglik) in [Equation 5](#eq-prac-gauss-iid-loglik) and the [estimate](estimation.llms.md#def-estimate) $\hat{\mu}_{ML} = {\bar{x}}$ from [Equation 9](#eq-prac-gauss-mean-mle).
+
+> **NOTE:**
+>
+> *Solution 22*.
+>
+> The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [log-likelihood](intro-MLEs.llms.md#def-loglik) with respect to $\sigma^2$ is:
 >
 > $$\begin{aligned}
 > \frac{\partial}{\partial \sigma^2}\ell
 > &= \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >    - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-> && \text{(log-likelihood from (b))}
+> \\ &\quad \text{(}\href{#eq-prac-gauss-iid-loglik}{\text{Equation~5}}\text{)}
 > \\
 > &= \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}\mathopen{}\left({\operatorname{log}\mathopen{}\left\{2\pi\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}\right)\mathclose{}
 >    - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-> && \text{(log of a product)}
+> \\ &\quad \text{(log of a product)}
 > \\
 > &= \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\right\}\mathclose{}} - \frac{n}{2}{\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}
 >    - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-> && \text{(distribute $-\tfrac{n}{2}$)}
+> \\ &\quad \text{(distribute $-\tfrac{n}{2}$)}
 > \\
 > &= \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\right\}\mathclose{}} - \frac{n}{2}{\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}
 >    - \frac{1}{2}(\sigma^2)^{-1}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-> && \text{(write $\tfrac{1}{2\sigma^2}$ as $\tfrac{1}{2}(\sigma^2)^{-1}$)}
+> \\ &\quad \text{(write $\tfrac{1}{2\sigma^2}$ as $\tfrac{1}{2}(\sigma^2)^{-1}$)}
 > \\
 > &= \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\right\}\mathclose{}}\right]\mathclose{}
 >    + \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}\right]\mathclose{}
+> \\ &\quad
 >    + \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{1}{2}(\sigma^2)^{-1}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-> && \text{(linearity of differentiation)}
+> \\ &\quad \text{(linearity of differentiation)}
 > \\
 > &= 0 + \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}\right]\mathclose{}
 >    + \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{1}{2}(\sigma^2)^{-1}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-> && \text{(derivative of a constant)}
+> \\ &\quad \text{(derivative of a constant)}
 > \\
 > &= \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}\right]\mathclose{}
 >    + \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{1}{2}(\sigma^2)^{-1}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-> && \text{(drop the zero term)}
+> \\ &\quad \text{(drop the zero term)}
 > \\
 > &= \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}\right]\mathclose{}
 >    + \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{1}{2}\sum_{i=1}^n(x_i- \mu)^2 (\sigma^2)^{-1}\right]\mathclose{}
-> && \text{(reorder the factors)}
+> \\ &\quad \text{(reorder the factors)}
 > \\
 > &= -\frac{n}{2}\frac{\partial}{\partial \sigma^2}{\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}
 >    - \frac{1}{2}\sum_{i=1}^n(x_i- \mu)^2 \frac{\partial}{\partial \sigma^2}(\sigma^2)^{-1}
-> && \text{(constant multiple rule)}
+> \\ &\quad \text{(constant multiple rule)}
 > \\
 > &= -\frac{n}{2}(\sigma^2)^{-1}
 >    - \frac{1}{2}\sum_{i=1}^n(x_i- \mu)^2 \frac{\partial}{\partial \sigma^2}(\sigma^2)^{-1}
-> && \text{(derivative of $\log$)}
+> \\ &\quad \text{(derivative of $\log$)}
 > \\
 > &= -\frac{n}{2}(\sigma^2)^{-1}
 >    - \frac{1}{2}\sum_{i=1}^n(x_i- \mu)^2 \mathopen{}\left(-(\sigma^2)^{-2}\right)\mathclose{}
-> && \text{(power rule)}
+> \\ &\quad \text{(power rule)}
 > \\
 > &= -\frac{n}{2}(\sigma^2)^{-1}
 >    + \frac{1}{2}\sum_{i=1}^n(x_i- \mu)^2 (\sigma^2)^{-2}
-> && \text{(multiply)}
+> \\ &\quad \text{(multiply)}
 > \\
 > &= -\frac{n}{2}(\sigma^2)^{-1}
 >    + \frac{1}{2}(\sigma^2)^{-2}\sum_{i=1}^n(x_i- \mu)^2
-> && \text{(reorder the factors)}
-> \end{aligned}$$
+> \\ &\quad \text{(reorder the factors)}
+> \end{aligned}
+> \tag{10}$$
 >
-> Setting this to zero and solving:
+> Setting this derivative to zero and solving for $\sigma^2$:
 >
 > $$\begin{aligned}
 > 0
 > &= -\frac{n}{2}(\sigma^2)^{-1} + \frac{1}{2}(\sigma^2)^{-2}\sum_{i=1}^n(x_i- \mu)^2
-> && \text{(set the derivative to zero)}
+> && \text{(set to zero)}
 > \\
 > \frac{n}{2}(\sigma^2)^{-1}
 > &= \frac{1}{2}(\sigma^2)^{-2}\sum_{i=1}^n(x_i- \mu)^2
-> && \text{(add $\tfrac{n}{2}(\sigma^2)^{-1}$ to both sides)}
+> && \text{(add $\tfrac{n}{2}(\sigma^2)^{-1}$)}
 > \\
 > n(\sigma^2)^{-1}(\sigma^2)^2
 > &= (\sigma^2)^{-2}(\sigma^2)^2\sum_{i=1}^n(x_i- \mu)^2
-> && \text{(multiply both sides by $2(\sigma^2)^2$)}
+> && \text{(multiply by $2(\sigma^2)^2$)}
 > \\
 > n\sigma^2
 > &= (\sigma^2)^{-2}(\sigma^2)^2\sum_{i=1}^n(x_i- \mu)^2
@@ -1552,18 +1609,22 @@ See also [\[5\]](#ref-CaseBerg01), Example 7.2.12.
 > \\
 > \sigma^2
 > &= \frac{1}{n}\sum_{i=1}^n(x_i- \mu)^2
-> && \text{(divide both sides by $n$)}
-> \end{aligned}$$
+> && \text{(divide by $n$)}
+> \end{aligned}
+> \tag{11}$$
 >
-> Substituting $\hat{\mu}_{ML} = {\bar{x}}$:
+> This solution holds for each fixed value of $\mu$. The log-likelihood is largest at $\mu= \hat{\mu}_{ML}$ for every value of $\sigma^2$, since the [estimate](estimation.llms.md#def-estimate) in [Equation 9](#eq-prac-gauss-mean-mle) does not depend on it. Substituting $\hat{\mu}_{ML} = {\bar{x}}$:
 >
-> $$\hat{\sigma}^2_{ML} = \frac{1}{n}\sum_{i=1}^n(x_i- {\bar{x}})^2$$
+> $$\hat{\sigma}^2_{ML} = \frac{1}{n}\sum_{i=1}^n(x_i- {\bar{x}})^2
+> \tag{12}$$
 >
-> Note: this maximum likelihood estimator is a biased estimator of $\sigma^2$; the unbiased sample variance divides by $n-1$.
+> When the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) are not all equal, the derivative in [Equation 10](#eq-prac-gauss-variance-score) is positive for every $\sigma^2$ below the solution and negative for every $\sigma^2$ above the solution, so the solution is a [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
+>
+> This [maximum likelihood](intro-MLEs.llms.md#def-mle) [estimator](estimation.llms.md#def-estimator) of $\sigma^2$ is [biased](estimation.llms.md#def-bias), as [Example: A biased estimator of the variance](estimation.llms.md#exm-biased-variance-mle) shows. The [unbiased](estimation.llms.md#def-unbiased) [sample variance](exploratory-descriptive.llms.md#def-sample-variance) divides by $n-1$.
 
 > **NOTE:**
 >
-> **Exercise 20 (Score at the MLE (adapted from Dobson and Barnett [\[2\]](#ref-dobson4e), Chapter 3))** Let $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})$.
+> **Exercise 23 (Score at the MLE (adapted from Dobson and Barnett [\[2\]](#ref-dobson4e), Chapter 3))** Let $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})$.
 >
 > **(a)** Write the log-likelihood $\ell({\lambda}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
 >
@@ -1575,7 +1636,7 @@ See also [\[5\]](#ref-CaseBerg01), Example 7.2.12.
 
 > **NOTE:**
 >
-> *Solution 20*. **(a)**
+> *Solution 23*. **(a)**
 >
 > $$\begin{aligned}
 > \ell({\lambda}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
@@ -1680,7 +1741,7 @@ See also [\[5\]](#ref-CaseBerg01), Example 7.2.12.
 
 > **NOTE:**
 >
-> **Exercise 21 (Standard error of an MLE (adapted from Dobson and Barnett [\[2\]](#ref-dobson4e), Chapter 5))** Let $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})$.
+> **Exercise 24 (Standard error of an MLE (adapted from Dobson and Barnett [\[2\]](#ref-dobson4e), Chapter 5))** Let $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})$.
 >
 > **(a)** Derive the Hessian $\ell''({\lambda}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \frac{\partial}{\partial [}2]{{\lambda}}\ell({\lambda};\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
 >
@@ -1692,9 +1753,9 @@ See also [\[5\]](#ref-CaseBerg01), Example 7.2.12.
 
 > **NOTE:**
 >
-> *Solution 21*. **(a)**
+> *Solution 24*. **(a)**
 >
-> From [Exercise 20](#exr-prac-score-zero), $\ell'({\lambda}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \frac{n{\bar{x}}}{{\lambda}} - n$.
+> From [Exercise 23](#exr-prac-score-zero), $\ell'({\lambda}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \frac{n{\bar{x}}}{{\lambda}} - n$.
 >
 > $$\begin{aligned}
 > \ell''({\lambda}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
@@ -1772,14 +1833,14 @@ See also [\[5\]](#ref-CaseBerg01), Example 7.2.12.
 
 > **NOTE:**
 >
-> **Exercise 22 (Exponential MLE (adapted from Dobson and Barnett [\[2\]](#ref-dobson4e), Chapter 3))** Let $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \text{Exponential}(\mu)$, so that $$\mathbb{p}(X = x \mid \mu) = \frac{1}{\mu} e^{-x/\mu},
+> **Exercise 25 (Exponential MLE (adapted from Dobson and Barnett [\[2\]](#ref-dobson4e), Chapter 3))** Let $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \text{Exponential}(\mu)$, so that $$\mathbb{p}(X = x \mid \mu) = \frac{1}{\mu} e^{-x/\mu},
 > \quad x > 0, \quad \mu> 0.$$
 >
 > Write the [log-likelihood](intro-MLEs.llms.md#def-loglik) $\ell(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ for the observed data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (x_1, \ldots, x_n)$.
 
 > **NOTE:**
 >
-> *Solution 22*. $$\begin{aligned}
+> *Solution 25*. $$\begin{aligned}
 > \ell(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
 > &= {\operatorname{log}\mathopen{}\left\{\prod_{i=1}^n\frac{1}{\mu} e^{-x_i/\mu}\right\}\mathclose{}}
 > && \text{(log of the likelihood of an $\operatorname{iid}$ sample)}
@@ -1811,11 +1872,11 @@ See also [\[5\]](#ref-CaseBerg01), Example 7.2.12.
 
 > **NOTE:**
 >
-> **Exercise 23 (Score function of the exponential)** In the setting of [Exercise 22](#exr-prac-exp-mle), derive the [score function](intro-MLEs.llms.md#def-score) $\ell'(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \frac{\partial}{\partial \mu}\ell(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
+> **Exercise 26 (Score function of the exponential)** In the setting of [Exercise 25](#exr-prac-exp-mle), derive the [score function](intro-MLEs.llms.md#def-score) $\ell'(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \frac{\partial}{\partial \mu}\ell(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
 
 > **NOTE:**
 >
-> *Solution 23*.
+> *Solution 26*.
 >
 > $$\begin{aligned}
 > \ell'(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
@@ -1858,11 +1919,11 @@ See also [\[5\]](#ref-CaseBerg01), Example 7.2.12.
 
 > **NOTE:**
 >
-> **Exercise 24 (Maximum likelihood estimate of the exponential mean)** In the setting of [Exercise 22](#exr-prac-exp-mle), solve the [score equation](intro-MLEs.llms.md#def-score-equation) $\ell'(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0$ with the [score](intro-MLEs.llms.md#def-score) from [Exercise 23](#exr-prac-exp-mle-score), to show that $\hat\mu_{ML} = {\bar{x}}$.
+> **Exercise 27 (Maximum likelihood estimate of the exponential mean)** In the setting of [Exercise 25](#exr-prac-exp-mle), solve the [score equation](intro-MLEs.llms.md#def-score-equation) $\ell'(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0$ with the [score](intro-MLEs.llms.md#def-score) from [Exercise 26](#exr-prac-exp-mle-score), to show that $\hat\mu_{ML} = {\bar{x}}$.
 
 > **NOTE:**
 >
-> *Solution 24*.
+> *Solution 27*.
 >
 > Setting $\ell'(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 0$:
 >
@@ -1879,11 +1940,11 @@ See also [\[5\]](#ref-CaseBerg01), Example 7.2.12.
 
 > **NOTE:**
 >
-> **Exercise 25 (Second derivative of the exponential log-likelihood)** In the setting of [Exercise 22](#exr-prac-exp-mle), compute the second derivative $\ell''(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of the [log-likelihood](intro-MLEs.llms.md#def-loglik).
+> **Exercise 28 (Second derivative of the exponential log-likelihood)** In the setting of [Exercise 25](#exr-prac-exp-mle), compute the second derivative $\ell''(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ of the [log-likelihood](intro-MLEs.llms.md#def-loglik).
 
 > **NOTE:**
 >
-> *Solution 25*. The second derivative is:
+> *Solution 28*. The second derivative is:
 >
 > $$\begin{aligned}
 > \ell''(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
@@ -1914,11 +1975,11 @@ See also [\[5\]](#ref-CaseBerg01), Example 7.2.12.
 
 > **NOTE:**
 >
-> **Exercise 26 (Check the critical point is a maximum)** In the setting of [Exercise 22](#exr-prac-exp-mle), use the second derivative from [Exercise 25](#exr-prac-exp-mle-second-derivative) to verify that the [critical point](intro-MLEs.llms.md#def-critical-point) $\hat\mu_{ML}$ from [Exercise 24](#exr-prac-exp-mle-mle) is a maximum.
+> **Exercise 29 (Check the critical point is a maximum)** In the setting of [Exercise 25](#exr-prac-exp-mle), use the second derivative from [Exercise 28](#exr-prac-exp-mle-second-derivative) to verify that the [critical point](intro-MLEs.llms.md#def-critical-point) $\hat\mu_{ML}$ from [Exercise 27](#exr-prac-exp-mle-mle) is a maximum.
 
 > **NOTE:**
 >
-> *Solution 26*. Evaluated at $\hat\mu_{ML} = {\bar{x}}$:
+> *Solution 29*. Evaluated at $\hat\mu_{ML} = {\bar{x}}$:
 >
 > $$\begin{aligned}
 > \ell''({\bar{x}}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
@@ -1936,11 +1997,11 @@ See also [\[5\]](#ref-CaseBerg01), Example 7.2.12.
 
 > **NOTE:**
 >
-> **Exercise 27 (Observed information for the exponential mean)** In the setting of [Exercise 22](#exr-prac-exp-mle), use the second derivative from [Exercise 25](#exr-prac-exp-mle-second-derivative) to derive the [observed information](intro-MLEs.llms.md#def-oinf) $I(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = -\ell''(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
+> **Exercise 30 (Observed information for the exponential mean)** In the setting of [Exercise 25](#exr-prac-exp-mle), use the second derivative from [Exercise 28](#exr-prac-exp-mle-second-derivative) to derive the [observed information](intro-MLEs.llms.md#def-oinf) $I(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = -\ell''(\mu; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
 
 > **NOTE:**
 >
-> *Solution 27*.
+> *Solution 30*.
 >
 > The observed information is:
 >
@@ -1961,11 +2022,11 @@ See also [\[5\]](#ref-CaseBerg01), Example 7.2.12.
 
 > **NOTE:**
 >
-> **Exercise 28 (Observed information at the MLE)** In the setting of [Exercise 22](#exr-prac-exp-mle), evaluate the [observed information](intro-MLEs.llms.md#def-oinf) from [Exercise 27](#exr-prac-exp-mle-oinf) at $\hat\mu_{ML}$ from [Exercise 24](#exr-prac-exp-mle-mle).
+> **Exercise 31 (Observed information at the MLE)** In the setting of [Exercise 25](#exr-prac-exp-mle), evaluate the [observed information](intro-MLEs.llms.md#def-oinf) from [Exercise 30](#exr-prac-exp-mle-oinf) at $\hat\mu_{ML}$ from [Exercise 27](#exr-prac-exp-mle-mle).
 
 > **NOTE:**
 >
-> *Solution 28*. Evaluated at $\hat\mu_{ML} = {\bar{x}}$:
+> *Solution 31*. Evaluated at $\hat\mu_{ML} = {\bar{x}}$:
 >
 > $$\begin{aligned}
 > I(\hat\mu_{ML}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
@@ -1983,11 +2044,11 @@ See also [\[5\]](#ref-CaseBerg01), Example 7.2.12.
 
 > **NOTE:**
 >
-> **Exercise 29 (Approximate confidence interval for the exponential mean)** In the setting of [Exercise 22](#exr-prac-exp-mle), use the [observed information](intro-MLEs.llms.md#def-oinf) at the MLE from [Exercise 28](#exr-prac-exp-mle-oinf-at-mle) to give an [approximate 95% confidence interval](inference.llms.md#def-approximate-ci) for $\mu$.
+> **Exercise 32 (Approximate confidence interval for the exponential mean)** In the setting of [Exercise 25](#exr-prac-exp-mle), use the [observed information](intro-MLEs.llms.md#def-oinf) at the MLE from [Exercise 31](#exr-prac-exp-mle-oinf-at-mle) to give an [approximate 95% confidence interval](inference.llms.md#def-approximate-ci) for $\mu$.
 
 > **NOTE:**
 >
-> *Solution 29*. An [approximate](inference.llms.md#def-approximate-ci) 95% CI for $\mu$ is:
+> *Solution 32*. An [approximate](inference.llms.md#def-approximate-ci) 95% CI for $\mu$ is:
 >
 > $$\hat\mu_{ML} \pm 1.96 \times \frac{{\bar{x}}}{\sqrt{n}}
 > = {\bar{x}}\pm \frac{1.96{\bar{x}}}{\sqrt{n}}$$
