@@ -1,0 +1,9 @@
+::: {#exr-prac-gauss-iid-mean}
+#### Maximum likelihood estimate of a Gaussian mean
+
+@exr-prac-gauss-iid-lik describes the [sample](#def-sample).
+
+Derive the [maximum likelihood estimate](#def-mle) $\emean_{ML}$ of $\mean$
+from the [log-likelihood](#def-loglik) in @eq-prac-gauss-iid-loglik.
+
+:::

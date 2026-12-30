@@ -1,0 +1,109 @@
+:::{#sol-prac-gauss-iid-mean}
+
+<!-- restated-ok: practice exercise on the page's worked results; @thm-max-gaussian-loglik states the general result -->
+
+The [derivative](@mds:def-derivative) of the [log-likelihood](#def-loglik) with respect to $\mean$ is:
+
+$$
+\ba
+\deriv{\mean}\llik
+&= \deriv{\mean}\sb{-\frac{\nobs}{2}\logf{2\circconst\varpar}
+   - \frac{1}{2\varpar}\sumin (\rvar_\iobs - \mean)^2}
+\\ &\quad \text{(@eq-prac-gauss-iid-loglik)}
+\\
+&= \deriv{\mean}\sb{-\frac{\nobs}{2}\logf{2\circconst\varpar}}
+   + \deriv{\mean}\sb{-\frac{1}{2\varpar}\sumin (\rvar_\iobs - \mean)^2}
+\\ &\quad \text{(linearity of differentiation)}
+\\
+&= 0 + \deriv{\mean}\sb{-\frac{1}{2\varpar}\sumin (\rvar_\iobs - \mean)^2}
+\\ &\quad \text{(derivative of a constant)}
+\\
+&= \deriv{\mean}\sb{-\frac{1}{2\varpar}\sumin (\rvar_\iobs - \mean)^2}
+\\ &\quad \text{(drop the zero term)}
+\\
+&= -\frac{1}{2\varpar}\deriv{\mean}\sumin (\rvar_\iobs - \mean)^2
+\\ &\quad \text{(constant multiple rule)}
+\\
+&= -\frac{1}{2\varpar}\sumin \deriv{\mean}(\rvar_\iobs - \mean)^2
+\\ &\quad \text{(derivative of a sum is the sum of derivatives)}
+\\
+&= -\frac{1}{2\varpar}\sumin 2(\rvar_\iobs - \mean)\deriv{\mean}(\rvar_\iobs - \mean)
+\\ &\quad \text{(chain rule, outer function $u^2$)}
+\ea
+$$ {#eq-prac-gauss-mean-outer}
+
+The inner derivative is:
+
+$$
+\ba
+\deriv{\mean}(\rvar_\iobs - \mean)
+&= \deriv{\mean} \rvar_\iobs - \deriv{\mean} \mean
+&& \text{(linearity of differentiation)}
+\\
+&= 0 - \deriv{\mean} \mean
+&& \text{($\rvar_\iobs$ does not depend on $\mean$)}
+\\
+&= 0 - 1
+&& \text{(derivative of $\mean$ with respect to itself)}
+\\
+&= -1
+&& \text{(subtract)}
+\ea
+$$ {#eq-prac-gauss-mean-inner}
+
+Substituting the inner derivative back in:
+
+$$
+\ba
+\deriv{\mean}\llik
+&= -\frac{1}{2\varpar}\sumin 2(\rvar_\iobs - \mean) \cdot (-1)
+&& \text{(inner derivative is $-1$)}
+\\
+&= -\frac{1}{2\varpar}\sumin -2(\rvar_\iobs - \mean)
+&& \text{(multiply)}
+\\
+&= -\frac{1}{2\varpar} \cdot (-2) \sumin (\rvar_\iobs - \mean)
+&& \text{(factor the constant $-2$ out of the sum)}
+\\
+&= \frac{1}{\varpar}\sumin (\rvar_\iobs - \mean)
+&& \text{(multiply the constants)}
+\\
+&= \frac{1}{\varpar}\paren{\sumin \rvar_\iobs - \sumin \mean}
+&& \text{(distribute the sum over the terms)}
+\\
+&= \frac{1}{\varpar}\paren{\sumin \rvar_\iobs - \nobs\mean}
+&& \text{(sum of $\nobs$ copies of $\mean$)}
+\ea
+$$ {#eq-prac-gauss-mean-score}
+
+Setting this derivative to zero:
+
+$$
+\ba
+0
+&= \frac{1}{\varpar}\paren{\sumin \rvar_\iobs - \nobs\emean_{ML}}
+&& \text{(set the derivative to zero)}
+\\
+0
+&= \sumin \rvar_\iobs - \nobs\emean_{ML}
+&& \text{(multiply both sides by $\varpar$)}
+\\
+\nobs\emean_{ML}
+&= \sumin \rvar_\iobs
+&& \text{(add $\nobs\emean_{ML}$ to both sides)}
+\\
+\emean_{ML}
+&= \avgin \rvar_\iobs
+&& \text{(divide both sides by $\nobs$)}
+\\
+&= \rvarbar
+&& \text{(definition of the sample mean)}
+\ea
+$$ {#eq-prac-gauss-mean-mle}
+
+The derivative in @eq-prac-gauss-mean-score is positive when $\mean < \rvarbar$
+and negative when $\mean > \rvarbar$,
+so the log-likelihood has its [maximum](@mds:def-maximum) at $\emean_{ML} = \rvarbar$.
+This maximum is at the same place for every value of $\varpar$.
+
+:::

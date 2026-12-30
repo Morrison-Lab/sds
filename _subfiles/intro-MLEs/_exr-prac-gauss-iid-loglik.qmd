@@ -1,0 +1,10 @@
+::: {#exr-prac-gauss-iid-loglik}
+#### Gaussian log-likelihood
+
+@exr-prac-gauss-iid-lik describes the [sample](#def-sample).
+
+Express the [log-likelihood](#def-loglik) $\llik(\mean, \varpar; \vx)$ in simplified form,
+as the [sum](@mds:def-summation) of a term that depends on the [observed values](@pds:def-realization) only through $\nobs$
+and a term that depends on the observed values only through $\sumin (\rvar_\iobs - \mean)^2$.
+
+:::
