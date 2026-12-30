@@ -7,7 +7,7 @@ For the [OLS](#def-ols) fit of a [simple linear regression](#def-linear-regressi
 the [coefficient of determination](#def-r-squared) $R^2$ is the [explained sum of squares](#def-explained-sum-of-squares) divided by the [total sum of squares](#def-tss):
 
 $$
-R^2 = \frac{\operatorname{ESS}(\eintcoef, \ecoef{\predvar})}{\TSS}.
+R^2 = \frac{\ESS(\eintcoef, \ecoef{\predvar})}{\TSS}.
 $$ {#eq-r-squared-explained}
 :::
 
@@ -24,7 +24,7 @@ R^2
 && \text{(write 1 as a quotient)}\\
 &= \frac{\TSS - \RSS(\eintcoef, \ecoef{\predvar})}{\TSS}
 && \text{(subtract the quotients)}\\
-&= \frac{\operatorname{ESS}(\eintcoef, \ecoef{\predvar})}{\TSS}
+&= \frac{\ESS(\eintcoef, \ecoef{\predvar})}{\TSS}
 && \text{(the TSS is the ESS plus the RSS)}
 \end{aligned}
 $$ {#eq-r-squared-explained-proof}

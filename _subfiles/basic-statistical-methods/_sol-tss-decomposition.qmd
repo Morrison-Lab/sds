@@ -5,7 +5,7 @@ We add the [residual sum of squares](#def-rss) from @lem-rss-ols-fit to the [exp
 
 $$
 \begin{aligned}
-\operatorname{ESS}(\eintcoef, \ecoef{\predvar}) + \RSS(\eintcoef, \ecoef{\predvar})
+\ESS(\eintcoef, \ecoef{\predvar}) + \RSS(\eintcoef, \ecoef{\predvar})
 &= \frac{\sspredout^2}{\sspred} + \ssout - \frac{\sspredout^2}{\sspred}
 && \text{(substitute both sums)}\\
 &= \ssout + \frac{\sspredout^2}{\sspred} - \frac{\sspredout^2}{\sspred}

@@ -3,7 +3,7 @@
 
 Consider a [simple linear regression](#def-linear-regression) whose [predictor](@pds:def-input) has a positive [centered sum of squares](#def-centered-sums) $\sspred$.
 
-Express the [explained sum of squares](#def-explained-sum-of-squares) $\operatorname{ESS}(\eintcoef, \ecoef{\predvar})$
+Express the [explained sum of squares](#def-explained-sum-of-squares) $\ESS(\eintcoef, \ecoef{\predvar})$
 at the [OLS estimates](#thm-ols-slr)
 in terms of $\sspred$ and the [centered sum of cross-products](#def-centered-cross-product) $\sspredout$.
 :::

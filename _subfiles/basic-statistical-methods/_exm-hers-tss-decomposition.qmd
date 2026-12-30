@@ -4,13 +4,13 @@
 #### The three sums of squares for glucose and BMI in HERS
 
 Consider the [fit of glucose on BMI](#exm-hers-slr).
-We compute three sums from their definitions:
+We compute three [sums](@mds:def-summation) from their definitions:
 
 - the [total sum of squares](#def-tss)
 - the [explained sum of squares](#def-explained-sum-of-squares)
 - the [residual sum of squares](#def-rss)
 
-We then compare the first with the [sum](@mds:def-summation) of the other two:
+We then compare the first with the sum of the other two:
 
 ```{r}
 #| label: hers-tss-decomposition
@@ -56,7 +56,10 @@ sums_data |>
     `Fitted value minus mean (mg/dL)` = explained
   ) |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = `BMI (kg/m^2)`, y = `Fitted value minus mean (mg/dL)`) +
+  ggplot2::aes(
+    x = `BMI (kg/m^2)`,
+    y = `Fitted value minus mean (mg/dL)`
+  ) +
   ggplot2::geom_point(alpha = 0.2) +
   ggplot2::geom_hline(yintercept = 0, color = "firebrick") +
   ggplot2::expand_limits(y = residual_range)

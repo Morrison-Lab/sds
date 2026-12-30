@@ -26,7 +26,7 @@ We [square](@mds:def-square) these differences and add them:
 
 $$
 \begin{aligned}
-\operatorname{ESS}(\eintcoef, \ecoef{\predvar})
+\ESS(\eintcoef, \ecoef{\predvar})
 &= \sumin \sqf{\ecoef{\predvar} \paren{\predvar_\iobs - \predbar}}
 && \text{(substitute the differences)}\\
 &= \sumin \ecoef{\predvar}^2 \sqf{\predvar_\iobs - \predbar}

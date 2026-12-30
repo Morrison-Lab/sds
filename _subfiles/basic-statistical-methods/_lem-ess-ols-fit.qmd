@@ -6,7 +6,7 @@ the [explained sum of squares](#def-explained-sum-of-squares) at the [OLS estima
 is the [square](@mds:def-square) of the [centered sum of cross-products](#def-centered-cross-product) $\sspredout$, divided by $\sspred$:
 
 $$
-\operatorname{ESS}(\eintcoef, \ecoef{\predvar}) = \frac{\sspredout^2}{\sspred}.
+\ESS(\eintcoef, \ecoef{\predvar}) = \frac{\sspredout^2}{\sspred}.
 $$ {#eq-ess-ols-fit}
 :::
 
@@ -38,7 +38,7 @@ We [square](@mds:def-square) these differences and add them:
 
 $$
 \begin{aligned}
-\operatorname{ESS}(\eintcoef, \ecoef{\predvar})
+\ESS(\eintcoef, \ecoef{\predvar})
 &= \sumin \sqf{\ecoef{\predvar} \paren{\predvar_\iobs - \predbar}}
 && \text{(substitute the differences)}\\
 &= \sumin \ecoef{\predvar}^2 \sqf{\predvar_\iobs - \predbar}

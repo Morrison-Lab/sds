@@ -5,7 +5,7 @@ For the [OLS](#def-ols) fit of a [simple linear regression](#def-linear-regressi
 the [total sum of squares](#def-tss) is the [sum](@mds:def-summation) of the [explained sum of squares](#def-explained-sum-of-squares) and the [residual sum of squares](#def-rss):
 
 $$
-\TSS = \operatorname{ESS}(\eintcoef, \ecoef{\predvar}) + \RSS(\eintcoef, \ecoef{\predvar}).
+\TSS = \ESS(\eintcoef, \ecoef{\predvar}) + \RSS(\eintcoef, \ecoef{\predvar}).
 $$ {#eq-tss-decomposition}
 :::
 
@@ -16,7 +16,7 @@ We add the [residual sum of squares](#def-rss) from @lem-rss-ols-fit to the [exp
 
 $$
 \begin{aligned}
-\operatorname{ESS}(\eintcoef, \ecoef{\predvar}) + \RSS(\eintcoef, \ecoef{\predvar})
+\ESS(\eintcoef, \ecoef{\predvar}) + \RSS(\eintcoef, \ecoef{\predvar})
 &= \frac{\sspredout^2}{\sspred} + \ssout - \frac{\sspredout^2}{\sspred}
 && \text{(substitute both sums)}\\
 &= \ssout + \frac{\sspredout^2}{\sspred} - \frac{\sspredout^2}{\sspred}
