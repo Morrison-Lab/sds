@@ -51,7 +51,7 @@ $$
 \end{aligned}
 $$ {#eq-cauchy-information}
 
-The step marked "sine" uses $2 \tan \phi / \paren{1 + \tan^2 \phi} = \sin (2 \phi)$.
+The step marked "[sine](@mds:def-sine)" uses $2 \tan \phi / \paren{1 + \tan^2 \phi} = \sin (2 \phi)$.
 The last step uses the [mean](@pds:def-expectation) of $\sin^2 (2 \phi)$,
 which is $\tfrac12$.
 
