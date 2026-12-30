@@ -9,7 +9,7 @@ $$
 \deriv{\varpar}\llik
 &= \deriv{\varpar}\sb{-\frac{\nobs}{2}\logf{2\circconst\varpar}
    - \frac{1}{2\varpar}\sumin (\rvar_\iobs - \mean)^2}
-\\ &\quad \text{(@exr-prac-gauss-iid-loglik)}
+\\ &\quad \text{(@eq-prac-gauss-iid-loglik)}
 \\
 &= \deriv{\varpar}\sb{-\frac{\nobs}{2}\paren{\logf{2\circconst} + \logf{\varpar}}
    - \frac{1}{2\varpar}\sumin (\rvar_\iobs - \mean)^2}
@@ -93,6 +93,9 @@ $$
 \ea
 $$ {#eq-prac-gauss-variance-solve}
 
+This solution holds for each fixed value of $\mean$.
+The log-likelihood is largest at $\mean = \emean_{ML}$ for every value of $\varpar$,
+since the [estimate](#def-estimate) in @eq-prac-gauss-mean-mle does not depend on it.
 Substituting $\emean_{ML} = \rvarbar$:
 
 $$
@@ -104,7 +107,8 @@ the derivative in @eq-prac-gauss-variance-score is positive for every $\varpar$ 
 and negative for every $\varpar$ above the solution,
 so the solution is a [maximum](@mds:def-maximum).
 
-This [maximum likelihood](#def-mle) [estimator](#def-estimator) of $\varpar$ is [biased](#def-bias).
+This [maximum likelihood](#def-mle) [estimator](#def-estimator) of $\varpar$ is [biased](#def-bias),
+as @exm-biased-variance-mle shows.
 The [unbiased](#def-unbiased) [sample variance](#def-sample-variance) divides by $\nobs-1$.
 
 :::

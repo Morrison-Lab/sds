@@ -12,7 +12,7 @@ $$
 \\
 &= \logf{(2\circconst\varpar)^{-\nobs/2}
   \expf{-\frac{1}{2\varpar}\sumin (\rvar_\iobs-\mean)^2}}
-\\ &\quad \text{(@exr-prac-gauss-iid-lik)}
+\\ &\quad \text{(@eq-prac-gauss-iid-lik)}
 \\
 &= \logf{(2\circconst\varpar)^{-\nobs/2}}
   + \logf{\expf{-\frac{1}{2\varpar}\sumin (\rvar_\iobs-\mean)^2}}

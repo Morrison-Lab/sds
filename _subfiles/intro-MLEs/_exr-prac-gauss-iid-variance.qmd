@@ -4,7 +4,7 @@
 @exr-prac-gauss-iid-lik describes the [sample](#def-sample).
 
 Derive the [maximum likelihood estimate](#def-mle) $\evarpar_{ML}$ of $\varpar$
-from the [log-likelihood](#def-loglik) in @exr-prac-gauss-iid-loglik
-and the [estimate](#def-estimate) $\emean_{ML} = \rvarbar$ from @exr-prac-gauss-iid-mean.
+from the [log-likelihood](#def-loglik) in @eq-prac-gauss-iid-loglik
+and the [estimate](#def-estimate) $\emean_{ML} = \rvarbar$ from @eq-prac-gauss-mean-mle.
 
 :::
