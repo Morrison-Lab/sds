@@ -1,0 +1,32 @@
+:::{#sol-prac-gauss-iid-lik}
+
+<!-- restated-ok: practice exercise on the page's worked results; @thm-max-gaussian-loglik states the general result -->
+
+The [likelihood](#def-lik) is:
+
+$$
+\ba
+\Lik(\mean, \varpar; \vx)
+&= \prodin (2\circconst\varpar)^{-1/2}
+  \expf{-\frac{(\rvar_\iobs - \mean)^2}{2\varpar}}
+\\ &\quad \text{(likelihood of an $\iid$ sample)}
+\\
+&= \paren{\prodin (2\circconst\varpar)^{-1/2}}
+  \paren{\prodin \expf{-\frac{(\rvar_\iobs - \mean)^2}{2\varpar}}}
+\\ &\quad \text{(regroup the factors of the product)}
+\\
+&= (2\circconst\varpar)^{-\nobs/2}
+  \prodin \expf{-\frac{(\rvar_\iobs - \mean)^2}{2\varpar}}
+\\ &\quad \text{(product of $\nobs$ copies of a power)}
+\\
+&= (2\circconst\varpar)^{-\nobs/2}
+  \expf{\sumin -\frac{(\rvar_\iobs - \mean)^2}{2\varpar}}
+\\ &\quad \text{(product of exponentials)}
+\\
+&= (2\circconst\varpar)^{-\nobs/2}
+  \expf{-\frac{1}{2\varpar}\sumin (\rvar_\iobs-\mean)^2}
+\\ &\quad \text{(factor the constant out of the sum)}
+\ea
+$$ {#eq-prac-gauss-iid-lik}
+
+:::

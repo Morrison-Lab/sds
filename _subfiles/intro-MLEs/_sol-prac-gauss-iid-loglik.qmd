@@ -1,0 +1,31 @@
+:::{#sol-prac-gauss-iid-loglik}
+
+<!-- restated-ok: practice exercise on the page's worked results; @thm-max-gaussian-loglik states the general result -->
+
+The [log-likelihood](#def-loglik) is:
+
+$$
+\ba
+\llik(\mean, \varpar; \vx)
+&= \logf{\Lik(\mean, \varpar; \vx)}
+\\ &\quad \text{(definition of the log-likelihood)}
+\\
+&= \logf{(2\circconst\varpar)^{-\nobs/2}
+  \expf{-\frac{1}{2\varpar}\sumin (\rvar_\iobs-\mean)^2}}
+\\ &\quad \text{(@exr-prac-gauss-iid-lik)}
+\\
+&= \logf{(2\circconst\varpar)^{-\nobs/2}}
+  + \logf{\expf{-\frac{1}{2\varpar}\sumin (\rvar_\iobs-\mean)^2}}
+\\ &\quad \text{(log of a product)}
+\\
+&= -\frac{\nobs}{2}\logf{2\circconst\varpar}
+  + \logf{\expf{-\frac{1}{2\varpar}\sumin (\rvar_\iobs-\mean)^2}}
+\\ &\quad \text{(log of a power)}
+\\
+&= -\frac{\nobs}{2}\logf{2\circconst\varpar}
+   - \frac{1}{2\varpar}\sumin (\rvar_\iobs - \mean)^2
+\\ &\quad \text{($\logt$ undoes $\expt$)}
+\ea
+$$ {#eq-prac-gauss-iid-loglik}
+
+:::

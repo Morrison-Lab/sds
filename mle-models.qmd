@@ -267,6 +267,34 @@ resources:
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/intro-MLEs/_sol-prac-gauss-iid-lik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/intro-MLEs/_exr-prac-gauss-iid-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/intro-MLEs/_sol-prac-gauss-iid-loglik.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/intro-MLEs/_exr-prac-gauss-iid-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/intro-MLEs/_sol-prac-gauss-iid-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/intro-MLEs/_exr-prac-gauss-iid-variance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/intro-MLEs/_sol-prac-gauss-iid-variance.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/intro-MLEs/_exr-prac-score-zero.qmd >}}
 
 {{< slidebreak >}}

@@ -1,0 +1,10 @@
+::: {#exr-prac-gauss-iid-variance}
+#### Maximum likelihood estimate of a Gaussian variance
+
+@exr-prac-gauss-iid-lik describes the [sample](#def-sample).
+
+Derive the [maximum likelihood estimate](#def-mle) $\evarpar_{ML}$ of $\varpar$
+from the [log-likelihood](#def-loglik) in @exr-prac-gauss-iid-loglik
+and the [estimate](#def-estimate) $\emean_{ML} = \rvarbar$ from @exr-prac-gauss-iid-mean.
+
+:::

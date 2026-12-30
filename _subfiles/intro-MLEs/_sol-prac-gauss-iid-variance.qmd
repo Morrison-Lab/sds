@@ -1,0 +1,110 @@
+:::{#sol-prac-gauss-iid-variance}
+
+<!-- restated-ok: practice exercise on the page's worked results; @thm-max-gaussian-loglik states the general result -->
+
+The [derivative](@mds:def-derivative) of the [log-likelihood](#def-loglik) with respect to $\varpar$ is:
+
+$$
+\ba
+\deriv{\varpar}\llik
+&= \deriv{\varpar}\sb{-\frac{\nobs}{2}\logf{2\circconst\varpar}
+   - \frac{1}{2\varpar}\sumin (\rvar_\iobs - \mean)^2}
+\\ &\quad \text{(@exr-prac-gauss-iid-loglik)}
+\\
+&= \deriv{\varpar}\sb{-\frac{\nobs}{2}\paren{\logf{2\circconst} + \logf{\varpar}}
+   - \frac{1}{2\varpar}\sumin (\rvar_\iobs - \mean)^2}
+\\ &\quad \text{(log of a product)}
+\\
+&= \deriv{\varpar}\sb{-\frac{\nobs}{2}\logf{2\circconst} - \frac{\nobs}{2}\logf{\varpar}
+   - \frac{1}{2\varpar}\sumin (\rvar_\iobs - \mean)^2}
+\\ &\quad \text{(distribute $-\tfrac{\nobs}{2}$)}
+\\
+&= \deriv{\varpar}\sb{-\frac{\nobs}{2}\logf{2\circconst} - \frac{\nobs}{2}\logf{\varpar}
+   - \frac{1}{2}(\varpar)^{-1}\sumin (\rvar_\iobs - \mean)^2}
+\\ &\quad \text{(write $\tfrac{1}{2\varpar}$ as $\tfrac{1}{2}(\varpar)^{-1}$)}
+\\
+&= \deriv{\varpar}\sb{-\frac{\nobs}{2}\logf{2\circconst}}
+   + \deriv{\varpar}\sb{-\frac{\nobs}{2}\logf{\varpar}}
+\\ &\quad
+   + \deriv{\varpar}\sb{-\frac{1}{2}(\varpar)^{-1}\sumin (\rvar_\iobs - \mean)^2}
+\\ &\quad \text{(linearity of differentiation)}
+\\
+&= 0 + \deriv{\varpar}\sb{-\frac{\nobs}{2}\logf{\varpar}}
+   + \deriv{\varpar}\sb{-\frac{1}{2}(\varpar)^{-1}\sumin (\rvar_\iobs - \mean)^2}
+\\ &\quad \text{(derivative of a constant)}
+\\
+&= \deriv{\varpar}\sb{-\frac{\nobs}{2}\logf{\varpar}}
+   + \deriv{\varpar}\sb{-\frac{1}{2}(\varpar)^{-1}\sumin (\rvar_\iobs - \mean)^2}
+\\ &\quad \text{(drop the zero term)}
+\\
+&= \deriv{\varpar}\sb{-\frac{\nobs}{2}\logf{\varpar}}
+   + \deriv{\varpar}\sb{-\frac{1}{2}\sumin (\rvar_\iobs - \mean)^2 (\varpar)^{-1}}
+\\ &\quad \text{(reorder the factors)}
+\\
+&= -\frac{\nobs}{2}\deriv{\varpar}\logf{\varpar}
+   - \frac{1}{2}\sumin (\rvar_\iobs - \mean)^2 \deriv{\varpar}(\varpar)^{-1}
+\\ &\quad \text{(constant multiple rule)}
+\\
+&= -\frac{\nobs}{2}(\varpar)^{-1}
+   - \frac{1}{2}\sumin (\rvar_\iobs - \mean)^2 \deriv{\varpar}(\varpar)^{-1}
+\\ &\quad \text{(derivative of $\log$)}
+\\
+&= -\frac{\nobs}{2}(\varpar)^{-1}
+   - \frac{1}{2}\sumin (\rvar_\iobs - \mean)^2 \paren{-(\varpar)^{-2}}
+\\ &\quad \text{(power rule)}
+\\
+&= -\frac{\nobs}{2}(\varpar)^{-1}
+   + \frac{1}{2}\sumin (\rvar_\iobs - \mean)^2 (\varpar)^{-2}
+\\ &\quad \text{(multiply)}
+\\
+&= -\frac{\nobs}{2}(\varpar)^{-1}
+   + \frac{1}{2}(\varpar)^{-2}\sumin (\rvar_\iobs - \mean)^2
+\\ &\quad \text{(reorder the factors)}
+\ea
+$$ {#eq-prac-gauss-variance-score}
+
+Setting this derivative to zero and solving for $\varpar$:
+
+$$
+\ba
+0
+&= -\frac{\nobs}{2}(\varpar)^{-1} + \frac{1}{2}(\varpar)^{-2}\sumin (\rvar_\iobs - \mean)^2
+&& \text{(set to zero)}
+\\
+\frac{\nobs}{2}(\varpar)^{-1}
+&= \frac{1}{2}(\varpar)^{-2}\sumin (\rvar_\iobs - \mean)^2
+&& \text{(add $\tfrac{\nobs}{2}(\varpar)^{-1}$)}
+\\
+\nobs(\varpar)^{-1}(\varpar)^2
+&= (\varpar)^{-2}(\varpar)^2\sumin (\rvar_\iobs - \mean)^2
+&& \text{(multiply by $2(\varpar)^2$)}
+\\
+\nobs\varpar
+&= (\varpar)^{-2}(\varpar)^2\sumin (\rvar_\iobs - \mean)^2
+&& \text{($(\varpar)^{-1}(\varpar)^2 = \varpar$)}
+\\
+\nobs\varpar
+&= \sumin (\rvar_\iobs - \mean)^2
+&& \text{($(\varpar)^{-2}(\varpar)^2 = 1$)}
+\\
+\varpar
+&= \avgin (\rvar_\iobs - \mean)^2
+&& \text{(divide by $\nobs$)}
+\ea
+$$ {#eq-prac-gauss-variance-solve}
+
+Substituting $\emean_{ML} = \rvarbar$:
+
+$$
+\evarpar_{ML} = \avgin (\rvar_\iobs - \rvarbar)^2
+$$ {#eq-prac-gauss-variance-mle}
+
+When the [observed values](@pds:def-realization) are not all equal,
+the derivative in @eq-prac-gauss-variance-score is positive for every $\varpar$ below the solution
+and negative for every $\varpar$ above the solution,
+so the solution is a [maximum](@mds:def-maximum).
+
+This [maximum likelihood](#def-mle) [estimator](#def-estimator) of $\varpar$ is [biased](#def-bias).
+The [unbiased](#def-unbiased) [sample variance](#def-sample-variance) divides by $\nobs-1$.
+
+:::
