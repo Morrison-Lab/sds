@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 19:52:53 (PST)
+Last modified: 2026-12-29 20:34:35 (PST)
 
 # 1 Empirical distribution
 
@@ -18,6 +18,10 @@ Last modified: 2026-12-29 19:52:53 (PST)
 
 > **NOTE:**
 >
+> **Example 1 (Frequency)** Suppose the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) are $4, 1, 7, 3$, and let $A= [2, 5)$. Two of the four values lie in the set: 4 and 3. So the [frequency](#def-frequency) of the set is ${n_{A}} = 2$.
+
+> **NOTE:**
+>
 > **Definition 2 (Relative frequency)** The **relative frequency** of a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ in a [sample](exploratory-descriptive.llms.md#def-sample) of $n$ [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) is its [frequency](#def-frequency) divided by the sample size [\[4\]](#ref-wiktionary_relative_frequency). We [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) it by ${f_{A}}$:
 >
 > $${f_{A}} \stackrel{\text{def}}{=}\frac{{n_{A}}}{n}. \tag{2}$$
@@ -26,7 +30,7 @@ Last modified: 2026-12-29 19:52:53 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (Numerical example: frequency and relative frequency)** Suppose the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) are $4, 1, 7, 3$, so $n= 4$, and let $A= [2, 5)$. Two of the four values lie in the set: 4 and 3. So the [frequency](#def-frequency) of the set is ${n_{A}} = 2$. Its [relative frequency](#def-relative-frequency) is ${f_{A}} = 2/4$, or $0.5$.
+> **Example 2 (Relative frequency)** In the setting of [Example 1](#exm-frequency), with $n= 4$ [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization), the [relative frequency](#def-relative-frequency) of the set is ${f_{A}} = 2/4$, or $0.5$.
 
 > **NOTE:**
 >
@@ -38,7 +42,7 @@ Last modified: 2026-12-29 19:52:53 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Numerical example: empirical distribution)** Suppose the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) are $4, 1, 7, 3$, so $n= 4$, and let $A= [2, 5)$. The [relative frequency](#def-relative-frequency) of the set is ${f_{A}} = 0.5$. So the [empirical distribution](#def-empirical-distribution) gives it [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\mathop{\widehat{\Pr}}\nolimits\mathopen{}\left(A\right)\mathclose{}} = 0.5$. Each observed value has probability $1/4$, and any set containing none of them has probability $0$.
+> **Example 3 (Empirical distribution)** Suppose the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) are $4, 1, 7, 3$, so $n= 4$, and let $A= [2, 5)$. The [relative frequency](#def-relative-frequency) of the set is ${f_{A}} = 0.5$. So the [empirical distribution](#def-empirical-distribution) gives it [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\mathop{\widehat{\Pr}}\nolimits\mathopen{}\left(A\right)\mathclose{}} = 0.5$. Each observed value has probability $1/4$, and any set containing none of them has probability $0$.
 
 > **NOTE:**
 >
@@ -60,7 +64,7 @@ Last modified: 2026-12-29 19:52:53 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (Numerical example: empirical CDF)** Suppose the observed values are $4, 1, 7, 3$, so $n = 4$. Two of the four values (1 and 3) are at most 3.5, so:
+> **Example 4 (Numerical example: empirical CDF)** Suppose the observed values are $4, 1, 7, 3$, so $n = 4$. Two of the four values (1 and 3) are at most 3.5, so:
 >
 > $$\begin{aligned}
 > \hat F(3.5)
@@ -92,7 +96,7 @@ Last modified: 2026-12-29 19:52:53 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Numerical example: order statistics)** If the observed values are $4, 1, 7, 3$, then the order statistics are $x_{(1)} = 1$, $x_{(2)} = 3$, $x_{(3)} = 4$, and $x_{(4)} = 7$.
+> **Example 5 (Numerical example: order statistics)** If the observed values are $4, 1, 7, 3$, then the order statistics are $x_{(1)} = 1$, $x_{(2)} = 3$, $x_{(3)} = 4$, and $x_{(4)} = 7$.
 
 > **NOTE:**
 >
@@ -149,7 +153,7 @@ The [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) $F$ 
 
 > **NOTE:**
 >
-> **Example 5 (Numerical example: sample quantiles)** Using the same data $4, 1, 7, 3$, with order statistics $1, 3, 4, 7$, [Theorem 1](#thm-sample-quantile-order-statistics) says the sample quantile function is a step function:
+> **Example 6 (Numerical example: sample quantiles)** Using the same data $4, 1, 7, 3$, with order statistics $1, 3, 4, 7$, [Theorem 1](#thm-sample-quantile-order-statistics) says the sample quantile function is a step function:
 >
 > - $\hat Q(p) = 1$ for $0 < p \le 1/4$;
 > - $\hat Q(p) = 3$ for $1/4 < p \le 1/2$;
