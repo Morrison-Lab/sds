@@ -1,0 +1,79 @@
+::: {#exm-explained-sum-of-squares}
+#### Explained sum of squares of a line through three points
+
+Consider the three [outcomes](@pds:def-outcome) of @exm-tss, $1$, $2$, and $2$.
+Let their [predictor](@pds:def-input) values be $0$, $1$, and $2$.
+The [sample mean](#def-sample-mean) of the outcomes is $\outbar = 5/3$.
+The [OLS](#def-ols) line has [intercept term](@mds:def-intercept-term) $\eintcoef = 7/6$ and [slope](@mds:def-slope) $\ecoef{\predvar} = 1/2$.
+The [fitted values](@lds:def-fitted-value) are $7/6$, $5/3$, and $13/6$. <!-- check-forward-crossrefs: allow: lds holds the definition of a fitted value, and every regression page here uses it -->
+@fig-explained-sum-of-squares draws their differences from $\outbar$.
+
+```{r}
+#| label: fig-explained-sum-of-squares
+#| code-fold: true
+#| code-summary: "Code: draw the fitted values and the mean"
+#| fig-cap: >-
+#|   Three outcomes (open circles), the OLS line, and the fitted values
+#|   (filled circles).
+#|   The dashed line is the sample mean of the outcomes.
+#|   Each red segment runs from the sample mean to a fitted value.
+#| fig-alt: >-
+#|   Plot of outcome against predictor. The open circles are at (0, 1),
+#|   (1, 2), and (2, 2). A line rises from 1.17 at 0 to 2.17 at 2. A dashed
+#|   horizontal line is at 1.67. Red vertical segments of length 0.5 join
+#|   the two lines at 0 and at 2, and the lines cross at 1.
+#| fig-width: 5
+#| fig-height: 3.5
+predictor_values <- c(0, 1, 2)
+outcome_values <- c(1, 2, 2)
+three_points <- tibble::tibble(
+  x = predictor_values,
+  y = outcome_values
+)
+three_fit <- lm(y ~ x, data = three_points)
+three_sums <- three_fit |>
+  broom::augment() |>
+  dplyr::mutate(y_mean = mean(y)) |>
+  labelled::set_variable_labels(x = "Predictor", y = "Outcome")
+
+three_sums |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = y) +
+  ggplot2::geom_point(shape = 1, size = 3) +
+  ggplot2::geom_line(
+    ggplot2::aes(y = .fitted),
+    color = "steelblue"
+  ) +
+  ggplot2::geom_line(
+    ggplot2::aes(y = y_mean),
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(xend = x, y = y_mean, yend = .fitted),
+    color = "firebrick",
+    linewidth = 1
+  ) +
+  ggplot2::geom_point(
+    ggplot2::aes(y = .fitted),
+    color = "steelblue",
+    size = 3
+  )
+```
+
+The [explained sum of squares](#def-explained-sum-of-squares) is
+
+$$
+\begin{aligned}
+\ESS(\eintcoef, \ecoef{\predvar})
+&= \sqf{\tfrac{7}{6} - \tfrac{5}{3}} + \sqf{\tfrac{5}{3} - \tfrac{5}{3}} + \sqf{\tfrac{13}{6} - \tfrac{5}{3}}
+&& \text{(definition of the ESS)}\\
+&= \sqf{-\tfrac{1}{2}} + \sqf{0} + \sqf{\tfrac{1}{2}}
+&& \text{(subtract)}\\
+&= \tfrac{1}{4} + 0 + \tfrac{1}{4}
+&& \text{(square)}\\
+&= \tfrac{1}{2}
+&& \text{(add)}
+\end{aligned}
+$$ {#eq-explained-sum-of-squares-exm}
+
+:::

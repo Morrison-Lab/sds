@@ -1,0 +1,51 @@
+::: {#sol-ess-ols-fit}
+
+The [slope](@mds:def-slope) and the [intercept term](@mds:def-intercept-term) are $\ecoef{\predvar} = \sspredout / \sspred$ and $\eintcoef = \outbar - \ecoef{\predvar} \predbar$,
+by the [theorem on OLS estimates](#thm-ols-slr).
+So the difference between a [fitted value](@lds:def-fitted-value) and $\outbar$ is <!-- check-forward-crossrefs: allow: lds holds the definition of a fitted value, and every regression page here uses it -->
+
+$$
+\begin{aligned}
+\fitted_\iobs - \outbar
+&= \eintcoef + \ecoef{\predvar} \predvar_\iobs - \outbar
+&& \text{(definition of a fitted value)}\\
+&= \outbar - \ecoef{\predvar} \predbar + \ecoef{\predvar} \predvar_\iobs - \outbar
+&& \text{(substitute $\eintcoef$)}\\
+&= \ecoef{\predvar} \predvar_\iobs - \ecoef{\predvar} \predbar + \outbar - \outbar
+&& \text{(reorder the terms)}\\
+&= \ecoef{\predvar} \predvar_\iobs - \ecoef{\predvar} \predbar + 0
+&& \text{(subtract $\outbar$ from itself)}\\
+&= \ecoef{\predvar} \predvar_\iobs - \ecoef{\predvar} \predbar
+&& \text{(drop the 0)}\\
+&= \ecoef{\predvar} \paren{\predvar_\iobs - \predbar}
+&& \text{(factor out $\ecoef{\predvar}$)}
+\end{aligned}
+$$ {#eq-ess-ols-fit-difference-sol}
+
+We [square](@mds:def-square) these differences and add them:
+
+$$
+\begin{aligned}
+\ESS(\eintcoef, \ecoef{\predvar})
+&= \sumin \sqf{\ecoef{\predvar} \paren{\predvar_\iobs - \predbar}}
+&& \text{(substitute the differences)}\\
+&= \sumin \ecoef{\predvar}^2 \sqf{\predvar_\iobs - \predbar}
+&& \text{(square of a product)}\\
+&= \ecoef{\predvar}^2 \sumin \sqf{\predvar_\iobs - \predbar}
+&& \text{(constant factor out of the sum)}\\
+&= \ecoef{\predvar}^2 \sspred
+&& \text{(definition of $\sspred$)}\\
+&= \sqf{\frac{\sspredout}{\sspred}} \sspred
+&& \text{(substitute $\ecoef{\predvar}$)}\\
+&= \frac{\sspredout^2}{\sspred^2} \sspred
+&& \text{(square of a quotient)}\\
+&= \frac{\sspredout^2}{\sspred} \cdot \frac{\sspred}{\sspred}
+&& \text{(split the denominator)}\\
+&= \frac{\sspredout^2}{\sspred} \cdot 1
+&& \text{(divide $\sspred$ by itself)}\\
+&= \frac{\sspredout^2}{\sspred}
+&& \text{(multiply by 1)}
+\end{aligned}
+$$ {#eq-ess-ols-fit-sol}
+
+:::

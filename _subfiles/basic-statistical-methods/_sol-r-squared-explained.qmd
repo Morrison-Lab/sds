@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: R^2 is the usual symbol of the coefficient of determination, as in its definition on this page -->
+
+::: {#sol-r-squared-explained}
+
+By @thm-tss-decomposition:
+
+$$
+\begin{aligned}
+R^2
+&= 1 - \frac{\RSS(\eintcoef, \ecoef{\predvar})}{\TSS}
+&& \text{(definition of $R^2$)}\\
+&= \frac{\TSS}{\TSS} - \frac{\RSS(\eintcoef, \ecoef{\predvar})}{\TSS}
+&& \text{(write 1 as a quotient)}\\
+&= \frac{\TSS - \RSS(\eintcoef, \ecoef{\predvar})}{\TSS}
+&& \text{(subtract the quotients)}\\
+&= \frac{\ESS(\eintcoef, \ecoef{\predvar})}{\TSS}
+&& \text{(the TSS is the ESS plus the RSS)}
+\end{aligned}
+$$ {#eq-r-squared-explained-sol}
+
+:::
