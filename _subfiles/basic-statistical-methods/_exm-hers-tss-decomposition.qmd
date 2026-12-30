@@ -46,7 +46,7 @@ Its vertical scale is the one that @fig-hers-r-squared uses for the differences 
 #| fig-alt: >-
 #|   Scatterplot of the fitted value minus the mean against BMI. The points
 #|   lie on a straight line that rises from about -24 mg/dL at a BMI of 15 to
-#|   47 mg/dL at a BMI of 54, on a vertical axis from about -83 to 191 mg/dL.
+#|   47 mg/dL at a BMI of 54, on a vertical axis from about -95 to 205 mg/dL.
 #| fig-width: 5
 #| fig-height: 4
 residual_range <- range(glucose_fit$residuals)

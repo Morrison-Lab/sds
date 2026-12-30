@@ -67,7 +67,7 @@ $$
 \ESS(\eintcoef, \ecoef{\predvar})
 &= \sqf{\tfrac{7}{6} - \tfrac{5}{3}} + \sqf{\tfrac{5}{3} - \tfrac{5}{3}} + \sqf{\tfrac{13}{6} - \tfrac{5}{3}}
 && \text{(definition of the ESS)}\\
-&= \sqf{-\tfrac{1}{2}} + 0^2 + \sqf{\tfrac{1}{2}}
+&= \sqf{-\tfrac{1}{2}} + \sqf{0} + \sqf{\tfrac{1}{2}}
 && \text{(subtract)}\\
 &= \tfrac{1}{4} + 0 + \tfrac{1}{4}
 && \text{(square)}\\
