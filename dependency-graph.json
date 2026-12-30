@@ -4110,6 +4110,16 @@
    "position": 34
   },
   {
+   "id": "sds/least-squares-likelihood#cor-lrt-partial-f-limit",
+   "site": "sds",
+   "page": "least-squares-likelihood",
+   "div": "cor-lrt-partial-f-limit",
+   "kind": "cor",
+   "title": "For a fixed partial F-statistic, the likelihood ratio statistic approaches $\\df$ times it",
+   "external": false,
+   "position": 6
+  },
+  {
    "id": "sds/least-squares-likelihood#cor-mle-ols",
    "site": "sds",
    "page": "least-squares-likelihood",
@@ -4140,6 +4150,16 @@
    "position": 1
   },
   {
+   "id": "sds/least-squares-likelihood#thm-lrt-partial-f",
+   "site": "sds",
+   "page": "least-squares-likelihood",
+   "div": "thm-lrt-partial-f",
+   "kind": "thm",
+   "title": "The likelihood ratio statistic of nested Gaussian regressions is a function of the partial F-statistic",
+   "external": false,
+   "position": 5
+  },
+  {
    "id": "sds/least-squares-likelihood#thm-max-gaussian-loglik",
    "site": "sds",
    "page": "least-squares-likelihood",
@@ -4158,6 +4178,16 @@
    "title": "The likelihood ratio statistic of nested Gaussian regressions is a function of the ratio of their residual sums of squares",
    "external": false,
    "position": 4
+  },
+  {
+   "id": "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "site": "sds",
+   "page": "least-squares-likelihood",
+   "div": "thm-partial-f-large-sample",
+   "kind": "thm",
+   "title": "The distribution of $\\df$ times the partial F-statistic converges to a chi-square distribution",
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/linear-regression-inference#cor-coef-standard-error",
@@ -9064,6 +9094,10 @@
    "sds/intro-MLEs#thm-dist-mle"
   ],
   [
+   "sds/least-squares-likelihood#cor-lrt-partial-f-limit",
+   "sds/least-squares-likelihood#thm-lrt-partial-f"
+  ],
+  [
    "sds/least-squares-likelihood#cor-mle-ols",
    "lads/linear-algebra-vectors#def-column-vector"
   ],
@@ -9150,6 +9184,10 @@
   [
    "sds/least-squares-likelihood#thm-gaussian-loglik-rss",
    "sds/model-validation#def-mean-function"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-lrt-partial-f",
+   "sds/least-squares-likelihood#thm-nested-lrt"
   ],
   [
    "sds/least-squares-likelihood#thm-max-gaussian-loglik",

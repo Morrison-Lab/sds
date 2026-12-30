@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 13:54:40 (PST)
+Last modified: 2026-12-30 14:15:20 (PST)
 
 Fitting a regression by [least squares](correlation-regression.llms.md#def-ols), by the smallest [mean squared error](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse), and by [maximum likelihood](intro-MLEs.llms.md#def-mle) under [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) errors all give the same [estimate](estimation.llms.md#def-estimate) of the parameters of the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation).
 
@@ -539,9 +539,254 @@ slope_curve
 > >
 > > Figure 5: Approximate [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the [likelihood ratio statistic](intro-MLEs.llms.md#def-lrt-stat) under the [null hypothesis](inference.llms.md#def-null-hypothesis), $\chi^{2}_{2}$. The dashed line marks the [statistic](sufficiency.llms.md#def-statistic) of the two glucose models, and the shaded area to its right is the [p-value](inference.llms.md#def-p-value).
 
+# 5 The likelihood ratio statistic and the partial F-statistic
+
 > **NOTE:**
 >
-> *Remark 2* (The partial F-test and the likelihood ratio test agree in large samples). Let the [larger model](r-squared-nested-models.llms.md#def-nested-regression-models) of [Theorem 3](#thm-nested-lrt) have $p$ [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) besides the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and let the smaller one have $\operatorname{df}$ fewer. For large $n$ under the [null hypothesis](inference.llms.md#def-null-hypothesis) that the smaller model is correct, the relative drop $(\operatorname{RSS}_0 - \operatorname{RSS}_1) / \operatorname{RSS}_1$ is near $0$, where the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log) of one plus a small number is close to that number. So by [Equation 13](#eq-nested-lrt), $\Lambda$ is close to $n(\operatorname{RSS}_0 - \operatorname{RSS}_1) / \operatorname{RSS}_1$. The [statistic](sufficiency.llms.md#def-statistic) of the [partial F-test](r-squared-nested-models.llms.md#def-partial-f-test), multiplied by $\operatorname{df}$, is $(n- p- 1) (\operatorname{RSS}_0 - \operatorname{RSS}_1) / \operatorname{RSS}_1$, which is close to the same value when $n$ is much larger than $p$. Under the null hypothesis, both quantities therefore have approximately the $\chi^{2}_{\operatorname{df}}$ [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution). The partial F-test needs no large-sample approximation when the errors are [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal), while the [likelihood ratio test](intro-MLEs.llms.md#def-lrt-stat) does.
+> **Exercise 4 (Likelihood ratio statistic from a partial F-statistic)** Two [nested linear regression models](r-squared-nested-models.llms.md#def-nested-regression-models) have [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [errors](model-validation.llms.md#def-noise), and both use the same $n= 20$ [observations](exploratory-descriptive.llms.md#def-observation). The larger one has $p= 3$ [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) besides the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and the smaller one has $\operatorname{df}= 2$ fewer. Let $\operatorname{RSS}_0$ and $\operatorname{RSS}_1$ be the [residual sums of squares](correlation-regression.llms.md#def-rss) of the smaller and the larger fit.
+>
+> Express the [likelihood ratio statistic](intro-MLEs.llms.md#def-lrt-stat) $\Lambda$ as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of the [partial F-statistic](r-squared-nested-models.llms.md#def-partial-f-test) $F$.
+
+> **NOTE:**
+>
+> *Solution 4*. Here $n- p- 1$ is $20 - 3 - 1$, or 16. Solve [the formula for](r-squared-nested-models.llms.md#def-partial-f-test) $F$ for the relative drop in the [residual sum of squares](correlation-regression.llms.md#def-rss):
+>
+> $$\begin{aligned}
+> F
+> &= \frac{(\operatorname{RSS}_0 - \operatorname{RSS}_1) / 2}{\operatorname{RSS}_1 / 16}
+> && \text{(define)}\\
+> &= \frac{\operatorname{RSS}_0 - \operatorname{RSS}_1}{2} \cdot\frac{16}{\operatorname{RSS}_1}
+> && \text{(invert)}\\
+> &= \frac{16}{2} \cdot\frac{\operatorname{RSS}_0 - \operatorname{RSS}_1}{\operatorname{RSS}_1}
+> && \text{(order)}\\
+> &= 8 \cdot\frac{\operatorname{RSS}_0 - \operatorname{RSS}_1}{\operatorname{RSS}_1}
+> && \text{(divide)}\\
+> \frac{F}{8}
+> &= \frac{\operatorname{RSS}_0 - \operatorname{RSS}_1}{\operatorname{RSS}_1}
+> && \text{(divide)}
+> \end{aligned}
+> \tag{17}$$
+>
+> [Equation 13](#eq-nested-lrt) gives $\Lambda$ as $20 {\operatorname{log}\mathopen{}\left\{1 + d\right\}\mathclose{}}$ for a relative drop $d$, and [Equation 17](#eq-lrt-partial-f-exercise-drop) says that $d$ is $F / 8$:
+>
+> $$\Lambda= 20 {\operatorname{log}\mathopen{}\left\{1 + \frac{F}{8}\right\}\mathclose{}}
+> \tag{18}$$
+
+> **NOTE:**
+>
+> **Theorem 4 (The likelihood ratio statistic of nested Gaussian regressions is a function of the partial F-statistic)** In the setting of [Theorem 3](#thm-nested-lrt), let the [larger model](r-squared-nested-models.llms.md#def-nested-regression-models) have $p$ [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) besides the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), let the smaller one have $\operatorname{df}$ fewer, and let the number of [observations](exploratory-descriptive.llms.md#def-observation) $n$ exceed $p+ 1$. Let $F$ be the [partial F-statistic](r-squared-nested-models.llms.md#def-partial-f-test) of the two models. Then
+>
+> $$\Lambda= n{\operatorname{log}\mathopen{}\left\{1 + \frac{\operatorname{df}\cdot F}{n- p- 1}\right\}\mathclose{}} \tag{19}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $m = n- p- 1$. Then
+>
+> $$\begin{aligned}
+> F
+> &= \frac{(\operatorname{RSS}_0 - \operatorname{RSS}_1) / \operatorname{df}}{\operatorname{RSS}_1 / m}
+> && \text{(define)}\\
+> &= \frac{\operatorname{RSS}_0 - \operatorname{RSS}_1}{\operatorname{df}} \cdot\frac{m}{\operatorname{RSS}_1}
+> && \text{(invert)}\\
+> &= \frac{m}{\operatorname{df}} \cdot\frac{\operatorname{RSS}_0 - \operatorname{RSS}_1}{\operatorname{RSS}_1}
+> && \text{(reorder)}
+> \end{aligned}
+> \tag{20}$$
+>
+> So $\operatorname{df}\cdot F / m$ is $(\operatorname{RSS}_0 - \operatorname{RSS}_1) / \operatorname{RSS}_1$.
+>
+> [Theorem 3](#thm-nested-lrt) gives $\Lambda$ as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of that [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio):
+>
+> $$\begin{aligned}
+> \Lambda
+> &= n{\operatorname{log}\mathopen{}\left\{1 + \frac{\operatorname{RSS}_0 - \operatorname{RSS}_1}{\operatorname{RSS}_1}\right\}\mathclose{}}\\
+> &= n{\operatorname{log}\mathopen{}\left\{1 + \frac{\operatorname{df}\cdot F}{n- p- 1}\right\}\mathclose{}}.
+> \end{aligned}
+> \tag{21}$$
+
+> **NOTE:**
+>
+> **Example 6 (The likelihood ratio statistic of age and exercise from its partial F-statistic)**
+>
+> For the [nested models for fasting glucose](r-squared-nested-models.llms.md#exm-hers-nested-models), [Equation 19](#eq-lrt-partial-f) turns the [partial F-statistic](r-squared-nested-models.llms.md#def-partial-f-test) from [`anova()`](https://rdrr.io/r/stats/anova.html) into the [likelihood ratio statistic](intro-MLEs.llms.md#def-lrt-stat) of [Example 5](#exm-nested-lrt):
+>
+> Show code
+>
+> ``` downlit
+> nested_anova <- anova(fit_smaller, fit_larger)
+> f_nested <- nested_anova$F[2]
+> df_nested <- nested_anova$Df[2]
+> residual_df <- df.residual(fit_larger)
+> c(
+>   partial_f = f_nested,
+>   df_times_f = df_nested * f_nested,
+>   lr_from_f = n_nested * log(1 + df_nested * f_nested / residual_df),
+>   lr_from_rss = lr_stat
+> )
+> #>   partial_f  df_times_f   lr_from_f lr_from_rss 
+> #>     3.65582     7.31164     7.31256     7.31256
+> ```
+>
+> The two values of the likelihood ratio statistic agree, and `df_times_f` is close to them.
+
+> **NOTE:**
+>
+> **Corollary 3 (For a fixed partial F-statistic, the likelihood ratio statistic approaches** $\operatorname{df}$ times it) In the setting of [Theorem 4](#thm-lrt-partial-f), hold $\operatorname{df}$, $p$, and the [partial F-statistic](r-squared-nested-models.llms.md#def-partial-f-test) $F$ fixed. As the number of [observations](exploratory-descriptive.llms.md#def-observation) $n$ grows, the [likelihood ratio statistic](intro-MLEs.llms.md#def-lrt-stat) has the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit)
+>
+> $$\lim_{n\to \infty} n{\operatorname{log}\mathopen{}\left\{1 + \frac{\operatorname{df}\cdot F}{n- p- 1}\right\}\mathclose{}} = \operatorname{df}\cdot F \tag{22}$$
+
+> **NOTE:**
+>
+> *Proof*. A [partial F-statistic](r-squared-nested-models.llms.md#def-partial-f-test) is never negative. If $F = 0$, both sides are $0$, since ${\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} = 0$.
+>
+> Suppose instead that $F > 0$, and let $r_{n} = \operatorname{df}\cdot F / (n- p- 1)$ for $n> p+ 1$. This [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is positive, and it approaches $0$ as the number of [observations](exploratory-descriptive.llms.md#def-observation) grows, since its [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) stays fixed while its [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) grows to infinity.
+>
+> The [derivative of the logarithm](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-deriv-log) at $1$ is $1 / 1 = 1$, so the [definition of the derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) gives
+>
+> $$\lim_{n\to \infty} \frac{{\operatorname{log}\mathopen{}\left\{1 + r_{n}\right\}\mathclose{}} - {\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}}}{r_{n}} = 1.
+> \tag{23}$$
+>
+> Since ${\operatorname{log}\mathopen{}\left\{1\right\}\mathclose{}} = 0$, this result says that ${\operatorname{log}\mathopen{}\left\{1 + r_{n}\right\}\mathclose{}} / r_{n}$ approaches $1$.
+>
+> Multiplied by the number of observations, the ratio is
+>
+> $$\begin{aligned}
+> &n\cdot r_{n}\\
+> &\quad= n\cdot\frac{\operatorname{df}\cdot F}{n- p- 1}
+> && \text{(define)}\\
+> &\quad= \operatorname{df}\cdot F \cdot\frac{n}{n- p- 1}
+> && \text{(reorder)}\\
+> &\quad= \operatorname{df}\cdot F \cdot\frac{1}{1 - (p+ 1) / n}
+> && \text{(divide)}
+> \end{aligned}
+> \tag{24}$$
+>
+> and $(p+ 1) / n$ approaches $0$, so $n\cdot r_{n}$ approaches $\operatorname{df}\cdot F$. $n{\operatorname{log}\mathopen{}\left\{1 + r_{n}\right\}\mathclose{}}$ is the product of $n\cdot r_{n}$ and ${\operatorname{log}\mathopen{}\left\{1 + r_{n}\right\}\mathclose{}} / r_{n}$, and the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) of a product is the product of the limits:
+>
+> $$\begin{aligned}
+> \lim_{n\to \infty} n{\operatorname{log}\mathopen{}\left\{1 + r_{n}\right\}\mathclose{}}
+> &= \operatorname{df}\cdot F \cdot 1\\
+> &= \operatorname{df}\cdot F.
+> \end{aligned}
+> \tag{25}$$
+
+> **NOTE:**
+>
+> **Example 7 (The likelihood ratio statistic for 10 to 200 observations)** Let the [larger model](r-squared-nested-models.llms.md#def-nested-regression-models) have $p= 3$ [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) besides the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), as in [Exercise 4](#exr-lrt-partial-f), and let the smaller one have $\operatorname{df}= 2$ fewer. [Figure 6](#fig-lrt-partial-f-limit) plots [Equation 19](#eq-lrt-partial-f) for $n= 10$, $20$, $50$, and $200$ [observations](exploratory-descriptive.llms.md#def-observation). A [partial F-statistic](r-squared-nested-models.llms.md#def-partial-f-test) of 10 puts the dashed line at 20. There the [likelihood ratio statistic](intro-MLEs.llms.md#def-lrt-stat) is about 14.7 for a fit to 10 observations and 19.4 for a fit to 200.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > sample_sizes <- c(10, 20, 50, 200)
+> > f_grid <- seq(0, 10, by = 0.05)
+> > statistic_curves <- tidyr::expand_grid(
+> >   n_obs = sample_sizes,
+> >   partial_f = f_grid
+> > ) |>
+> >   dplyr::mutate(
+> >     lr_statistic = n_obs * log(1 + 2 * partial_f / (n_obs - 4)),
+> >     sample_size = factor(n_obs)
+> >   ) |>
+> >   labelled::set_variable_labels(
+> >     partial_f = "Partial F-statistic",
+> >     lr_statistic = "Likelihood ratio statistic",
+> >     sample_size = "Observations"
+> >   )
+> >
+> > statistic_curves |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = partial_f,
+> >     y = lr_statistic,
+> >     color = sample_size
+> >   ) +
+> >   ggplot2::geom_line(linewidth = 0.8) +
+> >   ggplot2::geom_abline(slope = 2, intercept = 0, linetype = "dashed") +
+> >   ggplot2::scale_color_viridis_d(end = 0.85)
+> > ```
+> >
+> > [![Four curves that rise from 0 and bend down, one per sample size, beside a dashed straight line of slope 2. Each curve starts above the line, meets it at a partial F-statistic between 4 and 5, and ends below it. The curve for 10 observations bends the most, and the curve for 200 observations nearly lies on the line.](least-squares-likelihood_files/figure-html/lrt-partial-f-limit-1.png)](least-squares-likelihood_files/figure-html/lrt-partial-f-limit-1.png "Figure 6: The likelihood ratio statistic of two nested Gaussian regressions as a function of their partial F-statistic, for p= 3 and \operatorname{df}= 2. The dashed line is \operatorname{df}\cdot F, the limit in Corollary 3.")
+> >
+> > Figure 6: The [likelihood ratio statistic](intro-MLEs.llms.md#def-lrt-stat) of two [nested](r-squared-nested-models.llms.md#def-nested-regression-models) [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) regressions as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of their [partial F-statistic](r-squared-nested-models.llms.md#def-partial-f-test), for $p= 3$ and $\operatorname{df}= 2$. The dashed line is $\operatorname{df}\cdot F$, the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) in [Corollary 3](#cor-lrt-partial-f-limit).
+
+> **NOTE:**
+>
+> **Theorem 5 (The distribution of** $\operatorname{df}$ times the partial F-statistic converges to a chi-square distribution) Let two [nested linear regression models](r-squared-nested-models.llms.md#def-nested-regression-models) describe the same $n$ [observations](exploratory-descriptive.llms.md#def-observation). Let the [larger model](r-squared-nested-models.llms.md#def-nested-regression-models) have $p$ [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) besides the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term), and let the smaller one have $\operatorname{df}$ fewer, where $\operatorname{df}$ is a [positive integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer). Let the [errors](model-validation.llms.md#def-noise) $\varepsilon_1, \ldots, \varepsilon_{n}$ of the larger model be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) and [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$ and a common [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$, and let the [null hypothesis](inference.llms.md#def-null-hypothesis) that the smaller model is correct hold. Let $V_1$ have the [chi-square distribution](inference.llms.md#def-chi-square-dist) $\chi^{2}_{\operatorname{df}}$, and hold $\operatorname{df}$ and $p$ fixed as $n$ grows. Then for every positive number $v$, the [partial F-statistic](r-squared-nested-models.llms.md#def-partial-f-test) $F$ of the two models satisfies
+>
+> $$\lim_{n\to \infty} {\Pr\mathopen{}\left(\operatorname{df}\cdot F \le v\right)\mathclose{}} = {\Pr\mathopen{}\left(V_1 \le v\right)\mathclose{}} \tag{26}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $V_2$ have the [chi-square distribution](inference.llms.md#def-chi-square-dist) $\chi^{2}_{n- p- 1}$ and be [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of $V_1$, and let $R = V_2 / (n- p- 1)$. [Under the null hypothesis, the partial F-statistic has an F-distribution](r-squared-nested-models.llms.md#thm-partial-f-null), which is [the distribution of a ratio of independent scaled chi-square variables](inference.llms.md#thm-f-ratio). So $F$ and $(V_1 / \operatorname{df}) / R$ have the same [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), and with [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) one $R$ is positive:
+>
+> $$\begin{aligned}
+> &{\Pr\mathopen{}\left(\operatorname{df}\cdot F \le v\right)\mathclose{}}\\
+> &\quad= {\Pr\mathopen{}\left(\operatorname{df}\cdot\frac{V_1 / \operatorname{df}}{R} \le v\right)\mathclose{}}
+> && \text{(replace)}\\
+> &\quad= {\Pr\mathopen{}\left(\frac{\operatorname{df}}{\operatorname{df}} \cdot\frac{V_1}{R} \le v\right)\mathclose{}}
+> && \text{(group)}\\
+> &\quad= {\Pr\mathopen{}\left(1 \cdot\frac{V_1}{R} \le v\right)\mathclose{}}
+> && \text{(divide)}\\
+> &\quad= {\Pr\mathopen{}\left(\frac{V_1}{R} \le v\right)\mathclose{}}
+> && \text{(multiply)}\\
+> &\quad= {\Pr\mathopen{}\left(V_1 \le vR\right)\mathclose{}}
+> && \text{(times $R$)}
+> \end{aligned}
+> \tag{27}$$
+>
+> Let $Z_1, Z_2, \ldots$ be independent [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) variables. [The sum of the first](inference.llms.md#thm-chi-square-sum-squares) $n- p- 1$ of their squares has the distribution of $V_2$, so the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of those squares has the distribution of $R$. The squares are [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid), with [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $1$ and [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $2$, so [the theorem on averages of such variables](https://morrison-lab.github.io/pds/limit-theorems.html#thm-wlln) applies. For every number $\delta > 0$,
+>
+> $$\lim_{n\to \infty} {\Pr\mathopen{}\left(\mathopen{}\left|R - 1\right|\mathclose{} > \delta\right)\mathclose{}} = 0 \tag{28}$$
+>
+> Fix a number $\delta$ between $0$ and $1$. If $\mathopen{}\left|R - 1\right|\mathclose{} > \delta$ does not hold, then the product $vR$ lies between $v(1 - \delta)$ and $v(1 + \delta)$, because $v$ is positive. Two facts about [events](https://morrison-lab.github.io/pds/probability-basics.html#def-event) follow:
+>
+> - If $V_1 \le v(1 - \delta)$, then $V_1 \le vR$ or $\mathopen{}\left|R - 1\right|\mathclose{} > \delta$.
+> - If $V_1 \le vR$, then $V_1 \le v(1 + \delta)$ or $\mathopen{}\left|R - 1\right|\mathclose{} > \delta$.
+>
+> The probability that at least one of two events happens is at most the sum of their probabilities:
+>
+> $$\begin{aligned}
+> &{\Pr\mathopen{}\left(V_1 \le v(1 - \delta)\right)\mathclose{}}\\
+> &\quad\le {\Pr\mathopen{}\left(V_1 \le vR\right)\mathclose{}} + {\Pr\mathopen{}\left(\mathopen{}\left|R - 1\right|\mathclose{} > \delta\right)\mathclose{}}\\
+> &{\Pr\mathopen{}\left(V_1 \le vR\right)\mathclose{}}\\
+> &\quad\le {\Pr\mathopen{}\left(V_1 \le v(1 + \delta)\right)\mathclose{}} + {\Pr\mathopen{}\left(\mathopen{}\left|R - 1\right|\mathclose{} > \delta\right)\mathclose{}}
+> \end{aligned}
+> \tag{29}$$
+>
+> By [Equation 27](#eq-partial-f-large-sample-ratio), ${\Pr\mathopen{}\left(V_1 \le vR\right)\mathclose{}}$ is ${\Pr\mathopen{}\left(\operatorname{df}\cdot F \le v\right)\mathclose{}}$. Put that into both lines of [Equation 29](#eq-partial-f-large-sample-events), and subtract ${\Pr\mathopen{}\left(\mathopen{}\left|R - 1\right|\mathclose{} > \delta\right)\mathclose{}}$ from both sides of the first line:
+>
+> $$\begin{aligned}
+> &{\Pr\mathopen{}\left(\operatorname{df}\cdot F \le v\right)\mathclose{}}\\
+> &\quad\ge {\Pr\mathopen{}\left(V_1 \le v(1 - \delta)\right)\mathclose{}} - {\Pr\mathopen{}\left(\mathopen{}\left|R - 1\right|\mathclose{} > \delta\right)\mathclose{}}\\
+> &{\Pr\mathopen{}\left(\operatorname{df}\cdot F \le v\right)\mathclose{}}\\
+> &\quad\le {\Pr\mathopen{}\left(V_1 \le v(1 + \delta)\right)\mathclose{}} + {\Pr\mathopen{}\left(\mathopen{}\left|R - 1\right|\mathclose{} > \delta\right)\mathclose{}}
+> \end{aligned}
+> \tag{30}$$
+>
+> Let $\gamma$ be any positive number. The [cumulative distribution function](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf) of $V_1$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), since $V_1$ has a [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf). So for a small enough $\delta$, ${\Pr\mathopen{}\left(V_1 \le v(1 - \delta)\right)\mathclose{}}$ and ${\Pr\mathopen{}\left(V_1 \le v(1 + \delta)\right)\mathclose{}}$ are both within $\gamma / 2$ of ${\Pr\mathopen{}\left(V_1 \le v\right)\mathclose{}}$. With that $\delta$, [Equation 28](#eq-partial-f-large-sample-lln) makes ${\Pr\mathopen{}\left(\mathopen{}\left|R - 1\right|\mathclose{} > \delta\right)\mathclose{}}$ less than $\gamma / 2$ for every large enough $n$. Then [Equation 30](#eq-partial-f-large-sample-bounds) puts ${\Pr\mathopen{}\left(\operatorname{df}\cdot F \le v\right)\mathclose{}}$ within $\gamma$ of ${\Pr\mathopen{}\left(V_1 \le v\right)\mathclose{}}$, which is the [limit](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit) in [Equation 26](#eq-partial-f-large-sample).
+
+> **NOTE:**
+>
+> **Example 8 (Three p-values for age and exercise in HERS)**
+>
+> The [nested models for fasting glucose](r-squared-nested-models.llms.md#exm-hers-nested-models) have 2758 [observations](exploratory-descriptive.llms.md#def-observation), so the [F-distribution of the partial F-statistic](r-squared-nested-models.llms.md#thm-partial-f-null) and the [chi-square distribution](inference.llms.md#def-chi-square-dist) of [Theorem 5](#thm-partial-f-large-sample) give nearly the same [p-value](inference.llms.md#def-p-value), and so does the [likelihood ratio test](intro-MLEs.llms.md#def-lrt-stat) of [Example 5](#exm-nested-lrt):
+>
+> Show code
+>
+> ``` downlit
+> df_times_f <- df_nested * f_nested
+> exact_p <- pf(f_nested, df_nested, residual_df, lower.tail = FALSE)
+> chisq_p <- pchisq(df_times_f, df_nested, lower.tail = FALSE)
+> c(exact_f = exact_p, chisq_f = chisq_p, likelihood_ratio = lr_p_value)
+> #>          exact_f          chisq_f likelihood_ratio 
+> #>        0.0259658        0.0258403        0.0258284
+> ```
+
+> **NOTE:**
+>
+> *Remark 2* (The partial F-test is exact where the likelihood ratio test is approximate). [Theorem 4](#thm-lrt-partial-f) shows that a larger [partial F-statistic](r-squared-nested-models.llms.md#def-partial-f-test) always comes with a larger [likelihood ratio statistic](intro-MLEs.llms.md#def-lrt-stat) for a fixed number of [observations](exploratory-descriptive.llms.md#def-observation) and fixed numbers of [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) in the two models. What separates the [partial F-test](r-squared-nested-models.llms.md#def-partial-f-test) from the [likelihood ratio test](intro-MLEs.llms.md#def-lrt-stat) is the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that turns each [statistic](sufficiency.llms.md#def-statistic) into a [p-value](inference.llms.md#def-p-value). The partial F-test uses the [exact null distribution](r-squared-nested-models.llms.md#thm-partial-f-null) for [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [errors](model-validation.llms.md#def-noise), whatever the [sample](exploratory-descriptive.llms.md#def-sample) size. The likelihood ratio test uses the $\chi^{2}_{\operatorname{df}}$ distribution of [Wilks’s theorem](intro-MLEs.llms.md#thm-wilks), which [Theorem 5](#thm-partial-f-large-sample) shows is also the large-sample distribution of $\operatorname{df}$ times the partial F-statistic. [Corollary 3](#cor-lrt-partial-f-limit) shows that the two statistics are themselves close in large samples, so their p-values are close there. In small samples the partial F-test is the better choice for [linear regressions](correlation-regression.llms.md#def-linear-regression). The likelihood ratio test also covers models that [least squares](correlation-regression.llms.md#def-ols) does not fit, such as [Poisson models for counts](intro-MLEs.llms.md#exm-wilks-poisson).
 
 # References
 
