@@ -1,0 +1,75 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#exm-scheffe}
+#### Scheffé's method for a contrast chosen from the data
+
+The [contrast](#def-contrast) of @exm-contrast was chosen after looking at the returns,
+so a [t-test](#def-pooled-t-test) of it that ignores the choice is misleading.
+The code computes the [estimate](#def-estimate) of the contrast and the margin of @eq-scheffe-rule at [level](#def-significance-level) 0.05.
+It also computes the margin of a t-test of this contrast alone.
+That t-test extends the two-group one:
+the estimate of the contrast replaces the difference between two [sample means](#def-sample-mean),
+and $\text{MS}_\text{within}$ replaces the [pooled variance](#def-pooled-variance).
+It rejects when
+
+$$
+\abs{\sumto{j}{k} c_j \outbar_j} \ge \text{t}_{1 - \siglevel / 2} \sqrt{\text{MS}_\text{within} \sumto{j}{k} \frac{c_j^2}{n_j}},
+$$ {#eq-contrast-t}
+
+where $\text{t}_{1 - \siglevel / 2}$ is a [quantile](@pds:def-quantile-function) of the [t-distribution](#def-t-dist) with $n - k$ degrees of freedom. <!-- check-term-links: allow: degrees of freedom here, not polynomial degrees -->
+
+```{r}
+#| label: scheffe-margins
+#| code-fold: show
+coefficients <- c(1 / 2, -1 / 3, 1 / 2, -1 / 3, -1 / 3)
+contrast_estimate <- sum(coefficients * fund_means$mean)
+se_contrast <- sqrt(ms_within * sum(coefficients^2) / 50)
+f_quantile <- qf(0.95, df1 = 4, df2 = fund_df)
+contrast_margins <- c(
+  "One test" = qt(1 - 0.05 / 2, df = fund_df) * se_contrast,
+  "Scheffé" = sqrt(4 * f_quantile) * se_contrast
+)
+round(contrast_estimate, 2)
+round(contrast_margins, 2)
+```
+
+```{r}
+#| label: fig-scheffe
+#| code-fold: true
+#| code-summary: "Code: draw the estimate with both margins"
+#| fig-cap: >-
+#|   The estimated contrast between managers 1 and 3 and managers 2, 4, and 5,
+#|   plus or minus the margin of each rule at level 0.05.
+#| fig-alt: >-
+#|   Two horizontal intervals around the same estimate of 2.67 percent. The
+#|   interval for one test runs from 0.87 to 4.46 and stays right of zero. The
+#|   Scheffé interval runs from -0.17 to 5.50 and covers zero.
+#| fig-height: 2.5
+contrast_intervals <- contrast_margins |>
+  tibble::enframe(name = "rule", value = "margin") |>
+  dplyr::mutate(
+    estimate = contrast_estimate,
+    lower = estimate - margin,
+    upper = estimate + margin
+  ) |>
+  labelled::set_variable_labels(
+    rule = "Margin",
+    estimate = "Contrast of mean excess returns (percent)"
+  )
+contrast_intervals |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = estimate, y = rule, xmin = lower, xmax = upper) +
+  ggplot2::geom_vline(xintercept = 0, linetype = "dashed") +
+  ggplot2::geom_pointrange(linewidth = 0.8)
+```
+
+@fig-scheffe shows an [interval](@mcs:def-interval) for each rule.
+A rule rejects
+when its interval does not cover zero.
+The t-test of this contrast alone rejects,
+because the estimate of `r round(contrast_estimate, 2)` is more than `r round(contrast_margins["One test"], 2)`.
+[Scheffé's method](#def-scheffe) does not reject,
+because the estimate is less than `r round(contrast_margins["Scheffé"], 2)`.
+So these [data](#def-data-set) do not show that managers 1 and 3 do better than the others
+once the choice among all contrasts is counted.
+:::

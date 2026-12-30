@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#def-studentized-range}
+#### Studentized range distribution
+
+Let $\Stdgauss_1, \ldots, \Stdgauss_k$ be [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables, at least two in number.
+Let $\Chisqvar$ have the [chi-square distribution](#def-chi-square-dist) with $\nu$ degrees of freedom, <!-- check-term-links: allow: degrees of freedom here, not polynomial degrees -->
+and let $\Chisqvar$ be independent of all of the $\Stdgauss_j$.
+The **studentized range distribution** for $k$ groups and $\nu$ degrees of freedom <!-- check-term-links: allow: degrees of freedom here, not polynomial degrees -->
+is the [distribution](@pds:def-distribution) of
+
+$$
+\text{Q} \eqdef \frac{\max_j \Stdgauss_j - \min_j \Stdgauss_j}{\sqrt{\Chisqvar / \nu}}.
+$$ {#eq-studentized-range}
+
+We [denote](@mcs:def-denotes) its [quantile](@pds:def-quantile-function) at $1 - \siglevel$ by $\text{q}_{1 - \siglevel}(k, \nu)$.
+
+Source: @wikipedia_studentized_range_distribution.
+:::

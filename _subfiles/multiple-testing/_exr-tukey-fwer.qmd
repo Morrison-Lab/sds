@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#exr-tukey-fwer}
+#### Probability of a false positive under Tukey's method
+
+Let there be $k$ groups with $r$ [observations](#def-observation) each.
+Let both $k$ and $r$ be at least two.
+Let all the observations be [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal),
+with [mean](@pds:def-expectation) $\mean_j$ in group $j$ and the same [variance](@pds:def-variance) $\varpar$ in every group.
+[Tukey's method](#def-tukey) at [level](#def-significance-level) $\siglevel$ [tests](#sec-hypothesis-tests) every [null hypothesis](#def-null-hypothesis) $H_{jl} : \mean_j = \mean_l$.
+A [false positive](#def-rejection-counts) is a rejection of a true null hypothesis.
+
+Show that the [probability](@pds:def-probability) of at least one false positive is at most $\siglevel$.
+:::

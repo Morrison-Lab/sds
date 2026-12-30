@@ -1,0 +1,37 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#sol-tukey-q}
+
+In each group,
+the [sample mean](#def-sample-mean) and the [sample variance](#def-sample-variance) are [independent](@pds:def-indpt),
+the sample mean is [Gaussian](@pds:def-normal) with [mean](@pds:def-expectation) $\mean_j$ and [variance](@pds:def-variance) $\varpar / r$,
+and the [sum](@mds:def-summation) of [squared](@mds:def-square) differences from the sample mean, divided by $\varpar$,
+has the $\dchisq_{r - 1}$ [distribution](@pds:def-distribution) [@CaseBerg01, {Theorem 5.3.1}].
+The groups are independent.
+So the $\Stdgauss_j$ are independent [standard Gaussian](@pds:def-std-normal) variables,
+and $\Chisqvar$ is independent of them.
+
+$\Chisqvar$ adds up one such sum from each group,
+by the definitions of $\Chisqvar$, $\text{MS}_\text{within}$, and $\text{SS}_\text{within}$:
+
+$$
+\begin{aligned}
+\Chisqvar
+&= \frac{(n - k) \, \text{MS}_\text{within}}{\varpar}
+&& \text{(definition)}\\
+&= \frac{\text{SS}_\text{within}}{\varpar}
+&& \text{(definition)}\\
+&= \sumto{j}{k} \frac{\sumto{i}{r} \sqf{\outvar_{ji} - \outbar_j}}{\varpar}
+&& \text{(definition)}
+\end{aligned}
+$$ {#eq-tukey-chisq}
+
+Here $\text{SS}_\text{within}$ is the [within-group sum of squares](#def-ss-within),
+and $\text{MS}_\text{within}$ is the [within-group mean square](#def-mean-squares).
+So $\Chisqvar$ is a sum of $k$ independent $\dchisq_{r - 1}$ variables.
+Each of the $k$ variables [has the distribution of a sum of $r - 1$ squared independent standard Gaussian variables](#thm-chi-square-sum-squares).
+So $\Chisqvar$ has the distribution of a sum of $k(r - 1) = n - k$ such squared variables,
+which is the $\dchisq_{n - k}$ distribution for the same reason.
+
+So $\text{Q}$ meets the conditions of @def-studentized-range with $\nu = n - k$.
+:::

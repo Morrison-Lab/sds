@@ -1,0 +1,79 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#exm-tukey-fwer}
+#### False positives when all five managers are the same
+
+Suppose that the returns of the five managers of @exm-fund-five were [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal),
+with the same [mean](@pds:def-expectation) and the same [variance](@pds:def-variance) for every manager.
+Every rejection would then be a [false positive](#def-rejection-counts).
+Each margin in @exm-tukey is a fixed multiple of $\sqrt{\text{MS}_\text{within} / r}$,
+where $\text{MS}_\text{within}$ is the [within-group mean square](#def-mean-squares).
+A rule with such a margin would give a false positive
+whenever the largest and smallest [sample means](#def-sample-mean) are at least that far apart.
+So `ptukey()` gives the [family-wise error rate](#def-fwer) of each margin in @exm-tukey:
+
+```{r}
+#| label: tukey-fwer
+#| code-fold: show
+standardized_margins <- pair_margins / sqrt(ms_within / 50)
+pair_fwer <- ptukey(
+  standardized_margins,
+  nmeans = 5,
+  df = fund_df,
+  lower.tail = FALSE
+)
+round(pair_fwer, 3)
+```
+
+```{r}
+#| label: fig-tukey-fwer
+#| code-fold: true
+#| code-summary: "Code: draw the family-wise error rate by number of groups"
+#| fig-cap: >-
+#|   Probability of at least one false positive when every two of the groups
+#|   are compared and all the groups have the same mean, with 50 observations
+#|   per group.
+#| fig-alt: >-
+#|   Three lines against 2 to 10 groups. All start at 0.05 for 2 groups. The
+#|   line for separate tests climbs to about 0.6 at 10 groups. The line for
+#|   Tukey stays flat at 0.05, and the line for Bonferroni falls slightly
+#|   below it.
+#| fig-height: 3.5
+fwer_curves <- tibble::tibble(groups = 2:10) |>
+  dplyr::mutate(
+    df = 49 * groups,
+    pairs = choose(groups, 2),
+    Separate = sqrt(2) * qt(1 - 0.05 / 2, df = df),
+    Tukey = qtukey(0.95, nmeans = groups, df = df),
+    Bonferroni = sqrt(2) * qt(1 - 0.05 / (2 * pairs), df = df)
+  ) |>
+  tidyr::pivot_longer(
+    Separate:Bonferroni,
+    names_to = "rule",
+    values_to = "margin"
+  ) |>
+  dplyr::mutate(
+    fwer = ptukey(margin, nmeans = groups, df = df, lower.tail = FALSE),
+    rule = forcats::fct_inorder(rule)
+  ) |>
+  labelled::set_variable_labels(
+    groups = "Number of groups",
+    fwer = "Family-wise error rate",
+    rule = "Margin"
+  )
+fwer_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = groups, y = fwer, color = rule, linetype = rule) +
+  ggplot2::geom_line(linewidth = 0.8) +
+  ggplot2::geom_point() +
+  ggplot2::scale_color_viridis_d(end = 0.8) +
+  ggplot2::expand_limits(y = 0)
+```
+
+Ten [separate tests](#sec-hypothesis-tests) at [level](#def-significance-level) 0.05 give at least one false positive
+with [probability](@pds:def-probability) `r round(pair_fwer["One test"], 2)`.
+[Tukey's method](#def-tukey) brings the probability to 0.05, the largest value that @thm-tukey-fwer allows.
+The [Bonferroni correction](#def-bonferroni) brings it to `r round(pair_fwer["Bonferroni"], 3)`,
+which is smaller than it needs to be.
+@fig-tukey-fwer shows how fast the [family-wise error rate](#def-fwer) of the separate tests grows with the number of groups.
+:::

@@ -1,0 +1,37 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#lem-tukey-q}
+#### The standardized range of the group means has a studentized range distribution
+
+Let there be $k$ groups with $r$ [observations](#def-observation) each.
+Let both $k$ and $r$ be at least two.
+Let all the observations be [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal),
+with [mean](@pds:def-expectation) $\mean_j$ in group $j$ and the same [variance](@pds:def-variance) $\varpar$ in every group.
+Let $n = kr$.
+Then the variable $\text{Q}$ of @eq-tukey-standardized has the [studentized range distribution](#def-studentized-range) for $k$ groups and $n - k$ degrees of freedom. <!-- check-term-links: allow: degrees of freedom here, not polynomial degrees -->
+In symbols, for every $\siglevel$ between zero and one:
+
+$$
+\Prf{\text{Q} \ge \text{q}_{1 - \siglevel}(k, n - k)} = \siglevel.
+$$ {#eq-tukey-q}
+
+:::
+
+::: proof
+The $\Stdgauss_j$ are [independent](@pds:def-indpt) [standard Gaussian](@pds:def-std-normal) variables,
+because the groups are independent and each $\outbar_j$ is [Gaussian](@pds:def-normal) with [variance](@pds:def-variance) $\varpar / r$.
+By @eq-tukey-chisq, $\Chisqvar$ adds up $k$ independent $\dchisq_{r - 1}$ variables, one from each group,
+so it has the $\dchisq_{n - k}$ [distribution](@pds:def-distribution).
+In each group the [sample mean](#def-sample-mean) and the [sample variance](#def-sample-variance) are independent [@CaseBerg01, {Theorem 5.3.1}],
+so $\Chisqvar$ is independent of the $\Stdgauss_j$.
+So the $\Stdgauss_j$ and $\Chisqvar$ meet the conditions of @def-studentized-range.
+
+For @eq-tukey-q, no single value of $\text{Q}$ may have positive [probability](@pds:def-probability).
+If $\text{Q} = u$,
+then two of the $\Stdgauss_j$ differ by exactly $u \sqrt{\Chisqvar / (n - k)}$.
+Whatever the value of $\Chisqvar$,
+the difference between two independent standard Gaussian variables is Gaussian,
+so it equals that one number with probability zero.
+So $\Prf{\text{Q} = u} = 0$ for every $u$,
+and the probability that $\text{Q}$ is at least its $1 - \siglevel$ [quantile](@pds:def-quantile-function) is $\siglevel$.
+:::

@@ -1,0 +1,57 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#exm-studentized-range}
+#### The studentized range with more groups
+
+With more groups, the largest and smallest of the $\Stdgauss_j$ in @eq-studentized-range tend to be farther apart.
+@fig-studentized-range shows the [studentized range distributions](#def-studentized-range) for four numbers of groups.
+The $k = 5$ managers in @exm-fund-five have $n = 250$ returns in all,
+so the figure takes $n - k = 245$ for $\nu$.
+
+```{r}
+#| label: fig-studentized-range
+#| code-fold: true
+#| code-summary: "Code: draw the studentized range distributions"
+#| fig-cap: >-
+#|   Cumulative distribution functions of the studentized range for 2, 3, 5,
+#|   and 10 groups, with 245 degrees of freedom. Each curve crosses the
+#|   dashed line at its 95% quantile.
+#| fig-alt: >-
+#|   Four S-shaped curves that rise from 0 to 1 as the studentized range goes
+#|   from 0 to 6. The curve for 2 groups is farthest left and the curve for 10
+#|   groups is farthest right. They cross the dashed line at 0.95 at about 2.8,
+#|   3.3, 3.9, and 4.5.
+#| fig-height: 3.5
+range_groups <- c(2, 3, 5, 10)
+range_grid <- seq(0, 6, by = 0.05)
+range_curves <- tidyr::expand_grid(
+  groups = range_groups,
+  studentized_range = range_grid
+) |>
+  dplyr::mutate(
+    cdf = ptukey(studentized_range, nmeans = groups, df = 245),
+    groups = factor(groups)
+  ) |>
+  labelled::set_variable_labels(
+    groups = "Groups",
+    studentized_range = "Studentized range",
+    cdf = "Cumulative probability"
+  )
+range_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = studentized_range, y = cdf, color = groups) +
+  ggplot2::geom_hline(yintercept = 0.95, linetype = "dashed") +
+  ggplot2::geom_line(linewidth = 0.8) +
+  ggplot2::scale_color_viridis_d(end = 0.85)
+```
+
+```{r}
+#| include: false
+range_quantiles <- range_groups |>
+  qtukey(p = 0.95, df = 245) |>
+  round(2)
+```
+
+The 95% [quantile](@pds:def-quantile-function) rises from `r range_quantiles[1]` for two groups
+to `r range_quantiles[3]` for five groups and `r range_quantiles[4]` for ten.
+:::

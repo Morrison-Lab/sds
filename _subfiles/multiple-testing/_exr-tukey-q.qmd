@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#exr-tukey-q}
+#### Distribution of the standardized range of the group means
+
+Let there be $k$ groups with $r$ [observations](#def-observation) each.
+Let both $k$ and $r$ be at least two.
+Let all the observations be [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal),
+with [mean](@pds:def-expectation) $\mean_j$ in group $j$ and the same [variance](@pds:def-variance) $\varpar$ in every group.
+Let $n = kr$ be the number of observations, let $\sdpar = \sqrt{\varpar}$, and define
+
+$$
+\begin{aligned}
+\Stdgauss_j &\eqdef \sqrt{r} (\outbar_j - \mean_j) / \sdpar\\
+\Chisqvar &\eqdef (n - k) \, \text{MS}_\text{within} / \varpar\\
+\text{Q} &\eqdef \frac{\max_j \Stdgauss_j - \min_j \Stdgauss_j}{\sqrt{\Chisqvar / (n - k)}}.
+\end{aligned}
+$$ {#eq-tukey-standardized}
+
+Show that $\text{Q}$ has the [studentized range distribution](#def-studentized-range) for $k$ groups and $n - k$ degrees of freedom. <!-- check-term-links: allow: degrees of freedom here, not polynomial degrees -->
+:::

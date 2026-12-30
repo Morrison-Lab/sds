@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#def-scheffe}
+#### Scheffé's method
+
+Let $k \ge 2$ groups have $n_1, \ldots, n_k$ [observations](#def-observation), with $n > k$ in all,
+and let $H_\psi : \psi = 0$ be the [null hypothesis](#def-null-hypothesis) that the [contrast](#def-contrast) $\psi = \sumto{j}{k} c_j \mean_j$ is zero.
+**Scheffé's method** at [level](#def-significance-level) $\siglevel$ rejects $H_\psi$
+when the [estimate](#def-estimate) $\sumto{j}{k} c_j \outbar_j$ of the contrast is at least a margin away from zero.
+The margin is the last line here:
+
+$$
+\begin{aligned}
+&\text{reject } H_\psi \iff\\
+&\quad \abs{\sumto{j}{k} c_j \outbar_j}\\
+&\qquad \ge \sqrt{(k - 1) \, \text{f}_{1 - \siglevel}} \sqrt{\text{MS}_\text{within} \sumto{j}{k} \frac{c_j^2}{n_j}}.
+\end{aligned}
+$$ {#eq-scheffe-rule}
+
+Here $\text{MS}_\text{within}$ is the [within-group mean square](#def-mean-squares),
+and $\text{f}_{1 - \siglevel}$ is the [quantile](@pds:def-quantile-function) at $1 - \siglevel$ of the [F-distribution](#def-f-dist) with $k - 1$ and $n - k$ degrees of freedom. <!-- check-term-links: allow: degrees of freedom here, not polynomial degrees -->
+
+Source: @james2021islr2e [Section 13.3.2] and @wikipedia_scheffes_method.
+:::

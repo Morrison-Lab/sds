@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#lem-scheffe-f}
+#### The F statistic with the group means removed has an F-distribution
+
+Let there be at least two groups, $k$ in number, with $n_1, \ldots, n_k$ [observations](#def-observation) each,
+and let the number of observations in all, $n$, be more than $k$.
+Let all the observations be [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal),
+with [mean](@pds:def-expectation) $\mean_j$ in group $j$ and the same [variance](@pds:def-variance) $\varpar$ in every group.
+Then the variable $F_0$ of @eq-scheffe-f has the F-distribution with $k - 1$ and $n - k$ degrees of freedom: <!-- check-term-links: allow: degrees of freedom here, not polynomial degrees -->
+
+$$
+F_0 \sim \dF_{k - 1,\, n - k}.
+$$ {#eq-scheffe-f-dist}
+
+:::
+
+::: proof
+$F_0$ is the F [statistic](#def-statistic) of a [one-way analysis of variance](#def-one-way-anova) on the shifted [observations](#def-observation) $\outvar_{ji} - \mean_j$.
+In every group the shifted observations have [mean](@pds:def-expectation) zero,
+so $F_0$ [has the $\dF_{k - 1,\, n - k}$ distribution](#thm-anova-null).
+:::

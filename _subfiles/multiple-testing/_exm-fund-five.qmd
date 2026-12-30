@@ -1,0 +1,86 @@
+::: {#exm-fund-five}
+#### Five fund managers
+
+@fig-fund-five shows simulated monthly excess returns of five fund managers over 50 months.
+They are the first five managers in the `Fund` [data](#def-data-set) [@james2022islr2],
+as in Section 13.3 of @james2021islr2e.
+A manager's excess return is the manager's return minus a benchmark's.
+The examples on this page treat the five managers as [independent](@pds:def-indpt) groups.
+That assumption is an approximation,
+because the managers share the same 50 months.
+No two of the managers have a [sample correlation](#sec-correlation) beyond 0.18 in size.
+When returns do move together,
+a [paired t-test](#def-paired-t-test) allows for the shared months.
+
+```{r}
+#| label: tbl-fund-five
+#| code-fold: true
+#| code-summary: "Code: load and summarize the five managers' returns"
+#| tbl-cap: >-
+#|   Months, mean, and standard deviation of the excess returns (percent) of
+#|   five fund managers.
+fund_five <- ISLR2::Fund |>
+  tibble::as_tibble() |>
+  dplyr::select(Manager1:Manager5) |>
+  tidyr::pivot_longer(
+    dplyr::everything(),
+    names_to = "manager",
+    names_prefix = "Manager",
+    values_to = "excess_return"
+  ) |>
+  labelled::set_variable_labels(
+    manager = "Manager",
+    excess_return = "Monthly excess return (percent)"
+  )
+fund_means <- fund_five |>
+  dplyr::summarize(
+    .by = manager,
+    n = dplyr::n(),
+    mean = mean(excess_return),
+    sd = sd(excess_return)
+  ) |>
+  labelled::set_variable_labels(
+    manager = "Manager",
+    n = "Months",
+    mean = "Mean",
+    sd = "Standard deviation"
+  )
+fund_headers <- fund_means |>
+  labelled::var_label(unlist = TRUE) |>
+  unname()
+
+fund_means |>
+  knitr::kable(
+    digits = 1,
+    col.names = fund_headers
+  )
+```
+
+```{r}
+#| label: fig-fund-five
+#| code-fold: true
+#| code-summary: "Code: draw the five managers' returns"
+#| fig-cap: >-
+#|   Monthly excess returns of five fund managers. Each gray point is one
+#|   month, and each black bar is a manager's mean.
+#| fig-alt: >-
+#|   Five columns of gray points, one per manager, each spread between about
+#|   -14 and 17 percent. The black mean bars for managers 1 and 3 are near 3
+#|   percent, and those for managers 2, 4, and 5 are near 0.
+#| fig-height: 3.5
+fund_five |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = manager, y = excess_return) +
+  ggplot2::geom_point(color = "gray60", size = 1) +
+  ggplot2::stat_summary(
+    fun = mean,
+    geom = "crossbar",
+    width = 0.5,
+    linewidth = 0.4
+  )
+```
+
+There are ten ways to choose two of the five managers.
+[Testing each choice](#sec-hypothesis-tests) makes a family of ten hypotheses.
+@tbl-fund-five gives the [sample means](#def-sample-mean) to compare.
+:::

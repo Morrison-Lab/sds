@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#exr-scheffe-f}
+#### Distribution of an F statistic with the group means removed
+
+Let there be at least two groups, $k$ in number, with $n_1, \ldots, n_k$ [observations](#def-observation) each,
+and let the number of observations in all, $n$, be more than $k$.
+Let all the observations be [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal),
+with [mean](@pds:def-expectation) $\mean_j$ in group $j$ and the same [variance](@pds:def-variance) $\varpar$ in every group.
+
+Take these three definitions:
+
+$$
+\begin{aligned}
+D_j &\eqdef \outbar_j - \mean_j\\
+\bar D &\eqdef \frac{1}{n} \sumto{j}{k} n_j D_j\\
+F_0 &\eqdef \frac{\sumto{j}{k} n_j \sqf{D_j - \bar D} / (k - 1)}{\text{MS}_\text{within}}.
+\end{aligned}
+$$ {#eq-scheffe-f}
+
+Show that $F_0$ has the $\dF_{k - 1,\, n - k}$ [distribution](@pds:def-distribution).
+:::

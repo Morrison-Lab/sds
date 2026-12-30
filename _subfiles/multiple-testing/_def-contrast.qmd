@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#def-contrast}
+#### Contrast
+
+<!-- wiktionary-link: allow: Wiktionary's senses of contrast do not include the statistical one -->
+
+Let $\mean_1, \ldots, \mean_k$ be the [means](@pds:def-expectation) of $k$ groups,
+and let $c_1, \ldots, c_k$ be numbers, not all zero, whose [sum](@mds:def-summation) is zero.
+The **contrast** of the means with [coefficients](@lads:def-lincom-coefficient) $c_1, \ldots, c_k$ is
+
+$$
+\psi \eqdef \sumto{j}{k} c_j \mean_j.
+$$ {#eq-contrast}
+
+Source: @wikipedia_contrast_statistics.
+:::

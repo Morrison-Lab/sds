@@ -1,0 +1,92 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#exm-tukey}
+#### Tukey's method for five fund managers
+
+The managers of @exm-fund-five make these group counts and sizes:
+
+$$
+\begin{aligned}
+k &= 5\\
+r &= 50\\
+n - k &= 245
+\end{aligned}
+$$ {#eq-tukey-fund-sizes}
+
+The code computes the margin of @eq-tukey-rule at [level](#def-significance-level) 0.05.
+It also computes two margins to compare with it.
+One is the margin of a [t-test](#def-pooled-t-test) of one difference alone at level 0.05,
+changed so that it uses the same $\text{MS}_\text{within}$ and the same 245 degrees of freedom. <!-- check-term-links: allow: degrees of freedom here, not polynomial degrees -->
+The other is the margin that results
+when the [Bonferroni correction](#def-bonferroni) divides 0.05 among the ten [tests](#sec-hypothesis-tests).
+
+```{r}
+#| label: tukey-margins
+#| code-fold: show
+fund_fit <- aov(excess_return ~ manager, data = fund_five)
+fund_df <- df.residual(fund_fit)
+ms_within <- deviance(fund_fit) / fund_df
+se_difference <- sqrt(2 * ms_within / 50)
+tukey_quantile <- qtukey(0.95, nmeans = 5, df = fund_df)
+pair_margins <- c(
+  "One test" = qt(1 - 0.05 / 2, df = fund_df) * se_difference,
+  "Tukey" = tukey_quantile * sqrt(ms_within / 50),
+  "Bonferroni" = qt(1 - 0.05 / 20, df = fund_df) * se_difference
+)
+round(pair_margins, 2)
+```
+
+```{r}
+#| label: fig-tukey
+#| code-fold: true
+#| code-summary: "Code: draw the ten differences and the three margins"
+#| fig-cap: >-
+#|   The ten differences between two managers' mean returns, largest first,
+#|   against the margins that three rules at level 0.05 need for a rejection.
+#| fig-alt: >-
+#|   Ten points, one for each two managers, at differences from 3.1 percent
+#|   for managers 1 and 2 down to 0.2 percent. Three vertical lines mark the
+#|   margins: one test at 2.79, Tukey at 3.89, and Bonferroni at 4.01. The top
+#|   two points, 3.1 and 2.9, are to the right of the one-test line. No point
+#|   reaches the other two lines.
+#| fig-height: 4
+pair_differences <- fund_means |>
+  dplyr::cross_join(fund_means) |>
+  dplyr::filter(manager.x < manager.y) |>
+  dplyr::mutate(
+    pair = paste(manager.x, "and", manager.y),
+    difference = abs(mean.x - mean.y)
+  ) |>
+  dplyr::arrange(difference) |>
+  dplyr::mutate(pair = forcats::fct_inorder(pair)) |>
+  labelled::set_variable_labels(
+    pair = "Managers",
+    difference = "Difference in mean excess return (percent)"
+  )
+margin_lines <- pair_margins |>
+  tibble::enframe(name = "rule", value = "margin") |>
+  dplyr::mutate(rule = forcats::fct_inorder(rule)) |>
+  labelled::set_variable_labels(rule = "Margin")
+pair_differences |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = difference, y = pair) +
+  ggplot2::geom_vline(
+    data = margin_lines,
+    mapping = ggplot2::aes(
+      xintercept = margin, color = rule, linetype = rule
+    ),
+    linewidth = 0.8
+  ) +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::scale_color_viridis_d(end = 0.8) +
+  ggplot2::expand_limits(x = 0) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+In @fig-tukey, testing each difference alone would reject two of the ten [null hypotheses](#def-null-hypothesis):
+the one for managers 1 and 2 and the one for managers 2 and 3.
+[Tukey's method](#def-tukey) rejects none,
+because no difference reaches `r round(pair_margins["Tukey"], 2)`.
+Its margin is smaller than the Bonferroni margin of `r round(pair_margins["Bonferroni"], 2)`,
+so it can find differences that the Bonferroni correction misses.
+:::
