@@ -15,9 +15,27 @@ format:
 
 {{< include sds/_subfiles/shared-config.qmd >}}
 
-<!-- No slidebreak here: the heading shares its slide with the def-empirical-distribution div. -->
+<!-- No slidebreak here: the heading shares its slide with the def-frequency div. -->
+
+{{< include sds/_subfiles/nonparametric-models/_def-frequency.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/nonparametric-models/_def-relative-frequency.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/nonparametric-models/_exm-frequency.qmd >}}
+
+{{< slidebreak >}}
 
 {{< include sds/_subfiles/nonparametric-models/_def-empirical-distribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/nonparametric-models/_exm-empirical-distribution.qmd >}}
+
+{{< include sds/_subfiles/nonparametric-models/_rem-empirical.qmd >}}
 
 # Empirical CDF
 

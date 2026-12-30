@@ -12,6 +12,10 @@ $$\ecdff{t} \eqdef \frac{1}{n}\sumjn I(x_j \le t), \quad t \in \reals,$$
 where $I(A)$ is the indicator function:
 $I(A) = 1$ if $A$ holds,
 and $I(A) = 0$ otherwise.
+So its value at a [point](@lads:def-real-coordinate-space) is the [relative frequency](#def-relative-frequency)
+of the [interval](@mcs:def-interval) of values at or below that point.
+
+<!-- no-graph: @fig-ecdf-sample-quantile-example on this page graphs an empirical CDF -->
 
 Source: @wikipedia_empirical_distribution_function.
 :::

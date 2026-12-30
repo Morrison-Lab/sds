@@ -1,0 +1,12 @@
+:::{#def-frequency}
+#### Frequency, absolute frequency
+
+For [observed values](@pds:def-realization) $\dsn{\rvar}$
+and a [set](@mcs:def-set) $\rvset$,
+the **frequency** (or **absolute frequency**) of $\rvset$ in the [sample](#def-sample) <!-- check-forward-crossrefs: allow: sds defines a sample on the exploratory-data page, which comes after this one -->
+is the number of observed values that lie in $\rvset$:
+
+$$\groupsize{\rvset} \eqdef \sumto{\iobs}{\nobs} \indicp{\rvar_{\iobs} \in \rvset}.$$ {#eq-frequency}
+
+Source: @wikipedia_frequency.
+:::

@@ -1,0 +1,26 @@
+::: {.remark .notes}
+
+#### What "empirical" means
+
+"Empirical" means computed from the observed data,
+not from a model or a population.
+An empirical quantity is the matching population quantity
+with the
+[population distribution](exploratory-descriptive.qmd#def-population-distribution)
+replaced by the empirical distribution.
+For example,
+the mean of the empirical distribution is the
+[sample mean](exploratory-descriptive.qmd#def-sample-mean),
+and its CDF is the [empirical CDF](#def-empirical-cdf).
+Machine learning uses the same replacement
+to turn the risk of a prediction model into its *empirical risk*.
+
+Because it needs only the data in hand,
+an empirical quantity can always be computed,
+and it serves as an estimate of the population quantity it mimics.
+The bootstrap rests on this replacement:
+it estimates the variability of a statistic
+by sampling from the empirical distribution
+[@hastie2009elements, section 7.11, p. 250; @efron1993introduction].
+
+:::
