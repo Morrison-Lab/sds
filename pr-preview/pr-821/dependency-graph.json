@@ -11484,14 +11484,6 @@
    "sds/r-squared-nested-models#def-tss"
   ],
   [
-   "sds/r-squared-nested-models#thm-tss-decomposition",
-   "sds/r-squared-nested-models#lem-ess-ols-fit"
-  ],
-  [
-   "sds/r-squared-nested-models#thm-tss-decomposition",
-   "sds/r-squared-nested-models#lem-rss-ols-fit"
-  ],
-  [
    "sds/simulation-studies#def-data-generating-process",
    "pds/random-variables#def-random-variable"
   ],

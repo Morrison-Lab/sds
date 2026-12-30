@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 16:58:49 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 18:10:56 (PST)</p>
 </section><section id="empirical-distribution" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Empirical distribution</h2>
 </section><section class="slide level2"><style>
@@ -545,7 +545,7 @@ Figure&nbsp;1: The empirical CDF and the sample quantile function for the data 4
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="nonparametric-models_files/figure-revealjs/unnamed-chunk-2-1.png" class="lightbox" data-gallery="fig-ecdf-sample-quantile-example" title="Figure&nbsp;1&nbsp;(a): Empirical CDF, horizontal pieces only. Closed circles mark included endpoints; open circles mark excluded endpoints."><img data-src="nonparametric-models_files/figure-revealjs/unnamed-chunk-2-1.png" data-ref-parent="fig-ecdf-sample-quantile-example" width="480"></a></p>
+<figure><p><a href="nonparametric-models_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-gallery="fig-ecdf-sample-quantile-example" title="Figure&nbsp;1&nbsp;(a): Empirical CDF, horizontal pieces only. Closed circles mark included endpoints; open circles mark excluded endpoints."><img data-src="nonparametric-models_files/figure-html/unnamed-chunk-2-1.png" data-ref-parent="fig-ecdf-sample-quantile-example" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -585,7 +585,7 @@ Figure&nbsp;1: The empirical CDF and the sample quantile function for the data 4
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="nonparametric-models_files/figure-revealjs/unnamed-chunk-3-1.png" class="lightbox" data-gallery="fig-ecdf-sample-quantile-example" title="Figure&nbsp;1&nbsp;(b): Sample quantile function, horizontal pieces only. Open circles mark excluded left endpoints; closed circles mark included right endpoints."><img data-src="nonparametric-models_files/figure-revealjs/unnamed-chunk-3-1.png" data-ref-parent="fig-ecdf-sample-quantile-example" width="480"></a></p>
+<figure><p><a href="nonparametric-models_files/figure-html/unnamed-chunk-3-1.png" class="lightbox" data-gallery="fig-ecdf-sample-quantile-example" title="Figure&nbsp;1&nbsp;(b): Sample quantile function, horizontal pieces only. Open circles mark excluded left endpoints; closed circles mark included right endpoints."><img data-src="nonparametric-models_files/figure-html/unnamed-chunk-3-1.png" data-ref-parent="fig-ecdf-sample-quantile-example" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -1359,41 +1359,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 16:58:49 (PST)
+Last modified: 2026-12-29 18:10:56 (PST)
 
 This page continues [Correlation and Simple Linear Regression](correlation-regression.llms.md#sec-simple-linear-regression). It covers how much of the variation in the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) a regression explains, and the [partial F-test](#def-partial-f-test), which compares a regression model with a smaller one [nested](#def-nested-regression-models) in it. This page is adapted from Chapters 3 and 4 of Vittinghoff et al. [\[1\]](#ref-vittinghoff2e).
 
@@ -288,49 +288,7 @@ hers |> head()
 
 > **NOTE:**
 >
-> *Proof*. The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) and the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) are $\hat{\beta}_{x} = S_{xy}/ S_{xx}$ and $\hat{\beta}_{0}= {\bar{y}}- \hat{\beta}_{x} {\bar{x}}$, by the [theorem on OLS estimates](correlation-regression.llms.md#thm-ols-slr). So the difference between a [fitted value](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value) and ${\bar{y}}$ is
->
-> $$\begin{aligned}
-> \hat{y}_i- {\bar{y}}
-> &= \hat{\beta}_{0}+ \hat{\beta}_{x} x_i- {\bar{y}}
-> && \text{(definition of a fitted value)}\\
-> &= {\bar{y}}- \hat{\beta}_{x} {\bar{x}}+ \hat{\beta}_{x} x_i- {\bar{y}}
-> && \text{(substitute $\hat{\beta}_{0}$)}\\
-> &= \hat{\beta}_{x} x_i- \hat{\beta}_{x} {\bar{x}}+ {\bar{y}}- {\bar{y}}
-> && \text{(reorder the terms)}\\
-> &= \hat{\beta}_{x} x_i- \hat{\beta}_{x} {\bar{x}}+ 0
-> && \text{(subtract ${\bar{y}}$ from itself)}\\
-> &= \hat{\beta}_{x} x_i- \hat{\beta}_{x} {\bar{x}}
-> && \text{(drop the 0)}\\
-> &= \hat{\beta}_{x} \mathopen{}\left(x_i- {\bar{x}}\right)\mathclose{}
-> && \text{(factor out $\hat{\beta}_{x}$)}
-> \end{aligned}
-> \tag{6}$$
->
-> We [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) these differences and add them:
->
-> $$\begin{aligned}
-> \operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x})
-> &= \sum_{i=1}^n{\mathopen{}\left(\hat{\beta}_{x} \mathopen{}\left(x_i- {\bar{x}}\right)\mathclose{}\right)\mathclose{}}^{2}
-> && \text{(substitute the differences)}\\
-> &= \sum_{i=1}^n\hat{\beta}_{x}^2 {\mathopen{}\left(x_i- {\bar{x}}\right)\mathclose{}}^{2}
-> && \text{(square of a product)}\\
-> &= \hat{\beta}_{x}^2 \sum_{i=1}^n{\mathopen{}\left(x_i- {\bar{x}}\right)\mathclose{}}^{2}
-> && \text{(constant factor out of the sum)}\\
-> &= \hat{\beta}_{x}^2 S_{xx}
-> && \text{(definition of $S_{xx}$)}\\
-> &= {\mathopen{}\left(\frac{S_{xy}}{S_{xx}}\right)\mathclose{}}^{2} S_{xx}
-> && \text{(substitute $\hat{\beta}_{x}$)}\\
-> &= \frac{S_{xy}^2}{S_{xx}^2} S_{xx}
-> && \text{(square of a quotient)}\\
-> &= \frac{S_{xy}^2}{S_{xx}} \cdot \frac{S_{xx}}{S_{xx}}
-> && \text{(split the denominator)}\\
-> &= \frac{S_{xy}^2}{S_{xx}} \cdot 1
-> && \text{(divide $S_{xx}$ by itself)}\\
-> &= \frac{S_{xy}^2}{S_{xx}}
-> && \text{(multiply by 1)}
-> \end{aligned}
-> \tag{7}$$
+> *Proof*. This result is the solution to [Exercise 2](#exr-ess-ols-fit).
 
 > **NOTE:**
 >
@@ -355,33 +313,18 @@ hers |> head()
 > &= \operatorname{TSS}
 > && \text{(definition of the TSS)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{6}$$
 
 > **NOTE:**
 >
 > **Theorem 1 (The total sum of squares is the explained plus the residual sum of squares)** For the [OLS](correlation-regression.llms.md#def-ols) fit of a [simple linear regression](correlation-regression.llms.md#def-linear-regression) with a positive [centered sum of squares](correlation-regression.llms.md#def-centered-sums) $S_{xx}$ of the [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-input), the [total sum of squares](#def-tss) is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [explained sum of squares](#def-explained-sum-of-squares) and the [residual sum of squares](correlation-regression.llms.md#def-rss):
 >
 > $$\operatorname{TSS}= \operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x}) + \operatorname{RSS}(\hat{\beta}_{0}, \hat{\beta}_{x}).
-> \tag{9}$$
+> \tag{7}$$
 
 > **NOTE:**
 >
-> *Proof*. The [total sum of squares](#def-tss) is $S_{yy}$, by the [definition of](correlation-regression.llms.md#def-centered-sums) $S_{yy}$. We add the [residual sum of squares](correlation-regression.llms.md#def-rss) from [Lemma 1](#lem-rss-ols-fit) to the [explained sum of squares](#def-explained-sum-of-squares) from [Lemma 2](#lem-ess-ols-fit):
->
-> $$\begin{aligned}
-> \operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x}) + \operatorname{RSS}(\hat{\beta}_{0}, \hat{\beta}_{x})
-> &= \frac{S_{xy}^2}{S_{xx}} + S_{yy}- \frac{S_{xy}^2}{S_{xx}}
-> && \text{(substitute both sums)}\\
-> &= S_{yy}+ \frac{S_{xy}^2}{S_{xx}} - \frac{S_{xy}^2}{S_{xx}}
-> && \text{(reorder the terms)}\\
-> &= S_{yy}+ 0
-> && \text{(subtract)}\\
-> &= S_{yy}
-> && \text{(drop the 0)}\\
-> &= \operatorname{TSS}
-> && \text{(definition of the TSS)}
-> \end{aligned}
-> \tag{10}$$
+> *Proof*. This result is the solution to [Exercise 3](#exr-tss-decomposition).
 
 > **NOTE:**
 >
@@ -404,31 +347,18 @@ hers |> head()
 > &= \frac{\operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x})}{\operatorname{TSS}}
 > && \text{(the TSS is the ESS plus the RSS)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{8}$$
 
 > **NOTE:**
 >
 > **Corollary 1 (**$R^2$ is the explained share of the total sum of squares) For the [OLS](correlation-regression.llms.md#def-ols) fit of a [simple linear regression](correlation-regression.llms.md#def-linear-regression) with positive [centered sums of squares](correlation-regression.llms.md#def-centered-sums) $S_{xx}$ and $S_{yy}$, the [coefficient of determination](#def-r-squared) $R^2$ is the [explained sum of squares](#def-explained-sum-of-squares) divided by the [total sum of squares](#def-tss):
 >
 > $$R^2 = \frac{\operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x})}{\operatorname{TSS}}.
-> \tag{12}$$
+> \tag{9}$$
 
 > **NOTE:**
 >
-> *Proof*. By [Theorem 1](#thm-tss-decomposition):
->
-> $$\begin{aligned}
-> R^2
-> &= 1 - \frac{\operatorname{RSS}(\hat{\beta}_{0}, \hat{\beta}_{x})}{\operatorname{TSS}}
-> && \text{(definition of $R^2$)}\\
-> &= \frac{\operatorname{TSS}}{\operatorname{TSS}} - \frac{\operatorname{RSS}(\hat{\beta}_{0}, \hat{\beta}_{x})}{\operatorname{TSS}}
-> && \text{(write 1 as a quotient)}\\
-> &= \frac{\operatorname{TSS}- \operatorname{RSS}(\hat{\beta}_{0}, \hat{\beta}_{x})}{\operatorname{TSS}}
-> && \text{(subtract the quotients)}\\
-> &= \frac{\operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x})}{\operatorname{TSS}}
-> && \text{(the TSS is the ESS plus the RSS)}
-> \end{aligned}
-> \tag{13}$$
+> *Proof*. This result follows from [Theorem 1](#thm-tss-decomposition). The steps are the solution to [Exercise 4](#exr-r-squared-explained).
 
 > **NOTE:**
 >

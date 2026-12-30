@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 16:58:49 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 18:10:56 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -641,48 +641,7 @@ Table&nbsp;1: Names of the three sums of squares, in these notes and in other so
 \tag{5}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> and the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a> are <span class="math inline">\(\hat{\beta}_{x} = S_{xy}/ S_{xx}\)</span> and <span class="math inline">\(\hat{\beta}_{0}= {\bar{y}}- \hat{\beta}_{x} {\bar{x}}\)</span>, by the <a href="correlation-regression.html#thm-ols-slr">theorem on OLS estimates</a>. So the difference between a <a href="https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value" class="cross-site-xref">fitted value</a> and <span class="math inline">\({\bar{y}}\)</span> is <!-- check-forward-crossrefs: allow: lds holds the definition of a fitted value, and every regression page here uses it --></p>
-<p><span id="eq-ess-ols-fit-difference-proof"><span class="math display">\[
-\begin{aligned}
-\hat{y}_i- {\bar{y}}
-&amp;= \hat{\beta}_{0}+ \hat{\beta}_{x} x_i- {\bar{y}}
-&amp;&amp; \text{(definition of a fitted value)}\\
-&amp;= {\bar{y}}- \hat{\beta}_{x} {\bar{x}}+ \hat{\beta}_{x} x_i- {\bar{y}}
-&amp;&amp; \text{(substitute $\hat{\beta}_{0}$)}\\
-&amp;= \hat{\beta}_{x} x_i- \hat{\beta}_{x} {\bar{x}}+ {\bar{y}}- {\bar{y}}
-&amp;&amp; \text{(reorder the terms)}\\
-&amp;= \hat{\beta}_{x} x_i- \hat{\beta}_{x} {\bar{x}}+ 0
-&amp;&amp; \text{(subtract ${\bar{y}}$ from itself)}\\
-&amp;= \hat{\beta}_{x} x_i- \hat{\beta}_{x} {\bar{x}}
-&amp;&amp; \text{(drop the 0)}\\
-&amp;= \hat{\beta}_{x} \mathopen{}\left(x_i- {\bar{x}}\right)\mathclose{}
-&amp;&amp; \text{(factor out $\hat{\beta}_{x}$)}
-\end{aligned}
-\tag{6}\]</span></span></p>
-<p>We <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">square</a> these differences and add them:</p>
-<p><span id="eq-ess-ols-fit-proof"><span class="math display">\[
-\begin{aligned}
-\operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x})
-&amp;= \sum_{i=1}^n{\mathopen{}\left(\hat{\beta}_{x} \mathopen{}\left(x_i- {\bar{x}}\right)\mathclose{}\right)\mathclose{}}^{2}
-&amp;&amp; \text{(substitute the differences)}\\
-&amp;= \sum_{i=1}^n\hat{\beta}_{x}^2 {\mathopen{}\left(x_i- {\bar{x}}\right)\mathclose{}}^{2}
-&amp;&amp; \text{(square of a product)}\\
-&amp;= \hat{\beta}_{x}^2 \sum_{i=1}^n{\mathopen{}\left(x_i- {\bar{x}}\right)\mathclose{}}^{2}
-&amp;&amp; \text{(constant factor out of the sum)}\\
-&amp;= \hat{\beta}_{x}^2 S_{xx}
-&amp;&amp; \text{(definition of $S_{xx}$)}\\
-&amp;= {\mathopen{}\left(\frac{S_{xy}}{S_{xx}}\right)\mathclose{}}^{2} S_{xx}
-&amp;&amp; \text{(substitute $\hat{\beta}_{x}$)}\\
-&amp;= \frac{S_{xy}^2}{S_{xx}^2} S_{xx}
-&amp;&amp; \text{(square of a quotient)}\\
-&amp;= \frac{S_{xy}^2}{S_{xx}} \cdot \frac{S_{xx}}{S_{xx}}
-&amp;&amp; \text{(split the denominator)}\\
-&amp;= \frac{S_{xy}^2}{S_{xx}} \cdot 1
-&amp;&amp; \text{(divide $S_{xx}$ by itself)}\\
-&amp;= \frac{S_{xy}^2}{S_{xx}}
-&amp;&amp; \text{(multiply by 1)}
-\end{aligned}
-\tag{7}\]</span></span></p>
+<p><span class="proof-title"><em>Proof</em>. </span>This result is the solution to <a href="#/exr-ess-ols-fit" class="quarto-xref">Exercise&nbsp;2</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-tss-decomposition" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 3 (The explained and residual sums of squares of the OLS fit)</strong></span> Consider a <a href="correlation-regression.html#def-linear-regression">simple linear regression</a> whose <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input" class="cross-site-xref">predictor</a> has a positive <a href="correlation-regression.html#def-centered-sums">centered sum of squares</a> <span class="math inline">\(S_{xx}\)</span>.</p>
@@ -704,31 +663,16 @@ Table&nbsp;1: Names of the three sums of squares, in these notes and in other so
 &amp;= \operatorname{TSS}
 &amp;&amp; \text{(definition of the TSS)}
 \end{aligned}
-\tag{8}\]</span></span></p>
+\tag{6}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-tss-decomposition" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1 (The total sum of squares is the explained plus the residual sum of squares)</strong></span> For the <a href="correlation-regression.html#def-ols">OLS</a> fit of a <a href="correlation-regression.html#def-linear-regression">simple linear regression</a> with a positive <a href="correlation-regression.html#def-centered-sums">centered sum of squares</a> <span class="math inline">\(S_{xx}\)</span> of the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input" class="cross-site-xref">predictor</a>, the <a href="#/def-tss">total sum of squares</a> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <a href="#/def-explained-sum-of-squares">explained sum of squares</a> and the <a href="correlation-regression.html#def-rss">residual sum of squares</a>:</p>
 <p><span id="eq-tss-decomposition"><span class="math display">\[
 \operatorname{TSS}= \operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x}) + \operatorname{RSS}(\hat{\beta}_{0}, \hat{\beta}_{x}).
-\tag{9}\]</span></span></p>
+\tag{7}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The <a href="#/def-tss">total sum of squares</a> is <span class="math inline">\(S_{yy}\)</span>, by the <a href="correlation-regression.html#def-centered-sums">definition of <span class="math inline">\(S_{yy}\)</span></a>. We add the <a href="correlation-regression.html#def-rss">residual sum of squares</a> from <a href="#/lem-rss-ols-fit" class="quarto-xref">Lemma&nbsp;1</a> to the <a href="#/def-explained-sum-of-squares">explained sum of squares</a> from <a href="#/lem-ess-ols-fit" class="quarto-xref">Lemma&nbsp;2</a>:</p>
-<p><span id="eq-tss-decomposition-proof"><span class="math display">\[
-\begin{aligned}
-\operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x}) + \operatorname{RSS}(\hat{\beta}_{0}, \hat{\beta}_{x})
-&amp;= \frac{S_{xy}^2}{S_{xx}} + S_{yy}- \frac{S_{xy}^2}{S_{xx}}
-&amp;&amp; \text{(substitute both sums)}\\
-&amp;= S_{yy}+ \frac{S_{xy}^2}{S_{xx}} - \frac{S_{xy}^2}{S_{xx}}
-&amp;&amp; \text{(reorder the terms)}\\
-&amp;= S_{yy}+ 0
-&amp;&amp; \text{(subtract)}\\
-&amp;= S_{yy}
-&amp;&amp; \text{(drop the 0)}\\
-&amp;= \operatorname{TSS}
-&amp;&amp; \text{(definition of the TSS)}
-\end{aligned}
-\tag{10}\]</span></span></p>
+<p><span class="proof-title"><em>Proof</em>. </span>This result is the solution to <a href="#/exr-tss-decomposition" class="quarto-xref">Exercise&nbsp;3</a>.</p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: R^2 is the usual symbol of the coefficient of determination, as in its definition on this page --><div id="exr-r-squared-explained" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (<span class="math inline">\(R^2\)</span> from the explained sum of squares)</strong></span> Consider a <a href="correlation-regression.html#def-linear-regression">simple linear regression</a> whose <a href="correlation-regression.html#def-centered-sums">centered sums of squares</a> <span class="math inline">\(S_{xx}\)</span> and <span class="math inline">\(S_{yy}\)</span> are positive.</p>
@@ -748,29 +692,16 @@ R^2
 &amp;= \frac{\operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x})}{\operatorname{TSS}}
 &amp;&amp; \text{(the TSS is the ESS plus the RSS)}
 \end{aligned}
-\tag{11}\]</span></span></p>
+\tag{8}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: R^2 is the usual symbol of the coefficient of determination, as in its definition on this page --><div id="cor-r-squared-explained" class="theorem corollary">
 <p><span class="theorem-title"><strong>Corollary 1 (<span class="math inline">\(R^2\)</span> is the explained share of the total sum of squares)</strong></span> For the <a href="correlation-regression.html#def-ols">OLS</a> fit of a <a href="correlation-regression.html#def-linear-regression">simple linear regression</a> with positive <a href="correlation-regression.html#def-centered-sums">centered sums of squares</a> <span class="math inline">\(S_{xx}\)</span> and <span class="math inline">\(S_{yy}\)</span>, the <a href="#/def-r-squared">coefficient of determination</a> <span class="math inline">\(R^2\)</span> is the <a href="#/def-explained-sum-of-squares">explained sum of squares</a> divided by the <a href="#/def-tss">total sum of squares</a>:</p>
 <p><span id="eq-r-squared-explained"><span class="math display">\[
 R^2 = \frac{\operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x})}{\operatorname{TSS}}.
-\tag{12}\]</span></span></p>
+\tag{9}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>By <a href="#/thm-tss-decomposition" class="quarto-xref">Theorem&nbsp;1</a>:</p>
-<p><span id="eq-r-squared-explained-proof"><span class="math display">\[
-\begin{aligned}
-R^2
-&amp;= 1 - \frac{\operatorname{RSS}(\hat{\beta}_{0}, \hat{\beta}_{x})}{\operatorname{TSS}}
-&amp;&amp; \text{(definition of $R^2$)}\\
-&amp;= \frac{\operatorname{TSS}}{\operatorname{TSS}} - \frac{\operatorname{RSS}(\hat{\beta}_{0}, \hat{\beta}_{x})}{\operatorname{TSS}}
-&amp;&amp; \text{(write 1 as a quotient)}\\
-&amp;= \frac{\operatorname{TSS}- \operatorname{RSS}(\hat{\beta}_{0}, \hat{\beta}_{x})}{\operatorname{TSS}}
-&amp;&amp; \text{(subtract the quotients)}\\
-&amp;= \frac{\operatorname{ESS}(\hat{\beta}_{0}, \hat{\beta}_{x})}{\operatorname{TSS}}
-&amp;&amp; \text{(the TSS is the ESS plus the RSS)}
-\end{aligned}
-\tag{13}\]</span></span></p>
+<p><span class="proof-title"><em>Proof</em>. </span>This result follows from <a href="#/thm-tss-decomposition" class="quarto-xref">Theorem&nbsp;1</a>. The steps are the solution to <a href="#/exr-r-squared-explained" class="quarto-xref">Exercise&nbsp;4</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-r-squared-slr" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 5 (<span class="math inline">\(R^2\)</span> and the correlation)</strong></span> Let the <a href="./correlation-regression.html#def-centered-sums">centered sums of squares</a> <span class="math inline">\(S_{xx}\)</span> and <span class="math inline">\(S_{yy}\)</span> be positive.</p>
