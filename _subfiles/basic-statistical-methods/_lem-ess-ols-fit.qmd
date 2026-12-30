@@ -12,6 +12,6 @@ $$ {#eq-ess-ols-fit}
 
 ::: proof
 
-This is the solution to @exr-ess-ols-fit.
+This result is the solution to @exr-ess-ols-fit.
 
 :::

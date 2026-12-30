@@ -13,6 +13,7 @@ $$ {#eq-r-squared-explained}
 
 ::: proof
 
-This is the solution to @exr-r-squared-explained.
+This result follows from @thm-tss-decomposition.
+The steps are the solution to @exr-r-squared-explained.
 
 :::

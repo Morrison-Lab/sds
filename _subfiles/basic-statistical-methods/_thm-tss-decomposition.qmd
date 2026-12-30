@@ -11,6 +11,6 @@ $$ {#eq-tss-decomposition}
 
 ::: proof
 
-This is the solution to @exr-tss-decomposition.
+This result is the solution to @exr-tss-decomposition.
 
 :::
