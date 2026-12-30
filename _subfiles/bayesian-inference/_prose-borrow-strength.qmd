@@ -2,7 +2,7 @@ The middle level lets the groups *borrow strength* from one another:
 the posterior for each $\param_j$ is pulled toward the overall mean $\mean$,
 by an amount that depends on the between-group standard deviation $\sdbetween$,
 which the data themselves inform
-[@dobson4e, Chapter 12, p. 281].
+[@gelman2013bda, p. 116].
 This random-effects *model structure* is the one fit by maximum likelihood in
 [@dobson4e, Chapter 11]
 and in
