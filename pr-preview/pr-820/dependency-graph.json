@@ -6160,6 +6160,26 @@
    "position": 2
   },
   {
+   "id": "sds/r-squared-nested-models#cor-r-squared-explained",
+   "site": "sds",
+   "page": "r-squared-nested-models",
+   "div": "cor-r-squared-explained",
+   "kind": "cor",
+   "title": "$R^2$ is the explained share of the total sum of squares",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "sds/r-squared-nested-models#def-explained-sum-of-squares",
+   "site": "sds",
+   "page": "r-squared-nested-models",
+   "div": "def-explained-sum-of-squares",
+   "kind": "def",
+   "title": "Explained sum of squares",
+   "external": false,
+   "position": 1
+  },
+  {
    "id": "sds/r-squared-nested-models#def-nested-regression-models",
    "site": "sds",
    "page": "r-squared-nested-models",
@@ -6167,7 +6187,7 @@
    "kind": "def",
    "title": "Nested linear regression models",
    "external": false,
-   "position": 4
+   "position": 8
   },
   {
    "id": "sds/r-squared-nested-models#def-partial-f-test",
@@ -6177,7 +6197,7 @@
    "kind": "def",
    "title": "Partial F-test",
    "external": false,
-   "position": 5
+   "position": 9
   },
   {
    "id": "sds/r-squared-nested-models#def-r-squared",
@@ -6187,7 +6207,7 @@
    "kind": "def",
    "title": "Coefficient of determination",
    "external": false,
-   "position": 1
+   "position": 2
   },
   {
    "id": "sds/r-squared-nested-models#def-tss",
@@ -6200,6 +6220,16 @@
    "position": 0
   },
   {
+   "id": "sds/r-squared-nested-models#lem-ess-ols-fit",
+   "site": "sds",
+   "page": "r-squared-nested-models",
+   "div": "lem-ess-ols-fit",
+   "kind": "lem",
+   "title": "The explained sum of squares of the OLS fit is a ratio of centered sums",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "sds/r-squared-nested-models#lem-rss-ols-fit",
    "site": "sds",
    "page": "r-squared-nested-models",
@@ -6207,7 +6237,7 @@
    "kind": "lem",
    "title": "Residual sum of squares of the OLS fit",
    "external": false,
-   "position": 2
+   "position": 3
   },
   {
    "id": "sds/r-squared-nested-models#thm-partial-f-null",
@@ -6217,7 +6247,7 @@
    "kind": "thm",
    "title": "Null distribution of the partial F statistic",
    "external": false,
-   "position": 6
+   "position": 10
   },
   {
    "id": "sds/r-squared-nested-models#thm-r-squared-slr",
@@ -6227,7 +6257,17 @@
    "kind": "thm",
    "title": "$R^2$ of a simple linear regression",
    "external": false,
-   "position": 3
+   "position": 7
+  },
+  {
+   "id": "sds/r-squared-nested-models#thm-tss-decomposition",
+   "site": "sds",
+   "page": "r-squared-nested-models",
+   "div": "thm-tss-decomposition",
+   "kind": "thm",
+   "title": "The total sum of squares is the explained plus the residual sum of squares",
+   "external": false,
+   "position": 5
   },
   {
    "id": "sds/simulation-studies#def-data-generating-process",
@@ -11356,6 +11396,22 @@
    "sds/prediction-intervals#thm-prediction-interval-known-variance"
   ],
   [
+   "sds/r-squared-nested-models#cor-r-squared-explained",
+   "sds/r-squared-nested-models#def-explained-sum-of-squares"
+  ],
+  [
+   "sds/r-squared-nested-models#cor-r-squared-explained",
+   "sds/r-squared-nested-models#def-r-squared"
+  ],
+  [
+   "sds/r-squared-nested-models#cor-r-squared-explained",
+   "sds/r-squared-nested-models#def-tss"
+  ],
+  [
+   "sds/r-squared-nested-models#cor-r-squared-explained",
+   "sds/r-squared-nested-models#thm-tss-decomposition"
+  ],
+  [
    "sds/r-squared-nested-models#def-nested-regression-models",
    "sds/correlation-regression#def-linear-regression"
   ],
@@ -11400,6 +11456,10 @@
    "sds/r-squared-nested-models#def-tss"
   ],
   [
+   "sds/r-squared-nested-models#lem-ess-ols-fit",
+   "sds/r-squared-nested-models#def-explained-sum-of-squares"
+  ],
+  [
    "sds/r-squared-nested-models#lem-rss-ols-fit",
    "pds/expectation#def-input"
   ],
@@ -11442,6 +11502,14 @@
   [
    "sds/r-squared-nested-models#thm-r-squared-slr",
    "sds/r-squared-nested-models#lem-rss-ols-fit"
+  ],
+  [
+   "sds/r-squared-nested-models#thm-tss-decomposition",
+   "sds/r-squared-nested-models#def-explained-sum-of-squares"
+  ],
+  [
+   "sds/r-squared-nested-models#thm-tss-decomposition",
+   "sds/r-squared-nested-models#def-tss"
   ],
   [
    "sds/simulation-studies#def-data-generating-process",

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 16:30:38 (PST)
+Last modified: 2026-12-29 19:52:53 (PST)
 
 # 1 Empirical distribution
 
@@ -18,27 +18,27 @@ Last modified: 2026-12-29 16:30:38 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Relative frequency)** The **relative frequency** of a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ in a [sample](exploratory-descriptive.llms.md#def-sample) of $n$ [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) is its [frequency](#def-frequency) divided by the sample size [\[4\]](#ref-wiktionary_relative_frequency):
+> **Definition 2 (Relative frequency)** The **relative frequency** of a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ in a [sample](exploratory-descriptive.llms.md#def-sample) of $n$ [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) is its [frequency](#def-frequency) divided by the sample size [\[4\]](#ref-wiktionary_relative_frequency). We [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) it by ${f_{A}}$:
 >
-> $$\frac{{n_{A}}}{n}. \tag{2}$$
+> $${f_{A}} \stackrel{\text{def}}{=}\frac{{n_{A}}}{n}. \tag{2}$$
 >
 > Source: Wikipedia contributors [\[3\]](#ref-wikipedia_frequency).
 
 > **NOTE:**
 >
-> **Example 1 (Numerical example: frequency and relative frequency)** Suppose the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) are $4, 1, 7, 3$, so $n= 4$, and let $A= [2, 5)$. Two of the four values lie in the set: 4 and 3. So the [frequency](#def-frequency) of the set is ${n_{A}} = 2$. Its [relative frequency](#def-relative-frequency) is $2/4$, or $0.5$.
+> **Example 1 (Numerical example: frequency and relative frequency)** Suppose the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) are $4, 1, 7, 3$, so $n= 4$, and let $A= [2, 5)$. Two of the four values lie in the set: 4 and 3. So the [frequency](#def-frequency) of the set is ${n_{A}} = 2$. Its [relative frequency](#def-relative-frequency) is ${f_{A}} = 2/4$, or $0.5$.
 
 > **NOTE:**
 >
-> **Definition 3 (Empirical distribution)** For [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x_1, \ldots, x_n$, the **empirical distribution** is the distribution of a value [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from the [sample](exploratory-descriptive.llms.md#def-sample), each of the $n$ [observations](exploratory-descriptive.llms.md#def-observation) being equally likely: the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\mathop{\widehat{\Pr}}\nolimits\mathopen{}\left(A\right)\mathclose{}}$ that the value falls in a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ is the [relative frequency](#def-relative-frequency) of $A$ in the sample:
+> **Definition 3 (Empirical distribution)** For [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) $x_1, \ldots, x_n$, the **empirical distribution** is the [probability distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of a value [chosen at random](https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice) from the [sample](exploratory-descriptive.llms.md#def-sample), each of the $n$ [observations](exploratory-descriptive.llms.md#def-observation) being equally likely: the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\mathop{\widehat{\Pr}}\nolimits\mathopen{}\left(A\right)\mathclose{}}$ that the value falls in a [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $A$ is the [relative frequency](#def-relative-frequency) of $A$ in the sample:
 >
-> $${\mathop{\widehat{\Pr}}\nolimits\mathopen{}\left(A\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{{n_{A}}}{n}. \tag{3}$$
+> $${\mathop{\widehat{\Pr}}\nolimits\mathopen{}\left(A\right)\mathclose{}} \stackrel{\text{def}}{=}{f_{A}}. \tag{3}$$
 >
 > Source: Wikipedia contributors [\[5\]](#ref-wikipedia_empirical_measure).
 
 > **NOTE:**
 >
-> **Example 2 (Numerical example: empirical distribution)** Suppose the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) are $4, 1, 7, 3$, so $n= 4$, and let $A= [2, 5)$. The [frequency](#def-frequency) of the set is ${n_{A}} = 2$. So the [empirical distribution](#def-empirical-distribution) gives it [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\mathop{\widehat{\Pr}}\nolimits\mathopen{}\left(A\right)\mathclose{}} = 0.5$. Each observed value has probability $1/4$, and any set containing none of them has probability $0$.
+> **Example 2 (Numerical example: empirical distribution)** Suppose the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) are $4, 1, 7, 3$, so $n= 4$, and let $A= [2, 5)$. The [relative frequency](#def-relative-frequency) of the set is ${f_{A}} = 0.5$. So the [empirical distribution](#def-empirical-distribution) gives it [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) ${\mathop{\widehat{\Pr}}\nolimits\mathopen{}\left(A\right)\mathclose{}} = 0.5$. Each observed value has probability $1/4$, and any set containing none of them has probability $0$.
 
 > **NOTE:**
 >

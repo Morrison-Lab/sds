@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 16:30:38 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 19:52:53 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -430,15 +430,15 @@ text-align: center;
 \tag{4}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-model-family" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Mean-function model family)</strong></span> A <strong>mean-function model family</strong> <span class="math inline">\(\mathcal{H}\)</span> is a set of functions, each of which maps a <a href="#/def-covariate">covariate</a> value <span class="math inline">\(x\)</span> to a candidate for the value <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}}\)</span> of the <a href="#/def-mean-function">mean function</a> at <span class="math inline">\(x\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 6 (Mean-function model family)</strong></span> A <strong>mean-function model family</strong> <span class="math inline">\(\mathcal{M}\)</span> is a set of functions, each of which maps a <a href="#/def-covariate">covariate</a> value <span class="math inline">\(x\)</span> to a candidate for the value <span class="math inline">\({\mu\mathopen{}\left(x\right)\mathclose{}}\)</span> of the <a href="#/def-mean-function">mean function</a> at <span class="math inline">\(x\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-model-family" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Polynomials of degree at most <span class="math inline">\(d\)</span>)</strong></span> The polynomials of degree at most <span class="math inline">\(d\)</span> form a <a href="#/def-model-family">mean-function model family</a> <span class="math inline">\(\mathcal{H}\)</span>: each polynomial maps a <a href="#/def-covariate">covariate</a> value <span class="math inline">\(x\)</span> to a candidate for the value of the <a href="#/def-mean-function">mean function</a> at <span class="math inline">\(x\)</span>, and the members differ in their coefficients.</p>
+<p><span class="theorem-title"><strong>Example 3 (Polynomials of degree at most <span class="math inline">\(d\)</span>)</strong></span> The polynomials of degree at most <span class="math inline">\(d\)</span> form a <a href="#/def-model-family">mean-function model family</a> <span class="math inline">\(\mathcal{M}\)</span>: each polynomial maps a <a href="#/def-covariate">covariate</a> value <span class="math inline">\(x\)</span> to a candidate for the value of the <a href="#/def-mean-function">mean function</a> at <span class="math inline">\(x\)</span>, and the members differ in their coefficients.</p>
 </div>
 </section><section class="slide level2"><div id="def-objective-function" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Objective function)</strong></span> An <strong>objective function</strong> <span class="math inline">\(\mathcal{J}\)</span> is a rule that gives each member <span class="math inline">\(m\)</span> of a <a href="#/def-model-family">model family</a> <span class="math inline">\(\mathcal{H}\)</span> a number computed from a <a href="#/def-data-set">data set</a> <span class="math inline">\(\mathcal{D}\)</span>, where a smaller number means a better fit to the data:</p>
+<p><span class="theorem-title"><strong>Definition 7 (Objective function)</strong></span> An <strong>objective function</strong> <span class="math inline">\(\mathcal{J}\)</span> is a rule that gives each member <span class="math inline">\(m\)</span> of a <a href="#/def-model-family">model family</a> <span class="math inline">\(\mathcal{M}\)</span> a number computed from a <a href="#/def-data-set">data set</a> <span class="math inline">\(\mathcal{D}\)</span>, where a smaller number means a better fit to the data:</p>
 <p><span id="eq-objective-function"><span class="math display">\[
-m\mapsto {\mathcal{J}\mathopen{}\left(m; \mathcal{D}\right)\mathclose{}}, \quad m\in \mathcal{H}.
+m\mapsto {\mathcal{J}\mathopen{}\left(m; \mathcal{D}\right)\mathclose{}}, \quad m\in \mathcal{M}.
 \tag{5}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-objective-function" class="theorem example">
@@ -499,7 +499,7 @@ m\mapsto {\mathcal{J}\mathopen{}\left(m; \mathcal{D}\right)\mathclose{}}, \quad 
 <p>Source: <span class="citation" data-cites="wikipedia_hyperparameter_machine_learning">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-fitted-model" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 13 (Fitted model)</strong></span> A <strong>fitted model</strong> <span class="math inline">\(\hat{m}\)</span> is a member of a <a href="#/def-model-family">model family</a> <span class="math inline">\(\mathcal{H}\)</span> that has been chosen to describe a <a href="#/def-data-set">data set</a> <span class="math inline">\(\mathcal{D}\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 13 (Fitted model)</strong></span> A <strong>fitted model</strong> <span class="math inline">\(\hat{m}\)</span> is a member of a <a href="#/def-model-family">model family</a> <span class="math inline">\(\mathcal{M}\)</span> that has been chosen to describe a <a href="#/def-data-set">data set</a> <span class="math inline">\(\mathcal{D}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-fitted-model" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (A fitted line)</strong></span> A line chosen to describe the weights and fuel economies of the cars in the <code>mtcars</code> <a href="#/def-data-set">data set</a> <span class="math inline">\(\mathcal{D}\)</span> is a <a href="#/def-fitted-model">fitted model</a> <span class="math inline">\(\hat{m}\)</span>.</p>
@@ -524,7 +524,7 @@ m\mapsto {\mathcal{J}\mathopen{}\left(m; \mathcal{D}\right)\mathclose{}}, \quad 
 <p>A fitting procedure is specified by these inputs:</p>
 <ul>
 <li>
-<a href="#/def-model-family">model family</a> <span class="math inline">\(\mathcal{H}\)</span>;</li>
+<a href="#/def-model-family">model family</a> <span class="math inline">\(\mathcal{M}\)</span>;</li>
 <li>
 <a href="#/def-objective-function">objective function</a> <span class="math inline">\(\mathcal{J}\)</span>;</li>
 <li>
@@ -541,7 +541,7 @@ m\mapsto {\mathcal{J}\mathopen{}\left(m; \mathcal{D}\right)\mathclose{}}, \quad 
 <p><span class="theorem-title"><strong>Example 13 (Inputs of least-squares polynomial fitting)</strong></span> The least-squares <a href="#/def-fitting-procedure">fitting procedure</a> <span class="math inline">\(g\)</span> for polynomials of degree <span class="math inline">\(d\)</span> is specified by these inputs:</p>
 <ul>
 <li>
-<a href="#/def-model-family">model family</a> <span class="math inline">\(\mathcal{H}\)</span>: the polynomials of degree at most <span class="math inline">\(d\)</span>;</li>
+<a href="#/def-model-family">model family</a> <span class="math inline">\(\mathcal{M}\)</span>: the polynomials of degree at most <span class="math inline">\(d\)</span>;</li>
 <li>
 <a href="#/def-objective-function">objective function</a> <span class="math inline">\(\mathcal{J}\)</span>: the <a href="./correlation-regression.html#def-rss">residual sum of squares</a>;</li>
 <li>
@@ -574,7 +574,7 @@ m\mapsto {\mathcal{J}\mathopen{}\left(m; \mathcal{D}\right)\mathclose{}}, \quad 
 <p><span class="theorem-title"><strong>Definition 17 (Prediction function family (hypothesis class, hypothesis space))</strong></span> A <strong>prediction function family</strong> <span class="math inline">\(\mathcal{Y}\)</span> (also called a <strong>hypothesis class</strong> or a <strong>hypothesis space</strong>) is a set of functions, each of which maps a <a href="#/def-covariate">covariate</a> value <span class="math inline">\(x\)</span> to a <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value">prediction</a> of the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome">outcome</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-prediction-function-family" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (Polynomials as prediction functions)</strong></span> Predicting the outcome at a covariate value <span class="math inline">\(x\)</span> by the value at <span class="math inline">\(x\)</span> of a polynomial of degree at most <span class="math inline">\(d\)</span> makes the polynomials of <a href="#/exm-model-family" class="quarto-xref">Example&nbsp;3</a> a <a href="#/def-prediction-function-family">prediction function family</a> <span class="math inline">\(\mathcal{Y}\)</span>. The same functions are the members of a <a href="#/def-model-family">mean-function model family</a> <span class="math inline">\(\mathcal{H}\)</span> when each one is a candidate for the mean function, and the members of <span class="math inline">\(\mathcal{Y}\)</span> when each one is a candidate for how to predict.</p>
+<p><span class="theorem-title"><strong>Example 14 (Polynomials as prediction functions)</strong></span> Predicting the outcome at a covariate value <span class="math inline">\(x\)</span> by the value at <span class="math inline">\(x\)</span> of a polynomial of degree at most <span class="math inline">\(d\)</span> makes the polynomials of <a href="#/exm-model-family" class="quarto-xref">Example&nbsp;3</a> a <a href="#/def-prediction-function-family">prediction function family</a> <span class="math inline">\(\mathcal{Y}\)</span>. The same functions are the members of a <a href="#/def-model-family">mean-function model family</a> <span class="math inline">\(\mathcal{M}\)</span> when each one is a candidate for the mean function, and the members of <span class="math inline">\(\mathcal{Y}\)</span> when each one is a candidate for how to predict.</p>
 </div>
 </section><section class="slide level2"><div id="def-new-observation" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 18 (New observation)</strong></span> A <strong>new observation</strong> <span class="math inline">\((X_{*}, Y_{*})\)</span> relative to a <a href="#/def-training-set">training set</a> <span class="math inline">\(\mathcal{T}\)</span> is a covariate value and an outcome drawn from the same population as the observations of <span class="math inline">\(\mathcal{T}\)</span>, and <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt">statistically independent</a> of <span class="math inline">\(\mathcal{T}\)</span>. The subscript <span class="math inline">\(*\)</span> marks a quantity of the new observation, as in <span class="math inline">\(X_{*}\)</span> and <span class="math inline">\(Y_{*}\)</span>, and distinguishes it from the indexed observations <span class="math inline">\((\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_{i}, y_{i})\)</span> of <span class="math inline">\(\mathcal{T}\)</span>. It is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-new-observation">new observation</a> of the pds notes, where the data used to choose the <a href="https://morrison-lab.github.io/pds/expectation.html#def-prediction">prediction function</a> is <span class="math inline">\(\mathcal{T}\)</span>, to which a <a href="#/def-fitting-procedure">fitting procedure</a> is applied.</p>
@@ -2941,7 +2941,7 @@ and cv_mse(), from _exm-kfold-simulated.qmd.
 <p><span class="theorem-title"><strong>Example 42 (Inputs of the cross-validation choice procedure)</strong></span> The <a href="#/def-cv-choice">cross-validation choice procedure</a> <span class="math inline">\(g\)</span> over polynomials of several degrees is specified by these inputs:</p>
 <ul>
 <li>
-<a href="#/def-model-family">model family</a> <span class="math inline">\(\mathcal{H}\)</span>: the polynomials of every candidate degree;</li>
+<a href="#/def-model-family">model family</a> <span class="math inline">\(\mathcal{M}\)</span>: the polynomials of every candidate degree;</li>
 <li>
 <a href="#/def-objective-function">objective function</a> <span class="math inline">\(\mathcal{J}\)</span>: the residual sum of squares within each candidate, and the <a href="#/def-cv-estimate-indexed">cross-validation estimate</a> between candidates;</li>
 <li>
