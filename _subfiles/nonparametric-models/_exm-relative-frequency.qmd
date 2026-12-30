@@ -1,0 +1,9 @@
+:::{#exm-relative-frequency}
+#### Relative frequency
+
+In the setting of @exm-frequency,
+with $\nobs = 4$ [observed values](@pds:def-realization),
+the [relative frequency](#def-relative-frequency) of the set is $\relfreq{\rvset} = 2/4$, or $0.5$.
+
+<!-- no-figure: a ratio of two counts, with nothing to plot -->
+:::

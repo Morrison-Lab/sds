@@ -21,11 +21,15 @@ format:
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/nonparametric-models/_exm-frequency.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/nonparametric-models/_def-relative-frequency.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include sds/_subfiles/nonparametric-models/_exm-frequency.qmd >}}
+{{< include sds/_subfiles/nonparametric-models/_exm-relative-frequency.qmd >}}
 
 {{< slidebreak >}}
 

@@ -1,5 +1,5 @@
 :::{#exm-empirical-distribution}
-#### Numerical example: empirical distribution
+#### Empirical distribution
 
 Suppose the [observed values](@pds:def-realization) are $4, 1, 7, 3$,
 so $\nobs = 4$,
