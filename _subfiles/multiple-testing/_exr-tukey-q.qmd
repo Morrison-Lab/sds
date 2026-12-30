@@ -9,7 +9,7 @@ Let all the observations be [independent](@pds:def-indpt) and [Gaussian](@pds:de
 with [mean](@pds:def-expectation) $\mean_j$ in group $j$ and the same [variance](@pds:def-variance) $\varpar$ in every group.
 Let $n = kr$ be the number of observations,
 and let $\sdpar = \sqrt{\varpar}$.
-Three variables are built from them:
+The observations and these [parameters](#def-parameter-space) give three variables:
 
 $$
 \begin{aligned}
