@@ -1,0 +1,40 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#thm-scheffe-fwer}
+#### The family-wise error rate of Scheffé's method is at most its level
+
+Let there be at least two groups, $k$ in number, with $n_1, \ldots, n_k$ [observations](#def-observation) each,
+and let the number of observations in all, $n$, be more than $k$.
+Let all the observations be [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal),
+with [mean](@pds:def-expectation) $\mean_j$ in group $j$ and the same [variance](@pds:def-variance) $\varpar$ in every group.
+Then the [family-wise error rate](#def-fwer) of [Scheffé's method](#def-scheffe) at [level](#def-significance-level) $\siglevel$, applied to every [contrast](#def-contrast) of the groups, is at most $\siglevel$.
+A [false positive](#def-rejection-counts) is a rejection of a true [null hypothesis](#def-null-hypothesis).
+In symbols:
+
+$$
+\Prf{\text{at least one false positive}} \le \siglevel.
+$$ {#eq-scheffe-fwer}
+
+:::
+
+::: proof
+Define $F_0$ by @eq-scheffe-f.
+Whenever [Scheffé's method](#def-scheffe) rejects a true [null hypothesis](#def-null-hypothesis) $H_\psi$,
+@eq-scheffe-bound gives $F_0 \ge \text{f}_{1 - \siglevel}$,
+by the [Cauchy--Schwarz inequality](@lads:thm-cauchy-schwarz).
+$F_0$ is the same variable for every [contrast](#def-contrast),
+so one value of $F_0$ covers all of them,
+although there are infinitely many.
+@lem-scheffe-f gives $F_0$ the $\dF_{k - 1,\, n - k}$ [distribution](@pds:def-distribution),
+so it is a [continuous random variable](@pds:def-continuous-rv),
+and $\text{f}_{1 - \siglevel}$ is its $1 - \siglevel$ [quantile](@pds:def-quantile-function).
+So
+
+$$
+\begin{aligned}
+&\Prf{\text{at least one false positive}}\\
+&\quad\le \Prf{F_0 \ge \text{f}_{1 - \siglevel}}\\
+&\quad= \siglevel.
+\end{aligned}
+$$ {#eq-scheffe-proof}
+:::

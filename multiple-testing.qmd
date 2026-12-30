@@ -149,6 +149,106 @@ resources:
 
 {{< include sds/_subfiles/multiple-testing/_thm-holm-fwer.qmd >}}
 
+{{< slidebreak >}}
+
+## Tukey's method {#sec-tukey}
+
+<!-- No slidebreak here: the heading shares its slide with the exm-fund-five div. -->
+
+{{< include sds/_subfiles/multiple-testing/_exm-fund-five.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_def-studentized-range.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exm-studentized-range.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_def-tukey.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exm-tukey.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exr-tukey-q.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_sol-tukey-q.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_lem-tukey-q.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exr-tukey-fwer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_sol-tukey-fwer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_thm-tukey-fwer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exm-tukey-fwer.qmd >}}
+
+{{< slidebreak >}}
+
+## Scheffé's method {#sec-scheffe}
+
+<!-- No slidebreak here: the heading shares its slide with the def-contrast div. -->
+
+{{< include sds/_subfiles/multiple-testing/_def-contrast.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exm-contrast.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_def-scheffe.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exm-scheffe.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exr-scheffe-f.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_sol-scheffe-f.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_lem-scheffe-f.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exr-scheffe-fwer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_sol-scheffe-fwer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_thm-scheffe-fwer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/multiple-testing/_exm-scheffe-pairs.qmd >}}
+
 ::: {.reading}
 - @CaseBerg01 [Sec. 11.2.5, pp. 534--535] covers simultaneous estimation of contrasts.
 - @rice2007mathematical [Sec. 12.2.2, pp. 485--487] covers multiple comparisons.

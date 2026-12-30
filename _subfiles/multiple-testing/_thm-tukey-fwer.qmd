@@ -1,0 +1,36 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#thm-tukey-fwer}
+#### The family-wise error rate of Tukey's method is at most its level
+
+Let there be $k$ groups with $r$ [observations](#def-observation) each.
+Let both $k$ and $r$ be at least two.
+Let all the observations be [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal),
+with [mean](@pds:def-expectation) $\mean_j$ in group $j$ and the same [variance](@pds:def-variance) $\varpar$ in every group.
+Then the [family-wise error rate](#def-fwer) of [Tukey's method](#def-tukey) at [level](#def-significance-level) $\siglevel$, applied to every two groups, is at most $\siglevel$.
+A [false positive](#def-rejection-counts) is a rejection of a true [null hypothesis](#def-null-hypothesis).
+In symbols:
+
+$$
+\Prf{\text{at least one false positive}} \le \siglevel.
+$$ {#eq-tukey-fwer}
+
+:::
+
+::: proof
+Define $\text{Q}$ by @eq-tukey-standardized.
+Whenever [Tukey's method](#def-tukey) rejects a true [null hypothesis](#def-null-hypothesis) $H_{jl}$,
+@eq-tukey-bound gives $\text{Q} \ge \text{q}_{1 - \siglevel}(k, n - k)$,
+because $\Stdgauss_j$ and $\Stdgauss_l$ are no farther apart than the largest and smallest of the $\Stdgauss_i$.
+@lem-tukey-q gives the [probability](@pds:def-probability) that $\text{Q}$ is that large:
+
+$$
+\begin{aligned}
+&\Prf{\text{at least one false positive}}\\
+&\quad\le \Prf{\text{Q} \ge \text{q}_{1 - \siglevel}(k, n - k)}\\
+&\quad= \siglevel.
+\end{aligned}
+$$ {#eq-tukey-proof}
+
+Nothing here depends on which null hypotheses are true.
+:::

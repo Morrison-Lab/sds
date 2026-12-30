@@ -1,0 +1,41 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#sol-tukey-fwer}
+
+Take $\sdpar$, $\Stdgauss_j$, $\Chisqvar$, and $\text{Q}$ from @eq-tukey-standardized.
+Suppose that [Tukey's method](#def-tukey) rejects a true [null hypothesis](#def-null-hypothesis) $H_{jl}$.
+Then $\mean_j = \mean_l$, and
+
+$$
+\begin{aligned}
+&\text{q}_{1 - \siglevel}(k, n - k) \sqrt{\frac{\text{MS}_\text{within}}{r}}\\
+&\quad\le \abs{\outbar_j - \outbar_l}
+&& \text{(rejection)}\\
+&\quad= \abs{(\outbar_j - \mean_j) - (\outbar_l - \mean_l)}
+&& \text{($\mean_j = \mean_l$)}\\
+&\quad= \frac{\sdpar}{\sqrt{r}} \abs{\Stdgauss_j - \Stdgauss_l}
+&& \text{(definition)}\\
+&\quad\le \frac{\sdpar}{\sqrt{r}} \paren{\max_i \Stdgauss_i - \min_i \Stdgauss_i}
+&& \text{(widest)}\\
+&\quad= \frac{\sdpar}{\sqrt{r}} \, \text{Q} \sqrt{\frac{\Chisqvar}{n - k}}
+&& \text{(definition)}\\
+&\quad= \text{Q} \sqrt{\frac{\text{MS}_\text{within}}{r}}
+&& \text{(definition)}
+\end{aligned}
+$$ {#eq-tukey-bound}
+
+Dividing the first and last [expressions](@mcs:def-expression) by $\sqrt{\text{MS}_\text{within} / r}$,
+which is positive with [probability](@pds:def-probability) one,
+gives $\text{Q} \ge \text{q}_{1 - \siglevel}(k, n - k)$.
+So a [false positive](#def-rejection-counts) happens
+only when $\text{Q}$ is at least that large.
+@lem-tukey-q gives the probability of that:
+
+$$
+\begin{aligned}
+&\Prf{\text{at least one false positive}}\\
+&\quad\le \Prf{\text{Q} \ge \text{q}_{1 - \siglevel}(k, n - k)}\\
+&\quad= \siglevel.
+\end{aligned}
+$$ {#eq-tukey-sol}
+:::

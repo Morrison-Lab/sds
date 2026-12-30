@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#def-tukey}
+#### Tukey's method
+
+Let $k \ge 2$ groups have $r \ge 2$ [observations](#def-observation) each,
+and let $n = kr$ be the number of observations in all.
+Let $H_{jl} : \mean_j = \mean_l$ be the [null hypothesis](#def-null-hypothesis) that the [means](@pds:def-expectation) $\mean_j$ and $\mean_l$ of groups $j$ and $l$ are equal.
+**Tukey's method** at [level](#def-significance-level) $\siglevel$ rejects $H_{jl}$
+when the [sample means](#def-sample-mean) $\outbar_j$ and $\outbar_l$ are at least a fixed margin apart:
+
+$$
+\text{reject } H_{jl} \iff \paren{\abs{\outbar_j - \outbar_l} \ge \text{q}_{1 - \siglevel}(k, n - k) \sqrt{\frac{\text{MS}_\text{within}}{r}}}.
+$$ {#eq-tukey-rule}
+
+Here $\text{MS}_\text{within}$ is the [within-group mean square](#def-mean-squares),
+and $\text{q}_{1 - \siglevel}(k, n - k)$ is a [quantile](@pds:def-quantile-function) of the [studentized range distribution](#def-studentized-range).
+
+Source: @james2021islr2e [Section 13.3.2], @wiktionary_tukey_s_method, and @wikipedia_tukeys_range_test.
+:::

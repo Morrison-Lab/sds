@@ -1,0 +1,83 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#sol-scheffe-fwer}
+
+Take $D_j$, $\bar D$, and $F_0$ from @eq-scheffe-f.
+Suppose that $H_\psi$ is true.
+Then $\sumto{j}{k} c_j \mean_j = 0$.
+The [sum](@mds:def-summation) of the $c_j$ is zero,
+so subtracting $\bar D$ from every $D_j$ changes nothing:
+
+$$
+\begin{aligned}
+&\sumto{j}{k} c_j (D_j - \bar D)\\
+&\quad= \sumto{j}{k} c_j D_j - \bar D \sumto{j}{k} c_j\\
+&\quad= \sumto{j}{k} c_j D_j.
+\end{aligned}
+$$ {#eq-scheffe-center}
+
+So the [estimate](#def-estimate) of the [contrast](#def-contrast) depends only on the differences $D_j - \bar D$:
+
+$$
+\begin{aligned}
+&\sumto{j}{k} c_j \outbar_j\\
+&\quad= \sumto{j}{k} c_j (D_j + \mean_j)
+&& \text{(definition)}\\
+&\quad= \sumto{j}{k} c_j D_j
+&& \text{($H_\psi$ is true)}\\
+&\quad= \sumto{j}{k} c_j (D_j - \bar D)
+&& \text{(center)}
+\end{aligned}
+$$ {#eq-scheffe-estimate}
+
+Define two sums:
+
+$$
+\begin{aligned}
+A_\psi &\eqdef \sumto{j}{k} \frac{c_j^2}{n_j}\\
+B &\eqdef \sumto{j}{k} n_j \sqf{D_j - \bar D}.
+\end{aligned}
+$$ {#eq-scheffe-two-sums}
+
+The [Cauchy--Schwarz inequality](@lads:thm-cauchy-schwarz) for the numbers $c_j / \sqrt{n_j}$ and $\sqrt{n_j} (D_j - \bar D)$ gives
+
+$$
+\begin{aligned}
+&\paren{\sumto{j}{k} c_j \outbar_j}^2\\
+&\quad= \paren{\sumto{j}{k} \frac{c_j}{\sqrt{n_j}} \cd \sqrt{n_j} (D_j - \bar D)}^2\\
+&\quad\le A_\psi B.
+\end{aligned}
+$$ {#eq-scheffe-cauchy-schwarz}
+
+If [Scheffé's method](#def-scheffe) rejects $H_\psi$,
+then @eq-scheffe-cauchy-schwarz gives
+
+$$
+\begin{aligned}
+&(k - 1) \, \text{f}_{1 - \siglevel} \, \text{MS}_\text{within} \, A_\psi\\
+&\quad\le \paren{\sumto{j}{k} c_j \outbar_j}^2
+&& \text{(rejection)}\\
+&\quad\le A_\psi B
+&& \text{(bound)}
+\end{aligned}
+$$ {#eq-scheffe-bound}
+
+@eq-scheffe-f gives $B = (k - 1) \, \text{MS}_\text{within} \, F_0$.
+The first and last [expressions](@mcs:def-expression) in @eq-scheffe-bound share the factors $k - 1$, $\text{MS}_\text{within}$, and $A_\psi$,
+which are positive with [probability](@pds:def-probability) one.
+Dividing by them gives $F_0 \ge \text{f}_{1 - \siglevel}$.
+$F_0$ does not depend on the $c_j$.
+So a [false positive](#def-rejection-counts) for any [contrast](#def-contrast) at all happens
+only when $F_0$ is at least that large.
+@lem-scheffe-f makes $\text{f}_{1 - \siglevel}$ the $1 - \siglevel$ [quantile](@pds:def-quantile-function) of $F_0$.
+$F_0$ is a [continuous random variable](@pds:def-continuous-rv),
+so
+
+$$
+\begin{aligned}
+&\Prf{\text{at least one false positive}}\\
+&\quad\le \Prf{F_0 \ge \text{f}_{1 - \siglevel}}\\
+&\quad= \siglevel.
+\end{aligned}
+$$ {#eq-scheffe-sol}
+:::

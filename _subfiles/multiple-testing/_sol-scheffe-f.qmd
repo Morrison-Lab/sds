@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#sol-scheffe-f}
+
+Shift each [observation](#def-observation) $\outvar_{ji}$ by the [mean](@pds:def-expectation) of its group, to $\outvar_{ji} - \mean_j$.
+The shifted observations are [independent](@pds:def-indpt).
+Each one is [Gaussian](@pds:def-normal) with mean zero and [variance](@pds:def-variance) $\varpar$.
+
+The $D_j$ are the [sample means](#def-sample-mean) of the shifted observations,
+and $\bar D$ is their overall [average](@lads:def-mean).
+So $\sumto{j}{k} n_j \sqf{D_j - \bar D} / (k - 1)$ is the [between-group mean square](#def-mean-squares) of the shifted observations.
+Shifting a whole group does not change how far its observations are from their own average,
+so $\text{MS}_\text{within}$ is the same for the shifted observations.
+
+So $F_0$ is the F [statistic](#def-statistic) of a [one-way analysis of variance](#def-one-way-anova) on groups that all have mean zero,
+and it [has the $\dF_{k - 1,\, n - k}$ distribution](#thm-anova-null).
+:::

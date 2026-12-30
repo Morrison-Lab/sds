@@ -1,0 +1,88 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#exm-scheffe-pairs}
+#### False positives of Scheffé's method for two managers
+
+@thm-scheffe-fwer covers every [contrast](#def-contrast) at once,
+so it also covers one chosen after looking at the [data](#def-data-set).
+In return, the margin of [Scheffé's method](#def-scheffe) is larger.
+For the difference between two of the five managers of @exm-tukey,
+the [coefficients](@lads:def-lincom-coefficient) are $1$ and $-1$,
+so the [sum](@mds:def-summation) in @eq-scheffe-rule is $2/50$:
+
+```{r}
+#| label: scheffe-pair-margin
+#| code-fold: show
+scheffe_pair_margin <- sqrt(4 * f_quantile) * se_difference
+round(scheffe_pair_margin, 2)
+scheffe_pair_fwer <- ptukey(
+  scheffe_pair_margin / sqrt(ms_within / 50),
+  nmeans = 5,
+  df = fund_df,
+  lower.tail = FALSE
+)
+round(scheffe_pair_fwer, 3)
+```
+
+Suppose that all five managers had the same [mean](@pds:def-expectation), as in @exm-tukey-fwer.
+Suppose also that we compare every two of them with Scheffé's margin,
+computed anew from the returns each time.
+We would then get at least one [false positive](#def-rejection-counts)
+with [probability](@pds:def-probability) `r round(scheffe_pair_fwer, 3)`.
+This probability is well under 0.05,
+because @thm-scheffe-fwer must also cover the false positives of every other contrast.
+
+[Tukey's method](#def-tukey) needs a difference of only `r round(pair_margins["Tukey"], 2)`.
+@fig-scheffe-pairs shows that the gap between the two margins widens as the number of groups grows.
+
+```{r}
+#| label: fig-scheffe-pairs
+#| code-fold: true
+#| code-summary: "Code: draw both margins by number of groups"
+#| fig-cap: >-
+#|   Margin for the difference between two sample means, in standard errors of
+#|   that difference, at level 0.05 with 50 observations per group.
+#| fig-alt: >-
+#|   Two rising curves against 2 to 10 groups. Both start near 2 standard
+#|   errors for 2 groups. At 10 groups the Tukey margin is about 3.2 and the
+#|   Scheffé margin is about 4.1.
+#| fig-height: 3.5
+method_labels <- c(Tukey = "Tukey", Scheffe = "Scheffé")
+margin_curves <- tibble::tibble(groups = 2:10) |>
+  dplyr::mutate(
+    df = 49 * groups,
+    f_quantile = qf(0.95, df1 = groups - 1, df2 = df),
+    Tukey = qtukey(0.95, nmeans = groups, df = df) / sqrt(2),
+    Scheffe = sqrt((groups - 1) * f_quantile)
+  ) |>
+  tidyr::pivot_longer(
+    Tukey:Scheffe,
+    names_to = "method",
+    values_to = "margin"
+  ) |>
+  dplyr::mutate(
+    method = method_labels[method] |>
+      forcats::fct_inorder()
+  ) |>
+  labelled::set_variable_labels(
+    groups = "Number of groups",
+    margin = "Margin (standard errors)",
+    method = "Method"
+  )
+margin_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = groups,
+    y = margin,
+    color = method,
+    linetype = method
+  ) +
+  ggplot2::geom_line(linewidth = 0.8) +
+  ggplot2::geom_point() +
+  ggplot2::scale_color_viridis_d(end = 0.7) +
+  ggplot2::expand_limits(y = 0)
+```
+
+So Tukey's method is the better choice for comparing groups two at a time,
+and [Scheffé's method](#def-scheffe) is for other contrasts.
+:::

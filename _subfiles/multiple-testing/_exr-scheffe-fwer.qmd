@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance -->
+
+::: {#exr-scheffe-fwer}
+#### Probability of a false positive under Scheffé's method
+
+Let there be at least two groups, $k$ in number, with $n_1, \ldots, n_k$ [observations](#def-observation) each,
+and let the number of observations in all, $n$, be more than $k$.
+Let all the observations be [independent](@pds:def-indpt) and [Gaussian](@pds:def-normal),
+with [mean](@pds:def-expectation) $\mean_j$ in group $j$ and the same [variance](@pds:def-variance) $\varpar$ in every group.
+[Scheffé's method](#def-scheffe) at [level](#def-significance-level) $\siglevel$ [tests](#sec-hypothesis-tests) the [null hypothesis](#def-null-hypothesis) $H_\psi : \psi = 0$ for every [contrast](#def-contrast) $\psi$.
+A [false positive](#def-rejection-counts) is a rejection of a true null hypothesis.
+
+Show that the [probability](@pds:def-probability) of at least one false positive is at most $\siglevel$.
+:::
