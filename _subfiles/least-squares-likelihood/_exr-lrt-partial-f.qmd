@@ -40,8 +40,10 @@ $$ {#eq-lrt-partial-f-exercise-drop}
 $$
 \begin{aligned}
 \lrstat
-&= 20 \logf{1 + \frac{\RSS_0 - \RSS_1}{\RSS_1}}\\
-&= 20 \logf{1 + \frac{F}{8}}.
+&= 20 \logf{1 + \frac{\RSS_0 - \RSS_1}{\RSS_1}}
+&& \text{(formula)}\\
+&= 20 \logf{1 + \frac{F}{8}}
+&& \text{(insert)}
 \end{aligned}
 $$ {#eq-lrt-partial-f-exercise}
 :::

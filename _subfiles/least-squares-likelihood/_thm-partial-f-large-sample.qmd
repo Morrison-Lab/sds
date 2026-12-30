@@ -28,14 +28,18 @@ $$
 &\Prf{\df \cd F \le \chisqvar}\\
 &\quad= \Prf{\df \cd \frac{\Chisqvar_1 / \df}{R} \le \chisqvar}
 && \text{(replace)}\\
+&\quad= \Prf{\frac{\df}{\df} \cd \frac{\Chisqvar_1}{R} \le \chisqvar}
+&& \text{(group)}\\
+&\quad= \Prf{1 \cd \frac{\Chisqvar_1}{R} \le \chisqvar}
+&& \text{(divide)}\\
 &\quad= \Prf{\frac{\Chisqvar_1}{R} \le \chisqvar}
-&& \text{(cancel $\df$)}\\
+&& \text{(multiply)}\\
 &\quad= \Prf{\Chisqvar_1 \le \chisqvar R}
 && \text{(times $R$)}
 \end{aligned}
 $$ {#eq-partial-f-large-sample-ratio}
 
-Let $Z_1, Z_2, \ldots$ be independent [standard Gaussian](@pds:def-std-normal) variables.
+Let $\Stdgauss_1, \Stdgauss_2, \ldots$ be independent [standard Gaussian](@pds:def-std-normal) variables.
 [The sum of the first $\nobs - \ninputvars - 1$ of their squares](#thm-chi-square-sum-squares) has the distribution of $\Chisqvar_2$,
 so the [average](@lads:def-mean) of those squares has the distribution of $R$.
 The squares are [independent and identically distributed](@pds:def-iid),
