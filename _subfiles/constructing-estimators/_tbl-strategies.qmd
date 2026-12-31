@@ -1,7 +1,7 @@
 @tbl-strategies compares the strategies on this page.
-In @exm-chd-bmi they all give $`r chd_fraction`$,
-because the [mean](@pds:def-expectation) of a [Bernoulli](@pds:def-bernoulli) variable is also its only parameter.
-In other problems they can give different [estimates](#def-estimate).
+In @exm-chd-bmi they all give $`r chd_fraction`$, with [squared error](@pds:def-squared-error-loss) as the [loss](@pds:def-loss-function).
+They agree because the [mean](@pds:def-expectation) of a [Bernoulli](@pds:def-bernoulli) variable is also its only parameter.
+In other problems, or with another loss, they can give different [estimates](#def-estimate).
 
 | Strategy | You supply | It assumes | Consider it when |
 |:---------|:-----------|:-----------|:-----------------|

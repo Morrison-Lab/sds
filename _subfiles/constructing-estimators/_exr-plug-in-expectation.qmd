@@ -13,7 +13,8 @@ from [observed values](@pds:def-realization) $\dsn{\rvar}$.
 ::: {#sol-plug-in-expectation}
 #### Find the plug-in estimate of an expectation
 
-The [estimand](#def-estimand) is the [expectation of](@pds:def-expectation) $\genfnf{\Rvar}$ when $\Rvar$ has the [population distribution](#def-population-distribution).
+The [estimand](#def-estimand) is a [functional](@mcs:def-functional) $\functional$ of the [population distribution](#def-population-distribution) $\popdist$:
+$\functionalf{\popdist}$ is the [expectation of](@pds:def-expectation) $\genfnf{\Rvar}$ when $\Rvar$ has the [distribution](@pds:def-distribution) $\popdist$.
 So the [plug-in estimate](#def-plug-in-estimate) is the [expectation of](@pds:def-expectation) $\genfnf{\Rvar}$
 when $\Rvar$ has the [empirical distribution](#def-empirical-distribution).
 Let $U$ be the index of an [observation](#def-observation) [chosen at random](@pds:def-random-choice) from $1, \ldots, \nobs$,

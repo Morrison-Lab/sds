@@ -3,8 +3,7 @@
 
 The **$j$-th sample moment** of [observed values](@pds:def-realization) $\dsn{\rvar}$,
 for a [positive integer](@mcs:def-positive-integer) $j$,
-is the [sample mean](#def-sample-mean) of their $j$-th [powers](@mds:def-power),
-which is the [plug-in estimate](#def-plug-in-estimate) of the $j$-th [raw moment](@pds:def-moment) $\E{\Rvar^j}$:
+is the [sample mean](#def-sample-mean) of their $j$-th [powers](@mds:def-power):
 
 $$
 \eE{\Rvar^j} \eqdef \avgin \rvar_\iobs^j.

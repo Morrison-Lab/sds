@@ -33,7 +33,8 @@ The [estimand](#def-estimand) is $\prob$,
 the [probability](@pds:def-probability) that a man from that population develops CHD.
 
 This page applies one [estimation strategy](#def-estimation-strategy) after another to this estimand.
-Each strategy on this page turns out to choose the same [estimate](#def-estimate),
+With [squared error](@pds:def-squared-error-loss) as the [loss](@pds:def-loss-function) for [loss minimization](#def-m-estimate), <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+each strategy on this page turns out to choose the same [estimate](#def-estimate),
 the [sample proportion](#def-sample-proportion)
 $\eprob = `r chd_fraction` \approx `r round(chd_proportion, 3)`$.
 

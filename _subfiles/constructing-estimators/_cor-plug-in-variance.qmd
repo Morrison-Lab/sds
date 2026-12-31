@@ -9,7 +9,7 @@ $$
 \evarpar = \avgin \devof{\rvar_\iobs}{\rvarbar}^2.
 $$ {#eq-cor-plug-in-variance}
 
-Source: @wasserman2004all [Example 7.11, p. 100].
+Source: @wasserman2004all [Example 7.11, pp. 100--101].
 :::
 
 ::: proof

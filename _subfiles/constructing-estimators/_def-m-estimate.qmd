@@ -1,15 +1,16 @@
 ::: {#def-m-estimate}
 #### M-estimate
 
-Let $\loss$ be a [loss function](@pds:def-loss-function),
-and let $\lossf{\rvar, \param}$ be the [loss](@pds:def-loss-function) of the parameter value $\param$ on an [observation](#def-observation) $\rvar$.
-An **M-estimate** of $\param$ is a value that [minimizes](@mds:def-global-minimizer) the [average](#def-sample-mean) loss over the [sample](#def-sample):
+Let $\lossf{\rvar, \param}$ be a [real number](@mcs:def-real-numbers) that scores the parameter value $\param$ on an [observation](#def-observation) $\rvar$,
+where a smaller number is better.
+Often $\loss$ is a [loss function](@pds:def-loss-function).
+An **M-estimate** of $\param$ is a value that [minimizes](@mds:def-global-minimizer) the [average](#def-sample-mean) of $\loss$ over the [sample](#def-sample):
 
 $$
-\eparam \eqdef \argmin_{\param} \avgin \lossf{\rvar_\iobs, \param}.
+\eparam \in \argmin_{\param} \avgin \lossf{\rvar_\iobs, \param}.
 $$ {#eq-def-m-estimate}
 
-Its [estimand](#def-estimand) is the value that minimizes the [risk](@pds:def-risk) $\E{\lossf{\Rvar, \param}}$.
+Its [estimand](#def-estimand) is the value that minimizes the [expectation](@pds:def-expectation) $\E{\lossf{\Rvar, \param}}$.
 
 Source: @wikipedia_m_estimator.
 :::

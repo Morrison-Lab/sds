@@ -7,7 +7,7 @@ $$
 \E{\estfnf{\param}{\Rvar}} = 0.
 $$ {#eq-rem-estimating-equation-assumptions}
 
-[The score has expectation zero when the model is correct](#thm-score-mean-zero). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+[The score has expectation zero when the model is correct](#thm-score-mean-zero), under regularity conditions. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
 The function $\outvar - \prob$ has expectation zero whenever the [mean](@pds:def-expectation) of the [outcome](@pds:def-outcome) is $\prob$.
 So an estimating equation can rest on one feature of the [distribution](@pds:def-distribution), such as its mean, <!-- check-term-links: allow: "feature": an ordinary property, not a model input -->
 and leave the rest unspecified.

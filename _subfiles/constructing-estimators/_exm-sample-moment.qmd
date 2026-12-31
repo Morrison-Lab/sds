@@ -15,5 +15,8 @@ $$
 \ea
 $$ {#eq-exm-sample-moment}
 
+These two [averages](#def-sample-mean) are also the [plug-in estimates](#def-plug-in-estimate) of the first two [raw moments](@pds:def-moment),
+as @thm-plug-in-expectation shows.
+
 <!-- no-figure: the example is a hand calculation with four numbers -->
 :::

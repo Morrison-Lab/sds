@@ -9,13 +9,33 @@ by setting its [derivative](@mds:def-derivative) to zero.
 ::: {#sol-squared-error-mean}
 #### Minimize the average squared error
 
+The chain rule needs the [derivative](@mds:def-derivative) of the term inside the [square](@mds:def-square), $\rvar_\iobs - \mean$:
+
+$$
+\ba
+\deriv{\mean} (\rvar_\iobs - \mean)
+&= \deriv{\mean} \rvar_\iobs - \deriv{\mean} \mean
+&& \text{(derivative of a difference)}\\
+&= 0 - \deriv{\mean} \mean
+&& \text{($\rvar_\iobs$ does not depend on $\mean$)}\\
+&= 0 - 1
+&& \text{(derivative of the identity function)}\\
+&= -1
+&& \text{(subtract)}
+\ea
+$$ {#eq-sol-deviation-derivative}
+
+So the derivative of the [average](#def-sample-mean) [squared error](@pds:def-squared-error-loss) is
+
 $$
 \ba
 \deriv{\mean} \avgin \sqf{\rvar_\iobs - \mean}
 &= \avgin \deriv{\mean} \sqf{\rvar_\iobs - \mean}
 && \text{(derivative of a sum)}\\
-&= \avgin (-2) (\rvar_\iobs - \mean)
+&= \avgin 2 (\rvar_\iobs - \mean) \cd \deriv{\mean} (\rvar_\iobs - \mean)
 && \text{(chain rule)}\\
+&= \avgin 2 (\rvar_\iobs - \mean) \cd (-1)
+&& \text{(the derivative above)}\\
 &= -2 \cd \avgin (\rvar_\iobs - \mean)
 && \text{(move the constant factor)}\\
 &= -2 \paren{\avgin \rvar_\iobs - \avgin \mean}
