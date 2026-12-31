@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 Show code
 
@@ -382,7 +382,7 @@ fits |> map(coef)
 > \qquad
 > {\operatorname{Cov}\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}} = \sigma^2 \underbrace{({\mathbf{D}}^{\top} \mathbf{D})^{-1}}_{p^* \times p^*}.$$
 >
-> In particular, ${\operatorname{Var}\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}} = \sigma^2 \mathopen{}\left[({\mathbf{D}}^{\top} \mathbf{D})^{-1}\right]\mathclose{}_{jj}$ [\[1, Sec. 3.1.2\]](#ref-james2023introduction), for simple regression.
+> In particular, ${\operatorname{Var}\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}} = \sigma^2 \mathopen{}\left[({\mathbf{D}}^{\top} \mathbf{D})^{-1}\right]\mathclose{}_{jj}$ [\[1, Sec. 3.1.2, for simple regression\]](#ref-james2023introduction).
 
 > **NOTE:**
 >
@@ -571,7 +571,7 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> *Remark 1* (Software calls the estimate the standard error). Software output, and most books, call the [estimated standard error](#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}$ “the [standard error](#def-standard-error)” too [\[1, Sec. 3.1.2\]](#ref-james2023introduction), p. 75.
+> *Remark 1* (Software calls the estimate the standard error). Software output, and most books, call the [estimated standard error](#def-estimated-standard-error) ${\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}$ “the [standard error](#def-standard-error)” too [\[1, Sec. 3.1.2, p. 75\]](#ref-james2023introduction).
 
 ## 3.4 The expected value of the squared residual standard error
 
@@ -839,7 +839,7 @@ fits |> map(coef)
 > $$T_j = \frac{\hat{\beta}_{j} - \beta_{j}}{{\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}} \sim t_{n- p^{*}},
 > \tag{17}$$
 >
-> the $t$ distribution with $n- p^{*}$ degrees of freedom [\[1, Sec. 3.1.2\]](#ref-james2023introduction), p. 77.
+> the $t$ distribution with $n- p^{*}$ degrees of freedom [\[1, Sec. 3.1.2, p. 77\]](#ref-james2023introduction).
 
 > **NOTE:**
 >
@@ -1007,7 +1007,7 @@ fits |> map(coef)
 > $$I_j \stackrel{\text{def}}{=}\mathopen{}\left[\hat{\beta}_{j} - {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}, \hat{\beta}_{j} + {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}\right]\mathclose{}.
 > \tag{20}$$
 >
-> Source: [\[1, Sec. 3.1.2\]](#ref-james2023introduction), p. 75.
+> Source: [\[1, Sec. 3.1.2, p. 75\]](#ref-james2023introduction).
 
 > **NOTE:**
 >
@@ -1041,7 +1041,7 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> *Remark 3* (With many observations, the interval is about two standard errors on each side). For large $n$, the [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ in [Definition 4](#def-coef-ci) is close to $1.96$, so James et al. [\[1, Sec. 3.1.2\]](#ref-james2023introduction), p. 75 uses this [confidence interval](#def-coef-ci): $\hat{\beta}_{j} \pm 2 \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}$.
+> *Remark 3* (With many observations, the interval is about two standard errors on each side). For large $n$, the [quantile](https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function) ${\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}}$ in [Definition 4](#def-coef-ci) is close to $1.96$, so James et al. [\[1, Sec. 3.1.2, p. 75\]](#ref-james2023introduction) uses this [confidence interval](#def-coef-ci): $\hat{\beta}_{j} \pm 2 \, {\mathop{\widehat{\operatorname{se}}}\nolimits\mathopen{}\left(\hat{\beta}_{j}\right)\mathclose{}}$.
 
 ## 3.7 Testing whether a coefficient is zero
 
@@ -1054,7 +1054,7 @@ fits |> map(coef)
 >
 > The $t$-test rejects $H_0$ at [significance level](inference.llms.md#def-significance-level) $\alpha$ if its $p$-value is at most $\alpha$.
 >
-> Source: [\[1, Sec. 3.1.2\]](#ref-james2023introduction), p. 77.
+> Source: [\[1, Sec. 3.1.2, p. 77\]](#ref-james2023introduction).
 
 > **NOTE:**
 >
@@ -1073,7 +1073,7 @@ fits |> map(coef)
 > $${\mathbb{P}\mathopen{}\left(\mathopen{}\left|T\right|\mathclose{} \ge \mathopen{}\left|t_j\right|\mathclose{}\right)\mathclose{}} = 2 \, {\mathbb{P}\mathopen{}\left(T \ge \mathopen{}\left|t_j\right|\mathclose{}\right)\mathclose{}}
 > \tag{22}$$
 >
-> Source: [\[1, Sec. 3.1.2\]](#ref-james2023introduction), p. 77.
+> Source: [\[1, Sec. 3.1.2, p. 77\]](#ref-james2023introduction).
 
 > **NOTE:**
 >
@@ -1140,7 +1140,7 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> *Solution 6*. If we declared a relationship whenever any one $p$-value was small, we would almost always find one. We need a single test of all the [coefficients](correlation-regression.llms.md#def-linear-regression) together, whose chance of a false alarm is $0.05$ no matter how many [features](model-validation.llms.md#def-feature) there are [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 86.
+> *Solution 6*. If we declared a relationship whenever any one $p$-value was small, we would almost always find one. We need a single test of all the [coefficients](correlation-regression.llms.md#def-linear-regression) together, whose chance of a false alarm is $0.05$ no matter how many [features](model-validation.llms.md#def-feature) there are [\[1, Sec. 3.2.2, p. 86\]](#ref-james2023introduction).
 
 > **NOTE:**
 >
@@ -1151,7 +1151,7 @@ fits |> map(coef)
 >
 > called the $F$-statistic. The $F$-test rejects $H_0$ at [significance level](inference.llms.md#def-significance-level) $\alpha$ if its $p$-value is at most $\alpha$.
 >
-> Source: [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 84.
+> Source: [\[1, Sec. 3.2.2, p. 84\]](#ref-james2023introduction).
 
 > **NOTE:**
 >
@@ -1187,7 +1187,7 @@ fits |> map(coef)
 
 > **NOTE:**
 >
-> *Remark 5* (The $F$-statistic compares two estimates of the noise variance). Work under the assumptions of [Theorem 1](#thm-coef-covariance). The $F$-statistic divides the drop in the [residual sum of squares](correlation-regression.llms.md#def-rss) per [feature](model-validation.llms.md#def-feature) by $\hat{\sigma}^2$, the squared [residual standard error](#def-residual-standard-error). By [Theorem 2](#thm-residual-variance-unbiased), the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\hat{\sigma}^2$ is $\sigma^2$. If no feature is useful, the expected value of the drop per feature is $\sigma^2$ too, so the top and the bottom of $F$ have the same expected value. If some feature is useful, the expected value of the drop per feature is larger than $\sigma^2$, so $F$ tends to be larger than it would be with no useful feature [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 84.
+> *Remark 5* (The $F$-statistic compares two estimates of the noise variance). Work under the assumptions of [Theorem 1](#thm-coef-covariance). The $F$-statistic divides the drop in the [residual sum of squares](correlation-regression.llms.md#def-rss) per [feature](model-validation.llms.md#def-feature) by $\hat{\sigma}^2$, the squared [residual standard error](#def-residual-standard-error). By [Theorem 2](#thm-residual-variance-unbiased), the [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\hat{\sigma}^2$ is $\sigma^2$. If no feature is useful, the expected value of the drop per feature is $\sigma^2$ too, so the top and the bottom of $F$ have the same expected value. If some feature is useful, the expected value of the drop per feature is larger than $\sigma^2$, so $F$ tends to be larger than it would be with no useful feature [\[1, Sec. 3.2.2, p. 84\]](#ref-james2023introduction).
 
 > **NOTE:**
 >
@@ -1198,7 +1198,7 @@ fits |> map(coef)
 >
 > The $p$-value of an observed $F$ is ${\mathbb{P}\mathopen{}\left(F^* \ge F\right)\mathclose{}}$, where $F^*$ is a [random variable](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) with that distribution.
 >
-> Source: [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 85, which states the result without a proof.
+> Source: [\[1, Sec. 3.2.2, p. 85\]](#ref-james2023introduction), which states the result without a proof.
 
 > **NOTE:**
 >
@@ -1291,7 +1291,7 @@ The next example, [Example 15](#exm-partial-f-test), uses the [partial](r-squar
 
 > **NOTE:**
 >
-> *Remark 6* (Two special cases of the partial $F$-test). For two values of $q$, the [partial](r-squared-nested-models.llms.md#def-partial-f-test) $F$-statistic reduces to the $F$-statistic or the $t$-statistic defined earlier on this page [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 85, Equation 3.24 and footnote 7:
+> *Remark 6* (Two special cases of the partial $F$-test). For two values of $q$, the [partial](r-squared-nested-models.llms.md#def-partial-f-test) $F$-statistic reduces to the $F$-statistic or the $t$-statistic defined earlier on this page [\[1, Sec. 3.2.2, p. 85, Equation 3.24 and footnote 7\]](#ref-james2023introduction):
 >
 > - **The case** $q = p$: the smaller [model](correlation-regression.llms.md#def-linear-regression) keeps none of the $p$ [features](model-validation.llms.md#def-feature), and its [residual sum of squares](correlation-regression.llms.md#def-rss) is the [total sum of squares](r-squared-nested-models.llms.md#def-tss), so the partial $F$-statistic is the $F$-statistic.
 > - **The case** $q = 1$: the partial $F$-statistic is the [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of that feature’s $t$-statistic.
@@ -1330,7 +1330,7 @@ The next example, [Example 15](#exm-partial-f-test), uses the [partial](r-squar
 
 > **NOTE:**
 >
-> *Solution 9*. We should be less sure about the single car, because its [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) adds the [noise](model-validation.llms.md#def-noise) $\varepsilon_0$ to the error in $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 90.
+> *Solution 9*. We should be less sure about the single car, because its [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) adds the [noise](model-validation.llms.md#def-noise) $\varepsilon_0$ to the error in $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ [\[1, Sec. 3.2.2, p. 90\]](#ref-james2023introduction).
 
 ## 5.2 The variance of a prediction
 
@@ -1519,7 +1519,7 @@ The next example, [Example 15](#exm-partial-f-test), uses the [partial](r-squar
 > $$I_{\text{conf}} \stackrel{\text{def}}{=}\mathopen{}\left[\hat{y}_0 - {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, \hat{\sigma}\sqrt{h_{0}}, \hat{y}_0 + {\mathbb{Q}\mathopen{}\left(0.975\right)\mathclose{}} \, \hat{\sigma}\sqrt{h_{0}}\right]\mathclose{}.
 > \tag{30}$$
 >
-> Source: [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 90.
+> Source: [\[1, Sec. 3.2.2, p. 90\]](#ref-james2023introduction).
 
 > **NOTE:**
 >
@@ -1559,7 +1559,7 @@ The next example, [Example 15](#exm-partial-f-test), uses the [partial](r-squar
 > $${\mathbb{P}\mathopen{}\left(\phi_0 \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \in I_{\text{conf}}\right)\mathclose{}} = 0.95
 > \tag{31}$$
 >
-> Source: [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 90, which states the result without a proof.
+> Source: [\[1, Sec. 3.2.2, p. 90\]](#ref-james2023introduction), which states the result without a proof.
 
 > **NOTE:**
 >
@@ -1838,7 +1838,7 @@ The next example, [Example 15](#exm-partial-f-test), uses the [partial](r-squar
 >
 > $$\frac{w_{\text{pred}}}{w_{\text{conf}}} = \sqrt{\frac{1 + h_{0}}{h_{0}}} > 1$$
 >
-> [\[1, Sec. 3.2.2\]](#ref-james2023introduction), p. 90.
+> [\[1, Sec. 3.2.2, p. 90\]](#ref-james2023introduction).
 
 > **NOTE:**
 >

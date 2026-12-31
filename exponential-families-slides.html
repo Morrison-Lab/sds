@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 15:52:06 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 16:55:16 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -378,7 +378,7 @@ text-align: center;
 <p>for every value <span class="math inline">\(x\)</span> and every allowed <span class="math inline">\(\eta\)</span>.</p>
 </div>
 <div id="rem-source-exponential-family" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Source: Exponential family). </span><span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 3.4]</a>, Eq. 3.4.1</span> write the family as a sum of <span class="math inline">\(k\)</span> terms inside the exponential, each a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> of the parameter times a function of <span class="math inline">\(x\)</span>; <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 3.2]</a>, Eq. 3.3</span> write it in the form <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{a(y) b(\theta) + c(\theta) + d(y)\right\}\mathclose{}}\)</span>. <a href="#/eq-exponential-family" class="quarto-xref">Equation&nbsp;1</a> is the case of one term. It is Dobson and Barnett’s canonical form when <span class="math inline">\({T\mathopen{}\left(x\right)\mathclose{}} = x\)</span>, and the <a href="#/def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span> plays the role of their <span class="math inline">\(b(\theta)\)</span>. See the <a href="https://morrison-lab.github.io/macros/notation-choices.html#sec-exponential-family-notation">notation choices</a> for how the symbols line up.</p>
+<p><span class="proof-title"><em>Remark 1</em> (Source: Exponential family). </span><span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">Sec. 3.4, Eq. 3.4.1</span>]</a></span> write the family as a sum of <span class="math inline">\(k\)</span> terms inside the exponential, each a <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">function</a> of the parameter times a function of <span class="math inline">\(x\)</span>; <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Sec. 3.2, Eq. 3.3</span>]</a></span> write it in the form <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{a(y) b(\theta) + c(\theta) + d(y)\right\}\mathclose{}}\)</span>. <a href="#/eq-exponential-family" class="quarto-xref">Equation&nbsp;1</a> is the case of one term. It is Dobson and Barnett’s canonical form when <span class="math inline">\({T\mathopen{}\left(x\right)\mathclose{}} = x\)</span>, and the <a href="#/def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span> plays the role of their <span class="math inline">\(b(\theta)\)</span>. See the <a href="https://morrison-lab.github.io/macros/notation-choices.html#sec-exponential-family-notation">notation choices</a> for how the symbols line up.</p>
 </div>
 </section><section class="slide level2"><div id="exm-poisson-exponential-family" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (The Poisson distribution is an exponential family)</strong></span> Let <span class="math inline">\(X\sim \operatorname{Pois}({\lambda})\)</span>, the <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson">Poisson distribution</a> with rate <span class="math inline">\({\lambda}&gt; 0\)</span>. Its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pmf">probability mass function</a> has one factor free of <span class="math inline">\({\lambda}\)</span>, and the factors <span class="math inline">\({\lambda}^{x}\)</span> and <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-{\lambda}\right\}\mathclose{}}\)</span>. We rewrite it in the form of <a href="#/eq-exponential-family" class="quarto-xref">Equation&nbsp;1</a> by writing <span class="math inline">\({\lambda}^{x}\)</span> as an exponential of a logarithm:</p>
@@ -396,7 +396,7 @@ text-align: center;
 \end{aligned}
 \]</span></span></p>
 <p>So the Poisson distributions are an <a href="#/def-exponential-family">exponential family</a> with <span class="math inline">\({{h\mathopen{}\left(x\right)\mathclose{}}} = 1 / x!\)</span>, <span class="math inline">\({T\mathopen{}\left(x\right)\mathclose{}} = x\)</span>, <a href="#/def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta= {\operatorname{log}\mathopen{}\left\{{\lambda}\right\}\mathclose{}}\)</span>, and <span class="math inline">\({A\mathopen{}\left(\eta\right)\mathclose{}} = {\lambda}= {\operatorname{exp}\mathopen{}\left\{\eta\right\}\mathclose{}}\)</span>.</p>
-<p>To check the algebra on data, we use the number of tropical cyclones in northeastern Australia in each of 13 seasons <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 1.6.5]</a></span>, with the rate set to the <a href="./exploratory-descriptive.html#def-sample-mean">sample mean</a>. We evaluate both sides of <a href="#/eq-exponential-family" class="quarto-xref">Equation&nbsp;1</a> at every observed count.</p>
+<p>To check the algebra on data, we use the number of tropical cyclones in northeastern Australia in each of 13 seasons <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Sec. 1.6.5</span>]</a></span>, with the rate set to the <a href="./exploratory-descriptive.html#def-sample-mean">sample mean</a>. We evaluate both sides of <a href="#/eq-exponential-family" class="quarto-xref">Equation&nbsp;1</a> at every observed count.</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">R</a></li>
@@ -477,7 +477,7 @@ text-align: center;
 <p>The two columns agree to within rounding error: the largest difference is 1.1e-16.</p>
 </div>
 </section><section class="slide level2"><div id="def-natural-parameter" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Natural parameter)</strong></span> In the form of <a href="#/eq-exponential-family" class="quarto-xref">Equation&nbsp;1</a> of an <a href="#/def-exponential-family">exponential family</a>, the parameter <span class="math inline">\(\eta\)</span> that multiplies the <a href="./sufficiency.html#def-statistic">statistic</a> <span class="math inline">\({T\mathopen{}\left(x\right)\mathclose{}}\)</span> inside the exponential is the <strong>natural parameter</strong>, also called the <strong>canonical parameter</strong> <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 3.2]</a></span>.</p>
+<p><span class="theorem-title"><strong>Definition 2 (Natural parameter)</strong></span> In the form of <a href="#/eq-exponential-family" class="quarto-xref">Equation&nbsp;1</a> of an <a href="#/def-exponential-family">exponential family</a>, the parameter <span class="math inline">\(\eta\)</span> that multiplies the <a href="./sufficiency.html#def-statistic">statistic</a> <span class="math inline">\({T\mathopen{}\left(x\right)\mathclose{}}\)</span> inside the exponential is the <strong>natural parameter</strong>, also called the <strong>canonical parameter</strong> <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Sec. 3.2</span>]</a></span>.</p>
 </div>
 </section><section class="slide level2"><!-- Reads rate and natural_parameter from the R chunk in _exm-poisson-exponential-family.qmd, so include that file first. --><div id="exm-poisson-natural-parameter" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (The natural parameter of the Poisson distribution is the log rate)</strong></span> In <a href="#/exm-poisson-exponential-family" class="quarto-xref">Example&nbsp;1</a>, the <a href="https://morrison-lab.github.io/pds/distributions.html#def-poisson">Poisson</a> rate <span class="math inline">\({\lambda}\)</span> and the <a href="#/def-natural-parameter">natural parameter</a> <span class="math inline">\(\eta\)</span> are related by</p>
@@ -1146,7 +1146,7 @@ text-align: center;
 <p><span id="eq-link-function"><span class="math display">\[
 {g\mathopen{}\left({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\right)\mathclose{}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}.
 \tag{2}\]</span></span></p>
-<p>Source: <span class="citation" data-cites="dobson4e wikipedia_link_function"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="dobson4e wikipedia_link_function"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Ch. 3</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-link-functions" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (The identity, log, and logit links)</strong></span> &nbsp;</p>
@@ -1196,7 +1196,7 @@ text-align: center;
 </li>
 <li><p>the outcomes of different <a href="./exploratory-descriptive.html#def-observation">observations</a> are <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> given their predictor values.</p></li>
 </ul>
-<p>Source: <span class="citation" data-cites="dobson4e wiktionary_glm wikipedia_generalized_linear_model"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="dobson4e wiktionary_glm wikipedia_generalized_linear_model"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Ch. 3</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-glm-poisson" class="theorem example">
 <p><span class="theorem-title"><strong>Example 10 (A Poisson GLM with the log link)</strong></span> &nbsp;</p>
@@ -1224,7 +1224,7 @@ text-align: center;
 <p><span id="eq-interaction-term"><span class="math display">\[
 \eta= \beta_{0}+ \beta_{1} x_1 + \beta_{2} x_2 + \beta_{12} x_1 x_2.
 \tag{7}\]</span></span></p>
-<p>Source: <span class="citation" data-cites="dobson4e wikipedia_interaction_term wikipedia_product_term"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8]</a>, <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="dobson4e wikipedia_interaction_term wikipedia_product_term"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Ch. 6</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[8]</a>, <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-interaction-term" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (Evaluating a linear combination with an interaction term)</strong></span> &nbsp;</p>
@@ -1245,7 +1245,7 @@ text-align: center;
 </div>
 </section><section class="slide level2"><div id="def-interaction" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Interaction)</strong></span> A <a href="#/def-glm">generalized linear model</a> has an <strong>interaction</strong> between two <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input" class="cross-site-xref">predictors</a> <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> when the difference in its <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination" class="cross-site-xref">linear combination</a> <span class="math inline">\(\eta= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> per unit difference in <span class="math inline">\(x_1\)</span>, with the other predictors held fixed, depends on the value of <span class="math inline">\(x_2\)</span>. The difference is measured on the scale of <span class="math inline">\(\eta\)</span>, which can differ from the scale of the <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a> <span class="math inline">\({{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right]\mathclose{}}}\)</span>.</p>
-<p>Source: <span class="citation" data-cites="dobson4e wiktionary_interaction"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 6]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="dobson4e wiktionary_interaction"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Ch. 6</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-interaction" class="theorem example">
 <p><span class="theorem-title"><strong>Example 12 (An interaction term makes one predictor’s effect depend on another)</strong></span> &nbsp;</p>
@@ -1273,7 +1273,7 @@ text-align: center;
 <!-- check-literal-math-letters: allow -->
 <p><span id="eq-glm-saturated-model"><span class="math display">\[{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(k)}}\right]\mathclose{}}} \stackrel{\text{def}}{=}\mu_k, \qquad k = 1, \dots, K, \tag{10}\]</span></span></p>
 <p>with the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcomes</a> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> given the predictors, and with any other parameter of the family shared by all <span class="math inline">\(K\)</span> values.</p>
-<p>Source: <span class="citation" data-cites="dobson4e wikipedia_saturated_model wiktionary_full wiktionary_maximal wiktionary_model"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[11]</a>, <a href="#/references" role="doc-biblioref" onclick="">[12]</a>, <a href="#/references" role="doc-biblioref" onclick="">[13]</a>, <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="dobson4e wikipedia_saturated_model wiktionary_full wiktionary_maximal wiktionary_model"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Ch. 5</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[11]</a>, <a href="#/references" role="doc-biblioref" onclick="">[12]</a>, <a href="#/references" role="doc-biblioref" onclick="">[13]</a>, <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-glm-saturated-model" class="theorem example">
 <p><span class="theorem-title"><strong>Example 13 (A saturated Poisson model with two patterns)</strong></span> &nbsp;</p>
@@ -1288,7 +1288,7 @@ text-align: center;
 <p><span id="eq-glm-deviance"><span class="math display">\[
 \operatorname{dev}_{\mathrm{sat}}\stackrel{\text{def}}{=}2 {\mathopen{}\left(\ell_{\mathrm{sat}} - {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}.
 \tag{11}\]</span></span></p>
-<p>Source: <span class="citation" data-cites="dobson4e wikipedia_deviance_statistics wiktionary_residual wiktionary_deviance"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[15]</a>, <a href="#/references" role="doc-biblioref" onclick="">[16]</a>, <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="dobson4e wikipedia_deviance_statistics wiktionary_residual wiktionary_deviance"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Ch. 5</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[15]</a>, <a href="#/references" role="doc-biblioref" onclick="">[16]</a>, <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-glm-deviance" class="theorem example">
 <p><span class="theorem-title"><strong>Example 14 (The deviance of an intercept-only Poisson GLM)</strong></span> &nbsp;</p>
@@ -1322,7 +1322,7 @@ text-align: center;
 <p><span id="eq-glm-null-deviance"><span class="math display">\[
 \operatorname{dev}_0\stackrel{\text{def}}{=}2 {\mathopen{}\left(\ell_{\mathrm{sat}} - \ell_0\right)\mathclose{}}.
 \tag{13}\]</span></span></p>
-<p>Source: <span class="citation" data-cites="dobson4e wikipedia_deviance_statistics"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 5]</a>, <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="dobson4e wikipedia_deviance_statistics"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Ch. 5</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[15]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-glm-null-deviance" class="theorem example">
 <p><span class="theorem-title"><strong>Example 15 (The null deviance of a Poisson GLM with one slope)</strong></span> &nbsp;</p>
@@ -1447,7 +1447,7 @@ text-align: center;
 = \sum_{i=1}^n{T\mathopen{}\left(x_i\right)\mathclose{}} - n\, {\mathbb{E}\mathopen{}\left[{T\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}
 \quad \forall\eta\in \Theta.
 \tag{17}\]</span></span></p>
-<p>Source: <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 3.3]</a></span>, for one observation. The same score can also be written <a href="mle-models.html#rem-score-natural-exponential-family">with the mean as the parameter</a>.</p>
+<p>Source: <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Sec. 3.3</span>]</a></span>, for one observation. The same score can also be written <a href="mle-models.html#rem-score-natural-exponential-family">with the mean as the parameter</a>.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="intro-MLEs.html#def-loglik">log-likelihood</a> of <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> <a href="exploratory-descriptive.html#def-observation">observations</a> is the <a href="intro-MLEs.html#thm-loglik-iid">sum of their log-likelihoods</a>. We substitute <a href="#/eq-exponential-family" class="quarto-xref">Equation&nbsp;1</a>:</p>
@@ -1533,7 +1533,7 @@ text-align: center;
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-poisson-exponential-family-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The score function of the 13 cyclone counts, against the natural parameter of the Poisson distribution. The score is the 72 cyclones observed minus the number that the model expects at each value of the natural parameter. The point marks where the score is zero.
 </figcaption><div aria-describedby="fig-poisson-exponential-family-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="exponential-families_files/figure-html/fig-poisson-exponential-family-score-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The score function of the 13 cyclone counts, against the natural parameter of the Poisson distribution. The score is the 72 cyclones observed minus the number that the model expects at each value of the natural parameter. The point marks where the score is zero."><img data-src="exponential-families_files/figure-html/fig-poisson-exponential-family-score-1.png" alt="A falling curve of the score against the natural parameter, from 1 to 2.4. The score is about 37 at 1 and about -71 at 2.4. A point on the horizontal zero line marks where the curve crosses it, near 1.71." width="672"></a>
+<a href="exponential-families_files/figure-revealjs/fig-poisson-exponential-family-score-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The score function of the 13 cyclone counts, against the natural parameter of the Poisson distribution. The score is the 72 cyclones observed minus the number that the model expects at each value of the natural parameter. The point marks where the score is zero."><img data-src="exponential-families_files/figure-revealjs/fig-poisson-exponential-family-score-1.png" alt="A falling curve of the score against the natural parameter, from 1 to 2.4. The score is about 37 at 1 and about -71 at 2.4. A point on the horizontal zero line marks where the curve crosses it, near 1.71." width="672"></a>
 </div>
 </figure>
 </div>
@@ -1730,7 +1730,7 @@ Figure&nbsp;1: The score function of the 13 cyclone counts, against the natural 
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bernoulli-exponential-family-mle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The mean of a Bernoulli distribution against its natural parameter, the log odds. The dashed horizontal line is the sample mean of the low birth weight indicator, 59/189. The curve reaches that height at the maximum likelihood estimate, marked by the point and the dotted vertical line.
 </figcaption><div aria-describedby="fig-bernoulli-exponential-family-mle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="exponential-families_files/figure-html/fig-bernoulli-exponential-family-mle-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The mean of a Bernoulli distribution against its natural parameter, the log odds. The dashed horizontal line is the sample mean of the low birth weight indicator, 59/189. The curve reaches that height at the maximum likelihood estimate, marked by the point and the dotted vertical line."><img data-src="exponential-families_files/figure-html/fig-bernoulli-exponential-family-mle-1.png" alt="A rising S-shaped curve of the mean against the natural parameter, from near 0 at -5 to near 1 at 5. A dashed horizontal line at 0.31 meets the curve at a point, and a dotted vertical line drops from there to -0.79 on the horizontal axis." width="672"></a>
+<a href="exponential-families_files/figure-revealjs/fig-bernoulli-exponential-family-mle-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The mean of a Bernoulli distribution against its natural parameter, the log odds. The dashed horizontal line is the sample mean of the low birth weight indicator, 59/189. The curve reaches that height at the maximum likelihood estimate, marked by the point and the dotted vertical line."><img data-src="exponential-families_files/figure-revealjs/fig-bernoulli-exponential-family-mle-1.png" alt="A rising S-shaped curve of the mean against the natural parameter, from near 0 at -5 to near 1 at 5. A dashed horizontal line at 0.31 meets the curve at a point, and a dotted vertical line drops from there to -0.79 on the horizontal axis." width="672"></a>
 </div>
 </figure>
 </div>
@@ -1800,7 +1800,7 @@ Figure&nbsp;2: The mean of a Bernoulli distribution against its natural paramete
 {\mathcal{I}\mathopen{}\left(\eta\right)\mathclose{}} = n\, {\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}
 \quad \forall\eta\in \Theta.
 \tag{40}\]</span></span></p>
-<p>Source: <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2, Sec. 3.3]</a></span>, for one observation.</p>
+<p>Source: <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Sec. 3.3</span>]</a></span>, for one observation.</p>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> <span class="math inline">\({\operatorname{Var}\mathopen{}\left({T\mathopen{}\left(X\right)\mathclose{}}\right)\mathclose{}}\)</span> depends on <span class="math inline">\(\eta\)</span>, but not on the <a href="exploratory-descriptive.html#def-observation">observations</a>. So by <a href="#/thm-exponential-family-observed-information" class="quarto-xref">Theorem&nbsp;6</a>, the <a href="intro-MLEs.html#def-oinf">observed information</a> is not random, and it equals its own <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a>, the <a href="intro-MLEs.html#def-einf">expected information</a>:</p>
@@ -1893,7 +1893,7 @@ Figure&nbsp;2: The mean of a Bernoulli distribution against its natural paramete
 </section><section id="sec-exponential-families-reading" class="slide level2" data-number="7"><h2>
 <span class="header-section-number">7</span> Further reading</h2>
 </section><section class="slide level2"><ul>
-<li><p>The <a href="https://morrison-lab.github.io/rme/chapters/logistic-regression.html">logistic regression</a> chapter of the regression notes uses the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds">log odds</a> as its link. Linear models with a link function are called generalized linear models <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 3]</a></span>.</p></li>
+<li><p>The <a href="https://morrison-lab.github.io/rme/chapters/logistic-regression.html">logistic regression</a> chapter of the regression notes uses the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-log-odds">log odds</a> as its link. Linear models with a link function are called generalized linear models <span class="citation" data-cites="dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Ch. 3</span>]</a></span>.</p></li>
 <li><p>The <a href="https://stat210a.berkeley.edu/fall-2024/">Fall 2024 course site for UC Berkeley’s Stat 210A, <em>Theoretical Statistics</em></a> (Will Fithian) has a course reader on exponential families, sufficiency, completeness and <a href="./estimation.html#def-unbiased">unbiased</a> estimation.</p></li>
 </ul></section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
@@ -2683,6 +2683,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

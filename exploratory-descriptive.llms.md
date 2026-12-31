@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 # 1 Introduction
 
@@ -408,8 +408,8 @@ For categorical variables with more than two levels, the natural descriptive sta
 
 > **NOTE:**
 >
-> - Hogg et al. [\[10, Sec. 6.1\]](#ref-hoggtanis2015), pp. 233–244 covers descriptive statistics.
-> - Rice [\[11, Secs. 10.4–10.5\]](#ref-rice2007mathematical), pp. 392–401 covers measures of location and dispersion.
+> - Hogg et al. [\[10, Sec. 6.1, pp. 233–244\]](#ref-hoggtanis2015) covers descriptive statistics.
+> - Rice [\[11, Secs. 10.4–10.5, pp. 392–401\]](#ref-rice2007mathematical) covers measures of location and dispersion.
 
 # 3 Graphical methods
 
@@ -556,10 +556,10 @@ In [Figure 6](#fig-qq-chol), the points curve above the reference line at the r
 
 > **NOTE:**
 >
-> - Hogg et al. [\[10, Sec. 6.2\]](#ref-hoggtanis2015), pp. 245–255 covers exploratory data analysis.
-> - Rice [\[11, Sec. 10.2.3\]](#ref-rice2007mathematical), pp. 385–388 covers quantile-quantile plots.
-> - Rice [\[11, Sec. 10.3\]](#ref-rice2007mathematical), pp. 389–391 covers histograms, density curves and stem-and-leaf plots.
-> - Rice [\[11, Sec. 10.6\]](#ref-rice2007mathematical), pp. 402–403 covers boxplots.
+> - Hogg et al. [\[10, Sec. 6.2, pp. 245–255\]](#ref-hoggtanis2015) covers exploratory data analysis.
+> - Rice [\[11, Sec. 10.2.3, pp. 385–388\]](#ref-rice2007mathematical) covers quantile-quantile plots.
+> - Rice [\[11, Sec. 10.3, pp. 389–391\]](#ref-rice2007mathematical) covers histograms, density curves and stem-and-leaf plots.
+> - Rice [\[11, Sec. 10.6, pp. 402–403\]](#ref-rice2007mathematical) covers boxplots.
 
 # 4 Bivariate relationships
 
@@ -635,7 +635,7 @@ In [Figure 6](#fig-qq-chol), the points curve above the reference line at the r
 
 > **NOTE:**
 >
-> Rice [\[11, Sec. 10.7\]](#ref-rice2007mathematical), pp. 404–406 covers scatterplots.
+> Rice [\[11, Sec. 10.7, pp. 404–406\]](#ref-rice2007mathematical) covers scatterplots.
 
 ## 4.2 A continuous variable by a categorical variable
 
@@ -855,7 +855,7 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 
 > **NOTE:**
 >
-> *Remark 7* (Source: Standardization). James et al. [\[21, Sec. 4.7.6\]](#ref-james2021islr2e), p. 183. Géron [\[22, Ch. 2\]](#ref-geron2017hands) describes the same operation but says it divides by the variance; the standard deviation is used here, as in James et al. [\[21\]](#ref-james2021islr2e).
+> *Remark 7* (Source: Standardization). James et al. [\[21, Sec. 4.7.6, p. 183\]](#ref-james2021islr2e). Géron [\[22, Ch. 2\]](#ref-geron2017hands) describes the same operation but says it divides by the variance; the standard deviation is used here, as in James et al. [\[21\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
@@ -881,7 +881,7 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 
 > **NOTE:**
 >
-> *Remark 9* (Source: Standardized values have sample mean 0 and sample standard deviation 1). Stated for the standardized Caravan variables in James et al. [\[21, Sec. 4.7.6\]](#ref-james2021islr2e), p. 183; the proof is the elementary calculation.
+> *Remark 9* (Source: Standardized values have sample mean 0 and sample standard deviation 1). Stated for the standardized Caravan variables in James et al. [\[21, Sec. 4.7.6, p. 183\]](#ref-james2021islr2e); the proof is the elementary calculation.
 
 > **NOTE:**
 >
@@ -903,13 +903,13 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 >
 > $$\frac{x_i- x_{\min}}{x_{\max} - x_{\min}}$$
 >
-> Source: Géron [\[22, Ch. 2\]](#ref-geron2017hands); Wikipedia contributors [\[23\]](#ref-wikipedia_feature_scaling).
+> Source: Géron [\[22, Ch. 2\]](#ref-geron2017hands); Wikipedia contributors [\[23\]](#ref-wikipedia_feature_scaling).
 
 > **NOTE:**
 >
 > *Remark 10* (Min-max scaling and outliers). Every min-max scaled value lies in $[0, 1]$: the minimum maps to $0$ and the maximum maps to $1$. For example, if median incomes range from 0 to 15, an income of 0 maps to $0$, and an income of 15 maps to $1$.
 >
-> Min-max scaling is sensitive to outliers. For example, suppose one income of 100 is recorded by mistake. The maximum is then 100, so min-max scaling maps all the other incomes into $[0, 0.15]$. [Standardization](#def-standardization) changes them much less [\[22, Ch. 2\]](#ref-geron2017hands), “Feature Scaling”.
+> Min-max scaling is sensitive to outliers. For example, suppose one income of 100 is recorded by mistake. The maximum is then 100, so min-max scaling maps all the other incomes into $[0, 0.15]$. [Standardization](#def-standardization) changes them much less [\[22, Ch. 2, “Feature Scaling”\]](#ref-geron2017hands).
 
 > **NOTE:**
 >

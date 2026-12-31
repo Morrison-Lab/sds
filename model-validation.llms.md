@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -170,7 +170,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 >
 > *Remark 2* (Covariates, features and the design vector). A [covariate](#def-covariate) is a variable as it was measured, such as a person’s age. The [preprocessing](#def-preprocessing) $D$ turns the covariates into the [features](#def-feature), and in a [model family](#def-model-family) that uses features, the [design vector](#def-design-vector) lists one [input](https://morrison-lab.github.io/pds/loss-risk.html#def-input)’s features. In a model family with an [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\beta_{0}$, the design vector also has the entry $1$, which multiplies $\beta_{0}$, and these notes count that $1$ as a feature too. For the quadratic fit in [Example 8](#exm-feature), the covariate is age, and the design vector is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{D}}\vphantom{D}}(x) = {\mathopen{}\left[1, x, x^2\right]\mathclose{}}^{\top}$.
 >
-> James et al. [\[2, p. 15\]](#ref-james2023introduction) names the inputs “predictors, independent variables, features, or sometimes just variables”. The book calls a constructed term, such as $\text{age} \cdot \text{income}$ or $\text{age}^2$, another [predictor](#def-feature) [\[2, pp. 95, 294\]](#ref-james2023introduction). So the book does not separate covariates from features. These notes keep them apart where the difference changes the count or the meaning of the inputs.
+> James et al. [\[2, p. 15\]](#ref-james2023introduction) names the inputs “predictors, independent variables, features, or sometimes just variables”. The book calls a constructed term, such as $\text{age} \cdot \text{income}$ or $\text{age}^2$, another [predictor](#def-feature) [\[2, pp. 95, 294\]](#ref-james2023introduction). So the book does not separate covariates from features. These notes keep them apart where the difference changes the count or the meaning of the inputs.
 
 > **NOTE:**
 >
@@ -242,7 +242,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 
 > **NOTE:**
 >
-> *Remark 3* (Source: Training set). Hastie et al. [\[5, Sec. 7.2\]](#ref-hastie2009elements), who also write the training set as $\mathcal{T}$.
+> *Remark 3* (Source: Training set). Hastie et al. [\[5, Sec. 7.2\]](#ref-hastie2009elements), who also write the training set as $\mathcal{T}$.
 
 > **NOTE:**
 >
@@ -363,7 +363,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 
 > **NOTE:**
 >
-> *Remark 7* (Source: Generalization error). The risk form follows Brian Hutchinson’s Fall 2025 lecture notes; the conditional form, with the training set held fixed, follows Hastie et al. [\[5, Sec. 7.2\]](#ref-hastie2009elements).
+> *Remark 7* (Source: Generalization error). The risk form follows Brian Hutchinson’s Fall 2025 lecture notes; the conditional form, with the training set held fixed, follows Hastie et al. [\[5, Sec. 7.2\]](#ref-hastie2009elements).
 
 > **NOTE:**
 >
@@ -374,7 +374,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 
 > **NOTE:**
 >
-> *Remark 8* (Source: Held-out set (hold-out set)). Also called a **hold-out set** [\[7, Sec. 5.1.1\]](#ref-james2021islr2e).
+> *Remark 8* (Source: Held-out set (hold-out set)). Also called a **hold-out set** [\[7, Sec. 5.1.1\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
@@ -455,7 +455,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 
 > **NOTE:**
 >
-> *Remark 9* (Source: Training error). Hastie et al. [\[5, Sec. 7.2\]](#ref-hastie2009elements), who write the training error as $\overline{\text{err}}$ and define it for any loss.
+> *Remark 9* (Source: Training error). Hastie et al. [\[5, Sec. 7.2\]](#ref-hastie2009elements), who write the training error as $\overline{\text{err}}$ and define it for any loss.
 
 # 3 Overfitting
 
@@ -571,7 +571,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 
 > **NOTE:**
 >
-> *Remark 10* (Source: Expected generalization error (expected prediction error, expected test error)). Also called the **expected prediction error** or **expected test error** [\[5, Sec. 7.2\]](#ref-hastie2009elements). Hastie et al. write the quantity as $\operatorname{Err}$, without the argument $n$.
+> *Remark 10* (Source: Expected generalization error (expected prediction error, expected test error)). Also called the **expected prediction error** or **expected test error** [\[5, Sec. 7.2\]](#ref-hastie2009elements). Hastie et al. write the quantity as $\operatorname{Err}$, without the argument $n$.
 
 > **NOTE:**
 >
@@ -1481,7 +1481,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 
 > **NOTE:**
 >
-> *Remark 17* (Other names, and how the expected error splits). Hastie et al. [\[5, Sec. 7.2\]](#ref-hastie2009elements) also call $\operatorname{Err}_{\mathcal{T}}$ the *test error*, and in sec. 7.12 the *conditional* test error. It is the [risk](https://morrison-lab.github.io/pds/expectation.html#def-risk) of the prediction ${\hat{y}\mathopen{}\left(X_{*}\right)\mathclose{}}$ under the [loss](https://morrison-lab.github.io/pds/expectation.html#def-loss-function) $L$, computed with the training set held fixed.
+> *Remark 17* (Other names, and how the expected error splits). Hastie et al. [\[5, Sec. 7.2\]](#ref-hastie2009elements) also call $\operatorname{Err}_{\mathcal{T}}$ the *test error*, and in sec. 7.12 the *conditional* test error. It is the [risk](https://morrison-lab.github.io/pds/expectation.html#def-risk) of the prediction ${\hat{y}\mathopen{}\left(X_{*}\right)\mathclose{}}$ under the [loss](https://morrison-lab.github.io/pds/expectation.html#def-loss-function) $L$, computed with the training set held fixed.
 >
 > The argument $n$ of the [expected generalization error](#def-expected-generalization-error) ${\operatorname{Err}^{g}\mathopen{}\left(n\right)\mathclose{}}$ of a fitting procedure $g$ records that it depends on how many observations each training set has. By [Theorem 2](#thm-expected-error-epe), ${\operatorname{Err}^{g}\mathopen{}\left(n\right)\mathclose{}}$ averages the expected prediction error at each covariate value, and [Theorem 6](#thm-epe-decomposition) splits each of those expected prediction errors, under squared-error loss, into a squared bias, a variance and a noise variance.
 
@@ -1494,11 +1494,11 @@ Last modified: 2026-12-30 15:52:06 (PST)
 
 > **NOTE:**
 >
-> *Remark 18* (Source: Flexibility). James et al. [\[7, Sec. 2.1.3\]](#ref-james2021islr2e) use flexibility without a formal definition.
+> *Remark 18* (Source: Flexibility). James et al. [\[7, Sec. 2.1.3\]](#ref-james2021islr2e) use flexibility without a formal definition.
 
 > **NOTE:**
 >
-> *Remark 19* (Polynomial degree orders flexibility). Least-squares polynomial fits are ordered by degree: a polynomial of degree $d$ is also a polynomial of degree $d+ 1$ whose coefficient of $x^{d+ 1}$ is zero, so the fit of degree $d+ 1$ is [at least as flexible](#def-flexibility) as the fit of degree $d$. The four fits of [Exercise 1](#exr-overfitting) are ordered this way. [Definition 40](#def-flexibility) is narrower than the informal use of the word in James et al. [\[7, Sec. 2.1.3\]](#ref-james2021islr2e): it orders only procedures whose candidate sets are nested. Other procedures can be compared by other measures, such as the effective number of parameters [\[5, Sec. 7.6\]](#ref-hastie2009elements).
+> *Remark 19* (Polynomial degree orders flexibility). Least-squares polynomial fits are ordered by degree: a polynomial of degree $d$ is also a polynomial of degree $d+ 1$ whose coefficient of $x^{d+ 1}$ is zero, so the fit of degree $d+ 1$ is [at least as flexible](#def-flexibility) as the fit of degree $d$. The four fits of [Exercise 1](#exr-overfitting) are ordered this way. [Definition 40](#def-flexibility) is narrower than the informal use of the word in James et al. [\[7, Sec. 2.1.3\]](#ref-james2021islr2e): it orders only procedures whose candidate sets are nested. Other procedures can be compared by other measures, such as the effective number of parameters [\[5, Sec. 7.6\]](#ref-hastie2009elements).
 
 > **NOTE:**
 >
@@ -1512,11 +1512,11 @@ Last modified: 2026-12-30 15:52:06 (PST)
 > \end{aligned}
 > \tag{48}$$
 >
-> Source: James et al. [\[7, Sec. 2.2.2\]](#ref-james2021islr2e); Wikipedia contributors [\[12\]](#ref-wikipedia_bias_variance_tradeoff).
+> Source: James et al. [\[7, Sec. 2.2.2\]](#ref-james2021islr2e); Wikipedia contributors [\[12\]](#ref-wikipedia_bias_variance_tradeoff).
 
 > **NOTE:**
 >
-> *Remark 20* (Overfitting and the trade-off). By [Theorem 6](#thm-epe-decomposition), ${\operatorname{EPE}^{g_{\mathcal{M}}}_{n}\mathopen{}\left(x\right)\mathclose{}}$ is the squared bias plus the variance plus $\sigma^2$. Under a [bias–variance trade-off](#def-bias-variance-tradeoff) among ${\hat{y}_{1}}, \ldots, {\hat{y}_{L}}$, moving from ${\hat{y}_{\mathcal{M}}}$ to ${\hat{y}_{\mathcal{M}+ 1}}$ lowers the expected squared prediction error at $x$ when the squared bias falls by more than the variance rises, and raises it otherwise. The smallest of ${\operatorname{EPE}^{g_{1}}_{n}\mathopen{}\left(x\right)\mathclose{}}, \ldots, {\operatorname{EPE}^{g_{L}}_{n}\mathopen{}\left(x\right)\mathclose{}}$ is often at some $g_{\mathcal{M}}$ with $1 < \mathcal{M}< L$ [\[7, Sec. 2.2.2\]](#ref-james2021islr2e), but not always: if the mean function $\mu$ is among the functions that candidate $1$ can fit, the squared bias of ${\hat{y}_{1}}$ can be zero, and then no more flexible ${\hat{y}_{\mathcal{M}}}$ has a smaller squared bias and, under the trade-off, none has a smaller variance, so none has a smaller expected squared prediction error. Past the candidate with the smallest expected squared prediction error, the more flexible candidates have lowered their squared bias by less than they have raised their variance, and their fitted models tend to [overfit](#def-overfitting): they fit their training sets more closely than the fitted model of the candidate with the smallest expected squared prediction error but predict new observations worse.
+> *Remark 20* (Overfitting and the trade-off). By [Theorem 6](#thm-epe-decomposition), ${\operatorname{EPE}^{g_{\mathcal{M}}}_{n}\mathopen{}\left(x\right)\mathclose{}}$ is the squared bias plus the variance plus $\sigma^2$. Under a [bias–variance trade-off](#def-bias-variance-tradeoff) among ${\hat{y}_{1}}, \ldots, {\hat{y}_{L}}$, moving from ${\hat{y}_{\mathcal{M}}}$ to ${\hat{y}_{\mathcal{M}+ 1}}$ lowers the expected squared prediction error at $x$ when the squared bias falls by more than the variance rises, and raises it otherwise. The smallest of ${\operatorname{EPE}^{g_{1}}_{n}\mathopen{}\left(x\right)\mathclose{}}, \ldots, {\operatorname{EPE}^{g_{L}}_{n}\mathopen{}\left(x\right)\mathclose{}}$ is often at some $g_{\mathcal{M}}$ with $1 < \mathcal{M}< L$ [\[7, Sec. 2.2.2\]](#ref-james2021islr2e), but not always: if the mean function $\mu$ is among the functions that candidate $1$ can fit, the squared bias of ${\hat{y}_{1}}$ can be zero, and then no more flexible ${\hat{y}_{\mathcal{M}}}$ has a smaller squared bias and, under the trade-off, none has a smaller variance, so none has a smaller expected squared prediction error. Past the candidate with the smallest expected squared prediction error, the more flexible candidates have lowered their squared bias by less than they have raised their variance, and their fitted models tend to [overfit](#def-overfitting): they fit their training sets more closely than the fitted model of the candidate with the smallest expected squared prediction error but predict new observations worse.
 
 > **NOTE:**
 >
@@ -1574,7 +1574,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 
 > **NOTE:**
 >
-> *Remark 22* (Training error is optimistic). The same argument fails for the training set. The training pairs are not independent of $\mathcal{T}$: they are $\mathcal{T}$, and $\hat{y}$ was fitted to make their prediction errors small. So the argument of [Theorem 7](#thm-held-out-unbiased), that each loss has conditional expectation $\operatorname{Err}_{\mathcal{T}}$, does not hold for them, and the [training error](#def-training-mse) $\overline{\operatorname{err}}$ is typically *smaller* than $\operatorname{Err}_{\mathcal{T}}$ [\[5, Sec. 7.4\]](#ref-hastie2009elements). [Exercise 1](#exr-overfitting) shows the pattern: training sRMSE keeps falling as the degree grows, while held-out sRMSE does not.
+> *Remark 22* (Training error is optimistic). The same argument fails for the training set. The training pairs are not independent of $\mathcal{T}$: they are $\mathcal{T}$, and $\hat{y}$ was fitted to make their prediction errors small. So the argument of [Theorem 7](#thm-held-out-unbiased), that each loss has conditional expectation $\operatorname{Err}_{\mathcal{T}}$, does not hold for them, and the [training error](#def-training-mse) $\overline{\operatorname{err}}$ is typically *smaller* than $\operatorname{Err}_{\mathcal{T}}$ [\[5, Sec. 7.4\]](#ref-hastie2009elements). [Exercise 1](#exr-overfitting) shows the pattern: training sRMSE keeps falling as the degree grows, while held-out sRMSE does not.
 
 > **NOTE:**
 >
@@ -1697,7 +1697,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 > \end{aligned}
 > \tag{49}$$
 >
-> Source: James et al. [\[7, pp. 198–201\]](#ref-james2021islr2e); Wikipedia contributors [\[4\]](#ref-wikipedia_training_validation_and_test_data_sets).
+> Source: James et al. [\[7, pp. 198–201\]](#ref-james2021islr2e); Wikipedia contributors [\[4\]](#ref-wikipedia_training_validation_and_test_data_sets).
 
 > **NOTE:**
 >
@@ -1889,7 +1889,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 
 > **NOTE:**
 >
-> **Example 38 (Numerical example)** This example ([Example 38](#exm-train-validation-test-split)) uses R’s built-in `mtcars` dataset ($n=32$ cars) to predict fuel efficiency (`mpg`) from vehicle weight (`wt`). It uses one random split to compare linear, quadratic, cubic, and quartic models (`mpg ~ wt`, `mpg ~ wt + I(wt^2)`, `mpg ~ wt + I(wt^2) + I(wt^3)`, and `mpg ~ wt + I(wt^2) + I(wt^3) + I(wt^4)`) on a validation set, then reports the chosen model’s test sRMSE on untouched test data [\[7, p. 213\]](#ref-james2021islr2e).
+> **Example 38 (Numerical example)** This example ([Example 38](#exm-train-validation-test-split)) uses R’s built-in `mtcars` dataset ($n=32$ cars) to predict fuel efficiency (`mpg`) from vehicle weight (`wt`). It uses one random split to compare linear, quadratic, cubic, and quartic models (`mpg ~ wt`, `mpg ~ wt + I(wt^2)`, `mpg ~ wt + I(wt^2) + I(wt^3)`, and `mpg ~ wt + I(wt^2) + I(wt^3) + I(wt^4)`) on a validation set, then reports the chosen model’s test sRMSE on untouched test data [\[7, p. 213\]](#ref-james2021islr2e).
 >
 > > **NOTE:**
 > >
@@ -2134,7 +2134,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 >
 > > **NOTE:**
 > >
-> > The validation-set lab of James et al. [\[7, p. 213\]](#ref-james2021islr2e).
+> > The validation-set lab of James et al. [\[7, p. 213\]](#ref-james2021islr2e).
 
 # 6 $k$-fold cross-validation
 
@@ -2147,7 +2147,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 
 > **NOTE:**
 >
-> *Remark 25* (Source: Folds). James et al. [\[7, Sec. 5.1.3\]](#ref-james2021islr2e) and Hastie et al. [\[5, Sec. 7.10.1\]](#ref-hastie2009elements), who split the data into $k$ roughly equal-sized parts.
+> *Remark 25* (Source: Folds). James et al. [\[7, Sec. 5.1.3\]](#ref-james2021islr2e) and Hastie et al. [\[5, Sec. 7.10.1\]](#ref-hastie2009elements), who split the data into $k$ roughly equal-sized parts.
 
 [Observation](exploratory-descriptive.llms.md#def-observation) $i$’s [fold assignment](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment), denoted ${\kappa\mathopen{}\left(i\right)\mathclose{}}$, is the index of the [fold](#def-folds) that holds that observation. Fold $\mathcal{F}_{j}$’s [fold size](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-size), denoted $n_{j}$, is the number of observations in that fold.
 
@@ -2160,7 +2160,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 
 > **NOTE:**
 >
-> *Remark 26* (Source: Fold-out fitted model). Hastie et al. [\[5, Sec. 7.10.1\]](#ref-hastie2009elements), who write the fitted function with the $k$th part of the data removed as $\hat f^{-k}$.
+> *Remark 26* (Source: Fold-out fitted model). Hastie et al. [\[5, Sec. 7.10.1\]](#ref-hastie2009elements), who write the fitted function with the $k$th part of the data removed as $\hat f^{-k}$.
 
 > **NOTE:**
 >
@@ -2477,7 +2477,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > $$\widehat{\operatorname{Err}}_{\text{CV}(n)} = \frac{1}{n} \sum_{i\in I} {\mathopen{}\left({\hat{y}^{(-{\kappa\mathopen{}\left(i\right)\mathclose{}})}\mathopen{}\left(x_{i}\right)\mathclose{}} - y_{i}\right)\mathclose{}}^{2}.
 > \tag{57}$$
 >
-> Source: James et al. [\[7, Sec. 5.1.2\]](#ref-james2021islr2e); Wikipedia contributors [\[14\]](#ref-wikipedia_cross_validation_statistics).
+> Source: James et al. [\[7, Sec. 5.1.2\]](#ref-james2021islr2e); Wikipedia contributors [\[14\]](#ref-wikipedia_cross_validation_statistics).
 
 > **NOTE:**
 >
@@ -2525,7 +2525,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> *Remark 29* (Source: Cross-product matrix (sum-of-squares and cross-products matrix)). Also called a **sum-of-squares and cross-products matrix** [\[15\]](#ref-sanchez2020matrix4sl), chap. “Matrix Cross-Products” (see [the chapter online](https://www.gastonsanchez.com/matrix4sl/cross-products.html#cross-products)).
+> *Remark 29* (Source: Cross-product matrix (sum-of-squares and cross-products matrix)). Also called a **sum-of-squares and cross-products matrix** [\[15, Ch. “Matrix Cross-Products”\]](#ref-sanchez2020matrix4sl) (see [the chapter online](https://www.gastonsanchez.com/matrix4sl/cross-products.html#cross-products)).
 
 > **NOTE:**
 >
@@ -2537,7 +2537,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 >
 > > **NOTE:**
 > >
-> > I restated the SSCP reading and the covariance special case from Sanchez [\[15\]](#ref-sanchez2020matrix4sl), chap. “Matrix Cross-Products” (see [the chapter online](https://www.gastonsanchez.com/matrix4sl/cross-products.html#cross-products)) in this page’s notation. The book carries a non-commercial, share-alike license, so I paraphrased it and copied none of its text.
+> > I restated the SSCP reading and the covariance special case from Sanchez [\[15, Ch. “Matrix Cross-Products”\]](#ref-sanchez2020matrix4sl) (see [the chapter online](https://www.gastonsanchez.com/matrix4sl/cross-products.html#cross-products)) in this page’s notation. The book carries a non-commercial, share-alike license, so I paraphrased it and copied none of its text.
 
 > **NOTE:**
 >
@@ -2550,7 +2550,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> *Remark 31* (Source: Leverage). James et al. [\[7, Sec. 3.3.3\]](#ref-james2021islr2e), written here with term vectors and the matrix $A$, as in [the vector form of the OLS estimates](correlation-regression.llms.md#thm-ols-slr-vector).
+> *Remark 31* (Source: Leverage). James et al. [\[7, Sec. 3.3.3\]](#ref-james2021islr2e), written here with term vectors and the matrix $A$, as in [the vector form of the OLS estimates](correlation-regression.llms.md#thm-ols-slr-vector).
 
 > **NOTE:**
 >
@@ -2565,7 +2565,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> *Remark 32* (Source: Leave-one-out cross-validation for least squares). James et al. [\[7, Sec. 5.1.2\]](#ref-james2021islr2e) states this formula for least squares linear or polynomial regression, and Hastie et al. [\[5, Sec. 7.10.1\]](#ref-hastie2009elements) for many linear fitting methods.
+> *Remark 32* (Source: Leave-one-out cross-validation for least squares). James et al. [\[7, Sec. 5.1.2\]](#ref-james2021islr2e) states this formula for least squares linear or polynomial regression, and Hastie et al. [\[5, Sec. 7.10.1\]](#ref-hastie2009elements) for many linear fitting methods.
 
 > **NOTE:**
 >
@@ -2609,7 +2609,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> *Remark 33* (When to use leave-one-out cross-validation). [LOOCV](#def-loocv) uses the largest possible number of [folds](#def-folds), $k= n$, so it sits at one end of [the choice of the number of folds](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-choosing-k). [Cross-validation](#def-kfold) [targets the expected generalization error](#rem-cv-estimate) of a fit to the [observations](exploratory-descriptive.llms.md#def-observation) outside a fold, so $\widehat{\operatorname{Err}}_{\text{CV}(n)}$ [estimates](estimation.llms.md#def-estimate) ${\operatorname{Err}^{g}\mathopen{}\left(n- 1\right)\mathclose{}}$ for the [fitting procedure](#def-fitting-procedure) $g$: each [fitted model](#def-fitted-model) is fitted to $n- 1$ observations, so the bias of $\widehat{\operatorname{Err}}_{\text{CV}(n)}$ as an estimate of ${\operatorname{Err}^{g}\mathopen{}\left(n\right)\mathclose{}}$ is the smallest of any $k$. But the $n$ training sets are nearly identical, so the variance of $\widehat{\operatorname{Err}}_{\text{CV}(n)}$ can be larger than that of 5- or 10-fold cross-validation [\[7, Sec. 5.1.4\]](#ref-james2021islr2e). For least squares fits, [Theorem 8](#thm-loocv-shortcut) computes LOOCV from a single fit; for most other fitting methods, LOOCV requires $n$ fits.
+> *Remark 33* (When to use leave-one-out cross-validation). [LOOCV](#def-loocv) uses the largest possible number of [folds](#def-folds), $k= n$, so it sits at one end of [the choice of the number of folds](https://morrison-lab.github.io/lds/chapters/resampling.html#rem-choosing-k). [Cross-validation](#def-kfold) [targets the expected generalization error](#rem-cv-estimate) of a fit to the [observations](exploratory-descriptive.llms.md#def-observation) outside a fold, so $\widehat{\operatorname{Err}}_{\text{CV}(n)}$ [estimates](estimation.llms.md#def-estimate) ${\operatorname{Err}^{g}\mathopen{}\left(n- 1\right)\mathclose{}}$ for the [fitting procedure](#def-fitting-procedure) $g$: each [fitted model](#def-fitted-model) is fitted to $n- 1$ observations, so the bias of $\widehat{\operatorname{Err}}_{\text{CV}(n)}$ as an estimate of ${\operatorname{Err}^{g}\mathopen{}\left(n\right)\mathclose{}}$ is the smallest of any $k$. But the $n$ training sets are nearly identical, so the variance of $\widehat{\operatorname{Err}}_{\text{CV}(n)}$ can be larger than that of 5- or 10-fold cross-validation [\[7, Sec. 5.1.4\]](#ref-james2021islr2e). For least squares fits, [Theorem 8](#thm-loocv-shortcut) computes LOOCV from a single fit; for most other fitting methods, LOOCV requires $n$ fits.
 
 # 8 Choosing a model by cross-validation
 
@@ -2649,7 +2649,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> *Remark 34* (Source: Nested cross-validation). Hastie et al. [\[5, Sec. 7.10.2\]](#ref-hastie2009elements) for cross-validating every step of a procedure, choices included.
+> *Remark 34* (Source: Nested cross-validation). Hastie et al. [\[5, Sec. 7.10.2\]](#ref-hastie2009elements) for cross-validating every step of a procedure, choices included.
 
 > **NOTE:**
 >
@@ -2657,7 +2657,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> *Remark 36* (Cross-validation replaces the validation set, not the test set). Used to choose between models, cross-validation takes the place of the *validation* set of [Definition 42](#def-data-splits), the one consulted again and again, and not of the test set, which stays unused until the end. The cross-validation estimate of the winning model is optimistic: that model won partly because the particular sample and split happened to favor it, so its estimate is the smallest of several noisy estimates. An honest estimate of the chosen model’s error needs data that took no part in the choice [\[5, Sec. 7.2\]](#ref-hastie2009elements), such as a [test set](#def-test-set), or the outer folds of [nested cross-validation](#def-nested-cv).
+> *Remark 36* (Cross-validation replaces the validation set, not the test set). Used to choose between models, cross-validation takes the place of the *validation* set of [Definition 42](#def-data-splits), the one consulted again and again, and not of the test set, which stays unused until the end. The cross-validation estimate of the winning model is optimistic: that model won partly because the particular sample and split happened to favor it, so its estimate is the smallest of several noisy estimates. An honest estimate of the chosen model’s error needs data that took no part in the choice [\[5, Sec. 7.2\]](#ref-hastie2009elements), such as a [test set](#def-test-set), or the outer folds of [nested cross-validation](#def-nested-cv).
 >
 > > **NOTE:**
 > >
@@ -2672,11 +2672,11 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> *Remark 37* (Source: Fold-based standard error). Hastie et al. [\[5, Sec. 7.10.1\]](#ref-hastie2009elements), who call the result a standard error.
+> *Remark 37* (Source: Fold-based standard error). Hastie et al. [\[5, Sec. 7.10.1\]](#ref-hastie2009elements), who call the result a standard error.
 
 > **NOTE:**
 >
-> *Remark 38* (The fold-based standard error is only a rough guide). Hastie et al. [\[5, Sec. 7.10.1\]](#ref-hastie2009elements) draw standard-error bars computed from the per-fold errors as in [Equation 65](#eq-cv-se). That formula treats the $k$ fold errors as if they were independent, which they are not: every pair of folds shares $k- 2$ folds of training data. So $\operatorname{SE}_{\text{CV}(k)}$ is a rough indication of how much $\widehat{\operatorname{Err}}_{\text{CV}(k)}$ might change with a different sample, not a [standard error](estimation.llms.md#def-SE) of $\widehat{\operatorname{Err}}_{\text{CV}(k)}$.
+> *Remark 38* (The fold-based standard error is only a rough guide). Hastie et al. [\[5, Sec. 7.10.1\]](#ref-hastie2009elements) draw standard-error bars computed from the per-fold errors as in [Equation 65](#eq-cv-se). That formula treats the $k$ fold errors as if they were independent, which they are not: every pair of folds shares $k- 2$ folds of training data. So $\operatorname{SE}_{\text{CV}(k)}$ is a rough indication of how much $\widehat{\operatorname{Err}}_{\text{CV}(k)}$ might change with a different sample, not a [standard error](estimation.llms.md#def-SE) of $\widehat{\operatorname{Err}}_{\text{CV}(k)}$.
 
 > **NOTE:**
 >
@@ -2700,7 +2700,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > $${\widehat{\operatorname{Err}}^{g_{\mathcal{M}}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \le {\widehat{\operatorname{Err}}^{g_{\mathcal{M}^*}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} + {\operatorname{SE}^{g_{\mathcal{M}^*}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}.
 > \tag{68}$$
 >
-> Source: [\[5, Sec. 7.10.1\]](#ref-hastie2009elements), [\[7, Sec. 6.1.3\]](#ref-james2021islr2e).
+> Source: [\[5, Sec. 7.10.1\]](#ref-hastie2009elements), [\[7, Sec. 6.1.3\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
@@ -2936,7 +2936,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 >
 > > **NOTE:**
 > >
-> > A regression version of the classification example in Hastie et al. [\[5, Sec. 7.10.2\]](#ref-hastie2009elements), “The Wrong and Right Way to Do Cross-validation”.
+> > A regression version of the classification example in Hastie et al. [\[5, Sec. 7.10.2\]](#ref-hastie2009elements), “The Wrong and Right Way to Do Cross-validation”.
 
 > **NOTE:**
 >
@@ -3008,19 +3008,19 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> *Remark 40* (Cross-validate the whole procedure). Every step that uses the outcome is part of fitting, and must be repeated inside each fold using only that fold’s training observations [\[5, Sec. 7.10.2\]](#ref-hastie2009elements). Such steps include:
+> *Remark 40* (Cross-validate the whole procedure). Every step that uses the outcome is part of fitting, and must be repeated inside each fold using only that fold’s training observations [\[5, Sec. 7.10.2\]](#ref-hastie2009elements). Such steps include:
 >
 > - screening or selecting predictors, as in [Exercise 13](#exr-cv-screening);
 > - choosing transformations or a polynomial degree;
 > - choosing a penalty or another [tuning parameter](#def-tuning-parameter).
 >
-> Hastie et al. [\[5, Sec. 7.10.2\]](#ref-hastie2009elements) note that steps using only the predictors, such as dropping predictors with almost no variation, can be done once on all the data before the folds are formed. Repeating such a step inside each fold is never wrong, though, and it scores each held-out fold the way new data would be scored. Examples are estimating the mean and standard deviation used for [standardization](exploratory-descriptive.llms.md#def-standardization), and the values used to fill in missing predictor values, when they are computed without the outcome.
+> Hastie et al. [\[5, Sec. 7.10.2\]](#ref-hastie2009elements) note that steps using only the predictors, such as dropping predictors with almost no variation, can be done once on all the data before the folds are formed. Repeating such a step inside each fold is never wrong, though, and it scores each held-out fold the way new data would be scored. Examples are estimating the mean and standard deviation used for [standardization](exploratory-descriptive.llms.md#def-standardization), and the values used to fill in missing predictor values, when they are computed without the outcome.
 
 # 11 Further reading
 
 Sanchez [\[15\]](#ref-sanchez2020matrix4sl) reviews the matrix algebra behind statistical learning, including the covariance and correlation matrices that cross-products produce.
 
-For [cross-validation](#def-kfold), see James et al. [\[7, Ch. 5\]](#ref-james2021islr2e) and Hastie et al. [\[5, Sec. 7.10\]](#ref-hastie2009elements). A PDF of each book can be downloaded at no cost from the authors’ webpages: [*An Introduction to Statistical Learning*](https://www.statlearning.com/) and [*The Elements of Statistical Learning*](https://hastie.su.domains/ElemStatLearn/).
+For [cross-validation](#def-kfold), see James et al. [\[7, Ch. 5\]](#ref-james2021islr2e) and Hastie et al. [\[5, Sec. 7.10\]](#ref-hastie2009elements). A PDF of each book can be downloaded at no cost from the authors’ webpages: [*An Introduction to Statistical Learning*](https://www.statlearning.com/) and [*The Elements of Statistical Learning*](https://hastie.su.domains/ElemStatLearn/).
 
 Silver [\[20\]](#ref-silver2012signal), a book for a general audience, compares forecasts across many fields, and shows how a forecast that follows the [noise](#def-noise) in past [data](#def-data-set) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) new [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) badly.
 

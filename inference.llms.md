@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 # 1 Inference
 
@@ -96,7 +96,7 @@ There are two predominant paradigms for statistical inference:
 
 > **NOTE:**
 >
-> *Remark 4* (“Significant” does not mean large or important). In “[statistically significant](#def-statistically-significant)”, “significant” means that the data signify, that is, give evidence, that the [null hypothesis](#def-null-hypothesis) is false at the chosen [significance level](#def-significance-level). It does not mean that the effect is large or important: a tiny effect can give a small [p-value](#def-p-value) in a large [sample](exploratory-descriptive.llms.md#def-sample), and a large effect can give a large p-value in a small sample. The American Statistical Association’s statement on p-values puts it directly: “A p-value, or statistical significance, does not measure the size of an effect or the importance of a result” [\[8, p. 132\]](#ref-wasserstein2016asa). The [Interpretation of negative findings](#interpretation-of-negative-findings) section, later on this page, gives an example.
+> *Remark 4* (“Significant” does not mean large or important). In “[statistically significant](#def-statistically-significant)”, “significant” means that the data signify, that is, give evidence, that the [null hypothesis](#def-null-hypothesis) is false at the chosen [significance level](#def-significance-level). It does not mean that the effect is large or important: a tiny effect can give a small [p-value](#def-p-value) in a large [sample](exploratory-descriptive.llms.md#def-sample), and a large effect can give a large p-value in a small sample. The American Statistical Association’s statement on p-values puts it directly: “A p-value, or statistical significance, does not measure the size of an effect or the importance of a result” [\[8, p. 132\]](#ref-wasserstein2016asa). The [Interpretation of negative findings](#interpretation-of-negative-findings) section, later on this page, gives an example.
 
 > **NOTE:**
 >
@@ -128,10 +128,10 @@ There are two predominant paradigms for statistical inference:
 
 > **NOTE:**
 >
-> - Hogg et al. [\[10, Sec. 8.1\]](#ref-hoggtanis2015), pp. 361–368 covers tests about one mean.
-> - Hogg et al. [\[10, Sec. 8.6\]](#ref-hoggtanis2015), pp. 403–409 covers power of a statistical test.
-> - Casella and Berger [\[11, Sec. 8.3\]](#ref-CaseBerg01), pp. 382–401 covers methods of evaluating tests.
-> - Rice [\[12, Sec. 9.2\]](#ref-rice2007mathematical), pp. 331–336 covers the Neyman–Pearson paradigm.
+> - Hogg et al. [\[10, Sec. 8.1, pp. 361–368\]](#ref-hoggtanis2015) covers tests about one mean.
+> - Hogg et al. [\[10, Sec. 8.6, pp. 403–409\]](#ref-hoggtanis2015) covers power of a statistical test.
+> - Casella and Berger [\[11, Sec. 8.3, pp. 382–401\]](#ref-CaseBerg01) covers methods of evaluating tests.
+> - Rice [\[12, Sec. 9.2, pp. 331–336\]](#ref-rice2007mathematical) covers the Neyman–Pearson paradigm.
 
 # 3 Reference distributions
 
@@ -921,19 +921,19 @@ The tests on this page compare a test statistic with one of three families of [d
 >
 > The probability is over repeated samples from the data-generating process, with $\theta$ held fixed. The interval is random and $\theta$ is not.
 >
-> Source: [\[11\]](#ref-CaseBerg01), Definitions 9.1.1, 9.1.4 and 9.1.5.
+> Source: [\[11, Definitions 9.1.1, 9.1.4 and 9.1.5\]](#ref-CaseBerg01).
 
 > **NOTE:**
 >
 > **Definition 13 (Coverage probability)** The **coverage probability** of an interval ${\mathopen{}\left[{L\mathopen{}\left(X\right)\mathclose{}}, {U\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}$ for a parameter $\theta$ is ${\Pr_{\theta}\mathopen{}\left(\theta\in {\mathopen{}\left[{L\mathopen{}\left(X\right)\mathclose{}}, {U\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}\right)\mathclose{}}$, computed over repeated samples with $\theta$ held fixed. A $100(1-\alpha)\%$ [confidence interval](#def-confidence-interval) has coverage probability at least $1 - \alpha$ for every $\theta$.
 >
-> Source: [\[11\]](#ref-CaseBerg01), Definition 9.1.4.
+> Source: [\[11, Definition 9.1.4\]](#ref-CaseBerg01).
 
 > **NOTE:**
 >
 > **Definition 14 (Confidence coefficient)** The **confidence coefficient** of an interval ${\mathopen{}\left[{L\mathopen{}\left(X\right)\mathclose{}}, {U\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}$ for a parameter $\theta$ is the infimum over $\theta$ of its [coverage probability](#def-coverage-probability), $\inf_{\theta} {\Pr_{\theta}\mathopen{}\left(\theta\in {\mathopen{}\left[{L\mathopen{}\left(X\right)\mathclose{}}, {U\mathopen{}\left(X\right)\mathclose{}}\right]\mathclose{}}\right)\mathclose{}}$.
 >
-> Source: [\[11\]](#ref-CaseBerg01), Definition 9.1.5.
+> Source: [\[11, Definition 9.1.5\]](#ref-CaseBerg01).
 
 > **NOTE:**
 >
@@ -1010,9 +1010,9 @@ The tests on this page compare a test statistic with one of three families of [d
 
 > **NOTE:**
 >
-> - Hogg et al. [\[10, Sec. 7.1\]](#ref-hoggtanis2015), pp. 307–313 covers confidence intervals for means.
-> - Casella and Berger [\[11, Sec. 9.2\]](#ref-CaseBerg01), pp. 420–439 covers methods of finding interval estimators.
-> - Rice [\[12, Sec. 9.3\]](#ref-rice2007mathematical), pp. 337–338 covers duality of confidence intervals and hypothesis tests.
+> - Hogg et al. [\[10, Sec. 7.1, pp. 307–313\]](#ref-hoggtanis2015) covers confidence intervals for means.
+> - Casella and Berger [\[11, Sec. 9.2, pp. 420–439\]](#ref-CaseBerg01) covers methods of finding interval estimators.
+> - Rice [\[12, Sec. 9.3, pp. 337–338\]](#ref-rice2007mathematical) covers duality of confidence intervals and hypothesis tests.
 
 # 5 Further reading on confidence intervals
 

@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 15:52:06 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 16:55:16 (PST)</p>
 </section><section id="sec-bernoulli-mle" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Maximum likelihood for a Bernoulli model without covariates</h2>
 </section><section class="slide level2"><style>
@@ -637,7 +637,7 @@ text-align: center;
 </section><section class="slide level2"><p>In all four examples (<a href="#/thm-bernoulli-score">Bernoulli score</a>, <a href="./intro-MLEs.html#thm-pois-score">Poisson score</a>, <a href="./intro-MLEs.html#thm-gauss-score">Gaussian score</a>, and <a href="./intro-MLEs.html#thm-exp-score">exponential score</a>), the score function with respect to the mean turned out to be:</p>
 <p><span id="eqn-5624a7f4" class="equation-anchor-auto"><span class="math display">\[\ell'= \frac{x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}}}{{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}}\]</span></span></p>
 </section><section class="slide level2"><div id="rem-score-natural-exponential-family" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (The score function in natural exponential families). </span>This pattern is no coincidence. With the mean as the parameter, each of these four models is a one-parameter <em>natural</em> (or linear) exponential family, whose log-density is linear in <span class="math inline">\(x\)</span>; for every such family, the score with respect to the mean is <span class="math inline">\((x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}})/{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\)</span>. Other members of the broader <a href="./exponential-families.html#def-exponential-family">exponential family</a>, such as the Weibull distribution with known shape <span class="math inline">\(k \ne 1\)</span>, do not have this form. Exponential-family distributions share many special properties <span class="citation" data-cites="hoggtanis2015 dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 6.7]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2, Ch. 3]</a></span>.</p>
+<p><span class="proof-title"><em>Remark 1</em> (The score function in natural exponential families). </span>This pattern is no coincidence. With the mean as the parameter, each of these four models is a one-parameter <em>natural</em> (or linear) exponential family, whose log-density is linear in <span class="math inline">\(x\)</span>; for every such family, the score with respect to the mean is <span class="math inline">\((x - {\mathbb{E}\mathopen{}\left[X\right]\mathclose{}})/{\operatorname{Var}\mathopen{}\left(X\right)\mathclose{}}\)</span>. Other members of the broader <a href="./exponential-families.html#def-exponential-family">exponential family</a>, such as the Weibull distribution with known shape <span class="math inline">\(k \ne 1\)</span>, do not have this form. Exponential-family distributions share many special properties <span class="citation" data-cites="hoggtanis2015 dobson4e"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">Sec. 6.7</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Ch. 3</span>]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-bernoulli-score-contribution" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 7 (Score contribution of one binary outcome)</strong></span> In the setting of <a href="#/exr-bernoulli-loglik-contribution" class="quarto-xref">Exercise&nbsp;2</a>, derive the <a href="./intro-MLEs.html#def-score">score</a> contribution <span class="math inline">\(\ell'_i(\pi) \stackrel{\text{def}}{=}\frac{\partial}{\partial \pi} \ell_i(\pi)\)</span> of <a href="./exploratory-descriptive.html#def-observation">observation</a> <span class="math inline">\(i\)</span>.</p>
@@ -1117,7 +1117,7 @@ Figure&nbsp;1: <a href="intro-MLEs.html#def-loglik">Log-likelihood</a> of the <c
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="mle-models_files/figure-html/birthwt-loglik-curve-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Log-likelihood of the birthwt data against the probability of a low birth weight.  The dashed line marks the sample mean."><img data-src="mle-models_files/figure-html/birthwt-loglik-curve-1.png" alt="A curve of the log-likelihood against the probability of low weight. It climbs to a single peak and falls on the other side. A dashed vertical line at the sample proportion goes through the peak." width="672"></a></p>
+<figure><p><a href="mle-models_files/figure-revealjs/birthwt-loglik-curve-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Log-likelihood of the birthwt data against the probability of a low birth weight.  The dashed line marks the sample mean."><img data-src="mle-models_files/figure-revealjs/birthwt-loglik-curve-1.png" alt="A curve of the log-likelihood against the probability of low weight. It climbs to a single peak and falls on the other side. A dashed vertical line at the sample proportion goes through the peak." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1456,7 +1456,7 @@ I(\hat{\mu}, \hat{\sigma}^2) =
 \end{bmatrix}
 \]</span></span></p>
 <p>By <a href="./intro-MLEs.html#thm-dist-mle">the asymptotic distribution of the MLE</a>, the estimated standard errors are <span class="math inline">\({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}\right)\mathclose{}} = \hat{\sigma}/\sqrt{n}\)</span> and <span class="math inline">\({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\sigma}^2\right)\mathclose{}} = \hat{\sigma}^2\sqrt{2/n}\)</span>, and the two estimates are approximately uncorrelated in large samples.</p>
-<aside class="notes"><p>See also <span class="citation" data-cites="CaseBerg01"><a href="#/references" role="doc-biblioref" onclick="">[5]</a>, Example 7.2.12</span>.</p>
+<aside class="notes"><p>See also <span class="citation" data-cites="CaseBerg01"><a href="#/references" role="doc-biblioref" onclick="">[5, Example 7.2.12]</a></span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -3024,6 +3024,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

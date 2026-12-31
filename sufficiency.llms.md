@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 A [statistic](#def-statistic) summarizes a sample, and some summaries lose nothing that matters for a parameter. This page defines such summaries, called sufficient statistics, and shows how to use one to improve an estimator without making it more biased.
 
@@ -43,7 +43,7 @@ A [statistic](#def-statistic) summarizes a sample, and some summaries lose nothi
 
 > **NOTE:**
 >
-> *Remark 2* (Source: Sufficient statistic). Fisher [\[3\]](#ref-fisher1922mathematical) introduced sufficiency; Casella and Berger [\[4\]](#ref-CaseBerg01), Def. 6.2.1, p. 272.
+> *Remark 2* (Source: Sufficient statistic). Fisher [\[3\]](#ref-fisher1922mathematical) introduced sufficiency; Casella and Berger [\[4, Def. 6.2.1, p. 272\]](#ref-CaseBerg01).
 
 > **NOTE:**
 >
@@ -116,7 +116,7 @@ A [statistic](#def-statistic) summarizes a sample, and some summaries lose nothi
 
 > **NOTE:**
 >
-> *Remark 4* (Source: Factorization theorem). Halmos and Savage [\[5\]](#ref-halmos1949application), whom Casella and Berger [\[4\]](#ref-CaseBerg01), Thm. 6.2.6, p. 276, and its footnote credit with the general form, and Neyman (1935) with an earlier one.
+> *Remark 4* (Source: Factorization theorem). Halmos and Savage [\[5\]](#ref-halmos1949application), whom Casella and Berger [\[4, Thm. 6.2.6, p. 276, and its footnote\]](#ref-CaseBerg01) credit with the general form, and Neyman (1935) with an earlier one.
 
 > **NOTE:**
 >
@@ -180,7 +180,7 @@ A [statistic](#def-statistic) summarizes a sample, and some summaries lose nothi
 > $${\operatorname{Var}\mathopen{}\left({{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid{T\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\right]\mathclose{}}}\right)\mathclose{}} \le {\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
 > \tag{4}$$
 >
-> Source: [\[6\]](#ref-rao1945information), [\[7\]](#ref-blackwell1947conditional), [\[4\]](#ref-CaseBerg01), Thm. 7.3.17, p. 342, [\[8\]](#ref-wikipedia_rao_blackwell_theorem).
+> Source: [\[4, Thm. 7.3.17, p. 342\]](#ref-CaseBerg01), [\[6\]](#ref-rao1945information), [\[7\]](#ref-blackwell1947conditional), [\[8\]](#ref-wikipedia_rao_blackwell_theorem).
 
 > **NOTE:**
 >
@@ -323,7 +323,7 @@ A [statistic](#def-statistic) summarizes a sample, and some summaries lose nothi
 
 > **NOTE:**
 >
-> *Remark 5* (Sufficiency is needed). If ${T\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}$ is not sufficient, then ${{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid{T\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\right]\mathclose{}}}$ may depend on $\theta$, in which case it is not an estimator at all (Casella and Berger [\[4\]](#ref-CaseBerg01), Example 7.3.18).
+> *Remark 5* (Sufficiency is needed). If ${T\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}$ is not sufficient, then ${{\mathbb{E}\mathopen{}\left[\hat{\theta} \mid{T\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\right)\mathclose{}}\right]\mathclose{}}}$ may depend on $\theta$, in which case it is not an estimator at all (Casella and Berger [\[4, Example 7.3.18\]](#ref-CaseBerg01)).
 
 # 3 Further reading
 

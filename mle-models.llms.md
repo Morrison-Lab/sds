@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 # 1 Maximum likelihood for a Bernoulli model without covariates
 
@@ -1176,7 +1176,7 @@ $${\mathopen{}\left(I(\hat{\mu}, \hat{\sigma}^2)\right)\mathclose{}}^{-1} =
 
 By [the asymptotic distribution of the MLE](intro-MLEs.llms.md#thm-dist-mle), the estimated standard errors are ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}\right)\mathclose{}} = \hat{\sigma}/\sqrt{n}$ and ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\sigma}^2\right)\mathclose{}} = \hat{\sigma}^2\sqrt{2/n}$, and the two estimates are approximately uncorrelated in large samples.
 
-See also [\[5\]](#ref-CaseBerg01), Example 7.2.12.
+See also [\[5, Example 7.2.12\]](#ref-CaseBerg01).
 
 # 3 Practice exercises
 

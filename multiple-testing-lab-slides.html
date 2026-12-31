@@ -361,7 +361,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 15:52:06 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 16:55:16 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -376,7 +376,7 @@ text-align: center;
 <span class="header-section-number">2</span> Exploring the Fund data</h2>
 </section><section class="slide level2"></section><section class="slide level2"><div id="dat-fund" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-dat"><div aria-describedby="dat-fund-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<p>Monthly excess returns of 2000 fund managers over 50 months make up the <code>Fund</code> <a href="./model-validation.html#def-data-set">data</a> <span class="citation" data-cites="james2023introduction"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 13.6]</a></span>. The data ship as the <code>Fund</code> data frame in the R package <a href="https://CRAN.R-project.org/package=ISLR2"><code>ISLR2</code></a> <span class="citation" data-cites="james2022islr2"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> and in the Python package <a href="https://pypi.org/project/ISLP/"><code>ISLP</code></a> <span class="citation" data-cites="hastie2026islp"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, with one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column">column</a> per manager and one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row">row</a> per month, so the code on this page loads them from those packages. The <code>Fund</code> help page in <code>ISLR2</code> says the returns are simulated, not observed. A manager’s excess return is the manager’s return minus a benchmark’s, so a manager with no skill has an excess return of zero on average.</p>
+<p>Monthly excess returns of 2000 fund managers over 50 months make up the <code>Fund</code> <a href="./model-validation.html#def-data-set">data</a> <span class="citation" data-cites="james2023introduction"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">Sec. 13.6</span>]</a></span>. The data ship as the <code>Fund</code> data frame in the R package <a href="https://CRAN.R-project.org/package=ISLR2"><code>ISLR2</code></a> <span class="citation" data-cites="james2022islr2"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> and in the Python package <a href="https://pypi.org/project/ISLP/"><code>ISLP</code></a> <span class="citation" data-cites="hastie2026islp"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, with one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column">column</a> per manager and one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row">row</a> per month, so the code on this page loads them from those packages. The <code>Fund</code> help page in <code>ISLR2</code> says the returns are simulated, not observed. A manager’s excess return is the manager’s return minus a benchmark’s, so a manager with no skill has an excess return of zero on average.</p>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-dat" id="dat-fund-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Dataset&nbsp;1: The fund manager (<code>Fund</code>) data
@@ -687,7 +687,7 @@ Figure&nbsp;1: Bars counting the fund managers at each level of excess return, a
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="multiple-testing-lab_files/figure-html/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Bars counting the fund managers at each level of excess return, averaged over the months."><img data-src="multiple-testing-lab_files/figure-html/unnamed-chunk-10-1.png" alt="Histogram of the sample mean excess return of each of 2000 fund managers, with most bars near zero and a few far out on both sides." width="576"></a></p>
+<figure><p><a href="multiple-testing-lab_files/figure-revealjs/unnamed-chunk-10-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Bars counting the fund managers at each level of excess return, averaged over the months."><img data-src="multiple-testing-lab_files/figure-revealjs/unnamed-chunk-10-1.png" alt="Histogram of the sample mean excess return of each of 2000 fund managers, with most bars near zero and a few far out on both sides." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -697,7 +697,7 @@ Figure&nbsp;1: Bars counting the fund managers at each level of excess return, a
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="multiple-testing-lab_files/figure-html/unnamed-chunk-11-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: Bars counting the fund managers at each level of excess return, averaged over the months."><img data-src="multiple-testing-lab_files/figure-html/unnamed-chunk-11-3.png" alt="Histogram of the sample mean excess return of each of 2000 fund managers, with most bars near zero and a few far out on both sides." width="672"></a></p>
+<figure><p><a href="multiple-testing-lab_files/figure-revealjs/unnamed-chunk-11-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: Bars counting the fund managers at each level of excess return, averaged over the months."><img data-src="multiple-testing-lab_files/figure-revealjs/unnamed-chunk-11-3.png" alt="Histogram of the sample mean excess return of each of 2000 fund managers, with most bars near zero and a few far out on both sides." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1020,7 +1020,7 @@ Figure&nbsp;1: Bars counting the fund managers at each level of excess return, a
 </section><section id="sec-multiple-testing-lab-resampling" class="slide level2" data-number="6"><h2>
 <span class="header-section-number">6</span> A resampling approach</h2>
 </section><section class="slide level2"></section><section class="slide level2"><div id="exr-lab-khan-permutation" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 10 (Lab: a permutation test for one gene)</strong></span> Activity levels of <span class="math inline">\(2308\)</span> genes in tissue <a href="./exploratory-descriptive.html#def-sample">samples</a> from children with four types of small round blue cell tumors make up the <code>Khan</code> <a href="./model-validation.html#def-data-set">data</a> <span class="citation" data-cites="james2023introduction"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 13.6]</a></span>. The measurements come from the study of <span class="citation" data-cites="khan2001classification">Khan et al. <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. They ship in the R package <a href="https://CRAN.R-project.org/package=ISLR2"><code>ISLR2</code></a> <span class="citation" data-cites="james2022islr2"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> and in the Python package <a href="https://pypi.org/project/ISLP/"><code>ISLP</code></a> <span class="citation" data-cites="hastie2026islp"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. The t-<a href="./sufficiency.html#def-statistic">statistic</a> of <a href="./basic-statistical-methods.html#def-two-sample-t-test">Welch’s two-sample t-test</a> compares the eleventh gene’s activity between tumor types <span class="math inline">\(2\)</span> and <span class="math inline">\(4\)</span> in <code>xtrain</code>.</p>
+<p><span class="theorem-title"><strong>Exercise 10 (Lab: a permutation test for one gene)</strong></span> Activity levels of <span class="math inline">\(2308\)</span> genes in tissue <a href="./exploratory-descriptive.html#def-sample">samples</a> from children with four types of small round blue cell tumors make up the <code>Khan</code> <a href="./model-validation.html#def-data-set">data</a> <span class="citation" data-cites="james2023introduction"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">Sec. 13.6</span>]</a></span>. The measurements come from the study of <span class="citation" data-cites="khan2001classification">Khan et al. <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. They ship in the R package <a href="https://CRAN.R-project.org/package=ISLR2"><code>ISLR2</code></a> <span class="citation" data-cites="james2022islr2"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> and in the Python package <a href="https://pypi.org/project/ISLP/"><code>ISLP</code></a> <span class="citation" data-cites="hastie2026islp"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. The t-<a href="./sufficiency.html#def-statistic">statistic</a> of <a href="./basic-statistical-methods.html#def-two-sample-t-test">Welch’s two-sample t-test</a> compares the eleventh gene’s activity between tumor types <span class="math inline">\(2\)</span> and <span class="math inline">\(4\)</span> in <code>xtrain</code>.</p>
 <p>Find a <a href="./permutation-tests.html#def-permutation-p-value">permutation p-value</a> for it from <span class="math inline">\(10{,}000\)</span> shuffles of the tumor types.</p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -1823,6 +1823,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

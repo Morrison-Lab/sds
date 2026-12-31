@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 15:52:06 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 16:55:16 (PST)</p>
 </section><section id="empirical-distribution" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Empirical distribution</h2>
 </section><section class="slide level2"><style>
@@ -398,7 +398,7 @@ text-align: center;
 <!-- no-figure: a count of four numbers, with nothing to plot -->
 </div>
 <aside class="notes proof remark"><p><span class="proof-title"><em>Remark</em> (What “empirical” means). </span>“Empirical” means computed from the observed data, not from a model or a population. An empirical quantity is the matching population quantity with the <a href="./exploratory-descriptive.html#def-population-distribution">population distribution</a> replaced by the empirical distribution. For example, the mean of the empirical distribution is the <a href="./exploratory-descriptive.html#def-sample-mean">sample mean</a>, and its CDF is the <a href="#/def-empirical-cdf">empirical CDF</a>. Machine learning uses the same replacement to turn the risk of a prediction model into its <em>empirical risk</em>.</p>
-<p>Because it needs only the data in hand, an empirical quantity can always be computed, and it serves as an estimate of the population quantity it mimics. The bootstrap rests on this replacement: it estimates the variability of a statistic by sampling from the empirical distribution <span class="citation" data-cites="hastie2009elements efron1993introduction"><a href="#/references" role="doc-biblioref" onclick="">[6, Sec. 7.11]</a>, p.&nbsp;250, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
+<p>Because it needs only the data in hand, an empirical quantity can always be computed, and it serves as an estimate of the population quantity it mimics. The bootstrap rests on this replacement: it estimates the variability of a statistic by sampling from the empirical distribution <span class="citation" data-cites="hastie2009elements efron1993introduction"><a href="#/references" role="doc-biblioref" onclick="">[6, <span class="nocase">Sec. 7.11, p.&nbsp;250</span>]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -434,7 +434,7 @@ text-align: center;
 <p>Similarly, <span class="math inline">\(\hat F(0) = 0\)</span>, because no value is at most 0, and <span class="math inline">\(\hat F(7) = 1\)</span>, because every value is at most 7.</p>
 </div>
 <div class="reading">
-<p><span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[9, Sec. 10.2.1]</a>, pp.&nbsp;378–379</span> covers the empirical CDF.</p>
+<p><span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[9, <span class="nocase">Sec. 10.2.1, pp.&nbsp;378–379</span>]</a></span> covers the empirical CDF.</p>
 </div>
 </section><section id="order-statistics" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Order statistics</h2>
@@ -450,9 +450,9 @@ text-align: center;
 <div class="reading">
 <ul>
 <li>
-<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[11, Sec. 6.3]</a>, pp.&nbsp;256–263</span> covers order statistics.</li>
+<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[11, <span class="nocase">Sec. 6.3, pp.&nbsp;256–263</span>]</a></span> covers order statistics.</li>
 <li>
-<span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[12, Sec. 5.4]</a>, pp.&nbsp;226–231</span> covers order statistics.</li>
+<span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[12, <span class="nocase">Sec. 5.4, pp.&nbsp;226–231</span>]</a></span> covers order statistics.</li>
 </ul>
 </div>
 </section><section id="sample-quantiles" class="slide level2" data-number="4"><h2>
@@ -517,7 +517,7 @@ text-align: center;
 <p><span class="proof-title"><em>Remark 1</em> (Quantile conventions). </span>Other sources, and other software defaults, define sample quantiles differently, mostly by interpolating between order statistics. R’s <code><a href="https://rdrr.io/r/stats/quantile.html">quantile()</a></code> offers nine definitions through its <code>type</code> argument, and its default (<code>type = 7</code>) interpolates, so <code>quantile(c(4, 1, 7, 3), 0.5)</code> returns 3.5, not 3. The usual sample median is another interpolated quantile: for an even number of observations, it averages the two middle order statistics. These notes use <a href="#/def-sample-quantile" class="quarto-xref">Definition&nbsp;6</a>, which always returns one of the observed values.</p>
 </div>
 <div class="reading">
-<p><span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[11, Sec. 7.5]</a>, pp.&nbsp;337–343</span> covers distribution-free confidence intervals for percentiles.</p>
+<p><span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[11, <span class="nocase">Sec. 7.5, pp.&nbsp;337–343</span>]</a></span> covers distribution-free confidence intervals for percentiles.</p>
 </div>
 </section><section id="the-empirical-cdf-and-quantile-function-as-generalized-inverses" class="slide level2" data-number="5"><h2>
 <span class="header-section-number">5</span> The empirical CDF and quantile function as generalized inverses</h2>
@@ -567,7 +567,7 @@ Figure&nbsp;1: The empirical CDF and the sample quantile function for the data 4
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="nonparametric-models_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-gallery="fig-ecdf-sample-quantile-example" title="Figure&nbsp;1&nbsp;(a): Empirical CDF, horizontal pieces only. Closed circles mark included endpoints; open circles mark excluded endpoints."><img data-src="nonparametric-models_files/figure-html/unnamed-chunk-2-1.png" data-ref-parent="fig-ecdf-sample-quantile-example" width="480"></a></p>
+<figure><p><a href="nonparametric-models_files/figure-revealjs/unnamed-chunk-2-1.png" class="lightbox" data-gallery="fig-ecdf-sample-quantile-example" title="Figure&nbsp;1&nbsp;(a): Empirical CDF, horizontal pieces only. Closed circles mark included endpoints; open circles mark excluded endpoints."><img data-src="nonparametric-models_files/figure-revealjs/unnamed-chunk-2-1.png" data-ref-parent="fig-ecdf-sample-quantile-example" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -607,7 +607,7 @@ Figure&nbsp;1: The empirical CDF and the sample quantile function for the data 4
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="nonparametric-models_files/figure-html/unnamed-chunk-3-1.png" class="lightbox" data-gallery="fig-ecdf-sample-quantile-example" title="Figure&nbsp;1&nbsp;(b): Sample quantile function, horizontal pieces only. Open circles mark excluded left endpoints; closed circles mark included right endpoints."><img data-src="nonparametric-models_files/figure-html/unnamed-chunk-3-1.png" data-ref-parent="fig-ecdf-sample-quantile-example" width="480"></a></p>
+<figure><p><a href="nonparametric-models_files/figure-revealjs/unnamed-chunk-3-1.png" class="lightbox" data-gallery="fig-ecdf-sample-quantile-example" title="Figure&nbsp;1&nbsp;(b): Sample quantile function, horizontal pieces only. Open circles mark excluded left endpoints; closed circles mark included right endpoints."><img data-src="nonparametric-models_files/figure-revealjs/unnamed-chunk-3-1.png" data-ref-parent="fig-ecdf-sample-quantile-example" width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -625,13 +625,13 @@ Figure&nbsp;1: The empirical CDF and the sample quantile function for the data 4
 <p>These readings look ahead from the empirical CDF to distribution-free tests, which this page does not cover:</p>
 <ul>
 <li>
-<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[11, Sec. 8.5]</a>, pp.&nbsp;392–402</span> covers some distribution-free tests.</li>
+<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[11, <span class="nocase">Sec. 8.5, pp.&nbsp;392–402</span>]</a></span> covers some distribution-free tests.</li>
 <li>
-<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[9, Sec. 11.2.3]</a>, pp.&nbsp;435–442</span> covers the Mann–Whitney test.</li>
+<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[9, <span class="nocase">Sec. 11.2.3, pp.&nbsp;435–442</span>]</a></span> covers the Mann–Whitney test.</li>
 <li>
-<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[9, Sec. 11.3.2]</a>, pp.&nbsp;448–449</span> covers the signed rank test.</li>
+<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[9, <span class="nocase">Sec. 11.3.2, pp.&nbsp;448–449</span>]</a></span> covers the signed rank test.</li>
 <li>
-<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[9, Sec. 12.2.3]</a>, p.&nbsp;488</span> covers the Kruskal–Wallis test.</li>
+<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[9, <span class="nocase">Sec. 12.2.3, p.&nbsp;488</span>]</a></span> covers the Kruskal–Wallis test.</li>
 </ul>
 </div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
@@ -1401,6 +1401,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

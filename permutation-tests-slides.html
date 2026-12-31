@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 15:52:06 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 16:55:16 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -654,11 +654,11 @@ N_\iota(y_\sigma)
 <div class="reading">
 <ul>
 <li>
-<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 8.5]</a>, pp.&nbsp;392–402</span> covers some distribution-free tests.</li>
+<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[7, <span class="nocase">Sec. 8.5, pp.&nbsp;392–402</span>]</a></span> covers some distribution-free tests.</li>
 <li>
-<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[8, Sec. 11.2.3]</a>, pp.&nbsp;435–442</span> covers the Mann–Whitney test.</li>
+<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[8, <span class="nocase">Sec. 11.2.3, pp.&nbsp;435–442</span>]</a></span> covers the Mann–Whitney test.</li>
 <li>
-<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[8, Sec. 11.4.6]</a>, p.&nbsp;456</span> covers randomization.</li>
+<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[8, <span class="nocase">Sec. 11.4.6, p.&nbsp;456</span>]</a></span> covers randomization.</li>
 </ul>
 </div>
 </section><section id="sec-monte-carlo-permutation" class="slide level2" data-number="4"><h2>
@@ -700,7 +700,7 @@ N_\iota(y_\sigma)
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-permutation-distribution-gene3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Permutation distribution of the absolute Welch t statistic for gene 3, from 10,000 random relabelings of tumor classes 2 and 4. The vertical line is the observed statistic.
 </figcaption><div aria-describedby="fig-permutation-distribution-gene3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="permutation-tests_files/figure-html/fig-permutation-distribution-gene3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Permutation distribution of the absolute Welch t statistic for gene 3, from 10,000 random relabelings of tumor classes 2 and 4. The vertical line is the observed statistic."><img data-src="permutation-tests_files/figure-html/fig-permutation-distribution-gene3-1.png" alt="Histogram of 10,000 permuted absolute Welch t statistics for gene 3. The histogram is concentrated between 0 and 2, with a long thin right tail. A vertical line marks the observed statistic, which lies far out in the right tail, where almost none of the permuted statistics fall." width="672"></a>
+<a href="permutation-tests_files/figure-revealjs/fig-permutation-distribution-gene3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Permutation distribution of the absolute Welch t statistic for gene 3, from 10,000 random relabelings of tumor classes 2 and 4. The vertical line is the observed statistic."><img data-src="permutation-tests_files/figure-revealjs/fig-permutation-distribution-gene3-1.png" alt="Histogram of 10,000 permuted absolute Welch t statistics for gene 3. The histogram is concentrated between 0 and 2, with a long thin right tail. A vertical line marks the observed statistic, which lies far out in the right tail, where almost none of the permuted statistics fall." width="672"></a>
 </div>
 </figure>
 </div>
@@ -746,7 +746,7 @@ Figure&nbsp;1: Permutation distribution of the absolute Welch t statistic for ge
 <p><span class="proof-title"><em>Remark 3</em> (Why add 1). </span>Without the 1, a data set whose statistic exceeds all <span class="math inline">\(B\)</span> permuted statistics would get a p-value of 0, which claims that the observed result is impossible under <span class="math inline">\(H_0\)</span>. Under <span class="math inline">\(H_0\)</span>, with no ties, that happens with probability <span class="math inline">\(1 / (B + 1)\)</span>, because the observed statistic is equally likely to be any one of the <span class="math inline">\(B + 1\)</span> values it is compared with. A p-value that equals 0 with positive probability is not valid. With the 1, the smallest value of <span class="math inline">\(\hat p_{\text{perm}}\)</span> is <span class="math inline">\(1 / (B + 1)\)</span>.</p>
 </div>
 <div class="reading">
-<p><span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[7, Sec. 7.7]</a>, pp.&nbsp;353–360</span> covers resampling methods.</p>
+<p><span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[7, <span class="nocase">Sec. 7.7, pp.&nbsp;353–360</span>]</a></span> covers resampling methods.</p>
 </div>
 </section><section id="sec-permutation-multiple-testing" class="slide level2" data-number="5"><h2>
 <span class="header-section-number">5</span> Permutation tests and multiple testing</h2>
@@ -1560,6 +1560,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

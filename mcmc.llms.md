@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 This page explains why most posterior distributions must be simulated, introduces Monte Carlo integration and Markov chains, describes the Metropolis–Hastings and Gibbs samplers, shows how to check a sampler’s output, and presents a criterion for comparing models [\[1, Ch. 13\]](#ref-dobson4e). It builds on the priors and posteriors defined on the [Bayesian Inference](bayesian-inference.llms.md) page. For a video introduction, see Richard McElreath’s lecture [*MCMC and Item Response Models*](https://www.youtube.com/watch?v=N_LRQUrdHag) (Statistical Rethinking 2026, Lecture A08).
 
 # 1 Foundations of MCMC
 
-When the posterior has a known closed form, as in [the Beta-Bernoulli example](bayesian-inference.llms.md#exm-beta-bernoulli), we can compute its summaries exactly or sample from it directly. In most real-world models, however, the [marginal likelihood](bayesian-inference.llms.md#def-marginal-likelihood) $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ that normalizes the posterior cannot be computed, so neither can the posterior’s summaries. Markov chain Monte Carlo methods get around this problem: instead of independent draws from the posterior, they generate a correlated sequence of draws whose distribution converges to the posterior [\[1, Ch. 13\]](#ref-dobson4e), p. 287.
+When the posterior has a known closed form, as in [the Beta-Bernoulli example](bayesian-inference.llms.md#exm-beta-bernoulli), we can compute its summaries exactly or sample from it directly. In most real-world models, however, the [marginal likelihood](bayesian-inference.llms.md#def-marginal-likelihood) $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ that normalizes the posterior cannot be computed, so neither can the posterior’s summaries. Markov chain Monte Carlo methods get around this problem: instead of independent draws from the posterior, they generate a correlated sequence of draws whose distribution converges to the posterior [\[1, Ch. 13, p. 287\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -28,7 +28,7 @@ With a parameter vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptst
 
 $$\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \int_{\Theta} \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\, \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\, d\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}},$$
 
-an integral over every dimension of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$ that typically has no closed form. Computing it numerically becomes infeasible as the dimension of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$ grows [\[1, Ch. 13\]](#ref-dobson4e), p. 287. MCMC sidesteps the problem: MCMC samplers use the posterior only through ratios $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^* \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) / \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$, in which the normalizing constant cancels.
+an integral over every dimension of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$ that typically has no closed form. Computing it numerically becomes infeasible as the dimension of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$ grows [\[1, Ch. 13, p. 287\]](#ref-dobson4e). MCMC sidesteps the problem: MCMC samplers use the posterior only through ratios $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^* \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) / \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$, in which the normalizing constant cancels.
 
 ## 1.2 Monte Carlo integration
 
@@ -40,7 +40,7 @@ an integral over every dimension of $\mathord{\smash[b]{\underset{\raise.3ex\hbo
 >
 > Source: Wikipedia contributors [\[3\]](#ref-wikipedia_monte_carlo_method).
 
-By the law of large numbers, a Monte Carlo estimate converges to the posterior expectation it estimates as the number of draws $M$ grows [\[1, Ch. 13\]](#ref-dobson4e), p. 288. The posterior mean ($g(\theta) = \theta$) and posterior probabilities ($g(\theta) = \text{1}_{\theta\le c}$, an indicator) are posterior expectations, so they are estimated by averages of the draws; posterior quantiles, and so credible-interval endpoints, are estimated by the corresponding quantiles of the draws.
+By the law of large numbers, a Monte Carlo estimate converges to the posterior expectation it estimates as the number of draws $M$ grows [\[1, Ch. 13, p. 288\]](#ref-dobson4e). The posterior mean ($g(\theta) = \theta$) and posterior probabilities ($g(\theta) = \text{1}_{\theta\le c}$, an indicator) are posterior expectations, so they are estimated by averages of the draws; posterior quantiles, and so credible-interval endpoints, are estimated by the corresponding quantiles of the draws.
 
 > **NOTE:**
 >
@@ -130,7 +130,7 @@ By the law of large numbers, a Monte Carlo estimate converges to the posterior e
 
 > **NOTE:**
 >
-> *Solution 1*. Suppose $\theta^{(t)} \sim {\operatorname{N}\mathopen{}\left(0, v\right)\mathclose{}}$. By [Example 4](#exm-ar1-chain), $\varepsilon^{(t+1)}$ is independent of $\theta^{(t)}$, so $\theta^{(t+1)} = \rho\, \theta^{(t)} + \varepsilon^{(t+1)}$, a linear combination of independent Gaussian random variables, is Gaussian [\[6\]](#ref-CaseBerg01), Corollary 4.6.10. By [linearity of expectation](https://morrison-lab.github.io/pds/expectation.html#thm-linearity-expectation), its mean is
+> *Solution 1*. Suppose $\theta^{(t)} \sim {\operatorname{N}\mathopen{}\left(0, v\right)\mathclose{}}$. By [Example 4](#exm-ar1-chain), $\varepsilon^{(t+1)}$ is independent of $\theta^{(t)}$, so $\theta^{(t+1)} = \rho\, \theta^{(t)} + \varepsilon^{(t+1)}$, a linear combination of independent Gaussian random variables, is Gaussian [\[6, Corollary 4.6.10\]](#ref-CaseBerg01). By [linearity of expectation](https://morrison-lab.github.io/pds/expectation.html#thm-linearity-expectation), its mean is
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\theta^{(t+1)}\right]\mathclose{}}
@@ -217,7 +217,7 @@ By the law of large numbers, a Monte Carlo estimate converges to the posterior e
 >
 > > **NOTE:**
 > >
-> > That a linear combination of independent normal random variables is normal is Casella and Berger [\[6\]](#ref-CaseBerg01), Corollary 4.6.10.
+> > That a linear combination of independent normal random variables is normal is Casella and Berger [\[6, Corollary 4.6.10\]](#ref-CaseBerg01).
 
 > **NOTE:**
 >
@@ -230,7 +230,7 @@ By the law of large numbers, a Monte Carlo estimate converges to the posterior e
 >
 > *Proof*. This result is the solution to [Exercise 1](#exr-ar1-stationary).
 
-Under conditions on its transition probabilities (irreducibility, aperiodicity and positive recurrence; for a continuous parameter, Harris positive recurrence), a Markov chain has a unique stationary distribution and the distribution of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(t)}$ converges to it [\[7, Sec. 11.2\]](#ref-gelman2013bda), p. 279, [\[8, Sec. 6.6.1\]](#ref-robert2004mcsm), Theorem 6.51, p. 234. Sample means along the chain also converge to expectations under that distribution, even though successive values are correlated [\[8, Sec. 6.7.1\]](#ref-robert2004mcsm), Theorem 6.63, p. 241, [\[8, Sec. 7.2\]](#ref-robert2004mcsm), p. 269. MCMC algorithms construct a Markov chain whose stationary distribution is the posterior $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ [\[7, Ch. 11\]](#ref-gelman2013bda), p. 275, so that [Monte Carlo estimates](#def-monte-carlo-estimate) can be computed from the chain’s values in place of independent draws.
+Under conditions on its transition probabilities (irreducibility, aperiodicity and positive recurrence; for a continuous parameter, Harris positive recurrence), a Markov chain has a unique stationary distribution and the distribution of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(t)}$ converges to it [\[7, Sec. 11.2, p. 279\]](#ref-gelman2013bda), [\[8, Sec. 6.6.1, Theorem 6.51, p. 234\]](#ref-robert2004mcsm). Sample means along the chain also converge to expectations under that distribution, even though successive values are correlated [\[8, Sec. 6.7.1, Theorem 6.63, p. 241\]](#ref-robert2004mcsm), [\[8, Sec. 7.2, p. 269\]](#ref-robert2004mcsm). MCMC algorithms construct a Markov chain whose stationary distribution is the posterior $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ [\[7, Ch. 11, p. 275\]](#ref-gelman2013bda), so that [Monte Carlo estimates](#def-monte-carlo-estimate) can be computed from the chain’s values in place of independent draws.
 
 # 2 MCMC samplers
 
@@ -275,7 +275,7 @@ Under conditions on its transition probabilities (irreducibility, aperiodicity a
 
 > **NOTE:**
 >
-> **Definition 8 (Metropolis–Hastings algorithm)** Given a target posterior $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$, a [proposal distribution](#def-proposal-distribution) $q(\cdot \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$, and a starting value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(1)}$, the **Metropolis–Hastings algorithm** produces $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(t+1)}$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(t)}$ as follows [\[1, Ch. 13\]](#ref-dobson4e), p. 291:
+> **Definition 8 (Metropolis–Hastings algorithm)** Given a target posterior $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$, a [proposal distribution](#def-proposal-distribution) $q(\cdot \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$, and a starting value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(1)}$, the **Metropolis–Hastings algorithm** produces $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(t+1)}$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(t)}$ as follows [\[1, Ch. 13, p. 291\]](#ref-dobson4e):
 >
 > 1.  Draw a candidate $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^* \sim q(\cdot \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(t)})$.
 > 2.  Compute the [acceptance ratio](#def-acceptance-ratio) $\alpha$.
@@ -283,7 +283,7 @@ Under conditions on its transition probabilities (irreducibility, aperiodicity a
 >
 > Source: Wikipedia contributors [\[9\]](#ref-wikipedia_metropolis_hastings_algorithm).
 
-The first factor of $\alpha$ is the ratio $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^* \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) / \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(t)} \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ with the normalizing constant $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ canceled ([the posterior equation](bayesian-inference.llms.md#eq-bayes-posterior)), so the algorithm needs only the unnormalized posterior. When the proposal is [symmetric](#def-symmetric-proposal), as for a random walk $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^* = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(t)} + \varepsilon$ with $\varepsilon$ drawn from a distribution symmetric about 0, the second factor equals 1. Provided the proposal can reach every region where the posterior is positive, the resulting chain is a [Markov chain](#def-markov-chain) whose stationary distribution is the posterior [\[7, Sec. 11.2\]](#ref-gelman2013bda), pp. 279-280, [\[8, Sec. 7.3.1\]](#ref-robert2004mcsm), Theorem 7.2, p. 272.
+The first factor of $\alpha$ is the ratio $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^* \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) / \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(t)} \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ with the normalizing constant $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ canceled ([the posterior equation](bayesian-inference.llms.md#eq-bayes-posterior)), so the algorithm needs only the unnormalized posterior. When the proposal is [symmetric](#def-symmetric-proposal), as for a random walk $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^* = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(t)} + \varepsilon$ with $\varepsilon$ drawn from a distribution symmetric about 0, the second factor equals 1. Provided the proposal can reach every region where the posterior is positive, the resulting chain is a [Markov chain](#def-markov-chain) whose stationary distribution is the posterior [\[7, Sec. 11.2, pp. 279–280\]](#ref-gelman2013bda), [\[8, Sec. 7.3.1, Theorem 7.2, p. 272\]](#ref-robert2004mcsm).
 
 > **NOTE:**
 >
@@ -333,7 +333,7 @@ The first factor of $\alpha$ is the ratio $\mathbb{p}(\mathord{\smash[b]{\unders
 
 > **NOTE:**
 >
-> **Definition 10 (Burn-in)** The **burn-in** period is the initial segment of an MCMC chain that is discarded before posterior summaries are computed [\[1, Ch. 13\]](#ref-dobson4e), p. 301. For a chain $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(1)}, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(T)}$ and a burn-in of $B$ draws, the summaries use only the remaining draws $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(B+1)}, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(T)}$.
+> **Definition 10 (Burn-in)** The **burn-in** period is the initial segment of an MCMC chain that is discarded before posterior summaries are computed [\[1, Ch. 13, p. 301\]](#ref-dobson4e). For a chain $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(1)}, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(T)}$ and a burn-in of $B$ draws, the summaries use only the remaining draws $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(B+1)}, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(T)}$.
 
 A chain started far from where the posterior puts its probability takes some iterations to get there, and until it does, its values are not draws from the posterior. Burn-in removes those iterations. Its length is chosen by inspecting [trace plots](#def-trace-plot) of chains started from different values: the burn-in should end after the chains have stopped drifting and are moving around the same region.
 
@@ -378,15 +378,15 @@ A chain started far from where the posterior puts its probability takes some ite
 
 > **NOTE:**
 >
-> **Definition 12 (Gibbs sampler)** The **Gibbs sampler** produces $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(t+1)}$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(t)}$ by updating one component at a time: for $k = 1, \ldots, K$ in turn, it draws $\theta_k^{(t+1)}$ from the [full conditional distribution](#def-full-conditional) of $\theta_k$, with each other component set to its most recent value [\[1, Ch. 13\]](#ref-dobson4e), p. 293.
+> **Definition 12 (Gibbs sampler)** The **Gibbs sampler** produces $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(t+1)}$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{(t)}$ by updating one component at a time: for $k = 1, \ldots, K$ in turn, it draws $\theta_k^{(t+1)}$ from the [full conditional distribution](#def-full-conditional) of $\theta_k$, with each other component set to its most recent value [\[1, Ch. 13, p. 293\]](#ref-dobson4e).
 >
 > Source: Wikipedia contributors [\[10\]](#ref-wikipedia_gibbs_sampling).
 
-The Gibbs sampler is a special case of the [Metropolis–Hastings algorithm](#def-mh), one component at a time, whose proposal is the full conditional itself; with that proposal the acceptance ratio is always 1, so every draw is accepted [\[1, Ch. 13\]](#ref-dobson4e), p. 293. It needs a way to draw from each full conditional. JAGS (“Just Another Gibbs Sampler”) builds a Gibbs sampler from a model’s description, choosing a sampling method for each full conditional [\[1, Ch. 13\]](#ref-dobson4e).
+The Gibbs sampler is a special case of the [Metropolis–Hastings algorithm](#def-mh), one component at a time, whose proposal is the full conditional itself; with that proposal the acceptance ratio is always 1, so every draw is accepted [\[1, Ch. 13, p. 293\]](#ref-dobson4e). It needs a way to draw from each full conditional. JAGS (“Just Another Gibbs Sampler”) builds a Gibbs sampler from a model’s description, choosing a sampling method for each full conditional [\[1, Ch. 13\]](#ref-dobson4e).
 
 > **NOTE:**
 >
-> **Example 9 (Gibbs sampling from a correlated Gaussian target)** Let the target be the bivariate Gaussian distribution of $(\theta_1, \theta_2)$ with means 0, variances 1 and correlation $\rho$, whose density is proportional to ${\operatorname{exp}\mathopen{}\left\{-\frac{\theta_1^2 - 2\rho\theta_1\theta_2 + \theta_2^2}{2(1-\rho^2)}\right\}\mathclose{}}$ [\[6\]](#ref-CaseBerg01), Definition 4.5.10. As a function of $\theta_1$,
+> **Example 9 (Gibbs sampling from a correlated Gaussian target)** Let the target be the bivariate Gaussian distribution of $(\theta_1, \theta_2)$ with means 0, variances 1 and correlation $\rho$, whose density is proportional to ${\operatorname{exp}\mathopen{}\left\{-\frac{\theta_1^2 - 2\rho\theta_1\theta_2 + \theta_2^2}{2(1-\rho^2)}\right\}\mathclose{}}$ [\[6, Definition 4.5.10\]](#ref-CaseBerg01). As a function of $\theta_1$,
 >
 > $$\begin{aligned}
 > \mathbb{p}(\theta_1 \mid \theta_2)
@@ -430,7 +430,7 @@ The Gibbs sampler is a special case of the [Metropolis–Hastings algorithm](#de
 
 # 3 Checking and improving MCMC
 
-Because MCMC draws are correlated, and a chain may take many iterations to reach its stationary distribution, we must check whether the chains have converged before using them for inference [\[1, Ch. 13\]](#ref-dobson4e), p. 302. [Trace plots](#def-trace-plot) give a visual check; the potential scale reduction factor gives a numerical one, by comparing several chains started from different values.
+Because MCMC draws are correlated, and a chain may take many iterations to reach its stationary distribution, we must check whether the chains have converged before using them for inference [\[1, Ch. 13, p. 302\]](#ref-dobson4e). [Trace plots](#def-trace-plot) give a visual check; the potential scale reduction factor gives a numerical one, by comparing several chains started from different values.
 
 > **NOTE:**
 >
@@ -449,7 +449,7 @@ Because MCMC draws are correlated, and a chain may take many iterations to reach
 >
 > $$\hat{R}\stackrel{\text{def}}{=}\sqrt{\hat V / W}.$$
 
-If the chains have all converged to the posterior, $\hat V$ estimates the posterior variance and $W$ approaches it as $n$ grows, so $\hat{R}$ is close to 1. If the chains are still exploring different regions, the chain means differ, $B$ is large, and $\hat{R}$ exceeds 1 [\[7, Sec. 11.4\]](#ref-gelman2013bda), pp. 283-285. [Definition 13](#def-psrf) follows Gelman et al. [\[7, Sec. 11.4\]](#ref-gelman2013bda), pp. 284-285, except that they first split each chain in half and compute $\hat{R}$ over the half-chains, so that $\hat{R}$ also checks each chain for stationarity [\[7, Sec. 11.4\]](#ref-gelman2013bda), p. 285, footnote 2. The statistic $\hat{R}$ is also called the **Gelman–Rubin statistic**; it formally assesses whether several chains have converged [\[1, Ch. 13\]](#ref-dobson4e), p. 306. Software reports $\hat{R}$ as `psrf` or `Rhat`; [`coda::gelman.diag()`](https://rdrr.io/pkg/coda/man/gelman.diag.html) also applies a small-sample correction, so its value differs slightly from [Definition 13](#def-psrf)’s. A value of $\hat{R}$ near 1 does not prove convergence: chains that are all stuck in the same wrong region also agree.
+If the chains have all converged to the posterior, $\hat V$ estimates the posterior variance and $W$ approaches it as $n$ grows, so $\hat{R}$ is close to 1. If the chains are still exploring different regions, the chain means differ, $B$ is large, and $\hat{R}$ exceeds 1 [\[7, Sec. 11.4, pp. 283–285\]](#ref-gelman2013bda). [Definition 13](#def-psrf) follows Gelman et al. [\[7, Sec. 11.4, pp. 284–285\]](#ref-gelman2013bda), except that they first split each chain in half and compute $\hat{R}$ over the half-chains, so that $\hat{R}$ also checks each chain for stationarity [\[7, Sec. 11.4, p. 285, footnote 2\]](#ref-gelman2013bda). The statistic $\hat{R}$ is also called the **Gelman–Rubin statistic**; it formally assesses whether several chains have converged [\[1, Ch. 13, p. 306\]](#ref-dobson4e). Software reports $\hat{R}$ as `psrf` or `Rhat`; [`coda::gelman.diag()`](https://rdrr.io/pkg/coda/man/gelman.diag.html) also applies a small-sample correction, so its value differs slightly from [Definition 13](#def-psrf)’s. A value of $\hat{R}$ near 1 does not prove convergence: chains that are all stuck in the same wrong region also agree.
 
 > **NOTE:**
 >
@@ -479,11 +479,11 @@ If the chains have all converged to the posterior, $\hat V$ estimates the poster
 
 ## 3.1 Comparing MCMC estimates to maximum likelihood
 
-When the prior is weak and the sample is moderate or large, the posterior mean from a well-mixed chain and the [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) typically agree closely, and the posterior standard deviation is close to the frequentist [standard error](estimation.llms.md#def-SE) [\[1, Ch. 13\]](#ref-dobson4e), p. 302. As $n$ grows the likelihood dominates the prior, so the posterior concentrates near the maximum likelihood estimate. Comparing the two is therefore a useful check on an MCMC analysis.
+When the prior is weak and the sample is moderate or large, the posterior mean from a well-mixed chain and the [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) typically agree closely, and the posterior standard deviation is close to the frequentist [standard error](estimation.llms.md#def-SE) [\[1, Ch. 13, p. 302\]](#ref-dobson4e). As $n$ grows the likelihood dominates the prior, so the posterior concentrates near the maximum likelihood estimate. Comparing the two is therefore a useful check on an MCMC analysis.
 
 > **NOTE:**
 >
-> **Example 11 (Posterior mean and maximum likelihood estimate for a Bernoulli model)** With $r = 55$ successes in $n = 91$ trials, the maximum likelihood estimate is $\hat{\pi}= r / n$, with estimated standard error $\sqrt{\hat{\pi}(1 - \hat{\pi})/n}$. Under the uniform prior, the posterior is $\operatorname{Beta}(r + 1, n - r + 1)$ ([the Beta-Bernoulli example](bayesian-inference.llms.md#exm-beta-bernoulli)), whose mean is $(r + 1)/(n + 2)$ and whose standard deviation is $\sqrt{ab / \mathopen{}\left((a + b)^2 (a + b + 1)\right)\mathclose{}}$ with $a = r + 1$ and $b = n - r + 1$ [\[6, Sec. 3.3\]](#ref-CaseBerg01), p. 107:
+> **Example 11 (Posterior mean and maximum likelihood estimate for a Bernoulli model)** With $r = 55$ successes in $n = 91$ trials, the maximum likelihood estimate is $\hat{\pi}= r / n$, with estimated standard error $\sqrt{\hat{\pi}(1 - \hat{\pi})/n}$. Under the uniform prior, the posterior is $\operatorname{Beta}(r + 1, n - r + 1)$ ([the Beta-Bernoulli example](bayesian-inference.llms.md#exm-beta-bernoulli)), whose mean is $(r + 1)/(n + 2)$ and whose standard deviation is $\sqrt{ab / \mathopen{}\left((a + b)^2 (a + b + 1)\right)\mathclose{}}$ with $a = r + 1$ and $b = n - r + 1$ [\[6, Sec. 3.3, p. 107\]](#ref-CaseBerg01):
 >
 > ``` downlit
 > r <- 55
@@ -510,13 +510,13 @@ A persistent discrepancy between the two is a signal worth investigating: it may
 
 ## 3.2 The importance of parameterization
 
-How a model is written affects how well its sampler mixes [\[1, Ch. 13\]](#ref-dobson4e), p. 299. Two algebraically equivalent parameterizations of the same model can produce chains with very different autocorrelation. Strong posterior correlation between parameters slows a sampler that updates one component at a time, because each update can move only a short way along a narrow, tilted ridge, as [Example 9](#exm-gibbs-bivariate-normal) shows with $\rho= 0.99$.
+How a model is written affects how well its sampler mixes [\[1, Ch. 13, p. 299\]](#ref-dobson4e). Two algebraically equivalent parameterizations of the same model can produce chains with very different autocorrelation. Strong posterior correlation between parameters slows a sampler that updates one component at a time, because each update can move only a short way along a narrow, tilted ridge, as [Example 9](#exm-gibbs-bivariate-normal) shows with $\rho= 0.99$.
 
 Common remedies include *centering* predictors (subtracting their means), so that the intercept and slopes are less correlated, and *reparameterizing* variance components on a scale on which the posterior is more nearly symmetric. These changes leave the model, and so the scientific conclusions, unchanged; they alter only the geometry the sampler must explore.
 
 # 4 Deviance information criterion
 
-To compare models fit to the same data by Bayesian inference, we need a measure that balances goodness of fit against complexity, as [Akaike’s information criterion](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#def-aic) does for models fit by maximum likelihood. The standard criterion computed from MCMC output is the deviance information criterion [\[1, Ch. 13\]](#ref-dobson4e), p. 306.
+To compare models fit to the same data by Bayesian inference, we need a measure that balances goodness of fit against complexity, as [Akaike’s information criterion](https://morrison-lab.github.io/rme/chapters/Linear-models-overview.html#def-aic) does for models fit by maximum likelihood. The standard criterion computed from MCMC output is the deviance information criterion [\[1, Ch. 13, p. 306\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -564,7 +564,7 @@ $$\begin{aligned}
 && \text{(definition of $p_D$)}.
 \end{aligned}$$
 
-The term ${\operatorname{dev}_{\mathrm{DIC}}\mathopen{}\left(\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}$ rewards fit, while $p_D$ penalizes complexity: it measures how much the deviance is reduced, on average, by letting the parameters adapt to the data. As with Akaike’s criterion, lower DIC is better, and only differences in DIC between models fit to the same data are meaningful [\[1, Ch. 13\]](#ref-dobson4e), p. 306. Both $\overline{\operatorname{dev}_{\mathrm{DIC}}}$ and $\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}$ are [Monte Carlo estimates](#def-monte-carlo-estimate) from the posterior draws, so DIC is a by-product of an MCMC run.
+The term ${\operatorname{dev}_{\mathrm{DIC}}\mathopen{}\left(\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}$ rewards fit, while $p_D$ penalizes complexity: it measures how much the deviance is reduced, on average, by letting the parameters adapt to the data. As with Akaike’s criterion, lower DIC is better, and only differences in DIC between models fit to the same data are meaningful [\[1, Ch. 13, p. 306\]](#ref-dobson4e). Both $\overline{\operatorname{dev}_{\mathrm{DIC}}}$ and $\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}$ are [Monte Carlo estimates](#def-monte-carlo-estimate) from the posterior draws, so DIC is a by-product of an MCMC run.
 
 > **NOTE:**
 >
@@ -593,7 +593,7 @@ The term ${\operatorname{dev}_{\mathrm{DIC}}\mathopen{}\left(\bar{\mathord{\smas
 
 > **NOTE:**
 >
-> *Remark 2* (Cautions about DIC). DIC should be used with care: it can behave poorly for models with weakly identified parameters or markedly non-Gaussian posteriors [\[1, Ch. 13\]](#ref-dobson4e), p. 306.
+> *Remark 2* (Cautions about DIC). DIC should be used with care: it can behave poorly for models with weakly identified parameters or markedly non-Gaussian posteriors [\[1, Ch. 13, p. 306\]](#ref-dobson4e).
 
 # 5 Further reading
 

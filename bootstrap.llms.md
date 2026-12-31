@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 This page reviews the bootstrap, a resampling method for standard errors and confidence intervals that does not need a formula for the [sampling distribution](estimation.llms.md#def-sampling-distribution) of a statistic. Its HERS example bootstraps the slope of a [simple linear regression](correlation-regression.llms.md#sec-simple-linear-regression). This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Section 3.6.
 
@@ -116,10 +116,10 @@ The bootstrap [\[2\]](#ref-efron1979bootstrap), [\[3\]](#ref-efron1993introducti
 
 > **NOTE:**
 >
-> - Hogg et al. [\[7, Sec. 7.7\]](#ref-hoggtanis2015), pp. 353–360 covers resampling methods.
-> - Casella and Berger [\[8, Sec. 10.1.4\]](#ref-CaseBerg01), pp. 478–480 covers bootstrap standard errors.
-> - Rice [\[9, Sec. 10.4.6\]](#ref-rice2007mathematical), pp. 399–400 covers variability of location estimates by the bootstrap.
-> - Rice [\[9, Sec. 14.6\]](#ref-rice2007mathematical), pp. 585–586 covers conditional inference, unconditional inference and the bootstrap.
+> - Hogg et al. [\[7, Sec. 7.7, pp. 353–360\]](#ref-hoggtanis2015) covers resampling methods.
+> - Casella and Berger [\[8, Sec. 10.1.4, pp. 478–480\]](#ref-CaseBerg01) covers bootstrap standard errors.
+> - Rice [\[9, Sec. 10.4.6, pp. 399–400\]](#ref-rice2007mathematical) covers variability of location estimates by the bootstrap.
+> - Rice [\[9, Sec. 14.6, pp. 585–586\]](#ref-rice2007mathematical) covers conditional inference, unconditional inference and the bootstrap.
 
 ## 2.3 Bootstrap confidence interval methods
 

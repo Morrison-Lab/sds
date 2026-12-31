@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 This page introduces the Bayesian approach to statistical inference: it contrasts the frequentist and Bayesian paradigms, states Bayes’ theorem as a rule for updating beliefs about parameters, discusses how to choose a prior, and outlines hierarchical models [\[1, Ch. 12\]](#ref-dobson4e). For a video introduction, see Richard McElreath’s lecture [*Introduction to Bayesian Workflow*](https://www.youtube.com/watch?v=ztbYkBPDOgU) (Statistical Rethinking 2026, Lecture A01).
 
@@ -30,7 +30,7 @@ The [estimation](estimation.llms.md) and [inference](inference.llms.md) pages ta
 
 > **NOTE:**
 >
-> **Definition 2 (Bayesian paradigm)** In the **Bayesian** paradigm of statistical inference, an unknown parameter $\theta$ is a random variable with its own probability distribution, and probability measures degree of belief [\[1, Ch. 12\]](#ref-dobson4e), p. 272.
+> **Definition 2 (Bayesian paradigm)** In the **Bayesian** paradigm of statistical inference, an unknown parameter $\theta$ is a random variable with its own probability distribution, and probability measures degree of belief [\[1, Ch. 12, p. 272\]](#ref-dobson4e).
 >
 > Source: Wikipedia contributors [\[3\]](#ref-wikipedia_bayesian_statistics).
 
@@ -67,7 +67,7 @@ The [estimation](estimation.llms.md) and [inference](inference.llms.md) pages ta
 >
 > **Definition 4 (Parameter space)** The **parameter space** $\Theta$ of a model is the set of values that its parameter $\theta$ can take.
 
-Because the Bayesian treats $\theta$ as random, the prior and posterior are distributions over the parameter space [\[1, Ch. 12\]](#ref-dobson4e), p. 273, and the prior has to respect it.
+Because the Bayesian treats $\theta$ as random, the prior and posterior are distributions over the parameter space [\[1, Ch. 12, p. 273\]](#ref-dobson4e), and the prior has to respect it.
 
 > **NOTE:**
 >
@@ -221,7 +221,7 @@ Because the Bayesian treats $\theta$ as random, the prior and posterior are dist
 >
 > *Proof*. In [Equation 1](#eq-bayes-posterior), the denominator $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ does not depend on $\theta$.
 
-[Theorem 1](#thm-bayes-posterior) is [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes) for events, restated for densities [\[7\]](#ref-wikipedia_bayes_theorem). Here $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid \theta)$, viewed as a function of $\theta$, is the [likelihood](intro-MLEs.llms.md#def-lik) $\mathcal{L}(\theta)$. [Corollary 1](#cor-bayes-proportional) is the workhorse of applied Bayesian analysis: it identifies the posterior from the shape of likelihood times prior, without computing the integral $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$, and it is what makes the simulation methods of Markov chain Monte Carlo possible [\[1, Ch. 12\]](#ref-dobson4e), p. 272.
+[Theorem 1](#thm-bayes-posterior) is [Bayes’ theorem](https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes) for events, restated for densities [\[7\]](#ref-wikipedia_bayes_theorem). Here $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid \theta)$, viewed as a function of $\theta$, is the [likelihood](intro-MLEs.llms.md#def-lik) $\mathcal{L}(\theta)$. [Corollary 1](#cor-bayes-proportional) is the workhorse of applied Bayesian analysis: it identifies the posterior from the shape of likelihood times prior, without computing the integral $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$, and it is what makes the simulation methods of Markov chain Monte Carlo possible [\[1, Ch. 12, p. 272\]](#ref-dobson4e).
 
 ## 2.1 A Gaussian mean with a Gaussian prior
 
@@ -423,7 +423,7 @@ Because the Bayesian treats $\theta$ as random, the prior and posterior are dist
 
 ## 2.3 Two readings of an interval estimate
 
-The two paradigms differ most visibly in how they interpret an interval estimate [\[1, Ch. 12\]](#ref-dobson4e), p. 272. A frequentist 95% [confidence interval](inference.llms.md#def-confidence-interval) is a random interval whose coverage probability, over repeated samples with $\theta$ held fixed, is 0.95. Any one realized interval either contains $\theta$ or does not; the 0.95 describes the procedure, not that interval. A Bayesian interval estimate instead makes a probability statement about $\theta$ itself, given the data actually observed.
+The two paradigms differ most visibly in how they interpret an interval estimate [\[1, Ch. 12, p. 272\]](#ref-dobson4e). A frequentist 95% [confidence interval](inference.llms.md#def-confidence-interval) is a random interval whose coverage probability, over repeated samples with $\theta$ held fixed, is 0.95. Any one realized interval either contains $\theta$ or does not; the 0.95 describes the procedure, not that interval. A Bayesian interval estimate instead makes a probability statement about $\theta$ itself, given the data actually observed.
 
 > **NOTE:**
 >
@@ -620,7 +620,7 @@ In a credible interval, the data are fixed at their observed values and $\theta$
 
 > **NOTE:**
 >
-> Casella and Berger [\[10, Sec. 9.2.4\]](#ref-CaseBerg01), pp. 435–439 covers Bayesian intervals.
+> Casella and Berger [\[10, Sec. 9.2.4, pp. 435–439\]](#ref-CaseBerg01) covers Bayesian intervals.
 
 ## 2.4 Prior support
 
@@ -638,13 +638,13 @@ In a credible interval, the data are fixed at their observed values and $\theta$
 
 > **NOTE:**
 >
-> - Hogg et al. [\[11, Sec. 6.8\]](#ref-hoggtanis2015), pp. 298–305 covers Bayesian estimation.
-> - Casella and Berger [\[10, Sec. 7.2.3\]](#ref-CaseBerg01), pp. 324–325 covers Bayes estimators.
-> - Rice [\[12, Sec. 8.6\]](#ref-rice2007mathematical), pp. 285–297 covers the Bayesian approach to parameter estimation.
+> - Hogg et al. [\[11, Sec. 6.8, pp. 298–305\]](#ref-hoggtanis2015) covers Bayesian estimation.
+> - Casella and Berger [\[10, Sec. 7.2.3, pp. 324–325\]](#ref-CaseBerg01) covers Bayes estimators.
+> - Rice [\[12, Sec. 8.6, pp. 285–297\]](#ref-rice2007mathematical) covers the Bayesian approach to parameter estimation.
 
 # 3 Priors
 
-The [prior](#def-prior) encodes what is known about $\theta$ before the current data are seen. Choosing it is the step that most distinguishes Bayesian practice from frequentist practice, and it is where most of the controversy and most of the craft lie [\[1, Ch. 12\]](#ref-dobson4e), p. 276.
+The [prior](#def-prior) encodes what is known about $\theta$ before the current data are seen. Choosing it is the step that most distinguishes Bayesian practice from frequentist practice, and it is where most of the controversy and most of the craft lie [\[1, Ch. 12, p. 276\]](#ref-dobson4e).
 
 ## 3.1 Conjugate priors
 
@@ -702,7 +702,7 @@ A conjugate prior gives the posterior in closed form: updating the prior only ch
 > #> 0.602 0.501 0.699
 > ```
 >
-> The mean uses the $\operatorname{Beta}(a, b)$ mean $a / (a + b)$ [\[10, Sec. 3.3\]](#ref-CaseBerg01), p. 107. By [Definition 8](#def-credible-interval), the interval is read as a probability statement about $\pi$ itself: given these 91 trials, the posterior probability that $\pi$ lies between 0.501 and 0.699 is 0.95 (approximately, since those endpoints are rounded to three decimals). A 95% confidence interval computed from the same data supports no such statement, as [Section 2.3](#sec-bayes-interval-interp) explains: its 0.95 describes the procedure over repeated samples, and the realized interval either contains $\pi$ or does not.
+> The mean uses the $\operatorname{Beta}(a, b)$ mean $a / (a + b)$ [\[10, Sec. 3.3, p. 107\]](#ref-CaseBerg01). By [Definition 8](#def-credible-interval), the interval is read as a probability statement about $\pi$ itself: given these 91 trials, the posterior probability that $\pi$ lies between 0.501 and 0.699 is 0.95 (approximately, since those endpoints are rounded to three decimals). A 95% confidence interval computed from the same data supports no such statement, as [Section 2.3](#sec-bayes-interval-interp) explains: its 0.95 describes the procedure over repeated samples, and the realized interval either contains $\pi$ or does not.
 
 > **NOTE:**
 >
@@ -888,7 +888,7 @@ A conjugate prior gives the posterior in closed form: updating the prior only ch
 
 ## 3.2 Informative, weakly informative, and flat priors
 
-Priors range along a spectrum of how strongly they constrain $\theta$ [\[1, Ch. 12\]](#ref-dobson4e), p. 276.
+Priors range along a spectrum of how strongly they constrain $\theta$ [\[1, Ch. 12, p. 276\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -963,7 +963,7 @@ A flat prior is a common choice of noninformative prior, but “noninformative p
 > && \text{($\tfrac{e^{-\eta}}{1 + e^{-\eta}} = 1 - \tfrac{1}{1 + e^{-\eta}}$)}.
 > \end{aligned}$$
 >
-> By the change-of-variables formula for densities [\[10\]](#ref-CaseBerg01), Theorem 2.1.5, the prior density of $\eta$ is
+> By the change-of-variables formula for densities [\[10, Theorem 2.1.5\]](#ref-CaseBerg01), the prior density of $\eta$ is
 >
 > $$\begin{aligned}
 > \mathbb{p}_\eta(\eta)
@@ -1007,7 +1007,7 @@ A flat prior is a common choice of noninformative prior, but “noninformative p
 
 > **NOTE:**
 >
-> **Definition 15 (Skeptical prior)** A **skeptical prior** is an [informative prior](#def-informative-prior) centered on the parameter value that represents no effect, and concentrated near that value [\[1, Ch. 12\]](#ref-dobson4e), p. 277.
+> **Definition 15 (Skeptical prior)** A **skeptical prior** is an [informative prior](#def-informative-prior) centered on the parameter value that represents no effect, and concentrated near that value [\[1, Ch. 12, p. 277\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -1050,11 +1050,11 @@ A flat prior is a common choice of noninformative prior, but “noninformative p
 
 # 4 Predictive checks
 
-A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-data-set) together make [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) about data, both before and after the data are seen. Comparing those predictions with the data we actually have is a way to check the model. A check made before the data are used tests the prior. A check made after the data are used tests the whole model [\[16, Sec. 6.3\]](#ref-gelman2013bda), p. 143, [\[17, Sec. 4.3.2\]](#ref-statrethink2e), pp. 82-83. For a related video lecture, see Richard McElreath’s [*Geocentric Models*](https://www.youtube.com/watch?v=JX_UyidsQNg) (Statistical Rethinking 2026, Lecture A03).
+A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-data-set) together make [predictions](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) about data, both before and after the data are seen. Comparing those predictions with the data we actually have is a way to check the model. A check made before the data are used tests the prior. A check made after the data are used tests the whole model [\[16, Sec. 6.3, p. 143\]](#ref-gelman2013bda), [\[17, Sec. 4.3.2, pp. 82–83\]](#ref-statrethink2e). For a related video lecture, see Richard McElreath’s [*Geocentric Models*](https://www.youtube.com/watch?v=JX_UyidsQNg) (Statistical Rethinking 2026, Lecture A03).
 
 > **NOTE:**
 >
-> **Definition 16 (Prior predictive distribution)** The **prior predictive distribution** of the data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ is the distribution of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ implied by the [prior](#def-prior) $\mathbb{p}(\theta)$ and the model $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid \theta)$, before any data are observed [\[16, Sec. 1.3\]](#ref-gelman2013bda), p. 7, eq. 1.3:
+> **Definition 16 (Prior predictive distribution)** The **prior predictive distribution** of the data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ is the distribution of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ implied by the [prior](#def-prior) $\mathbb{p}(\theta)$ and the model $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid \theta)$, before any data are observed [\[16, Sec. 1.3, p. 7, eq. 1.3\]](#ref-gelman2013bda):
 >
 > $$\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \int \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid \theta)\, \mathbb{p}(\theta)\, d\theta.$$
 
@@ -1076,7 +1076,7 @@ A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-da
 > && \text{($(n + 1)! = (n + 1) \cdot n!$)},
 > \end{aligned}$$
 >
-> for $r = 0, 1, \ldots, n$. So the uniform prior says that, before seeing the data, every count of successes is equally likely [\[16, Sec. 2.4\]](#ref-gelman2013bda), p. 34. For the 189 mothers in the `birthwt` data, the code below computes these probabilities from the Beta-binomial probability mass function:
+> for $r = 0, 1, \ldots, n$. So the uniform prior says that, before seeing the data, every count of successes is equally likely [\[16, Sec. 2.4, p. 34\]](#ref-gelman2013bda). For the 189 mothers in the `birthwt` data, the code below computes these probabilities from the Beta-binomial probability mass function:
 >
 > ## R
 >
@@ -1114,7 +1114,7 @@ A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-da
 
 > **NOTE:**
 >
-> *Remark 6* (The prior predictive distribution and the marginal likelihood). The prior predictive distribution ([Definition 16](#def-prior-predictive)) is the [marginal likelihood](#def-marginal-likelihood), read as a distribution over possible data sets [\[16, Sec. 1.3\]](#ref-gelman2013bda), p. 7, eq. 1.3.
+> *Remark 6* (The prior predictive distribution and the marginal likelihood). The prior predictive distribution ([Definition 16](#def-prior-predictive)) is the [marginal likelihood](#def-marginal-likelihood), read as a distribution over possible data sets [\[16, Sec. 1.3, p. 7, eq. 1.3\]](#ref-gelman2013bda).
 
 > **NOTE:**
 >
@@ -1122,7 +1122,7 @@ A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-da
 >
 > $$\mathbb{p}(y^{\mathrm{new}} \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \int \mathbb{p}(y^{\mathrm{new}} \mid \theta)\, \mathbb{p}(\theta\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\, d\theta,$$
 >
-> where $Y^{\mathrm{new}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ are independent given $\theta$ [\[16, Sec. 1.3\]](#ref-gelman2013bda), p. 7, eq. 1.4. The same formula, with $y^{\mathrm{new}}$ replaced by a whole replicated data set $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}^{\mathrm{rep}}$ of the same size as $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, gives the posterior predictive distribution of replicated data.
+> where $Y^{\mathrm{new}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ are independent given $\theta$ [\[16, Sec. 1.3, p. 7, eq. 1.4\]](#ref-gelman2013bda). The same formula, with $y^{\mathrm{new}}$ replaced by a whole replicated data set $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}^{\mathrm{rep}}$ of the same size as $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, gives the posterior predictive distribution of replicated data.
 >
 > Source: Wikipedia contributors [\[18\]](#ref-wikipedia_posterior_predictive_distribution).
 
@@ -1183,7 +1183,7 @@ A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-da
 
 > **NOTE:**
 >
-> **Definition 18 (Test quantity)** A **test quantity** $T(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ is a number computed from a data set that summarizes an aspect of the data we want the model to reproduce [\[16, Sec. 6.3\]](#ref-gelman2013bda), p. 145.
+> **Definition 18 (Test quantity)** A **test quantity** $T(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ is a number computed from a data set that summarizes an aspect of the data we want the model to reproduce [\[16, Sec. 6.3, p. 145\]](#ref-gelman2013bda).
 
 > **NOTE:**
 >
@@ -1243,7 +1243,7 @@ A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-da
 
 > **NOTE:**
 >
-> **Definition 19 (Prior predictive check)** A **prior predictive check** compares a [test quantity](#def-test-quantity) $T(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ of the observed data with the distribution of $T(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}})$ under the [prior predictive distribution](#def-prior-predictive). If the observed value would be very unlikely under that distribution, the prior and the data disagree [\[17, Sec. 4.3.2\]](#ref-statrethink2e), pp. 82-83.
+> **Definition 19 (Prior predictive check)** A **prior predictive check** compares a [test quantity](#def-test-quantity) $T(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ of the observed data with the distribution of $T(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}})$ under the [prior predictive distribution](#def-prior-predictive). If the observed value would be very unlikely under that distribution, the prior and the data disagree [\[17, Sec. 4.3.2, pp. 82–83\]](#ref-statrethink2e).
 
 > **NOTE:**
 >
@@ -1354,7 +1354,7 @@ A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-da
 
 > **NOTE:**
 >
-> **Definition 20 (Posterior predictive check)** A **posterior predictive check** compares a [test quantity](#def-test-quantity) $T(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ of the observed data with the distribution of $T(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}^{\mathrm{rep}})$, where $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}^{\mathrm{rep}}$ is a replicated data set drawn from the [posterior predictive distribution](#def-posterior-predictive). If the model fits, replicated data should look like the observed data, so a systematic difference points to a way the model fails [\[16, Sec. 6.3\]](#ref-gelman2013bda), pp. 143-145.
+> **Definition 20 (Posterior predictive check)** A **posterior predictive check** compares a [test quantity](#def-test-quantity) $T(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ of the observed data with the distribution of $T(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}^{\mathrm{rep}})$, where $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}^{\mathrm{rep}}$ is a replicated data set drawn from the [posterior predictive distribution](#def-posterior-predictive). If the model fits, replicated data should look like the observed data, so a systematic difference points to a way the model fails [\[16, Sec. 6.3, pp. 143–145\]](#ref-gelman2013bda).
 
 > **NOTE:**
 >
@@ -1486,7 +1486,7 @@ A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-da
 >
 > $$p_B = {\Pr\mathopen{}\left(T(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}^{\mathrm{rep}}) \ge T(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}},$$
 >
-> where the probability is over $\theta$ drawn from its [posterior](#def-posterior) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}^{\mathrm{rep}}$ drawn from the model given $\theta$ [\[16, Sec. 6.3\]](#ref-gelman2013bda), p. 146.
+> where the probability is over $\theta$ drawn from its [posterior](#def-posterior) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}^{\mathrm{rep}}$ drawn from the model given $\theta$ [\[16, Sec. 6.3, p. 146\]](#ref-gelman2013bda).
 
 > **NOTE:**
 >
@@ -1522,7 +1522,7 @@ A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-da
 
 > **NOTE:**
 >
-> **Definition 22 (Hierarchical model (multilevel model))** A **hierarchical model**, also called a **multilevel model**, is a model in which the [data](model-validation.llms.md#def-data-set) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ depend on group-level [parameters](#def-parameter-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, and the group-level parameters are themselves random, with a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that depends on further unknown parameters $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}}$ [\[1, Ch. 12\]](#ref-dobson4e), p. 281. The data depend on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}}$ only through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, with any other parameters of the data’s distribution held fixed:
+> **Definition 22 (Hierarchical model (multilevel model))** A **hierarchical model**, also called a **multilevel model**, is a model in which the [data](model-validation.llms.md#def-data-set) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ depend on group-level [parameters](#def-parameter-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, and the group-level parameters are themselves random, with a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that depends on further unknown parameters $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}}$ [\[1, Ch. 12, p. 281\]](#ref-dobson4e). The data depend on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}}$ only through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, with any other parameters of the data’s distribution held fixed:
 >
 > $$\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}})
 > = \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) \, \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}}).
@@ -1626,7 +1626,7 @@ A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-da
 > >
 > > Figure 7: Simulated [data](model-validation.llms.md#def-data-set) from a two-level [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) model with eight groups of ten, $\mu= 50$ (dashed line), $\tau= 10$, and $\sigma= 5$
 
-The middle level lets the groups *borrow strength* from one another: the posterior for each $\theta_j$ is pulled toward the overall mean $\mu$, by an amount that depends on the between-group standard deviation $\tau$, which the data themselves inform [\[16, p. 116\]](#ref-gelman2013bda). This random-effects *model structure* is the one fit by maximum likelihood in [\[1, Ch. 11\]](#ref-dobson4e) and in [an introduction to multilevel models](https://morrison-lab.github.io/rme/chapters/intro-multilevel-models.html). The Bayesian *inference method* differs only in placing a hyperprior on $\mu$ and $\tau$ and returning a full posterior for them, rather than point estimates of the variance components. For a video introduction, see Richard McElreath’s lecture [*Multilevel Models*](https://www.youtube.com/watch?v=jh3RltVrQ-Q) (Statistical Rethinking 2026, Lecture B01).
+The middle level lets the groups *borrow strength* from one another: the posterior for each $\theta_j$ is pulled toward the overall mean $\mu$, by an amount that depends on the between-group standard deviation $\tau$, which the data themselves inform [\[16, p. 116\]](#ref-gelman2013bda). This random-effects *model structure* is the one fit by maximum likelihood in [\[1, Ch. 11\]](#ref-dobson4e) and in [an introduction to multilevel models](https://morrison-lab.github.io/rme/chapters/intro-multilevel-models.html). The Bayesian *inference method* differs only in placing a hyperprior on $\mu$ and $\tau$ and returning a full posterior for them, rather than point estimates of the variance components. For a video introduction, see Richard McElreath’s lecture [*Multilevel Models*](https://www.youtube.com/watch?v=jh3RltVrQ-Q) (Statistical Rethinking 2026, Lecture B01).
 
 # 6 Further reading
 

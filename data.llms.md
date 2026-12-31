@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 # 1 The WCGS data
 
 ## 1.1 Study aims
 
-Many examples in these notes analyze data from the Western Collaborative Group Study (WCGS) [\[1\]](#ref-rosenman1975coronary), a cohort study whose data are distributed with Vittinghoff et al. [\[2\]](#ref-vittinghoff2e). Vittinghoff et al. [\[2, p. 9\]](#ref-vittinghoff2e) describe the study this way:
+Many examples in these notes analyze data from the Western Collaborative Group Study (WCGS) [\[1\]](#ref-rosenman1975coronary), a cohort study whose data are distributed with Vittinghoff et al. [\[2\]](#ref-vittinghoff2e). Vittinghoff et al. [\[2, p. 9\]](#ref-vittinghoff2e) describe the study this way:
 
 > The Western Collaborative Group Study (WCGS) was a large epidemiological study designed to investigate the association between the “type A” behavior pattern and coronary heart disease (CHD).
 
@@ -194,7 +194,7 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 >
 > **Definition 10 (Dummy variables)** **Dummy variables** are numeric variables that, together, are a numeric representation of a categorical variable.
 >
-> Source: Dobson and Barnett [\[4, Sec. 2.4\]](#ref-dobson4e).
+> Source: Dobson and Barnett [\[4, Sec. 2.4\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -208,7 +208,7 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 >
 > **Definition 11 (Indicator variable)** An **indicator variable** is a [dummy variable](#def-dummy-variable) whose only values are 0 and 1.
 >
-> Source: Dobson and Barnett [\[4, Sec. 2.4\]](#ref-dobson4e).
+> Source: Dobson and Barnett [\[4, Sec. 2.4\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -220,7 +220,7 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 
 > **NOTE:**
 >
-> *Remark 5* (Source: Reference level). Dobson and Barnett [\[4, Sec. 2.4\]](#ref-dobson4e), who call this the corner point parameterization.
+> *Remark 5* (Source: Reference level). Dobson and Barnett [\[4, Sec. 2.4\]](#ref-dobson4e), who call this the corner point parameterization.
 
 > **NOTE:**
 >

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 This page reviews tests for comparing groups on a categorical outcome: the chi-square test and Fisher’s exact test for contingency tables. It uses the chi-square reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
@@ -58,8 +58,8 @@ hers |> head()
 
 > **NOTE:**
 >
-> - Hogg et al. [\[2, Sec. 7.3\]](#ref-hoggtanis2015), pp. 323–328 covers confidence intervals for proportions.
-> - Hogg et al. [\[2, Sec. 8.4\]](#ref-hoggtanis2015), pp. 385–391 covers tests about proportions.
+> - Hogg et al. [\[2, Sec. 7.3, pp. 323–328\]](#ref-hoggtanis2015) covers confidence intervals for proportions.
+> - Hogg et al. [\[2, Sec. 8.4, pp. 385–391\]](#ref-hoggtanis2015) covers tests about proportions.
 
 ## 2.2 The chi-square test
 
@@ -92,7 +92,7 @@ hers |> head()
 
 > **NOTE:**
 >
-> **Theorem 1 (Large-sample null distribution of the chi-square statistic)** Let $n$ observations be sampled independently and classified by two categorical variables, and let the two variables be independent. Then as $n \to \infty$, the distribution of $X^2$ ([Definition 2](#def-chi-square-test)) converges to the $\chi^2_{(r-1)(c-1)}$ distribution [\[2, Sec. 9.2\]](#ref-hoggtanis2015), p. 440.
+> **Theorem 1 (Large-sample null distribution of the chi-square statistic)** Let $n$ observations be sampled independently and classified by two categorical variables, and let the two variables be independent. Then as $n \to \infty$, the distribution of $X^2$ ([Definition 2](#def-chi-square-test)) converges to the $\chi^2_{(r-1)(c-1)}$ distribution [\[2, Sec. 9.2, p. 440\]](#ref-hoggtanis2015).
 
 > **NOTE:**
 >
@@ -137,11 +137,11 @@ hers |> head()
 
 > **NOTE:**
 >
-> - Hogg et al. [\[2, Sec. 9.1\]](#ref-hoggtanis2015), pp. 425–434 covers chi-square goodness-of-fit tests.
-> - Hogg et al. [\[2, Sec. 9.2\]](#ref-hoggtanis2015), pp. 435–445 covers contingency tables.
-> - Rice [\[5, Sec. 13.3\]](#ref-rice2007mathematical), pp. 516–519 covers the chi-square test of homogeneity.
-> - Rice [\[5, Sec. 13.4\]](#ref-rice2007mathematical), pp. 520–522 covers the chi-square test of independence.
-> - Rice [\[5, Sec. 9.5\]](#ref-rice2007mathematical), pp. 341–346 covers likelihood ratio tests for the multinomial distribution.
+> - Hogg et al. [\[2, Sec. 9.1, pp. 425–434\]](#ref-hoggtanis2015) covers chi-square goodness-of-fit tests.
+> - Hogg et al. [\[2, Sec. 9.2, pp. 435–445\]](#ref-hoggtanis2015) covers contingency tables.
+> - Rice [\[5, Sec. 13.3, pp. 516–519\]](#ref-rice2007mathematical) covers the chi-square test of homogeneity.
+> - Rice [\[5, Sec. 13.4, pp. 520–522\]](#ref-rice2007mathematical) covers the chi-square test of independence.
+> - Rice [\[5, Sec. 9.5, pp. 341–346\]](#ref-rice2007mathematical) covers likelihood ratio tests for the multinomial distribution.
 
 ## 2.3 Fisher’s exact test
 
@@ -198,7 +198,7 @@ hers |> head()
 
 > **NOTE:**
 >
-> Rice [\[5, Sec. 13.2\]](#ref-rice2007mathematical), pp. 514–515 covers Fisher’s exact test.
+> Rice [\[5, Sec. 13.2, pp. 514–515\]](#ref-rice2007mathematical) covers Fisher’s exact test.
 
 ## 2.4 Measures of association for $2 \times 2$ tables
 
@@ -614,7 +614,7 @@ Tests of independence say whether two binary variables are associated, but not h
 
 > **NOTE:**
 >
-> Rice [\[5, Sec. 13.6\]](#ref-rice2007mathematical), pp. 526–529 covers odds ratios.
+> Rice [\[5, Sec. 13.6, pp. 526–529\]](#ref-rice2007mathematical) covers odds ratios.
 
 # 3 Comparing several ordered groups
 

@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 The p-value of a [t-test](basic-statistical-methods.llms.md#def-two-sample-t-test) comes from a distributional approximation: the statistic is only approximately t-distributed unless the data are Gaussian. A **permutation test** takes its null distribution from the data instead [\[1\]](#ref-wikipedia_resampling_statistics). If the null hypothesis says that two groups have the same distribution, then under that hypothesis the group labels carry no information, so reassigning the labels at random produces data sets that are as plausible as the observed one. The spread of the test statistic across those relabelings is its null distribution.
 
@@ -269,9 +269,9 @@ table(tumor_class = khan_pair$tumor_class)
 
 > **NOTE:**
 >
-> - Hogg et al. [\[7, Sec. 8.5\]](#ref-hoggtanis2015), pp. 392–402 covers some distribution-free tests.
-> - Rice [\[8, Sec. 11.2.3\]](#ref-rice2007mathematical), pp. 435–442 covers the Mann–Whitney test.
-> - Rice [\[8, Sec. 11.4.6\]](#ref-rice2007mathematical), p. 456 covers randomization.
+> - Hogg et al. [\[7, Sec. 8.5, pp. 392–402\]](#ref-hoggtanis2015) covers some distribution-free tests.
+> - Rice [\[8, Sec. 11.2.3, pp. 435–442\]](#ref-rice2007mathematical) covers the Mann–Whitney test.
+> - Rice [\[8, Sec. 11.4.6, p. 456\]](#ref-rice2007mathematical) covers randomization.
 
 # 4 The Monte Carlo approximation
 
@@ -365,7 +365,7 @@ table(tumor_class = khan_pair$tumor_class)
 
 > **NOTE:**
 >
-> Hogg et al. [\[7, Sec. 7.7\]](#ref-hoggtanis2015), pp. 353–360 covers resampling methods.
+> Hogg et al. [\[7, Sec. 7.7, pp. 353–360\]](#ref-hoggtanis2015) covers resampling methods.
 
 # 5 Permutation tests and multiple testing
 

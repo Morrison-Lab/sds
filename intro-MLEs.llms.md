@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 # 1 Overview of maximum likelihood estimation
 
@@ -119,9 +119,9 @@ These notes are derived primarily from [\[1, Ch. 1–5\]](#ref-dobson4e), with s
 
 > **NOTE:**
 >
-> - Hogg et al. [\[7, Sec. 6.4\]](#ref-hoggtanis2015), pp. 264–276 covers maximum likelihood and method of moments estimation.
-> - Casella and Berger [\[3, Sec. 7.2.2\]](#ref-CaseBerg01), pp. 315–323 covers maximum likelihood estimators.
-> - Rice [\[8, Sec. 8.5\]](#ref-rice2007mathematical), pp. 267–284 covers the method of maximum likelihood.
+> - Hogg et al. [\[7, Sec. 6.4, pp. 264–276\]](#ref-hoggtanis2015) covers maximum likelihood and method of moments estimation.
+> - Casella and Berger [\[3, Sec. 7.2.2, pp. 315–323\]](#ref-CaseBerg01) covers maximum likelihood estimators.
+> - Rice [\[8, Sec. 8.5, pp. 267–284\]](#ref-rice2007mathematical) covers the method of maximum likelihood.
 
 ## 1.3 Finding the maximum of a function
 
@@ -867,7 +867,7 @@ These notes write the [observed information](intro-MLEs.llms.md#def-oinf) as $I$
 
 > **NOTE:**
 >
-> *Proof*. The proof is beyond the scope of these notes; see [\[15\]](#ref-lehmannELST), Theorem 7.5.2, p. 501 and [\[16\]](#ref-newey1994large).
+> *Proof*. The proof is beyond the scope of these notes; see [\[15, Theorem 7.5.2, p. 501\]](#ref-lehmannELST) and [\[16\]](#ref-newey1994large).
 
 > **NOTE:**
 >
@@ -903,8 +903,8 @@ where $\hat{\mathcal{I}}$ is whichever estimate of $\mathcal{I}(\mathord{\smash[
 
 > **NOTE:**
 >
-> - Hogg et al. [\[7, Sec. 6.6\]](#ref-hoggtanis2015), pp. 285–289 covers asymptotic distributions of maximum likelihood estimators.
-> - Rice [\[8, Sec. 8.5.2\]](#ref-rice2007mathematical), pp. 274–278 covers large-sample theory for maximum likelihood estimators.
+> - Hogg et al. [\[7, Sec. 6.6, pp. 285–289\]](#ref-hoggtanis2015) covers asymptotic distributions of maximum likelihood estimators.
+> - Rice [\[8, Sec. 8.5.2, pp. 274–278\]](#ref-rice2007mathematical) covers large-sample theory for maximum likelihood estimators.
 
 ## 1.9 Quantifying uncertainty about MLEs
 
@@ -922,8 +922,8 @@ By [Theorem 15](#thm-dist-mle), $(\hat{\theta}_k - \theta_k)/{\mathop{\widehat{
 
 > **NOTE:**
 >
-> - Casella and Berger [\[3, Sec. 10.4.1\]](#ref-CaseBerg01), pp. 496–498 covers approximate maximum likelihood intervals.
-> - Rice [\[8, Sec. 8.5.3\]](#ref-rice2007mathematical), pp. 279–284 covers confidence intervals from maximum likelihood estimators.
+> - Casella and Berger [\[3, Sec. 10.4.1, pp. 496–498\]](#ref-CaseBerg01) covers approximate maximum likelihood intervals.
+> - Rice [\[8, Sec. 8.5.3, pp. 279–284\]](#ref-rice2007mathematical) covers confidence intervals from maximum likelihood estimators.
 
 ### 1.9.2 Wald tests
 
@@ -1174,8 +1174,8 @@ See also [\[1, Sec. 5.7\]](#ref-dobson4e) and <https://online.stat.psu.edu/stat5
 
 > **NOTE:**
 >
-> - Casella and Berger [\[3, Sec. 10.3.1\]](#ref-CaseBerg01), pp. 488–491 covers asymptotic distribution of likelihood ratio tests.
-> - Rice [\[8, Sec. 9.4\]](#ref-rice2007mathematical), pp. 339–340 covers generalized likelihood ratio tests.
+> - Casella and Berger [\[3, Sec. 10.3.1, pp. 488–491\]](#ref-CaseBerg01) covers asymptotic distribution of likelihood ratio tests.
+> - Rice [\[8, Sec. 9.4, pp. 339–340\]](#ref-rice2007mathematical) covers generalized likelihood ratio tests.
 
 ### 1.9.4 Exact and approximate tests
 

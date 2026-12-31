@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 [Estimation](estimation.llms.md) defines the accuracy of an estimator at one sample size, through its bias, variance and population mean squared error. This page asks two further questions: what happens to an estimator as the sample size grows, and how small can the variance of an unbiased estimator be?
 
@@ -29,7 +29,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 >
 > In words, $\hat{\theta}_n$ [converges in probability](https://morrison-lab.github.io/pds/limit-theorems.html#def-convergence-in-probability) to $\theta$, which we write $\hat{\theta}_n \overset{\scriptstyle p}{\longrightarrow}\theta$.
 >
-> Source: Casella and Berger [\[1\]](#ref-CaseBerg01), Def. 10.1.1; Wikipedia contributors [\[2\]](#ref-wikipedia_consistent_estimator).
+> Source: Casella and Berger [\[1, Def. 10.1.1\]](#ref-CaseBerg01); Wikipedia contributors [\[2\]](#ref-wikipedia_consistent_estimator).
 
 > **NOTE:**
 >
@@ -198,7 +198,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 
 > **NOTE:**
 >
-> Casella and Berger [\[1, Sec. 10.1\]](#ref-CaseBerg01), pp. 467–480 covers point estimation, including consistency, efficiency and bootstrap standard errors.
+> Casella and Berger [\[1, Sec. 10.1, pp. 467–480\]](#ref-CaseBerg01) covers point estimation, including consistency, efficiency and bootstrap standard errors.
 
 # 3 The Cramér–Rao lower bound
 
@@ -256,7 +256,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 > $${\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \ge \frac{1}{\mathcal{I}(\theta)}
 > \tag{5}$$
 >
-> Source: [\[5\]](#ref-rao1945information), [\[6\]](#ref-cramer1946mathematical), [\[1\]](#ref-CaseBerg01), Thm. 7.3.9, p. 335, [\[7\]](#ref-wikipedia_cram_r_rao_bound).
+> Source: [\[1, Thm. 7.3.9, p. 335\]](#ref-CaseBerg01), [\[5\]](#ref-rao1945information), [\[6\]](#ref-cramer1946mathematical), [\[7\]](#ref-wikipedia_cram_r_rao_bound).
 
 > **NOTE:**
 >
@@ -282,7 +282,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 >
 > $${\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = \frac{1}{\mathcal{I}(\theta)}$$
 >
-> Source: Casella and Berger [\[1, Sec. 7.3.2\]](#ref-CaseBerg01); Wikipedia contributors [\[4\]](#ref-wikipedia_efficiency_statistics).
+> Source: Casella and Berger [\[1, Sec. 7.3.2\]](#ref-CaseBerg01); Wikipedia contributors [\[4\]](#ref-wikipedia_efficiency_statistics).
 
 > **NOTE:**
 >
@@ -318,10 +318,10 @@ Last modified: 2026-12-30 15:52:06 (PST)
 
 > **NOTE:**
 >
-> - Hogg et al. [\[9, Sec. 6.6\]](#ref-hoggtanis2015), pp. 285–289 covers asymptotic distributions of maximum likelihood estimators.
-> - Casella and Berger [\[1, Sec. 7.3.2\]](#ref-CaseBerg01), pp. 334–341 covers best unbiased estimators and the Cramér–Rao bound.
-> - Rice [\[10, Sec. 8.5.2\]](#ref-rice2007mathematical), pp. 274–278 covers large-sample theory for maximum likelihood estimators.
-> - Rice [\[10, Sec. 8.7\]](#ref-rice2007mathematical), pp. 298–304 covers efficiency and the Cramér–Rao lower bound.
+> - Hogg et al. [\[9, Sec. 6.6, pp. 285–289\]](#ref-hoggtanis2015) covers asymptotic distributions of maximum likelihood estimators.
+> - Casella and Berger [\[1, Sec. 7.3.2, pp. 334–341\]](#ref-CaseBerg01) covers best unbiased estimators and the Cramér–Rao bound.
+> - Rice [\[10, Sec. 8.5.2, pp. 274–278\]](#ref-rice2007mathematical) covers large-sample theory for maximum likelihood estimators.
+> - Rice [\[10, Sec. 8.7, pp. 298–304\]](#ref-rice2007mathematical) covers efficiency and the Cramér–Rao lower bound.
 
 # 4 Further reading
 

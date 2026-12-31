@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 # 1 Introduction
 
@@ -152,7 +152,7 @@ The [Statistical Inference](inference.llms.md) page defines the [null hypothesis
 
 > **NOTE:**
 >
-> *Proof*. We use a standard fact about Gaussian samples [\[4, Sec. 5.5\]](#ref-hoggtanis2015), pp. 203-205: $\bar X$ and $S^2$ are independent, and $V \stackrel{\text{def}}{=}(n-1) S^2 / \sigma^2$ has the $\chi^2_{n-1}$ distribution. Also, $Z \stackrel{\text{def}}{=}(\bar X - \mu_0) / (\sigma/ \sqrt{n})$ has the standard Gaussian distribution, and $Z$ is independent of $V$ because $\bar X$ is independent of $S^2$. A [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) over the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of an independent scaled chi-square [has a t-distribution](inference.llms.md#thm-t-ratio), so $Z/ \sqrt{V/ (n-1)}$ has the $\operatorname{t}_{n-1}$ distribution, and this ratio equals $T$:
+> *Proof*. We use a standard fact about Gaussian samples [\[4, Sec. 5.5, pp. 203–205\]](#ref-hoggtanis2015): $\bar X$ and $S^2$ are independent, and $V \stackrel{\text{def}}{=}(n-1) S^2 / \sigma^2$ has the $\chi^2_{n-1}$ distribution. Also, $Z \stackrel{\text{def}}{=}(\bar X - \mu_0) / (\sigma/ \sqrt{n})$ has the standard Gaussian distribution, and $Z$ is independent of $V$ because $\bar X$ is independent of $S^2$. A [standard Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal) over the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of an independent scaled chi-square [has a t-distribution](inference.llms.md#thm-t-ratio), so $Z/ \sqrt{V/ (n-1)}$ has the $\operatorname{t}_{n-1}$ distribution, and this ratio equals $T$:
 >
 > $$\begin{aligned}
 > \frac{Z}{\sqrt{V/(n-1)}}
@@ -340,7 +340,7 @@ The [Statistical Inference](inference.llms.md) page defines the [null hypothesis
 
 > **NOTE:**
 >
-> **Theorem 2 (Null distribution of the pooled t statistic)** Let the observations in both groups be independent and Gaussian, all with the same mean and the same variance $\sigma^2$. Then $t_p$ ([Definition 5](#def-pooled-t-test)), computed from these random variables, has the $t_{n_1 + n_2 - 2}$ distribution [\[4, Sec. 8.2\]](#ref-hoggtanis2015), p. 371.
+> **Theorem 2 (Null distribution of the pooled t statistic)** Let the observations in both groups be independent and Gaussian, all with the same mean and the same variance $\sigma^2$. Then $t_p$ ([Definition 5](#def-pooled-t-test)), computed from these random variables, has the $t_{n_1 + n_2 - 2}$ distribution [\[4, Sec. 8.2, p. 371\]](#ref-hoggtanis2015).
 
 > **NOTE:**
 >
@@ -367,9 +367,9 @@ The [Statistical Inference](inference.llms.md) page defines the [null hypothesis
 
 > **NOTE:**
 >
-> - Hogg et al. [\[4, Sec. 8.2\]](#ref-hoggtanis2015), pp. 369–377 covers tests of the equality of two means.
-> - Rice [\[7, Sec. 11.2.1\]](#ref-rice2007mathematical), pp. 421–432 covers normal-theory methods for two independent samples.
-> - Rice [\[7, Sec. 11.3.1\]](#ref-rice2007mathematical), pp. 446–447 covers normal-theory methods for paired samples.
+> - Hogg et al. [\[4, Sec. 8.2, pp. 369–377\]](#ref-hoggtanis2015) covers tests of the equality of two means.
+> - Rice [\[7, Sec. 11.2.1, pp. 421–432\]](#ref-rice2007mathematical) covers normal-theory methods for two independent samples.
+> - Rice [\[7, Sec. 11.3.1, pp. 446–447\]](#ref-rice2007mathematical) covers normal-theory methods for paired samples.
 
 ## 4.5 Confidence intervals for the difference in means
 
@@ -397,7 +397,7 @@ The [Statistical Inference](inference.llms.md) page defines the [null hypothesis
 
 > **NOTE:**
 >
-> Hogg et al. [\[4, Sec. 7.2\]](#ref-hoggtanis2015), pp. 314–322 covers confidence intervals for the difference of two means.
+> Hogg et al. [\[4, Sec. 7.2, pp. 314–322\]](#ref-hoggtanis2015) covers confidence intervals for the difference of two means.
 
 # 5 One-way analysis of variance
 
@@ -501,7 +501,7 @@ The [Statistical Inference](inference.llms.md) page defines the [null hypothesis
 >   &= \mu_k
 > \end{aligned}$$
 >
-> holds, then $F$ ([Definition 10](#def-one-way-anova)), computed from these random variables, has the $F_{k-1,\, n-k}$ distribution [\[4, Sec. 9.3\]](#ref-hoggtanis2015), p. 449.
+> holds, then $F$ ([Definition 10](#def-one-way-anova)), computed from these random variables, has the $F_{k-1,\, n-k}$ distribution [\[4, Sec. 9.3, p. 449\]](#ref-hoggtanis2015).
 
 > **NOTE:**
 >
@@ -594,9 +594,9 @@ c(
 
 > **NOTE:**
 >
-> - Hogg et al. [\[4, Sec. 9.3\]](#ref-hoggtanis2015), pp. 446–455 covers one-factor analysis of variance.
-> - Casella and Berger [\[11, Sec. 11.2\]](#ref-CaseBerg01), pp. 522–538 covers oneway analysis of variance.
-> - Rice [\[7, Sec. 12.2\]](#ref-rice2007mathematical), pp. 477–488 covers the one-way layout.
+> - Hogg et al. [\[4, Sec. 9.3, pp. 446–455\]](#ref-hoggtanis2015) covers one-factor analysis of variance.
+> - Casella and Berger [\[11, Sec. 11.2, pp. 522–538\]](#ref-CaseBerg01) covers oneway analysis of variance.
+> - Rice [\[7, Sec. 12.2, pp. 477–488\]](#ref-rice2007mathematical) covers the one-way layout.
 
 # Definitions on this page
 

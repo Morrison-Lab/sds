@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 A [p-value](inference.llms.md#def-p-value) answers a question about one hypothesis. Many studies ask the question many times: a gene expression study tests every gene for a difference between two tumor types, and a screening study tests every candidate drug. Each test that uses the usual [significance level](inference.llms.md#def-significance-level) has a small chance of flagging a null hypothesis that is true, and those chances add up over thousands of tests [\[1\]](#ref-wikipedia_multiple_comparisons_problem).
 
@@ -282,7 +282,7 @@ table(tumor_class = khan_pair$tumor_class)
 
 > **NOTE:**
 >
-> *Remark 2* (Source: False discovery rate). The false discovery rate was introduced by Benjamini and Hochberg [\[3\]](#ref-benjamini1995controlling); the notation $V$, $S$, $U$, $T$ and $R$ follows James et al. [\[4, Ch. 13\]](#ref-james2021islr2e).
+> *Remark 2* (Source: False discovery rate). The false discovery rate was introduced by Benjamini and Hochberg [\[3\]](#ref-benjamini1995controlling); the notation $V$, $S$, $U$, $T$ and $R$ follows James et al. [\[4, Ch. 13\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
@@ -351,7 +351,7 @@ table(tumor_class = khan_pair$tumor_class)
 >
 > $$\text{reject } H_j \iff p_j \le \frac{\alpha}{m}.$$
 >
-> Source: James et al. [\[4, Ch. 13\]](#ref-james2021islr2e); Wikipedia contributors [\[8\]](#ref-wikipedia_bonferroni_correction).
+> Source: James et al. [\[4, Ch. 13\]](#ref-james2021islr2e); Wikipedia contributors [\[8\]](#ref-wikipedia_bonferroni_correction).
 
 > **NOTE:**
 >
@@ -1360,8 +1360,8 @@ table(tumor_class = khan_pair$tumor_class)
 
 > **NOTE:**
 >
-> - Casella and Berger [\[15, Sec. 11.2.5\]](#ref-CaseBerg01), pp. 534–535 covers simultaneous estimation of contrasts.
-> - Rice [\[18, Sec. 12.2.2\]](#ref-rice2007mathematical), pp. 485–487 covers multiple comparisons.
+> - Casella and Berger [\[15, Sec. 11.2.5, pp. 534–535\]](#ref-CaseBerg01) covers simultaneous estimation of contrasts.
+> - Rice [\[18, Sec. 12.2.2, pp. 485–487\]](#ref-rice2007mathematical) covers multiple comparisons.
 
 # 5 Controlling the false discovery rate
 
@@ -1476,7 +1476,7 @@ table(tumor_class = khan_pair$tumor_class)
 
 > **NOTE:**
 >
-> *Remark 8* (BH under dependence). Gene expression levels are usually correlated, and [Theorem 7](#thm-bh-fdr) assumes independence. Benjamini and Yekutieli [\[19\]](#ref-benjamini2001control) proved that BH still controls the FDR at level $q$ under a form of positive dependence among the p-values, and that the procedure run at level $q / \sum_{k=1}^m (1/k)$ controls it under any dependence. James et al. [\[4, Ch. 13\]](#ref-james2021islr2e) and Efron and Hastie [\[20, Ch. 15\]](#ref-efron2016computer) discuss the procedure in practice.
+> *Remark 8* (BH under dependence). Gene expression levels are usually correlated, and [Theorem 7](#thm-bh-fdr) assumes independence. Benjamini and Yekutieli [\[19\]](#ref-benjamini2001control) proved that BH still controls the FDR at level $q$ under a form of positive dependence among the p-values, and that the procedure run at level $q / \sum_{k=1}^m (1/k)$ controls it under any dependence. James et al. [\[4, Ch. 13\]](#ref-james2021islr2e) and Efron and Hastie [\[20, Ch. 15\]](#ref-efron2016computer) discuss the procedure in practice.
 
 # 6 Adjusted p-values and q-values
 

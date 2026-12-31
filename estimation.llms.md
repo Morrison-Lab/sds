@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 # 1 Scientific models
 
@@ -130,9 +130,9 @@ It’s helpful to keep in mind the mathematical type of each estimation concept:
 
 > **NOTE:**
 >
-> - Hogg et al. [\[9, Sec. 6.4\]](#ref-hoggtanis2015), pp. 264–276 covers maximum likelihood and method of moments estimation.
-> - Casella and Berger [\[10, Sec. 7.2\]](#ref-CaseBerg01), pp. 312–329 covers methods of finding estimators.
-> - Rice [\[11, Secs. 8.3–8.4\]](#ref-rice2007mathematical), pp. 257–266 covers parameter estimation and the method of moments.
+> - Hogg et al. [\[9, Sec. 6.4, pp. 264–276\]](#ref-hoggtanis2015) covers maximum likelihood and method of moments estimation.
+> - Casella and Berger [\[10, Sec. 7.2, pp. 312–329\]](#ref-CaseBerg01) covers methods of finding estimators.
+> - Rice [\[11, Secs. 8.3–8.4, pp. 257–266\]](#ref-rice2007mathematical) covers parameter estimation and the method of moments.
 
 # 3 Accuracy of estimators
 
@@ -572,7 +572,7 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 
 > **NOTE:**
 >
-> Casella and Berger [\[10, Sec. 7.3.1\]](#ref-CaseBerg01), pp. 330–333 covers mean squared error.
+> Casella and Berger [\[10, Sec. 7.3.1, pp. 330–333\]](#ref-CaseBerg01) covers mean squared error.
 
 ## 3.6 Unbiased estimators
 

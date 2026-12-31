@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 # 1 Empirical distribution
 
@@ -48,7 +48,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 >
 > *Remark* (What “empirical” means). “Empirical” means computed from the observed data, not from a model or a population. An empirical quantity is the matching population quantity with the [population distribution](exploratory-descriptive.llms.md#def-population-distribution) replaced by the empirical distribution. For example, the mean of the empirical distribution is the [sample mean](exploratory-descriptive.llms.md#def-sample-mean), and its CDF is the [empirical CDF](#def-empirical-cdf). Machine learning uses the same replacement to turn the risk of a prediction model into its *empirical risk*.
 >
-> Because it needs only the data in hand, an empirical quantity can always be computed, and it serves as an estimate of the population quantity it mimics. The bootstrap rests on this replacement: it estimates the variability of a statistic by sampling from the empirical distribution [\[6, Sec. 7.11\]](#ref-hastie2009elements), p. 250, [\[7\]](#ref-efron1993introduction).
+> Because it needs only the data in hand, an empirical quantity can always be computed, and it serves as an estimate of the population quantity it mimics. The bootstrap rests on this replacement: it estimates the variability of a statistic by sampling from the empirical distribution [\[6, Sec. 7.11, p. 250\]](#ref-hastie2009elements), [\[7\]](#ref-efron1993introduction).
 
 # 2 Empirical CDF
 
@@ -80,7 +80,7 @@ Last modified: 2026-12-30 15:52:06 (PST)
 
 > **NOTE:**
 >
-> Rice [\[9, Sec. 10.2.1\]](#ref-rice2007mathematical), pp. 378–379 covers the empirical CDF.
+> Rice [\[9, Sec. 10.2.1, pp. 378–379\]](#ref-rice2007mathematical) covers the empirical CDF.
 
 # 3 Order statistics
 
@@ -100,8 +100,8 @@ Last modified: 2026-12-30 15:52:06 (PST)
 
 > **NOTE:**
 >
-> - Hogg et al. [\[11, Sec. 6.3\]](#ref-hoggtanis2015), pp. 256–263 covers order statistics.
-> - Casella and Berger [\[12, Sec. 5.4\]](#ref-CaseBerg01), pp. 226–231 covers order statistics.
+> - Hogg et al. [\[11, Sec. 6.3, pp. 256–263\]](#ref-hoggtanis2015) covers order statistics.
+> - Casella and Berger [\[12, Sec. 5.4, pp. 226–231\]](#ref-CaseBerg01) covers order statistics.
 
 # 4 Sample quantiles
 
@@ -174,7 +174,7 @@ The [CDF](https://morrison-lab.github.io/pds/random-variables.html#def-cdf) $F$ 
 
 > **NOTE:**
 >
-> Hogg et al. [\[11, Sec. 7.5\]](#ref-hoggtanis2015), pp. 337–343 covers distribution-free confidence intervals for percentiles.
+> Hogg et al. [\[11, Sec. 7.5, pp. 337–343\]](#ref-hoggtanis2015) covers distribution-free confidence intervals for percentiles.
 
 # 5 The empirical CDF and quantile function as generalized inverses
 
@@ -262,10 +262,10 @@ Both functions in [Figure 1](#fig-ecdf-sample-quantile-example) are step functi
 >
 > These readings look ahead from the empirical CDF to distribution-free tests, which this page does not cover:
 >
-> - Hogg et al. [\[11, Sec. 8.5\]](#ref-hoggtanis2015), pp. 392–402 covers some distribution-free tests.
-> - Rice [\[9, Sec. 11.2.3\]](#ref-rice2007mathematical), pp. 435–442 covers the Mann–Whitney test.
-> - Rice [\[9, Sec. 11.3.2\]](#ref-rice2007mathematical), pp. 448–449 covers the signed rank test.
-> - Rice [\[9, Sec. 12.2.3\]](#ref-rice2007mathematical), p. 488 covers the Kruskal–Wallis test.
+> - Hogg et al. [\[11, Sec. 8.5, pp. 392–402\]](#ref-hoggtanis2015) covers some distribution-free tests.
+> - Rice [\[9, Sec. 11.2.3, pp. 435–442\]](#ref-rice2007mathematical) covers the Mann–Whitney test.
+> - Rice [\[9, Sec. 11.3.2, pp. 448–449\]](#ref-rice2007mathematical) covers the signed rank test.
+> - Rice [\[9, Sec. 12.2.3, p. 488\]](#ref-rice2007mathematical) covers the Kruskal–Wallis test.
 
 # Definitions on this page
 

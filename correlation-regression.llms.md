@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:52:06 (PST)
+Last modified: 2026-12-30 16:55:16 (PST)
 
 This page reviews two ways to relate two continuous variables: correlation coefficients, with tests of whether they differ from zero, and simple linear regression. It uses the $t$ reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
@@ -45,7 +45,7 @@ hers |> head()
 
 > **NOTE:**
 >
-> **Theorem 1 (Null distribution of the correlation t statistic)** Let the pairs $(X_1, Y_1), \ldots, (X_n, Y_n)$ be independent, and let each $Y_i$, given $X_1, \ldots, X_n$, be Gaussian with a mean and variance that do not depend on the $X$ values. Then the statistic $t$ of [Definition 2](#def-pearson-test) has the $t_{n-2}$ distribution [\[3, Sec. 9.6\]](#ref-hoggtanis2015), pp. 472-473:
+> **Theorem 1 (Null distribution of the correlation t statistic)** Let the pairs $(X_1, Y_1), \ldots, (X_n, Y_n)$ be independent, and let each $Y_i$, given $X_1, \ldots, X_n$, be Gaussian with a mean and variance that do not depend on the $X$ values. Then the statistic $t$ of [Definition 2](#def-pearson-test) has the $t_{n-2}$ distribution [\[3, Sec. 9.6, pp. 472–473\]](#ref-hoggtanis2015):
 >
 > $$t \sim t_{n-2}.$$
 
@@ -111,8 +111,8 @@ hers |> head()
 
 > **NOTE:**
 >
-> - Hogg et al. [\[3, Sec. 9.6\]](#ref-hoggtanis2015), pp. 471–476 covers tests concerning regression and correlation.
-> - Rice [\[4, Sec. 14.2.3\]](#ref-rice2007mathematical), pp. 560–563 covers correlation and regression.
+> - Hogg et al. [\[3, Sec. 9.6, pp. 471–476\]](#ref-hoggtanis2015) covers tests concerning regression and correlation.
+> - Rice [\[4, Sec. 14.2.3, pp. 560–563\]](#ref-rice2007mathematical) covers correlation and regression.
 
 ## 2.2 Spearman rank correlation
 
@@ -1702,9 +1702,9 @@ The same estimates follow from a derivation in vector notation, which treats $(\
 
 > **NOTE:**
 >
-> - Hogg et al. [\[3, Sec. 6.5\]](#ref-hoggtanis2015), pp. 277–284 covers a simple regression problem.
-> - Casella and Berger [\[13, Sec. 11.3\]](#ref-CaseBerg01), pp. 539–562 covers simple linear regression.
-> - Rice [\[4, Sec. 14.2.1\]](#ref-rice2007mathematical), pp. 547–549 covers slope and intercept properties.
+> - Hogg et al. [\[3, Sec. 6.5, pp. 277–284\]](#ref-hoggtanis2015) covers a simple regression problem.
+> - Casella and Berger [\[13, Sec. 11.3, pp. 539–562\]](#ref-CaseBerg01) covers simple linear regression.
+> - Rice [\[4, Sec. 14.2.1, pp. 547–549\]](#ref-rice2007mathematical) covers slope and intercept properties.
 
 ## 3.3 The design matrix and the hat matrix
 

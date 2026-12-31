@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 15:52:06 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 16:55:16 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -519,7 +519,7 @@ text-align: center;
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-khan-p-hist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Histogram of the 2308 Welch t-test p-values comparing tumor classes 2 and 4 in the Khan data.
 </figcaption><div aria-describedby="fig-khan-p-hist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="multiple-testing_files/figure-html/fig-khan-p-hist-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Histogram of the 2308 Welch t-test p-values comparing tumor classes 2 and 4 in the Khan data."><img data-src="multiple-testing_files/figure-html/fig-khan-p-hist-1.png" alt="Histogram of 2308 p-values in bins of width 0.05. The first bin, from 0 to 0.05, is far taller than every other bin. The other bins are much lower: they decline from the second bin and level off toward a p-value of 1." width="672"></a>
+<a href="multiple-testing_files/figure-revealjs/fig-khan-p-hist-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Histogram of the 2308 Welch t-test p-values comparing tumor classes 2 and 4 in the Khan data."><img data-src="multiple-testing_files/figure-revealjs/fig-khan-p-hist-1.png" alt="Histogram of 2308 p-values in bins of width 0.05. The first bin, from 0 to 0.05, is far taller than every other bin. The other bins are much lower: they decline from the second bin and level off toward a p-value of 1." width="672"></a>
 </div>
 </figure>
 </div>
@@ -657,7 +657,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <p>Source: <span class="citation" data-cites="wikipedia_false_discovery_rate">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>.</p>
 </div>
 <div id="rem-source-fdr" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Source: False discovery rate). </span>The false discovery rate was introduced by Benjamini and Hochberg <span class="citation" data-cites="benjamini1995controlling"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>; the notation <span class="math inline">\(V\)</span>, <span class="math inline">\(S\)</span>, <span class="math inline">\(U\)</span>, <span class="math inline">\(T\)</span> and <span class="math inline">\(R\)</span> follows <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[4, Ch. 13]</a></span>.</p>
+<p><span class="proof-title"><em>Remark 2</em> (Source: False discovery rate). </span>The false discovery rate was introduced by Benjamini and Hochberg <span class="citation" data-cites="benjamini1995controlling"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>; the notation <span class="math inline">\(V\)</span>, <span class="math inline">\(S\)</span>, <span class="math inline">\(U\)</span>, <span class="math inline">\(T\)</span> and <span class="math inline">\(R\)</span> follows <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[4, <span class="nocase">Ch.&nbsp;13</span>]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="def-fdr-control" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Controlling the false discovery rate)</strong></span> A procedure <strong>controls the FDR at level <span class="math inline">\(q\)</span></strong> if <span class="math inline">\(\text{FDR} \le q\)</span> for every possible set of true null hypotheses.</p>
@@ -720,7 +720,7 @@ Table&nbsp;1: Outcomes of <span class="math inline">\(m\)</span> tests, of which
 <div id="def-bonferroni" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Bonferroni correction)</strong></span> Given <span class="math inline">\(m\)</span> null hypotheses <span class="math inline">\(H_1, \ldots, H_m\)</span> with p-values <span class="math inline">\(p_1, \ldots, p_m\)</span> and a level <span class="math inline">\(\alpha\)</span>, the <strong>Bonferroni correction</strong> rejects <span class="math inline">\(H_j\)</span> when its p-value is at most <span class="math inline">\(\alpha/ m\)</span>:</p>
 <p><span id="eqn-20c3343c" class="equation-anchor-auto"><span class="math display">\[\text{reject } H_j \iff p_j \le \frac{\alpha}{m}.\]</span></span></p>
-<p>Source: <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[4, Ch. 13]</a></span>; <span class="citation" data-cites="wikipedia_bonferroni_correction">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[4, <span class="nocase">Ch.&nbsp;13</span>]</a></span>; <span class="citation" data-cites="wikipedia_bonferroni_correction">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-bonferroni" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (Bonferroni correction for the Khan genes)</strong></span> R functions for this page’s procedures take the vector of p-values and a level, and return a logical vector. For the Bonferroni correction with <span class="math inline">\(\alpha= 0.05\)</span>:</p>
@@ -1246,7 +1246,7 @@ Table&nbsp;2: Months, mean, and standard deviation of the excess returns (percen
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-fund-five-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: Monthly excess returns of five fund managers. Each gray point is one month, and each black bar is a manager’s mean.
 </figcaption><div aria-describedby="fig-fund-five-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="multiple-testing_files/figure-html/fig-fund-five-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Monthly excess returns of five fund managers. Each gray point is one month, and each black bar is a manager’s mean."><img data-src="multiple-testing_files/figure-html/fig-fund-five-1.png" alt="Five columns of gray points, one per manager, each spread between about -14 and 17 percent. The black mean bars for managers 1 and 3 are near 3 percent, and those for managers 2, 4, and 5 are near 0." width="672"></a>
+<a href="multiple-testing_files/figure-revealjs/fig-fund-five-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Monthly excess returns of five fund managers. Each gray point is one month, and each black bar is a manager’s mean."><img data-src="multiple-testing_files/figure-revealjs/fig-fund-five-1.png" alt="Five columns of gray points, one per manager, each spread between about -14 and 17 percent. The black mean bars for managers 1 and 3 are near 3 percent, and those for managers 2, 4, and 5 are near 0." width="672"></a>
 </div>
 </figure>
 </div>
@@ -1291,7 +1291,7 @@ Figure&nbsp;2: Monthly excess returns of five fund managers. Each gray point is 
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-studentized-range-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: Cumulative distribution functions of the studentized range for 2, 3, 5, and 10 groups, with 245 degrees of freedom. Each curve crosses the dashed line at its 95% quantile.
 </figcaption><div aria-describedby="fig-studentized-range-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="multiple-testing_files/figure-html/fig-studentized-range-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Cumulative distribution functions of the studentized range for 2, 3, 5, and 10 groups, with 245 degrees of freedom. Each curve crosses the dashed line at its 95% quantile."><img data-src="multiple-testing_files/figure-html/fig-studentized-range-1.png" alt="Four S-shaped curves that rise from 0 to 1 as the studentized range goes from 0 to 6. The curve for 2 groups is farthest left and the curve for 10 groups is farthest right. They cross the dashed line at 0.95 at about 2.8, 3.3, 3.9, and 4.5." width="672"></a>
+<a href="multiple-testing_files/figure-revealjs/fig-studentized-range-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Cumulative distribution functions of the studentized range for 2, 3, 5, and 10 groups, with 245 degrees of freedom. Each curve crosses the dashed line at its 95% quantile."><img data-src="multiple-testing_files/figure-revealjs/fig-studentized-range-1.png" alt="Four S-shaped curves that rise from 0 to 1 as the studentized range goes from 0 to 6. The curve for 2 groups is farthest left and the curve for 10 groups is farthest right. They cross the dashed line at 0.95 at about 2.8, 3.3, 3.9, and 4.5." width="672"></a>
 </div>
 </figure>
 </div>
@@ -1305,7 +1305,7 @@ Figure&nbsp;3: Cumulative distribution functions of the studentized range for 2,
 \text{reject } H_{jl} \iff \mathopen{}\left(\mathopen{}\left|{\bar{y}}_j - {\bar{y}}_l\right|\mathclose{} \ge \text{q}_{1 - \alpha}(k, n - k) \sqrt{\frac{\text{MS}_\text{within}}{r}}\right)\mathclose{}.
 \tag{2}\]</span></span></p>
 <p>Here <span class="math inline">\(\text{MS}_\text{within}\)</span> is the <a href="basic-statistical-methods.html#def-mean-squares">within-group mean square</a>, and <span class="math inline">\(\text{q}_{1 - \alpha}(k, n - k)\)</span> is a <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function" class="cross-site-xref">quantile</a> of the <a href="#/def-studentized-range">studentized range distribution</a>.</p>
-<p>Source: <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[4, Sec. 13.3.2]</a></span>, <span class="citation" data-cites="wiktionary_tukey_s_method">Wiktionary contributors <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>, and <span class="citation" data-cites="wikipedia_tukeys_range_test">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[4, <span class="nocase">Sec. 13.3.2</span>]</a></span>, <span class="citation" data-cites="wiktionary_tukey_s_method">Wiktionary contributors <a href="#/references" role="doc-biblioref" onclick="">[13]</a></span>, and <span class="citation" data-cites="wikipedia_tukeys_range_test">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance --><div id="exm-tukey" class="theorem example">
 <p><span class="theorem-title"><strong>Example 14 (Tukey’s method for five fund managers)</strong></span> The managers of <a href="#/exm-fund-five" class="quarto-xref">Example&nbsp;12</a> make these group counts and sizes:</p>
@@ -1370,7 +1370,7 @@ n - k &amp;= 245
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-tukey-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: The ten differences between two managers’ mean returns, largest first, against the margins that three rules at level 0.05 need for a rejection.
 </figcaption><div aria-describedby="fig-tukey-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="multiple-testing_files/figure-html/fig-tukey-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The ten differences between two managers’ mean returns, largest first, against the margins that three rules at level 0.05 need for a rejection."><img data-src="multiple-testing_files/figure-html/fig-tukey-1.png" alt="Ten points, one for each two managers, at differences from 3.1 percent for managers 1 and 2 down to 0.2 percent. Three vertical lines mark the margins: one test at 2.79, Tukey at 3.89, and Bonferroni at 4.01. The top two points, 3.1 and 2.9, are to the right of the one-test line. No point reaches the other two lines." width="672"></a>
+<a href="multiple-testing_files/figure-revealjs/fig-tukey-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The ten differences between two managers’ mean returns, largest first, against the margins that three rules at level 0.05 need for a rejection."><img data-src="multiple-testing_files/figure-revealjs/fig-tukey-1.png" alt="Ten points, one for each two managers, at differences from 3.1 percent for managers 1 and 2 down to 0.2 percent. Three vertical lines mark the margins: one test at 2.79, Tukey at 3.89, and Bonferroni at 4.01. The top two points, 3.1 and 2.9, are to the right of the one-test line. No point reaches the other two lines." width="672"></a>
 </div>
 </figure>
 </div>
@@ -1515,7 +1515,7 @@ V
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-tukey-fwer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: Probability of at least one false positive when every two of the groups are compared and all the groups have the same mean, with 50 observations per group.
 </figcaption><div aria-describedby="fig-tukey-fwer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="multiple-testing_files/figure-html/fig-tukey-fwer-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Probability of at least one false positive when every two of the groups are compared and all the groups have the same mean, with 50 observations per group."><img data-src="multiple-testing_files/figure-html/fig-tukey-fwer-1.png" alt="Three lines against 2 to 10 groups. All start at 0.05 for 2 groups. The line for separate tests climbs to about 0.6 at 10 groups. The line for Tukey stays flat at 0.05, and the line for Bonferroni falls slightly below it." width="672"></a>
+<a href="multiple-testing_files/figure-revealjs/fig-tukey-fwer-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Probability of at least one false positive when every two of the groups are compared and all the groups have the same mean, with 50 observations per group."><img data-src="multiple-testing_files/figure-revealjs/fig-tukey-fwer-1.png" alt="Three lines against 2 to 10 groups. All start at 0.05 for 2 groups. The line for separate tests climbs to about 0.6 at 10 groups. The line for Tukey stays flat at 0.05, and the line for Bonferroni falls slightly below it." width="672"></a>
 </div>
 </figure>
 </div>
@@ -1554,7 +1554,7 @@ Figure&nbsp;5: Probability of at least one false positive when every two of the 
 \end{aligned}
 \tag{13}\]</span></span></p>
 <p>Here <span class="math inline">\(\text{MS}_\text{within}\)</span> is the <a href="basic-statistical-methods.html#def-mean-squares">within-group mean square</a>, and <span class="math inline">\(\text{f}_{1 - \alpha}\)</span> is the <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function" class="cross-site-xref">quantile</a> at <span class="math inline">\(1 - \alpha\)</span> of the <a href="inference.html#def-f-dist">F-distribution</a> with <span class="math inline">\(k - 1\)</span> and <span class="math inline">\(n - k\)</span> degrees of freedom. <!-- check-term-links: allow: degrees of freedom here, not polynomial degrees --></p>
-<p>Source: <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[4, Sec. 13.3.2]</a></span> and <span class="citation" data-cites="wikipedia_scheffes_method">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>.</p>
+<p>Source: <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[4, <span class="nocase">Sec. 13.3.2</span>]</a></span> and <span class="citation" data-cites="wikipedia_scheffes_method">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[17]</a></span>.</p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters are group numbers, sizes, and coefficients, as in the one-way analysis of variance --><div id="exm-scheffe" class="theorem example">
 <p><span class="theorem-title"><strong>Example 17 (Scheffé’s method for a contrast chosen from the data)</strong></span> The <a href="#/def-contrast">contrast</a> of <a href="#/exm-contrast" class="quarto-xref">Example&nbsp;16</a> was chosen after looking at the returns, so a <a href="basic-statistical-methods.html#def-pooled-t-test">t-test</a> of it that ignores the choice is misleading. The code computes the <a href="estimation.html#def-estimate">estimate</a> of the contrast and the margin of <a href="#/eq-scheffe-rule" class="quarto-xref">Equation&nbsp;13</a> at <a href="inference.html#def-significance-level">level</a> 0.05. It also computes the margin of a t-test of this contrast alone. That t-test extends the two-group one: the estimate of the contrast replaces the difference between two <a href="exploratory-descriptive.html#def-sample-mean">sample means</a>, and <span class="math inline">\(\text{MS}_\text{within}\)</span> replaces the <a href="basic-statistical-methods.html#def-pooled-variance">pooled variance</a>. It rejects when</p>
@@ -1600,7 +1600,7 @@ Figure&nbsp;5: Probability of at least one false positive when every two of the 
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-scheffe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: The estimated contrast between managers 1 and 3 and managers 2, 4, and 5, plus or minus the margin of each rule at level 0.05.
 </figcaption><div aria-describedby="fig-scheffe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="multiple-testing_files/figure-html/fig-scheffe-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: The estimated contrast between managers 1 and 3 and managers 2, 4, and 5, plus or minus the margin of each rule at level 0.05."><img data-src="multiple-testing_files/figure-html/fig-scheffe-1.png" alt="Two horizontal intervals around the same estimate of 2.67 percent. The interval for one test runs from 0.87 to 4.46 and stays right of zero. The Scheffé interval runs from -0.17 to 5.50 and covers zero." width="672"></a>
+<a href="multiple-testing_files/figure-revealjs/fig-scheffe-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: The estimated contrast between managers 1 and 3 and managers 2, 4, and 5, plus or minus the margin of each rule at level 0.05."><img data-src="multiple-testing_files/figure-revealjs/fig-scheffe-1.png" alt="Two horizontal intervals around the same estimate of 2.67 percent. The interval for one test runs from 0.87 to 4.46 and stays right of zero. The Scheffé interval runs from -0.17 to 5.50 and covers zero." width="672"></a>
 </div>
 </figure>
 </div>
@@ -1767,7 +1767,7 @@ B &amp;\stackrel{\text{def}}{=}\sum_{j=1}^{k} n_j {\mathopen{}\left(D_j - \bar D
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-scheffe-pairs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7: Margin for the difference between two sample means, in standard errors of that difference, at level 0.05 with 50 observations per group.
 </figcaption><div aria-describedby="fig-scheffe-pairs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="multiple-testing_files/figure-html/fig-scheffe-pairs-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Margin for the difference between two sample means, in standard errors of that difference, at level 0.05 with 50 observations per group."><img data-src="multiple-testing_files/figure-html/fig-scheffe-pairs-1.png" alt="Two rising curves against 2 to 10 groups. Both start near 2 standard errors for 2 groups. At 10 groups the Tukey margin is about 3.2 and the Scheffé margin is about 4.1." width="672"></a>
+<a href="multiple-testing_files/figure-revealjs/fig-scheffe-pairs-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Margin for the difference between two sample means, in standard errors of that difference, at level 0.05 with 50 observations per group."><img data-src="multiple-testing_files/figure-revealjs/fig-scheffe-pairs-1.png" alt="Two rising curves against 2 to 10 groups. Both start near 2 standard errors for 2 groups. At 10 groups the Tukey margin is about 3.2 and the Scheffé margin is about 4.1." width="672"></a>
 </div>
 </figure>
 </div>
@@ -1778,9 +1778,9 @@ Figure&nbsp;7: Margin for the difference between two sample means, in standard e
 <div class="reading">
 <ul>
 <li>
-<span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[15, Sec. 11.2.5]</a>, pp.&nbsp;534–535</span> covers simultaneous estimation of contrasts.</li>
+<span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[15, <span class="nocase">Sec. 11.2.5, pp.&nbsp;534–535</span>]</a></span> covers simultaneous estimation of contrasts.</li>
 <li>
-<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[18, Sec. 12.2.2]</a>, pp.&nbsp;485–487</span> covers multiple comparisons.</li>
+<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[18, <span class="nocase">Sec. 12.2.2, pp.&nbsp;485–487</span>]</a></span> covers multiple comparisons.</li>
 </ul>
 </div>
 </section><section id="sec-fdr-control" class="slide level2" data-number="5"><h2>
@@ -1945,7 +1945,7 @@ Figure&nbsp;7: Margin for the difference between two sample means, in standard e
 <p>The estimated FDR, 0.045, is close to the theoretical value 0.045. BH also finds 50% of the false null hypotheses, more than Holm’s procedure, and in exchange it makes at least one false positive in 88% of the repetitions.</p>
 </div>
 </section><section class="slide level2"><div id="rem-bh-dependence" class="proof remark">
-<p><span class="proof-title"><em>Remark 8</em> (BH under dependence). </span>Gene expression levels are usually correlated, and <a href="#/thm-bh-fdr" class="quarto-xref">Theorem&nbsp;7</a> assumes independence. <span class="citation" data-cites="benjamini2001control">Benjamini and Yekutieli <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span> proved that BH still controls the FDR at level <span class="math inline">\(q\)</span> under a form of positive dependence among the p-values, and that the procedure run at level <span class="math inline">\(q / \sum_{k=1}^m (1/k)\)</span> controls it under any dependence. <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[4, Ch. 13]</a></span> and <span class="citation" data-cites="efron2016computer">Efron and Hastie <a href="#/references" role="doc-biblioref" onclick="">[20, Ch. 15]</a></span> discuss the procedure in practice.</p>
+<p><span class="proof-title"><em>Remark 8</em> (BH under dependence). </span>Gene expression levels are usually correlated, and <a href="#/thm-bh-fdr" class="quarto-xref">Theorem&nbsp;7</a> assumes independence. <span class="citation" data-cites="benjamini2001control">Benjamini and Yekutieli <a href="#/references" role="doc-biblioref" onclick="">[19]</a></span> proved that BH still controls the FDR at level <span class="math inline">\(q\)</span> under a form of positive dependence among the p-values, and that the procedure run at level <span class="math inline">\(q / \sum_{k=1}^m (1/k)\)</span> controls it under any dependence. <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[4, <span class="nocase">Ch.&nbsp;13</span>]</a></span> and <span class="citation" data-cites="efron2016computer">Efron and Hastie <a href="#/references" role="doc-biblioref" onclick="">[20, <span class="nocase">Ch.&nbsp;15</span>]</a></span> discuss the procedure in practice.</p>
 </div>
 </section><section id="sec-adjusted-p-values" class="slide level2" data-number="6"><h2>
 <span class="header-section-number">6</span> Adjusted p-values and q-values</h2>
@@ -2945,6 +2945,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
