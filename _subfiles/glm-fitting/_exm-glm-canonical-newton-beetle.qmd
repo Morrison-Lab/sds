@@ -7,8 +7,9 @@
 The code takes a second step for the beetles in two ways, starting from the [estimate](#def-estimate) $\vcoef^*$ after one step of [iteratively reweighted least squares](#def-glm-irls).
 The [Fisher scoring](#def-fisher-scoring) step uses the [expected information](#def-einf),
 and the [Newton-Raphson](#def-newton-raphson) step uses the [observed information](#def-oinf).
-The observed information has one more term, from @eq-glm-hessian-one:
-$\devof{\outvar_\iobs}{\mean_\iobs}$ times the [derivative](@mds:def-derivative) of the [ratio](@mds:def-ratio) $r_\iobs = d_\iobs / v_\iobs$.
+The observed information is minus the [derivative](@mds:def-derivative) in @eq-glm-hessian-one,
+so it has one more term, with a minus sign.
+That term subtracts $\devof{\outvar_\iobs}{\mean_\iobs}$ times the derivative of the [ratio](@mds:def-ratio) $r_\iobs = d_\iobs / v_\iobs$.
 For the [probit link](#def-probit-link), that derivative in $u_\iobs$ is
 $-r_\iobs u_\iobs - r_\iobs^2 \paren{1 - 2 \mean_\iobs}$.
 For the [logit function](@pds:def-log-odds), it is $0$.
