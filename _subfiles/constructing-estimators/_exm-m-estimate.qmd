@@ -49,7 +49,7 @@ average_loss |>
 ```
 
 The [average](#def-sample-mean) [squared error](@pds:def-squared-error-loss) of each value of the [probability](@pds:def-probability) of heart disease,
-over the men with a body mass index above 30. <!-- check-term-links: allow: "mass": part of the name "body mass index" -->
+over the men with a [body mass index](https://en.wikipedia.org/wiki/Body_mass_index) above 30.
 The dashed line marks the [sample proportion](#def-sample-proportion).
 
 :::
