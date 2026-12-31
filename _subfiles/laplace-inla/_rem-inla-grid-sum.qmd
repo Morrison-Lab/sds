@@ -1,6 +1,6 @@
 <!-- check-literal-math-letters: ignore-file: k indexes the grid values -->
 
-:::{#rem-inla-name}
+:::{#rem-inla-grid-sum}
 #### The sum over the grid approximates an integral
 
 The [exact posterior density](#def-posterior) of $\latent_\iobs$ is the [integral](@mds:def-integral)
