@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: J is a Jacobian matrix, d a step, and i, j, k are indices -->
+When the [mean function](#def-mean-function) $\mean(\predvar; \vparam)$ of the [outcome](@pds:def-outcome) is not [linear](@mds:def-linear-function) in its [parameters](#def-parameter-space), <!-- check-forward-crossrefs: allow: the page that defines the term is moving to lds in sds#710, as on the Gaussian log-likelihood theorem above -->
+[least squares](#def-ols) has no closed-form [estimate](#def-estimate) in general,
+and we search for the estimate step by step.
+Each step uses two quantities at the current guess $\esttmp{\vparam}$.
+The first is the [vector](@lads:def-column-vector) $\residv$ of [residuals](#def-rss), with entries
+
+$$\residual_i = \outvar_i - \mean(\predvar_i; \esttmp{\vparam})$$ {#eq-nls-residual}
+
+The second is the [Jacobian matrix](@vcods:def-jacobian-matrix) $\mat{J}$ of the mean function, <!-- check-forward-crossrefs: allow: defined by the link in the first sentence -->
+with one [row](@lads:def-matrix-row) per [observation](#def-observation) and one [column](@lads:def-matrix-column) per parameter: <!-- check-forward-crossrefs: allow: defined by the link in the first sentence -->
+
+$$\mat{J}_{ij} = \left.\derivf{\mean(\predvar_i; \vparam)}{\param_j}\right|_{\vparam = \esttmp{\vparam}}$$ {#eq-nls-jacobian}

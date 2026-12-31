@@ -120,6 +120,30 @@ all give the same [estimate](estimation.qmd#def-estimate) of the parameters of t
 
 {{< include sds/_subfiles/least-squares-likelihood/_rem-partial-f-lrt.qmd >}}
 
+# Nonlinear least squares {#sec-nonlinear-least-squares}
+
+{{< include sds/_subfiles/gauss-newton/_prose-nonlinear-least-squares.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/gauss-newton/_def-gauss-newton.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/gauss-newton/_thm-gauss-newton-fisher.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/gauss-newton/_exm-gauss-newton-puromycin.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/gauss-newton/_def-levenberg-marquardt.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/gauss-newton/_exm-levenberg-marquardt-puromycin.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: J is a Jacobian matrix, d a step, and i, j, k are indices -->
+::: {#def-gauss-newton}
+#### Gauss-Newton algorithm
+
+<!-- check-example-placement: allow: the example after the next theorem runs this algorithm on real data -->
+The **Gauss-Newton algorithm** for [least squares](#def-ols) is an [algorithm](@mcs:def-algorithm) that repeats the update in @eq-gauss-newton.
+It computes $\residv$ from @eq-nls-residual and $\mat{J}$ from @eq-nls-jacobian again at each new guess [@wikipedia_gauss-newton_algorithm]:
+
+$$
+\esttmp{\vparam} \leftarrow \esttmp{\vparam} + \inv{\stprod{\mat{J}}} \ccprod{\mat{J}}{\residv}
+$$ {#eq-gauss-newton}
+:::

@@ -1,0 +1,54 @@
+<!-- check-literal-math-letters: ignore-file: J is a Jacobian matrix, d a step, and i, j, k are indices -->
+::: {#exm-levenberg-marquardt-puromycin}
+#### Damping repairs a first step from a poor starting value
+
+Take the enzyme model of @exm-gauss-newton-puromycin and a poorer starting value, $\esttmp{\vparam} = \tp{(100, 0.3)}$.
+We try one step with each of five damping [constants](@mcs:def-constant) $\tuning$:
+
+```{r}
+#| label: puromycin-damped-steps
+#| code-fold: show
+poor_start <- c(100, 0.3)
+denominator <- poor_start[2] + treated$conc
+jacobian <- dplyr::tibble(
+  slope_1 = treated$conc / denominator,
+  slope_2 = -poor_start[1] * treated$conc / denominator^2
+) |>
+  as.matrix()
+residuals <- treated$rate - poor_start[1] * treated$conc / denominator
+information <- crossprod(jacobian)
+diagonal_part <- information * diag(2)
+right_side <- crossprod(jacobian, residuals)
+damping <- c(0, 1, 10, 30, 100)
+damped_steps <- dplyr::tibble(damping) |>
+  dplyr::mutate(
+    step = purrr::map(damping, \(damping) {
+      damped <- information + damping * diagonal_part
+      solve(damped, right_side)
+    }),
+    top_rate = poor_start[1] + purrr::map_dbl(step, 1),
+    half_conc = poor_start[2] + purrr::map_dbl(step, 2)
+  ) |>
+  dplyr::select(!step) |>
+  tidyr::expand_grid(treated) |>
+  dplyr::summarise(
+    rss = sum((rate - top_rate * conc / (half_conc + conc))^2),
+    .by = c(damping, top_rate, half_conc)
+  )
+start_rss <- sum(residuals^2)
+damped_steps |>
+  dplyr::mutate(dplyr::across(top_rate:rss, \(x) signif(x, 4)))
+```
+
+With no damping, the [Gauss-Newton step](#def-gauss-newton) makes $\esttmp{\param}_2$ negative,
+which no concentration can be,
+and the [residual sum of squares](#def-rss) rises from `r format(round(start_rss), big.mark = ",")` to several million.
+A damping constant of 1 is too small to prevent that failure.
+Each step with damping 10 or more keeps $\esttmp{\param}_2$ positive and reduces the residual sum of squares (@fig-levenberg-marquardt).
+In practice $\tuning$ is raised
+when a step increases the residual sum of squares,
+and lowered
+when a step reduces it [@wikipedia_levenberg-marquardt_algorithm].
+
+{{< include sds/_subfiles/gauss-newton/_fig-levenberg-marquardt.qmd >}}
+:::

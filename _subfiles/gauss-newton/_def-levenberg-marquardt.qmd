@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: J is a Jacobian matrix, d a step, and i, j, k are indices -->
+::: {#def-levenberg-marquardt}
+#### Levenberg-Marquardt algorithm, damped least squares
+
+The **Levenberg-Marquardt algorithm** is the [Gauss-Newton algorithm](#def-gauss-newton)
+with the [diagonal entries](@lads:def-diagonal-entry) of $\stprod{\mat{J}}$ enlarged by a factor $1 + \tuning$,
+for a damping constant $\tuning \ge 0$ [@wikipedia_levenberg-marquardt_algorithm]:
+
+$$
+\esttmp{\vparam} \leftarrow \esttmp{\vparam} + \inv{\stprod{\mat{J}} + \tuning \diagf{\stprod{\mat{J}}}} \ccprod{\mat{J}}{\residv}
+$$ {#eq-levenberg-marquardt}
+
+Here $\diagf{\stprod{\mat{J}}}$ is the [diagonal matrix](@lads:def-diagonal-matrix) with the diagonal entries of $\stprod{\mat{J}}$.
+:::
