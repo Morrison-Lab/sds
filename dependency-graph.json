@@ -4860,6 +4860,16 @@
    "position": 3
   },
   {
+   "id": "sds/mle-data-examples#thm-fisher-scoring-uphill",
+   "site": "sds",
+   "page": "mle-data-examples",
+   "div": "thm-fisher-scoring-uphill",
+   "kind": "thm",
+   "title": "A short enough step in the Fisher scoring direction increases the log-likelihood",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "sds/mle-models#cor-bernoulli-hessian-contribution-fraction",
    "site": "sds",
    "page": "mle-models",
@@ -10302,6 +10312,22 @@
   [
    "sds/mle-data-examples#def-fisher-scoring",
    "sds/mle-data-examples#def-newton-raphson"
+  ],
+  [
+   "sds/mle-data-examples#thm-fisher-scoring-uphill",
+   "sds/intro-MLEs#def-einf"
+  ],
+  [
+   "sds/mle-data-examples#thm-fisher-scoring-uphill",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "sds/mle-data-examples#thm-fisher-scoring-uphill",
+   "sds/intro-MLEs#def-score"
+  ],
+  [
+   "sds/mle-data-examples#thm-fisher-scoring-uphill",
+   "sds/mle-data-examples#def-fisher-scoring"
   ],
   [
    "sds/mle-models#cor-bernoulli-hessian-contribution-fraction",

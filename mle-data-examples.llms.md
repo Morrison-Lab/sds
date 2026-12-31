@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 19:22:17 (PST)
+Last modified: 2026-12-30 19:53:42 (PST)
 
 # 1 Example: maximum likelihood for tropical cyclones in Australia
 
@@ -560,7 +560,7 @@ When we cannot solve the score equation $\ell'(\theta) = 0$ algebraically, we ca
 >
 > until the estimate stops changing.
 
-The second line of the update uses $I= -\ell''$ ([observed information](intro-MLEs.llms.md#def-oinf)).
+The second line of the update uses $I= -\ell''$ ([observed information](intro-MLEs.llms.md#def-oinf)). The algorithm is [Newton’s method](https://morrison-lab.github.io/vcods/optimization-newton.html#def-newton-method) from the [vector calculus](https://morrison-lab.github.io/vcods/) notes, applied to the negative of the [log-likelihood](intro-MLEs.llms.md#def-loglik).
 
 The update comes from approximating the score function near ${\widehat{\theta}}^*$ by its first-order [Taylor polynomial](https://en.wikipedia.org/wiki/Taylor%27s_theorem):
 
@@ -1479,6 +1479,157 @@ Across 1000 simulated datasets:
 
 Changing the sample size, the true $\mu$, or $\sigma^2$ in `do_n_sims()` shows how these properties depend on them.
 
+# 3 Steps that climb the log-likelihood
+
+[Newton-Raphson](#def-newton-raphson) divides the [score](intro-MLEs.llms.md#def-score) by the [observed information](intro-MLEs.llms.md#def-oinf), which can be negative when the guess is far from the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum), and the step then leads downhill. [Fisher scoring](#def-fisher-scoring) divides by the [expected information](intro-MLEs.llms.md#def-einf), which for one parameter is [the mean of the squared score](intro-MLEs.llms.md#thm-score-second-moment) and so is never negative.
+
+> **NOTE:**
+>
+> **Theorem 1 (A short enough step in the Fisher scoring direction increases the log-likelihood)** Let the [log-likelihood](intro-MLEs.llms.md#def-loglik) ${\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\right)\mathclose{}}$ of a parameter [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$ have [continuous](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-continuous-on) first [partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative). Suppose the [score](intro-MLEs.llms.md#def-score) ${\ell'\mathopen{}\left({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*\right)\mathclose{}}$ is not $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ and the [expected information](intro-MLEs.llms.md#def-einf) ${\mathcal{I}\mathopen{}\left({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*\right)\mathclose{}}$ [is positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite). Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$ be the step that [Fisher scoring](#def-fisher-scoring) takes:
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} = {\mathopen{}\left({\mathcal{I}\mathopen{}\left({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*\right)\mathclose{}}\right)\mathclose{}}^{-1} {\ell'\mathopen{}\left({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*\right)\mathclose{}} \tag{2}$$
+>
+> Then there is a positive number $s_0$ such that, for every $s \in (0, s_0)$,
+>
+> $${\ell\mathopen{}\left({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^* + s \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\right)\mathclose{}} > {\ell\mathopen{}\left({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*\right)\mathclose{}} \tag{3}$$
+
+> **NOTE:**
+>
+> *Proof*. The score is ${\mathcal{I}\mathopen{}\left({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*\right)\mathclose{}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$ by [Equation 2](#eq-fisher-scoring-direction). The score is not $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$ is not $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ either. Let $h(s) = {\ell\mathopen{}\left({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^* + s \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\right)\mathclose{}}$. Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $0$ is
+>
+> $$\begin{aligned}
+> &h'(0)\\
+> &\quad= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} {\ell'\mathopen{}\left({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*\right)\mathclose{}}
+> && \text{(chain rule)}\\
+> &\quad= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}}^{\top} {\mathcal{I}\mathopen{}\left({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*\right)\mathclose{}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}
+> && \text{(insert)}\\
+> &\quad> 0
+> && \text{($\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$)}
+> \end{aligned}
+> \tag{4}$$
+>
+> The derivative $h'(0)$ is the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of $(h(s) - h(0)) / s$ as $s$ approaches $0$, so there is a positive $s_0$ for which that [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) is positive for every $s \in (0, s_0)$. So $h(s)$ exceeds $h(0)$ for those $s$, as [Equation 3](#eq-fisher-scoring-uphill) says.
+
+> **NOTE:**
+>
+> **Example 4 (Newton-Raphson and Fisher scoring on Darwin’s maize)** Darwin grew maize plants in 15 [pairs](https://morrison-lab.github.io/mcs/chapters/cartesian-products.html#def-ordered-pair), one plant of each pair cross-fertilized and the other self-fertilized. The `darwin` [data](model-validation.llms.md#def-data-set) in the `boot` package hold the difference in height of each pair, in eighths of an inch [\[7\]](#ref-fisher1935design). In 13 pairs the cross-fertilized plant was taller, and in the other two the self-fertilized plant was taller by 6 and 8.4 inches, so we model the differences as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) draws from a [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that allows extreme values, the Cauchy distribution. With center $\theta$ and scale $\gamma$, it has the [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf)
+>
+> $$\mathbb{p}(x \mid\theta) = \frac{1}{\pi \gamma \mathopen{}\left(1 + (x - \theta)^2 / \gamma^2\right)\mathclose{}} \tag{5}$$
+>
+> To keep one unknown parameter, we fix $\gamma$ at half the [interquartile range](exploratory-descriptive.llms.md#def-IQR) of the data, since the [quartiles](exploratory-descriptive.llms.md#def-quartiles) of a Cauchy distribution are $\theta- \gamma$ and $\theta+ \gamma$. The [score](intro-MLEs.llms.md#def-score) and the [Hessian](intro-MLEs.llms.md#def-hessian) of the $n= 15$ differences are
+>
+> $$\begin{aligned}
+> {\ell'\mathopen{}\left(\theta\right)\mathclose{}} &= \sum_{i=1}^n\frac{2 (x_i - \theta)}{\gamma^2 + (x_i - \theta)^2}\\
+> {\ell''\mathopen{}\left(\theta\right)\mathclose{}} &= \sum_{i=1}^n\frac{2 \mathopen{}\left((x_i - \theta)^2 - \gamma^2\right)\mathclose{}}{{\mathopen{}\left(\gamma^2 + (x_i - \theta)^2\right)\mathclose{}}^{2}}
+> \end{aligned}
+> \tag{6}$$
+>
+> A difference farther than $\gamma$ from $\theta$ adds a positive term to the Hessian, so the Hessian can be positive when the guess is far from most of the data. The [expected information](intro-MLEs.llms.md#def-einf) is the second moment of the score. For one difference, let $\phi$ be the number between $-\pi/2$ and $\pi/2$ for which $X - \theta= \gamma \tan \phi$. This $\phi$ is [uniform](https://morrison-lab.github.io/pds/random-variables.html#def-uniform) between those two numbers, so
+>
+> $$\begin{aligned}
+> &{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(\frac{2 (X - \theta)}{\gamma^2 + (X - \theta)^2}\right)\mathclose{}}^{2}\right]\mathclose{}}\\
+> &\quad= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(\frac{2 \gamma \tan \phi}{\gamma^2 + \gamma^2 \tan^2 \phi}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(insert)}\\
+> &\quad= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(\frac{2 \gamma \tan \phi}{\gamma^2 \mathopen{}\left(1 + \tan^2 \phi\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(factor)}\\
+> &\quad= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(\frac{\gamma}{\gamma} \cdot\frac{2 \tan \phi}{\gamma \mathopen{}\left(1 + \tan^2 \phi\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(group)}\\
+> &\quad= {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(\frac{2 \tan \phi}{\gamma \mathopen{}\left(1 + \tan^2 \phi\right)\mathclose{}}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(divide)}\\
+> &\quad= \frac{1}{\gamma^2} {\mathbb{E}\mathopen{}\left[{\mathopen{}\left(\frac{2 \tan \phi}{1 + \tan^2 \phi}\right)\mathclose{}}^{2}\right]\mathclose{}}
+> && \text{(factor)}\\
+> &\quad= \frac{1}{\gamma^2} {\mathbb{E}\mathopen{}\left[\sin^2 (2 \phi)\right]\mathclose{}}
+> && \text{(sine)}\\
+> &\quad= \frac{1}{2 \gamma^2}
+> && \text{(mean)}
+> \end{aligned}
+> \tag{7}$$
+>
+> The step marked “[sine](https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-sine)” uses $2 \tan \phi / \mathopen{}\left(1 + \tan^2 \phi\right)\mathclose{} = \sin (2 \phi)$. The last step uses the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $\sin^2 (2 \phi)$, which is $\tfrac12$.
+>
+> Information adds over independent [observations](exploratory-descriptive.llms.md#def-observation), so ${\mathcal{I}\mathopen{}\left(\theta\right)\mathclose{}} = n/ (2 \gamma^2)$. This value is positive at every $\theta$.
+>
+> Start both methods at ${\widehat{\theta}}^* = -10$, to the left of most of the differences:
+>
+> Show code
+>
+> ``` downlit
+> darwin_differences <- boot::darwin$y
+> cauchy_scale <- IQR(darwin_differences) / 2
+> theta_start <- -10
+> gap <- darwin_differences - theta_start
+> score_start <- sum(2 * gap / (cauchy_scale^2 + gap^2))
+> hessian_start <- sum(
+>   2 * (gap^2 - cauchy_scale^2) / (cauchy_scale^2 + gap^2)^2
+> )
+> information <- length(gap) / (2 * cauchy_scale^2)
+> nr_darwin <- theta_start - score_start / hessian_start
+> fs_darwin <- theta_start + score_start / information
+> c(
+>   score = score_start,
+>   hessian = hessian_start,
+>   newton_raphson = nr_darwin,
+>   fisher_scoring = fs_darwin
+> )
+> #>          score        hessian newton_raphson fisher_scoring 
+> #>      0.4772632      0.0079668    -69.9065274      8.3905439
+> ```
+>
+> The score is positive, so the [log-likelihood](intro-MLEs.llms.md#def-loglik) rises to the right. The Hessian is positive too, so [Newton-Raphson](#def-newton-raphson) divides by a number of the wrong sign and steps left, to $-69.9$. [Fisher scoring](#def-fisher-scoring) steps right, to $8.4$ ([Figure 23](#fig-darwin-uphill)). [Theorem 1](#thm-fisher-scoring-uphill) promises an increase only for a short enough part of that step. Here the whole step increases the log-likelihood too.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > theta_grid <- seq(-90, 90, by = 0.5)
+> > step_ends <- dplyr::tribble(
+> >   ~point, ~theta,
+> >   "Start", theta_start,
+> >   "Newton-Raphson", nr_darwin,
+> >   "Fisher scoring", fs_darwin
+> > )
+> > theta_values <- union(theta_grid, step_ends$theta)
+> > cauchy_curve <- tidyr::expand_grid(
+> >   theta = theta_values,
+> >   difference = darwin_differences
+> > ) |>
+> >   dplyr::summarise(
+> >     log_likelihood = sum(
+> >       dcauchy(difference, theta, cauchy_scale, log = TRUE)
+> >     ),
+> >     .by = theta
+> >   ) |>
+> >   labelled::set_variable_labels(
+> >     theta = "Center of the Cauchy model (eighths of an inch)",
+> >     log_likelihood = "Log-likelihood"
+> >   )
+> > step_points <- step_ends |>
+> >   dplyr::left_join(
+> >     cauchy_curve,
+> >     by = "theta", relationship = "one-to-one"
+> >   )
+> >
+> > cauchy_curve |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = theta, y = log_likelihood) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_point(
+> >     data = step_points,
+> >     ggplot2::aes(color = point, shape = point),
+> >     size = 4
+> >   ) +
+> >   ggplot2::labs(color = NULL, shape = NULL)
+> > ```
+> >
+> > [![The log-likelihood of the center of a Cauchy model for Darwin's 15 height differences, a curve with one peak near 25. From the starting value of -10, on the left slope, the Newton-Raphson step lands near -70, lower on the curve, and the Fisher scoring step lands near 8, higher on it.](mle-data-examples_files/figure-html/darwin-uphill-curve-1.png)](mle-data-examples_files/figure-html/darwin-uphill-curve-1.png "Figure 23: One step of each method from {\widehat{\theta}}^* = -10 on the log-likelihood of the Cauchy model for Darwin’s height differences. Newton-Raphson moves down the curve and Fisher scoring moves up.")
+> >
+> > Figure 23: One step of each method from ${\widehat{\theta}}^* = -10$ on the [log-likelihood](intro-MLEs.llms.md#def-loglik) of the Cauchy model for Darwin’s height differences. [Newton-Raphson](#def-newton-raphson) moves down the curve and [Fisher scoring](#def-fisher-scoring) moves up.
+
+> **NOTE:**
+>
+> *Remark 3* (Two safeguards for iterative maximization). A [Newton-Raphson](#def-newton-raphson) step can decrease the [log-likelihood](intro-MLEs.llms.md#def-loglik) in two ways. It can lead downhill, as in [Example 4](#exm-darwin-uphill), when the negative [Hessian](intro-MLEs.llms.md#def-hessian) at the guess is not a [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite). The usual remedy is to replace the negative Hessian by a nearby positive definite [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix). [Fisher scoring](#def-fisher-scoring) uses the [expected information](intro-MLEs.llms.md#def-einf), and [Theorem 1](#thm-fisher-scoring-uphill) shows that its direction is uphill. A step in an uphill direction can also be too long and pass the peak to where the log-likelihood is smaller than at the start. The usual remedy is to halve the step until the log-likelihood increases. Fisher scoring needs that safeguard too, since [Theorem 1](#thm-fisher-scoring-uphill) covers only short enough steps. The two failures and their remedies follow Zhou [\[8\]](#ref-zhou2025newton).
+
 # Definitions on this page
 
 - [Definition 1 (Newton-Raphson algorithm)](#def-newton-raphson)
@@ -1511,5 +1662,13 @@ E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression 
 \[6\]
 
 J. M. Hoenig and D. M. Heisey, “The abuse of power: The pervasive fallacy of power calculations for data analysis,” *The American Statistician*, vol. 55, no. 1, pp. 19–24, 2001, doi: [10.1198/000313001300339897](https://doi.org/10.1198/000313001300339897).
+
+\[7\]
+
+R. A. Fisher, *The design of experiments*. Edinburgh: Oliver; Boyd, 1935.
+
+\[8\]
+
+H. Zhou, “Newton’s method and Fisher scoring.” Lecture notes for Biostat M257, Statistical Computing, University of California, Los Angeles, 2025. Accessed: Oct. 26, 2026. \[Online\]. Available: <https://ucla-biostat-257.github.io/2025spring/slides/23-newton/newton.html>
 
 Back to top
