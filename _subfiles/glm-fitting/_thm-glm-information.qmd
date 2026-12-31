@@ -1,0 +1,57 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+::: {#thm-glm-information}
+#### The expected information of a GLM is a weighted sum of outer products
+
+Let the [outcomes](@pds:def-outcome) follow a [GLM](#def-glm) that meets the requirements of @thm-glm-score,
+and define $u_\iobs$, $\mean_\iobs$, $d_\iobs$, and $v_\iobs$ as in that result.
+Suppose also that $d_\iobs / v_\iobs$ is a [differentiable function](@mds:def-differentiable) of $u_\iobs$.
+Give [observation](#def-observation) $\iobs$ the [weight](@lads:def-weighted-sum) $w_\iobs = d_\iobs^2 / v_\iobs$. <!-- check-macro-expansions: allow -->
+Let $X$ be the [matrix](@lads:def-matrix) whose [rows](@lads:def-matrix-row) are $\tp{\vpredvar_\iobs}$,
+and let $W$ be the [diagonal matrix](@lads:def-diagonal-matrix) of the weights.
+Then the [expected information](#def-einf), given the [predictor](@pds:def-input) values, is
+
+$$
+\einff{\vcoef} = \sumin w_\iobs \, \oprod{\vpredvar_\iobs}{\vpredvar_\iobs} = \qform{W}{X}.
+$$ {#eq-glm-information}
+
+Source: @dobson4e [Section 4.3].
+:::
+
+::: proof
+Let $r_\iobs = d_\iobs / v_\iobs$.
+By @eq-glm-score, one term of entry $j$ of the [score](#def-score) is $r_\iobs \devof{\outvar_\iobs}{\mean_\iobs} \predvar_{\iobs j}$.
+Of the factors, only $r_\iobs$ and $\mean_\iobs$ vary with $\coef{k}$.
+The [product rule](@mds:thm-product-rule) gives
+
+$$
+\begin{aligned}
+&\deriv{\coef{k}} \sb{r_\iobs \devof{\outvar_\iobs}{\mean_\iobs} \predvar_{\iobs j}}\\
+&\quad= \paren{\deriv{\coef{k}} r_\iobs} \devof{\outvar_\iobs}{\mean_\iobs} \predvar_{\iobs j}\\
+&\qquad - r_\iobs \paren{\deriv{\coef{k}} \mean_\iobs} \predvar_{\iobs j}
+\end{aligned}
+$$ {#eq-glm-hessian-one}
+
+For the [expected information](#def-einf), replace $\outvar_\iobs$ by the [random](@pds:def-random-variable) [outcome](@pds:def-outcome) $\Outvar_\iobs$,
+and take the [conditional mean](@pds:def-cond-expectation) of the negative of @eq-glm-hessian-one.
+The [mean](@pds:def-expectation) of $\Outvar_\iobs$ is $\mean_\iobs$,
+so the first term has mean $0$.
+The second term does not involve the outcome.
+Its [derivative](@mds:def-derivative) is $\deriv{\coef{k}} \mean_\iobs = d_\iobs \predvar_{\iobs k}$ by the [chain rule](@mds:thm-chain-rule).
+The negative of the second term is then
+
+$$
+\begin{aligned}
+&r_\iobs \paren{\deriv{\coef{k}} \mean_\iobs} \predvar_{\iobs j}\\
+&\quad= \frac{d_\iobs}{v_\iobs} \cd d_\iobs \predvar_{\iobs k} \cd \predvar_{\iobs j}
+&& \text{(insert)}\\
+&\quad= \frac{d_\iobs^2}{v_\iobs} \predvar_{\iobs j} \predvar_{\iobs k}
+&& \text{(multiply)}\\
+&\quad= w_\iobs \predvar_{\iobs j} \predvar_{\iobs k}
+&& \text{(weight)}
+\end{aligned}
+$$ {#eq-glm-information-one}
+
+This product is entry $(j, k)$ of $w_\iobs \, \oprod{\vpredvar_\iobs}{\vpredvar_\iobs}$.
+Adding over the [observations](#def-observation) gives the first equality of @eq-glm-information,
+and the second equality writes that [sum](@mds:def-summation) as a product of three [matrices](@lads:def-matrix).
+:::

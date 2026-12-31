@@ -1,0 +1,68 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+::: {#exm-glm-irls-scoring-beetle}
+#### The first step for the beetles, and the built-in fit
+
+<!-- no-figure: the example compares coefficients, and the example of the algorithm draws the fitted curves -->
+
+```{r}
+#| include: false
+scoring_step <- solve(information0, score0) |>
+  unname()
+first_step <- glm_path[2, ] # nolint: base_subset_linter.
+step_gaps <- abs(scoring_step - first_step)
+stopifnot(step_gaps < 1e-8)
+```
+
+@exm-glm-score-beetle and @exm-glm-information-beetle give the [score](#def-score) and the [expected information](#def-einf) at $\vcoef^* = \vzero$.
+The [Fisher scoring](#def-fisher-scoring) step from there is
+
+$$
+\inv{\einff{\vzero}} \scoref{\vzero}
+\approx
+\begin{bmatrix} `r round(scoring_step[[1]], 3)` \\ `r round(scoring_step[[2]], 2)` \end{bmatrix}
+$$ {#eq-glm-scoring-beetle}
+
+As @thm-glm-irls-scoring says,
+the table in @exm-glm-irls-beetle has the same [coefficients](@lads:def-lincom-coefficient) in its [row](@lads:def-matrix-row) for step 1.
+The software for a [GLM](#def-glm) in R and in Python uses the same [algorithm](@mcs:def-algorithm) by default,
+and it returns the coefficients of the last row, up to rounding:
+
+::: {.panel-tabset group="language"}
+
+##### R
+
+```{r}
+#| label: glm-beetle-builtin
+#| code-fold: show
+probit_family <- binomial(link = "probit")
+glm_fit <- glm(
+  y ~ x,
+  family = probit_family,
+  data = beetle_rows
+)
+coef(glm_fit) |>
+  round(3)
+```
+
+##### Python
+
+```{python}
+#| label: glm-beetle-builtin-py
+#| code-fold: show
+import statsmodels.api as sm
+
+probit_link = sm.families.links.Probit()
+probit_family = sm.families.Binomial(link=probit_link)
+glm_fit = sm.GLM(y, X, family=probit_family).fit()
+glm_fit.params.round(3)
+```
+
+:::
+
+```{r}
+#| include: false
+last_step <- glm_path[n_steps + 1, ] # nolint: base_subset_linter.
+fit_gaps <- abs(coef(glm_fit) - last_step)
+stopifnot(fit_gaps < 5e-4)
+```
+:::

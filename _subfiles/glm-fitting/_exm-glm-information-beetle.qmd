@@ -1,0 +1,43 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+::: {#exm-glm-information-beetle}
+#### The information of the beetle model at zero coefficients
+
+<!-- no-figure: the example evaluates one matrix at one point -->
+
+```{r}
+#| include: false
+cross0 <- crossprod(beetle_x)
+information0 <- (2 / pi) * cross0
+```
+
+In the model of @exm-beetle-probit at $\vcoef = \vzero$,
+@exm-glm-score-beetle found $d_\iobs = 1 / \sqrt{2 \pi}$ and $v_\iobs = 1/4$ for every beetle.
+The [weight](@lads:def-weighted-sum) of each beetle is
+
+$$
+\begin{aligned}
+w_\iobs
+&= \frac{d_\iobs^2}{v_\iobs}
+&& \text{(weight)}\\
+&= \frac{1 / (2 \pi)}{1/4}
+&& \text{(insert)}\\
+&= \frac{2}{\pi}
+&& \text{(divide)}\\
+&\approx `r round(2 / pi, 4)`
+&& \text{(evaluate)}
+\end{aligned}
+$$ {#eq-beetle-weight}
+
+The weights are equal,
+so @thm-glm-information gives the [expected information](#def-einf) as that number times $\stprod{X}$:
+
+$$
+\begin{aligned}
+\einff{\vzero}
+&\approx `r round(2 / pi, 4)`
+\begin{bmatrix} `r n_beetles` & `r round(cross0[1, 2], 3)` \\ `r round(cross0[2, 1], 3)` & `r round(cross0[2, 2], 3)` \end{bmatrix}\\
+&\approx
+\begin{bmatrix} `r round(information0[1, 1], 1)` & `r round(information0[1, 2], 2)` \\ `r round(information0[2, 1], 2)` & `r round(information0[2, 2], 2)` \end{bmatrix}
+\end{aligned}
+$$ {#eq-glm-information-beetle}
+:::

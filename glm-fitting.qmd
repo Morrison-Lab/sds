@@ -1,0 +1,80 @@
+---
+title: "Fitting Generalized Linear Models"
+format:
+  html: default
+  revealjs:
+    output-file: glm-fitting-slides.html
+    shift-heading-level-by: 1
+  pdf:
+    output-file: glm-fitting-handout.pdf
+  docx:
+    output-file: glm-fitting-handout.docx
+resources:
+  - data/beetle.csv
+---
+
+{{< include sds/_subfiles/shared-config.qmd >}}
+
+```{r}
+#| label: python-packages
+#| include: false
+py_packages <- c("numpy", "pandas", "scipy", "statsmodels")
+reticulate::py_require(py_packages)
+```
+
+[Logistic regression](#def-logistic-regression) and [Poisson regression](#def-poisson-regression) are two [generalized linear models](#def-glm).
+The [score](#def-score) and the [expected information](#def-einf) have the same form for every such model,
+and one [algorithm](#def-glm-irls) fits them all.
+
+# A model without a canonical link {#sec-glm-fitting-example}
+
+{{< include sds/_subfiles/glm-fitting/_def-probit-link.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/glm-fitting/_exm-beetle-probit.qmd >}}
+
+# The score {#sec-glm-score}
+
+{{< include sds/_subfiles/glm-fitting/_thm-glm-score.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/glm-fitting/_exm-glm-score-beetle.qmd >}}
+
+# The information {#sec-glm-information}
+
+{{< include sds/_subfiles/glm-fitting/_thm-glm-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/glm-fitting/_exm-glm-information-beetle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/glm-fitting/_cor-glm-canonical-information.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/glm-fitting/_exm-glm-canonical-logistic.qmd >}}
+
+# Iteratively reweighted least squares {#sec-glm-irls}
+
+{{< include sds/_subfiles/glm-fitting/_def-glm-irls.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/glm-fitting/_exm-glm-irls-beetle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/glm-fitting/_thm-glm-irls-scoring.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/glm-fitting/_exm-glm-irls-scoring-beetle.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

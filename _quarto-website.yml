@@ -106,6 +106,8 @@ website:
             href: logistic-inference.qmd
           - text: "Poisson Regression"
             href: poisson-regression.qmd
+          - text: "Fitting Generalized Linear Models"
+            href: glm-fitting.qmd
           - text: "The Bootstrap"
             href: bootstrap.qmd
           - text: "Multiple Testing"
@@ -193,6 +195,8 @@ website:
             href: logistic-inference.qmd
           - text: "Poisson Regression"
             href: poisson-regression.qmd
+          - text: "Fitting Generalized Linear Models"
+            href: glm-fitting.qmd
           - text: "The Bootstrap"
             href: bootstrap.qmd
           - text: "Multiple Testing"

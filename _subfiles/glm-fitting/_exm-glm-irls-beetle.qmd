@@ -1,0 +1,157 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+::: {#exm-glm-irls-beetle}
+#### Fitting the beetle model by iteratively reweighted least squares
+
+The code fits the probit model of @exm-beetle-probit with the [algorithm](#def-glm-irls),
+starting from $\vcoef^* = \vzero$.
+Each pass computes the numbers in the definition for every beetle,
+and then does one weighted [least squares](#def-ols) fit.
+
+::: {.panel-tabset group="language"}
+
+##### R
+
+```{r}
+#| label: glm-irls-beetle
+#| code-fold: show
+n_steps <- 6
+glm_coef <- c(0, 0)
+glm_path <- matrix(
+  0,
+  nrow = n_steps + 1,
+  ncol = 2
+)
+for (step in seq_len(n_steps)) {
+  u <- drop(beetle_x %*% glm_coef)
+  fitted_mean <- pnorm(u)
+  slope <- dnorm(u)
+  outcome_var <- fitted_mean * (1 - fitted_mean)
+  w <- slope^2 / outcome_var
+  z <- u + (beetle_y - fitted_mean) / slope
+  step_fit <- lm.wfit(beetle_x, z, w)
+  glm_coef <- step_fit$coefficients
+  glm_path[step + 1, ] <- glm_coef # nolint: base_subset_linter.
+}
+glm_steps <- tibble::tibble(
+  step = 0:n_steps,
+  intercept = glm_path[, 1], # nolint: base_subset_linter.
+  slope = glm_path[, 2] # nolint: base_subset_linter.
+)
+glm_steps
+```
+
+##### Python
+
+```{python}
+#| label: glm-irls-beetle-py
+#| code-fold: show
+import numpy as np
+import pandas as pd
+from scipy.stats import norm
+
+beetle = pd.read_csv("data/beetle.csv")
+# one row per beetle: the first `killed` rows at each dose are deaths
+row_dose = beetle.index.repeat(beetle["beetles"])
+beetle_rows = beetle.loc[row_dose]
+row_number = beetle_rows.groupby("log10_dose").cumcount()
+died = row_number < beetle_rows["killed"]
+y = died.to_numpy(dtype=float)
+x = beetle_rows["log10_dose"].to_numpy() - 1.8
+ones = np.ones_like(x)
+X = np.column_stack([ones, x])
+
+n_steps = 6
+coef = np.zeros(2)
+path = [[0, 0.0, 0.0]]
+for step in range(1, n_steps + 1):
+    u = X @ coef
+    fitted_mean = norm.cdf(u)
+    slope = norm.pdf(u)
+    outcome_var = fitted_mean * (1 - fitted_mean)
+    w = slope**2 / outcome_var
+    z = u + (y - fitted_mean) / slope
+    # weighted least squares: scale each row by the root of its weight
+    root_w = np.sqrt(w)
+    scaled_x = X * root_w[:, None]
+    scaled_z = z * root_w
+    coef = np.linalg.lstsq(scaled_x, scaled_z)[0]
+    path.append([step, coef[0], coef[1]])
+
+step_columns = ["step", "intercept", "slope"]
+glm_steps = pd.DataFrame(path, columns=step_columns)
+glm_steps.round(4)
+```
+
+:::
+
+{{< slidebreak >}}
+
+@fig-glm-irls-beetle draws the curve $\normcdf\paren{\dprod{\vcoef^*}{\vpredvar}}$ after each of the first three steps.
+The starting curve has height $1/2$ at every dose,
+and the curves after the second and third steps are close together.
+
+```{r}
+#| label: fig-glm-irls-beetle
+#| fig-cap: >
+#|   Fitted probability of death after each step of iteratively
+#|   reweighted least squares, with the observed proportions as points.
+#| fig-alt: >
+#|   Line plot of the probability of death, 0 to 1, against the log base 10
+#|   dose, with the eight observed proportions as points.
+#|   The curve for step 0 is flat at 0.5.
+#|   The curves for steps 1, 2 and 3 are S-shaped, each steeper than the last,
+#|   and the curves for steps 2 and 3 pass close to the points.
+dose_range <- range(beetle$log10_dose)
+dose_grid <- seq(dose_range[[1]], dose_range[[2]], length.out = 201)
+step_curves <- glm_steps |>
+  dplyr::filter(step <= 3) |>
+  tidyr::expand_grid(log10_dose = dose_grid) |>
+  dplyr::mutate(
+    linear = intercept + slope * (log10_dose - 1.8),
+    fitted = pnorm(linear),
+    step = factor(step)
+  )
+death_label <- "Probability of death"
+step_label <- "Step"
+step_curves |>
+  ggplot() +
+  aes(
+    x = log10_dose,
+    y = fitted
+  ) +
+  geom_line(
+    aes(
+      color = step,
+      linetype = step
+    ),
+    linewidth = 1
+  ) +
+  geom_point(
+    data = beetle,
+    aes(y = prop_killed),
+    size = 2.5
+  ) +
+  coord_cartesian(ylim = probability_limits) +
+  labs(
+    x = dose_label,
+    y = death_label,
+    color = step_label,
+    linetype = step_label
+  ) +
+  theme(legend.position = "bottom")
+```
+
+```{r}
+#| include: false
+# The checks behind the numbers in the text and the alternative text.
+slope_changes <- diff(glm_steps$slope)
+last_change <- tail(slope_changes, 1)
+stopifnot(
+  slope_changes > 0,
+  last_change < 0.001
+)
+```
+
+The last step changes the [slope](#def-slr-slope) by less than $0.001$,
+so six steps are enough here.
+:::

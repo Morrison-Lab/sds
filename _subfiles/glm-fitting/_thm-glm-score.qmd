@@ -1,0 +1,73 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+::: {#thm-glm-score}
+#### The score of a GLM is a weighted sum of the predictor vectors
+
+Let the [outcomes](@pds:def-outcome) $\outvar_1, \ldots, \outvar_\nobs$ follow a [GLM](#def-glm)
+with coefficient vector $\vcoef$, <!-- check-term-links: allow: the coefficients of the model, not of a polynomial -->
+[link function](#def-link-function) $\link$,
+and [predictor](@pds:def-input) [vectors](@lads:def-column-vector) $\vpredvar_1, \ldots, \vpredvar_\nobs$.
+Let the [exponential family](#def-exponential-family) have the [statistic](#def-statistic) $\statf{\outvar} = \outvar$.
+For [observation](#def-observation) $\iobs$, let
+
+- $u_\iobs = \dprod{\vcoef}{\vpredvar_\iobs}$ be the [linear combination](@lads:def-linear-combination) of its predictor values,
+- $\mean_\iobs = \invlinkf{u_\iobs}$ be its [conditional mean](@pds:def-cond-expectation),
+- $d_\iobs = \dif{\mean_\iobs}{u_\iobs}$ be the [derivative](@mds:def-derivative) of the [inverse](@mcs:def-inverse-function) link at $u_\iobs$,
+- $v_\iobs = \condVar{\Outvar_\iobs}{\vPredvar_\iobs = \vpredvar_\iobs}$ be its [conditional variance](@pds:def-cond-variance).
+
+Suppose that the inverse link is [differentiable](@mds:def-differentiable), that each $v_\iobs$ is positive,
+and that each [natural parameter](#def-natural-parameter) is in the interior of its allowed values.
+Then the [score](#def-score) is a [weighted sum](@lads:def-weighted-sum) of the predictor vectors:
+
+$$
+\scoref{\vcoef} = \sumin \frac{d_\iobs}{v_\iobs} \devof{\outvar_\iobs}{\mean_\iobs} \, \vpredvar_\iobs.
+$$ {#eq-glm-score}
+
+Source: @dobson4e [Section 4.3].
+:::
+
+::: proof
+Let $\natparam_\iobs$ be the [natural parameter](#def-natural-parameter) of [observation](#def-observation) $\iobs$,
+let $\logpartition$ be the log-partition [function](@mcs:def-function),
+and let $\basemeasure$ be the function of the [outcome](@pds:def-outcome) alone in the form that defines an [exponential family](#def-exponential-family).
+The [log-likelihood](#def-loglik) of observation $\iobs$ is
+
+$$
+\llik_\iobs = \logf{\basemeasuref{\outvar_\iobs}} + \natparam_\iobs \outvar_\iobs - \logpartitionf{\natparam_\iobs}.
+$$ {#eq-glm-loglik-one}
+
+The [coefficients](@lads:def-lincom-coefficient) change $\llik_\iobs$ through a chain of four quantities:
+
+$$
+\vcoef \to u_\iobs \to \mean_\iobs \to \natparam_\iobs \to \llik_\iobs
+$$ {#eq-glm-chain}
+
+The [derivative](@mds:def-derivative) of each arrow is known:
+
+- @thm-log-partition-mean says that the derivative of $\logpartition$ at $\natparam_\iobs$ is $\mean_\iobs$,
+  and the derivative of $\natparam_\iobs \outvar_\iobs$ is $\outvar_\iobs$.
+  The derivative of $\llik_\iobs$ in $\natparam_\iobs$ is therefore $\devof{\outvar_\iobs}{\mean_\iobs}$.
+- @thm-log-partition-variance says that the derivative of $\mean_\iobs$ in $\natparam_\iobs$ is $v_\iobs$.
+  Since $v_\iobs$ is positive,
+  the derivative of the [inverse function](@mcs:def-inverse-function), $\natparam_\iobs$ in $\mean_\iobs$, is $1 / v_\iobs$.
+- The derivative of $\mean_\iobs$ in $u_\iobs$ is $d_\iobs$ by definition.
+- The [partial derivative](@vcods:def-partial-derivative) of $u_\iobs$ in $\coef{j}$ is $\predvar_{\iobs j}$, entry $j$ of $\vpredvar_\iobs$. <!-- check-forward-crossrefs: allow: the general definition is on the vector calculus site -->
+
+The [chain rule](@mds:thm-chain-rule) multiplies them:
+
+$$
+\begin{aligned}
+&\deriv{\coef{j}} \llik_\iobs\\
+&\quad= \dif{\llik_\iobs}{\natparam_\iobs} \, \dif{\natparam_\iobs}{\mean_\iobs} \, \dif{\mean_\iobs}{u_\iobs} \, \deriv{\coef{j}} u_\iobs
+&& \text{(chain)}\\
+&\quad= \devof{\outvar_\iobs}{\mean_\iobs} \cd \frac{1}{v_\iobs} \cd d_\iobs \cd \predvar_{\iobs j}
+&& \text{(insert)}\\
+&\quad= \frac{d_\iobs}{v_\iobs} \devof{\outvar_\iobs}{\mean_\iobs} \, \predvar_{\iobs j}
+&& \text{(reorder)}
+\end{aligned}
+$$ {#eq-glm-score-one}
+
+The outcomes are [independent](@pds:def-indpt) given their [predictor](@pds:def-input) values,
+so [the log-likelihood of the sample is the sum of the log-likelihoods of its observations](#thm-loglik-iid).
+Entry $j$ of the score is then the [sum](@mds:def-summation) of @eq-glm-score-one over $\iobs$.
+Those entries together are the [vector](@lads:def-column-vector) in @eq-glm-score.
+:::
