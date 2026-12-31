@@ -5,6 +5,7 @@ A **penalty** is a [function](@mcs:def-function) $\penfn$ that gives each parame
 which is larger for values that we want to avoid.
 
 Source: @wikipedia_regularization_mathematics.
+<!-- wiktionary-link: wrong-sense: penalty -->
 <!-- no-figure: a penalty is any such function; the example gives one -->
 <!-- def-prose-ok: a penalty has no formula of its own -->
 :::
