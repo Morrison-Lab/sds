@@ -1,4 +1,4 @@
-The [R-INLA](https://www.r-inla.org/what-is-inla) package fits [latent Gaussian models](#def-latent-gaussian-model),
+The [R-INLA](https://www.r-inla.org/whatisinla/) package fits [latent Gaussian models](#def-latent-gaussian-model),
 including models with thousands of latent variables that depend on one another,
 such as those for spatial [data](#def-data-set).
 For dependent latent variables,

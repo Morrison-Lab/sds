@@ -3,9 +3,10 @@
 :::{#def-latent-gaussian-model}
 #### Latent Gaussian model
 
-A **latent Gaussian model** is a [hierarchical model](#def-hierarchical-model) for [observations](#def-observation) $\vy$
+A **latent Gaussian model** is a [hierarchical model](#def-hierarchical-model)
+for $\nobs$ [observations](#def-observation) $\vy = (\outvar_1, \ldots, \outvar_\nobs)$
 with [hyperparameters](#def-hyperparameter) $\vparam$
-and unobserved variables $\vz = (\latent_1, \ldots, \latent_m)$, $m \geq n$,
+and unobserved variables $\vz = (\latent_1, \ldots, \latent_m)$, $m \geq \nobs$,
 that have the [multivariate Gaussian distribution](@pds:def-mvn) $\ndist{\vecf{\mean}(\vparam),\, \covmat(\vparam)}$ given $\vparam$ [@rue2009inla]:
 
 $$

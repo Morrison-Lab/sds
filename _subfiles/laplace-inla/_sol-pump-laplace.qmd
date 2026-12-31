@@ -29,9 +29,9 @@ $$
 \ea
 $$ {#eq-pump-derivatives}
 
-Substituting the [second derivative](@mds:def-second-derivative) at the [mode](@pds:def-mode) $\hat{\latent}_\iobs$ into @eq-laplace-approximation gives
+Substituting the [second derivative](@mds:def-second-derivative) at the [mode](@pds:def-mode) $\est{\latent}_\iobs$ into @eq-laplace-approximation gives
 
-$$\varpar_{\text{LA}} = \frac{1}{t_\iobs \expf{\hat{\latent}_\iobs} + 1 / \varpar}$$ {#eq-pump-laplace-variance}
+$$\varpar_{\text{LA}} = \frac{1}{t_\iobs \expf{\est{\latent}_\iobs} + 1 / \varpar}$$ {#eq-pump-laplace-variance}
 
 <!-- restated-ok: the result holds for this one model, and the next example uses it by its equation number -->
 

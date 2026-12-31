@@ -61,7 +61,7 @@ format:
 
 {{< slidebreak >}}
 
-{{< include sds/_subfiles/laplace-inla/_rem-inla-name.qmd >}}
+{{< include sds/_subfiles/laplace-inla/_rem-inla-grid-sum.qmd >}}
 
 {{< slidebreak >}}
 

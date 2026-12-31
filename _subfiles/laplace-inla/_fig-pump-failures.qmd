@@ -5,7 +5,8 @@
 #| code-fold: true
 #| fig-alt: >-
 #|   Dot plot of failures per thousand hours for ten pumps, on a log scale.
-#|   Pumps 1 to 4 are near 0.1, pumps 5 to 8 are between 0.5 and 1,
+#|   Pumps 1 to 4 are between 0.05 and 0.12,
+#|   pumps 5 to 8 are between 0.5 and 1,
 #|   and pumps 9 and 10 are near 2.
 #| fig-height: 4
 pumps |>
