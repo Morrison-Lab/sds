@@ -131,9 +131,9 @@ format:
 
 # Further reading {#sec-bootstrap-reading}
 
-- Chapter 9 of @baumer2021mdsr, on
-  [statistical foundations](https://mdsr-book.github.io/mdsr2e/ch-foundations.html),
-  introduces sampling distributions and the bootstrap with code in R.
+- [Chapter 9](https://mdsr-book.github.io/mdsr2e/ch-foundations.html) of @baumer2021mdsr
+  introduces [sampling distributions](#def-sampling-distribution)
+  and the bootstrap with code in R.
   The authors also have a [draft of the third edition](https://mdsr-book.github.io/mdsr3e/) online.
 - Chapter 24 of Lange's textbook [@lange2010numerical]
   covers permutation tests and the bootstrap,
