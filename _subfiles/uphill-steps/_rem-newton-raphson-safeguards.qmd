@@ -1,0 +1,15 @@
+::: {#rem-newton-raphson-safeguards}
+#### Two safeguards for iterative maximization
+
+A [Newton-Raphson](#def-newton-raphson) step can decrease the [log-likelihood](#def-loglik) in two ways.
+It can lead downhill, as in @exm-darwin-uphill,
+when the negative [Hessian](#def-hessian) at the guess is not a [positive definite matrix](@lads:def-positive-definite).
+The usual remedy is to replace the negative Hessian by a nearby positive definite [matrix](@lads:def-matrix).
+[Fisher scoring](#def-fisher-scoring) uses the [expected information](#def-einf),
+and @thm-fisher-scoring-uphill shows that its direction is uphill.
+A step in an uphill direction can also be too long and pass the peak to where the log-likelihood is smaller than at the start.
+The usual remedy is to halve the step until the log-likelihood increases.
+Fisher scoring needs that safeguard too,
+since @thm-fisher-scoring-uphill covers only short enough steps.
+The two failures and their remedies follow @zhou2025newton.
+:::

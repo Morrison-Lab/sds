@@ -21,6 +21,25 @@ format:
 
 {{< include sds/_subfiles/HERS-example.qmd >}}
 
+# Steps that climb the log-likelihood {#sec-uphill-steps}
+
+[Newton-Raphson](#def-newton-raphson) divides the [score](#def-score) by the [observed information](#def-oinf),
+which can be negative
+when the guess is far from the [maximum](@mds:def-maximum),
+and the step then leads downhill.
+[Fisher scoring](#def-fisher-scoring) divides by the [expected information](#def-einf),
+which for one parameter is [the mean of the squared score](#thm-score-second-moment) and so is never negative.
+
+{{< include sds/_subfiles/uphill-steps/_thm-fisher-scoring-uphill.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/uphill-steps/_exm-darwin-uphill.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/uphill-steps/_rem-newton-raphson-safeguards.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

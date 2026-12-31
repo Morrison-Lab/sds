@@ -1,0 +1,95 @@
+<!-- check-literal-math-letters: ignore-file: x and X are height differences here, not predictors, and gamma and phi have no macro -->
+::: {#exm-darwin-uphill}
+#### Newton-Raphson and Fisher scoring on Darwin's maize
+
+Darwin grew maize plants in 15 [pairs](@mcs:def-ordered-pair),
+one plant of each pair cross-fertilized and the other self-fertilized.
+The `darwin` [data](#def-data-set) in the `boot` package hold the difference in height of each pair, in eighths of an inch [@fisher1935design]. <!-- check-forward-crossrefs: allow: the everyday sense of data, linked for reference -->
+In 13 pairs the cross-fertilized plant was taller,
+and in the other two the self-fertilized plant was taller by 6 and 8.4 inches,
+so we model the differences as [independent](@pds:def-indpt) draws from a [distribution](@pds:def-distribution) that allows extreme values, the Cauchy distribution.
+With center $\param$ and scale $\gamma$, it has the [density](@pds:def-pdf)
+
+$$\p(x \given \param) = \frac{1}{\pi \gamma \paren{1 + (x - \param)^2 / \gamma^2}}$$ {#eq-cauchy-density}
+
+To keep one unknown parameter, we fix $\gamma$ at half the [interquartile range](#def-IQR) of the data,
+since the [quartiles](#def-quartiles) of a Cauchy distribution are $\param - \gamma$ and $\param + \gamma$.
+The [score](#def-score) and the [Hessian](#def-hessian) of the $\nobs = 15$ differences are
+
+$$
+\begin{aligned}
+\scoref{\param} &= \sumin \frac{2 (x_i - \param)}{\gamma^2 + (x_i - \param)^2}\\
+\hessf{\param} &= \sumin \frac{2 \paren{(x_i - \param)^2 - \gamma^2}}{\sqf{\gamma^2 + (x_i - \param)^2}}
+\end{aligned}
+$$ {#eq-cauchy-score}
+
+A difference farther than $\gamma$ from $\param$ adds a positive term to the Hessian,
+so the Hessian can be positive
+when the guess is far from most of the data.
+The [expected information](#def-einf) is the second moment of the score.
+For one difference, let $\phi$ be the number between $-\pi/2$ and $\pi/2$ for which $X - \param = \gamma \tan \phi$.
+This $\phi$ is [uniform](@pds:def-uniform) between those two numbers,
+so
+
+$$
+\begin{aligned}
+&\E{\sqf{\frac{2 (X - \param)}{\gamma^2 + (X - \param)^2}}}\\
+&\quad= \E{\sqf{\frac{2 \gamma \tan \phi}{\gamma^2 + \gamma^2 \tan^2 \phi}}}
+&& \text{(insert)}\\
+&\quad= \E{\sqf{\frac{2 \gamma \tan \phi}{\gamma^2 \paren{1 + \tan^2 \phi}}}}
+&& \text{(factor)}\\
+&\quad= \E{\sqf{\frac{\gamma}{\gamma} \cd \frac{2 \tan \phi}{\gamma \paren{1 + \tan^2 \phi}}}}
+&& \text{(group)}\\
+&\quad= \E{\sqf{\frac{2 \tan \phi}{\gamma \paren{1 + \tan^2 \phi}}}}
+&& \text{(divide)}\\
+&\quad= \frac{1}{\gamma^2} \E{\sqf{\frac{2 \tan \phi}{1 + \tan^2 \phi}}}
+&& \text{(factor)}\\
+&\quad= \frac{1}{\gamma^2} \E{\sin^2 (2 \phi)}
+&& \text{(sine)}\\
+&\quad= \frac{1}{2 \gamma^2}
+&& \text{(mean)}
+\end{aligned}
+$$ {#eq-cauchy-information}
+
+The step marked "[sine](@mds:def-sine)" uses $2 \tan \phi / \paren{1 + \tan^2 \phi} = \sin (2 \phi)$.
+The last step uses the [mean](@pds:def-expectation) of $\sin^2 (2 \phi)$,
+which is $\tfrac12$.
+
+Information adds over independent [observations](#def-observation),
+so $\einff{\param} = \nobs / (2 \gamma^2)$.
+This value is positive at every $\param$.
+
+Start both methods at $\esttmp{\param} = -10$, to the left of most of the differences:
+
+```{r}
+#| label: darwin-one-step
+#| code-fold: show
+darwin_differences <- boot::darwin$y
+cauchy_scale <- IQR(darwin_differences) / 2
+theta_start <- -10
+gap <- darwin_differences - theta_start
+score_start <- sum(2 * gap / (cauchy_scale^2 + gap^2))
+hessian_start <- sum(
+  2 * (gap^2 - cauchy_scale^2) / (cauchy_scale^2 + gap^2)^2
+)
+information <- length(gap) / (2 * cauchy_scale^2)
+nr_darwin <- theta_start - score_start / hessian_start
+fs_darwin <- theta_start + score_start / information
+c(
+  score = score_start,
+  hessian = hessian_start,
+  newton_raphson = nr_darwin,
+  fisher_scoring = fs_darwin
+)
+```
+
+The score is positive,
+so the [log-likelihood](#def-loglik) rises to the right.
+The Hessian is positive too,
+so [Newton-Raphson](#def-newton-raphson) divides by a number of the wrong sign and steps left, to $`r round(nr_darwin, 1)`$.
+[Fisher scoring](#def-fisher-scoring) steps right, to $`r round(fs_darwin, 1)`$ (@fig-darwin-uphill).
+@thm-fisher-scoring-uphill promises an increase only for a short enough part of that step.
+Here the whole step increases the log-likelihood too.
+
+{{< include sds/_subfiles/uphill-steps/_fig-darwin-uphill.qmd >}}
+:::
