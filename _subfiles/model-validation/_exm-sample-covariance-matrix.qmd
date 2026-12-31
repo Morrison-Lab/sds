@@ -23,10 +23,14 @@ cars_cov <- outer_products / (nrow(centered_cars) - 1)
 builtin_cov <- cov(cars)
 same_matrix <- all.equal(cars_cov, builtin_cov)
 stopifnot(same_matrix)
+weight_power_cov <- cov(
+  mtcars$wt,
+  mtcars$hp
+)
 cars_cov
 ```
 
-The entry `r round(cars_cov[["wt", "hp"]], 1)` is positive.
+The entry `r round(weight_power_cov, 1)` is positive.
 @fig-sample-covariance-matrix shows the reason:
 most cars are above the mean in both terms or below it in both,
 and those cars have a positive product.

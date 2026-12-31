@@ -10,12 +10,7 @@ $$
 \ecovmat = \frac{1}{\abs{\obsidx} - 1}\,\sscp.
 $$ {#eq-cross-product-covariance}
 
-::: {.callout-note collapse="true"}
-#### Source
-
-I restated this result from Sanchez [-@sanchez2020matrix4sl, {Matrix Cross-Products}],
-whose chapter is [online](https://www.gastonsanchez.com/matrix4sl/cross-products.html#cross-products).
-:::
+Source: @sanchez2020matrix4sl [{Matrix Cross-Products}].
 
 :::
 
