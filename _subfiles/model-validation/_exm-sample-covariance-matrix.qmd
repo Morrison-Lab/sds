@@ -11,7 +11,8 @@ The result matches R's `cov()`.
 ```{r}
 #| label: sample-covariance-matrix
 #| code-fold: show
-cars <- as.matrix(mtcars[c("wt", "hp")])
+car_columns <- mtcars[c("wt", "hp")]
+cars <- as.matrix(car_columns)
 centered_cars <- scale(
   cars,
   center = TRUE,
