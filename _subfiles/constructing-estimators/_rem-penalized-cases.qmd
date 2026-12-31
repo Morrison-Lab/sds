@@ -1,7 +1,7 @@
 ::: {#rem-penalized-cases}
 #### Familiar penalized estimates
 
-Several [estimates](#def-estimate) are [penalized estimates](#def-penalized-estimate):
+Several common [estimates](#def-estimate) are [penalized estimates](#def-penalized-estimate) or close to one:
 
 - **[Ridge regression](@lds:def-ridge-regression)** adds a multiple of the [sum](@mds:def-summation) of the [squared](@mds:def-square) [slopes](@mds:def-slope) to the [squared error](@pds:def-squared-error-loss) of a [linear regression](#def-linear-regression). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
 - **[The lasso](@lds:def-lasso)** adds a multiple of the sum of the [absolute values](@mds:def-absolute-value) of the slopes. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->

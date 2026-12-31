@@ -1,0 +1,9 @@
+::: {#rem-strategy-inputs}
+#### Some strategies need another choice
+
+Some strategies also need a choice from you, such as a [loss function](@pds:def-loss-function).
+Later sections add three more choices of this kind:
+a [penalty](#def-penalty), a [prior distribution](#def-prior), and the [probabilities](@pds:def-probability) with which a design selects units. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+Each choice gives its own rule $S$.
+<!-- check-literal-math-letters: ignore-file: S is the strategy in the definition -->
+:::

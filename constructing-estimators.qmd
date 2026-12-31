@@ -27,6 +27,10 @@ format:
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/constructing-estimators/_rem-strategy-inputs.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/constructing-estimators/_rem-strategy-formula.qmd >}}
 
 # Matching the sample
