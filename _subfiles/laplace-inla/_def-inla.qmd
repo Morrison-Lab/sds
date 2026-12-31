@@ -15,7 +15,7 @@ is the following [weighted average](@lads:def-weighted-average) [@rue2009inla;
 
 $$
 \ba
-\tilde{\p}(\latent_\iobs \given \vy) &\eqdef \sumkK w_k\, \tilde{\p}(\latent_\iobs \given \vy, \vparam_k)\\
+\tilde{\p}(\latent_\iobs \given \vy) &\eqdef \sumto{k}{K} w_k\, \tilde{\p}(\latent_\iobs \given \vy, \vparam_k)\\
 w_k &\eqdef \frac{\tilde{\p}(\vy \given \vparam_k)\, \p(\vparam_k)}{\sumto{j}{K} \tilde{\p}(\vy \given \vparam_j)\, \p(\vparam_j)}
 \ea
 $$ {#eq-inla}

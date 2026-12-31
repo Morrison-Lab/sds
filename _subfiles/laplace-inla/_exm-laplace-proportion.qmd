@@ -15,11 +15,17 @@ $$
 &\quad= -\frac{r}{\sqf{r/n}} - \frac{n - r}{\sqf{1 - r/n}}
 && \text{(derive)}
 \\
+&\quad= -\frac{n (r/n)}{\sqf{r/n}} - \frac{n (1 - r/n)}{\sqf{1 - r/n}}
+&& \text{(rewrite)}
+\\
 &\quad= -\frac{n}{r/n} - \frac{n}{1 - r/n}
-&& \text{(simplify)}
+&& \text{(divide)}
+\\
+&\quad= -\frac{n (1 - r/n) + n (r/n)}{(r/n)(1 - r/n)}
+&& \text{(combine)}
 \\
 &\quad= -\frac{n}{(r/n)(1 - r/n)}
-&& \text{(combine)}
+&& \text{(add)}
 \ea
 $$ {#eq-laplace-proportion-curvature}
 
