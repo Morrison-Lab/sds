@@ -5,6 +5,8 @@ Find the [plug-in estimate](#def-plug-in-estimate) of the [variance](@pds:def-va
 from [observed values](@pds:def-realization) $\dsn{\rvar}$.
 :::
 
+{{< slidebreak >}}
+
 ::: {#sol-plug-in-variance}
 #### Find the plug-in estimate of a variance
 

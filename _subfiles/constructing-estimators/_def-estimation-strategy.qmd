@@ -9,6 +9,9 @@ $$
 S: \paren{\model, \param} \mapsto \eparam(\cdot).
 $$ {#eq-def-estimation-strategy}
 
+Some strategies also need a choice from you, such as a [loss function](@pds:def-loss-function).
+Each choice gives its own rule $S$.
+
 See @CaseBerg01 [Sec. 7.2, p. 312] for methods of finding estimators.
 <!-- no-figure: a rule for choosing an estimator has no shape to draw -->
 <!-- check-literal-math-letters: ignore-file: S names a strategy in this definition only -->

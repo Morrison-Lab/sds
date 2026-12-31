@@ -10,6 +10,8 @@ from [observed values](@pds:def-realization) $\dsn{\rvar}$.
 <!-- check-literal-math-letters: ignore-file: U is the index of a randomly chosen observation -->
 :::
 
+{{< slidebreak >}}
+
 ::: {#sol-plug-in-expectation}
 #### Find the plug-in estimate of an expectation
 

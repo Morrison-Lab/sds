@@ -98,7 +98,7 @@ format:
 ::: {.reading}
 - @hoggtanis2015 [Sec. 6.4, pp. 264--276] covers [maximum likelihood](#def-mle) and [method of moments](#def-method-of-moments) estimation. <!-- check-term-links: allow: "estimation": the activity, as in the book's section title --> <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
 - @CaseBerg01 [Sec. 7.2, pp. 312--329] covers methods of finding estimators.
-- @rice2007mathematical [Secs. 8.3--8.4, pp. 257--266] covers parameter estimation and the method of moments. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> <!-- check-term-links: allow: "estimation": the activity, not a term -->
+- @rice2007mathematical [Secs. 8.3--8.4, pp. 257--266] covers parameter estimation and the method of moments. <!-- check-forward-crossrefs: allow: this line names a topic of the book, which the next page defines --> <!-- check-term-links: allow: "estimation": the activity, not a term -->
 :::
 
 # Accuracy of estimators {#sec-est-accuracy}

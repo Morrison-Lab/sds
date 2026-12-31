@@ -6,6 +6,8 @@ $\avgin \sqf{\rvar_\iobs - \mean}$
 by setting its [derivative](@mds:def-derivative) to zero.
 :::
 
+{{< slidebreak >}}
+
 ::: {#sol-squared-error-mean}
 #### Minimize the average squared error
 
