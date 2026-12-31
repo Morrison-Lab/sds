@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 22:26:27 (PST)
+Last modified: 2026-12-30 22:57:41 (PST)
 
 Fitting a regression by [least squares](correlation-regression.llms.md#def-ols), by the smallest [mean squared error](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-prediction-mse), and by [maximum likelihood](intro-MLEs.llms.md#def-mle) under [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) errors all give the same [estimate](estimation.llms.md#def-estimate) of the parameters of the [conditional mean](https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation).
 
@@ -788,6 +788,303 @@ slope_curve
 >
 > *Remark 2* (The partial F-test is exact where the likelihood ratio test is approximate). [Theorem 4](#thm-lrt-partial-f) shows that a larger [partial F-statistic](r-squared-nested-models.llms.md#def-partial-f-test) always comes with a larger [likelihood ratio statistic](intro-MLEs.llms.md#def-lrt-stat) for a fixed number of [observations](exploratory-descriptive.llms.md#def-observation) and fixed numbers of [coefficients](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient) in the two models. What separates the [partial F-test](r-squared-nested-models.llms.md#def-partial-f-test) from the [likelihood ratio test](intro-MLEs.llms.md#def-lrt-stat) is the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that turns each [statistic](sufficiency.llms.md#def-statistic) into a [p-value](inference.llms.md#def-p-value). The partial F-test uses the [exact null distribution](r-squared-nested-models.llms.md#thm-partial-f-null) for [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) [errors](model-validation.llms.md#def-noise), whatever the [sample](exploratory-descriptive.llms.md#def-sample) size. The likelihood ratio test uses the $\chi^{2}_{\operatorname{df}}$ distribution of [Wilks’s theorem](intro-MLEs.llms.md#thm-wilks), which [Theorem 5](#thm-partial-f-large-sample) shows is also the large-sample distribution of $\operatorname{df}$ times the partial F-statistic. [Corollary 3](#cor-lrt-partial-f-limit) shows that the two statistics are themselves close in large samples, so their p-values are close there. In small samples the partial F-test is the better choice for [linear regressions](correlation-regression.llms.md#def-linear-regression). The likelihood ratio test also covers models that [least squares](correlation-regression.llms.md#def-ols) does not fit, such as [Poisson models for counts](intro-MLEs.llms.md#exm-wilks-poisson).
 
+# 6 Nonlinear least squares
+
+When the [mean function](model-validation.llms.md#def-mean-function) $\mu(x; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ of the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) is not [linear](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) in its [parameters](bayesian-inference.llms.md#def-parameter-space), [least squares](correlation-regression.llms.md#def-ols) has no closed-form [estimate](estimation.llms.md#def-estimate) in general, and we search for the estimate step by step. Each step uses two quantities at the current guess ${\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*$. The first is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}$ of [residuals](correlation-regression.llms.md#def-rss), with entries
+
+$$\hat{\varepsilon}_i = y_i - \mu(x_i; {\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*) \tag{31}$$
+
+The second is the [Jacobian matrix](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html#def-jacobian-matrix) $\mathbf{J}$ of the mean function, with one [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) per [observation](exploratory-descriptive.llms.md#def-observation) and one [column](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) per parameter:
+
+$$\mathbf{J}_{ij} = \left.\frac{\partial \mu(x_i; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})}{\partial \theta_j}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}= {\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*} \tag{32}$$
+
+> **NOTE:**
+>
+> **Definition 1 (Gauss-Newton algorithm)**
+>
+> The **Gauss-Newton algorithm** for [least squares](correlation-regression.llms.md#def-ols) is an [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) that repeats the update in [Equation 33](#eq-gauss-newton). It computes $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}$ from [Equation 31](#eq-nls-residual) and $\mathbf{J}$ from [Equation 32](#eq-nls-jacobian) again at each new guess [\[1\]](#ref-wikipedia_gauss-newton_algorithm):
+>
+> $${\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^* \leftarrow {\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^* + {\mathopen{}\left({\mathbf{J}}^{\top} \mathbf{J}\right)\mathclose{}}^{-1} {\mathbf{J}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}
+> \tag{33}$$
+
+> **NOTE:**
+>
+> **Theorem 6 (The Gauss-Newton step is the Fisher scoring step for Gaussian outcomes)** Let the [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) follow the [conditional Gaussian model](correlation-regression.llms.md#def-cond-gaussian) of [Theorem 1](#thm-gaussian-loglik-rss) with a known [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$. Suppose the [mean function](model-validation.llms.md#def-mean-function) has [continuous](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-continuous-on) [second partial derivatives](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-second-partial-derivative) in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, and ${\mathbf{J}}^{\top} \mathbf{J}$ is [invertible](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse). Then the [Fisher scoring](mle-data-examples.llms.md#def-fisher-scoring) step from ${\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*$ is the [Gauss-Newton step](#def-gauss-newton):
+>
+> $${\mathopen{}\left({\mathcal{I}\mathopen{}\left({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*\right)\mathclose{}}\right)\mathclose{}}^{-1} {\ell'\mathopen{}\left({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*\right)\mathclose{}} = {\mathopen{}\left({\mathbf{J}}^{\top} \mathbf{J}\right)\mathclose{}}^{-1} {\mathbf{J}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}
+> \tag{34}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\mu_i$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\mu(x_i; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$. [Theorem 1](#thm-gaussian-loglik-rss) gives the [log-likelihood](intro-MLEs.llms.md#def-loglik), and only its term with the [residual sum of squares](correlation-regression.llms.md#def-rss) varies with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$. The chain rule gives the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of one [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [residual](correlation-regression.llms.md#def-rss):
+>
+> $$\frac{\partial}{\partial \theta_j} {\mathopen{}\left(y_i - \mu_i\right)\mathclose{}}^{2} = -2 {\mathopen{}\left(y_i - \mu_i\right)\mathclose{}} \frac{\partial}{\partial \theta_j} \mu_i
+> \tag{35}$$
+>
+> Entry $j$ of the [score](intro-MLEs.llms.md#def-score) is then
+>
+> $$\begin{aligned}
+> &\frac{\partial}{\partial \theta_j} {\ell\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\right)\mathclose{}}\\
+> &\quad= -\frac{1}{2\sigma^2} \sum_{i=1}^n\frac{\partial}{\partial \theta_j} {\mathopen{}\left(y_i - \mu_i\right)\mathclose{}}^{2}
+> && \text{(sum)}\\
+> &\quad= \frac{1}{\sigma^2} \sum_{i=1}^n{\mathopen{}\left(y_i - \mu_i\right)\mathclose{}} \frac{\partial}{\partial \theta_j} \mu_i
+> && \text{(insert)}
+> \end{aligned}
+> \tag{36}$$
+>
+> At ${\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*$, entry $j$ of the score is entry $j$ of ${\mathbf{J}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}} / \sigma^2$. The factor $1/\sigma^2$ does not vary with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, so leave it out until [Equation 39](#eq-nls-information). The product rule gives the derivative in $\theta_k$ of one term of [Equation 36](#eq-nls-score) without that factor:
+>
+> $$\begin{aligned}
+> &\frac{\partial}{\partial \theta_k} \mathopen{}\left[{\mathopen{}\left(y_i - \mu_i\right)\mathclose{}} \frac{\partial}{\partial \theta_j} \mu_i\right]\mathclose{}\\
+> &\quad= {\mathopen{}\left(y_i - \mu_i\right)\mathclose{}} \frac{\partial}{\partial \theta_k} \frac{\partial}{\partial \theta_j} \mu_i\\
+> &\qquad - \mathopen{}\left(\frac{\partial}{\partial \theta_k} \mu_i\right)\mathclose{} \mathopen{}\left(\frac{\partial}{\partial \theta_j} \mu_i\right)\mathclose{}
+> \end{aligned}
+> \tag{37}$$
+>
+> For the [expected information](intro-MLEs.llms.md#def-einf), replace each $y_i$ by the [random](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $Y_i$, and take the [expectation of](https://morrison-lab.github.io/pds/expectation.html#def-expectation) the negative. Since $\mu_i$ is the expectation of $Y_i$, the term with ${\mathopen{}\left(Y_i - \mu_i\right)\mathclose{}}$ has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $0$, and only the other term is left:
+>
+> $$\begin{aligned}
+> &{\mathbb{E}\mathopen{}\left[-\frac{\partial}{\partial \theta_k} \mathopen{}\left[{\mathopen{}\left(Y_i - \mu_i\right)\mathclose{}} \frac{\partial}{\partial \theta_j} \mu_i\right]\mathclose{}\right]\mathclose{}}\\
+> &\quad= \mathopen{}\left(\frac{\partial}{\partial \theta_k} \mu_i\right)\mathclose{} \mathopen{}\left(\frac{\partial}{\partial \theta_j} \mu_i\right)\mathclose{}
+> \end{aligned}
+> \tag{38}$$
+>
+> At ${\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*$, this product is $\mathbf{J}_{ik} \mathbf{J}_{ij}$. Its [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over $i$ is entry $(k, j)$ of ${\mathbf{J}}^{\top} \mathbf{J}$. Putting the factor $1/\sigma^2$ back gives
+>
+> $${\mathcal{I}\mathopen{}\left({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*\right)\mathclose{}} = \frac{1}{\sigma^2} {\mathbf{J}}^{\top} \mathbf{J} \tag{39}$$
+>
+> The step is then
+>
+> $$\begin{aligned}
+> &{\mathopen{}\left({\mathcal{I}\mathopen{}\left({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*\right)\mathclose{}}\right)\mathclose{}}^{-1} {\ell'\mathopen{}\left({\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^*\right)\mathclose{}}\\
+> &\quad= {\mathopen{}\left(\frac{1}{\sigma^2} {\mathbf{J}}^{\top} \mathbf{J}\right)\mathclose{}}^{-1} \frac{1}{\sigma^2} {\mathbf{J}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}
+> && \text{(insert)}\\
+> &\quad= \sigma^2{\mathopen{}\left({\mathbf{J}}^{\top} \mathbf{J}\right)\mathclose{}}^{-1} \frac{1}{\sigma^2} {\mathbf{J}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}
+> && \text{(invert)}\\
+> &\quad= \sigma^2\cdot\frac{1}{\sigma^2} {\mathopen{}\left({\mathbf{J}}^{\top} \mathbf{J}\right)\mathclose{}}^{-1} {\mathbf{J}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}
+> && \text{(reorder)}\\
+> &\quad= {\mathopen{}\left({\mathbf{J}}^{\top} \mathbf{J}\right)\mathclose{}}^{-1} {\mathbf{J}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}
+> && \text{(divide)}
+> \end{aligned}
+> \tag{40}$$
+
+> **NOTE:**
+>
+> **Example 9 (Gauss-Newton for an enzyme reaction)** R includes [data](model-validation.llms.md#def-data-set) on the [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of an enzyme reaction, `Puromycin`, measured at several concentrations of the substrate, the chemical that the enzyme acts on [\[2, Appendix A1.3\]](#ref-bates1988nonlinear). For the 12 runs with enzyme treated with puromycin, we model the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) rate at concentration $x$ with the Michaelis-Menten curve,
+>
+> $$\mu(x; \theta_1, \theta_2) = \frac{\theta_1 x}{\theta_2 + x}
+> \tag{41}$$
+>
+> The rate levels off at $\theta_1$, and reaches half of $\theta_1$ at concentration $\theta_2$. The curve is not a [linear function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) of $\theta_2$, so [least squares](correlation-regression.llms.md#def-ols) has no closed form here. The two [columns of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathbf{J}$ come from differentiating [Equation 41](#eq-michaelis-menten):
+>
+> $$\mathbf{J}_{i1} = \frac{x_i}{\theta_2 + x_i}
+> \qquad
+> \mathbf{J}_{i2} = -\frac{\theta_1 x_i}{{\mathopen{}\left(\theta_2 + x_i\right)\mathclose{}}^{2}}
+> \tag{42}$$
+>
+> The highest rates are near 200, and the rates at concentration 0.06 are about half of that, so we start at ${\widehat{\theta}}^*_1 = 200$ and ${\widehat{\theta}}^*_2 = 0.05$. The [Gauss-Newton step](#def-gauss-newton) is the least squares fit of the [residuals](correlation-regression.llms.md#def-rss) on the columns of $\mathbf{J}$, so [`lm()`](https://rdrr.io/r/stats/lm.html) computes it:
+>
+> Show code
+>
+> ``` downlit
+> treated <- datasets::Puromycin |>
+>   dplyr::filter(state == "treated")
+> top_rate <- 200
+> half_conc <- 0.05
+> puromycin_steps <- dplyr::tibble(step = 0, top_rate, half_conc)
+> for (iteration in 1:4) {
+>   residual_fit <- treated |>
+>     dplyr::mutate(
+>       residual = rate - top_rate * conc / (half_conc + conc),
+>       slope_1 = conc / (half_conc + conc),
+>       slope_2 = -top_rate * conc / (half_conc + conc)^2
+>     ) |>
+>     lm(formula = residual ~ 0 + slope_1 + slope_2)
+>   update <- coef(residual_fit)
+>   top_rate <- top_rate + update[["slope_1"]]
+>   half_conc <- half_conc + update[["slope_2"]]
+>   puromycin_steps <- puromycin_steps |>
+>     dplyr::add_row(step = iteration, top_rate, half_conc)
+> }
+> puromycin_steps |>
+>   dplyr::mutate(dplyr::across(c(top_rate, half_conc), \(x) signif(x, 4)))
+> ```
+>
+> The [estimates](estimation.llms.md#def-estimate) settle by the fourth step, and R’s [`nls()`](https://rdrr.io/r/stats/nls.html) uses the same [algorithm](#def-gauss-newton) and agrees:
+>
+> Show code
+>
+> ``` downlit
+> nls_start <- list(
+>   top_rate = 200,
+>   half_conc = 0.05
+> )
+> puromycin_fit <- nls(
+>   rate ~ top_rate * conc / (half_conc + conc),
+>   data = treated,
+>   start = nls_start
+> )
+> coef(puromycin_fit)
+> #>   top_rate  half_conc 
+> #> 212.683580   0.064121
+> ```
+>
+> [Figure 7](#fig-gauss-newton-puromycin) shows the curve at the start and after four steps.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > conc_grid <- seq(0, 1.1, by = 0.01)
+> > puromycin_curves <- puromycin_steps |>
+> >   dplyr::filter(step %in% c(0, 4)) |>
+> >   dplyr::mutate(
+> >     curve = dplyr::if_else(step == 0, "Start", "After four steps")
+> >   ) |>
+> >   tidyr::expand_grid(conc = conc_grid) |>
+> >   dplyr::mutate(rate = top_rate * conc / (half_conc + conc))
+> >
+> > treated |>
+> >   labelled::set_variable_labels(
+> >     conc = "Substrate concentration (parts per million)",
+> >     rate = "Reaction rate (counts/min/min)"
+> >   ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = conc,
+> >     y = rate
+> >   ) +
+> >   ggplot2::geom_point() +
+> >   ggplot2::geom_line(
+> >     data = puromycin_curves,
+> >     ggplot2::aes(
+> >       color = curve,
+> >       linetype = curve
+> >     )
+> >   ) +
+> >   ggplot2::labs(
+> >     color = NULL,
+> >     linetype = NULL
+> >   )
+> > ```
+> >
+> > [![Reaction rate against substrate concentration for 12 runs. The rates climb steeply up to a concentration of about 0.2 and then level off near 200. The curve at the starting values runs just below most of the points at high concentrations, and the curve after four Gauss-Newton steps runs through the middle of them.](least-squares-likelihood_files/figure-html/puromycin-curves-1.png)](least-squares-likelihood_files/figure-html/puromycin-curves-1.png "Figure 7: The Michaelis-Menten curve for the treated enzyme at the starting values and after four Gauss-Newton steps.")
+> >
+> > Figure 7: The Michaelis-Menten curve for the treated enzyme at the starting values and after four [Gauss-Newton steps](#def-gauss-newton).
+
+> **NOTE:**
+>
+> **Definition 2 (Levenberg-Marquardt algorithm, damped least squares)** The **Levenberg-Marquardt algorithm** is the [Gauss-Newton algorithm](#def-gauss-newton) with the [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of ${\mathbf{J}}^{\top} \mathbf{J}$ enlarged by a factor $1 + \lambda$, for a damping constant $\lambda\ge 0$ [\[3\]](#ref-wikipedia_levenberg-marquardt_algorithm):
+>
+> $${\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^* \leftarrow {\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^* + {\mathopen{}\left({\mathbf{J}}^{\top} \mathbf{J} + \lambda{\operatorname{diag}\mathopen{}\left({\mathbf{J}}^{\top} \mathbf{J}\right)\mathclose{}}\right)\mathclose{}}^{-1} {\mathbf{J}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\hat{\varepsilon}}}\vphantom{\hat{\varepsilon}}}
+> \tag{43}$$
+>
+> Here ${\operatorname{diag}\mathopen{}\left({\mathbf{J}}^{\top} \mathbf{J}\right)\mathclose{}}$ is the [diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) with the diagonal entries of ${\mathbf{J}}^{\top} \mathbf{J}$.
+
+> **NOTE:**
+>
+> **Example 10 (Damping repairs a first step from a poor starting value)** Take the enzyme model of [Example 9](#exm-gauss-newton-puromycin) and a poorer starting value, ${\widehat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}}^* = {(100, 0.3)}^{\top}$. We try one step with each of five damping [constants](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant) $\lambda$:
+>
+> Show code
+>
+> ``` downlit
+> poor_start <- c(100, 0.3)
+> denominator <- poor_start[2] + treated$conc
+> jacobian <- dplyr::tibble(
+>   slope_1 = treated$conc / denominator,
+>   slope_2 = -poor_start[1] * treated$conc / denominator^2
+> ) |>
+>   as.matrix()
+> residuals <- treated$rate - poor_start[1] * treated$conc / denominator
+> information <- crossprod(jacobian)
+> diagonal_part <- information * diag(2)
+> right_side <- crossprod(jacobian, residuals)
+> damping <- c(0, 1, 10, 30, 100)
+> damped_steps <- dplyr::tibble(damping) |>
+>   dplyr::mutate(
+>     step = purrr::map(damping, \(damping) {
+>       damped <- information + damping * diagonal_part
+>       solve(damped, right_side)
+>     }),
+>     top_rate = poor_start[1] + purrr::map_dbl(step, 1),
+>     half_conc = poor_start[2] + purrr::map_dbl(step, 2)
+>   ) |>
+>   dplyr::select(!step) |>
+>   tidyr::expand_grid(treated) |>
+>   dplyr::summarise(
+>     rss = sum((rate - top_rate * conc / (half_conc + conc))^2),
+>     .by = c(damping, top_rate, half_conc)
+>   )
+> start_rss <- sum(residuals^2)
+> damped_steps |>
+>   dplyr::mutate(dplyr::across(top_rate:rss, \(x) signif(x, 4)))
+> ```
+>
+> With no damping, the [Gauss-Newton step](#def-gauss-newton) makes ${\widehat{\theta}}^*_2$ negative, which no concentration can be, and the [residual sum of squares](correlation-regression.llms.md#def-rss) rises from 134,170 to several million. A damping constant of 1 is too small to prevent that failure. Each step with damping 10 or more keeps ${\widehat{\theta}}^*_2$ positive and reduces the residual sum of squares ([Figure 8](#fig-levenberg-marquardt)). In practice $\lambda$ is raised when a step increases the residual sum of squares, and lowered when a step reduces it [\[3\]](#ref-wikipedia_levenberg-marquardt_algorithm).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > damped_curves <- damped_steps |>
+> >   dplyr::filter(half_conc > 0) |>
+> >   dplyr::mutate(curve = paste("Damping", damping)) |>
+> >   dplyr::add_row(
+> >     curve = "Start",
+> >     top_rate = poor_start[1],
+> >     half_conc = poor_start[2]
+> >   ) |>
+> >   dplyr::mutate(curve = factor(curve, levels = curve)) |>
+> >   tidyr::expand_grid(conc = conc_grid) |>
+> >   dplyr::mutate(rate = top_rate * conc / (half_conc + conc))
+> >
+> > treated |>
+> >   labelled::set_variable_labels(
+> >     conc = "Substrate concentration (parts per million)",
+> >     rate = "Reaction rate (counts/min/min)"
+> >   ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = conc,
+> >     y = rate
+> >   ) +
+> >   ggplot2::geom_point() +
+> >   ggplot2::geom_line(
+> >     data = damped_curves,
+> >     ggplot2::aes(
+> >       color = curve,
+> >       linetype = curve
+> >     )
+> >   ) +
+> >   ggplot2::labs(
+> >     color = NULL,
+> >     linetype = NULL
+> >   )
+> > ```
+> >
+> > [![Reaction rate against substrate concentration for the 12 runs, with four curves. The curve at the poor starting values lies far below the points, reaching only about 80 at the highest concentration. The curves after one step with damping 100, 30 and 10 lie progressively higher and closer to the points, but still below them.](least-squares-likelihood_files/figure-html/puromycin-damped-curves-1.png)](least-squares-likelihood_files/figure-html/puromycin-damped-curves-1.png "Figure 8: The enzyme model’s curve at the poor starting value and after one Levenberg-Marquardt step with each damping constant of 10 or more. Each of those steps moves the curve toward the observations, and less damping moves it farther.")
+> >
+> > Figure 8: The enzyme model’s curve at the poor starting value and after one [Levenberg-Marquardt step](#def-levenberg-marquardt) with each damping constant of 10 or more. Each of those steps moves the curve toward the [observations](exploratory-descriptive.llms.md#def-observation), and less damping moves it farther.
+
+# Definitions on this page
+
+- [Definition 1 (Gauss-Newton algorithm)](#def-gauss-newton)
+- [Definition 2 (Levenberg-Marquardt algorithm, damped least squares)](#def-levenberg-marquardt)
+
 # References
+
+\[1\]
+
+Wikipedia contributors, “Gauss–Newton algorithm — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Gauss-Newton_algorithm>
+
+\[2\]
+
+D. M. Bates and D. G. Watts, *Nonlinear regression analysis and its applications*. Wiley, 1988. doi: [10.1002/9780470316757](https://doi.org/10.1002/9780470316757).
+
+\[3\]
+
+Wikipedia contributors, “Levenberg–Marquardt algorithm — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Levenberg-Marquardt_algorithm>
 
 Back to top

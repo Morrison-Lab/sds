@@ -4150,6 +4150,36 @@
    "position": 0
   },
   {
+   "id": "sds/least-squares-likelihood#def-gauss-newton",
+   "site": "sds",
+   "page": "least-squares-likelihood",
+   "div": "def-gauss-newton",
+   "kind": "def",
+   "title": "Gauss-Newton algorithm",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "sds/least-squares-likelihood#def-levenberg-marquardt",
+   "site": "sds",
+   "page": "least-squares-likelihood",
+   "div": "def-levenberg-marquardt",
+   "kind": "def",
+   "title": "Levenberg-Marquardt algorithm, damped least squares",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "site": "sds",
+   "page": "least-squares-likelihood",
+   "div": "thm-gauss-newton-fisher",
+   "kind": "thm",
+   "title": "The Gauss-Newton step is the Fisher scoring step for Gaussian outcomes",
+   "external": false,
+   "position": 9
+  },
+  {
    "id": "sds/least-squares-likelihood#thm-gaussian-loglik-rss",
    "site": "sds",
    "page": "least-squares-likelihood",
@@ -9412,6 +9442,50 @@
   [
    "sds/least-squares-likelihood#cor-rss-mse-minimizers",
    "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/least-squares-likelihood#def-gauss-newton",
+   "sds/correlation-regression#def-ols"
+  ],
+  [
+   "sds/least-squares-likelihood#def-levenberg-marquardt",
+   "sds/least-squares-likelihood#def-gauss-newton"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "sds/correlation-regression#def-cond-gaussian"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "sds/correlation-regression#def-rss"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "sds/intro-MLEs#def-einf"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "sds/intro-MLEs#def-score"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "sds/least-squares-likelihood#def-gauss-newton"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "sds/least-squares-likelihood#thm-gaussian-loglik-rss"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "sds/mle-data-examples#def-fisher-scoring"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "sds/model-validation#def-mean-function"
   ],
   [
    "sds/least-squares-likelihood#thm-gaussian-loglik-rss",
