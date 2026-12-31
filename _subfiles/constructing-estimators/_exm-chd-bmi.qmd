@@ -37,7 +37,7 @@ This page applies one [estimation strategy](#def-estimation-strategy) after anot
 until the section on weighting,
 which uses all the men in the study and a different estimand.
 With [squared error](@pds:def-squared-error-loss) as the [loss](@pds:def-loss-function) for [loss minimization](#def-m-estimate), <!-- check-forward-crossrefs: allow: this page defines loss minimization in a later section, and the link leads there -->
-the first five strategies all choose the same [estimate](#def-estimate),
+the strategies that use neither a [penalty](#def-penalty) nor a [prior distribution](#def-prior) all choose the same [estimate](#def-estimate), <!-- check-forward-crossrefs: allow: this page introduces both in later sections, and the links lead to their definitions -->
 the [sample proportion](#def-sample-proportion)
 $\eprob = `r chd_fraction` \approx `r round(chd_proportion, 3)`$.
 

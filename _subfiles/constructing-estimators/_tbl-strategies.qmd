@@ -1,5 +1,5 @@
 @tbl-strategies compares the strategies on this page.
-In @exm-chd-bmi the first five all give $`r chd_fraction`$, with [squared error](@pds:def-squared-error-loss) as the [loss](@pds:def-loss-function).
+In @exm-chd-bmi the strategies in the first five rows all give $`r chd_fraction`$, with [squared error](@pds:def-squared-error-loss) as the [loss](@pds:def-loss-function). <!-- check-term-links: allow: "rows": rows of the printed table, not of a matrix -->
 They agree because the [mean](@pds:def-expectation) of a [Bernoulli](@pds:def-bernoulli) variable is also its only parameter.
 A [penalty](#def-penalty) or a [prior distribution](#def-prior) moves the [estimate](#def-estimate) toward a chosen value. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
 In other problems, or with another loss, the strategies can give different estimates,

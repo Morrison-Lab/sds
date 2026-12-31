@@ -7,7 +7,7 @@ but only $`r other_percent`\%$ of the other men did,
 and the design selects too many smokers.
 So the unweighted [sample proportions](#def-sample-proportion) are too large:
 they center near $`r round(expected_events / expected_size, 3)`$.
-The [Horvitz--Thompson estimates](#def-ipw-estimate) center at the [proportion](#def-sample-proportion) of the [population](#def-population), $`r round(chd_population, 3)`$.
+The [Horvitz--Thompson estimates](#def-ipw-estimate) center at the proportion of the [population](#def-population), $`r round(chd_population, 3)`$. <!-- check-term-links: allow: "proportion": a proportion of the whole population, not the linked sample proportion -->
 They also vary more,
 because each selected man who does not smoke stands for 20 men.
 Each bar is $0.005$ wide,
@@ -71,8 +71,8 @@ design_estimates |>
   )
 ```
 
-Two [estimates](#def-estimate) of the [proportion](#def-sample-proportion) of men who developed heart disease, from 1,000 simulated [samples](#def-sample).
-The dashed line marks the proportion in the [population](#def-population).
+Two [estimates](#def-estimate) of the proportion of men who developed heart disease, from 1,000 simulated [samples](#def-sample). <!-- check-term-links: allow: "proportion": a proportion of the whole population, not the linked sample proportion -->
+The dashed line marks the proportion in the [population](#def-population). <!-- check-term-links: allow: "proportion": a proportion of the whole population, not the linked sample proportion -->
 
 :::
 :::

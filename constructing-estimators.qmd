@@ -239,11 +239,11 @@ format:
 
 {{< slidebreak >}}
 
-{{< include sds/_subfiles/constructing-estimators/_exm-ipw-one-sample.qmd >}}
+{{< include sds/_subfiles/constructing-estimators/_thm-ipw-estimate.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include sds/_subfiles/constructing-estimators/_thm-ipw-unbiased.qmd >}}
+{{< include sds/_subfiles/constructing-estimators/_exm-ipw-one-sample.qmd >}}
 
 {{< slidebreak >}}
 

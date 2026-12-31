@@ -1,0 +1,50 @@
+::: {#thm-ipw-estimate}
+#### The Horvitz--Thompson estimate divides each selected value by its inclusion probability
+
+If every [inclusion probability](#def-inclusion-probability) $\inclprob{\iobs}$ is known and positive,
+then the [Horvitz--Thompson estimate](#def-ipw-estimate) $\emean$ of a [population mean](@pds:def-expectation) $\mean$ is
+
+$$
+\emean = \avgiN \frac{\Selvar_\iobs \cd \outvar_\iobs}{\inclprob{\iobs}}.
+$$ {#eq-thm-ipw-estimate}
+
+Source: @wikipedia_horvitz_thompson_estimator.
+:::
+
+::: proof
+In @def-ipw-estimate each value $\outvar_\iobs$ is fixed,
+and only the selections $\Selvar_\iobs$ are random.
+[The expectation of a Bernoulli variable is its probability of being 1](@pds:thm-bernoulli-mean),
+which for $\Selvar_\iobs$ is $\inclprob{\iobs}$.
+
+$$
+\ba
+\E{\emean}
+&= \E{\sumiN \combwt_\iobs \cd \Selvar_\iobs \cd \outvar_\iobs}
+&& \text{(definition of the estimate)}\\
+&= \sumiN \combwt_\iobs \cd \E{\Selvar_\iobs} \cd \outvar_\iobs
+&& \text{(linearity of expectation)}\\
+&= \sumiN \combwt_\iobs \cd \inclprob{\iobs} \cd \outvar_\iobs
+&& \text{(expectation of a Bernoulli variable)}
+\ea
+$$ {#eq-proof-ipw-expectation}
+
+The definition requires this [sum](@mds:def-summation) to equal $\mean = \avgiN \outvar_\iobs$ for every list of values.
+
+- **Only one choice of weights can work.**
+  Take the list in which unit $k$ has the value 1 and every other unit has the value 0.
+  The sum is then $\combwt_k \cd \inclprob{k}$, and $\mean$ is $1 / N$.
+  The unit $k$ is arbitrary,
+  so every weight satisfies
+
+  $$
+  \combwt_k = \frac{1}{N \cd \inclprob{k}}.
+  $$ {#eq-proof-ipw-weights}
+
+- **That choice works.**
+  With these weights, $\combwt_\iobs \cd \inclprob{\iobs} = 1 / N$ for each unit,
+  so the sum is $\avgiN \outvar_\iobs$ for every list of values.
+
+Substituting these weights into @eq-def-ipw-estimate gives @eq-thm-ipw-estimate.
+<!-- check-literal-math-letters: ignore-file: N is the size of the population, and k is the index of one unit -->
+:::

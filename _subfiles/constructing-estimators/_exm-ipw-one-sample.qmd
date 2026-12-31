@@ -2,7 +2,7 @@
 #### A Horvitz--Thompson estimate from one sample
 
 Draw one [sample](#def-sample) with the design in @exm-inclusion-probability,
-and [estimate](#def-estimate) the [proportion](#def-sample-proportion) of the [population](#def-population) that developed CHD:
+and [estimate](#def-estimate) the proportion of the [population](#def-population) that developed CHD: <!-- check-term-links: allow: "proportion": a proportion of the whole population, not the linked sample proportion -->
 
 ```{r}
 #| label: ipw-one-sample
@@ -38,7 +38,7 @@ sample_unweighted <- sum(one_sample$chd_events) / sum(one_sample$men)
 
 Each selected smoker stands for $1 / 0.5 = 2$ men in the population,
 and each other selected man stands for $1 / 0.05 = 20$ men.
-So the [Horvitz--Thompson estimate](#def-ipw-estimate) is
+So, by @thm-ipw-estimate, the [Horvitz--Thompson estimate](#def-ipw-estimate) is
 
 $$
 \ba
@@ -52,8 +52,8 @@ $$
 \ea
 $$ {#eq-exm-ipw-one-sample}
 
-The proportion of the sample that developed CHD, without weights, is $`r round(sample_unweighted, 3)`$.
-The proportion of the population is $`r round(chd_population, 3)`$.
+The [proportion of the sample](#def-sample-proportion) that developed CHD, without weights, is $`r round(sample_unweighted, 3)`$.
+The proportion of the population is $`r round(chd_population, 3)`$. <!-- check-term-links: allow: "proportion": a proportion of the whole population, not the linked sample proportion -->
 Another sample would give other values.
 
 <!-- no-figure: the next example plots the estimates from many samples -->
