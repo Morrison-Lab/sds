@@ -24,7 +24,7 @@ Source: @dobson4e [Section 4.3];
 :::
 
 ::: proof
-The matrix $\qform{W}{X}$ is [invertible](@lads:def-matrix-inverse),
+The [matrix](@lads:def-matrix) $\qform{W}{X}$ is [invertible](@lads:def-matrix-inverse),
 so the left-hand side of @eq-glm-irls-scoring is the [coefficient vector](@lads:def-column-vector) of the weighted fit in @eq-glm-irls.
 
 First find $\bform{W}{X}{\vecf{z}}$.

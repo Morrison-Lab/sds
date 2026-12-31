@@ -76,7 +76,10 @@ Methods:
   and choosing a model by cross-validation;
 - [Classification and diagnostic tests](classification.qmd):
   sensitivity, specificity, prevalence,
-  and positive and negative predictive values.
+  and [positive](#def-ppv) and [negative predictive values](#def-npv);
+- [Fitting generalized linear models](glm-fitting.qmd):
+  the score, the [expected information](#def-einf),
+  and [iteratively reweighted least squares](#def-glm-irls).
 
 Bayesian:
 
