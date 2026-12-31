@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 00:59:51 (PST)
+Last modified: 2026-12-31 04:42:49 (PST)
 
 These notes collect the statistics that data science courses assume.
 
@@ -35,8 +35,8 @@ Methods:
 - [Correlation and simple linear regression](correlation-regression.llms.md);
 - [R-squared and nested regression models](r-squared-nested-models.llms.md): the [coefficient of determination](r-squared-nested-models.llms.md#def-r-squared) and the [partial F-test](r-squared-nested-models.llms.md#def-partial-f-test);
 - [The bootstrap](bootstrap.llms.md);
-- [Permutation tests](permutation-tests.llms.md): exchangeability, the permutation distribution, and exact and Monte Carlo permutation p-values;
 - [Multiple testing](multiple-testing.llms.md): the family-wise error rate, the false discovery rate, the Bonferroni, Holm, and Benjamini–Hochberg procedures, and adjusted p-values;
+- [Permutation tests](permutation-tests.llms.md): exchangeability, the permutation distribution, and exact and Monte Carlo permutation p-values;
 - [Validating predictions](model-validation.llms.md): overfitting, generalization error, training/validation/test splits, $k$-fold and leave-one-out cross-validation, and choosing a model by cross-validation;
 - [Classification and diagnostic tests](classification.llms.md): sensitivity, specificity, prevalence, and positive and negative predictive values.
 

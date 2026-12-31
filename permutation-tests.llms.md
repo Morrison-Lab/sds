@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 00:59:51 (PST)
+Last modified: 2026-12-31 04:42:49 (PST)
 
 The p-value of a [t-test](basic-statistical-methods.llms.md#def-two-sample-t-test) comes from a distributional approximation: the statistic is only approximately t-distributed unless the data are Gaussian. A **permutation test** takes its null distribution from the data instead [\[1\]](#ref-wikipedia_resampling_statistics). If the null hypothesis says that two groups have the same distribution, then under that hypothesis the group labels carry no information, so reassigning the labels at random produces data sets that are as plausible as the observed one. The spread of the test statistic across those relabelings is its null distribution.
 
@@ -369,6 +369,8 @@ table(tumor_class = khan_pair$tumor_class)
 
 # 5 Permutation tests and multiple testing
 
+## 5.1 Permutation p-values for every gene
+
 > **NOTE:**
 >
 > **Example 7 (Permutation p-values for all 2308 genes)** Relabeling the samples once permutes every gene at the same time, so $B = 1000$ relabelings give a permutation null distribution for each of the 2308 genes. This computes $\mathopen{}\left|t\right|\mathclose{}$ for all genes from column means and sums of squares, in a function checked against [`t.test()`](https://rdrr.io/r/stats/t.test.html) on gene 3:
@@ -429,6 +431,359 @@ table(tumor_class = khan_pair$tumor_class)
 >
 > The two sets of p-values give BH rejection counts of 249 and 250.
 
+## 5.2 A permutation estimate of the false discovery rate
+
+> **NOTE:**
+>
+> **Definition 5 (Permutation estimate of the number of false positives)** Let $T_1, \ldots, T_m$ be the [test statistics](inference.llms.md#def-test-statistic) of $m$ [null hypotheses](inference.llms.md#def-null-hypothesis), each computed from the same $n$ [samples](exploratory-descriptive.llms.md#def-sample). Reject every null hypothesis whose [statistic](sufficiency.llms.md#def-statistic) is at least a fixed threshold $c$. The [false positives](multiple-testing.llms.md#def-rejection-counts) are the rejected null hypotheses that are true. Draw $B$ [random relabelings](#def-monte-carlo-p-value) of the samples, and let $T_{j,b}$ be the statistic of null hypothesis $j$ after relabeling $b$. The **permutation estimate of the number of false positives** is the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) [number of rejections](multiple-testing.llms.md#def-rejection-counts) in a relabeled [data set](model-validation.llms.md#def-data-set):
+>
+> $$\hat{V}(c) \stackrel{\text{def}}{=}\frac{1}{B}\sum_{b=1}^{B} \sum_{j=1}^{m} \mathbb{1}_{T_{j,b} \ge c}. \tag{1}$$
+
+> **NOTE:**
+>
+> **Example 8 (False positives expected among the Khan genes)** The $m = 2308$ [statistics](sufficiency.llms.md#def-statistic) are the values of $\mathopen{}\left|t\right|\mathclose{}$ from [Example 7](#exm-permutation-all-genes), which compare tumor [classes](classification.llms.md#def-class) 2 and 4. At the threshold $c = 3$, the code counts the [rejections](multiple-testing.llms.md#def-rejection-counts) in the observed [data](model-validation.llms.md#def-data-set), and the [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the same count over 1000 [random relabelings](#def-monte-carlo-p-value). [Figure 2](#fig-permutation-false-positives) shows how many genes are rejected in each relabeled [data set](model-validation.llms.md#def-data-set). Its bars are 5 genes wide, because bars of 1 gene would leave gaps in the thin right tail.
+>
+> Show code
+>
+> ``` downlit
+> n_shuffles <- 1000
+> threshold <- 3
+> set.seed(584)
+> t_shuffled <- replicate(n_shuffles, {
+>   shuffled_labels <- sample(in_class4)
+>   abs_welch_t_all(expr_matrix, shuffled_labels)
+> })
+> n_rejected <- sum(t_all >= threshold)
+> v_estimate <- sum(t_shuffled >= threshold) / n_shuffles
+> c(
+>   rejections = n_rejected,
+>   false_positives_estimate = v_estimate
+> )
+> #>               rejections false_positives_estimate 
+> #>                  243.000                   11.012
+> ```
+>
+> Show code
+>
+> ``` downlit
+> shuffled_counts <- colSums(t_shuffled >= threshold)
+> genes_label <- "Number of rejected genes"
+> data_sets_label <- "Number of relabeled data sets"
+> tibble::tibble(rejected = shuffled_counts) |>
+>   ggplot() +
+>   aes(x = rejected) +
+>   geom_histogram(
+>     binwidth = 5,
+>     boundary = 0,
+>     fill = "grey60",
+>     color = "white"
+>   ) +
+>   geom_vline(
+>     xintercept = v_estimate,
+>     linetype = "dashed",
+>     linewidth = 1
+>   ) +
+>   geom_vline(
+>     xintercept = n_rejected,
+>     color = "firebrick",
+>     linewidth = 1
+>   ) +
+>   labs(
+>     x = genes_label,
+>     y = data_sets_label
+>   )
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Histogram of the number of rejected genes in 1000 relabeled data sets. Most counts are below 25, and a thin tail extends to the right. A dashed vertical line marks the mean, near 11. A solid vertical line at 243, far to the right of nearly all the counts, marks the observed data.](permutation-tests_files/figure-html/fig-permutation-false-positives-1.png)](permutation-tests_files/figure-html/fig-permutation-false-positives-1.png "Figure 2: Number of genes with an absolute Welch t statistic of at least 3 in each of 1000 relabeled data sets. The dashed line is the mean of the counts, and the solid line is the count in the observed data.")
+> >
+> > Figure 2: Number of genes with an absolute Welch t statistic of at least 3 in each of 1000 relabeled data sets. The dashed line is the mean of the counts, and the solid line is the count in the observed data.
+>
+> The observed data give 243 rejections. A relabeled data set gives $\hat{V}(3) \approx 11$ of them on [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean).
+
+> **NOTE:**
+>
+> **Definition 6 (Permutation estimate of the false discovery rate)** Consider the [false discovery rate](multiple-testing.llms.md#def-fdr) of the rule that rejects every [null hypothesis](inference.llms.md#def-null-hypothesis) whose [test statistic](inference.llms.md#def-test-statistic) is at least a threshold $c$. Let $R(c)$ be the [number of rejections](multiple-testing.llms.md#def-rejection-counts), and suppose that $R(c) \ge 1$. Let $\hat{V}(c)$ be the [permutation estimate of the number of false positives](#def-permutation-false-positives). The **permutation estimate of the false discovery rate** is their [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio):
+>
+> $$\hat{\text{FDR}}(c) \stackrel{\text{def}}{=}\frac{\hat{V}(c)}{R(c)}. \tag{2}$$
+
+> **NOTE:**
+>
+> *Remark 4* (Source: Permutation estimate of the false discovery rate). James et al. [\[2, Sec. 13.5.2\]](#ref-james2021islr2e) call $\hat{\text{FDR}}(c)$ the plug-in [estimate](estimation.llms.md#def-estimate) of the [false discovery rate](multiple-testing.llms.md#def-fdr). It replaces the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $V / R$ by the ratio of an estimated mean of $V$ to the observed $R$.
+
+> **NOTE:**
+>
+> **Example 9 (The estimated FDR of each list of Khan genes)** At the threshold $c = 3$, [Example 8](#exm-permutation-false-positives) gives the [estimate](estimation.llms.md#def-estimate) $\hat{\text{FDR}}(3) \approx \frac{11}{243} \approx 0.045$. Each observed [statistic](sufficiency.llms.md#def-statistic), used as the threshold, gives the estimate for one number of rejected genes. [Definition 5](#def-permutation-false-positives) has a fixed threshold. These thresholds come from the [data](model-validation.llms.md#def-data-set), so the curve uses [Equation 1](#eq-permutation-false-positives) outside that setting. [Figure 3](#fig-permutation-fdr) compares these estimates with the smallest [level](inference.llms.md#def-significance-level) at which the [BH procedure](multiple-testing.llms.md#def-bh) rejects at least as many genes from their Welch [p-values](inference.llms.md#def-p-value). These levels are the sorted [adjusted p-values](multiple-testing.llms.md#def-adjusted-p-value) from [`p.adjust()`](https://rdrr.io/r/stats/p.adjust.html).
+>
+> Show code
+>
+> ``` downlit
+> thresholds <- sort(t_all, decreasing = TRUE)
+> # tied genes are rejected together, so each counts all of its ties
+> n_at_least <- rank(-thresholds, ties.method = "max")
+> shuffled_sorted <- sort(t_shuffled)
+> # left.open = TRUE counts only values below the threshold: ties stay in ">="
+> n_below <- findInterval(thresholds, shuffled_sorted, left.open = TRUE)
+> v_estimates <- (length(shuffled_sorted) - n_below) / n_shuffles
+> fdr_estimates <- v_estimates / n_at_least
+> bh_adjusted_welch <- p.adjust(welch_p_all, method = "BH")
+> bh_levels <- sort(bh_adjusted_welch)
+> bh_position <- seq_along(bh_levels)
+> fdr_at500 <- c(
+>   permutation = fdr_estimates[[500]],
+>   bh = bh_levels[[500]]
+> )
+> round(fdr_at500, 3)
+> #> permutation          bh 
+> #>       0.199       0.198
+> ```
+>
+> Show code
+>
+> ``` downlit
+> genes_label <- "Number of rejected genes"
+> fdr_label <- "Estimated false discovery rate"
+> permutation_curve <- tibble::tibble(
+>   k = n_at_least,
+>   fdr = fdr_estimates,
+>   method = "Permutation estimate"
+> )
+> bh_curve <- tibble::tibble(
+>   k = bh_position,
+>   fdr = bh_levels,
+>   method = "BH, Welch p-values"
+> )
+> curve_types <- c(
+>   "Permutation estimate" = "dashed",
+>   "BH, Welch p-values" = "solid"
+> )
+> dplyr::bind_rows(permutation_curve, bh_curve) |>
+>   ggplot() +
+>   aes(
+>     x = k,
+>     y = fdr,
+>     color = method,
+>     linetype = method
+>   ) +
+>   geom_line(linewidth = 1) +
+>   scale_linetype_manual(values = curve_types) +
+>   labs(
+>     x = genes_label,
+>     y = fdr_label,
+>     color = NULL,
+>     linetype = NULL
+>   ) +
+>   theme(legend.position = "bottom")
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Line plot with the number of rejected genes, 0 to 2308, on the horizontal axis and the estimated false discovery rate, 0 to 1, on the vertical axis. A dashed curve for the permutation estimate and a solid curve for the BH procedure almost coincide. Both stay near 0 up to about 100 genes, reach about 0.2 at 500 genes and about 0.5 at 1000 genes, and end at 1.](permutation-tests_files/figure-html/fig-permutation-fdr-1.png)](permutation-tests_files/figure-html/fig-permutation-fdr-1.png "Figure 3: Estimated false discovery rate for each number of rejected genes, from 1000 random relabelings and from the BH procedure on Welch p-values.")
+> >
+> > Figure 3: Estimated false discovery rate for each number of rejected genes, from 1000 random relabelings and from the BH procedure on Welch p-values.
+>
+> The two curves almost coincide, so the null [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) that [Welch’s t-test](basic-statistical-methods.llms.md#def-two-sample-t-test) assumes and the relabeled statistics give nearly the same estimates for these genes. Rejecting 500 genes gives an estimated [false discovery rate](multiple-testing.llms.md#def-fdr) of 0.199.
+
+> **NOTE:**
+>
+> **Exercise 3 (The mean of the permutation estimate)** Of $m$ [null hypotheses](inference.llms.md#def-null-hypothesis), reject those whose [statistic](sufficiency.llms.md#def-statistic) is at least a threshold $c$. Let $V(c)$ be the number of [false positives](multiple-testing.llms.md#def-rejection-counts). Suppose that for every true null hypothesis the [samples](exploratory-descriptive.llms.md#def-sample) behind its statistic are [exchangeable](#def-exchangeable).
+>
+> Compare the [expected values](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of $V(c)$ and of its [permutation estimate](#def-permutation-false-positives) $\hat{V}(c)$.
+
+> **NOTE:**
+>
+> *Solution 3*. Let $T_j$ and $T_{j,b}$ be the [statistics](sufficiency.llms.md#def-statistic) of [null hypothesis](inference.llms.md#def-null-hypothesis) $j$ before and after random relabeling $b$, and let $J_0$ be the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of the true null hypotheses. For $j$ in $J_0$, the [samples](exploratory-descriptive.llms.md#def-sample) are [exchangeable](#def-exchangeable), so each fixed relabeling leaves the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) of the statistic unchanged. The relabelings are drawn [independently](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [data](model-validation.llms.md#def-data-set), so the same holds for a [random](https://morrison-lab.github.io/pds/random-variables.html#def-random-variable) one:
+>
+> $${\Pr\mathopen{}\left(T_{j,b} \ge c\right)\mathclose{}} = {\Pr\mathopen{}\left(T_j \ge c\right)\mathclose{}}. \tag{3}$$
+>
+> The [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) of the [estimate](estimation.llms.md#def-estimate) is a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) over all $m$ null hypotheses. Those outside $J_0$ add terms that are at least 0:
+>
+> $$\begin{aligned}
+> &{\mathbb{E}\mathopen{}\left[\hat{V}(c)\right]\mathclose{}}\\
+> &\quad= \frac{1}{B}\sum_{b=1}^{B} \sum_{j=1}^{m} {\Pr\mathopen{}\left(T_{j,b} \ge c\right)\mathclose{}}
+> && \text{(linearity)}\\
+> &\quad\ge \frac{1}{B}\sum_{b=1}^{B} \sum_{j \in J_0} {\Pr\mathopen{}\left(T_{j,b} \ge c\right)\mathclose{}}
+> && \text{(fewer terms)}\\
+> &\quad= \frac{1}{B}\sum_{b=1}^{B} \sum_{j \in J_0} {\Pr\mathopen{}\left(T_j \ge c\right)\mathclose{}}
+> && \text{(relabel)}\\
+> &\quad= \sum_{j \in J_0} {\Pr\mathopen{}\left(T_j \ge c\right)\mathclose{}}
+> && \text{(equal terms)}\\
+> &\quad= {\mathbb{E}\mathopen{}\left[V(c)\right]\mathclose{}}
+> && \text{(linearity)}
+> \end{aligned}
+> \tag{4}$$
+>
+> If every null hypothesis is true, then $J_0$ holds all $m$ of them. No terms are left out, and the two sides are equal.
+
+> **NOTE:**
+>
+> **Theorem 3 (The permutation estimate is at least the number of false positives on average)** Of $m$ [null hypotheses](inference.llms.md#def-null-hypothesis), reject those whose [statistic](sufficiency.llms.md#def-statistic) is at least a fixed threshold $c$. Let $V(c)$ be the number of [false positives](multiple-testing.llms.md#def-rejection-counts). Suppose that for every true null hypothesis the [samples](exploratory-descriptive.llms.md#def-sample) behind its statistic are [exchangeable](#def-exchangeable). Then the [permutation estimate](#def-permutation-false-positives) $\hat{V}(c)$ is at least $V(c)$ on [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean):
+>
+> $${\mathbb{E}\mathopen{}\left[\hat{V}(c)\right]\mathclose{}} \ge {\mathbb{E}\mathopen{}\left[V(c)\right]\mathclose{}}. \tag{5}$$
+>
+> The two sides are equal if every null hypothesis is true.
+
+> **NOTE:**
+>
+> *Proof*. This result is the solution to [Exercise 3](#exr-permutation-false-positives-mean).
+
+> **NOTE:**
+>
+> **Example 10 (The estimate and the count in simulated data)** Simulate 500 [data sets](model-validation.llms.md#def-data-set), each with $m = 100$ variables measured on two groups of ten [samples](exploratory-descriptive.llms.md#def-sample). Each variable is tested with the [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) of [Welch’s t statistic](basic-statistical-methods.llms.md#def-two-sample-t-test). For 80 variables the two groups have the same [standard Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-std-normal). For the other 20 the second group has [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) 1.5. Each data set gets $B = 20$ [random relabelings](#def-monte-carlo-p-value) and the threshold $c = 2$:
+>
+> Show code
+>
+> ``` downlit
+> second_group <- seq_len(20) > 10
+> is_null <- seq_len(100) <= 80
+> group_means <- 1.5 * outer(second_group, !is_null)
+> set.seed(585)
+> data_set_counts <- replicate(500, {
+>   x_simulated <- group_means + rnorm(2000)
+>   t_simulated <- abs_welch_t_all(x_simulated, second_group)
+>   rejected_simulated <- t_simulated >= 2
+>   rejection_rates <- replicate(20, {
+>     relabeled_group <- sample(second_group)
+>     abs_welch_t_all(x_simulated, relabeled_group) >= 2
+>   }) |>
+>     rowMeans()
+>   counts <- cbind( # nolint: undesirable_function_linter.
+>     false_positives = rejected_simulated * is_null,
+>     estimate = rejection_rates,
+>     estimate_true_nulls = rejection_rates * is_null
+>   )
+>   colSums(counts)
+> })
+> mean_counts <- rowMeans(data_set_counts)
+> round(mean_counts, 2)
+> #>     false_positives            estimate estimate_true_nulls 
+> #>                4.76                6.09                4.88
+> ```
+>
+> The mean number of [false positives](multiple-testing.llms.md#def-rejection-counts) is $4.76$, and the part of the [estimate](estimation.llms.md#def-estimate) from the 80 true [null hypotheses](inference.llms.md#def-null-hypothesis) has a mean of $4.88$. The 20 false null hypotheses raise the mean of $\hat{V}(2)$ to $6.09$, in agreement with [Theorem 3](#thm-permutation-false-positives-mean).
+
+## 5.3 Pooled p-values and the BH procedure
+
+> **NOTE:**
+>
+> **Definition 7 (Pooled permutation p-value)** Let $T_j$ be the [statistic](sufficiency.llms.md#def-statistic) of [null hypothesis](inference.llms.md#def-null-hypothesis) $j$, and let $T_{i,b}$ be the statistic of null hypothesis $i$ after random relabeling $b$ of the [samples](exploratory-descriptive.llms.md#def-sample), as in [Definition 5](#def-permutation-false-positives). The **pooled permutation p-value** of null hypothesis $j$ is the [proportion](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion) of all $B m$ relabeled statistics that are at least $T_j$:
+>
+> $$p_j \stackrel{\text{def}}{=}\frac{1}{B m} \sum_{b=1}^{B} \sum_{i=1}^{m} \mathbb{1}_{T_{i,b} \ge T_j}. \tag{6}$$
+
+> **NOTE:**
+>
+> **Example 11 (Pooled p-values of the Khan genes)** The [pooled p-value](#def-pooled-permutation-p-value) of a gene counts the relabeled [statistics](sufficiency.llms.md#def-statistic) of all 2308 genes. Its [Monte Carlo permutation p-value](#def-monte-carlo-p-value) uses those of that gene alone. [Figure 4](#fig-pooled-permutation-p-value) compares the two for every gene.
+>
+> Show code
+>
+> ``` downlit
+> n_relabeled <- length(shuffled_sorted)
+> # left.open = TRUE counts only values below t_all: ties stay in ">="
+> n_smaller <- findInterval(t_all, shuffled_sorted, left.open = TRUE)
+> p_pooled <- 1 - n_smaller / n_relabeled
+> p_pooled_drawn <- pmax(p_pooled, 1 / n_relabeled)
+> own_label <- "p-value from the gene's own relabelings"
+> pooled_label <- "Pooled p-value"
+> tibble::tibble(
+>   own = p_perm_all,
+>   pooled = p_pooled_drawn
+> ) |>
+>   ggplot() +
+>   aes(
+>     x = own,
+>     y = pooled
+>   ) +
+>   geom_abline(
+>     color = "firebrick",
+>     linewidth = 1
+>   ) +
+>   geom_point(alpha = 0.3) +
+>   scale_x_log10() +
+>   scale_y_log10() +
+>   labs(
+>     x = own_label,
+>     y = pooled_label
+>   )
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Scatter plot of 2308 genes on log scales, with the p-value from each gene's own relabelings on the horizontal axis and the pooled p-value on the vertical axis. The points follow the diagonal line. At the left edge, where the gene's own p-value is 1 in 1001, a column of points extends far below the line.](permutation-tests_files/figure-html/fig-pooled-permutation-p-value-1.png)](permutation-tests_files/figure-html/fig-pooled-permutation-p-value-1.png "Figure 4: Pooled permutation p-value of each Khan gene against its own Monte Carlo permutation p-value, on log scales. The line is where the two are equal. A pooled p-value of 0 is drawn at the smallest positive value it can take.")
+> >
+> > Figure 4: Pooled permutation p-value of each Khan gene against its own Monte Carlo permutation p-value, on log scales. The line is where the two are equal. A pooled p-value of 0 is drawn at the smallest positive value it can take.
+>
+> Some genes have the smallest [p-value](inference.llms.md#def-p-value) that 1000 relabelings can give a gene on its own, $1 / 1001$. Many of their pooled p-values are smaller still, because a pooled p-value rests on $B m$ relabeled statistics rather than $B$.
+
+> **NOTE:**
+>
+> **Exercise 4 (The BH procedure on pooled p-values)** Let $\hat{\text{FDR}}(c)$ be the [permutation estimate of the false discovery rate](#def-permutation-fdr) at a threshold $c$, and let $q$ be a [level](inference.llms.md#def-significance-level).
+>
+> Find the [null hypotheses](inference.llms.md#def-null-hypothesis) that the [BH procedure](multiple-testing.llms.md#def-bh) at level $q$ rejects from the [pooled permutation p-values](#def-pooled-permutation-p-value), in terms of $\hat{\text{FDR}}$.
+
+> **NOTE:**
+>
+> *Solution 4*. Let $T_{(k)}$ be the $k$th largest of the $m$ [statistics](sufficiency.llms.md#def-statistic), and let $p_{(k)}$ be the $k$th smallest [pooled p-value](#def-pooled-permutation-p-value). A larger statistic has a [p-value](inference.llms.md#def-p-value) that is no larger, so $p_{(k)}$ is the p-value of $T_{(k)}$:
+>
+> $$p_{(k)} = \frac{\hat{V}(T_{(k)})}{m}. \tag{7}$$
+>
+> In the [BH procedure](multiple-testing.llms.md#def-bh), position $k$ passes if
+>
+> $$p_{(k)} \le \frac{k q}{m}. \tag{8}$$
+>
+> With [Equation 7](#eq-pooled-p-value-count), position $k$ passes if
+>
+> $$\hat{V}(T_{(k)}) \le k q. \tag{9}$$
+>
+> Let $c$ be an observed statistic, and let $R(c)$ be the number of statistics that are at least $c$. The last position that holds the value $c$ is $R(c)$, and it passes if
+>
+> $$\hat{\text{FDR}}(c) \le q. \tag{10}$$
+>
+> If any position with the value $c$ passes, then position $R(c)$ passes too: in [Equation 9](#eq-pooled-bh-condition), it has the same left side and a right side that is no smaller. So the [largest position that passes](multiple-testing.llms.md#def-bh-cutoff) is $R(c)$ for the smallest observed $c$ that satisfies [Equation 10](#eq-pooled-bh-fdr). The [null hypotheses](inference.llms.md#def-null-hypothesis) up to that position are those whose statistic is at least $c$.
+
+> **NOTE:**
+>
+> **Theorem 4 (BH on pooled p-values uses the smallest threshold with a low estimated FDR)** Let $T_1, \ldots, T_m$ be the [statistics](sufficiency.llms.md#def-statistic) of $m$ [null hypotheses](inference.llms.md#def-null-hypothesis), and let $\hat{\text{FDR}}(c)$ be the [permutation estimate of the false discovery rate](#def-permutation-fdr) at a threshold $c$. Let $c^*$ be the smallest observed statistic whose [estimated](estimation.llms.md#def-estimate) false discovery rate is at most the [level](inference.llms.md#def-significance-level) $q$:
+>
+> $$c^* \stackrel{\text{def}}{=}\min {{\mathopen{}\left\{T_i : \hat{\text{FDR}}(T_i) \le q\right\}\mathclose{}}}. \tag{11}$$
+>
+> Then the [BH procedure](multiple-testing.llms.md#def-bh) at level $q$ on the [pooled permutation p-values](#def-pooled-permutation-p-value) uses the threshold $c^*$: it rejects the null hypotheses whose statistic is at least $c^*$, and no others. If no observed statistic has an estimate of at most $q$, then it rejects none.
+
+> **NOTE:**
+>
+> *Proof*. This result is the solution to [Exercise 4](#exr-permutation-fdr-bh).
+
+> **NOTE:**
+>
+> **Example 12 (Rejecting Khan genes at an estimated FDR of 0.05)** At the [level](inference.llms.md#def-significance-level) $q = 0.05$ on the Khan genes, the code finds the threshold $c^*$ of [Theorem 4](#thm-permutation-fdr-bh), and then runs the [BH procedure](multiple-testing.llms.md#def-bh) on the [pooled p-values](#def-pooled-permutation-p-value):
+>
+> Show code
+>
+> ``` downlit
+> passing <- fdr_estimates <= 0.05
+> c_star <- min(thresholds[passing])
+> bh_adjusted <- p.adjust(p_pooled, method = "BH")
+> n_threshold_rule <- sum(t_all >= c_star)
+> n_bh_pooled <- sum(bh_adjusted <= 0.05)
+> c(
+>   threshold_rule = n_threshold_rule,
+>   bh_pooled = n_bh_pooled,
+>   bh_welch = bh_counts[["welch"]]
+> )
+> #> threshold_rule      bh_pooled       bh_welch 
+> #>            251            251            250
+> ```
+>
+> The threshold is $c^* = 2.96$. The threshold rule and the BH procedure on the pooled p-values both reject 251 genes. BH on the Welch [p-values](inference.llms.md#def-p-value) rejects 250.
+
+> **NOTE:**
+>
+> *Remark 5* (Pooling assumes that the statistics share a null distribution). A [pooled p-value](#def-pooled-permutation-p-value) judges one gene by the relabeled [statistics](sufficiency.llms.md#def-statistic) of every gene. For a gene with noisy measurements, the gap between two [sample means](exploratory-descriptive.llms.md#def-sample-mean) has a wide null [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution), so pooled p-values of such gaps would be too small for that gene. [Welch’s statistic](basic-statistical-methods.llms.md#def-two-sample-t-test) measures the gap in units of its [standard error](estimation.llms.md#def-SE), so its null distribution does not depend on the units of the gene’s measurements.
+
+> **NOTE:**
+>
+> *Remark 6* (A pooled p-value can equal 0). [Definition 7](#def-pooled-permutation-p-value) does not add the 1 that [Definition 4](#def-monte-carlo-p-value) adds. So the [pooled p-value](#def-pooled-permutation-p-value) of a gene is 0 if no relabeled [statistic](sufficiency.llms.md#def-statistic) reaches the gene’s own. [Remark 3](#rem-plus-one) shows why such a [p-value](inference.llms.md#def-p-value), used on its own, is not a [valid p-value](multiple-testing.llms.md#def-valid-p-value). The 1 is left out here because [Theorem 4](#thm-permutation-fdr-bh) needs $\hat{V}(T_j) = m p_j$ exactly. Adding it would change little: with $B m$ relabeled statistics, each pooled p-value would grow by at most $1 / (B m + 1)$.
+
 # 6 Further reading
 
 - Good [\[3\]](#ref-good2005permutation) gives a book-length treatment of permutation tests.
@@ -444,6 +799,9 @@ table(tumor_class = khan_pair$tumor_class)
 - [Definition 2 (Permutation distribution)](#def-permutation-distribution)
 - [Definition 3 (Permutation p-value)](#def-permutation-p-value)
 - [Definition 4 (Monte Carlo permutation p-value)](#def-monte-carlo-p-value)
+- [Definition 5 (Permutation estimate of the number of false positives)](#def-permutation-false-positives)
+- [Definition 6 (Permutation estimate of the false discovery rate)](#def-permutation-fdr)
+- [Definition 7 (Pooled permutation p-value)](#def-pooled-permutation-p-value)
 
 # References
 

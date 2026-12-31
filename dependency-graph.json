@@ -118,12 +118,12 @@
      "title": "The Bootstrap"
     },
     {
-     "page": "permutation-tests",
-     "title": "Permutation Tests"
-    },
-    {
      "page": "multiple-testing",
      "title": "Multiple Testing"
+    },
+    {
+     "page": "permutation-tests",
+     "title": "Permutation Tests"
     },
     {
      "page": "multiple-testing-lab",
@@ -6254,6 +6254,26 @@
    "position": 1
   },
   {
+   "id": "sds/permutation-tests#def-permutation-false-positives",
+   "site": "sds",
+   "page": "permutation-tests",
+   "div": "def-permutation-false-positives",
+   "kind": "def",
+   "title": "Permutation estimate of the number of false positives",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "sds/permutation-tests#def-permutation-fdr",
+   "site": "sds",
+   "page": "permutation-tests",
+   "div": "def-permutation-fdr",
+   "kind": "def",
+   "title": "Permutation estimate of the false discovery rate",
+   "external": false,
+   "position": 9
+  },
+  {
    "id": "sds/permutation-tests#def-permutation-p-value",
    "site": "sds",
    "page": "permutation-tests",
@@ -6262,6 +6282,16 @@
    "title": "Permutation p-value",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "sds/permutation-tests#def-pooled-permutation-p-value",
+   "site": "sds",
+   "page": "permutation-tests",
+   "div": "def-pooled-permutation-p-value",
+   "kind": "def",
+   "title": "Pooled permutation p-value",
+   "external": false,
+   "position": 11
   },
   {
    "id": "sds/permutation-tests#lem-relabeling-count",
@@ -6292,6 +6322,26 @@
    "title": "The Monte Carlo permutation p-value is valid",
    "external": false,
    "position": 7
+  },
+  {
+   "id": "sds/permutation-tests#thm-permutation-false-positives-mean",
+   "site": "sds",
+   "page": "permutation-tests",
+   "div": "thm-permutation-false-positives-mean",
+   "kind": "thm",
+   "title": "The permutation estimate is at least the number of false positives on average",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "sds/permutation-tests#thm-permutation-fdr-bh",
+   "site": "sds",
+   "page": "permutation-tests",
+   "div": "thm-permutation-fdr-bh",
+   "kind": "thm",
+   "title": "BH on pooled p-values uses the smallest threshold with a low estimated FDR",
+   "external": false,
+   "position": 12
   },
   {
    "id": "sds/permutation-tests#thm-permutation-p-valid",
@@ -12018,8 +12068,72 @@
    "sds/inference#def-test-statistic"
   ],
   [
+   "sds/permutation-tests#def-permutation-false-positives",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "sds/permutation-tests#def-permutation-false-positives",
+   "sds/inference#def-null-hypothesis"
+  ],
+  [
+   "sds/permutation-tests#def-permutation-false-positives",
+   "sds/inference#def-test-statistic"
+  ],
+  [
+   "sds/permutation-tests#def-permutation-false-positives",
+   "sds/model-validation#def-data-set"
+  ],
+  [
+   "sds/permutation-tests#def-permutation-false-positives",
+   "sds/multiple-testing#def-rejection-counts"
+  ],
+  [
+   "sds/permutation-tests#def-permutation-false-positives",
+   "sds/permutation-tests#def-monte-carlo-p-value"
+  ],
+  [
+   "sds/permutation-tests#def-permutation-false-positives",
+   "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/permutation-tests#def-permutation-fdr",
+   "sds/inference#def-null-hypothesis"
+  ],
+  [
+   "sds/permutation-tests#def-permutation-fdr",
+   "sds/inference#def-test-statistic"
+  ],
+  [
+   "sds/permutation-tests#def-permutation-fdr",
+   "sds/multiple-testing#def-fdr"
+  ],
+  [
+   "sds/permutation-tests#def-permutation-fdr",
+   "sds/multiple-testing#def-rejection-counts"
+  ],
+  [
+   "sds/permutation-tests#def-permutation-fdr",
+   "sds/permutation-tests#def-permutation-false-positives"
+  ],
+  [
    "sds/permutation-tests#def-permutation-p-value",
    "sds/permutation-tests#def-permutation-distribution"
+  ],
+  [
+   "sds/permutation-tests#def-pooled-permutation-p-value",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "sds/permutation-tests#def-pooled-permutation-p-value",
+   "sds/inference#def-null-hypothesis"
+  ],
+  [
+   "sds/permutation-tests#def-pooled-permutation-p-value",
+   "sds/permutation-tests#def-permutation-false-positives"
+  ],
+  [
+   "sds/permutation-tests#def-pooled-permutation-p-value",
+   "sds/sufficiency#def-statistic"
   ],
   [
    "sds/permutation-tests#lem-relabeling-count",
@@ -12036,6 +12150,58 @@
   [
    "sds/permutation-tests#thm-monte-carlo-p-valid",
    "sds/permutation-tests#def-monte-carlo-p-value"
+  ],
+  [
+   "sds/permutation-tests#thm-permutation-false-positives-mean",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "sds/permutation-tests#thm-permutation-false-positives-mean",
+   "sds/inference#def-null-hypothesis"
+  ],
+  [
+   "sds/permutation-tests#thm-permutation-false-positives-mean",
+   "sds/multiple-testing#def-rejection-counts"
+  ],
+  [
+   "sds/permutation-tests#thm-permutation-false-positives-mean",
+   "sds/permutation-tests#def-exchangeable"
+  ],
+  [
+   "sds/permutation-tests#thm-permutation-false-positives-mean",
+   "sds/permutation-tests#def-permutation-false-positives"
+  ],
+  [
+   "sds/permutation-tests#thm-permutation-false-positives-mean",
+   "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/permutation-tests#thm-permutation-fdr-bh",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/permutation-tests#thm-permutation-fdr-bh",
+   "sds/inference#def-null-hypothesis"
+  ],
+  [
+   "sds/permutation-tests#thm-permutation-fdr-bh",
+   "sds/inference#def-significance-level"
+  ],
+  [
+   "sds/permutation-tests#thm-permutation-fdr-bh",
+   "sds/multiple-testing#def-bh"
+  ],
+  [
+   "sds/permutation-tests#thm-permutation-fdr-bh",
+   "sds/permutation-tests#def-permutation-fdr"
+  ],
+  [
+   "sds/permutation-tests#thm-permutation-fdr-bh",
+   "sds/permutation-tests#def-pooled-permutation-p-value"
+  ],
+  [
+   "sds/permutation-tests#thm-permutation-fdr-bh",
+   "sds/sufficiency#def-statistic"
   ],
   [
    "sds/permutation-tests#thm-permutation-p-valid",
