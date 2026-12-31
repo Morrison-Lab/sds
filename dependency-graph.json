@@ -7110,6 +7110,10 @@
   ],
   [
    "sds/bayesian-inference#def-posterior-predictive",
+   "sds/bayesian-inference#def-parameter-space"
+  ],
+  [
+   "sds/bayesian-inference#def-posterior-predictive",
    "sds/bayesian-inference#def-posterior"
   ],
   [
@@ -7127,6 +7131,10 @@
   [
    "sds/bayesian-inference#def-ppp-value",
    "sds/bayesian-inference#def-test-quantity"
+  ],
+  [
+   "sds/bayesian-inference#def-prior-predictive",
+   "sds/bayesian-inference#def-parameter-space"
   ],
   [
    "sds/bayesian-inference#def-prior-predictive",

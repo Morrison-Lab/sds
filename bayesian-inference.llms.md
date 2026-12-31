@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 09:46:20 (PST)
+Last modified: 2026-12-31 10:19:13 (PST)
 
 This page introduces the Bayesian approach to statistical inference: it contrasts the frequentist and Bayesian paradigms, states Bayes’ theorem as a rule for updating beliefs about parameters, discusses how to choose a prior, and outlines hierarchical models [\[1, Ch. 12\]](#ref-dobson4e). For a video introduction, see Richard McElreath’s lecture [*Introduction to Bayesian Workflow*](https://www.youtube.com/watch?v=ztbYkBPDOgU) (Statistical Rethinking 2026, Lecture A01).
 
@@ -1056,7 +1056,12 @@ A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-da
 >
 > **Definition 16 (Prior predictive distribution)** The **prior predictive distribution** of the data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ is the distribution of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ implied by the [prior](#def-prior) $\mathbb{p}(\theta)$ and the model $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid \theta)$, before any data are observed [\[16, Sec. 1.3, p. 7, eq. 1.3\]](#ref-gelman2013bda):
 >
-> $$\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \int \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid \theta)\, \mathbb{p}(\theta)\, d\theta.$$
+> $$\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \int_{\Theta} \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid\theta)\, \mathbb{p}(\theta)\, d\theta,
+> \tag{11}$$
+>
+> where $\Theta$ is the [parameter space](#def-parameter-space).
+>
+> Source: Wikipedia contributors [\[18\]](#ref-wikipedia_posterior_predictive_distribution).
 
 > **NOTE:**
 >
@@ -1120,9 +1125,10 @@ A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-da
 >
 > **Definition 17 (Posterior predictive distribution)** The **posterior predictive distribution** of a new observation $Y^{\mathrm{new}}$, given observed data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, is the distribution of $Y^{\mathrm{new}}$ implied by the [posterior](#def-posterior) $\mathbb{p}(\theta\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ and the model $\mathbb{p}(y^{\mathrm{new}} \mid \theta)$:
 >
-> $$\mathbb{p}(y^{\mathrm{new}} \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \int \mathbb{p}(y^{\mathrm{new}} \mid \theta)\, \mathbb{p}(\theta\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\, d\theta,$$
+> $$\mathbb{p}(y^{\mathrm{new}} \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) = \int_{\Theta} \mathbb{p}(y^{\mathrm{new}} \mid\theta)\, \mathbb{p}(\theta\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\, d\theta,
+> \tag{12}$$
 >
-> where $Y^{\mathrm{new}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ are independent given $\theta$ [\[16, Sec. 1.3, p. 7, eq. 1.4\]](#ref-gelman2013bda). The same formula, with $y^{\mathrm{new}}$ replaced by a whole replicated data set $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}^{\mathrm{rep}}$ of the same size as $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, gives the posterior predictive distribution of replicated data.
+> where $\Theta$ is the [parameter space](#def-parameter-space), and $Y^{\mathrm{new}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}$ are [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) given $\theta$ [\[16, Sec. 1.3, p. 7, eq. 1.4\]](#ref-gelman2013bda). The same formula, with $y^{\mathrm{new}}$ replaced by a whole replicated data set $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}^{\mathrm{rep}}$ of the same size as $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, gives the posterior predictive distribution of replicated data.
 >
 > Source: Wikipedia contributors [\[18\]](#ref-wikipedia_posterior_predictive_distribution).
 
@@ -1526,7 +1532,7 @@ A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-da
 >
 > $$\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}})
 > = \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) \, \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}}).
-> \tag{11}$$
+> \tag{13}$$
 >
 > Source: Wikipedia contributors [\[19\]](#ref-wikipedia_bayesian_hierarchical_modeling).
 
@@ -1541,7 +1547,7 @@ A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-da
 > In a [hierarchical model](#def-hierarchical-model), a **hyperparameter** is one of the $m$ [parameters](#def-parameter-space) $\phi_1, \ldots, \phi_m$ of the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}})$ of the group-level parameters $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$:
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}}= \mathopen{}\left(\phi_1, \ldots, \phi_m\right)\mathclose{}.
-> \tag{12}$$
+> \tag{14}$$
 >
 > Source: Wikipedia contributors [\[20\]](#ref-wikipedia_hyperparameter).
 
@@ -1553,7 +1559,7 @@ A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-da
 >
 > $$\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}})
 > = \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) \, \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}}) \, \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\phi}}\vphantom{\phi}}).
-> \tag{13}$$
+> \tag{15}$$
 
 > **NOTE:**
 >

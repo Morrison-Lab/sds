@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 09:46:20 (PST)
+Last modified: 2026-12-31 10:19:13 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -923,7 +923,9 @@ Last modified: 2026-12-31 09:46:20 (PST)
 
 > **NOTE:**
 >
-> *Remark 15* (The bias as an iterated expectation and as integrals). The [new observation](#def-new-observation) is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [training set](#def-training-set). So by the [law of iterated expectations](https://morrison-lab.github.io/pds/expectation.html#thm-lie), the expectation in [Equation 35](#eq-prediction-bias) can be taken in two steps: first over the new outcome with the training set fixed, then over the [training sets](#def-training-set).
+> *Remark 15* (The bias as an iterated expectation and as integrals).
+>
+> The [new observation](#def-new-observation) is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [training set](#def-training-set). So by the [law of iterated expectations](https://morrison-lab.github.io/pds/expectation.html#thm-lie), the expectation in [Equation 35](#eq-prediction-bias) can be taken in two steps: first over the new outcome with the training set fixed, then over the [training sets](#def-training-set).
 >
 > $${\operatorname{Bias}\mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
 > = {\mathbb{E}_{\mathcal{T}}\mathopen{}\left[{\mathbb{E}_{Y_{*}}\mathopen{}\left[{\mathbb{e}_{*}\mathopen{}\left({\hat{y}_{\mathcal{T}}}\right)\mathclose{}} \mid \mathcal{T}, X_{*}= x\right]\mathclose{}}\right]\mathclose{}}.
@@ -932,11 +934,13 @@ Last modified: 2026-12-31 09:46:20 (PST)
 > The training set consists of $n$ [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid) pairs $\mathopen{}\left(X_i, Y_i\right)\mathclose{}$, so its density is the product of the densities of its pairs. When the variables are [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv), the two steps are integrals. The inner integral runs over the new outcome $y$, and the outer integral runs over the values $\mathopen{}\left(x_i, y_i\right)\mathclose{}$ of the training pairs, which determine the [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) ${\hat{y}\mathopen{}\left(x\right)\mathclose{}}$:
 >
 > $${\operatorname{Bias}\mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}}\right)\mathclose{}}
-> = \int \cdots \int
-> \mathopen{}\left(\int \mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}} - y\right)\mathclose{} \mathbb{p}(Y_{*}= y\mid X_{*}= x) \, dy\right)\mathclose{}
+> = \int_{\mathcal{R}(X, Y)} \cdots \int_{\mathcal{R}(X, Y)}
+> \mathopen{}\left(\int_{\mathcal{R}(Y)} \mathopen{}\left({\hat{y}\mathopen{}\left(x\right)\mathclose{}} - y\right)\mathclose{} \mathbb{p}(Y_{*}= y\mid X_{*}= x) \, dy\right)\mathclose{}
 > \prod_{i= 1}^{n} \mathbb{p}(X_i= x_i,\, Y_i= y_i)
 > \, dx_1 \, dy_1 \cdots dx_n\, dy_n.
 > \tag{37}$$
+>
+> Here, $\mathcal{R}(Y)$ is the [range of](https://morrison-lab.github.io/pds/random-variables.html#def-range) the outcome, and $\mathcal{R}(X, Y)$ is the range of a predictor-outcome pair.
 >
 > For [discrete variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv), the integrals are sums.
 
