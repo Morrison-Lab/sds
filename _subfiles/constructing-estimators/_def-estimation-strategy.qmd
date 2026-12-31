@@ -2,14 +2,13 @@
 #### Estimation strategy, method of estimation
 
 An **estimation strategy** $S$, or **method of estimation**,
-is a rule that takes a model $\model$ for the [population distribution](#def-population-distribution) and an [estimand](#def-estimand) $\param$,
+is a rule that takes a [set](@mcs:def-set) $\model$ of possible [population distributions](#def-population-distribution) and an [estimand](#def-estimand) $\param$,
 and returns an [estimator](#def-estimator) $\eparam$ of that estimand:
 
 $$
 S: (\model, \param) \mapsto \eparam(\cdot).
 $$ {#eq-def-estimation-strategy}
 
-The model $\model$ is a set of [distributions](@pds:def-distribution) that includes every one that we consider possible.
 See @CaseBerg01 [Sec. 7.2, p. 312] for methods of finding estimators.
 <!-- no-figure: a rule for choosing an estimator has no shape to draw -->
 <!-- check-literal-math-letters: ignore-file: S names a strategy in this definition only -->

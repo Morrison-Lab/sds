@@ -2,11 +2,11 @@
 #### The sample mean minimizes the average squared error
 
 For [observed values](@pds:def-realization) $\dsn{\rvar}$,
-the [M-estimate](#def-m-estimate) under [squared error loss](@pds:def-squared-error-loss)
+the only [M-estimate](#def-m-estimate) under [squared error loss](@pds:def-squared-error-loss)
 is the [sample mean](#def-sample-mean) $\rvarbar$:
 
 $$
-\argmin_{\mean} \avgin \sqf{\rvar_\iobs - \mean} = \rvarbar.
+\argmin_{\mean} \avgin \sqf{\rvar_\iobs - \mean} = \set{\rvarbar}.
 $$ {#eq-thm-squared-error-mean}
 :::
 
