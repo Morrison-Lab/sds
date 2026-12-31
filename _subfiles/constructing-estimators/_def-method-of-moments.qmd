@@ -1,0 +1,19 @@
+::: {#def-method-of-moments}
+#### Method of moments
+
+Suppose that a model has $\ncomp$ unknown [parameters](#def-population-parameter), $\vparam$.
+The **method of moments** [estimates](#def-estimate) them by the value $\evparam$
+at which the model's first $\ncomp$ [raw moments](@pds:def-moment)
+equal the first $\ncomp$ [sample moments](#def-sample-moment):
+
+$$
+\Ep_{\evparam}\sb{\Rvar^j} = \eE{\Rvar^j},
+\quad j = 1, \ldots, \ncomp.
+$$ {#eq-def-method-of-moments}
+
+Here $\Ep_{\vparam}$ is the [expectation](@pds:def-expectation) under the model with parameters $\vparam$.
+
+Source: @CaseBerg01 [Sec. 7.2.1, pp. 312--313].
+<!-- no-figure: the method solves equations, and the example has one -->
+<!-- check-literal-math-letters: ignore-file: j is the order of a moment -->
+:::

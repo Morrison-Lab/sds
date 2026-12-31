@@ -1,0 +1,8 @@
+::: {#exm-squared-error-mean}
+#### Least squares for a Bernoulli probability
+
+In @exm-chd-bmi, the [outcomes](@pds:def-outcome) are 0 and 1, and their [sample mean](#def-sample-mean) is the [proportion](#def-sample-proportion) of men who developed CHD.
+So the [M-estimate](#def-m-estimate) of $\prob$ under [squared error loss](@pds:def-squared-error-loss) is $\eprob = \outbar$, which is $`r chd_fraction`$.
+
+<!-- no-figure: the example applies a formula to one count -->
+:::

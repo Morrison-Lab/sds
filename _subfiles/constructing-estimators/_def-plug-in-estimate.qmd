@@ -1,0 +1,16 @@
+::: {#def-plug-in-estimate}
+#### Plug-in estimate
+
+Suppose that the [estimand](#def-estimand) is
+a [functional](@mcs:def-functional) of the [population distribution](#def-population-distribution) $\popdist$,
+so that $\param = \functionalf{\popdist}$.
+The **plug-in estimate** of $\param$
+is the same functional of the [empirical distribution](#def-empirical-distribution) $\Est{\popdist}$:
+
+$$
+\eparam \eqdef \functionalf{\Est{\popdist}}.
+$$ {#eq-def-plug-in-estimate}
+
+Source: @wasserman2004all [Definition 7.7, p. 99]. <!-- check-term-links: allow: "Definition": ordinary word -->
+<!-- no-figure: the examples of the plug-in estimate are single numbers -->
+:::

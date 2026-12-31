@@ -1,0 +1,18 @@
+::: {#exm-method-of-moments}
+#### Method of moments for a Bernoulli probability
+
+The model in @exm-chd-bmi has one parameter, $\prob$,
+so the [method of moments](#def-method-of-moments) uses one equation.
+[The mean of a Bernoulli variable is its probability of success](@pds:thm-bernoulli-mean),
+so the first [raw moment](@pds:def-moment) is $\prob$.
+The equation sets it equal to the first [sample moment](#def-sample-moment):
+
+$$
+\ba
+\eprob &= \outbar\\
+&= `r chd_fraction`.
+\ea
+$$ {#eq-exm-method-of-moments}
+
+<!-- no-figure: the example solves one equation -->
+:::

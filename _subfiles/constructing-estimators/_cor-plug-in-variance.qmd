@@ -1,0 +1,20 @@
+::: {#cor-plug-in-variance}
+#### The plug-in estimate of a variance divides by the sample size
+
+The [plug-in estimate](#def-plug-in-estimate) of the [variance](@pds:def-variance) $\varpar$
+from [observed values](@pds:def-realization) $\dsn{\rvar}$
+is the [sum](@mds:def-summation) of [squared](@mds:def-square) [deviations](@pds:def-deviation) from the [sample mean](#def-sample-mean) $\rvarbar$, divided by $\nobs$:
+
+$$
+\evarpar = \avgin \devof{\rvar_\iobs}{\rvarbar}^2.
+$$ {#eq-cor-plug-in-variance}
+
+Source: @wasserman2004all [Example 7.11, p. 100].
+:::
+
+::: proof
+The [plug-in estimate](#def-plug-in-estimate) is the [variance](@pds:def-variance) of the [empirical distribution](#def-empirical-distribution).
+@thm-plug-in-expectation gives the two [expectations](@pds:def-expectation) in that variance:
+the [mean](@pds:def-expectation) of the empirical distribution is $\rvarbar$,
+and the [expectation of](@pds:def-expectation) $\sqf{\Rvar - \rvarbar}$ under it is $\avgin \sqf{\rvar_\iobs - \rvarbar}$.
+:::

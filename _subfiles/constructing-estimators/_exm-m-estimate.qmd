@@ -1,0 +1,56 @@
+::: {#exm-m-estimate}
+#### Average squared error for a Bernoulli probability
+
+In @exm-chd-bmi, use the [squared error loss](@pds:def-squared-error-loss) $\lossf{\outvar, \prob} = \sqf{\outvar - \prob}$.
+@fig-average-loss shows the [average](#def-sample-mean) [loss](@pds:def-loss-function) of each value of $\prob$.
+The curve is lowest at the [sample proportion](#def-sample-proportion) $`r chd_fraction`$,
+so the sample proportion is the [M-estimate](#def-m-estimate).
+
+::: {#fig-average-loss}
+
+```{r}
+#| label: average-loss
+#| code-fold: true
+#| code-summary: "Show the plotting code"
+#| echo: !expr knitr::is_html_output()
+#| fig-height: 3
+#| fig-alt: >-
+#|   A curve of average squared error against the probability of heart
+#|   disease. It falls slightly from about 0.15 at probability 0 to its
+#|   lowest point, marked by a dashed vertical line near 0.15, and then
+#|   rises to about 0.85 at probability 1.
+loss_grid <- seq(
+  from = 0,
+  to = 1,
+  by = 0.005
+)
+
+average_loss <- tibble::tibble(prob = loss_grid) |>
+  dplyr::mutate(
+    loss = chd_proportion * (1 - prob)^2 + (1 - chd_proportion) * prob^2
+  ) |>
+  labelled::set_variable_labels(
+    prob = "Probability of CHD",
+    loss = "Average squared error"
+  )
+
+average_loss |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = prob,
+    y = loss
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_vline(
+    xintercept = chd_proportion,
+    linetype = "dashed"
+  ) +
+  ggplot2::expand_limits(y = 0)
+```
+
+The [average](#def-sample-mean) [squared error](@pds:def-squared-error-loss) of each value of the [probability](@pds:def-probability) of heart disease,
+over the men with a body mass index above 30. <!-- check-term-links: allow: "index": part of the name body mass index -->
+The dashed line marks the [sample proportion](#def-sample-proportion).
+
+:::
+:::

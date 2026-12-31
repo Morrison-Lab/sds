@@ -1,0 +1,19 @@
+::: {#exm-sample-moment}
+#### Sample moments of four numbers
+
+For the [observed values](@pds:def-realization) $4, 1, 7, 3$,
+the first two [sample moments](#def-sample-moment) are
+
+$$
+\ba
+\eE{\Rvar}
+&= \frac{4 + 1 + 7 + 3}{4}\\
+&= 3.75,\\
+\eE{\Rvar^2}
+&= \frac{16 + 1 + 49 + 9}{4}\\
+&= 18.75.
+\ea
+$$ {#eq-exm-sample-moment}
+
+<!-- no-figure: the example is a hand calculation with four numbers -->
+:::

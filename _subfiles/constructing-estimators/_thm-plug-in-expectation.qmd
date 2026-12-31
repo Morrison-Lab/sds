@@ -1,0 +1,25 @@
+::: {#thm-plug-in-expectation}
+#### The plug-in estimate of an expectation is a sample average
+
+Let $\genfn$ be a [function](@mcs:def-function),
+and let $\param = \E{\genfnf{\Rvar}}$,
+where $\Rvar$ has the [population distribution](#def-population-distribution).
+The [plug-in estimate](#def-plug-in-estimate) of $\param$
+from [observed values](@pds:def-realization) $\dsn{\rvar}$
+is the [sample mean](#def-sample-mean) of the values of $\genfn$:
+
+$$
+\eparam = \avgin \genfnf{\rvar_\iobs}.
+$$ {#eq-thm-plug-in-expectation}
+
+Source: @wasserman2004all [Theorem 7.9, p. 100]. <!-- check-term-links: allow: "Theorem": names a kind of result -->
+:::
+
+::: proof
+Choose one of the $\nobs$ [observations](#def-observation) [at random](@pds:def-random-choice).
+By @def-empirical-distribution, its value has the [empirical distribution](#def-empirical-distribution).
+So the [plug-in estimate](#def-plug-in-estimate) is the [expectation of](@pds:def-expectation) $\genfn$ at the value of the chosen observation.
+[The expectation of a randomly chosen unit's value is the average over the units](@pds:prp-population-mean-expectation).
+Here the units are the $\nobs$ observations, and the value of unit $\iobs$ is $\genfnf{\rvar_\iobs}$,
+so that average is $\avgin \genfnf{\rvar_\iobs}$.
+:::

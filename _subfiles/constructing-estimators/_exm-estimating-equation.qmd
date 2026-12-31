@@ -1,0 +1,65 @@
+::: {#exm-estimating-equation}
+#### An estimating equation for a Bernoulli probability
+
+In @exm-chd-bmi, use the [function](@mcs:def-function) $\estfnf{\prob}{\outvar} = \outvar - \prob$.
+Its [estimating equation](#def-estimating-equation) has one [solution](@mds:def-equation-solution):
+
+$$
+\ba
+\sumin (\outvar_\iobs - \eprob) &= 0\\
+\sumin \outvar_\iobs - \nobs \eprob &= 0
+&& \text{(split the sum)}\\
+\sumin \outvar_\iobs &= \nobs \eprob
+&& \text{(add $\nobs \eprob$ to both sides)}\\
+\outbar &= \eprob
+&& \text{(divide both sides by $\nobs$)}
+\ea
+$$ {#eq-exm-estimating-equation}
+
+So the [estimate](#def-estimate) is $\eprob = `r chd_fraction`$,
+where the line in @fig-estimating-equation crosses zero.
+
+::: {#fig-estimating-equation}
+
+```{r}
+#| label: estimating-equation
+#| code-fold: true
+#| code-summary: "Show the plotting code"
+#| echo: !expr knitr::is_html_output()
+#| fig-height: 3
+#| fig-alt: >-
+#|   A straight line that falls from 12 at probability 0 to about minus 20
+#|   at probability 0.4. It crosses the horizontal line at zero where a
+#|   dashed vertical line marks a probability near 0.15.
+estimating_sums <- tibble::tribble(
+  ~prob,
+  0,
+  0.4
+) |>
+  dplyr::mutate(
+    total = high_bmi$chd_events - high_bmi$men * prob
+  ) |>
+  labelled::set_variable_labels(
+    prob = "Probability of CHD",
+    total = "Sum of outcome minus probability"
+  )
+
+estimating_sums |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = prob,
+    y = total
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_hline(yintercept = 0) +
+  ggplot2::geom_vline(
+    xintercept = chd_proportion,
+    linetype = "dashed"
+  )
+```
+
+The [sum](@mds:def-summation) that the [estimating equation](#def-estimating-equation) sets to zero, at each value of the [probability](@pds:def-probability) of heart disease.
+The dashed line marks the [solution](@mds:def-equation-solution), which is the [sample proportion](#def-sample-proportion).
+
+:::
+:::

@@ -1,0 +1,18 @@
+::: {#exr-plug-in-variance}
+#### Find the plug-in estimate of a variance
+
+Find the [plug-in estimate](#def-plug-in-estimate) of the [variance](@pds:def-variance) $\varpar = \E{\sqf{\Rvar - \E{\Rvar}}}$
+from [observed values](@pds:def-realization) $\dsn{\rvar}$.
+:::
+
+::: {#sol-plug-in-variance}
+#### Find the plug-in estimate of a variance
+
+A [variance](@pds:def-variance) uses the [distribution](@pds:def-distribution) twice:
+once for the inner [expectation](@pds:def-expectation) $\E{\Rvar}$, and once for the outer expectation.
+@thm-plug-in-expectation covers both.
+Under the [empirical distribution](#def-empirical-distribution), the inner expectation is $\rvarbar$.
+So the outer expectation is that of $\sqf{\Rvar - \rvarbar}$,
+which is the [average](#def-sample-mean) of the [function](@mcs:def-function) $\genfnf{\rvar} = \sqf{\rvar - \rvarbar}$ over the [sample](#def-sample),
+$\avgin \sqf{\rvar_\iobs - \rvarbar}$.
+:::

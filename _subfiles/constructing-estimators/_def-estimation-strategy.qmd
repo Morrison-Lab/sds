@@ -1,0 +1,15 @@
+::: {#def-estimation-strategy}
+#### Estimation strategy, method of estimation
+
+An **estimation strategy** $S$, or **method of estimation**,
+is a rule that assigns an [estimator](#def-estimator) $\eparam$
+to each [estimand](#def-estimand) $\param$ in some class of problems: <!-- check-term-links: allow: "class": an ordinary collection -->
+
+$$
+S: \param \mapsto \eparam(\cdot).
+$$ {#eq-def-estimation-strategy}
+
+Source: @CaseBerg01 [Sec. 7.2, p. 312].
+<!-- no-figure: a rule for choosing an estimator has no shape to draw -->
+<!-- check-literal-math-letters: ignore-file: S names a strategy in this definition only -->
+:::

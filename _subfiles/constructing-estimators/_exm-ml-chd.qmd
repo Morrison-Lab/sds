@@ -1,0 +1,65 @@
+::: {#exm-ml-chd}
+#### Maximum likelihood estimate of a Bernoulli probability
+
+In @exm-chd-bmi, the [likelihood](#def-lik) of $\prob$ is <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+
+$$
+\Lik(\prob) = \prob^{`r high_bmi$chd_events`} (1 - \prob)^{`r high_bmi$men - high_bmi$chd_events`}.
+$$ {#eq-exm-ml-chd}
+
+As @thm-bernoulli-mle shows, the likelihood is largest at the [sample mean](#def-sample-mean). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+So the [maximum likelihood estimate](#def-mle) is $\eprob = \outbar$, which is $`r chd_fraction`$, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+where the curve in @fig-ml-chd peaks.
+
+::: {#fig-ml-chd}
+
+```{r}
+#| label: ml-chd
+#| code-fold: true
+#| code-summary: "Show the plotting code"
+#| echo: !expr knitr::is_html_output()
+#| fig-height: 3
+#| fig-alt: >-
+#|   A curve of the likelihood, divided by its largest value, against the
+#|   probability of heart disease from 0 to 0.4. It has one peak, marked by
+#|   a dashed vertical line near 0.15, and is close to zero below 0.05 and
+#|   above 0.3.
+likelihood_grid <- seq(
+  from = 0.001,
+  to = 0.4,
+  by = 0.001
+)
+
+chd_likelihood <- tibble::tibble(prob = likelihood_grid) |>
+  dplyr::mutate(
+    likelihood = stats::dbinom(
+      x = high_bmi$chd_events,
+      size = high_bmi$men,
+      prob = prob
+    ),
+    relative = likelihood / max(likelihood)
+  ) |>
+  labelled::set_variable_labels(
+    prob = "Probability of CHD",
+    relative = "Likelihood / largest likelihood"
+  )
+
+chd_likelihood |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = prob,
+    y = relative
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_vline(
+    xintercept = chd_proportion,
+    linetype = "dashed"
+  )
+```
+
+The [likelihood](#def-lik) of the [probability](@pds:def-probability) of heart disease among men with a body mass index above 30, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> <!-- check-term-links: allow: "index": part of the name body mass index -->
+divided by its largest value.
+The dashed line marks the [maximum likelihood estimate](#def-mle). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+
+:::
+:::

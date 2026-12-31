@@ -1,0 +1,16 @@
+::: {#def-sample-moment}
+#### Sample moment
+
+The **$j$-th sample moment** of [observed values](@pds:def-realization) $\dsn{\rvar}$,
+for a [positive integer](@mcs:def-positive-integer) $j$,
+is the [sample mean](#def-sample-mean) of their $j$-th [powers](@mds:def-power),
+which is the [plug-in estimate](#def-plug-in-estimate) of the $j$-th [raw moment](@pds:def-moment) $\E{\Rvar^j}$:
+
+$$
+\eE{\Rvar^j} \eqdef \avgin \rvar_\iobs^j.
+$$ {#eq-def-sample-moment}
+
+Source: @CaseBerg01 [Sec. 7.2.1, p. 312].
+<!-- no-figure: a sample moment is one average, which the example computes -->
+<!-- check-literal-math-letters: ignore-file: j is the order of the moment -->
+:::
