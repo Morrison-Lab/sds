@@ -10,6 +10,8 @@ $$
 $$ {#eq-exr-penalized-mean}
 :::
 
+{{< slidebreak >}}
+
 ::: {#sol-penalized-mean}
 #### Minimize a penalized average squared error
 

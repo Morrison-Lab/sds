@@ -2,7 +2,7 @@
 #### Horvitz--Thompson estimate
 
 Let $\outvar_1, \ldots, \outvar_N$ be the values of a variable for the $N$ units of a [population](#def-population),
-and let the [estimand](#def-estimand) be their [mean](#def-sample-mean) $\mean = \avgiN \outvar_\iobs$.
+and let the [estimand](#def-estimand) be their [population mean](@pds:def-expectation) $\mean = \avgiN \outvar_\iobs$.
 Suppose that a design selects unit $\iobs$ with the [inclusion probability](#def-inclusion-probability) $\inclprob{\iobs}$,
 which is known and positive.
 The **Horvitz--Thompson estimate** $\emean$ is an [estimate](#def-estimate) of $\mean$

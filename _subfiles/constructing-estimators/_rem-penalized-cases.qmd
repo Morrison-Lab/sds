@@ -3,7 +3,7 @@
 
 Several [estimates](#def-estimate) are [penalized estimates](#def-penalized-estimate):
 
-- **[Ridge regression](@lds:def-ridge-regression)** adds a multiple of the [sum](@mds:def-summation) of the [squared](@mds:def-square) [coefficients](@lads:def-lincom-coefficient) to the [squared error](@pds:def-squared-error-loss) of a [linear regression](#def-linear-regression). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
-- **[The lasso](@lds:def-lasso)** adds a multiple of the sum of the [absolute values](@mds:def-absolute-value) of the coefficients. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
-- **[The maximum a posteriori estimate](#def-map)** [adds the negative logarithm of a prior density to the negative log-likelihood](#cor-map-penalized). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+- **[Ridge regression](@lds:def-ridge-regression)** adds a multiple of the [sum](@mds:def-summation) of the [squared](@mds:def-square) [slopes](@mds:def-slope) to the [squared error](@pds:def-squared-error-loss) of a [linear regression](#def-linear-regression). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+- **[The lasso](@lds:def-lasso)** adds a multiple of the sum of the [absolute values](@mds:def-absolute-value) of the slopes. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+- **[The maximum a posteriori estimate](#def-map)** [minimizes](@mds:def-global-minimizer) a criterion of the same form, except that its second term can be negative: it [adds the negative logarithm of a prior density to the negative log-likelihood](#cor-map-penalized). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
 :::

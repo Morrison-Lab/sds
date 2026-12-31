@@ -1,8 +1,8 @@
 ::: {#exm-uniform-sample}
 #### Two strategies disagree about four numbers
 
-In @exm-uniform-moments, the largest [observed value](@pds:def-realization) is $10$,
-so the [maximum likelihood estimate](#def-mle) is $\eparam = 10$. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+In @exm-uniform-moments, the largest [observed value](@pds:def-realization) is $10$.
+So by @thm-uniform-ml, the [maximum likelihood estimate](#def-mle) is $\eparam = 10$. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
 The [method of moments](#def-method-of-moments) [estimate](#def-estimate) is $8$.
 @fig-uniform-likelihood shows that the [likelihood](#def-lik) of $8$ is zero. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
 

@@ -2,12 +2,10 @@
 #### Assumptions behind a penalized estimate
 
 A [penalty](#def-penalty) usually makes an [estimator](#def-estimator) [biased](#def-biased) and reduces its [variance](@pds:def-variance).
-In @thm-penalized-mean, a small enough weight reduces the variance by more than it adds to the [squared](@mds:def-square) [bias](#def-bias).
-With a large weight, the [estimate](#def-estimate) stays near $\mean_0$, even when the [mean](@pds:def-expectation) is far from it.
+In @thm-penalized-mean with a large weight, the [estimate](#def-estimate) stays near $\mean_0$, even when the [mean](@pds:def-expectation) is far from it.
 So a [penalized estimate](#def-penalized-estimate) assumes that the weight suits two features of the problem: <!-- check-term-links: allow: "features": ordinary properties, not model inputs -->
 
 - how far the truth may be from the values that the penalty favors;
 - how much the estimate would vary without the penalty.
 <!-- one-point-remark-ok: the whole remark says when a penalty helps -->
-<!-- result-in-remark-ok: the statement about a small weight is a comment on the theorem, not a result that the page uses -->
 :::

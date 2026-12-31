@@ -33,7 +33,9 @@ $\dsn{\Outvar} \siid \Bernoulli(\prob)$.
 The [estimand](#def-estimand) is $\prob$,
 the [probability](@pds:def-probability) that a man from that population develops CHD.
 
-This page applies one [estimation strategy](#def-estimation-strategy) after another to this estimand.
+This page applies one [estimation strategy](#def-estimation-strategy) after another to this estimand,
+until the section on weighting,
+which uses all the men in the study and a different estimand.
 With [squared error](@pds:def-squared-error-loss) as the [loss](@pds:def-loss-function) for [loss minimization](#def-m-estimate), <!-- check-forward-crossrefs: allow: this page defines loss minimization in a later section, and the link leads there -->
 the first five strategies all choose the same [estimate](#def-estimate),
 the [sample proportion](#def-sample-proportion)

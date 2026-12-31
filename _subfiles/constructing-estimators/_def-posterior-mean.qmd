@@ -2,7 +2,7 @@
 #### Posterior mean
 
 Suppose that the parameter $\param$ has a [prior distribution](#def-prior). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
-The **posterior mean** of $\param$ is the [expectation of](@pds:def-expectation) its [posterior distribution](#def-posterior), given the observed [data](#def-data-set) $\vY = \vy$: <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+The **posterior mean** of $\param$ is the [expectation of](@pds:def-expectation) its [posterior distribution](#def-posterior), given the observed data $\vY = \vy$: <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> <!-- check-term-links: allow: "data": the ordinary word -->
 
 $$
 \eparam \eqdef \condE{\param}{\vY = \vy}.

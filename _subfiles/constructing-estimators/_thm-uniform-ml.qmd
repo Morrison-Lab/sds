@@ -22,5 +22,6 @@ The [likelihood](#def-lik) $\Likf{\param}$ is the product of the $\nobs$ densiti
   This number is positive,
   and it decreases as $\param$ increases.
 
-So the likelihood is largest at the smallest value of $\param$ that is at least $\rvar_{(\nobs)}$, which is $\rvar_{(\nobs)}$.
+So the likelihood is largest at the smallest value of $\param$ that is at least $\rvar_{(\nobs)}$,
+which is $\rvar_{(\nobs)}$.
 :::

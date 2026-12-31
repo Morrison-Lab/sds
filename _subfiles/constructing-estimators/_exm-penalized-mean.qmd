@@ -2,13 +2,13 @@
 #### A penalty moves the estimated probability of heart disease
 
 In @exm-penalized-estimate, take $\regpar = 2/81$.
-The [penalized estimate](#def-penalized-estimate) is
+@thm-penalized-mean gives the [penalized estimate](#def-penalized-estimate):
 
 $$
 \ba
 \eprob
 &= \frac{12/81 + (2/81) \cd 0.5}{1 + 2/81}
-&& \text{(the weighted average in the theorem)}\\
+&& \text{(weighted average of $12/81$ and $0.5$)}\\
 &= \frac{12 + 2 \cd 0.5}{81 + 2}
 && \text{(multiply the numerator and the denominator by 81)}\\
 &= \frac{13}{83}

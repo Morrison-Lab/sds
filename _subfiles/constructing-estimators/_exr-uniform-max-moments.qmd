@@ -7,6 +7,8 @@ and let $\Rvar_{(\nobs)}$ be the largest of them.
 Find the [density](@pds:def-pdf) of $\Rvar_{(\nobs)}$.
 :::
 
+{{< slidebreak >}}
+
 ::: {#sol-uniform-max-moments}
 #### Find the density of the largest of several uniform variables
 
@@ -24,9 +26,12 @@ $$
 \ea
 $$ {#eq-sol-uniform-max-cdf}
 
-[The derivative of a cumulative distribution function is a density](@pds:thm-cdf-derivative-is-density), so the density is
+[The derivative of a cumulative distribution function is a density](@pds:thm-cdf-derivative-is-density).
+So for $\rvar \in [0, \param]$ the density is
 
 $$
 \p_{\Rvar_{(\nobs)}}(\rvar) = \frac{\nobs \rvar^{\nobs - 1}}{\param^{\nobs}}.
 $$ {#eq-sol-uniform-max-density}
+
+It is zero elsewhere.
 :::

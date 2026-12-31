@@ -2,7 +2,8 @@
 #### Assumptions behind weighting
 
 A [Horvitz--Thompson estimate](#def-ipw-estimate) needs no model for the [outcome](@pds:def-outcome).
-It assumes that every [inclusion probability](#def-inclusion-probability) is positive and known.
+It assumes that every [inclusion probability](#def-inclusion-probability) is positive and known,
+and that the size of the [population](#def-population) is known.
 When the [probabilities](@pds:def-probability) are unknown,
 as when people choose whether to respond,
 a model has to [estimate](#def-estimate) them,
