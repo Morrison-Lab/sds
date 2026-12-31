@@ -7,7 +7,7 @@ The first is the [vector](@lads:def-column-vector) $\residv$ of [residuals](#def
 
 $$\residual_i = \outvar_i - \mean(\predvar_i; \esttmp{\vparam})$$ {#eq-nls-residual}
 
-The second is the [Jacobian matrix](@vcods:def-jacobian-matrix) $\mat{J}$ of the mean function,
+The second is the [Jacobian matrix](@vcods:def-jacobian-matrix) $\mat{J}$ of the mean function, <!-- check-forward-crossrefs: allow: defined by the link in the first sentence -->
 with one [row](@lads:def-matrix-row) per [observation](#def-observation) and one [column](@lads:def-matrix-column) per parameter: <!-- check-forward-crossrefs: allow: defined by the link in the first sentence -->
 
 $$\mat{J}_{ij} = \left.\derivf{\mean(\predvar_i; \vparam)}{\param_j}\right|_{\vparam = \esttmp{\vparam}}$$ {#eq-nls-jacobian}
