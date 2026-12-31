@@ -161,6 +161,10 @@ resources:
 
 {{< include sds/_subfiles/permutation-tests/_rem-pooled-p-value-assumption.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/permutation-tests/_rem-pooled-p-value-zero.qmd >}}
+
 # Further reading {#sec-permutation-reading}
 
 - Good [@good2005permutation] gives a book-length treatment of permutation tests.

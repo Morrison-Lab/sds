@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the definition that the file cites -->
+::: {#rem-pooled-p-value-zero}
+#### A pooled p-value can equal 0
+
+@def-pooled-permutation-p-value does not add the 1 that @def-monte-carlo-p-value adds.
+So the [pooled p-value](#def-pooled-permutation-p-value) of a gene is 0
+if no relabeled [statistic](#def-statistic) reaches the gene's own.
+@rem-plus-one shows why such a [p-value](#def-p-value),
+used on its own,
+is not a [valid p-value](#def-valid-p-value).
+The 1 is left out here
+because @thm-permutation-fdr-bh needs $\est{V}(T_j) = m p_j$ exactly.
+Adding it would change little:
+with $B m$ relabeled statistics,
+each pooled p-value would grow by at most $1 / (B m + 1)$.
+:::
