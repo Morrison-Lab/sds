@@ -11,8 +11,10 @@ $$
 && \text{(weighted average of $12/81$ and $0.5$)}\\
 &= \frac{12 + 2 \cd 0.5}{81 + 2}
 && \text{(multiply the numerator and the denominator by 81)}\\
+&= \frac{12 + 1}{81 + 2}
+&& \text{(multiply)}\\
 &= \frac{13}{83}
-&& \text{(multiply and add)}\\
+&& \text{(add)}\\
 &\approx 0.157.
 && \text{(divide)}
 \ea

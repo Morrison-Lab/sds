@@ -45,8 +45,10 @@ $$
 \emean
 &= \frac{2 \cd `r sample_events[2]` + 20 \cd `r sample_events[1]`}{`r population_size`}
 && \text{(weight each man who developed CHD)}\\
+&= \frac{`r 2 * sample_events[2]` + `r 20 * sample_events[1]`}{`r population_size`}
+&& \text{(multiply)}\\
 &= \frac{`r sample_weighted`}{`r population_size`}
-&& \text{(multiply and add)}\\
+&& \text{(add)}\\
 &\approx `r round(sample_weighted / population_size, 3)`.
 && \text{(divide)}
 \ea

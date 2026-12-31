@@ -22,8 +22,10 @@ $$
 \E{\Rvar_{(\nobs)}^j}
 &= \int_0^{\param} \rvar^j \cd \frac{\nobs \rvar^{\nobs - 1}}{\param^{\nobs}} \, d\rvar
 && \text{(expectation of a function of a random variable)}\\
+&= \frac{\nobs}{\param^{\nobs}} \int_0^{\param} \rvar^j \cd \rvar^{\nobs - 1} \, d\rvar
+&& \text{(move the constant factor)}\\
 &= \frac{\nobs}{\param^{\nobs}} \int_0^{\param} \rvar^{\nobs + j - 1} \, d\rvar
-&& \text{(move the constant factor, and add the exponents)}\\
+&& \text{(add the exponents)}\\
 &= \frac{\nobs}{\param^{\nobs}} \cd \frac{\param^{\nobs + j}}{\nobs + j}
 && \text{(integral of a power)}\\
 &= \frac{\nobs}{\nobs + j} \cd \param^j

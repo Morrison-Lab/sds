@@ -35,8 +35,10 @@ Set the [derivative](@mds:def-derivative) to zero at $\emean$:
 $$
 \ba
 -2 \paren{\rvarbar - \emean} + 2 \regpar \paren{\emean - \mean_0} &= 0\\
+-\paren{\rvarbar - \emean} + \regpar \paren{\emean - \mean_0} &= 0
+&& \text{(divide both sides by 2)}\\
 -\rvarbar + \emean + \regpar \emean - \regpar \mean_0 &= 0
-&& \text{(divide both sides by 2, and expand)}\\
+&& \text{(expand the products)}\\
 \emean + \regpar \emean &= \rvarbar + \regpar \mean_0
 && \text{(add $\rvarbar + \regpar \mean_0$ to both sides)}\\
 \paren{1 + \regpar} \emean &= \rvarbar + \regpar \mean_0
