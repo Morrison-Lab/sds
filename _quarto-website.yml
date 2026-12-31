@@ -108,10 +108,10 @@ website:
             href: poisson-regression.qmd
           - text: "The Bootstrap"
             href: bootstrap.qmd
-          - text: "Permutation Tests"
-            href: permutation-tests.qmd
           - text: "Multiple Testing"
             href: multiple-testing.qmd
+          - text: "Permutation Tests"
+            href: permutation-tests.qmd
           - text: "Multiple Testing Lab"
             href: multiple-testing-lab.qmd
       - text: "Bayesian"
@@ -195,10 +195,10 @@ website:
             href: poisson-regression.qmd
           - text: "The Bootstrap"
             href: bootstrap.qmd
-          - text: "Permutation Tests"
-            href: permutation-tests.qmd
           - text: "Multiple Testing"
             href: multiple-testing.qmd
+          - text: "Permutation Tests"
+            href: permutation-tests.qmd
           - text: "Multiple Testing Lab"
             href: multiple-testing-lab.qmd
       - section: "Bayesian"
