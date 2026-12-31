@@ -1,6 +1,7 @@
 For $\iid$ data, $\frac{1}{n}\oinf_e(\param; \vx)$
-is the [sample covariance matrix](#def-sample-covariance-matrix) (with divisor $n$) <!-- check-forward-crossrefs: allow: names a standard matrix, whose definition comes with the regression design matrix -->
+is the [sample covariance matrix](#def-sample-covariance-matrix) <!-- check-forward-crossrefs: allow: names a standard matrix, whose definition comes with the regression design matrix -->
 of the observations' scores,
+except that it divides by $\nobs$ and not by $\nobs - 1$,
 so it estimates the covariance matrix of one observation's score,
 $\einf(\param)/n$
 ([Mean and variance of the score](intro-MLEs.qmd#thm-information-equality)). <!-- check-serial-comma: allow: the "and" joins the two nouns of a theorem title, not a list -->

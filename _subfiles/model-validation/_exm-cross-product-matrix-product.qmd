@@ -4,7 +4,7 @@
 <!-- no-figure: the example multiplies two small matrices -->
 
 In @exm-design-matrix the terms are $1$ and $\predvar$,
-and the three [covariate](#def-covariate) values are $1$, $2$ and $3$.
+and the three [covariate](#def-covariate) values are $1$, $2$, and $3$.
 @cor-cross-product-matrix-product gives the [cross-product matrix](#def-cross-product-matrix) of its three [term vectors](#def-term-vector):
 
 $$

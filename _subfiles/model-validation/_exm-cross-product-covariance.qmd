@@ -1,70 +1,20 @@
 ::: {#exm-cross-product-covariance}
-#### The sample covariance matrix of weight and horsepower
+#### The sample covariance matrix of two terms with mean zero
 
-The [data set](#def-data-set) `mtcars` in R holds two terms for each of 32 cars: `wt`, in 1,000 pounds, and `hp`, the horsepower.
-Subtract its [mean](@lads:def-mean) from each term.
-The code computes the [sample covariance matrix](#def-sample-covariance-matrix) of the two centered terms from their [cross-product matrix](#def-cross-product-matrix),
-as in @cor-cross-product-covariance,
-and compares it with R's `cov()`.
+<!-- no-figure: the example divides one small matrix by a number -->
 
-```{r}
-#| label: cross-product-covariance
-#| code-fold: show
-cars <- as.matrix(mtcars[c("wt", "hp")])
-centered_cars <- scale(
-  cars,
-  center = TRUE,
-  scale = FALSE
-)
-cars_sscp <- crossprod(centered_cars)
-cars_cov <- cars_sscp / (nrow(centered_cars) - 1)
-builtin_cov <- cov(cars)
-same_matrix <- all.equal(cars_cov, builtin_cov)
-stopifnot(same_matrix)
-cars_cov
-```
+Suppose that three [observations](#def-observation) have the [term vectors](#def-term-vector) $(-1, -1)$, $(0, -1)$, and $(1, 2)$.
+Each of the two terms has [mean](@lads:def-mean) zero.
+Their [cross-product matrix](#def-cross-product-matrix) is
 
-The entry `r round(cars_cov[["wt", "hp"]], 1)` is positive.
-@fig-cross-product-covariance shows the reason:
-most cars are above the mean in both terms or below it in both,
-and those cars have a positive product.
+$$
+\sscp = \begin{bmatrix} 2 & 3 \\ 3 & 6 \end{bmatrix}.
+$$ {#eq-cross-product-covariance-example-sscp}
 
-```{r}
-#| label: fig-cross-product-covariance
-#| code-fold: true
-#| fig-cap: >-
-#|   Weight and horsepower of 32 cars, each minus its mean.
-#|   The dashed lines are at zero.
-#| fig-alt: >-
-#|   Scatter plot of centered horsepower against centered weight,
-#|   with dashed lines at zero that cut it into four parts.
-#|   Most of the 32 points are in the lower left and upper right parts.
-#|   The points rise from left to right.
-weight_label <- "Weight minus its mean (1,000 pounds)"
-horsepower_label <- "Horsepower minus its mean"
-cars_product <- apply(centered_cars, 1, prod)
-same_side <- mean(cars_product > 0)
-stopifnot(same_side > 0.7)
+@prp-cross-product-covariance divides it by $3 - 1 = 2$ to give the [sample covariance matrix](#def-sample-covariance-matrix):
 
-tibble::as_tibble(centered_cars) |>
-  ggplot2::ggplot() +
-  ggplot2::aes(
-    x = wt,
-    y = hp
-  ) +
-  ggplot2::geom_hline(
-    yintercept = 0,
-    linetype = "dashed"
-  ) +
-  ggplot2::geom_vline(
-    xintercept = 0,
-    linetype = "dashed"
-  ) +
-  ggplot2::geom_point() +
-  ggplot2::labs(
-    x = weight_label,
-    y = horsepower_label
-  )
-```
+$$
+\ecovmat = \begin{bmatrix} 1 & 1.5 \\ 1.5 & 3 \end{bmatrix}.
+$$ {#eq-cross-product-covariance-example}
 
 :::

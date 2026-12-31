@@ -1,13 +1,21 @@
-::: {#cor-cross-product-covariance}
+<!-- check-literal-math-letters: ignore-file: t is the letter that the term vector macro prints; the macros file has no macro for the mean of the term vectors -->
+::: {#prp-cross-product-covariance}
 #### For terms with mean zero, the sample covariance matrix is the cross-product matrix divided by the number of observations minus one
 
 Suppose that every term has [mean](@lads:def-mean) zero over a [training set](#def-training-set) indexed by $\obsidx$,
 which has at least two [observations](#def-observation).
-Then the [sample covariance matrix](#def-sample-covariance-matrix) $\matr{S}$ of the terms is a multiple of their [cross-product matrix](#def-cross-product-matrix) $\sscp$:
+Then the [sample covariance matrix](#def-sample-covariance-matrix) $\ecovmat$ of the terms is a multiple of their [cross-product matrix](#def-cross-product-matrix) $\sscp$:
 
 $$
-\matr{S} = \frac{1}{\abs{\obsidx} - 1}\,\sscp.
+\ecovmat = \frac{1}{\abs{\obsidx} - 1}\,\sscp.
 $$ {#eq-cross-product-covariance}
+
+::: {.callout-note collapse="true"}
+#### Source
+
+I restated this result from Sanchez [-@sanchez2020matrix4sl, {Matrix Cross-Products}],
+whose chapter is [online](https://www.gastonsanchez.com/matrix4sl/cross-products.html#cross-products).
+:::
 
 :::
 

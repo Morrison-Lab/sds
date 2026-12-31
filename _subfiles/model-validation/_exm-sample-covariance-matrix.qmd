@@ -1,0 +1,71 @@
+::: {#exm-sample-covariance-matrix}
+#### The sample covariance matrix of weight and horsepower
+
+The [data set](#def-data-set) `mtcars` in R holds two terms for each of 32 cars: `wt`, in 1,000 pounds, and `hp`, the horsepower.
+Subtract its [mean](@lads:def-mean) from each term.
+The code computes the [sample covariance matrix](#def-sample-covariance-matrix) of the two terms:
+`crossprod()` adds up the [outer products](@lads:def-outer-product) in @eq-sample-covariance-matrix,
+and the next line divides by one less than the number of cars.
+The result matches R's `cov()`.
+
+```{r}
+#| label: sample-covariance-matrix
+#| code-fold: show
+cars <- as.matrix(mtcars[c("wt", "hp")])
+centered_cars <- scale(
+  cars,
+  center = TRUE,
+  scale = FALSE
+)
+outer_products <- crossprod(centered_cars)
+cars_cov <- outer_products / (nrow(centered_cars) - 1)
+builtin_cov <- cov(cars)
+same_matrix <- all.equal(cars_cov, builtin_cov)
+stopifnot(same_matrix)
+cars_cov
+```
+
+The entry `r round(cars_cov[["wt", "hp"]], 1)` is positive.
+@fig-sample-covariance-matrix shows the reason:
+most cars are above the mean in both terms or below it in both,
+and those cars have a positive product.
+
+```{r}
+#| label: fig-sample-covariance-matrix
+#| code-fold: true
+#| fig-cap: >-
+#|   Weight and horsepower of 32 cars, each minus its mean.
+#|   The dashed lines are at zero.
+#| fig-alt: >-
+#|   Scatter plot of centered horsepower against centered weight,
+#|   with dashed lines at zero that cut it into four parts.
+#|   Most of the 32 points are in the lower left and upper right parts.
+#|   The points rise from left to right.
+weight_label <- "Weight minus its mean (1,000 pounds)"
+horsepower_label <- "Horsepower minus its mean"
+cars_product <- apply(centered_cars, 1, prod)
+same_side <- mean(cars_product > 0)
+stopifnot(same_side > 0.7)
+
+tibble::as_tibble(centered_cars) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = wt,
+    y = hp
+  ) +
+  ggplot2::geom_hline(
+    yintercept = 0,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_vline(
+    xintercept = 0,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point() +
+  ggplot2::labs(
+    x = weight_label,
+    y = horsepower_label
+  )
+```
+
+:::

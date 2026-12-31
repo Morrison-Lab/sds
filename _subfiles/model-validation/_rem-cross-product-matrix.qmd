@@ -1,17 +1,15 @@
 ::: {#rem-cross-product-matrix}
-#### Why the matrix is named for sums of squares and cross-products
+#### The name sum-of-squares and cross-products matrix
 
 The product in @cor-cross-product-matrix-product shows what each entry adds up.
 Each [diagonal entry](@lads:def-diagonal-entry) of the [cross-product matrix](#def-cross-product-matrix) $\sscp$ is the [sum](@mds:def-summation) of the [squares](@mds:def-square) of one term over the [training set](#def-training-set).
-Each [off-diagonal entry](@lads:def-diagonal-entry) is the sum of the products of two different terms.
+Each entry off the [main diagonal](@lads:def-main-diagonal) is the sum of the products of two different terms.
 Statisticians therefore call $\sscp$ the sum-of-squares and cross-products (SSCP) matrix of the terms.
 
 ::: {.callout-note collapse="true"}
 #### Source
 
-I restated two parts of Sanchez [-@sanchez2020matrix4sl, chapter "Matrix Cross-Products"] in this page's notation:
-the SSCP reading here,
-and the [covariance](#def-sample-covariance-matrix) result in @cor-cross-product-covariance.
+I restated the SSCP reading from Sanchez [-@sanchez2020matrix4sl, {Matrix Cross-Products}].
 The chapter is [online](https://www.gastonsanchez.com/matrix4sl/cross-products.html#cross-products).
 The book carries a non-commercial, share-alike license,
 so I paraphrased it and copied none of its text.
