@@ -12,7 +12,7 @@ $$ {#eq-thm-uniform-moments}
 
 ::: proof
 [The expectation of a uniform random variable is the midpoint of its interval](@pds:exm-expectation-uniform), $\param / 2$.
-This model has one [parameter](#def-population-parameter),
+This model has one parameter,
 so the [estimate](#def-estimate) sets the first [raw moment](@pds:def-moment) equal to the first [sample moment](#def-sample-moment):
 
 $$
