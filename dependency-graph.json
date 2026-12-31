@@ -5188,6 +5188,16 @@
    "position": 6
   },
   {
+   "id": "sds/model-validation#cor-cross-product-matrix-product",
+   "site": "sds",
+   "page": "model-validation",
+   "div": "cor-cross-product-matrix-product",
+   "kind": "cor",
+   "title": "The cross-product matrix is the transposed design matrix times the design matrix",
+   "external": false,
+   "position": 63
+  },
+  {
    "id": "sds/model-validation#def-adjusted-r-squared",
    "site": "sds",
    "page": "model-validation",
@@ -5195,7 +5205,7 @@
    "kind": "def",
    "title": "Adjusted coefficient of determination",
    "external": false,
-   "position": 72
+   "position": 75
   },
   {
    "id": "sds/model-validation#def-aic",
@@ -5205,7 +5215,7 @@
    "kind": "def",
    "title": "Akaike information criterion (AIC)",
    "external": false,
-   "position": 74
+   "position": 77
   },
   {
    "id": "sds/model-validation#def-average-fit",
@@ -5235,7 +5245,7 @@
    "kind": "def",
    "title": "Bayesian information criterion (BIC)",
    "external": false,
-   "position": 75
+   "position": 78
   },
   {
    "id": "sds/model-validation#def-covariate",
@@ -5265,7 +5275,7 @@
    "kind": "def",
    "title": "Cross-validation choice procedure",
    "external": false,
-   "position": 66
+   "position": 69
   },
   {
    "id": "sds/model-validation#def-cv-estimate-indexed",
@@ -5275,7 +5285,7 @@
    "kind": "def",
    "title": "Cross-validation estimate of a named procedure",
    "external": false,
-   "position": 65
+   "position": 68
   },
   {
    "id": "sds/model-validation#def-cv-se",
@@ -5285,7 +5295,7 @@
    "kind": "def",
    "title": "Fold-based standard error",
    "external": false,
-   "position": 68
+   "position": 71
   },
   {
    "id": "sds/model-validation#def-cv-se-indexed",
@@ -5295,7 +5305,7 @@
    "kind": "def",
    "title": "Fold-based standard error of a named procedure",
    "external": false,
-   "position": 70
+   "position": 73
   },
   {
    "id": "sds/model-validation#def-data-set",
@@ -5455,7 +5465,7 @@
    "kind": "def",
    "title": "Fold mean squared error of a named procedure",
    "external": false,
-   "position": 69
+   "position": 72
   },
   {
    "id": "sds/model-validation#def-fold-out-fitted-model",
@@ -5535,7 +5545,7 @@
    "kind": "def",
    "title": "Leverage",
    "external": false,
-   "position": 63
+   "position": 66
   },
   {
    "id": "sds/model-validation#def-loocv",
@@ -5555,7 +5565,7 @@
    "kind": "def",
    "title": "Mallows' $C_p$",
    "external": false,
-   "position": 73
+   "position": 76
   },
   {
    "id": "sds/model-validation#def-mean-function",
@@ -5595,7 +5605,7 @@
    "kind": "def",
    "title": "Nested cross-validation",
    "external": false,
-   "position": 67
+   "position": 70
   },
   {
    "id": "sds/model-validation#def-new-observation",
@@ -5645,7 +5655,7 @@
    "kind": "def",
    "title": "One-standard-error rule",
    "external": false,
-   "position": 71
+   "position": 74
   },
   {
    "id": "sds/model-validation#def-outcome-vector",
@@ -5736,6 +5746,16 @@
    "title": "Random seed",
    "external": false,
    "position": 7
+  },
+  {
+   "id": "sds/model-validation#def-sample-covariance-matrix",
+   "site": "sds",
+   "page": "model-validation",
+   "div": "def-sample-covariance-matrix",
+   "kind": "def",
+   "title": "Sample covariance matrix",
+   "external": false,
+   "position": 64
   },
   {
    "id": "sds/model-validation#def-term-vector",
@@ -5838,6 +5858,16 @@
    "position": 60
   },
   {
+   "id": "sds/model-validation#prp-cross-product-covariance",
+   "site": "sds",
+   "page": "model-validation",
+   "div": "prp-cross-product-covariance",
+   "kind": "prp",
+   "title": "For terms with mean zero, the sample covariance matrix is the cross-product matrix divided by the number of observations minus one",
+   "external": false,
+   "position": 65
+  },
+  {
    "id": "sds/model-validation#thm-epe-decomposition",
    "site": "sds",
    "page": "model-validation",
@@ -5885,7 +5915,7 @@
    "kind": "thm",
    "title": "Leave-one-out cross-validation for least squares",
    "external": false,
-   "position": 64
+   "position": 67
   },
   {
    "id": "sds/model-validation#thm-noise-mean-zero",
@@ -11010,6 +11040,22 @@
    "sds/intro-MLEs#def-score"
   ],
   [
+   "sds/model-validation#cor-cross-product-matrix-product",
+   "sds/correlation-regression#def-design-matrix"
+  ],
+  [
+   "sds/model-validation#cor-cross-product-matrix-product",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/model-validation#cor-cross-product-matrix-product",
+   "sds/model-validation#def-cross-product-matrix"
+  ],
+  [
+   "sds/model-validation#cor-cross-product-matrix-product",
+   "sds/model-validation#def-term-vector"
+  ],
+  [
    "sds/model-validation#def-adjusted-r-squared",
    "sds/correlation-regression#def-rss"
   ],
@@ -11690,6 +11736,18 @@
    "sds/model-validation#def-model-family"
   ],
   [
+   "sds/model-validation#def-sample-covariance-matrix",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/model-validation#def-sample-covariance-matrix",
+   "sds/model-validation#def-term-vector"
+  ],
+  [
+   "sds/model-validation#def-sample-covariance-matrix",
+   "sds/model-validation#def-training-set"
+  ],
+  [
    "sds/model-validation#def-test-error",
    "sds/model-validation#def-fitted-model"
   ],
@@ -11815,6 +11873,22 @@
   ],
   [
    "sds/model-validation#lem-loocv-not-random",
+   "sds/model-validation#def-training-set"
+  ],
+  [
+   "sds/model-validation#prp-cross-product-covariance",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/model-validation#prp-cross-product-covariance",
+   "sds/model-validation#def-cross-product-matrix"
+  ],
+  [
+   "sds/model-validation#prp-cross-product-covariance",
+   "sds/model-validation#def-sample-covariance-matrix"
+  ],
+  [
+   "sds/model-validation#prp-cross-product-covariance",
    "sds/model-validation#def-training-set"
   ],
   [

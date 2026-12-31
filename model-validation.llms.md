@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 05:48:44 (PST)
+Last modified: 2026-12-31 07:33:07 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -2529,24 +2529,152 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> *Remark 30* (Cross-product matrix as a matrix product). Let $\mathbf{D}$ be the matrix whose rows are the transposed [term vectors](#def-term-vector) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}}^{\top}$, $i\in I$. The cross-product matrix then equals the matrix product
+> **Corollary 1 (The cross-product matrix is the transposed design matrix times the design matrix)** Let $\mathbf{D}$ be the [design matrix](correlation-regression.llms.md#def-design-matrix) whose [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) are the transposed [term vectors](#def-term-vector) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}}^{\top}$, one for each of the [observations](exploratory-descriptive.llms.md#def-observation) $i\in I$. The [cross-product matrix](#def-cross-product-matrix) of these term vectors is
 >
-> $$A= {\mathbf{D}}^{\top} \mathbf{D}.$$
->
-> Its diagonal entries are sums of squares of one term over the training set. Its off-diagonal entries are sums of cross-products of two different terms. Statisticians therefore call $A$ the sum-of-squares and cross-products (SSCP) matrix of the terms. When every column of $\mathbf{D}$ has mean zero, $A/ (\mathopen{}\left|I\right|\mathclose{} - 1)$ is the sample covariance matrix of the terms.
->
-> > **NOTE:**
-> >
-> > I restated the SSCP reading and the covariance special case from Sanchez [\[15, Ch. “Matrix Cross-Products”\]](#ref-sanchez2020matrix4sl) (see [the chapter online](https://www.gastonsanchez.com/matrix4sl/cross-products.html#cross-products)) in this page’s notation. The book carries a non-commercial, share-alike license, so I paraphrased it and copied none of its text.
+> $$A= {\mathbf{D}}^{\top} \mathbf{D}.
+> \tag{60}$$
 
 > **NOTE:**
 >
-> **Definition 56 (Leverage)** Consider a linear model fitted by [ordinary least squares](correlation-regression.llms.md#def-ols), with [term vectors](#def-term-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}$, $i\in I$, and an invertible [cross-product matrix](#def-cross-product-matrix) $A$. The **leverage** of observation $i$ is [\[16\]](#ref-wikipedia_leverage_statistics)
+> *Proof*. [Theorem 5 in Column Space and Null Space (Linear Algebra for Data Science)](https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#thm-cross-product-sum-outer) turns the product ${\mathbf{D}}^{\top} \mathbf{D}$ into a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) with one [outer product](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product) for each [observation](exploratory-descriptive.llms.md#def-observation). The term for observation $i$ comes from the [row](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}}^{\top}$, so it is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}}^{\top}$. The sum of these outer products is $A$, by [Equation 59](#eq-cross-product-matrix).
+
+> **NOTE:**
+>
+> **Example 41 (The cross-product matrix of three observations)**
+>
+> In [Example: The design matrix of a simple linear regression](correlation-regression.llms.md#exm-design-matrix) the terms are $1$ and $x$, and the three [covariate](#def-covariate) values are $1$, $2$, and $3$. [Corollary 1](#cor-cross-product-matrix-product) gives the [cross-product matrix](#def-cross-product-matrix) of its three [term vectors](#def-term-vector):
+>
+> $$\begin{aligned}
+> A
+> &= \begin{bmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \end{bmatrix}
+> \begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix}
+> \\
+> &= \begin{bmatrix} 3 & 6 \\ 6 & 14 \end{bmatrix}.
+> \end{aligned}
+> \tag{61}$$
+>
+> The entry $14 = 1^2 + 2^2 + 3^2$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) covariate values. The entry $6 = 1 + 2 + 3$ is the sum of the products of the two terms.
+
+> **NOTE:**
+>
+> *Remark 30* (The name sum-of-squares and cross-products matrix). The product in [Corollary 1](#cor-cross-product-matrix-product) shows what each entry adds up. Each [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of the [cross-product matrix](#def-cross-product-matrix) $A$ is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) of one term over the [training set](#def-training-set). Each entry off the [main diagonal](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-main-diagonal) is the sum of the products of two different terms. Statisticians therefore call $A$ the sum-of-squares and cross-products (SSCP) matrix of the terms.
+>
+> > **NOTE:**
+> >
+> > I restated the SSCP reading from Sanchez [\[15, Matrix Cross-Products\]](#ref-sanchez2020matrix4sl). The chapter is [online](https://www.gastonsanchez.com/matrix4sl/cross-products.html#cross-products). The book carries a non-commercial, share-alike license, so I paraphrased it and copied none of its text.
+
+> **NOTE:**
+>
+> **Definition 56 (Sample covariance matrix)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}$, $i\in I$, be the [term vectors](#def-term-vector) of a [training set](#def-training-set) with at least two [observations](exploratory-descriptive.llms.md#def-observation), and let ${\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}}}$ be their [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean). The **sample covariance matrix** $\hat{\Sigma}$ of the terms is the following [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) [\[16\]](#ref-wikipedia_sample_mean_and_covariance):
+>
+> $$\hat{\Sigma}\stackrel{\text{def}}{=}\frac{1}{\mathopen{}\left|I\right|\mathclose{} - 1}
+> \sum_{i\in I}
+> \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i} - {\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}}}\right)\mathclose{}
+> {\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i} - {\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}}}\right)\mathclose{}}^{\top}.
+> \tag{62}$$
+
+> **NOTE:**
+>
+> **Example 42 (The sample covariance matrix of weight and horsepower)** The [data set](#def-data-set) `mtcars` in R holds two terms for each of 32 cars: `wt`, in 1,000 pounds, and `hp`, the horsepower. Subtract its [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) from each term. The code computes the [sample covariance matrix](#def-sample-covariance-matrix) of the two terms: [`crossprod()`](https://rdrr.io/r/base/crossprod.html) adds up the [outer products](https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product) in [Equation 62](#eq-sample-covariance-matrix), and the next line divides by one less than the number of cars. The result matches R’s [`cov()`](https://rdrr.io/r/stats/cor.html).
+>
+> Show code
+>
+> ``` downlit
+> car_columns <- mtcars[c("wt", "hp")]
+> cars <- as.matrix(car_columns)
+> centered_cars <- scale(
+>   cars,
+>   center = TRUE,
+>   scale = FALSE
+> )
+> outer_products <- crossprod(centered_cars)
+> cars_cov <- outer_products / (nrow(centered_cars) - 1)
+> builtin_cov <- cov(cars)
+> same_matrix <- all.equal(cars_cov, builtin_cov)
+> stopifnot(same_matrix)
+> weight_power_cov <- cov(
+>   mtcars$wt,
+>   mtcars$hp
+> )
+> cars_cov
+> #>           wt        hp
+> #> wt  0.957379   44.1927
+> #> hp 44.192661 4700.8669
+> ```
+>
+> The entry 44.2 is positive. [Figure 11](#fig-sample-covariance-matrix) shows the reason: most cars are above the mean in both terms or below it in both, and those cars have a positive product.
+>
+> Show code
+>
+> ``` downlit
+> weight_label <- "Weight minus its mean (1,000 pounds)"
+> horsepower_label <- "Horsepower minus its mean"
+> cars_product <- apply(centered_cars, 1, prod)
+> same_side <- mean(cars_product > 0)
+> stopifnot(same_side > 0.7)
+>
+> tibble::as_tibble(centered_cars) |>
+>   ggplot2::ggplot() +
+>   ggplot2::aes(
+>     x = wt,
+>     y = hp
+>   ) +
+>   ggplot2::geom_hline(
+>     yintercept = 0,
+>     linetype = "dashed"
+>   ) +
+>   ggplot2::geom_vline(
+>     xintercept = 0,
+>     linetype = "dashed"
+>   ) +
+>   ggplot2::geom_point() +
+>   ggplot2::labs(
+>     x = weight_label,
+>     y = horsepower_label
+>   )
+> ```
+>
+> > **NOTE:**
+> >
+> > [![Scatter plot of centered horsepower against centered weight, with dashed lines at zero that cut it into four parts. Most of the 32 points are in the lower left and upper right parts. The points rise from left to right.](model-validation_files/figure-html/fig-sample-covariance-matrix-1.png)](model-validation_files/figure-html/fig-sample-covariance-matrix-1.png "Figure 11: Weight and horsepower of 32 cars, each minus its mean. The dashed lines are at zero.")
+> >
+> > Figure 11: Weight and horsepower of 32 cars, each minus its mean. The dashed lines are at zero.
+
+> **NOTE:**
+>
+> **Proposition 1 (For terms with mean zero, the sample covariance matrix is the cross-product matrix divided by the number of observations minus one)** Suppose that every term has [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) zero over a [training set](#def-training-set) indexed by $I$, which has at least two [observations](exploratory-descriptive.llms.md#def-observation). Then the [sample covariance matrix](#def-sample-covariance-matrix) $\hat{\Sigma}$ of the terms is a multiple of their [cross-product matrix](#def-cross-product-matrix) $A$:
+>
+> $$\hat{\Sigma}= \frac{1}{\mathopen{}\left|I\right|\mathclose{} - 1}\,A.
+> \tag{63}$$
+>
+> Source: Sanchez [\[15, Matrix Cross-Products\]](#ref-sanchez2020matrix4sl).
+
+> **NOTE:**
+>
+> *Proof*. Every term has [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) zero, so ${\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}}}$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i} - {\bar{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}}}$ in [Equation 62](#eq-sample-covariance-matrix) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}$ for every [observation](exploratory-descriptive.llms.md#def-observation). The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) there is the one in [Equation 59](#eq-cross-product-matrix), which is $A$.
+
+> **NOTE:**
+>
+> **Example 43 (The sample covariance matrix of two terms with mean zero)**
+>
+> Suppose that three [observations](exploratory-descriptive.llms.md#def-observation) have the [term vectors](#def-term-vector) $(-1, -1)$, $(0, -1)$, and $(1, 2)$. Each of the two terms has [mean](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) zero. Their [cross-product matrix](#def-cross-product-matrix) is
+>
+> $$A= \begin{bmatrix} 2 & 3 \\ 3 & 6 \end{bmatrix}.
+> \tag{64}$$
+>
+> [Proposition 1](#prp-cross-product-covariance) divides it by $3 - 1 = 2$ to give the [sample covariance matrix](#def-sample-covariance-matrix):
+>
+> $$\hat{\Sigma}= \begin{bmatrix} 1 & 1.5 \\ 1.5 & 3 \end{bmatrix}.
+> \tag{65}$$
+
+> **NOTE:**
+>
+> **Definition 57 (Leverage)** Consider a linear model fitted by [ordinary least squares](correlation-regression.llms.md#def-ols), with [term vectors](#def-term-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}$, $i\in I$, and an invertible [cross-product matrix](#def-cross-product-matrix) $A$. The **leverage** of observation $i$ is [\[17\]](#ref-wikipedia_leverage_statistics)
 >
 > $$h_{i} \stackrel{\text{def}}{=}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}}^{\top} A^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{t}}\vphantom{t}}_{i}.
-> \tag{60}$$
+> \tag{66}$$
 >
-> Source: Wikipedia contributors [\[16\]](#ref-wikipedia_leverage_statistics).
+> Source: Wikipedia contributors [\[17\]](#ref-wikipedia_leverage_statistics).
 
 > **NOTE:**
 >
@@ -2557,7 +2685,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > **Theorem 8 (Leave-one-out cross-validation for least squares)** For a linear model fitted by [ordinary least squares](correlation-regression.llms.md#def-ols) with every [leverage](#def-leverage) $h_{i} < 1$, the [leave-one-out estimate](#def-loocv) can be computed from the single fit to all $n$ observations, from its [fitted values](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-fitted-value) $\hat{y}_{i}$, their [prediction errors](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) ${{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}} = \hat{y}_{i} - y_{i}$, and the leverages:
 >
 > $$\widehat{\operatorname{Err}}_{\text{CV}(n)} = \frac{1}{n} \sum_{i\in I} {\mathopen{}\left(\frac{{{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}}}{1 - h_{i}}\right)\mathclose{}}^{2}.
-> \tag{61}$$
+> \tag{67}$$
 
 > **NOTE:**
 >
@@ -2569,7 +2697,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> **Example 41 (Leave-one-out cross-validation of the `mtcars` polynomials)** This example computes $\widehat{\operatorname{Err}}_{\text{CV}(32)}$ for the four `mtcars` polynomials of [Exercise 1](#exr-overfitting) in two ways: by fitting each model 32 times, as in [Equation 57](#eq-loocv), and by the single-fit formula of [Theorem 8](#thm-loocv-shortcut), with the leverages from [`hatvalues()`](https://rdrr.io/r/stats/influence.measures.html).
+> **Example 44 (Leave-one-out cross-validation of the `mtcars` polynomials)** This example computes $\widehat{\operatorname{Err}}_{\text{CV}(32)}$ for the four `mtcars` polynomials of [Exercise 1](#exr-overfitting) in two ways: by fitting each model 32 times, as in [Equation 57](#eq-loocv), and by the single-fit formula of [Theorem 8](#thm-loocv-shortcut), with the leverages from [`hatvalues()`](https://rdrr.io/r/stats/influence.measures.html).
 >
 > ``` downlit
 > loocv_by_formula <- function(formula, data) {
@@ -2615,23 +2743,23 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> **Definition 57 (Cross-validation estimate of a named procedure)** Let a [training set](#def-training-set) $\mathcal{T}$, indexed by $I$, be divided into [folds](#def-folds) $\mathcal{F}_{1}, \ldots, \mathcal{F}_{k}$. The **cross-validation estimate of procedure** $g$ on $\mathcal{T}$, ${\widehat{\operatorname{Err}}^{g}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}$, is the [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) computed with [fold-out fitted models](#def-fold-out-fitted-model) that $g$ produces from $\mathcal{T}$:
+> **Definition 58 (Cross-validation estimate of a named procedure)** Let a [training set](#def-training-set) $\mathcal{T}$, indexed by $I$, be divided into [folds](#def-folds) $\mathcal{F}_{1}, \ldots, \mathcal{F}_{k}$. The **cross-validation estimate of procedure** $g$ on $\mathcal{T}$, ${\widehat{\operatorname{Err}}^{g}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}$, is the [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) computed with [fold-out fitted models](#def-fold-out-fitted-model) that $g$ produces from $\mathcal{T}$:
 >
 > $${\widehat{\operatorname{Err}}^{g}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{n} \sum_{i\in I}
 > {\mathopen{}\left({\hat{y}^{(-{\kappa\mathopen{}\left(i\right)\mathclose{}})}\mathopen{}\left(x_{i}\right)\mathclose{}} - y_{i}\right)\mathclose{}}^{2}.
-> \tag{62}$$
+> \tag{68}$$
 
 > **NOTE:**
 >
-> **Definition 58 (Cross-validation choice procedure)** Given candidate [fitting procedures](#def-fitting-procedure) $g_{1}, \ldots, g_{L}$, the **cross-validation choice procedure** $g^{\text{CV}}$ is the fitting procedure that, applied to a [training set](#def-training-set) $\mathcal{T}$, divides $\mathcal{T}$ into $k$ [folds](#def-folds), computes each candidate’s [cross-validation estimate](#def-cv-estimate-indexed) on $\mathcal{T}$ with those folds, and applies to $\mathcal{T}$ the candidate with the smallest estimate, taking the smallest $\mathcal{M}$ if several tie:
+> **Definition 59 (Cross-validation choice procedure)** Given candidate [fitting procedures](#def-fitting-procedure) $g_{1}, \ldots, g_{L}$, the **cross-validation choice procedure** $g^{\text{CV}}$ is the fitting procedure that, applied to a [training set](#def-training-set) $\mathcal{T}$, divides $\mathcal{T}$ into $k$ [folds](#def-folds), computes each candidate’s [cross-validation estimate](#def-cv-estimate-indexed) on $\mathcal{T}$ with those folds, and applies to $\mathcal{T}$ the candidate with the smallest estimate, taking the smallest $\mathcal{M}$ if several tie:
 >
 > $${g^{\text{CV}}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \stackrel{\text{def}}{=}
 > {\hat{y}_{\min \arg \min_{\mathcal{M}} {\widehat{\operatorname{Err}}^{g_{\mathcal{M}}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}}}.
-> \tag{63}$$
+> \tag{69}$$
 
 > **NOTE:**
 >
-> **Example 42 (Inputs of the cross-validation choice procedure)** The [cross-validation choice procedure](#def-cv-choice) $g$ over polynomials of several degrees is specified by these inputs:
+> **Example 45 (Inputs of the cross-validation choice procedure)** The [cross-validation choice procedure](#def-cv-choice) $g$ over polynomials of several degrees is specified by these inputs:
 >
 > - [model family](#def-model-family) $\mathcal{M}$: the polynomials of every candidate degree;
 > - [objective function](#def-objective-function) $\mathcal{J}$: the residual sum of squares within each candidate, and the [cross-validation estimate](#def-cv-estimate-indexed) between candidates;
@@ -2642,10 +2770,10 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> **Definition 59 (Nested cross-validation)** **Nested cross-validation** is $k$-fold cross-validation of the [cross-validation choice procedure](#def-cv-choice) $g^{\text{CV}}$: its estimate on a training set $\mathcal{T}$ is
+> **Definition 60 (Nested cross-validation)** **Nested cross-validation** is $k$-fold cross-validation of the [cross-validation choice procedure](#def-cv-choice) $g^{\text{CV}}$: its estimate on a training set $\mathcal{T}$ is
 >
 > $${\widehat{\operatorname{Err}}^{g^{\text{CV}}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}.
-> \tag{64}$$
+> \tag{70}$$
 
 > **NOTE:**
 >
@@ -2665,10 +2793,10 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> **Definition 60 (Fold-based standard error)** The **fold-based standard error** $\operatorname{SE}_{\text{CV}(k)}$ of a $k$-fold [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) is the [sample standard deviation](exploratory-descriptive.llms.md#def-sample-sd) of the $k$ [fold sMSEs](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-mse), divided by $\sqrt{k}$:
+> **Definition 61 (Fold-based standard error)** The **fold-based standard error** $\operatorname{SE}_{\text{CV}(k)}$ of a $k$-fold [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) is the [sample standard deviation](exploratory-descriptive.llms.md#def-sample-sd) of the $k$ [fold sMSEs](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-mse), divided by $\sqrt{k}$:
 >
 > $$\operatorname{SE}_{\text{CV}(k)} \stackrel{\text{def}}{=}\frac{{\mathop{\widehat{\operatorname{SD}}}\nolimits\mathopen{}\left(\operatorname{MSE}_{1}, \ldots, \operatorname{MSE}_{k}\right)\mathclose{}}}{\sqrt{k}}.
-> \tag{65}$$
+> \tag{71}$$
 
 > **NOTE:**
 >
@@ -2676,35 +2804,35 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> *Remark 38* (The fold-based standard error is only a rough guide). Hastie et al. [\[5, Sec. 7.10.1\]](#ref-hastie2009elements) draw standard-error bars computed from the per-fold errors as in [Equation 65](#eq-cv-se). That formula treats the $k$ fold errors as if they were independent, which they are not: every pair of folds shares $k- 2$ folds of training data. So $\operatorname{SE}_{\text{CV}(k)}$ is a rough indication of how much $\widehat{\operatorname{Err}}_{\text{CV}(k)}$ might change with a different sample, not a [standard error](estimation.llms.md#def-SE) of $\widehat{\operatorname{Err}}_{\text{CV}(k)}$.
+> *Remark 38* (The fold-based standard error is only a rough guide). Hastie et al. [\[5, Sec. 7.10.1\]](#ref-hastie2009elements) draw standard-error bars computed from the per-fold errors as in [Equation 71](#eq-cv-se). That formula treats the $k$ fold errors as if they were independent, which they are not: every pair of folds shares $k- 2$ folds of training data. So $\operatorname{SE}_{\text{CV}(k)}$ is a rough indication of how much $\widehat{\operatorname{Err}}_{\text{CV}(k)}$ might change with a different sample, not a [standard error](estimation.llms.md#def-SE) of $\widehat{\operatorname{Err}}_{\text{CV}(k)}$.
 
 > **NOTE:**
 >
-> **Definition 61 (Fold mean squared error of a named procedure)** The **fold mean squared error of procedure** $g$ for [fold](#def-folds) $\mathcal{F}_{j}$ of a training set $\mathcal{T}$, indexed by $I$, is the [fold mean squared error](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-mse) computed with the [fold-out fitted model](#def-fold-out-fitted-model) that $g$ produces:
+> **Definition 62 (Fold mean squared error of a named procedure)** The **fold mean squared error of procedure** $g$ for [fold](#def-folds) $\mathcal{F}_{j}$ of a training set $\mathcal{T}$, indexed by $I$, is the [fold mean squared error](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-mse) computed with the [fold-out fitted model](#def-fold-out-fitted-model) that $g$ produces:
 >
 > $${\operatorname{MSE}^{g}_{j}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{n_{j}} \sum_{i\in \mathcal{F}_{j}}
 > {\mathopen{}\left({\hat{y}^{(-j)}\mathopen{}\left(x_{i}\right)\mathclose{}} - y_{i}\right)\mathclose{}}^{2}.
-> \tag{66}$$
+> \tag{72}$$
 
 > **NOTE:**
 >
-> **Definition 62 (Fold-based standard error of a named procedure)** The **fold-based standard error of procedure** $g$ on a training set $\mathcal{T}$, ${\operatorname{SE}^{g}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}$, is the [fold-based standard error](#def-cv-se) computed from the [fold sMSEs of](#def-fold-mse-indexed) $g$:
+> **Definition 63 (Fold-based standard error of a named procedure)** The **fold-based standard error of procedure** $g$ on a training set $\mathcal{T}$, ${\operatorname{SE}^{g}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}$, is the [fold-based standard error](#def-cv-se) computed from the [fold sMSEs of](#def-fold-mse-indexed) $g$:
 >
 > $${\operatorname{SE}^{g}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{{\mathop{\widehat{\operatorname{SD}}}\nolimits\mathopen{}\left({\operatorname{MSE}^{g}_{1}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}, \ldots, {\operatorname{MSE}^{g}_{k}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}\right)\mathclose{}}}{\sqrt{k}}.
-> \tag{67}$$
+> \tag{73}$$
 
 > **NOTE:**
 >
-> **Definition 63 (One-standard-error rule)** Let $g_{1}, \ldots, g_{L}$ be candidate [fitting procedures](#def-fitting-procedure), each [at least as flexible](#def-flexibility) as the one before, cross-validated on a training set $\mathcal{T}$ with the same folds, and let $g_{\mathcal{M}^*}$ be the one with the smallest [cross-validation estimate](#def-cv-estimate-indexed). The **one-standard-error rule** chooses the smallest $\mathcal{M}$ whose estimate is within one [fold-based standard error](#def-cv-se-indexed) of the smallest:
+> **Definition 64 (One-standard-error rule)** Let $g_{1}, \ldots, g_{L}$ be candidate [fitting procedures](#def-fitting-procedure) (candidate models), each [at least as flexible](#def-flexibility) as the one before, cross-validated on a training set $\mathcal{T}$ with the same folds, and let $g_{\mathcal{M}^*}$ be the one with the smallest [cross-validation estimate](#def-cv-estimate-indexed). The **one-standard-error rule** chooses the smallest $\mathcal{M}$ whose estimate is within one [fold-based standard error](#def-cv-se-indexed) of the smallest:
 >
 > $${\widehat{\operatorname{Err}}^{g_{\mathcal{M}}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} \le {\widehat{\operatorname{Err}}^{g_{\mathcal{M}^*}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}} + {\operatorname{SE}^{g_{\mathcal{M}^*}}_{\text{CV}(k)}\mathopen{}\left(\mathcal{T}\right)\mathclose{}}.
-> \tag{68}$$
+> \tag{74}$$
 >
 > Source: [\[5, Sec. 7.10.1\]](#ref-hastie2009elements), [\[7, Sec. 6.1.3\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
-> **Example 43 (The one-standard-error rule for the simulated polynomials)** This example applies 10-fold cross-validation to the simulated training set of [Example 34](#exm-train-test-error-simulated), records the sMSE in each fold, and applies [Definition 63](#def-one-se-rule) to the ten degrees.
+> **Example 46 (The one-standard-error rule for the simulated polynomials)** This example applies 10-fold cross-validation to the simulated training set of [Example 34](#exm-train-test-error-simulated), records the sMSE in each fold, and applies [Definition 64](#def-one-se-rule) to the ten degrees.
 >
 > Show code
 >
@@ -2762,9 +2890,9 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Ten-fold cross-validation estimate against polynomial degree from 1 to 10, with error bars of one fold-based standard error. A dashed horizontal line sits one fold-based standard error above the smallest estimate.](model-validation_files/figure-html/one-se-rule-plot-1.png)](model-validation_files/figure-html/one-se-rule-plot-1.png "Figure 11: 10-fold cross-validation estimates, with bars of one fold-based standard error (Equation 65). The dashed line is one fold-based standard error above the smallest estimate.")
+> > [![Ten-fold cross-validation estimate against polynomial degree from 1 to 10, with error bars of one fold-based standard error. A dashed horizontal line sits one fold-based standard error above the smallest estimate.](model-validation_files/figure-html/one-se-rule-plot-1.png)](model-validation_files/figure-html/one-se-rule-plot-1.png "Figure 12: 10-fold cross-validation estimates, with bars of one fold-based standard error (Equation 71). The dashed line is one fold-based standard error above the smallest estimate.")
 > >
-> > Figure 11: 10-fold cross-validation estimates, with bars of one [fold-based standard error](#def-cv-se) ([Equation 65](#eq-cv-se)). The dashed line is one fold-based standard error above the smallest estimate.
+> > Figure 12: 10-fold cross-validation estimates, with bars of one [fold-based standard error](#def-cv-se) ([Equation 71](#eq-cv-se)). The dashed line is one fold-based standard error above the smallest estimate.
 >
 > The smallest estimate is at degree 8. The lowest degree within one fold-based standard error of it is degree 3, which is the one-standard-error rule’s choice. The rule prefers the simpler model when the data cannot clearly tell it apart from the degree with the smallest estimate. Because the data are simulated, we can check both choices against the estimated generalization pRMSE of [Example 34](#exm-train-test-error-simulated) for each: 0.335 for degree 8 and 0.315 for degree 3.
 
@@ -2772,7 +2900,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> **Definition 64 (Adjusted coefficient of determination)** Let a regression model with $p$ predictors and a constant term be fitted to $n$ observations, with $n> p+ 1$. The **adjusted coefficient of determination** of the [fitted model](#def-fitted-model) is
+> **Definition 65 (Adjusted coefficient of determination)** Let a regression model with $p$ predictors and a constant term be fitted to $n$ observations, with $n> p+ 1$. The **adjusted coefficient of determination** of the [fitted model](#def-fitted-model) is
 >
 > $$R^2_{\text{adj}} \stackrel{\text{def}}{=}1 - \frac{\text{RSS}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}) / (n- p- 1)}{\text{TSS} / (n- 1)},$$
 >
@@ -2782,7 +2910,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> **Example 44 (Adjusted coefficient of determination of nested `mtcars` models)** The `mtcars` [data set](#def-data-set) has the fuel economy `mpg` of 32 cars from the 1974 *Motor Trend* magazine. This example fits four [nested](r-squared-nested-models.llms.md#def-nested-regression-models) linear models of `mpg`, each adding one predictor to the one before, and computes [Definition 64](#def-adjusted-r-squared) from its formula.
+> **Example 47 (Adjusted coefficient of determination of nested `mtcars` models)** The `mtcars` [data set](#def-data-set) has the fuel economy `mpg` of 32 cars from the 1974 *Motor Trend* magazine. This example fits four [nested](r-squared-nested-models.llms.md#def-nested-regression-models) linear models of `mpg`, each adding one predictor to the one before, and computes [Definition 65](#def-adjusted-r-squared) from its formula.
 >
 > Show code
 >
@@ -2816,17 +2944,17 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> **Definition 65 (Mallows’** $C_p$) Let a least squares regression model with $p$ predictors be fitted to $n$ observations, and let $\hat{\sigma^2}$ be an [estimate](estimation.llms.md#def-estimate) of the [noise](#def-noise) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$, usually the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the model with all the predictors under consideration. **Mallows’** $C_p$ of the [fitted model](#def-fitted-model) is
+> **Definition 66 (Mallows’** $C_p$) Let a least squares regression model with $p$ predictors be fitted to $n$ observations, and let $\hat{\sigma^2}$ be an [estimate](estimation.llms.md#def-estimate) of the [noise](#def-noise) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$, usually the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the model with all the predictors under consideration. **Mallows’** $C_p$ of the [fitted model](#def-fitted-model) is
 >
 > $$C_p \stackrel{\text{def}}{=}\frac{1}{n} \mathopen{}\left(\text{RSS}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}) + 2 p\hat{\sigma^2}\right)\mathclose{},$$
 >
 > the average of the [residual sum of squares](correlation-regression.llms.md#def-rss) plus a penalty of $2 \hat{\sigma^2}$ for each predictor. A smaller value is better.
 >
-> Source: Mallows [\[17\]](#ref-mallows1973some). This scaling is that of James et al. [\[7, Sec. 6.1.3\]](#ref-james2021islr2e).
+> Source: Mallows [\[18\]](#ref-mallows1973some). This scaling is that of James et al. [\[7, Sec. 6.1.3\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
-> **Example 45 (Mallows’** $C_p$ of nested `mtcars` models) This example computes [Definition 65](#def-mallows-cp) for the four models of [Example 44](#exm-adjusted-r-squared). The [estimate](estimation.llms.md#def-estimate) $\hat{\sigma^2}$ of the [noise](#def-noise) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the model with all four [predictors](#def-covariate), 6.45.
+> **Example 48 (Mallows’** $C_p$ of nested `mtcars` models) This example computes [Definition 66](#def-mallows-cp) for the four models of [Example 47](#exm-adjusted-r-squared). The [estimate](estimation.llms.md#def-estimate) $\hat{\sigma^2}$ of the [noise](#def-noise) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) is the [residual variance](https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance) of the model with all four [predictors](#def-covariate), 6.45.
 >
 > Show code
 >
@@ -2846,17 +2974,17 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> **Definition 66 (Akaike information criterion (AIC))** Let a model with $p^{*}$ [estimated](estimation.llms.md#def-estimate) parameters be fitted by [maximum likelihood](intro-MLEs.llms.md#def-mle) to $n$ observations, and let ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}$ be the [log-likelihood](intro-MLEs.llms.md#def-loglik) at the [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}$. The **Akaike information criterion** of the model is
+> **Definition 67 (Akaike information criterion (AIC))** Let a model with $p^{*}$ [estimated](estimation.llms.md#def-estimate) parameters be fitted by [maximum likelihood](intro-MLEs.llms.md#def-mle) to $n$ observations, and let ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}$ be the [log-likelihood](intro-MLEs.llms.md#def-loglik) at the [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}$. The **Akaike information criterion** of the model is
 >
 > $$\text{AIC} \stackrel{\text{def}}{=}-2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + 2 p^{*}.$$
 >
 > It is minus twice the maximized log-likelihood, plus two for each estimated parameter. For a Gaussian model, $p^{*}$ includes the [noise](#def-noise) [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). A smaller AIC is better.
 >
-> Source: Akaike [\[18\]](#ref-akaike1974new).
+> Source: Akaike [\[19\]](#ref-akaike1974new).
 
 > **NOTE:**
 >
-> **Example 46 (AIC of nested `mtcars` models)** This example computes [Definition 66](#def-aic) for the four models of [Example 44](#exm-adjusted-r-squared), each fitted by [maximum likelihood](intro-MLEs.llms.md#def-mle) with Gaussian [noise](#def-noise). The number of [estimated](estimation.llms.md#def-estimate) parameters is the number of coefficients plus one for the noise [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
+> **Example 49 (AIC of nested `mtcars` models)** This example computes [Definition 67](#def-aic) for the four models of [Example 47](#exm-adjusted-r-squared), each fitted by [maximum likelihood](intro-MLEs.llms.md#def-mle) with Gaussian [noise](#def-noise). The number of [estimated](estimation.llms.md#def-estimate) parameters is the number of coefficients plus one for the noise [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance).
 >
 > Show code
 >
@@ -2877,17 +3005,17 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> **Definition 67 (Bayesian information criterion (BIC))** Let a model with $p^{*}$ [estimated](estimation.llms.md#def-estimate) parameters be fitted by [maximum likelihood](intro-MLEs.llms.md#def-mle) to $n$ observations, and let ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}$ be the [log-likelihood](intro-MLEs.llms.md#def-loglik) at the [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}$. The **Bayesian information criterion** of the model is
+> **Definition 68 (Bayesian information criterion (BIC))** Let a model with $p^{*}$ [estimated](estimation.llms.md#def-estimate) parameters be fitted by [maximum likelihood](intro-MLEs.llms.md#def-mle) to $n$ observations, and let ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}$ be the [log-likelihood](intro-MLEs.llms.md#def-loglik) at the [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}$. The **Bayesian information criterion** of the model is
 >
 > $$\text{BIC} \stackrel{\text{def}}{=}-2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}} + p^{*}{\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}.$$
 >
 > It is minus twice the maximized log-likelihood, plus ${\operatorname{log}\mathopen{}\left\{n\right\}\mathclose{}}$ for each estimated parameter. A smaller BIC is better.
 >
-> Source: Schwarz [\[19\]](#ref-schwarz1978estimating).
+> Source: Schwarz [\[20\]](#ref-schwarz1978estimating).
 
 > **NOTE:**
 >
-> **Example 47 (BIC of nested `mtcars` models)** This example computes [Definition 67](#def-bic) for the four models of [Example 44](#exm-adjusted-r-squared), with $p^{*}$ counted as in [Example 46](#exm-aic).
+> **Example 50 (BIC of nested `mtcars` models)** This example computes [Definition 68](#def-bic) for the four models of [Example 47](#exm-adjusted-r-squared), with $p^{*}$ counted as in [Example 49](#exm-aic).
 >
 > Show code
 >
@@ -2911,7 +3039,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 
 > **NOTE:**
 >
-> *Remark 39* (Criteria that adjust the training error). [Definition 64](#def-adjusted-r-squared), [Definition 65](#def-mallows-cp), [Definition 66](#def-aic) and [Definition 67](#def-bic) each correct a fit measure computed on the [training set](#def-training-set) for the number of parameters. They need no [held-out set](#def-held-out-set), so they cost one fit per model, where [cross-validation](#def-kfold) costs several.
+> *Remark 39* (Criteria that adjust the training error). [Definition 65](#def-adjusted-r-squared), [Definition 66](#def-mallows-cp), [Definition 67](#def-aic) and [Definition 68](#def-bic) each correct a fit measure computed on the [training set](#def-training-set) for the number of parameters. They need no [held-out set](#def-held-out-set), so they cost one fit per model, where [cross-validation](#def-kfold) costs several.
 >
 > For a least squares model with Gaussian [noise](#def-noise) of known [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance), $-2 {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\right)\mathclose{}}$ equals $\text{RSS}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}) / \sigma^2$ plus a constant that does not depend on the model. AIC then equals $nC_p / \sigma^2$ plus a constant, so the two criteria rank models the same way.
 >
@@ -3022,7 +3150,7 @@ Sanchez [\[15\]](#ref-sanchez2020matrix4sl) reviews the matrix algebra behind st
 
 For [cross-validation](#def-kfold), see James et al. [\[7, Ch. 5\]](#ref-james2021islr2e) and Hastie et al. [\[5, Sec. 7.10\]](#ref-hastie2009elements). A PDF of each book can be downloaded at no cost from the authors’ webpages: [*An Introduction to Statistical Learning*](https://www.statlearning.com/) and [*The Elements of Statistical Learning*](https://hastie.su.domains/ElemStatLearn/).
 
-Silver [\[20\]](#ref-silver2012signal), a book for a general audience, compares forecasts across many fields, and shows how a forecast that follows the [noise](#def-noise) in past [data](#def-data-set) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) new [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) badly.
+Silver [\[21\]](#ref-silver2012signal), a book for a general audience, compares forecasts across many fields, and shows how a forecast that follows the [noise](#def-noise) in past [data](#def-data-set) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) new [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) badly.
 
 # Definitions on this page
 
@@ -3081,18 +3209,19 @@ Silver [\[20\]](#ref-silver2012signal), a book for a general audience, compares 
 - [Definition 53 (Leave-one-out cross-validation)](#def-loocv)
 - [Definition 54 (Term vector)](#def-term-vector)
 - [Definition 55 (Cross-product matrix (sum-of-squares and cross-products matrix))](#def-cross-product-matrix)
-- [Definition 56 (Leverage)](#def-leverage)
-- [Definition 57 (Cross-validation estimate of a named procedure)](#def-cv-estimate-indexed)
-- [Definition 58 (Cross-validation choice procedure)](#def-cv-choice)
-- [Definition 59 (Nested cross-validation)](#def-nested-cv)
-- [Definition 60 (Fold-based standard error)](#def-cv-se)
-- [Definition 61 (Fold mean squared error of a named procedure)](#def-fold-mse-indexed)
-- [Definition 62 (Fold-based standard error of a named procedure)](#def-cv-se-indexed)
-- [Definition 63 (One-standard-error rule)](#def-one-se-rule)
-- [Definition 64 (Adjusted coefficient of determination)](#def-adjusted-r-squared)
-- [Definition 65 (Mallows’](#def-mallows-cp) $C_p$)
-- [Definition 66 (Akaike information criterion (AIC))](#def-aic)
-- [Definition 67 (Bayesian information criterion (BIC))](#def-bic)
+- [Definition 56 (Sample covariance matrix)](#def-sample-covariance-matrix)
+- [Definition 57 (Leverage)](#def-leverage)
+- [Definition 58 (Cross-validation estimate of a named procedure)](#def-cv-estimate-indexed)
+- [Definition 59 (Cross-validation choice procedure)](#def-cv-choice)
+- [Definition 60 (Nested cross-validation)](#def-nested-cv)
+- [Definition 61 (Fold-based standard error)](#def-cv-se)
+- [Definition 62 (Fold mean squared error of a named procedure)](#def-fold-mse-indexed)
+- [Definition 63 (Fold-based standard error of a named procedure)](#def-cv-se-indexed)
+- [Definition 64 (One-standard-error rule)](#def-one-se-rule)
+- [Definition 65 (Adjusted coefficient of determination)](#def-adjusted-r-squared)
+- [Definition 66 (Mallows’](#def-mallows-cp) $C_p$)
+- [Definition 67 (Akaike information criterion (AIC))](#def-aic)
+- [Definition 68 (Bayesian information criterion (BIC))](#def-bic)
 
 # References
 
@@ -3158,21 +3287,25 @@ G. Sanchez, “A matrix algebra companion for statistical learning (matrix4sl).�
 
 \[16\]
 
-Wikipedia contributors, “Leverage (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Leverage_%28statistics%29>
+Wikipedia contributors, “Sample mean and covariance — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Sample_mean_and_covariance>
 
 \[17\]
 
-C. L. Mallows, “Some comments on $C_p$,” *Technometrics*, vol. 15, no. 4, pp. 661–675, 1973, doi: [10.1080/00401706.1973.10489103](https://doi.org/10.1080/00401706.1973.10489103).
+Wikipedia contributors, “Leverage (statistics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Leverage_%28statistics%29>
 
 \[18\]
 
-H. Akaike, “A new look at the statistical model identification,” *IEEE Transactions on Automatic Control*, vol. 19, no. 6, pp. 716–723, 1974, doi: [10.1109/TAC.1974.1100705](https://doi.org/10.1109/TAC.1974.1100705).
+C. L. Mallows, “Some comments on $C_p$,” *Technometrics*, vol. 15, no. 4, pp. 661–675, 1973, doi: [10.1080/00401706.1973.10489103](https://doi.org/10.1080/00401706.1973.10489103).
 
 \[19\]
 
-G. Schwarz, “Estimating the dimension of a model,” *The Annals of Statistics*, vol. 6, no. 2, pp. 461–464, 1978, doi: [10.1214/aos/1176344136](https://doi.org/10.1214/aos/1176344136).
+H. Akaike, “A new look at the statistical model identification,” *IEEE Transactions on Automatic Control*, vol. 19, no. 6, pp. 716–723, 1974, doi: [10.1109/TAC.1974.1100705](https://doi.org/10.1109/TAC.1974.1100705).
 
 \[20\]
+
+G. Schwarz, “Estimating the dimension of a model,” *The Annals of Statistics*, vol. 6, no. 2, pp. 461–464, 1978, doi: [10.1214/aos/1176344136](https://doi.org/10.1214/aos/1176344136).
+
+\[21\]
 
 N. Silver, *The signal and the noise: Why so many predictions fail—but some don’t*. Penguin Press, 2012. Available: <https://www.penguinrandomhouse.com/books/305826/the-signal-and-the-noise-by-nate-silver/>
 
