@@ -3,7 +3,7 @@
 
 The [Western Collaborative Group Study](#sec-wcgs-data) followed middle-aged men
 and recorded who developed coronary heart disease (CHD).
-Consider the men whose body mass index was above 30 at the start of the study:
+Consider the men whose [body mass index](https://en.wikipedia.org/wiki/Body_mass_index) was above 30 at the start of the study:
 
 ```{r}
 #| label: chd-high-bmi
