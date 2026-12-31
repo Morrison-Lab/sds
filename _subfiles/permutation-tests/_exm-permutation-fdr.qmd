@@ -9,20 +9,23 @@ Each observed [statistic](#def-statistic), used as the threshold, gives the esti
 These thresholds come from the [data](#def-data-set),
 so the curve uses @eq-permutation-false-positives outside that setting.
 @fig-permutation-fdr compares these estimates with the smallest [level](#def-significance-level)
-at which the [BH procedure](#def-bh) rejects the same number of genes from their Welch [p-values](#def-p-value).
+at which the [BH procedure](#def-bh) rejects at least as many genes from their Welch [p-values](#def-p-value).
+These levels are the sorted [adjusted p-values](#def-adjusted-p-value) from `p.adjust()`.
 
 ```{r}
 #| label: permutation-fdr-curve
 #| code-fold: show
 thresholds <- sort(t_all, decreasing = TRUE)
-rank_k <- seq_along(thresholds)
+# tied genes are rejected together, so each counts all of its ties
+n_at_least <- rank(-thresholds, ties.method = "max")
 shuffled_sorted <- sort(t_shuffled)
 # left.open = TRUE counts only values below the threshold: ties stay in ">="
 n_below <- findInterval(thresholds, shuffled_sorted, left.open = TRUE)
 v_estimates <- (length(shuffled_sorted) - n_below) / n_shuffles
-fdr_estimates <- v_estimates / rank_k
-welch_sorted <- sort(welch_p_all)
-bh_levels <- welch_sorted * length(welch_sorted) / rank_k
+fdr_estimates <- v_estimates / n_at_least
+bh_adjusted_welch <- p.adjust(welch_p_all, method = "BH")
+bh_levels <- sort(bh_adjusted_welch)
+bh_position <- seq_along(bh_levels)
 fdr_at500 <- c(
   permutation = fdr_estimates[[500]],
   bh = bh_levels[[500]]
@@ -47,12 +50,12 @@ round(fdr_at500, 3)
 genes_label <- "Number of rejected genes"
 fdr_label <- "Estimated false discovery rate"
 permutation_curve <- tibble::tibble(
-  k = rank_k,
+  k = n_at_least,
   fdr = fdr_estimates,
   method = "Permutation estimate"
 )
 bh_curve <- tibble::tibble(
-  k = rank_k,
+  k = bh_position,
   fdr = bh_levels,
   method = "BH, Welch p-values"
 )
