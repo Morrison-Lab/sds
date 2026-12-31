@@ -2,7 +2,8 @@
 #### The posterior mean of a Bernoulli probability is a penalized estimate
 
 Let $\dsn{\Outvar} \siid \Bernoulli(\prob)$ given $\prob$,
-and let $\prob$ have the [prior distribution](#def-prior) $\dBetaf{\shape, \shapeb}$, whose mean is $\prob_0 = \shape / (\shape + \shapeb)$. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+and let $\prob$ have the [prior distribution](#def-prior) $\dBetaf{\shape, \shapeb}$, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+whose mean is $\prob_0 = \shape / (\shape + \shapeb)$.
 The [posterior mean](#def-posterior-mean) of $\prob$ is the [penalized estimate](#def-penalized-estimate) in @thm-penalized-mean
 that pulls the [sample proportion](#def-sample-proportion) $\outbar$ toward $\prob_0$ with weight $\regpar = (\shape + \shapeb) / \nobs$:
 

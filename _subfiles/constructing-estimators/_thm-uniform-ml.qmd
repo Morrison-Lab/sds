@@ -12,7 +12,9 @@ $$ {#eq-thm-uniform-ml}
 :::
 
 ::: proof
-Each [observation](#def-observation) has [density](@pds:def-pdf) $1 / \param$ if it is in $[0, \param]$ and density zero otherwise.
+Each [observation](#def-observation) has [density](@pds:def-pdf) $1 / \param$
+if it is in $[0, \param]$,
+and density zero otherwise.
 The [likelihood](#def-lik) $\Likf{\param}$ is the product of the $\nobs$ densities. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
 
 - **If $\param < \rvar_{(\nobs)}$**, then the largest observation has density zero,

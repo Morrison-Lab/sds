@@ -2,7 +2,7 @@
 #### The mean squared error of twice the sample mean is the squared maximum divided by three times the sample size
 
 Let $\dsn{\Rvar}$ be [independent](@pds:def-iid) [random variables](@pds:def-random-variable) with the [uniform distribution](@pds:def-uniform) on $[0, \param]$.
-The [estimator](#def-estimator) $\eparam = 2 \bar{\Rvar}$ of $\param$ has [mean squared error](#def-mse)
+The [estimator](#def-estimator) $\eparam = 2 \smean{\Rvar}$ of $\param$ has [mean squared error](#def-mse)
 
 $$
 \pMSE{\eparam} = \frac{\param^2}{3 \nobs}.
@@ -17,16 +17,16 @@ So the [variance](@pds:def-variance) of each variable is $\param^2 / 3 - \paren{
 which is $\param^2 / 12$.
 
 [A sample mean of independent and identically distributed variables has their expectation, and their variance divided by $\nobs$](@pds:cor-mean-iid-moments).
-So the [expectation of](@pds:def-expectation) $2 \bar{\Rvar}$ is $\param$,
+So the [expectation of](@pds:def-expectation) $2 \smean{\Rvar}$ is $\param$,
 and $\eparam$ is [unbiased](#def-unbiased).
 [The mean squared error of an unbiased estimator is its variance](#thm-unbiased-props):
 
 $$
 \ba
 \pMSE{\eparam}
-&= \var{2 \bar{\Rvar}}
+&= \var{2 \smean{\Rvar}}
 && \text{(the estimator is unbiased)}\\
-&= 4 \cd \var{\bar{\Rvar}}
+&= 4 \cd \var{\smean{\Rvar}}
 && \text{(variance of a constant multiple)}\\
 &= 4 \cd \frac{\param^2 / 12}{\nobs}
 && \text{(variance of a sample mean)}\\

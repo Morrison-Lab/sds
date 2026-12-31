@@ -7,5 +7,5 @@ It also needs a [prior distribution](#def-prior), <!-- check-forward-crossrefs: 
 and a different [prior](#def-prior) can give a different estimate. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
 In @thm-posterior-mean-penalized the weight of the prior is $(\shape + \shapeb) / \nobs$,
 so the prior matters less in a larger [sample](#def-sample).
-The [Bayesian inference page](bayesian-inference.qmd) covers priors in detail.
+The [section on priors](#sec-bayes-priors) covers the choice of a prior in detail. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
 :::

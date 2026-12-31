@@ -2,7 +2,7 @@
 #### The Horvitz--Thompson estimator is unbiased
 
 If every [inclusion probability](#def-inclusion-probability) is known and positive,
-then the [Horvitz--Thompson estimator](#def-ipw-estimate) $\emean$ of a [population mean](@pds:def-expectation) $\mean$ is [unbiased](#def-unbiased) over repeated [samples](#def-sample) from the design:
+then the [estimator](#def-estimator) $\emean$ that gives the [Horvitz--Thompson estimate](#def-ipw-estimate) of a [population mean](@pds:def-expectation) $\mean$ is [unbiased](#def-unbiased) over repeated [samples](#def-sample) from the design:
 
 $$
 \E{\emean} = \mean.

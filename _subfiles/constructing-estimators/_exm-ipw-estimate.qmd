@@ -2,8 +2,9 @@
 #### Weighting corrects a sample with too many smokers
 
 @fig-ipw-estimate shows two [estimates](#def-estimate) from each of 1,000 [samples](#def-sample) drawn with the design in @exm-inclusion-probability.
-Smokers developed CHD more often than other men,
-and the design selects too many of them.
+In the table of that example, $`r smoker_percent`\%$ of the smokers developed CHD,
+but only $`r other_percent`\%$ of the other men did,
+and the design selects too many smokers.
 So the unweighted [sample proportions](#def-sample-proportion) are too large:
 they center near $`r round(expected_events / expected_size, 3)`$.
 The [Horvitz--Thompson estimates](#def-ipw-estimate) center at the [proportion](#def-sample-proportion) of the [population](#def-population), $`r round(chd_population, 3)`$.

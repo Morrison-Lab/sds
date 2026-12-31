@@ -42,6 +42,14 @@ population_size <- nrow(wcgs_men)
 chd_population <- mean(wcgs_men$chd)
 expected_size <- sum(wcgs_men$inclusion)
 expected_events <- sum(wcgs_men$inclusion * wcgs_men$chd)
+chd_percents <- wcgs_design |>
+  dplyr::mutate(percent = round(100 * chd_events / men, 1))
+smoker_percent <- chd_percents |>
+  dplyr::filter(smoke == "Yes") |>
+  dplyr::pull(percent)
+other_percent <- chd_percents |>
+  dplyr::filter(smoke == "No") |>
+  dplyr::pull(percent)
 ```
 
 The [inclusion probability](#def-inclusion-probability) is $\inclprob{\iobs} = 0.5$ for a smoker and $\inclprob{\iobs} = 0.05$ for another man.
