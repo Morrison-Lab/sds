@@ -76,7 +76,9 @@
     var cols = Math.max.apply(null, rows.map(function (r) { return r.length; }));
     var w = cols * (W + GX) - GX, h = rows.length * (H + GY) - GY;
     var uid = "dg-arrow-" + (draw.n = (draw.n || 0) + 1);
-    var svg = el("svg", { viewBox: "0 0 " + w + " " + h, width: w, role: "img",
+    /* A group, not an image, in every layout: ARIA lets a browser hide what is inside role="img",
+       and the boxes are links (gha#3212). */
+    var svg = el("svg", { viewBox: "0 0 " + w + " " + h, width: w, role: "group",
       "aria-label": "Prerequisites above, postrequisites below" }), pos = {};
     marker(svg, uid, compact);
     rows.forEach(function (r, i) {
@@ -206,7 +208,7 @@
     });
     var h = y - P.GAP;
     var uid = "dg-arrow-" + (draw.n = (draw.n || 0) + 1);
-    var svg = el("svg", { viewBox: "0 0 " + width + " " + h, width: width, role: "img",
+    var svg = el("svg", { viewBox: "0 0 " + width + " " + h, width: width, role: "group",
       "aria-label": "Definitions and results in groups; prerequisites above, postrequisites below" });
     marker(svg, uid, true);
     var pos = {}, leafOf = {};
@@ -426,7 +428,7 @@
         "L" + p2.x + " " + p2.y + "A" + r0 + " " + r0 + " 0 " + big + " 0 " + p3.x + " " + p3.y + "Z";
     }
     var uid = "dg-arrow-" + (draw.n = (draw.n || 0) + 1);
-    var svg = el("svg", { viewBox: "0 0 " + 2 * half + " " + 2 * half, width: 2 * half, role: "img",
+    var svg = el("svg", { viewBox: "0 0 " + 2 * half + " " + 2 * half, width: 2 * half, role: "group",
       "aria-label": ringMode && groups.length > 1 ?
         "Definitions and results in rings by group, each group outside the groups it uses, the ones most others build on nearest the center of their ring and biggest" :
         "Definitions and results on rings, the ones most others build on at the center and biggest, in wedges by group" });
@@ -739,11 +741,24 @@
       det.appendChild(legend(kinds, false, true));
       var drawn = false;
       det.addEventListener("toggle", function () {
-        if (det.open && !drawn) { drawn = true; var s = document.createElement("div"); s.style.overflowX = "auto";
-          s.appendChild(draw(levels, edges, k, g, false)); det.appendChild(s); }
+        if (det.open && !drawn) { drawn = true; addDrawing(det, draw(levels, edges, k, g, false)); }
       });
       host.appendChild(det);
     });
+  }
+
+  /* Put a drawing in `det`, in a box that scrolls when the drawing is wider than the text.
+     The box scrolls only if its width is limited, and a flex item is by default at least as wide
+     as its content: the body of a Quarto callout with no title is one, so the drawing would widen
+     the callout instead.  Let each flex item around the box shrink (gha#3057). */
+  function addDrawing(det, svg) {
+    var box = document.createElement("div");
+    box.style.overflowX = "auto";
+    box.appendChild(svg);
+    det.appendChild(box);
+    for (var e = det; e.parentElement; e = e.parentElement) {
+      if (/flex/.test(getComputedStyle(e.parentElement).display)) e.style.minWidth = "0";
+    }
   }
 
   /* Rows of a graph over `keys`: a div sits one row below the lowest div it uses.
@@ -776,8 +791,7 @@
     if (compact) det.appendChild(legend(kinds, true, true));
     var drawn = false;
     det.addEventListener("toggle", function () {
-      if (det.open && !drawn) { drawn = true; var s = document.createElement("div"); s.style.overflowX = "auto";
-        s.appendChild(draw(levels, edges, null, g, compact)); det.appendChild(s); }
+      if (det.open && !drawn) { drawn = true; addDrawing(det, draw(levels, edges, null, g, compact)); }
     });
     host.appendChild(det);
     return det;
