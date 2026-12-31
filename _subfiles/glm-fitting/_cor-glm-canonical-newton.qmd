@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+::: {#cor-glm-canonical-newton}
+#### With the canonical link, a step of iteratively reweighted least squares is a Newton-Raphson step
+
+Let the [outcomes](@pds:def-outcome) follow a [GLM](#def-glm) that meets the requirements of @thm-glm-irls-scoring,
+with the notation of that result.
+Suppose that the link is the [canonical link function](#def-canonical-link) of the [exponential family](#def-exponential-family).
+Then one step of [iteratively reweighted least squares](#def-glm-irls) from $\vcoef^*$
+gives the same result as one [Newton-Raphson](#def-newton-raphson) step:
+
+$$
+\begin{aligned}
+&\inv{\qform{W}{X}} \bform{W}{X}{\vecf{z}}\\
+&\quad= \vcoef^* + \inv{\oinff{\vcoef^*}} \scoref{\vcoef^*}.
+\end{aligned}
+$$ {#eq-glm-canonical-newton}
+:::
+
+::: proof
+@cor-glm-canonical-information says that the [observed information](#def-oinf) equals the [expected information](#def-einf) for this link.
+Put it in place of the expected information in @eq-glm-irls-scoring.
+:::

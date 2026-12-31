@@ -74,6 +74,14 @@ and one [algorithm](#def-glm-irls) fits them all.
 
 {{< include sds/_subfiles/glm-fitting/_exm-glm-irls-scoring-beetle.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/glm-fitting/_cor-glm-canonical-newton.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/glm-fitting/_exm-glm-canonical-newton-beetle.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

@@ -17,7 +17,6 @@ $$
 $$ {#eq-glm-irls-scoring}
 
 where $\vecf{z}$ is the [vector](@lads:def-column-vector) of working responses in @def-glm-irls. <!-- check-term-links: allow: a working response is a computed number, not an observed response -->
-With the [canonical link function](#def-canonical-link), the step is also a [Newton-Raphson](#def-newton-raphson) step.
 
 Source: @dobson4e [Section 4.3];
 @zhou2025newton.
@@ -43,7 +42,8 @@ $$
 \end{aligned}
 $$ {#eq-glm-working-term}
 
-Multiply each term by $\vpredvar_\iobs$ and add over the observations.
+Multiply each term by $\vpredvar_\iobs$,
+and add over the observations.
 Since $u_\iobs$ is entry $\iobs$ of $X \vcoef^*$,
 the first terms add up to $\qform{W}{X} \vcoef^*$.
 The second terms add up to the [score](#def-score) in @eq-glm-score.
@@ -66,6 +66,4 @@ $$
 $$ {#eq-glm-irls-step}
 
 where the last [row](@lads:def-matrix-row) uses @thm-glm-information.
-With the [canonical link](#def-canonical-link), @cor-glm-canonical-information says that the [observed information](#def-oinf) equals the [expected information](#def-einf),
-so the [Newton-Raphson](#def-newton-raphson) step from $\vcoef^*$ is the same.
 :::

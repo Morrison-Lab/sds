@@ -1,0 +1,123 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+::: {#exm-glm-canonical-newton-beetle}
+#### Two kinds of step for the beetles, with each link
+
+<!-- no-figure: the example compares coefficients, and the example of the algorithm draws the fitted curves -->
+
+The code takes a second step for the beetles in two ways, starting from the [estimate](#def-estimate) $\vcoef^*$ after one step of [iteratively reweighted least squares](#def-glm-irls).
+The [Fisher scoring](#def-fisher-scoring) step uses the [expected information](#def-einf),
+and the [Newton-Raphson](#def-newton-raphson) step uses the [observed information](#def-oinf).
+The observed information has one more term, from @eq-glm-hessian-one:
+$\devof{\outvar_\iobs}{\mean_\iobs}$ times the [derivative](@mds:def-derivative) of the [ratio](@mds:def-ratio) $r_\iobs = d_\iobs / v_\iobs$.
+For the [probit link](#def-probit-link), that derivative in $u_\iobs$ is
+$-r_\iobs u_\iobs - r_\iobs^2 \paren{1 - 2 \mean_\iobs}$.
+For the [logit function](@pds:def-log-odds), it is $0$.
+
+::: {.panel-tabset group="language"}
+
+##### R
+
+```{r}
+#| label: glm-newton-beetle
+#| code-fold: show
+centered_dose <- beetle_rows$x
+
+# probit link, from the estimate after one step
+probit_start <- glm_path[2, ] # nolint: base_subset_linter.
+u <- drop(beetle_x %*% probit_start)
+fitted_mean <- pnorm(u)
+slope <- dnorm(u)
+ratio <- slope / (fitted_mean * (1 - fitted_mean))
+residual <- beetle_y - fitted_mean
+probit_score <- crossprod(beetle_x, ratio * residual)
+expected_weight <- ratio * slope
+ratio_slope <- -ratio * u - ratio^2 * (1 - 2 * fitted_mean)
+observed_weight <- expected_weight - residual * ratio_slope
+expected_info <- crossprod(beetle_x, expected_weight * beetle_x)
+observed_info <- crossprod(beetle_x, observed_weight * beetle_x)
+probit_fisher <- probit_start + solve(expected_info, probit_score)
+probit_newton <- probit_start + solve(observed_info, probit_score)
+
+# logit link: the first step from zero has mean 1/2 and weight 1/4
+logit_info <- crossprod(beetle_x) / 4
+logit_score <- crossprod(beetle_x, beetle_y - 1 / 2)
+logit_start <- solve(logit_info, logit_score) |>
+  drop()
+u <- drop(beetle_x %*% logit_start)
+fitted_mean <- plogis(u)
+logit_weight <- fitted_mean * (1 - fitted_mean)
+logit_info <- crossprod(beetle_x, logit_weight * beetle_x)
+logit_score <- crossprod(beetle_x, beetle_y - fitted_mean)
+logit_step <- logit_start + solve(logit_info, logit_score)
+
+second_steps <- tibble::tribble(
+  ~link, ~step, ~intercept, ~slope,
+  "probit", "Fisher scoring", probit_fisher[[1]], probit_fisher[[2]],
+  "probit", "Newton-Raphson", probit_newton[[1]], probit_newton[[2]],
+  "logit", "both", logit_step[[1]], logit_step[[2]]
+)
+second_steps
+```
+
+##### Python
+
+```{python}
+#| label: glm-newton-beetle-py
+#| code-fold: show
+from scipy.special import expit
+
+# probit link, from the estimate after one step
+probit_start = glm_steps[["intercept", "slope"]].to_numpy()[1]
+u = X @ probit_start
+fitted_mean = norm.cdf(u)
+slope = norm.pdf(u)
+ratio = slope / (fitted_mean * (1 - fitted_mean))
+residual = y - fitted_mean
+probit_score = X.T @ (ratio * residual)
+expected_weight = ratio * slope
+ratio_slope = -ratio * u - ratio**2 * (1 - 2 * fitted_mean)
+observed_weight = expected_weight - residual * ratio_slope
+expected_info = (X.T * expected_weight) @ X
+observed_info = (X.T * observed_weight) @ X
+probit_fisher = probit_start + np.linalg.solve(expected_info, probit_score)
+probit_newton = probit_start + np.linalg.solve(observed_info, probit_score)
+
+# logit link: the first step from zero has mean 1/2 and weight 1/4
+logit_info = X.T @ X / 4
+logit_score = X.T @ (y - 1 / 2)
+logit_start = np.linalg.solve(logit_info, logit_score)
+fitted_mean = expit(X @ logit_start)
+logit_weight = fitted_mean * (1 - fitted_mean)
+logit_info = (X.T * logit_weight) @ X
+logit_score = X.T @ (y - fitted_mean)
+logit_step = logit_start + np.linalg.solve(logit_info, logit_score)
+
+step_rows = [
+    ["probit", "Fisher scoring", *probit_fisher],
+    ["probit", "Newton-Raphson", *probit_newton],
+    ["logit", "both", *logit_step],
+]
+row_names = ["link", "step", "intercept", "slope"]
+second_steps = pd.DataFrame(step_rows, columns=row_names)
+second_steps.round(4)
+```
+
+:::
+
+```{r}
+#| include: false
+# The checks behind the numbers in the text.
+fisher_row <- glm_path[3, ] # nolint: base_subset_linter.
+fisher_gaps <- abs(drop(probit_fisher) - fisher_row)
+stopifnot(
+  fisher_gaps < 1e-8,
+  probit_newton[[2]] - probit_fisher[[2]] > 0.4
+)
+```
+
+With the probit link the two steps differ:
+the [slope](#def-slr-slope) becomes `r round(probit_fisher[[2]], 2)` by Fisher scoring and `r round(probit_newton[[2]], 2)` by Newton-Raphson.
+The logit function is the [canonical link](#def-canonical-link) here,
+so @cor-glm-canonical-newton says that the two steps are the same step,
+and the table needs one [row](@lads:def-matrix-row) for it.
+:::
