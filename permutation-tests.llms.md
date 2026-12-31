@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 22:57:41 (PST)
+Last modified: 2026-12-30 23:54:59 (PST)
 
 The p-value of a [t-test](basic-statistical-methods.llms.md#def-two-sample-t-test) comes from a distributional approximation: the statistic is only approximately t-distributed unless the data are Gaussian. A **permutation test** takes its null distribution from the data instead [\[1\]](#ref-wikipedia_resampling_statistics). If the null hypothesis says that two groups have the same distribution, then under that hypothesis the group labels carry no information, so reassigning the labels at random produces data sets that are as plausible as the observed one. The spread of the test statistic across those relabelings is its null distribution.
 
@@ -436,6 +436,7 @@ table(tumor_class = khan_pair$tumor_class)
 - Chapter 12 of the [*Computational and Inferential Thinking*](https://www.inferentialthinking.com/) textbook for UC Berkeley’s Data 8 introduces permutation tests through plain-language A/B testing examples.
 - Section 24.2 of Lange’s textbook [\[10\]](#ref-lange2010numerical) covers permutation tests, with an emphasis on computation.
 - Chapter 13 of James et al. [\[2\]](#ref-james2021islr2e) applies permutation and other resampling methods to multiple testing.
+- [Lecture 5](https://artowen.su.domains/courses/305a-2627/lec05_twosample.pdf) of [Art Owen](https://artowen.su.domains/)’s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/) shows how a permutation test of equal [means](https://morrison-lab.github.io/pds/expectation.html#def-expectation) can fail when the two groups differ in both [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) and size, and how a studentized version repairs it.
 
 # Definitions on this page
 

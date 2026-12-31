@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 22:57:41 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 23:54:59 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -700,7 +700,7 @@ N_\iota(y_\sigma)
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-permutation-distribution-gene3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Permutation distribution of the absolute Welch t statistic for gene 3, from 10,000 random relabelings of tumor classes 2 and 4. The vertical line is the observed statistic.
 </figcaption><div aria-describedby="fig-permutation-distribution-gene3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="permutation-tests_files/figure-html/fig-permutation-distribution-gene3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Permutation distribution of the absolute Welch t statistic for gene 3, from 10,000 random relabelings of tumor classes 2 and 4. The vertical line is the observed statistic."><img data-src="permutation-tests_files/figure-html/fig-permutation-distribution-gene3-1.png" alt="Histogram of 10,000 permuted absolute Welch t statistics for gene 3. The histogram is concentrated between 0 and 2, with a long thin right tail. A vertical line marks the observed statistic, which lies far out in the right tail, where almost none of the permuted statistics fall." width="672"></a>
+<a href="permutation-tests_files/figure-revealjs/fig-permutation-distribution-gene3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Permutation distribution of the absolute Welch t statistic for gene 3, from 10,000 random relabelings of tumor classes 2 and 4. The vertical line is the observed statistic."><img data-src="permutation-tests_files/figure-revealjs/fig-permutation-distribution-gene3-1.png" alt="Histogram of 10,000 permuted absolute Welch t statistics for gene 3. The histogram is concentrated between 0 and 2, with a long thin right tail. A vertical line marks the observed statistic, which lies far out in the right tail, where almost none of the permuted statistics fall." width="672"></a>
 </div>
 </figure>
 </div>
@@ -811,6 +811,8 @@ Figure&nbsp;1: Permutation distribution of the absolute Welch t statistic for ge
 <li>Chapter 12 of the <a href="https://www.inferentialthinking.com/"><em>Computational and Inferential Thinking</em></a> textbook for UC Berkeley’s Data 8 introduces permutation tests through plain-language A/B testing examples.</li>
 <li>Section 24.2 of Lange’s textbook <span class="citation" data-cites="lange2010numerical"><a href="#/references" role="doc-biblioref" onclick="">[10]</a></span> covers permutation tests, with an emphasis on computation.</li>
 <li>Chapter 13 of <span class="citation" data-cites="james2021islr2e">James et al. <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> applies permutation and other resampling methods to multiple testing.</li>
+<li>
+<a href="https://artowen.su.domains/courses/305a-2627/lec05_twosample.pdf">Lecture 5</a> of <a href="https://artowen.su.domains/">Art Owen</a>’s <a href="https://artowen.su.domains/courses/305a-2627/">Stanford STATS 305A notes</a> shows how a permutation test of equal <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">means</a> can fail when the two groups differ in both <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> and size, and how a studentized version repairs it.</li>
 </ul></section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-wikipedia_resampling_statistics" class="csl-entry" role="listitem">
@@ -1560,6 +1562,41 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

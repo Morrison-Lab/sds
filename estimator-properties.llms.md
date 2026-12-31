@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 22:57:41 (PST)
+Last modified: 2026-12-30 23:54:59 (PST)
 
 [Estimation](estimation.llms.md) defines the accuracy of an estimator at one sample size, through its bias, variance and population mean squared error. This page asks two further questions: what happens to an estimator as the sample size grows, and how small can the variance of an unbiased estimator be?
 
@@ -326,6 +326,7 @@ Last modified: 2026-12-30 22:57:41 (PST)
 # 4 Further reading
 
 - The [Spring 2023 course page for Duke’s STA 211, *The Mathematics of Regression*](https://www2.stat.duke.edu/courses/Spring23/sta211.01/) covers properties of [estimators](estimation.llms.md#def-estimator), the Gauss–Markov [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem) and [maximum likelihood](intro-MLEs.llms.md#def-mle).
+- [Lecture 3](https://artowen.su.domains/courses/305a-2627/lec03_leastsquares.pdf) of [Art Owen](https://artowen.su.domains/)’s [Stanford STATS 305A notes](https://artowen.su.domains/courses/305a-2627/) gives a short proof of the Gauss–Markov theorem, and covers estimability.
 
 # Definitions on this page
 
