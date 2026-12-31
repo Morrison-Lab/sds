@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 15:30:08 (PST)
+Last modified: 2026-12-30 15:52:06 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -1701,7 +1701,59 @@ Last modified: 2026-12-30 15:30:08 (PST)
 
 > **NOTE:**
 >
-> **Example 35 (Split sizes for 32 cars)** In [Exercise 11](#exr-data-splits), a rule of 60% / 20% / 20% on $n= 32$ cars gives sets of 19, 6, and 7 cars, and the 7 test cars are used only once, after the model is chosen.
+> **Example 35 (Split sizes for 32 cars)** In [Exercise 11](#exr-data-splits), a rule of 60% / 20% / 20% on $n= 32$ cars gives sets of 19, 6, and 7 cars, and the 7 test cars are used only once, after the model is chosen. [Figure 4](#fig-data-splits-sizes) shows one random split with those sizes.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > set_sizes <- c(training = 19, validation = 6, test = 7)
+> > set_names <- names(set_sizes)
+> > set.seed(1)
+> > split_cars <-
+> >   datasets::mtcars |>
+> >   tibble::rownames_to_column("car") |>
+> >   dplyr::mutate(
+> >     row = dplyr::row_number(),
+> >     `assigned to` = set_names |>
+> >       rep(times = set_sizes) |>
+> >       sample() |>
+> >       factor(levels = set_names)
+> >   ) |>
+> >   dplyr::select(row, `assigned to`, car, mpg, wt, hp)
+> > split_cells <-
+> >   split_cars |>
+> >   dplyr::mutate(dplyr::across(mpg:hp, as.character)) |>
+> >   tidyr::pivot_longer(
+> >     car:hp,
+> >     names_to = "variable",
+> >     values_to = "value"
+> >   ) |>
+> >   dplyr::mutate(variable = forcats::fct_inorder(variable))
+> > set_colors <- c(training = "#9ECAE9", validation = "#F2C14E", test = "#E8A0BF")
+> > no_gap <- ggplot2::expansion()
+> > blank <- ggplot2::element_blank()
+> >
+> > split_cells |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = variable, y = row, fill = `assigned to`) +
+> >   ggplot2::geom_tile(color = "white") +
+> >   ggplot2::geom_text(ggplot2::aes(label = value), size = 3) +
+> >   ggplot2::scale_x_discrete(position = "top") +
+> >   ggplot2::scale_y_reverse(breaks = split_cars$row, expand = no_gap) +
+> >   ggplot2::scale_fill_manual(values = set_colors) +
+> >   ggplot2::theme_minimal() +
+> >   ggplot2::theme(
+> >     legend.position = "bottom",
+> >     axis.title.x = blank,
+> >     panel.grid = blank
+> >   )
+> > ```
+> >
+> > [![A table of the 32 cars in the mtcars data, one row per car, with its fuel economy, weight and horsepower. Each row is shaded by the set it is assigned to, 19 training, 6 validation and 7 test. The three colors are mixed through the table, because the assignment is random.](model-validation_files/figure-html/data-splits-sizes-plot-1.png)](model-validation_files/figure-html/data-splits-sizes-plot-1.png "Figure 4: The rows of the mtcars data set, colored by the set that each car is assigned to. A different random assignment would color different rows, but the three sets would keep their sizes.")
+> >
+> > Figure 4: The [rows](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) of the `mtcars` [data set](#def-data-set), colored by the set that each car is assigned to. A different random assignment would color different rows, but the three sets would keep their sizes.
 
 > **NOTE:**
 >
@@ -2018,9 +2070,9 @@ Last modified: 2026-12-30 15:30:08 (PST)
 > > plot_partitions_with_fit(model_linear, "linear fit")
 > > ```
 > >
-> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions, with a legend naming them and the fit. The fitted linear regression line is superimposed.](model-validation_files/figure-html/unnamed-chunk-9-1.png)](model-validation_files/figure-html/unnamed-chunk-9-1.png "Figure 4: Linear model fit superimposed on data partitions")
+> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions, with a legend naming them and the fit. The fitted linear regression line is superimposed.](model-validation_files/figure-html/unnamed-chunk-9-1.png)](model-validation_files/figure-html/unnamed-chunk-9-1.png "Figure 5: Linear model fit superimposed on data partitions")
 > >
-> > Figure 4: Linear model fit superimposed on data partitions
+> > Figure 5: Linear model fit superimposed on data partitions
 >
 > > **NOTE:**
 > >
@@ -2030,9 +2082,9 @@ Last modified: 2026-12-30 15:30:08 (PST)
 > > plot_partitions_with_fit(model_quadratic, "quadratic fit")
 > > ```
 > >
-> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions, with a legend naming them and the fit. The fitted quadratic curve is superimposed.](model-validation_files/figure-html/unnamed-chunk-10-1.png)](model-validation_files/figure-html/unnamed-chunk-10-1.png "Figure 5: Quadratic model fit superimposed on data partitions")
+> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions, with a legend naming them and the fit. The fitted quadratic curve is superimposed.](model-validation_files/figure-html/unnamed-chunk-10-1.png)](model-validation_files/figure-html/unnamed-chunk-10-1.png "Figure 6: Quadratic model fit superimposed on data partitions")
 > >
-> > Figure 5: Quadratic model fit superimposed on data partitions
+> > Figure 6: Quadratic model fit superimposed on data partitions
 >
 > > **NOTE:**
 > >
@@ -2042,9 +2094,9 @@ Last modified: 2026-12-30 15:30:08 (PST)
 > > plot_partitions_with_fit(model_cubic, "cubic fit")
 > > ```
 > >
-> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions, with a legend naming them and the fit. The fitted cubic curve is superimposed.](model-validation_files/figure-html/unnamed-chunk-11-1.png)](model-validation_files/figure-html/unnamed-chunk-11-1.png "Figure 6: Cubic model fit superimposed on data partitions")
+> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions, with a legend naming them and the fit. The fitted cubic curve is superimposed.](model-validation_files/figure-html/unnamed-chunk-11-1.png)](model-validation_files/figure-html/unnamed-chunk-11-1.png "Figure 7: Cubic model fit superimposed on data partitions")
 > >
-> > Figure 6: Cubic model fit superimposed on data partitions
+> > Figure 7: Cubic model fit superimposed on data partitions
 >
 > > **NOTE:**
 > >
@@ -2054,9 +2106,9 @@ Last modified: 2026-12-30 15:30:08 (PST)
 > > plot_partitions_with_fit(model_quartic, "quartic fit")
 > > ```
 > >
-> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions, with a legend naming them and the fit. The fitted quartic curve is superimposed.](model-validation_files/figure-html/unnamed-chunk-12-1.png)](model-validation_files/figure-html/unnamed-chunk-12-1.png "Figure 7: Quartic model fit superimposed on data partitions")
+> > [![Scatterplot of miles per gallon versus vehicle weight. Points are colored and shaped by training, validation, and test partitions, with a legend naming them and the fit. The fitted quartic curve is superimposed.](model-validation_files/figure-html/unnamed-chunk-12-1.png)](model-validation_files/figure-html/unnamed-chunk-12-1.png "Figure 8: Quartic model fit superimposed on data partitions")
 > >
-> > Figure 7: Quartic model fit superimposed on data partitions
+> > Figure 8: Quartic model fit superimposed on data partitions
 >
 > > **NOTE:**
 > >
@@ -2215,9 +2267,9 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > >   ggplot2::theme(legend.position = "top")
 > > ```
 > >
-> > [![Root mean squared error against polynomial degree from 1 to 10, with three curves for the training error, the estimated generalization error, and the 5-fold cross-validation estimate. The training error falls as the degree grows. The other two curves fall at the low degrees, then level off; the cross-validation curve rises sharply at the highest degrees.](model-validation_files/figure-html/cv-simulated-plot-1.png)](model-validation_files/figure-html/cv-simulated-plot-1.png "Figure 8: Figure 3 with the 5-fold cross-validation estimate added. Only the training and cross-validation curves could be computed from real data.")
+> > [![Root mean squared error against polynomial degree from 1 to 10, with three curves for the training error, the estimated generalization error, and the 5-fold cross-validation estimate. The training error falls as the degree grows. The other two curves fall at the low degrees, then level off; the cross-validation curve rises sharply at the highest degrees.](model-validation_files/figure-html/cv-simulated-plot-1.png)](model-validation_files/figure-html/cv-simulated-plot-1.png "Figure 9: Figure 3 with the 5-fold cross-validation estimate added. Only the training and cross-validation curves could be computed from real data.")
 > >
-> > Figure 8: [Figure 3](#fig-train-test-error) with the 5-fold cross-validation estimate added. Only the training and cross-validation curves could be computed from real data.
+> > Figure 9: [Figure 3](#fig-train-test-error) with the 5-fold cross-validation estimate added. Only the training and cross-validation curves could be computed from real data.
 >
 > Show code
 >
@@ -2370,9 +2422,9 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > >   ggplot2::geom_point()
 > > ```
 > >
-> > [![Line plot of the square root of the 4-fold cross-validation estimate, in mpg, against polynomial degree 1 to 4, with one line for each of 5 random fold assignments. The lines differ in level and shape, so the estimate for a degree depends on the fold assignment.](model-validation_files/figure-html/cv-mtcars-repeats-plot-1.png)](model-validation_files/figure-html/cv-mtcars-repeats-plot-1.png "Figure 9: Square root of the 4-fold cross-validation estimate against degree, one line for each of 5 random fold assignments")
+> > [![Line plot of the square root of the 4-fold cross-validation estimate, in mpg, against polynomial degree 1 to 4, with one line for each of 5 random fold assignments. The lines differ in level and shape, so the estimate for a degree depends on the fold assignment.](model-validation_files/figure-html/cv-mtcars-repeats-plot-1.png)](model-validation_files/figure-html/cv-mtcars-repeats-plot-1.png "Figure 10: Square root of the 4-fold cross-validation estimate against degree, one line for each of 5 random fold assignments")
 > >
-> > Figure 9: [Square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the 4-fold [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) against [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree), one line for each of 5 random [fold assignments](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment)
+> > Figure 10: [Square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the 4-fold [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) against [degree](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial-degree), one line for each of 5 random [fold assignments](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment)
 >
 > Show code
 >
@@ -2398,7 +2450,7 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > mtcars_cv_range
 > ```
 >
-> Each row of [Table 4](#tbl-cv-mtcars-repeats) holds, for each degree, the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) $\widehat{\operatorname{Err}}_{\text{CV}(4)}$ for one [fold assignment](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment). [Figure 9](#fig-cv-mtcars-repeats) plots the same [estimates](estimation.llms.md#def-estimate), one line per fold assignment. Across fold assignments, the estimate for one degree varied by as much as 0.32 mpg, but every assignment chose degree 2: the estimates moved, and the winner did not. A single run of $k$-fold cross-validation reports one of these rows, so a small difference between two models’ estimates may not survive a different split.
+> Each row of [Table 4](#tbl-cv-mtcars-repeats) holds, for each degree, the [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of the [cross-validation estimate](https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate) $\widehat{\operatorname{Err}}_{\text{CV}(4)}$ for one [fold assignment](https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment). [Figure 10](#fig-cv-mtcars-repeats) plots the same [estimates](estimation.llms.md#def-estimate), one line per fold assignment. Across fold assignments, the estimate for one degree varied by as much as 0.32 mpg, but every assignment chose degree 2: the estimates moved, and the winner did not. A single run of $k$-fold cross-validation reports one of these rows, so a small difference between two models’ estimates may not survive a different split.
 
 # 7 Leave-one-out cross-validation
 
@@ -2710,9 +2762,9 @@ A fold’s [fold mean squared error](https://morrison-lab.github.io/lds/chapters
 > >   ggplot2::theme_bw()
 > > ```
 > >
-> > [![Ten-fold cross-validation estimate against polynomial degree from 1 to 10, with error bars of one fold-based standard error. A dashed horizontal line sits one fold-based standard error above the smallest estimate.](model-validation_files/figure-html/one-se-rule-plot-1.png)](model-validation_files/figure-html/one-se-rule-plot-1.png "Figure 10: 10-fold cross-validation estimates, with bars of one fold-based standard error (Equation 65). The dashed line is one fold-based standard error above the smallest estimate.")
+> > [![Ten-fold cross-validation estimate against polynomial degree from 1 to 10, with error bars of one fold-based standard error. A dashed horizontal line sits one fold-based standard error above the smallest estimate.](model-validation_files/figure-html/one-se-rule-plot-1.png)](model-validation_files/figure-html/one-se-rule-plot-1.png "Figure 11: 10-fold cross-validation estimates, with bars of one fold-based standard error (Equation 65). The dashed line is one fold-based standard error above the smallest estimate.")
 > >
-> > Figure 10: 10-fold cross-validation estimates, with bars of one [fold-based standard error](#def-cv-se) ([Equation 65](#eq-cv-se)). The dashed line is one fold-based standard error above the smallest estimate.
+> > Figure 11: 10-fold cross-validation estimates, with bars of one [fold-based standard error](#def-cv-se) ([Equation 65](#eq-cv-se)). The dashed line is one fold-based standard error above the smallest estimate.
 >
 > The smallest estimate is at degree 8. The lowest degree within one fold-based standard error of it is degree 3, which is the one-standard-error rule’s choice. The rule prefers the simpler model when the data cannot clearly tell it apart from the degree with the smallest estimate. Because the data are simulated, we can check both choices against the estimated generalization pRMSE of [Example 34](#exm-train-test-error-simulated) for each: 0.335 for degree 8 and 0.315 for degree 3.
 
