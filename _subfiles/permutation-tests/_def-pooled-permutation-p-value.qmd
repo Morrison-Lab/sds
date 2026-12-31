@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the definition that the file cites -->
+::: {#def-pooled-permutation-p-value}
+#### Pooled permutation p-value
+
+Let $T_j$ be the [statistic](#def-statistic) of [null hypothesis](#def-null-hypothesis) $j$,
+and let $T_{i,b}$ be the statistic of null hypothesis $i$ after random relabeling $b$ of the [samples](#def-sample),
+as in @def-permutation-false-positives.
+The **pooled permutation p-value** of null hypothesis $j$ is the [proportion](@mds:def-proportion) of all $B m$ relabeled statistics
+that are at least $T_j$:
+
+$$p_j \eqdef \frac{1}{B m} \sumto{b}{B} \sumto{i}{m} \indic{T_{i,b} \ge T_j}.$$ {#eq-pooled-permutation-p-value}
+
+:::

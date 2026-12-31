@@ -1,0 +1,32 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the definition that the file cites -->
+::: {#sol-permutation-fdr-bh}
+
+Let $T_{(k)}$ be the $k$th largest of the $m$ [statistics](#def-statistic),
+and let $p_{(k)}$ be the $k$th smallest [pooled p-value](#def-pooled-permutation-p-value).
+A larger statistic has a [p-value](#def-p-value) that is no larger,
+so $p_{(k)}$ is the p-value of $T_{(k)}$:
+
+$$p_{(k)} = \frac{\est{V}(T_{(k)})}{m}.$$ {#eq-pooled-p-value-count}
+
+In the [BH procedure](#def-bh), position $k$ passes if
+
+$$p_{(k)} \le \frac{k q}{m}.$$ {#eq-pooled-bh-threshold}
+
+With @eq-pooled-p-value-count, position $k$ passes if
+
+$$\est{V}(T_{(k)}) \le k q.$$ {#eq-pooled-bh-condition}
+
+Let $c$ be an observed statistic,
+and let $R(c)$ be the number of statistics that are at least $c$.
+The last position that holds the value $c$ is $R(c)$,
+and it passes if
+
+$$\est{\text{FDR}}(c) \le q.$$ {#eq-pooled-bh-fdr}
+
+If any position with the value $c$ passes,
+then position $R(c)$ passes too:
+in @eq-pooled-bh-condition, it has the same left side and a right side that is no smaller.
+So the [largest position that passes](#def-bh-cutoff) is $R(c)$ for the smallest observed $c$ that satisfies @eq-pooled-bh-fdr.
+The [null hypotheses](#def-null-hypothesis) up to that position are those whose statistic is at least $c$.
+
+:::

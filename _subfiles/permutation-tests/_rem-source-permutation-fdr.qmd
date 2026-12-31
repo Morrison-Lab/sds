@@ -1,0 +1,7 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the definition that the file cites -->
+::: {#rem-source-permutation-fdr}
+#### Source: Permutation estimate of the false discovery rate
+
+@james2021islr2e [Sec. 13.5.2] call $\est{\text{FDR}}(c)$ the plug-in [estimate](#def-estimate) of the [false discovery rate](#def-fdr).
+It replaces the [mean](@pds:def-expectation) of the [ratio](@mds:def-ratio) $V / R$ by the ratio of an estimated mean of $V$ to the observed $R$.
+:::

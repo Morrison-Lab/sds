@@ -1,0 +1,55 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the definition that the file cites -->
+::: {#exm-pooled-permutation-p-value}
+#### Pooled p-values of the Khan genes
+
+The [pooled p-value](#def-pooled-permutation-p-value) of a gene counts the relabeled [statistics](#def-statistic) of all 2308 genes.
+Its [Monte Carlo permutation p-value](#def-monte-carlo-p-value) uses those of that gene alone.
+@fig-pooled-permutation-p-value compares the two for every gene.
+
+```{r}
+#| label: fig-pooled-permutation-p-value
+#| code-fold: show
+#| fig-cap: >
+#|   Pooled permutation p-value of each Khan gene
+#|   against its own Monte Carlo permutation p-value, on log scales.
+#|   The line is where the two are equal.
+#|   A pooled p-value of 0 is drawn at the smallest positive value it can take.
+#| fig-alt: >
+#|   Scatter plot of 2308 genes on log scales, with the p-value from
+#|   each gene's own relabelings on the horizontal axis and the pooled
+#|   p-value on the vertical axis. The points follow the diagonal line.
+#|   At the left edge, where the gene's own p-value is 1 in 1001,
+#|   a column of points extends far below the line.
+n_relabeled <- length(shuffled_sorted)
+n_smaller <- findInterval(t_all, shuffled_sorted, left.open = TRUE)
+p_pooled <- 1 - n_smaller / n_relabeled
+p_pooled_drawn <- pmax(p_pooled, 1 / n_relabeled)
+own_label <- "p-value from the gene's own relabelings"
+pooled_label <- "Pooled p-value"
+tibble::tibble(
+  own = p_perm_all,
+  pooled = p_pooled_drawn
+) |>
+  ggplot() +
+  aes(
+    x = own,
+    y = pooled
+  ) +
+  geom_abline(
+    color = "firebrick",
+    linewidth = 1
+  ) +
+  geom_point(alpha = 0.3) +
+  scale_x_log10() +
+  scale_y_log10() +
+  labs(
+    x = own_label,
+    y = pooled_label
+  )
+```
+
+Some genes have the smallest [p-value](#def-p-value) that 1000 relabelings can give a gene on its own,
+$1 / 1001$.
+Many of their pooled p-values are smaller still,
+because a pooled p-value rests on $B m$ relabeled statistics rather than $B$.
+:::

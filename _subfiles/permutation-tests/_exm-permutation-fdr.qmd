@@ -1,0 +1,77 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the definition that the file cites -->
+::: {#exm-permutation-fdr}
+#### The estimated FDR of each list of Khan genes
+
+At the threshold $c = 3$, @exm-permutation-false-positives gives the [estimate](#def-estimate)
+$\est{\text{FDR}}(3) \approx \frac{`r round(v_estimate, 1)`}{`r n_rejected`} \approx `r round(v_estimate / n_rejected, 3)`$.
+Each observed [statistic](#def-statistic), used as the threshold, gives the estimate for one number of rejected genes.
+@fig-permutation-fdr compares these estimates with the smallest [level](#def-significance-level)
+at which the [BH procedure](#def-bh) rejects the same number of genes from their Welch [p-values](#def-p-value).
+
+```{r}
+#| label: permutation-fdr-curve
+#| code-fold: show
+thresholds <- sort(t_all, decreasing = TRUE)
+rank_k <- seq_along(thresholds)
+shuffled_sorted <- sort(t_shuffled)
+n_below <- findInterval(thresholds, shuffled_sorted, left.open = TRUE)
+v_estimates <- (length(shuffled_sorted) - n_below) / n_shuffles
+fdr_estimates <- v_estimates / rank_k
+welch_sorted <- sort(welch_p_all)
+bh_levels <- welch_sorted * length(welch_sorted) / rank_k
+fdr_at_500 <- c(
+  permutation = fdr_estimates[[500]],
+  bh = bh_levels[[500]]
+)
+round(fdr_at_500, 3)
+```
+
+```{r}
+#| label: fig-permutation-fdr
+#| fig-cap: >
+#|   Estimated false discovery rate for each number of rejected genes,
+#|   from 1000 random relabelings
+#|   and from the BH procedure on Welch p-values.
+#| fig-alt: >
+#|   Line plot with the number of rejected genes, 0 to 2308, on the
+#|   horizontal axis and the estimated false discovery rate, 0 to 1,
+#|   on the vertical axis.
+#|   A dashed curve for the permutation estimate
+#|   and a solid curve for the BH procedure almost coincide.
+#|   Both stay near 0 up to about 100 genes, reach about 0.2 at 500 genes
+#|   and about 0.5 at 1000 genes, and end at 1.
+genes_label <- "Number of rejected genes"
+fdr_label <- "Estimated false discovery rate"
+permutation_curve <- tibble::tibble(
+  k = rank_k,
+  fdr = fdr_estimates,
+  method = "Permutation estimate"
+)
+bh_curve <- tibble::tibble(
+  k = rank_k,
+  fdr = bh_levels,
+  method = "BH, Welch p-values"
+)
+dplyr::bind_rows(permutation_curve, bh_curve) |>
+  ggplot() +
+  aes(
+    x = k,
+    y = fdr,
+    color = method,
+    linetype = method
+  ) +
+  geom_line(linewidth = 1) +
+  labs(
+    x = genes_label,
+    y = fdr_label,
+    color = NULL,
+    linetype = NULL
+  ) +
+  theme(legend.position = "bottom")
+```
+
+The two curves almost coincide,
+so [Welch's t-test](#def-two-sample-t-test) approximates the null [distribution](@pds:def-distribution) of these statistics well.
+Rejecting 500 genes gives an estimated [false discovery rate](#def-fdr) of
+`r round(fdr_estimates[500], 3)`.
+:::

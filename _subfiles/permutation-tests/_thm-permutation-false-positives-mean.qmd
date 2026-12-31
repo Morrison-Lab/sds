@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the definition that the file cites -->
+::: {#thm-permutation-false-positives-mean}
+#### The permutation estimate is at least the number of false positives on average
+
+Of $m$ [null hypotheses](#def-null-hypothesis), reject those whose [statistic](#def-statistic) is at least a threshold $c$.
+Let $V(c)$ be the number of [false positives](#def-false-positive).
+Suppose that for every true null hypothesis
+the [samples](#def-sample) behind its statistic are [exchangeable](#def-exchangeable).
+Then the [permutation estimate](#def-permutation-false-positives) $\est{V}(c)$ is at least $V(c)$ on [average](@lads:def-mean):
+
+$$\E{\est{V}(c)} \ge \E{V(c)}.$$ {#eq-permutation-false-positives-mean}
+
+The two sides are equal if every null hypothesis is true.
+:::
+
+::: proof
+This result is the solution to @exr-permutation-false-positives-mean.
+:::

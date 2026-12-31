@@ -1,0 +1,37 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the definition that the file cites -->
+::: {#sol-permutation-false-positives-mean}
+
+Let $T_j$ and $T_{j,b}$ be the [statistics](#def-statistic) of [null hypothesis](#def-null-hypothesis) $j$
+before and after random relabeling $b$,
+and let $J_0$ be the [set](@mcs:def-set) of the true null hypotheses.
+For $j$ in $J_0$, the [samples](#def-sample) are [exchangeable](#def-exchangeable),
+so each fixed relabeling leaves the [distribution](@pds:def-distribution) of the statistic unchanged.
+The relabelings are drawn independently of the [data](#def-data-set),
+so the same holds for a [random](@pds:def-random-variable) one:
+
+$$\Prf{T_{j,b} \ge c} = \Prf{T_j \ge c}.$$ {#eq-permuted-null-statistic}
+
+The [expected value](@pds:def-expectation) of the [estimate](#def-estimate) is a [sum](@mds:def-summation) over all $m$ null hypotheses.
+Those outside $J_0$ add terms that are at least 0:
+
+$$
+\begin{aligned}
+&\E{\est{V}(c)}\\
+&\quad= \avgto{b}{B} \sumto{j}{m} \Prf{T_{j,b} \ge c}
+&& \text{(linearity)}\\
+&\quad\ge \avgto{b}{B} \sum_{j \in J_0} \Prf{T_{j,b} \ge c}
+&& \text{(fewer terms)}\\
+&\quad= \avgto{b}{B} \sum_{j \in J_0} \Prf{T_j \ge c}
+&& \text{(relabel)}\\
+&\quad= \sum_{j \in J_0} \Prf{T_j \ge c}
+&& \text{(equal terms)}\\
+&\quad= \E{V(c)}
+&& \text{(linearity)}
+\end{aligned}
+$$ {#eq-permutation-false-positives-derivation}
+
+If every null hypothesis is true,
+then $J_0$ holds all $m$ of them,
+and the second [row](@lads:def-matrix-row) is an equality.
+
+:::
