@@ -1,0 +1,76 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the definition that the file cites -->
+::: {#exm-permutation-false-positives}
+#### False positives expected among the Khan genes
+
+The $m = 2308$ [statistics](#def-statistic) are the values of $\abs{t}$ from @exm-permutation-all-genes,
+which compare tumor [classes](#def-class) 2 and 4.
+At the threshold $c = 3$,
+the code counts the [rejections](#def-rejection-counts) in the observed [data](#def-data-set),
+and the [mean](@lads:def-mean) of the same count over 1000 [random relabelings](#def-monte-carlo-p-value).
+@fig-permutation-false-positives shows how many genes are rejected in each relabeled [data set](#def-data-set).
+Its bars are 5 genes wide,
+because bars of 1 gene would leave gaps in the thin right tail.
+
+```{r}
+#| label: permutation-false-positives
+#| code-fold: show
+n_shuffles <- 1000
+threshold <- 3
+set.seed(584)
+t_shuffled <- replicate(n_shuffles, {
+  shuffled_labels <- sample(in_class4)
+  abs_welch_t_all(expr_matrix, shuffled_labels)
+})
+n_rejected <- sum(t_all >= threshold)
+v_estimate <- sum(t_shuffled >= threshold) / n_shuffles
+c(
+  rejections = n_rejected,
+  false_positives_estimate = v_estimate
+)
+```
+
+```{r}
+#| label: fig-permutation-false-positives
+#| code-fold: true
+#| fig-cap: >
+#|   Number of genes with an absolute Welch t statistic of at least 3
+#|   in each of 1000 relabeled data sets.
+#|   The dashed line is the mean of the counts,
+#|   and the solid line is the count in the observed data.
+#| fig-alt: >
+#|   Histogram of the number of rejected genes in 1000 relabeled data
+#|   sets. Most counts are below 25, and a thin tail extends to the
+#|   right. A dashed vertical line marks the mean, near 11. A solid
+#|   vertical line at 243, far to the right of nearly all the counts,
+#|   marks the observed data.
+shuffled_counts <- colSums(t_shuffled >= threshold)
+genes_label <- "Number of rejected genes"
+data_sets_label <- "Number of relabeled data sets"
+tibble::tibble(rejected = shuffled_counts) |>
+  ggplot() +
+  aes(x = rejected) +
+  geom_histogram(
+    binwidth = 5,
+    boundary = 0,
+    fill = "grey60",
+    color = "white"
+  ) +
+  geom_vline(
+    xintercept = v_estimate,
+    linetype = "dashed",
+    linewidth = 1
+  ) +
+  geom_vline(
+    xintercept = n_rejected,
+    color = "firebrick",
+    linewidth = 1
+  ) +
+  labs(
+    x = genes_label,
+    y = data_sets_label
+  )
+```
+
+The observed data give `r n_rejected` rejections.
+A relabeled data set gives $\est{V}(3) \approx `r round(v_estimate, 1)`$ of them on [average](@lads:def-mean).
+:::

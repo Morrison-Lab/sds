@@ -1,0 +1,11 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the definition that the file cites -->
+::: {#exr-permutation-false-positives-mean}
+#### The mean of the permutation estimate
+
+Of $m$ [null hypotheses](#def-null-hypothesis), reject those whose [statistic](#def-statistic) is at least a threshold $c$.
+Let $V(c)$ be the number of [false positives](#def-rejection-counts).
+Suppose that for every true null hypothesis
+the [samples](#def-sample) behind its statistic are [exchangeable](#def-exchangeable).
+
+Compare the [expected values](@pds:def-expectation) of $V(c)$ and of its [permutation estimate](#def-permutation-false-positives) $\est{V}(c)$.
+:::

@@ -1,0 +1,11 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the definition that the file cites -->
+::: {#exr-permutation-fdr-bh}
+#### The BH procedure on pooled p-values
+
+Let $\est{\text{FDR}}(c)$ be the [permutation estimate of the false discovery rate](#def-permutation-fdr)
+at a threshold $c$,
+and let $q$ be a [level](#def-significance-level).
+
+Find the [null hypotheses](#def-null-hypothesis) that the [BH procedure](#def-bh) at level $q$ rejects from the [pooled permutation p-values](#def-pooled-permutation-p-value),
+in terms of $\est{\text{FDR}}$.
+:::

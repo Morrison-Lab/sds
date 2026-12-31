@@ -1,0 +1,30 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the definition that the file cites -->
+::: {#exm-permutation-fdr-bh}
+#### Rejecting Khan genes at an estimated FDR of 0.05
+
+At the [level](#def-significance-level) $q = 0.05$ on the Khan genes, the code finds the threshold $c^*$ of @thm-permutation-fdr-bh,
+and then runs the [BH procedure](#def-bh) on the [pooled p-values](#def-pooled-permutation-p-value):
+
+```{r}
+#| label: permutation-fdr-bh
+#| code-fold: show
+passing <- fdr_estimates <= 0.05
+c_star <- min(thresholds[passing])
+bh_adjusted <- p.adjust(p_pooled, method = "BH")
+n_threshold_rule <- sum(t_all >= c_star)
+n_bh_pooled <- sum(bh_adjusted <= 0.05)
+c(
+  threshold_rule = n_threshold_rule,
+  bh_pooled = n_bh_pooled,
+  bh_welch = bh_counts[["welch"]]
+)
+```
+
+The threshold is $c^* = `r round(c_star, 2)`$.
+The threshold rule and the BH procedure on the pooled p-values both reject
+`r n_bh_pooled` genes.
+BH on the Welch [p-values](#def-p-value) rejects `r bh_counts[["welch"]]`.
+
+<!-- no-figure: the example compares three counts, which the printed row shows -->
+
+:::

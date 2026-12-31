@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the definition that the file cites -->
+::: {#thm-permutation-fdr-bh}
+#### BH on pooled p-values uses the smallest threshold with a low estimated FDR
+
+Let $T_1, \ldots, T_m$ be the [statistics](#def-statistic) of $m$ [null hypotheses](#def-null-hypothesis),
+and let $\est{\text{FDR}}(c)$ be the [permutation estimate of the false discovery rate](#def-permutation-fdr)
+at a threshold $c$.
+Let $c^*$ be the smallest observed statistic whose [estimated](#def-estimate) false discovery rate is at most the [level](#def-significance-level) $q$:
+
+$$c^* \eqdef \min \setbuild{T_i}{\est{\text{FDR}}(T_i) \le q}.$$ {#eq-permutation-fdr-cutoff}
+
+Then the [BH procedure](#def-bh) at level $q$ on the [pooled permutation p-values](#def-pooled-permutation-p-value)
+uses the threshold $c^*$:
+it rejects the null hypotheses whose statistic is at least $c^*$, and no others.
+If no observed statistic has an estimate of at most $q$,
+then it rejects none.
+:::
+
+::: proof
+This result is the solution to @exr-permutation-fdr-bh.
+:::

@@ -1,0 +1,47 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the definition that the file cites -->
+::: {#exm-permutation-false-positives-mean}
+#### The estimate and the count in simulated data
+
+Simulate 500 [data sets](#def-data-set), each with $m = 100$ variables measured on two groups of ten [samples](#def-sample).
+Each variable is tested with the [absolute value](@mds:def-absolute-value) of [Welch's t statistic](#def-two-sample-t-test).
+For 80 variables the two groups have the same [standard Gaussian distribution](@pds:def-std-normal).
+For the other 20 the second group has [mean](@pds:def-expectation) 1.5.
+Each data set gets $B = 20$ [random relabelings](#def-monte-carlo-p-value) and the threshold $c = 2$:
+
+```{r}
+#| label: permutation-false-positives-mean
+#| code-fold: show
+second_group <- seq_len(20) > 10
+is_null <- seq_len(100) <= 80
+group_means <- 1.5 * outer(second_group, !is_null)
+set.seed(585)
+data_set_counts <- replicate(500, {
+  x_simulated <- group_means + rnorm(2000)
+  t_simulated <- abs_welch_t_all(x_simulated, second_group)
+  rejected_simulated <- t_simulated >= 2
+  rejection_rates <- replicate(20, {
+    relabeled_group <- sample(second_group)
+    abs_welch_t_all(x_simulated, relabeled_group) >= 2
+  }) |>
+    rowMeans()
+  counts <- cbind( # nolint: undesirable_function_linter.
+    false_positives = rejected_simulated * is_null,
+    estimate = rejection_rates,
+    estimate_true_nulls = rejection_rates * is_null
+  )
+  colSums(counts)
+})
+mean_counts <- rowMeans(data_set_counts)
+round(mean_counts, 2)
+```
+
+The mean number of [false positives](#def-rejection-counts) is $`r round(mean_counts[["false_positives"]], 2)`$,
+and the part of the [estimate](#def-estimate) from the 80 true [null hypotheses](#def-null-hypothesis) has a mean of
+$`r round(mean_counts[["estimate_true_nulls"]], 2)`$.
+The 20 false null hypotheses raise the mean of $\est{V}(2)$ to
+$`r round(mean_counts[["estimate"]], 2)`$,
+in agreement with @thm-permutation-false-positives-mean.
+
+<!-- no-figure: the example compares three means, which the printed row shows -->
+
+:::

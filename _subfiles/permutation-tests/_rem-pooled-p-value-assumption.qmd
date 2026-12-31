@@ -1,0 +1,11 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the definition that the file cites -->
+::: {#rem-pooled-p-value-assumption}
+#### Pooling assumes that the statistics share a null distribution
+
+A [pooled p-value](#def-pooled-permutation-p-value) judges one gene by the relabeled [statistics](#def-statistic) of every gene.
+For a gene with noisy measurements,
+the gap between two [sample means](#def-sample-mean) has a wide null [distribution](@pds:def-distribution),
+so pooled p-values of such gaps would be too small for that gene.
+[Welch's statistic](#def-two-sample-t-test) measures the gap in units of its [standard error](#def-SE),
+so its null distribution does not depend on the units of the gene's measurements.
+:::
