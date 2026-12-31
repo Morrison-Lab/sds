@@ -1,5 +1,6 @@
 The [R-INLA](https://www.r-inla.org/what-is-inla) package fits [latent Gaussian models](#def-latent-gaussian-model),
-including models with thousands of latent variables that depend on one another, such as those for [data](#def-data-set) on a map.
+including models with thousands of latent variables that depend on one another,
+such as those for spatial [data](#def-data-set).
 For dependent latent variables,
 [INLA](#def-inla) approximates their [joint](@pds:def-joint-pdf) [posterior distribution](#def-posterior) given each [hyperparameter](#def-hyperparameter) value with a [multivariate Gaussian distribution](@pds:def-mvn),
 and gets the approximate [marginal likelihood](#def-marginal-likelihood) of that value from it.

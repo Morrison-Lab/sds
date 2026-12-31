@@ -12,8 +12,9 @@ and @fig-pump-failures shows how far apart the failure [rates](@pds:def-event-ra
 
 {{< include /sds/_subfiles/laplace-inla/_fig-pump-failures.qmd >}}
 
-Let $\outvar_\iobs$ be the number of failures of pump $\iobs$, $t_\iobs$ its time in thousands of hours,
-and $\latent_\iobs$ the [log](@mds:def-natural-log) of its unknown failure rate.
+Let $\outvar_\iobs$ be the number of failures of pump $\iobs$,
+let $t_\iobs$ be its time in thousands of hours,
+and let $\latent_\iobs$ be the [log](@mds:def-natural-log) of its unknown failure rate.
 Our [latent Gaussian model](#def-latent-gaussian-model) is
 
 $$

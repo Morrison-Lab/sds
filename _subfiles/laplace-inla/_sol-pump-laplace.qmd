@@ -4,7 +4,7 @@
 
 By [Bayes' theorem](#def-posterior) and then the [distributions](@pds:def-pdf) in @eq-pump-model,
 the [log](@mds:def-natural-log) [density](@pds:def-pdf) of $\latent_\iobs$ given $(\outvar_\iobs, \mean, \sdpar)$ is as follows,
-where the constants do not depend on $\latent_\iobs$:
+where the [constants](@mcs:def-constant) do not depend on $\latent_\iobs$:
 
 $$
 \ba

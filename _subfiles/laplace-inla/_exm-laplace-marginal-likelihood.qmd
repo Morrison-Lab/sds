@@ -4,7 +4,8 @@
 #### The approximate marginal likelihood for a proportion
 
 In @exm-laplace-proportion, the [marginal likelihood](#def-marginal-likelihood) of the $n$ [outcomes](@pds:def-outcome) is
-$\int_0^1 \prob^{r} (1 - \prob)^{n - r}\, d\prob$, a Beta function,
+$\int_0^1 \prob^{r} (1 - \prob)^{n - r}\, d\prob$,
+a value of the [Beta function](@pds:def-beta-function),
 and @thm-laplace-marginal-likelihood approximates it by $\hprob^{r} (1 - \hprob)^{n - r} \sqrt{2 \pi\, \hprob (1 - \hprob) / n}$,
 where $\hprob = r / n$.
 The approximation is the [integral](@mds:def-integral) of a multiple of a [Gaussian density](@pds:def-normal) over all [real numbers](@mcs:def-real-numbers), including those outside $(0, 1)$.
