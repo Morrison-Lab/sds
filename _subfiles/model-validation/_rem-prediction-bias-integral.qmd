@@ -1,5 +1,6 @@
 :::{#rem-prediction-bias-integral .remark}
 #### The bias as an iterated expectation and as integrals
+<!-- one-point-remark-ok: every paragraph rewrites the one bias formula -->
 
 The [new observation](#def-new-observation) is [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) of the [training set](#def-training-set).
 So by the [law of iterated expectations](https://morrison-lab.github.io/pds/expectation.html#thm-lie),
@@ -21,11 +22,14 @@ which determine the [prediction](https://morrison-lab.github.io/lds/chapters/cou
 
 $$
 \bias{\predvalf{\predvar}}
-= \int \cdots \int
-\paren{\int \paren{\predvalf{\predvar} - \outvar} \p(\newoutvar = \outvar \mid \newpredvar = \predvar) \, d\outvar}
+= \int_{\rangef{\Predvar, \Outvar}} \cdots \int_{\rangef{\Predvar, \Outvar}}
+\paren{\int_{\rangef{\Outvar}} \paren{\predvalf{\predvar} - \outvar} \p(\newoutvar = \outvar \given \newpredvar = \predvar) \, \diffl\outvar}
 \prod_{\iobs = 1}^{\nobs} \p(\Predvar_\iobs = \predvar_\iobs,\, \Outvar_\iobs = \outvar_\iobs)
-\, d\predvar_1 \, d\outvar_1 \cdots d\predvar_\nobs \, d\outvar_\nobs.
+\, \diffl\predvar_1 \, \diffl\outvar_1 \cdots \diffl\predvar_\nobs \, \diffl\outvar_\nobs.
 $$ {#eq-prediction-bias-integral}
+
+Here, $\rangef{\Outvar}$ is the [range of](@pds:def-range) the outcome,
+and $\rangef{\Predvar, \Outvar}$ is the range of a predictor-outcome pair.
 
 For [discrete variables](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv), the integrals are sums.
 
