@@ -5,10 +5,10 @@
 Consider the [false discovery rate](#def-fdr) of the rule that rejects every [null hypothesis](#def-null-hypothesis)
 whose [test statistic](#def-test-statistic) is at least a threshold $c$.
 Let $R(c)$ be the [number of rejections](#def-rejection-counts),
-and let $\est{V}(c)$ be the [permutation estimate of the number of false positives](#def-permutation-false-positives).
-The **permutation estimate of the false discovery rate** is their [ratio](@mds:def-ratio).
-Its [denominator](@mds:def-denominator) counts as 1 if nothing is rejected:
+and suppose that $R(c) \ge 1$.
+Let $\est{V}(c)$ be the [permutation estimate of the number of false positives](#def-permutation-false-positives).
+The **permutation estimate of the false discovery rate** is their [ratio](@mds:def-ratio):
 
-$$\est{\text{FDR}}(c) \eqdef \frac{\est{V}(c)}{\maxf{R(c), 1}}.$$ {#eq-permutation-fdr}
+$$\est{\text{FDR}}(c) \eqdef \frac{\est{V}(c)}{R(c)}.$$ {#eq-permutation-fdr}
 
 :::

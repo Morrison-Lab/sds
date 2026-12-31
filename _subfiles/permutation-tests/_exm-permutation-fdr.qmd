@@ -59,6 +59,10 @@ bh_curve <- tibble::tibble(
   fdr = bh_levels,
   method = "BH, Welch p-values"
 )
+curve_types <- c(
+  "Permutation estimate" = "dashed",
+  "BH, Welch p-values" = "solid"
+)
 dplyr::bind_rows(permutation_curve, bh_curve) |>
   ggplot() +
   aes(
@@ -68,6 +72,7 @@ dplyr::bind_rows(permutation_curve, bh_curve) |>
     linetype = method
   ) +
   geom_line(linewidth = 1) +
+  scale_linetype_manual(values = curve_types) +
   labs(
     x = genes_label,
     y = fdr_label,
