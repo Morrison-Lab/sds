@@ -4,7 +4,7 @@
 
 The [DATA 571 notes](https://morrison-lab.github.io/lds/) define the terms above with examples on spam and car data,
 <!-- check-literal-math-letters: allow -->
-and write the number of [classes](#def-class) as $C$ instead of $\nclasses$:
+and denote the number of [classes](#def-class) by $C$ instead of $\nclasses$:
 
 - [classification](@lds:def-classification) and [binary classification](@lds:def-binary-classification);
 - [classes](@lds:def-class);
