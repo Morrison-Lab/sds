@@ -5,7 +5,7 @@
 In return, it uses all of the information that the model says the data hold. <!-- check-term-links: allow: "data": the ordinary word -->
 When the model is correct,
 and under regularity conditions,
-[the estimate is approximately Gaussian around the true value in large samples](#thm-dist-mle). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+[the estimator is approximately Gaussian around the true value in large samples](#thm-dist-mle). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
 
 In @exm-chd-bmi the shape cannot be wrong,
 because every distribution on the values 0 and 1 is a [Bernoulli distribution](@pds:def-bernoulli).
