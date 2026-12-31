@@ -627,7 +627,27 @@ and [the number of folds changes its bias, its variance and the number of fits i
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/model-validation/_cor-cross-product-matrix-product.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/model-validation/_exm-cross-product-matrix-product.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/model-validation/_rem-cross-product-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/model-validation/_def-sample-covariance-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/model-validation/_cor-cross-product-covariance.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/model-validation/_exm-cross-product-covariance.qmd >}}
 
 {{< slidebreak >}}
 

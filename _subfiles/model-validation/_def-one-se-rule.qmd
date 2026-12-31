@@ -1,7 +1,7 @@
 :::{#def-one-se-rule}
 #### One-standard-error rule
 
-Let $\candproc{1}, \ldots, \candproc{\ncand}$ be candidate [fitting procedures](#def-fitting-procedure),
+Let $\candproc{1}, \ldots, \candproc{\ncand}$ be candidate [fitting procedures](#def-fitting-procedure) (candidate models),
 each [at least as flexible](#def-flexibility) as the one before,
 cross-validated on a training set $\trainset$ with the same folds,
 and let $\candproc{\icand^*}$ be the one with the smallest

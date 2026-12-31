@@ -1,0 +1,15 @@
+::: {#def-sample-covariance-matrix}
+#### Sample covariance matrix
+
+Let $\termvec{\iobs}$, $\iobs \in \obsidx$, be the [term vectors](#def-term-vector) of a [training set](#def-training-set) with at least two [observations](#def-observation),
+and let $\smean{\vecf{t}}$ be their [mean](@lads:def-mean).
+The **sample covariance matrix** $\matr{S}$ of the terms is the [matrix](@lads:def-matrix)
+
+$$
+\matr{S} \eqdef \frac{1}{\abs{\obsidx} - 1}
+\sum_{\iobs \in \obsidx}
+\paren{\termvec{\iobs} - \smean{\vecf{t}}}
+\tp{\paren{\termvec{\iobs} - \smean{\vecf{t}}}}.
+$$ {#eq-sample-covariance-matrix}
+
+:::

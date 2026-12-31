@@ -1,5 +1,5 @@
 For $\iid$ data, $\frac{1}{n}\oinf_e(\param; \vx)$
-is the sample covariance matrix (with divisor $n$)
+is the [sample covariance matrix](#def-sample-covariance-matrix) (with divisor $n$) <!-- check-forward-crossrefs: allow: names a standard matrix, whose definition comes with the regression design matrix -->
 of the observations' scores,
 so it estimates the covariance matrix of one observation's score,
 $\einf(\param)/n$

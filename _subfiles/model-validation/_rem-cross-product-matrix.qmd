@@ -1,22 +1,18 @@
 ::: {#rem-cross-product-matrix}
-#### Cross-product matrix as a matrix product
+#### Why the matrix is named for sums of squares and cross-products
 
-Let $\design$ be the matrix whose rows are the transposed [term vectors](#def-term-vector) $\tp{\termvec{\iobs}}$, $\iobs \in \obsidx$.
-The cross-product matrix then equals the matrix product
-
-$$
-\sscp = \tp{\design} \design.
-$$
-
-Its diagonal entries are sums of squares of one term over the training set.
-Its off-diagonal entries are sums of cross-products of two different terms.
+The product in @cor-cross-product-matrix-product shows what each entry adds up.
+Each [diagonal entry](@lads:def-diagonal-entry) of the [cross-product matrix](#def-cross-product-matrix) $\sscp$ is the [sum](@mds:def-summation) of the [squares](@mds:def-square) of one term over the [training set](#def-training-set).
+Each [off-diagonal entry](@lads:def-diagonal-entry) is the sum of the products of two different terms.
 Statisticians therefore call $\sscp$ the sum-of-squares and cross-products (SSCP) matrix of the terms.
-When every column of $\design$ has mean zero, $\sscp / (\abs{\obsidx} - 1)$ is the sample covariance matrix of the terms.
 
 ::: {.callout-note collapse="true"}
 #### Source
 
-I restated the SSCP reading and the covariance special case from Sanchez [-@sanchez2020matrix4sl, chap. "Matrix Cross-Products"] (see [the chapter online](https://www.gastonsanchez.com/matrix4sl/cross-products.html#cross-products)) in this page's notation.
+I restated two parts of Sanchez [-@sanchez2020matrix4sl, chapter "Matrix Cross-Products"] in this page's notation:
+the SSCP reading here,
+and the [covariance](#def-sample-covariance-matrix) result in @cor-cross-product-covariance.
+The chapter is [online](https://www.gastonsanchez.com/matrix4sl/cross-products.html#cross-products).
 The book carries a non-commercial, share-alike license,
 so I paraphrased it and copied none of its text.
 :::
