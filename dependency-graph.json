@@ -114,6 +114,10 @@
      "title": "Poisson Regression"
     },
     {
+     "page": "glm-fitting",
+     "title": "Fitting Generalized Linear Models"
+    },
+    {
      "page": "bootstrap",
      "title": "The Bootstrap"
     },
@@ -3542,6 +3546,76 @@
    "title": "The variance of the statistic is the second derivative of the log-partition function",
    "external": false,
    "position": 3
+  },
+  {
+   "id": "sds/glm-fitting#cor-glm-canonical-information",
+   "site": "sds",
+   "page": "glm-fitting",
+   "div": "cor-glm-canonical-information",
+   "kind": "cor",
+   "title": "With the canonical link, the observed information equals the expected information",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "sds/glm-fitting#cor-glm-canonical-newton",
+   "site": "sds",
+   "page": "glm-fitting",
+   "div": "cor-glm-canonical-newton",
+   "kind": "cor",
+   "title": "With the canonical link, a step of iteratively reweighted least squares is a Newton-Raphson step",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "sds/glm-fitting#def-glm-irls",
+   "site": "sds",
+   "page": "glm-fitting",
+   "div": "def-glm-irls",
+   "kind": "def",
+   "title": "Iteratively reweighted least squares for a GLM",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "sds/glm-fitting#def-probit-link",
+   "site": "sds",
+   "page": "glm-fitting",
+   "div": "def-probit-link",
+   "kind": "def",
+   "title": "Probit link",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "sds/glm-fitting#thm-glm-information",
+   "site": "sds",
+   "page": "glm-fitting",
+   "div": "thm-glm-information",
+   "kind": "thm",
+   "title": "The expected information of a GLM is a weighted sum of outer products",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "sds/glm-fitting#thm-glm-irls-scoring",
+   "site": "sds",
+   "page": "glm-fitting",
+   "div": "thm-glm-irls-scoring",
+   "kind": "thm",
+   "title": "A step of iteratively reweighted least squares is a Fisher scoring step",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "sds/glm-fitting#thm-glm-score",
+   "site": "sds",
+   "page": "glm-fitting",
+   "div": "thm-glm-score",
+   "kind": "thm",
+   "title": "The score of a GLM is a weighted sum of the predictor vectors",
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/inference#def-alternative-hypothesis",
@@ -8925,6 +8999,202 @@
   ],
   [
    "sds/exponential-families#thm-log-partition-variance",
+   "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
+   "sds/exponential-families#def-canonical-link"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
+   "sds/exponential-families#def-exponential-family"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
+   "sds/exponential-families#def-glm"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
+   "sds/exponential-families#def-natural-parameter"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
+   "sds/exponential-families#thm-log-partition-mean"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
+   "sds/exponential-families#thm-log-partition-variance"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
+   "sds/glm-fitting#thm-glm-information"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
+   "sds/intro-MLEs#def-einf"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
+   "sds/intro-MLEs#def-hessian"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
+   "sds/intro-MLEs#def-oinf"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-newton",
+   "sds/exponential-families#def-canonical-link"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-newton",
+   "sds/exponential-families#def-exponential-family"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-newton",
+   "sds/exponential-families#def-glm"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-newton",
+   "sds/glm-fitting#cor-glm-canonical-information"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-newton",
+   "sds/glm-fitting#def-glm-irls"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-newton",
+   "sds/glm-fitting#thm-glm-irls-scoring"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-newton",
+   "sds/intro-MLEs#def-einf"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-newton",
+   "sds/intro-MLEs#def-oinf"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-newton",
+   "sds/mle-data-examples#def-newton-raphson"
+  ],
+  [
+   "sds/glm-fitting#def-glm-irls",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/glm-fitting#def-glm-irls",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/glm-fitting#def-glm-irls",
+   "sds/exponential-families#def-glm"
+  ],
+  [
+   "sds/glm-fitting#def-glm-irls",
+   "sds/glm-fitting#thm-glm-information"
+  ],
+  [
+   "sds/glm-fitting#def-glm-irls",
+   "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "sds/glm-fitting#def-probit-link",
+   "sds/exponential-families#def-link-function"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "sds/exponential-families#def-glm"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "sds/glm-fitting#thm-glm-score"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "sds/intro-MLEs#def-einf"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "sds/intro-MLEs#def-score"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-irls-scoring",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-irls-scoring",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-irls-scoring",
+   "sds/exponential-families#def-glm"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-irls-scoring",
+   "sds/glm-fitting#def-glm-irls"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-irls-scoring",
+   "sds/glm-fitting#thm-glm-information"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-irls-scoring",
+   "sds/intro-MLEs#def-score"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-irls-scoring",
+   "sds/mle-data-examples#def-fisher-scoring"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "sds/exponential-families#def-exponential-family"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "sds/exponential-families#def-glm"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "sds/exponential-families#def-link-function"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "sds/exponential-families#def-natural-parameter"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "sds/exponential-families#thm-log-partition-mean"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "sds/exponential-families#thm-log-partition-variance"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "sds/intro-MLEs#def-score"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "sds/intro-MLEs#thm-loglik-iid"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
    "sds/sufficiency#def-statistic"
   ],
   [

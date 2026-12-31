@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 04:42:49 (PST)
+Last modified: 2026-12-31 05:48:44 (PST)
 
 # 1 Example: maximum likelihood for tropical cyclones in Australia
 
@@ -1628,7 +1628,7 @@ Changing the sample size, the true $\mu$, or $\sigma^2$ in `do_n_sims()` shows h
 
 > **NOTE:**
 >
-> *Remark 3* (Two safeguards for iterative maximization). A [Newton-Raphson](#def-newton-raphson) step can decrease the [log-likelihood](intro-MLEs.llms.md#def-loglik) in two ways. It can lead downhill, as in [Example 4](#exm-darwin-uphill), when the negative [Hessian](intro-MLEs.llms.md#def-hessian) at the guess is not a [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite). The usual remedy is to replace the negative Hessian by a nearby positive definite [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix). [Fisher scoring](#def-fisher-scoring) uses the [expected information](intro-MLEs.llms.md#def-einf), and [Theorem 1](#thm-fisher-scoring-uphill) shows that its direction is uphill. A step in an uphill direction can also be too long and pass the peak to where the log-likelihood is smaller than at the start. The usual remedy is to halve the step until the log-likelihood increases. Fisher scoring needs that safeguard too, since [Theorem 1](#thm-fisher-scoring-uphill) covers only short enough steps. The two failures and their remedies follow Zhou [\[8\]](#ref-zhou2025newton).
+> *Remark 3* (Two safeguards for iterative maximization). The [Newton-Raphson algorithm](#def-newton-raphson) is [Newton’s method](https://morrison-lab.github.io/vcods/optimization-newton.html#def-newton-method) applied to the negative [log-likelihood](intro-MLEs.llms.md#def-loglik). Its step can decrease the log-likelihood in two ways. It can lead downhill, as in [Example 4](#exm-darwin-uphill), when the negative [Hessian](intro-MLEs.llms.md#def-hessian) at the guess is not a [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite). The usual remedy is to replace the negative Hessian by a nearby positive definite [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), as in the [shifted Newton step](https://morrison-lab.github.io/vcods/optimization-newton-safeguards.html#def-shifted-newton-step). [Fisher scoring](#def-fisher-scoring) uses the [expected information](intro-MLEs.llms.md#def-einf), and [Theorem 1](#thm-fisher-scoring-uphill) shows that its direction is uphill. A step in an uphill direction can also be too long and pass the peak to where the log-likelihood is smaller than at the start. The usual remedy is to halve the step until the log-likelihood increases, a simple form of [damped Newton’s method](https://morrison-lab.github.io/vcods/optimization-newton-safeguards.html#def-damped-newton-method). Fisher scoring needs that safeguard too, since [Theorem 1](#thm-fisher-scoring-uphill) covers only short enough steps. The two failures and their remedies follow Zhou [\[8\]](#ref-zhou2025newton).
 
 # Definitions on this page
 

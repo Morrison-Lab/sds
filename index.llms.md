@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 04:42:49 (PST)
+Last modified: 2026-12-31 05:48:44 (PST)
 
 These notes collect the statistics that data science courses assume.
 
@@ -38,7 +38,8 @@ Methods:
 - [Multiple testing](multiple-testing.llms.md): the family-wise error rate, the false discovery rate, the Bonferroni, Holm, and Benjamini–Hochberg procedures, and adjusted p-values;
 - [Permutation tests](permutation-tests.llms.md): exchangeability, the permutation distribution, and exact and Monte Carlo permutation p-values;
 - [Validating predictions](model-validation.llms.md): overfitting, generalization error, training/validation/test splits, $k$-fold and leave-one-out cross-validation, and choosing a model by cross-validation;
-- [Classification and diagnostic tests](classification.llms.md): sensitivity, specificity, prevalence, and positive and negative predictive values.
+- [Classification and diagnostic tests](classification.llms.md): sensitivity, specificity, prevalence, and [positive](classification.llms.md#def-ppv) and [negative predictive values](classification.llms.md#def-npv);
+- [Fitting generalized linear models](glm-fitting.llms.md): the score, the [expected information](intro-MLEs.llms.md#def-einf), and [iteratively reweighted least squares](glm-fitting.llms.md#def-glm-irls).
 
 Bayesian:
 
