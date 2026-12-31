@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 13:38:39 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 14:40:53 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -425,7 +425,7 @@ text-align: center;
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-beetle-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Proportion of the beetles that died at each of eight doses of carbon disulfide.
 </figcaption><div aria-describedby="fig-beetle-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="glm-fitting_files/figure-revealjs/fig-beetle-data-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Proportion of the beetles that died at each of eight doses of carbon disulfide."><img data-src="glm-fitting_files/figure-revealjs/fig-beetle-data-1.png" alt="Scatterplot of the proportion of beetles that died, 0 to 1, against the log base 10 dose, about 1.69 to 1.88. The eight points rise from 0.10 at the lowest dose through 0.50 near 1.78 to 1 at the highest dose, in an S shape." width="672"></a>
+<a href="glm-fitting_files/figure-html/fig-beetle-data-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Proportion of the beetles that died at each of eight doses of carbon disulfide."><img data-src="glm-fitting_files/figure-html/fig-beetle-data-1.png" alt="Scatterplot of the proportion of beetles that died, 0 to 1, against the log base 10 dose, about 1.69 to 1.88. The eight points rise from 0.10 at the lowest dose through 0.50 near 1.78 to 1 at the highest dose, in an S shape." width="672"></a>
 </div>
 </figure>
 </div>
@@ -624,7 +624,7 @@ w_i
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-glm-weights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: Weight of one observation with a Bernoulli outcome, for the logit link and the probit link.
 </figcaption><div aria-describedby="fig-glm-weights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="glm-fitting_files/figure-revealjs/fig-glm-weights-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Weight of one observation with a Bernoulli outcome, for the logit link and the probit link."><img data-src="glm-fitting_files/figure-revealjs/fig-glm-weights-1.png" alt="Line plot of the weight, 0 to about 0.64, against the probability, 0 to 1. Both curves are symmetric humps that are highest at probability 0.5 and fall to 0 at both ends. The dashed probit curve peaks at 0.64 and the solid logit curve at 0.25." width="672"></a>
+<a href="glm-fitting_files/figure-html/fig-glm-weights-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Weight of one observation with a Bernoulli outcome, for the logit link and the probit link."><img data-src="glm-fitting_files/figure-html/fig-glm-weights-1.png" alt="Line plot of the weight, 0 to about 0.64, against the probability, 0 to 1. Both curves are symmetric humps that are highest at probability 0.5 and fall to 0 at both ends. The dashed probit curve peaks at 0.64 and the solid logit curve at 0.25." width="672"></a>
 </div>
 </figure>
 </div>
@@ -780,7 +780,7 @@ Figure&nbsp;2: Weight of one observation with a Bernoulli outcome, for the logit
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-glm-irls-beetle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: Fitted probability of death after each step of iteratively reweighted least squares, with the observed proportions as points.
 </figcaption><div aria-describedby="fig-glm-irls-beetle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="glm-fitting_files/figure-revealjs/fig-glm-irls-beetle-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Fitted probability of death after each step of iteratively reweighted least squares, with the observed proportions as points."><img data-src="glm-fitting_files/figure-revealjs/fig-glm-irls-beetle-1.png" alt="Line plot of the probability of death, 0 to 1, against the log base 10 dose, with the eight observed proportions as points. The curve for step 0 is flat at 0.5. The curves for steps 1, 2 and 3 are S-shaped, each steeper than the last, and the curves for steps 2 and 3 pass close to the points." width="672"></a>
+<a href="glm-fitting_files/figure-html/fig-glm-irls-beetle-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Fitted probability of death after each step of iteratively reweighted least squares, with the observed proportions as points."><img data-src="glm-fitting_files/figure-html/fig-glm-irls-beetle-1.png" alt="Line plot of the probability of death, 0 to 1, against the log base 10 dose, with the eight observed proportions as points. The curve for step 0 is flat at 0.5. The curves for steps 1, 2 and 3 are S-shaped, each steeper than the last, and the curves for steps 2 and 3 pass close to the points." width="672"></a>
 </div>
 </figure>
 </div>
@@ -1440,41 +1440,6 @@ Figure&nbsp;3: Fitted probability of death after each step of iteratively reweig
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

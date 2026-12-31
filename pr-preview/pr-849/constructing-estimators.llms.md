@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 13:38:39 (PST)
+Last modified: 2026-12-31 14:40:53 (PST)
 
 # 1 Estimation strategies
 
@@ -1182,7 +1182,7 @@ Some strategies score each possible value of the parameter and choose the value 
 > |:---|:---|:---|:---|:---|
 > | [Plug-in](#def-plug-in-estimate) | a [functional](https://morrison-lab.github.io/mcs/chapters/functions.html#def-functional) | draws from the target [population](exploratory-descriptive.llms.md#def-population) | the [estimand](estimation.llms.md#def-estimand) is a simple feature of the [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) | often [consistent](estimator-properties.llms.md#def-consistent), and can be [biased](estimation.llms.md#def-biased) |
 > | [Method of moments](#def-method-of-moments) | [formulas](https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-closed-form-expression) for the model’s [moments](https://morrison-lab.github.io/pds/moments.html#def-moment) | correct moment formulas | you need a quick answer or a starting value | often consistent, and can give an impossible value |
-> | [Maximum likelihood](intro-MLEs.llms.md#def-mle) | a model for the whole distribution | a correct model | you trust the model and want to use all of its information | consistent, and [approximately Gaussian in large samples, with the inverse information as its variance](intro-MLEs.llms.md#thm-dist-mle), under regularity conditions |
+> | [Maximum likelihood](intro-MLEs.llms.md#def-mle) | a model for the whole distribution | a correct model | you trust the model and want to use all of its information | consistent, and [approximately Gaussian in large samples, with the inverse information as its variance, under regularity conditions](intro-MLEs.llms.md#thm-dist-mle) |
 > | [Loss minimization](#def-m-estimate) | a [loss function](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) | draws from the target population | you know the cost of each error, as in [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) | often consistent for the value with the smallest [expected loss](https://morrison-lab.github.io/pds/loss-risk.html#def-risk) |
 > | [Estimating equation](#def-estimating-equation) | a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) to [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) | [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) zero at the true value | you trust one feature of the model, such as its mean | often consistent |
 > | [Penalized estimate](#def-penalized-estimate) | a loss, a penalty, and a weight | a weight that suits the problem | the estimate varies too much without a penalty | usually biased, with a smaller [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) |
@@ -1244,7 +1244,7 @@ Wikipedia contributors, “Sampling probability — Wikipedia, the free encyclop
 
 \[8\]
 
-Wikipedia contributors, “Horvitz–thompson estimator — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Horvitz%E2%80%93Thompson_estimator>
+Wikipedia contributors, “Horvitz–Thompson estimator — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Horvitz%E2%80%93Thompson_estimator>
 
 \[9\]
 
