@@ -1,0 +1,21 @@
+::: {#def-ipw-estimate}
+#### Horvitz--Thompson estimate
+
+Let $\outvar_1, \ldots, \outvar_N$ be the values of a variable for the $N$ units of a [population](#def-population),
+and let the [estimand](#def-estimand) be their [mean](#def-sample-mean) $\mean = \avgiN \outvar_\iobs$.
+Suppose that a design selects unit $\iobs$ with the [inclusion probability](#def-inclusion-probability) $\inclprob{\iobs}$,
+which is known and positive.
+The **Horvitz--Thompson estimate** $\emean$ is an [estimate](#def-estimate) of $\mean$
+that divides the value of each selected unit by its inclusion probability:
+
+$$
+\emean \eqdef \avgiN \frac{\Selvar_\iobs \cd \outvar_\iobs}{\inclprob{\iobs}}.
+$$ {#eq-def-ipw-estimate}
+
+A unit that the design does not select has $\Selvar_\iobs = 0$,
+so $\emean$ does not use its value.
+
+Source: @wikipedia_horvitz_thompson_estimator.
+<!-- no-figure: the figure after the theorem shows the estimate in many samples -->
+<!-- check-literal-math-letters: ignore-file: N is the size of the population -->
+:::

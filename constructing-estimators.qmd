@@ -139,6 +139,46 @@ format:
 
 {{< include sds/_subfiles/constructing-estimators/_rem-m-estimate-assumptions.qmd >}}
 
+{{< slidebreak >}}
+
+## Penalized estimates
+
+<!-- No slidebreak here: the heading shares its slide with the def-penalty div. -->
+
+{{< include sds/_subfiles/constructing-estimators/_def-penalty.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_exm-penalty.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_def-penalized-estimate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_exm-penalized-estimate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_exr-penalized-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_thm-penalized-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_exm-penalized-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_rem-penalized-cases.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_rem-penalized-assumptions.qmd >}}
+
 # Solving an estimating equation
 
 <!-- No slidebreak here: the heading shares its slide with the def-estimating-equation div. -->
@@ -157,7 +197,101 @@ format:
 
 {{< include sds/_subfiles/constructing-estimators/_rem-estimating-equation-assumptions.qmd >}}
 
+# Using a prior distribution
+
+<!-- No slidebreak here: the heading shares its slide with the def-posterior-mean div. -->
+
+{{< include sds/_subfiles/constructing-estimators/_def-posterior-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_exm-posterior-mean.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_thm-posterior-mean-penalized.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_exm-posterior-mean-weight.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_rem-posterior-mean-assumptions.qmd >}}
+
+# Weighting the observations
+
+<!-- No slidebreak here: the heading shares its slide with the def-inclusion-probability div. -->
+
+{{< include sds/_subfiles/constructing-estimators/_def-inclusion-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_exm-inclusion-probability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_def-ipw-estimate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_exm-ipw-one-sample.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_thm-ipw-unbiased.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_exm-ipw-estimate.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_rem-ipw-assumptions.qmd >}}
+
 # Comparing the strategies
+
+## Two estimators of a uniform maximum
+
+<!-- No slidebreak here: the heading shares its slide with the thm-uniform-moments div. -->
+
+{{< include sds/_subfiles/constructing-estimators/_thm-uniform-moments.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_exm-uniform-moments.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_thm-uniform-ml.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_exm-uniform-sample.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_exr-uniform-max-moments.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_lem-uniform-max-moments.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_thm-uniform-moments-mse.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_thm-uniform-ml-mse.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/constructing-estimators/_exm-uniform-mse.qmd >}}
+
+{{< slidebreak >}}
+
+## Summary of the strategies
 
 {{< include sds/_subfiles/constructing-estimators/_tbl-strategies.qmd >}}
 

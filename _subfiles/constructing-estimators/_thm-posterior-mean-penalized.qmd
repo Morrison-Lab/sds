@@ -1,0 +1,33 @@
+::: {#thm-posterior-mean-penalized}
+#### The posterior mean of a Bernoulli probability is a penalized estimate
+
+Let $\dsn{\Outvar} \siid \Bernoulli(\prob)$ given $\prob$,
+and let $\prob$ have the [prior distribution](#def-prior) $\dBetaf{\shape, \shapeb}$, whose mean is $\prob_0 = \shape / (\shape + \shapeb)$. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+The [posterior mean](#def-posterior-mean) of $\prob$ is the [penalized estimate](#def-penalized-estimate) in @thm-penalized-mean
+that pulls the [sample proportion](#def-sample-proportion) $\outbar$ toward $\prob_0$ with weight $\regpar = (\shape + \shapeb) / \nobs$:
+
+$$
+\condE{\prob}{\vY = \vy}
+= \frac{\outbar + \regpar \prob_0}{1 + \regpar}.
+$$ {#eq-thm-posterior-mean-penalized}
+:::
+
+::: proof
+A [sample proportion](#def-sample-proportion) of $\outbar$ corresponds to $\nobs \outbar$ successes and $\nobs - \nobs \outbar$ failures.
+[The posterior distribution is $\dBetaf{\shape + \nobs \outbar,\; \shapeb + \nobs - \nobs \outbar}$](#exm-beta-bernoulli), <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+whose two [parameters](#def-population-parameter) add up to $\shape + \shapeb + \nobs$.
+
+$$
+\ba
+\condE{\prob}{\vY = \vy}
+&= \frac{\shape + \nobs \outbar}{\shape + \shapeb + \nobs}
+&& \text{(mean of a beta distribution)}\\
+&= \frac{\shape / \nobs + \outbar}{(\shape + \shapeb) / \nobs + 1}
+&& \text{(divide the numerator and the denominator by $\nobs$)}\\
+&= \frac{\shape / \nobs + \outbar}{\regpar + 1}
+&& \text{(definition of $\regpar$)}\\
+&= \frac{\regpar \prob_0 + \outbar}{\regpar + 1}
+&& \text{($\regpar \prob_0 = \shape / \nobs$)}
+\ea
+$$ {#eq-proof-posterior-mean-penalized}
+:::

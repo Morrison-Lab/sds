@@ -1,0 +1,10 @@
+::: {#rem-posterior-mean-assumptions}
+#### Assumptions behind a Bayesian estimate
+
+A Bayesian [estimate](#def-estimate) assumes a model for the whole [distribution](@pds:def-distribution) of the [data](#def-data-set), <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+as [maximum likelihood](#def-mle) does. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+It also needs a [prior distribution](#def-prior), and a different [prior](#def-prior) gives a different estimate. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+In @thm-posterior-mean-penalized the weight of the prior is $(\shape + \shapeb) / \nobs$,
+so the prior matters less in a larger [sample](#def-sample).
+The [Bayesian inference page](bayesian-inference.qmd) covers priors in detail.
+:::

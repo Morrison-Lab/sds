@@ -1,0 +1,16 @@
+::: {#def-inclusion-probability}
+#### Inclusion probability
+
+Number the units of a [population](#def-population) $1, \ldots, N$.
+Let $\Selvar_\iobs = 1$ if a sampling design selects unit $\iobs$,
+and let $\Selvar_\iobs = 0$ otherwise.
+The **inclusion probability** of unit $\iobs$ is the [probability](@pds:def-probability) that the design selects it:
+
+$$
+\inclprob{\iobs} \eqdef \Prf{\Selvar_\iobs = 1}.
+$$ {#eq-def-inclusion-probability}
+
+Source: @wikipedia_sampling_probability.
+<!-- no-figure: the definition names one probability for each unit -->
+<!-- check-literal-math-letters: ignore-file: N is the size of the population -->
+:::

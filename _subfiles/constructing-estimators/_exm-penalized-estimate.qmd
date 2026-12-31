@@ -1,0 +1,16 @@
+::: {#exm-penalized-estimate}
+#### A penalized average squared error
+
+In @exm-chd-bmi, use [squared error loss](@pds:def-squared-error-loss) and the [penalty](#def-penalty) in @exm-penalty.
+The [penalized estimate](#def-penalized-estimate) of $\prob$ [minimizes](@mds:def-global-minimizer)
+
+$$
+\avgin \sqf{\outvar_\iobs - \prob} + \regpar \cd \sqf{\prob - 0.5}.
+$$ {#eq-exm-penalized-estimate}
+
+With $\regpar = 0$, it is the [M-estimate](#def-m-estimate), $`r chd_fraction`$.
+As $\regpar$ grows, the second term matters more,
+and the [estimate](#def-estimate) moves toward $0.5$.
+
+<!-- no-figure: a later example plots this estimate against the weight -->
+:::

@@ -1,0 +1,62 @@
+::: {#exm-uniform-sample}
+#### Two strategies disagree about four numbers
+
+In @exm-uniform-moments, the largest [observed value](@pds:def-realization) is $10$,
+so the [maximum likelihood estimate](#def-mle) is $\eparam = 10$. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+The [method of moments](#def-method-of-moments) [estimate](#def-estimate) is $8$.
+@fig-uniform-likelihood shows that the [likelihood](#def-lik) of $8$ is zero. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+
+::: {#fig-uniform-likelihood}
+
+```{r}
+#| label: uniform-likelihood
+#| code-fold: true
+#| code-summary: "Show the plotting code"
+#| echo: !expr knitr::is_html_output()
+#| fig-height: 3
+#| fig-alt: >-
+#|   A curve of the likelihood, divided by its largest value, against the
+#|   parameter from 0 to 20. It is zero below 10, jumps to 1 at 10, and
+#|   then falls toward zero. A dotted vertical line marks 8 and a dashed
+#|   vertical line marks 10.
+maximum_grid <- seq(
+  from = 0.05,
+  to = 20,
+  by = 0.05
+)
+
+uniform_likelihood <- tibble::tibble(maximum = maximum_grid) |>
+  dplyr::mutate(
+    possible = maximum >= 10,
+    relative = possible * (10 / maximum)^4
+  ) |>
+  labelled::set_variable_labels(
+    maximum = "Largest possible value",
+    relative = "Likelihood / largest likelihood"
+  )
+
+uniform_likelihood |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = maximum,
+    y = relative,
+    group = possible
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::expand_limits(x = 0) +
+  ggplot2::geom_vline(
+    xintercept = 8,
+    linetype = "dotted"
+  ) +
+  ggplot2::geom_vline(
+    xintercept = 10,
+    linetype = "dashed"
+  )
+```
+
+The [likelihood](#def-lik) of each value of $\param$, divided by its largest value. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+The dotted line marks the [method of moments](#def-method-of-moments) [estimate](#def-estimate),
+and the dashed line marks the [maximum likelihood estimate](#def-mle). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+
+:::
+:::

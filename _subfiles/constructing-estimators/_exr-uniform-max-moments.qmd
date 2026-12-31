@@ -1,0 +1,32 @@
+::: {#exr-uniform-max-moments}
+#### Find the density of the largest of several uniform variables
+
+Let $\dsn{\Rvar}$ be [independent](@pds:def-iid) [random variables](@pds:def-random-variable) with the [uniform distribution](@pds:def-uniform) on $[0, \param]$,
+and let $\Rvar_{(\nobs)}$ be the largest of them.
+
+Find the [density](@pds:def-pdf) of $\Rvar_{(\nobs)}$.
+:::
+
+::: {#sol-uniform-max-moments}
+#### Find the density of the largest of several uniform variables
+
+Take a number $\rvar \in [0, \param]$.
+All $\nobs$ variables are at most $\rvar$ [if and only if](@mcs:def-iff) the largest one is.
+So the [cumulative distribution function](@pds:def-cdf) of the largest variable is
+
+$$
+\ba
+\Prf{\Rvar_{(\nobs)} \leq \rvar}
+&= \prodin \Prf{\Rvar_\iobs \leq \rvar}
+&& \text{(the variables are independent)}\\
+&= \paren{\rvar / \param}^{\nobs}.
+&& \text{(each variable is uniform on $[0, \param]$)}
+\ea
+$$ {#eq-sol-uniform-max-cdf}
+
+[The derivative of a cumulative distribution function is a density](@pds:thm-cdf-derivative-is-density), so the density is
+
+$$
+\p_{\Rvar_{(\nobs)}}(\rvar) = \frac{\nobs \rvar^{\nobs - 1}}{\param^{\nobs}}.
+$$ {#eq-sol-uniform-max-density}
+:::

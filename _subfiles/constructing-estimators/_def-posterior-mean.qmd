@@ -1,0 +1,15 @@
+::: {#def-posterior-mean}
+#### Posterior mean
+
+Suppose that the [parameter](#def-population-parameter) $\param$ has a [prior distribution](#def-prior). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+The **posterior mean** of $\param$ is the [expectation of](@pds:def-expectation) its [posterior distribution](#def-posterior), given the observed [data](#def-data-set) $\vY = \vy$: <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+
+$$
+\eparam \eqdef \condE{\param}{\vY = \vy}.
+$$ {#eq-def-posterior-mean}
+
+It is an [estimate](#def-estimate) of $\param$.
+
+Sources: @wikipedia_bayes_estimator; @CaseBerg01 [Sec. 7.2.3, p. 324].
+<!-- no-figure: the definition names one number, and the example computes it -->
+:::

@@ -1,0 +1,34 @@
+::: {#thm-ipw-unbiased}
+#### The Horvitz--Thompson estimator is unbiased
+
+If every [inclusion probability](#def-inclusion-probability) is known and positive,
+then the [Horvitz--Thompson estimator](#def-ipw-estimate) $\emean$ of a [population mean](@pds:def-expectation) $\mean$ is [unbiased](#def-unbiased) over repeated [samples](#def-sample) from the design:
+
+$$
+\E{\emean} = \mean.
+$$ {#eq-thm-ipw-unbiased}
+:::
+
+::: proof
+In this setting the value $\outvar_\iobs$ of each unit is fixed,
+and only the selections $\Selvar_\iobs$ are random.
+[The expectation of a Bernoulli variable is its probability of being 1](@pds:thm-bernoulli-mean),
+which for $\Selvar_\iobs$ is $\inclprob{\iobs}$.
+
+$$
+\ba
+\E{\emean}
+&= \E{\avgiN \frac{\Selvar_\iobs \cd \outvar_\iobs}{\inclprob{\iobs}}}
+&& \text{(definition of the estimator)}\\
+&= \avgiN \frac{\E{\Selvar_\iobs} \cd \outvar_\iobs}{\inclprob{\iobs}}
+&& \text{(linearity of expectation)}\\
+&= \avgiN \frac{\inclprob{\iobs} \cd \outvar_\iobs}{\inclprob{\iobs}}
+&& \text{(expectation of a Bernoulli variable)}\\
+&= \avgiN \outvar_\iobs
+&& \text{(a positive number divided by itself is 1)}\\
+&= \mean
+&& \text{(definition of $\mean$)}
+\ea
+$$ {#eq-proof-ipw-unbiased}
+<!-- check-literal-math-letters: ignore-file: N is the size of the population -->
+:::

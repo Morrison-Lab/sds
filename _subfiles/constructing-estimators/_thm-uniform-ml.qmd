@@ -1,0 +1,26 @@
+::: {#thm-uniform-ml}
+#### The maximum likelihood estimate of a uniform maximum is the largest observation
+
+Let $\dsn{\rvar}$ be [observed values](@pds:def-realization) of [independent](@pds:def-iid) [random variables](@pds:def-random-variable) with the [uniform distribution](@pds:def-uniform) on $[0, \param]$,
+where the positive number $\param$ is unknown.
+Suppose that at least one observed value is positive.
+The [maximum likelihood estimate](#def-mle) of $\param$ is the largest [order statistic](#def-order-statistics), $\rvar_{(\nobs)}$: <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+
+$$
+\eparam = \rvar_{(\nobs)}.
+$$ {#eq-thm-uniform-ml}
+:::
+
+::: proof
+Each [observation](#def-observation) has [density](@pds:def-pdf) $1 / \param$ if it is in $[0, \param]$ and density zero otherwise.
+The [likelihood](#def-lik) $\Likf{\param}$ is the product of the $\nobs$ densities. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+
+- **If $\param < \rvar_{(\nobs)}$**, then the largest observation has density zero,
+  so the likelihood is zero.
+- **If $\param \geq \rvar_{(\nobs)}$**, then every density is $1 / \param$,
+  so the likelihood is $\param^{-\nobs}$.
+  This number is positive,
+  and it decreases as $\param$ increases.
+
+So the likelihood is largest at the smallest value of $\param$ that is at least $\rvar_{(\nobs)}$, which is $\rvar_{(\nobs)}$.
+:::

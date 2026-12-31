@@ -1,7 +1,9 @@
 @tbl-strategies compares the strategies on this page.
-In @exm-chd-bmi they all give $`r chd_fraction`$, with [squared error](@pds:def-squared-error-loss) as the [loss](@pds:def-loss-function).
+In @exm-chd-bmi the first five all give $`r chd_fraction`$, with [squared error](@pds:def-squared-error-loss) as the [loss](@pds:def-loss-function).
 They agree because the [mean](@pds:def-expectation) of a [Bernoulli](@pds:def-bernoulli) variable is also its only parameter.
-In other problems, or with another loss, they can give different [estimates](#def-estimate).
+A [penalty](#def-penalty) or a [prior distribution](#def-prior) moves the [estimate](#def-estimate) toward a chosen value. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+In other problems, or with another loss, the strategies can give different estimates,
+as in @exm-uniform-sample.
 
 | Strategy | You supply | It assumes | Consider it when |
 |:---------|:-----------|:-----------|:-----------------|
@@ -10,5 +12,8 @@ In other problems, or with another loss, they can give different [estimates](#de
 | [Maximum likelihood](#def-mle) | a model for the whole distribution | a correct model | you trust the model and want to use all of its information <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> |
 | [Loss minimization](#def-m-estimate) | a [loss function](@pds:def-loss-function) | draws from the target population | you know the cost of each error, as in [prediction](@pds:def-prediction) |
 | [Estimating equation](#def-estimating-equation) | a [function](@mcs:def-function) to [sum](@mds:def-summation) | [expectation](@pds:def-expectation) zero at the true value | you trust one feature of the model, such as its mean <!-- check-term-links: allow: "feature": an ordinary property, not a model input --> |
+| [Penalized estimate](#def-penalized-estimate) | a loss, a penalty, and a weight | a weight that suits the problem | the estimate varies too much without a penalty |
+| [Posterior mean](#def-posterior-mean) | a model and a [prior distribution](#def-prior) | a correct model and a reasonable prior | you know something about the [parameter](#def-population-parameter) before you see the data <!-- check-term-links: allow: "data": the ordinary word --> <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> |
+| [Horvitz--Thompson estimate](#def-ipw-estimate) | the [inclusion probabilities](#def-inclusion-probability) | known, positive [probabilities](@pds:def-probability) | the design selects some units more often than others |
 
-: Five [estimation strategies](#def-estimation-strategy). {#tbl-strategies tbl-colwidths="[20,25,25,30]"}
+: Eight [estimation strategies](#def-estimation-strategy). {#tbl-strategies tbl-colwidths="[20,25,25,30]"}

@@ -1,0 +1,34 @@
+::: {#lem-uniform-max-moments}
+#### The moments of the largest of several uniform variables are fractions of powers of the maximum
+
+Let $\dsn{\Rvar}$ be [independent](@pds:def-iid) [random variables](@pds:def-random-variable) with the [uniform distribution](@pds:def-uniform) on $[0, \param]$,
+and let $j$ be a [positive integer](@mcs:def-positive-integer).
+The $j$-th [raw moment](@pds:def-moment) of the largest variable, $\Rvar_{(\nobs)}$, is
+
+$$
+\E{\Rvar_{(\nobs)}^j} = \frac{\nobs}{\nobs + j} \cd \param^j.
+$$ {#eq-lem-uniform-max-moments}
+
+Source: @CaseBerg01 [Example 7.3.13, p. 339] derives the first of these [moments](@pds:def-moment).
+<!-- check-example-placement: allow: the next two theorems apply this lemma -->
+:::
+
+::: proof
+[Independence](@pds:def-iid) makes the [cumulative distribution function](@pds:def-cdf) of $\Rvar_{(\nobs)}$ equal to $\paren{\rvar / \param}^{\nobs}$ for $\rvar \in [0, \param]$,
+so its [density](@pds:def-pdf) there is $\nobs \rvar^{\nobs - 1} / \param^{\nobs}$.
+
+$$
+\ba
+\E{\Rvar_{(\nobs)}^j}
+&= \int_0^{\param} \rvar^j \cd \frac{\nobs \rvar^{\nobs - 1}}{\param^{\nobs}} \, d\rvar
+&& \text{(expectation of a function of a random variable)}\\
+&= \frac{\nobs}{\param^{\nobs}} \int_0^{\param} \rvar^{\nobs + j - 1} \, d\rvar
+&& \text{(move the constant factor, and add the exponents)}\\
+&= \frac{\nobs}{\param^{\nobs}} \cd \frac{\param^{\nobs + j}}{\nobs + j}
+&& \text{(integral of a power)}\\
+&= \frac{\nobs}{\nobs + j} \cd \param^j
+&& \text{(subtract the exponents)}
+\ea
+$$ {#eq-proof-uniform-max-moments}
+<!-- check-literal-math-letters: ignore-file: j is the order of a moment -->
+:::

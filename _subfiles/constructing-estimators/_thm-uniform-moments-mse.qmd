@@ -1,0 +1,37 @@
+::: {#thm-uniform-moments-mse}
+#### The mean squared error of twice the sample mean is the squared maximum divided by three times the sample size
+
+Let $\dsn{\Rvar}$ be [independent](@pds:def-iid) [random variables](@pds:def-random-variable) with the [uniform distribution](@pds:def-uniform) on $[0, \param]$.
+The [estimator](#def-estimator) $\eparam = 2 \bar{\Rvar}$ of $\param$ has [mean squared error](#def-mse)
+
+$$
+\pMSE{\eparam} = \frac{\param^2}{3 \nobs}.
+$$ {#eq-thm-uniform-moments-mse}
+<!-- check-example-placement: allow: the example after the next theorem compares both estimators -->
+:::
+
+::: proof
+For one variable, @lem-uniform-max-moments gives the [expectation](@pds:def-expectation) $\param / 2$,
+and it gives the second [moment](@pds:def-moment) $\param^2 / 3$.
+So the [variance](@pds:def-variance) of each variable is $\param^2 / 3 - \paren{\param / 2}^2$,
+which is $\param^2 / 12$.
+
+[A sample mean of independent and identically distributed variables has their expectation, and their variance divided by $\nobs$](@pds:cor-mean-iid-moments).
+So the [expectation of](@pds:def-expectation) $2 \bar{\Rvar}$ is $\param$,
+and $\eparam$ is [unbiased](#def-unbiased).
+[The mean squared error of an unbiased estimator is its variance](#thm-unbiased-props):
+
+$$
+\ba
+\pMSE{\eparam}
+&= \var{2 \bar{\Rvar}}
+&& \text{(the estimator is unbiased)}\\
+&= 4 \cd \var{\bar{\Rvar}}
+&& \text{(variance of a constant multiple)}\\
+&= 4 \cd \frac{\param^2 / 12}{\nobs}
+&& \text{(variance of a sample mean)}\\
+&= \frac{\param^2}{3 \nobs}
+&& \text{(simplify the fraction)}
+\ea
+$$ {#eq-proof-uniform-moments-mse}
+:::

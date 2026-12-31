@@ -1,0 +1,50 @@
+::: {#exr-penalized-mean}
+#### Minimize a penalized average squared error
+
+Penalize the [squared](@mds:def-square) [distance](@mds:def-unsigned-difference) between a candidate [mean](@pds:def-expectation) $\mean$ and a value $\mean_0$ that you choose in advance.
+
+Find the value $\emean$ that [minimizes](@mds:def-global-minimizer)
+
+$$
+\avgin \sqf{\rvar_\iobs - \mean} + \regpar \cd \sqf{\mean - \mean_0}.
+$$ {#eq-exr-penalized-mean}
+:::
+
+::: {#sol-penalized-mean}
+#### Minimize a penalized average squared error
+
+[Differentiate](@mds:def-derivative) with respect to $\mean$:
+
+$$
+\ba
+\deriv{\mean} \cb{\avgin \sqf{\rvar_\iobs - \mean} + \regpar \cd \sqf{\mean - \mean_0}}
+&= \deriv{\mean} \avgin \sqf{\rvar_\iobs - \mean} + \regpar \cd \deriv{\mean} \sqf{\mean - \mean_0}
+&& \text{(derivative of a sum)}\\
+&= -2 \paren{\rvarbar - \mean} + \regpar \cd \deriv{\mean} \sqf{\mean - \mean_0}
+&& \text{(derivative of the average squared error)}\\
+&= -2 \paren{\rvarbar - \mean} + 2 \regpar \paren{\mean - \mean_0}
+&& \text{(chain rule; $\mean - \mean_0$ has derivative 1)}
+\ea
+$$ {#eq-sol-penalized-derivative}
+
+@sol-squared-error-mean works out the second step.
+Set the [derivative](@mds:def-derivative) to zero at $\emean$:
+
+$$
+\ba
+-2 \paren{\rvarbar - \emean} + 2 \regpar \paren{\emean - \mean_0} &= 0\\
+-\rvarbar + \emean + \regpar \emean - \regpar \mean_0 &= 0
+&& \text{(divide both sides by 2, and expand)}\\
+\emean + \regpar \emean &= \rvarbar + \regpar \mean_0
+&& \text{(add $\rvarbar + \regpar \mean_0$ to both sides)}\\
+\paren{1 + \regpar} \emean &= \rvarbar + \regpar \mean_0
+&& \text{(factor out $\emean$)}\\
+\emean &= \frac{\rvarbar + \regpar \mean_0}{1 + \regpar}
+&& \text{(divide both sides by $1 + \regpar$, which is positive)}
+\ea
+$$ {#eq-sol-penalized-mean}
+
+As a function of $\mean$, the derivative is a line with the positive [slope](@mds:def-slope) $2 \paren{1 + \regpar}$.
+So it is negative below $\emean$ and positive above it,
+and the penalized average is smallest at $\emean$.
+:::

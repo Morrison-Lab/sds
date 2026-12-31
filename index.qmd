@@ -33,7 +33,8 @@ Inference:
 - [Estimation](estimation.qmd):
   estimands, estimators, bias, mean squared error, and standard error;
 - [Constructing estimators](constructing-estimators.qmd):
-  [plug-in estimates](#def-plug-in-estimate), the [method of moments](#def-method-of-moments), [maximum likelihood](#def-mle), [loss minimization](#def-m-estimate), and [estimating equations](#def-estimating-equation);
+  [plug-in estimates](#def-plug-in-estimate), the [method of moments](#def-method-of-moments), [maximum likelihood](#def-mle), [loss minimization](#def-m-estimate), [estimating equations](#def-estimating-equation),
+  [penalized estimates](#def-penalized-estimate), [posterior means](#def-posterior-mean), and [weighting by inclusion probabilities](#def-ipw-estimate);
 - [Statistical inference](inference.qmd):
   hypothesis tests, p-values, the $t$, chi-square, and $F$ distributions,
   confidence intervals, and how to interpret negative findings;

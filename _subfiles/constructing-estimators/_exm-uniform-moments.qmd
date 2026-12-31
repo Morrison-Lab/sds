@@ -1,0 +1,10 @@
+::: {#exm-uniform-moments}
+#### Method of moments estimate from four numbers
+
+Suppose that $1, 2, 3, 10$ are [observed values](@pds:def-realization) from the [uniform distribution](@pds:def-uniform) on $[0, \param]$.
+Their [mean](#def-sample-mean) is $\rvarbar = 16 / 4$, or $4$.
+The [method of moments](#def-method-of-moments) [estimate](#def-estimate) is twice that, $\eparam = 8$.
+It is impossible, because the observed value $10$ is not in the [interval](@mcs:def-interval) $[0, 8]$.
+
+<!-- no-figure: the next example plots this estimate on the likelihood -->
+:::
