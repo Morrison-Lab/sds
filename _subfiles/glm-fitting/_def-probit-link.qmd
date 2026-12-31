@@ -1,0 +1,13 @@
+::: {#def-probit-link}
+#### Probit link
+
+For a [Bernoulli](@pds:def-bernoulli) [outcome](@pds:def-outcome) with [mean](@pds:def-expectation) $\mean$ strictly between $0$ and $1$, <!-- check-term-links: allow: strictly between two numbers, in the ordinary sense -->
+the **probit link** is the [link function](#def-link-function) that inverts the [cumulative distribution function](@pds:def-cdf) $\normcdf$
+of the [standard Gaussian distribution](@pds:def-std-normal):
+
+$$
+\linkf{\mean} = \inv{\normcdf}\paren{\mean}.
+$$ {#eq-probit-link}
+
+Source: @dobson4e [Chapter 7].
+:::

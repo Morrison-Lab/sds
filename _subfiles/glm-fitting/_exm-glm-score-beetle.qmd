@@ -1,0 +1,43 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+::: {#exm-glm-score-beetle}
+#### The score of the beetle model at zero coefficients
+
+<!-- no-figure: the example evaluates one vector at one point -->
+
+```{r}
+#| include: false
+ratio0 <- dnorm(0) / 0.25
+errors0 <- beetle_y - 0.5
+error_sums0 <- crossprod(beetle_x, errors0) |>
+  drop()
+score0 <- ratio0 * error_sums0
+n_beetles <- length(beetle_y)
+n_killed <- sum(beetle_y)
+```
+
+In the model of @exm-beetle-probit, take $\vcoef = \vzero$.
+Every beetle then has the same values:
+
+- The [linear combination](@lads:def-linear-combination) $u_\iobs$ is $0$,
+  and the [mean](@pds:def-expectation) $\mean_\iobs = \normcdf\paren{0}$ is $1/2$.
+- The [derivative](@mds:def-derivative) of $\normcdf$ is the [standard Gaussian density](@pds:def-std-normal) $\normpdf$.
+  So $d_\iobs = \normpdf\paren{0}$, which is $1 / \sqrt{2 \pi} \approx `r round(dnorm(0), 4)`$.
+- The [variance](@pds:def-variance) of a [Bernoulli](@pds:def-bernoulli) [outcome](@pds:def-outcome) with mean $1/2$ is $v_\iobs = 1/4$.
+
+The factor $d_\iobs / v_\iobs$ is $4 / \sqrt{2 \pi} \approx `r round(ratio0, 3)`$ for every beetle.
+Of the `r n_beetles` beetles, `r n_killed` died,
+so the errors $\devof{\outvar_\iobs}{\mean_\iobs}$ add up to $`r n_killed` - `r n_beetles` / 2 = `r error_sums0[[1]]`$.
+Multiplied by $\predvar_\iobs$ before adding, they come to $`r round(error_sums0[[2]], 3)`$.
+@thm-glm-score gives the [score](#def-score):
+
+$$
+\scoref{\vzero}
+\approx `r round(ratio0, 3)`
+\begin{bmatrix} `r error_sums0[[1]]` \\ `r round(error_sums0[[2]], 3)` \end{bmatrix}
+\approx
+\begin{bmatrix} `r round(score0[[1]], 1)` \\ `r round(score0[[2]], 1)` \end{bmatrix}
+$$ {#eq-glm-score-beetle}
+
+Both entries are positive,
+so a small increase in either [coefficient](@lads:def-lincom-coefficient) raises the [log-likelihood](#def-loglik).
+:::

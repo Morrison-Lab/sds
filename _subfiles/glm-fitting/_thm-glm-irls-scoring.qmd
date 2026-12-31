@@ -1,0 +1,69 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+::: {#thm-glm-irls-scoring}
+#### A step of iteratively reweighted least squares is a Fisher scoring step
+
+Let the [outcomes](@pds:def-outcome) follow a [GLM](#def-glm) that meets the requirements of @thm-glm-information,
+with the notation of that result.
+Let every $d_\iobs$ be nonzero at the current [estimate](#def-estimate) $\vcoef^*$,
+and let $\qform{W}{X}$ be [invertible](@lads:def-matrix-inverse) there.
+Then one step of [iteratively reweighted least squares](#def-glm-irls) from $\vcoef^*$
+gives the same estimate as one step of [Fisher scoring](#def-fisher-scoring):
+
+$$
+\begin{aligned}
+&\inv{\qform{W}{X}} \bform{W}{X}{\vecf{z}}\\
+&\quad= \vcoef^* + \inv{\einff{\vcoef^*}} \scoref{\vcoef^*},
+\end{aligned}
+$$ {#eq-glm-irls-scoring}
+
+where $\vecf{z}$ is the [vector](@lads:def-column-vector) of working responses in @def-glm-irls. <!-- check-term-links: allow: a working response is a computed number, not an observed response -->
+
+Source: @dobson4e [Chapter 4];
+@zhou2025newton.
+:::
+
+::: proof
+The [matrix](@lads:def-matrix) $\qform{W}{X}$ is [invertible](@lads:def-matrix-inverse),
+so the left-hand side of @eq-glm-irls-scoring is the [coefficient vector](@lads:def-column-vector) of the weighted fit in @eq-glm-irls.
+
+First find $\bform{W}{X}{\vecf{z}}$.
+It adds the [vectors](@lads:def-column-vector) $w_\iobs z_\iobs \vpredvar_\iobs$ over the [observations](#def-observation).
+The number in front of $\vpredvar_\iobs$ is
+
+$$
+\begin{aligned}
+&w_\iobs z_\iobs\\
+&\quad= w_\iobs u_\iobs + w_\iobs \cd \frac{\outvar_\iobs - \mean_\iobs}{d_\iobs}
+&& \text{(insert)}\\
+&\quad= w_\iobs u_\iobs + \frac{d_\iobs^2}{v_\iobs} \cd \frac{\outvar_\iobs - \mean_\iobs}{d_\iobs}
+&& \text{(weight)}\\
+&\quad= w_\iobs u_\iobs + \frac{d_\iobs}{v_\iobs} \devof{\outvar_\iobs}{\mean_\iobs}
+&& \text{(divide)}
+\end{aligned}
+$$ {#eq-glm-working-term}
+
+Multiply each term by $\vpredvar_\iobs$,
+and add over the observations.
+Since $u_\iobs$ is entry $\iobs$ of $X \vcoef^*$,
+the first terms add up to $\qform{W}{X} \vcoef^*$.
+The second terms add up to the [score](#def-score) in @eq-glm-score.
+So
+
+$$
+\bform{W}{X}{\vecf{z}} = \qform{W}{X} \vcoef^* + \scoref{\vcoef^*}.
+$$ {#eq-glm-normal-rhs}
+
+A product with $\inv{\qform{W}{X}}$ on the left gives
+
+$$
+\begin{aligned}
+&\inv{\qform{W}{X}} \bform{W}{X}{\vecf{z}}\\
+&\quad= \vcoef^* + \inv{\qform{W}{X}} \scoref{\vcoef^*}
+&& \text{(multiply)}\\
+&\quad= \vcoef^* + \inv{\einff{\vcoef^*}} \scoref{\vcoef^*}
+&& \text{(insert)}
+\end{aligned}
+$$ {#eq-glm-irls-step}
+
+where the last [row](@lads:def-matrix-row) uses @thm-glm-information.
+:::

@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+::: {#def-glm-irls}
+#### Iteratively reweighted least squares for a GLM
+
+Let the [outcomes](@pds:def-outcome) follow a [GLM](#def-glm) that meets the requirements of @thm-glm-information,
+with the notation of that result.
+**Iteratively reweighted least squares for a GLM** is an [algorithm](@mcs:def-algorithm) for the [maximum likelihood estimate](#def-mle) of $\vcoef$.
+From a current [estimate](#def-estimate) $\vcoef^*$ at which every $d_\iobs$ is nonzero,
+it computes $u_\iobs$, $\mean_\iobs$, $d_\iobs$, and the [weight](@lads:def-weighted-sum) $w_\iobs$ for each [observation](#def-observation),
+and the working response $z_\iobs = u_\iobs + \devof{\outvar_\iobs}{\mean_\iobs} / d_\iobs$. <!-- check-term-links: allow: a working response is a computed number, not an observed response -->
+With these numbers held fixed,
+it replaces $\vcoef^*$ by the [coefficient vector](@lads:def-column-vector) $\vcoef$ with the smallest [weighted sum](@lads:def-weighted-sum) of [squares](@mds:def-square):
+
+$$
+\vcoef^* \leftarrow \argmin_{\vcoef} \sumin w_\iobs \sqf{z_\iobs - \dprod{\vcoef}{\vpredvar_\iobs}}.
+$$ {#eq-glm-irls}
+
+It repeats these steps until the estimate stops changing.
+
+Source: @dobson4e [Chapter 4];
+@zhou2025newton.
+:::

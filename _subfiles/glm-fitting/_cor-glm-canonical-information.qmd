@@ -1,0 +1,33 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+::: {#cor-glm-canonical-information}
+#### With the canonical link, the observed information equals the expected information
+
+Let the [outcomes](@pds:def-outcome) follow a [GLM](#def-glm) that meets the requirements of @thm-glm-information,
+with the notation of that result.
+Suppose that the link is the [canonical link function](#def-canonical-link) of the [exponential family](#def-exponential-family).
+Then each [weight](@lads:def-weighted-sum) $w_\iobs$ is the [conditional variance](@pds:def-cond-variance) $v_\iobs$,
+and the [observed information](#def-oinf) is the same [matrix](@lads:def-matrix) as the [expected information](#def-einf), for every set of outcomes:
+
+$$
+\begin{aligned}
+\oinff{\vcoef}
+&= \einff{\vcoef}\\
+&= \sumin v_\iobs \, \oprod{\vpredvar_\iobs}{\vpredvar_\iobs}
+\end{aligned}
+$$ {#eq-glm-canonical-information}
+:::
+
+::: proof
+The [canonical link](#def-canonical-link) takes the [mean](@pds:def-expectation) to the [natural parameter](#def-natural-parameter),
+so $u_\iobs$ is the natural parameter of [observation](#def-observation) $\iobs$.
+By @thm-log-partition-mean and @thm-log-partition-variance,
+the [derivative](@mds:def-derivative) of $\mean_\iobs$ in the natural parameter is $v_\iobs$.
+The derivative $d_\iobs$ is therefore the [variance](@pds:def-variance) $v_\iobs$,
+and the [weight](@lads:def-weighted-sum) $d_\iobs^2 / v_\iobs$ is also $v_\iobs$.
+Putting these weights in @eq-glm-information gives the second equality of @eq-glm-canonical-information.
+
+The [ratio](@mds:def-ratio) $r_\iobs = d_\iobs / v_\iobs$ in the proof of @thm-glm-information is $1$ for every $\vcoef$,
+so its derivative is $0$ and the first term of @eq-glm-hessian-one is $0$.
+The only term left does not involve the [outcomes](@pds:def-outcome),
+so the negative [Hessian](#def-hessian) equals its own mean.
+:::

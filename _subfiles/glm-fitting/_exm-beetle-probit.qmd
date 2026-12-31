@@ -1,0 +1,80 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+::: {#exm-beetle-probit}
+#### A probit model for beetle deaths
+
+In 1935 Bliss published the numbers of flour beetles that died after five hours in carbon disulfide gas,
+at eight doses of the gas [@bliss1935calculation; @dobson4e, {Table 7.2}].
+The [data](#def-data-set) are in [`data/beetle.csv`](data/beetle.csv), one line per dose,
+with the dose as a base-10 [logarithm](@mds:def-logarithm) of milligrams per liter.
+Let $\outvar_\iobs$ be $1$ if beetle $\iobs$ died and $0$ if it lived,
+and let $\vpredvar_\iobs = \tp{\paren{1, \predvar_\iobs}}$,
+where $\predvar_\iobs$ is that logarithm minus $1.8$.
+
+Take the [GLM](#def-glm) for a [Bernoulli](@pds:def-bernoulli) [outcome](@pds:def-outcome) with the [probit link](#def-probit-link):
+
+$$
+\condE{\Outvar_\iobs}{\vPredvar_\iobs = \vpredvar_\iobs} = \normcdf\paren{\dprod{\vcoef}{\vpredvar_\iobs}}.
+$$ {#eq-beetle-probit}
+
+The probit link is not the [canonical link](#def-canonical-link) of the [Bernoulli distribution](@pds:def-bernoulli).
+@exm-canonical-links shows that the canonical link is the [logit function](@pds:def-log-odds).
+@fig-beetle-data shows the [proportion](@mds:def-proportion) of beetles that died at each dose.
+
+```{r}
+#| label: beetle-setup
+#| code-fold: true
+beetle <- readr::read_csv("data/beetle.csv", show_col_types = FALSE) |>
+  dplyr::mutate(prop_killed = killed / beetles)
+# one row per beetle: the first `killed` rows at each dose are deaths
+beetle_rows <- beetle |>
+  tidyr::uncount(beetles, .id = "beetle") |>
+  dplyr::mutate(
+    y = as.numeric(beetle <= killed),
+    x = log10_dose - 1.8
+  )
+beetle_y <- beetle_rows$y
+beetle_x <- model.matrix(~x, data = beetle_rows)
+beetle
+```
+
+```{r}
+#| label: fig-beetle-data
+#| fig-cap: >
+#|   Proportion of the beetles that died at each of eight doses of
+#|   carbon disulfide.
+#| fig-alt: >
+#|   Scatterplot of the proportion of beetles that died, 0 to 1,
+#|   against the log base 10 dose, about 1.69 to 1.88.
+#|   The eight points rise from 0.10 at the lowest dose
+#|   through 0.50 near 1.78 to 1 at the highest dose, in an S shape.
+dose_label <- "Dose (log base 10 of milligrams per liter)"
+probability_limits <- c(0, 1)
+killed_label <- "Proportion of beetles that died"
+beetle |>
+  ggplot() +
+  aes(
+    x = log10_dose,
+    y = prop_killed
+  ) +
+  geom_point(size = 2.5) +
+  coord_cartesian(ylim = probability_limits) +
+  labs(
+    x = dose_label,
+    y = killed_label
+  )
+```
+
+```{r}
+#| include: false
+# The checks behind the numbers in the text and the alternative text.
+prop_killed <- round(beetle$prop_killed, 2)
+dose_steps <- diff(beetle$log10_dose)
+stopifnot(
+  length(prop_killed) == 8,
+  dose_steps > 0,
+  prop_killed[[1]] == 0.10,
+  prop_killed[[4]] == 0.50,
+  prop_killed[[8]] == 1
+)
+```
+:::

@@ -1,0 +1,66 @@
+<!-- check-literal-math-letters: ignore-file: each letter is introduced in this file or in the result that the file cites -->
+::: {#exm-glm-canonical-logistic}
+#### Logit and probit weights
+
+@exm-canonical-links shows that the [logit function](@pds:def-log-odds) is the [canonical link](#def-canonical-link) of the [Bernoulli distribution](@pds:def-bernoulli).
+@cor-glm-canonical-information then says how much [weight](@lads:def-weighted-sum) a [logistic regression model](#def-logistic-regression) gives an [outcome](@pds:def-outcome) with [probability](@pds:def-probability) $\mean_\iobs$:
+the [variance](@pds:def-variance) $w_\iobs = \mean_\iobs \paren{1 - \mean_\iobs}$.
+The [algorithm for logistic regression](#def-irls) uses the same weight.
+
+The [probit link](#def-probit-link) is not canonical,
+so @thm-glm-information gives its weight:
+$w_\iobs = \sqf{\normpdf\paren{u_\iobs}} / \sb{\mean_\iobs \paren{1 - \mean_\iobs}}$.
+@fig-glm-weights compares the two weights.
+Both are largest at probability $1/2$,
+where the [logit](@pds:def-log-odds) weight is $1/4$ and the probit weight is $2/\pi \approx `r round(2 / pi, 3)`$ (@eq-beetle-weight).
+[Observations](#def-observation) with a [mean](@pds:def-expectation) near $0$ or $1$ get little weight under either link.
+
+```{r}
+#| label: fig-glm-weights
+#| fig-cap: >
+#|   Weight of one observation with a Bernoulli outcome,
+#|   for the logit link and the probit link.
+#| fig-alt: >
+#|   Line plot of the weight, 0 to about 0.64, against the probability,
+#|   0 to 1. Both curves are symmetric humps that are highest at
+#|   probability 0.5 and fall to 0 at both ends.
+#|   The dashed probit curve peaks at 0.64 and the solid logit curve at 0.25.
+probability <- seq(0.001, 0.999, length.out = 401)
+bernoulli_variance <- probability * (1 - probability)
+probit_input <- qnorm(probability)
+probit_density <- dnorm(probit_input)
+logit_curve <- tibble::tibble(
+  probability,
+  weight = bernoulli_variance,
+  link = "Logit (canonical)"
+)
+probit_curve <- tibble::tibble(
+  probability,
+  weight = probit_density^2 / bernoulli_variance,
+  link = "Probit"
+)
+link_types <- c(
+  "Logit (canonical)" = "solid",
+  "Probit" = "dashed"
+)
+probability_label <- "Probability that the outcome is 1"
+weight_label <- "Weight of the observation"
+dplyr::bind_rows(logit_curve, probit_curve) |>
+  ggplot() +
+  aes(
+    x = probability,
+    y = weight,
+    color = link,
+    linetype = link
+  ) +
+  geom_line(linewidth = 1) +
+  scale_linetype_manual(values = link_types) +
+  labs(
+    x = probability_label,
+    y = weight_label,
+    color = NULL,
+    linetype = NULL
+  ) +
+  theme(legend.position = "bottom")
+```
+:::
