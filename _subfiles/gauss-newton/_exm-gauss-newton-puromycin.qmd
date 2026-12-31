@@ -1,0 +1,78 @@
+<!-- check-literal-math-letters: ignore-file: J is a Jacobian matrix, d a step, and i, j, k are indices -->
+::: {#exm-gauss-newton-puromycin}
+#### Gauss-Newton for an enzyme reaction
+
+R includes [data](#def-data-set) on the [rate](@mds:def-rate) of an enzyme reaction, `Puromycin`, <!-- check-forward-crossrefs: allow: the everyday sense of data, linked for reference -->
+measured at several concentrations of the substrate, the chemical that the enzyme acts on [@bates1988nonlinear, {Appendix A1.3}].
+For the 12 runs with enzyme treated with puromycin, we model the [mean](@pds:def-expectation) rate at concentration $\predvar$ with the Michaelis-Menten curve,
+
+$$
+\mean(\predvar; \param_1, \param_2) = \frac{\param_1 \predvar}{\param_2 + \predvar}
+$$ {#eq-michaelis-menten}
+
+The rate levels off at $\param_1$, <!-- check-term-links: allow: to level off is ordinary English here, not a factor level -->
+and reaches half of $\param_1$ at concentration $\param_2$.
+The curve is not a [linear function](@mds:def-linear-function) of $\param_2$,
+so [least squares](#def-ols) has no closed form here.
+The two [columns of](@lads:def-matrix-column) $\mat{J}$ come from differentiating @eq-michaelis-menten:
+
+$$
+\mat{J}_{i1} = \frac{\predvar_i}{\param_2 + \predvar_i}
+\qquad
+\mat{J}_{i2} = -\frac{\param_1 \predvar_i}{\sqf{\param_2 + \predvar_i}}
+$$ {#eq-michaelis-menten-jacobian}
+
+The highest rates are near 200,
+and the rates at concentration 0.06 are about half of that,
+so we start at $\esttmp{\param}_1 = 200$ and $\esttmp{\param}_2 = 0.05$.
+The [Gauss-Newton step](#def-gauss-newton) is the least squares fit of the [residuals](#def-rss) on the columns of $\mat{J}$,
+so `lm()` computes it:
+
+```{r}
+#| label: puromycin-gauss-newton
+#| code-fold: show
+treated <- datasets::Puromycin |>
+  dplyr::filter(state == "treated")
+top_rate <- 200
+half_conc <- 0.05
+puromycin_steps <- dplyr::tibble(step = 0, top_rate, half_conc)
+for (iteration in 1:4) {
+  residual_fit <- treated |>
+    dplyr::mutate(
+      residual = rate - top_rate * conc / (half_conc + conc),
+      slope_1 = conc / (half_conc + conc),
+      slope_2 = -top_rate * conc / (half_conc + conc)^2
+    ) |>
+    lm(formula = residual ~ 0 + slope_1 + slope_2)
+  update <- coef(residual_fit)
+  top_rate <- top_rate + update[["slope_1"]]
+  half_conc <- half_conc + update[["slope_2"]]
+  puromycin_steps <- puromycin_steps |>
+    dplyr::add_row(step = iteration, top_rate, half_conc)
+}
+puromycin_steps |>
+  dplyr::mutate(dplyr::across(c(top_rate, half_conc), \(x) signif(x, 4)))
+```
+
+The [estimates](#def-estimate) settle by the fourth step,
+and R's `nls()` uses the same [algorithm](#def-gauss-newton) and agrees:
+
+```{r}
+#| label: puromycin-nls
+#| code-fold: show
+nls_start <- list(
+  top_rate = 200,
+  half_conc = 0.05
+)
+puromycin_fit <- nls(
+  rate ~ top_rate * conc / (half_conc + conc),
+  data = treated,
+  start = nls_start
+)
+coef(puromycin_fit)
+```
+
+@fig-gauss-newton-puromycin shows the curve at the start and after four steps.
+
+{{< include sds/_subfiles/gauss-newton/_fig-gauss-newton-puromycin.qmd >}}
+:::

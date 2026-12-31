@@ -1,0 +1,84 @@
+<!-- check-literal-math-letters: ignore-file: J is a Jacobian matrix, d a step, and i, j, k are indices -->
+::: {#thm-gauss-newton-fisher}
+#### The Gauss-Newton step is the Fisher scoring step for Gaussian outcomes
+
+Let the [outcomes](@pds:def-outcome) follow the [conditional Gaussian model](#def-cond-gaussian) of @thm-gaussian-loglik-rss with a known [variance](@pds:def-variance) $\varpar$.
+Suppose the [mean function](#def-mean-function) has [continuous](@vcods:def-continuous-on) [second partial derivatives](@vcods:def-second-partial-derivative) in $\vparam$, <!-- check-forward-crossrefs: allow: the page that defines the term is moving to lds in sds#710 -->
+and $\stprod{\mat{J}}$ is [invertible](@lads:def-matrix-inverse).
+Then the [Fisher scoring](#def-fisher-scoring) step from $\esttmp{\vparam}$ is the [Gauss-Newton step](#def-gauss-newton):
+
+$$
+\inv{\einff{\esttmp{\vparam}}} \scoref{\esttmp{\vparam}} = \inv{\stprod{\mat{J}}} \ccprod{\mat{J}}{\residv}
+$$ {#eq-gauss-newton-fisher}
+:::
+
+::: proof
+Let $\mean_i$ [denote](@mcs:def-denotes) $\mean(\predvar_i; \vparam)$.
+@thm-gaussian-loglik-rss gives the [log-likelihood](#def-loglik),
+and only its term with the [residual sum of squares](#def-rss) varies with $\vparam$.
+The chain rule gives the [derivative](@mds:def-derivative) of one [squared](@mds:def-square) [residual](#def-rss):
+
+$$
+\deriv{\param_j} \sqf{\outvar_i - \mean_i} = -2 \devof{\outvar_i}{\mean_i} \deriv{\param_j} \mean_i
+$$ {#eq-nls-term}
+
+Entry $j$ of the [score](#def-score) is then
+
+$$
+\begin{aligned}
+&\deriv{\param_j} \llikf{\vparam}\\
+&\quad= -\frac{1}{2\varpar} \sumin \deriv{\param_j} \sqf{\outvar_i - \mean_i}
+&& \text{(sum)}\\
+&\quad= \frac{1}{\varpar} \sumin \devof{\outvar_i}{\mean_i} \deriv{\param_j} \mean_i
+&& \text{(insert)}
+\end{aligned}
+$$ {#eq-nls-score}
+
+At $\esttmp{\vparam}$, entry $j$ of the score is entry $j$ of $\ccprod{\mat{J}}{\residv} / \varpar$.
+The factor $1/\varpar$ does not vary with $\vparam$,
+so leave it out until @eq-nls-information.
+The product rule gives the derivative in $\param_k$ of one term of @eq-nls-score without that factor:
+
+$$
+\begin{aligned}
+&\deriv{\param_k} \sb{\devof{\outvar_i}{\mean_i} \deriv{\param_j} \mean_i}\\
+&\quad= \devof{\outvar_i}{\mean_i} \deriv{\param_k} \deriv{\param_j} \mean_i\\
+&\qquad - \paren{\deriv{\param_k} \mean_i} \paren{\deriv{\param_j} \mean_i}
+\end{aligned}
+$$ {#eq-nls-hessian}
+
+For the [expected information](#def-einf), replace each $\outvar_i$ by the [random](@pds:def-random-variable) [outcome](@pds:def-outcome) $\Outvar_i$,
+and take the [expectation of](@pds:def-expectation) the negative.
+Since $\mean_i$ is the expectation of $\Outvar_i$,
+the term with $\devof{\Outvar_i}{\mean_i}$ has [mean](@pds:def-expectation) $0$,
+and only the other term is left:
+
+$$
+\begin{aligned}
+&\E{-\deriv{\param_k} \sb{\devof{\Outvar_i}{\mean_i} \deriv{\param_j} \mean_i}}\\
+&\quad= \paren{\deriv{\param_k} \mean_i} \paren{\deriv{\param_j} \mean_i}
+\end{aligned}
+$$ {#eq-nls-expected-hessian}
+
+At $\esttmp{\vparam}$, this product is $\mat{J}_{ik} \mat{J}_{ij}$.
+Its [sum](@mds:def-summation) over $i$ is entry $(k, j)$ of $\stprod{\mat{J}}$.
+Putting the factor $1/\varpar$ back gives
+
+$$\einff{\esttmp{\vparam}} = \frac{1}{\varpar} \stprod{\mat{J}}$$ {#eq-nls-information}
+
+The step is then
+
+$$
+\begin{aligned}
+&\inv{\einff{\esttmp{\vparam}}} \scoref{\esttmp{\vparam}}\\
+&\quad= \inv{\frac{1}{\varpar} \stprod{\mat{J}}} \frac{1}{\varpar} \ccprod{\mat{J}}{\residv}
+&& \text{(insert)}\\
+&\quad= \varpar \inv{\stprod{\mat{J}}} \frac{1}{\varpar} \ccprod{\mat{J}}{\residv}
+&& \text{(invert)}\\
+&\quad= \varpar \cd \frac{1}{\varpar} \inv{\stprod{\mat{J}}} \ccprod{\mat{J}}{\residv}
+&& \text{(reorder)}\\
+&\quad= \inv{\stprod{\mat{J}}} \ccprod{\mat{J}}{\residv}
+&& \text{(divide)}
+\end{aligned}
+$$ {#eq-nls-step}
+:::

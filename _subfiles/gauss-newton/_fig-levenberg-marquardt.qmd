@@ -1,0 +1,53 @@
+::: {#fig-levenberg-marquardt}
+
+```{r}
+#| label: puromycin-damped-curves
+#| code-fold: true
+#| fig-alt: >-
+#|   Reaction rate against substrate concentration for the 12 runs, with four
+#|   curves. The curve at the poor starting values lies far below the points,
+#|   reaching only about 80 at the highest concentration. The curves after
+#|   one step with damping 100, 30 and 10 lie progressively higher and closer
+#|   to the points, but still below them.
+#| fig-height: 4
+damped_curves <- damped_steps |>
+  dplyr::filter(half_conc > 0) |>
+  dplyr::mutate(curve = paste("Damping", damping)) |>
+  dplyr::add_row(
+    curve = "Start",
+    top_rate = poor_start[1],
+    half_conc = poor_start[2]
+  ) |>
+  dplyr::mutate(curve = factor(curve, levels = curve)) |>
+  tidyr::expand_grid(conc = conc_grid) |>
+  dplyr::mutate(rate = top_rate * conc / (half_conc + conc))
+
+treated |>
+  labelled::set_variable_labels(
+    conc = "Substrate concentration (parts per million)",
+    rate = "Reaction rate (counts/min/min)"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = conc,
+    y = rate
+  ) +
+  ggplot2::geom_point() +
+  ggplot2::geom_line(
+    data = damped_curves,
+    ggplot2::aes(
+      color = curve,
+      linetype = curve
+    )
+  ) +
+  ggplot2::labs(
+    color = NULL,
+    linetype = NULL
+  )
+```
+
+The enzyme model's curve at the poor starting value and after one [Levenberg-Marquardt step](#def-levenberg-marquardt) with each damping constant of 10 or more.
+Each of those steps moves the curve toward the [observations](#def-observation),
+and less damping moves it farther.
+
+:::

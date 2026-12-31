@@ -1,0 +1,48 @@
+::: {#fig-gauss-newton-puromycin}
+
+```{r}
+#| label: puromycin-curves
+#| code-fold: true
+#| fig-alt: >-
+#|   Reaction rate against substrate concentration for 12 runs. The rates climb
+#|   steeply up to a concentration of about 0.2 and then level off near 200.
+#|   The curve at the starting values runs just below most of the points at high
+#|   concentrations, and the curve after four Gauss-Newton steps runs through
+#|   the middle of them.
+#| fig-height: 4
+conc_grid <- seq(0, 1.1, by = 0.01)
+puromycin_curves <- puromycin_steps |>
+  dplyr::filter(step %in% c(0, 4)) |>
+  dplyr::mutate(
+    curve = dplyr::if_else(step == 0, "Start", "After four steps")
+  ) |>
+  tidyr::expand_grid(conc = conc_grid) |>
+  dplyr::mutate(rate = top_rate * conc / (half_conc + conc))
+
+treated |>
+  labelled::set_variable_labels(
+    conc = "Substrate concentration (parts per million)",
+    rate = "Reaction rate (counts/min/min)"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = conc,
+    y = rate
+  ) +
+  ggplot2::geom_point() +
+  ggplot2::geom_line(
+    data = puromycin_curves,
+    ggplot2::aes(
+      color = curve,
+      linetype = curve
+    )
+  ) +
+  ggplot2::labs(
+    color = NULL,
+    linetype = NULL
+  )
+```
+
+The Michaelis-Menten curve for the treated enzyme at the starting values and after four [Gauss-Newton steps](#def-gauss-newton).
+
+:::
