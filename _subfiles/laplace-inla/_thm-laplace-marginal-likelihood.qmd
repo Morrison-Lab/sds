@@ -19,7 +19,7 @@ $$ {#eq-laplace-marginal-likelihood}
 
 ::: proof
 
-[Bayes' theorem](#def-posterior) splits $h$ into two terms:
+[Bayes' theorem](@pds:thm-bayes) splits $h$ into two terms:
 
 $$h(\param) = \logf{\p(\param \given \vy)} + \logf{\p(\vy)}$$ {#eq-laplace-h-split}
 

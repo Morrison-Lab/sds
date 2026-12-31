@@ -28,9 +28,12 @@ for (iteration in 1:50) {
     )
 }
 
-# the approximate log marginal likelihood of each pump
+# the approximate log marginal likelihood of each pump,
+# with every term taken at the final value of log_rate
 laplace_fits <- laplace_fits |>
   dplyr::mutate(
+    expected = hours * exp(log_rate),
+    laplace_variance = 1 / (expected + 1 / sd^2),
     log_likelihood = stats::dpois(failures, expected, log = TRUE),
     log_latent = stats::dnorm(log_rate, mean, sd, log = TRUE),
     log_marginal = log_likelihood + log_latent +
