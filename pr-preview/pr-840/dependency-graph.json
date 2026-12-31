@@ -118,12 +118,12 @@
      "title": "The Bootstrap"
     },
     {
-     "page": "permutation-tests",
-     "title": "Permutation Tests"
-    },
-    {
      "page": "multiple-testing",
      "title": "Multiple Testing"
+    },
+    {
+     "page": "permutation-tests",
+     "title": "Permutation Tests"
     },
     {
      "page": "multiple-testing-lab",
