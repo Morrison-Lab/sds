@@ -20,8 +20,6 @@ For the [logit function](@pds:def-log-odds), it is $0$.
 ```{r}
 #| label: glm-newton-beetle
 #| code-fold: show
-centered_dose <- beetle_rows$x
-
 # probit link, from the estimate after one step
 probit_start <- glm_path[2, ] # nolint: base_subset_linter.
 u <- drop(beetle_x %*% probit_start)
@@ -79,8 +77,10 @@ ratio_slope = -ratio * u - ratio**2 * (1 - 2 * fitted_mean)
 observed_weight = expected_weight - residual * ratio_slope
 expected_info = (X.T * expected_weight) @ X
 observed_info = (X.T * observed_weight) @ X
-probit_fisher = probit_start + np.linalg.solve(expected_info, probit_score)
-probit_newton = probit_start + np.linalg.solve(observed_info, probit_score)
+fisher_change = np.linalg.solve(expected_info, probit_score)
+newton_change = np.linalg.solve(observed_info, probit_score)
+probit_fisher = probit_start + fisher_change
+probit_newton = probit_start + newton_change
 
 # logit link: the first step from zero has mean 1/2 and weight 1/4
 logit_info = X.T @ X / 4
