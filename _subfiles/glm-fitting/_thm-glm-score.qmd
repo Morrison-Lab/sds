@@ -22,7 +22,7 @@ $$
 \scoref{\vcoef} = \sumin \frac{d_\iobs}{v_\iobs} \devof{\outvar_\iobs}{\mean_\iobs} \, \vpredvar_\iobs.
 $$ {#eq-glm-score}
 
-Source: @dobson4e [Section 4.3].
+Source: @dobson4e [Chapter 4].
 :::
 
 ::: proof

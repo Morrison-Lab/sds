@@ -9,5 +9,5 @@ $$
 \linkf{\mean} = \inv{\normcdf}\paren{\mean}.
 $$ {#eq-probit-link}
 
-Source: @dobson4e [Section 7.3].
+Source: @dobson4e [Chapter 7].
 :::

@@ -14,7 +14,7 @@ $$
 \einff{\vcoef} = \sumin w_\iobs \, \oprod{\vpredvar_\iobs}{\vpredvar_\iobs} = \qform{W}{X}.
 $$ {#eq-glm-information}
 
-Source: @dobson4e [Section 4.3].
+Source: @dobson4e [Chapter 4].
 :::
 
 ::: proof

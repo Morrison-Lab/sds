@@ -17,6 +17,6 @@ $$ {#eq-glm-irls}
 
 It repeats these steps until the estimate stops changing.
 
-Source: @dobson4e [Section 4.3];
+Source: @dobson4e [Chapter 4];
 @zhou2025newton.
 :::
