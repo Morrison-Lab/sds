@@ -11,6 +11,6 @@ $$
 \eparam \eqdef \functionalf{\Est{\popdist}}.
 $$ {#eq-def-plug-in-estimate}
 
-Source: @wasserman2004all [Definition 7.7, p. 99]. <!-- check-term-links: allow: "Definition": ordinary word -->
+Source: @wasserman2004all [Definition 7.7, p. 99].
 <!-- no-figure: the examples of the plug-in estimate are single numbers -->
 :::

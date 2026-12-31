@@ -57,7 +57,7 @@ chd_likelihood |>
   )
 ```
 
-The [likelihood](#def-lik) of the [probability](@pds:def-probability) of heart disease among men with a body mass index above 30, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> <!-- check-term-links: allow: "index": part of the name body mass index -->
+The [likelihood](#def-lik) of the [probability](@pds:def-probability) of heart disease among men with a body mass index above 30, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
 divided by its largest value.
 The dashed line marks the [maximum likelihood estimate](#def-mle). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
 

@@ -3,6 +3,6 @@
 
 An [estimation strategy](#def-estimation-strategy) defines each [estimator](#def-estimator) that it produces,
 before anyone finds a formula for that estimator. <!-- check-term-links: allow: "formula for": the ordinary phrase -->
-So on this page each strategy has a definition, <!-- check-term-links: allow: "definition": ordinary word -->
+So on this page each strategy has a definition,
 and each [formula](@mcs:def-closed-form-expression) that follows from a strategy is a theorem or a corollary, with a proof. <!-- check-term-links: allow: "corollary": names a kind of result -->
 :::
