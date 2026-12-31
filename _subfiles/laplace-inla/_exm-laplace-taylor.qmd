@@ -1,0 +1,14 @@
+::: {#exm-laplace-taylor}
+#### The quadratic approximation for three successes in five trials
+
+In @exm-laplace-proportion with 3 successes in 5 trials,
+@fig-laplace-taylor draws the [log](@mds:def-natural-log) [posterior density](#def-posterior) of the [proportion](@mds:def-proportion)
+and its second-degree [Taylor polynomial](@mds:def-taylor-polynomial) at the [MAP estimate](#def-map) $0.6$.
+At $0.6$ the two curves agree in height, in [first derivative](@mds:def-derivative) and in [second derivative](@mds:def-second-derivative).
+Away from it they separate:
+the log posterior density goes to $-\infty$ at $0$ and $1$,
+and the [parabola](@mds:def-parabola) does not.
+
+{{< include /sds/_subfiles/laplace-inla/_fig-laplace-taylor.qmd >}}
+
+:::

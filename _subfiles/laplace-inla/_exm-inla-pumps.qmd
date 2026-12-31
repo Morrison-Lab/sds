@@ -1,0 +1,24 @@
+::: {#exm-inla-pumps}
+#### INLA with Gaussian densities for the ten pumps
+
+For the model of @exm-pump-model, given $(\mean, \sdpar)$ the ten [log](@mds:def-natural-log) [rates](@pds:def-event-rate) are [independent](@pds:def-indpt) in the [posterior](#def-posterior),
+so each one gets its own [Laplace approximation](#def-laplace-approximation), with the [variance](@pds:def-variance) in @eq-pump-laplace-variance,
+and the approximate [marginal likelihood](#def-marginal-likelihood) is a product of ten factors, each from @thm-laplace-marginal-likelihood.
+The code finds each [mode](@pds:def-mode) with [Newton's method](#def-newton-raphson) for each of 2,050 values of the [hyperparameters](#def-hyperparameter) $(\mean, \sdpar)$:
+
+{{< include /sds/_subfiles/laplace-inla/_lst-inla-pumps.qmd >}}
+
+This model is small enough to check:
+given $(\mean, \sdpar)$, the [exact posterior](#def-posterior) of each log rate needs only one one-dimensional [integral](@mds:def-integral),
+which the code for @fig-inla-pumps computes numerically.
+The [INLA](#def-inla) [density](@pds:def-pdf) and the [exact density](#def-posterior) nearly coincide for pump 10,
+which failed 22 times.
+Pump 7 failed once.
+Its exact density is skewed left,
+and its INLA density has [mean](@pds:def-expectation) $-0.50$ instead of $-0.71$.
+Given $(\mean, \sdpar)$, that skew comes from the [Poisson](@pds:def-poisson) [likelihood](#def-lik) of a single failure,
+and the [Gaussian densities](@pds:def-normal) in this example cannot follow it.
+
+{{< include /sds/_subfiles/laplace-inla/_fig-inla-pumps.qmd >}}
+
+:::

@@ -1,0 +1,44 @@
+<!-- check-literal-math-letters: ignore-file: r counts the successes, as in the Beta-Bernoulli example -->
+
+::: {#exm-laplace-proportion}
+#### The Laplace approximation for a proportion
+
+Let $r$ be the number of successes in $n$ trials, with $r \in \{1, \ldots, n - 1\}$,
+and give the [proportion](@mds:def-proportion) $\prob$ a [uniform prior](#def-flat-prior).
+By [the Beta-Bernoulli example](#exm-beta-bernoulli), the [log](@mds:def-natural-log) of the [posterior density](#def-posterior) is $r \logf{\prob} + (n - r) \logf{1 - \prob}$ plus a constant,
+and its [MAP estimate is the sample proportion](#exm-map-beta-bernoulli), $\eprob_{\text{MAP}} = r / n$.
+The [second derivative](@mds:def-second-derivative) of the log posterior density there is
+
+$$
+\ba
+&\evalAt{\dderivf{}{\prob} \logf{\p(\prob \given \vy)}}{\prob = r/n}\\
+&\quad= -\frac{r}{\sqf{r/n}} - \frac{n - r}{\sqf{1 - r/n}}
+&& \text{(derive)}
+\\
+&\quad= -\frac{n (r/n)}{\sqf{r/n}} - \frac{n (1 - r/n)}{\sqf{1 - r/n}}
+&& \text{(rewrite)}
+\\
+&\quad= -\frac{n}{r/n} - \frac{n}{1 - r/n}
+&& \text{(divide)}
+\\
+&\quad= -\frac{n (1 - r/n) + n (r/n)}{(r/n)(1 - r/n)}
+&& \text{(combine)}
+\\
+&\quad= -\frac{n}{(r/n)(1 - r/n)}
+&& \text{(add)}
+\ea
+$$ {#eq-laplace-proportion-curvature}
+
+so the [Laplace approximation](#def-laplace-approximation) has [mean](@pds:def-expectation) $r/n$ and [variance](@pds:def-variance) $\frac{(r/n)(1 - r/n)}{n}$.
+@fig-laplace-proportion compares it with the [exact posterior](#def-posterior) for two [samples](#def-sample):
+
+- With $r = 55$ and $n = 91$, the two [densities](@pds:def-pdf) nearly coincide:
+  the approximation has [standard deviation](@pds:def-sd) $0.0513$,
+  and the exact posterior has $0.0505$.
+- With $r = 3$ and $n = 5$, they do not:
+  the exact posterior is skewed,
+  and the approximation puts [probability](@pds:def-probability) $0.03$ on proportions greater than $1$.
+
+{{< include /sds/_subfiles/laplace-inla/_fig-laplace-proportion.qmd >}}
+
+:::

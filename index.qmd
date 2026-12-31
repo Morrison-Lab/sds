@@ -85,6 +85,9 @@ Bayesian:
 - [Markov chain Monte Carlo](mcmc.qmd):
   Monte Carlo integration, the Metropolis--Hastings and Gibbs samplers,
   convergence diagnostics, and the deviance information criterion;
+- [Laplace approximation and INLA](laplace-inla.qmd):
+  [Laplace approximations](#def-laplace-approximation) of [posterior distributions](#def-posterior),
+  and [integrated nested Laplace approximation](#def-inla);
 - [Fitting models by Bayesian inference with JAGS](bayesian-examples.qmd):
   a proportion, logistic regression, survival, random effects,
   and Bayesian model averaging.

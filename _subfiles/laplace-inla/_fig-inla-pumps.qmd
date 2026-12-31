@@ -1,0 +1,97 @@
+::: {#fig-inla-pumps}
+
+```{r}
+#| label: inla-pumps-densities
+#| code-fold: true
+#| fig-alt: >-
+#|   Two panels of posterior density curves for a pump's log failure rate.
+#|   For pump 10, with 22 failures, the exact curve and the INLA curve
+#|   nearly coincide. For pump 7, with 1 failure, the exact curve is skewed
+#|   to the left, and the INLA curve is nearly symmetric and sits to the
+#|   right of the exact curve.
+#| fig-height: 4
+grid_step <- 0.1
+latent_grid <- seq(-9, 5, by = grid_step)
+grid_keys <- c("mean", "sd")
+visible_rates <- c(-5, 3)
+curve_names <- c("Exact", "INLA")
+curve_colors <- c("#0072B2", "#D55E00")
+
+conditional_densities <- laplace_fits |>
+  dplyr::select("pump", "failures", "hours", "mean", "sd", "log_rate",
+                "laplace_variance") |>
+  tidyr::expand_grid(latent = latent_grid) |>
+  dplyr::mutate(
+    likelihood = stats::dpois(failures, hours * exp(latent)),
+    joint = likelihood * stats::dnorm(latent, mean, sd),
+    laplace = stats::dnorm(latent, log_rate, sqrt(laplace_variance))
+  ) |>
+  dplyr::mutate(
+    marginal = sum(joint) * grid_step,
+    .by = c("pump", "mean", "sd")
+  )
+
+# the exact weights: each marginal likelihood integrated numerically
+exact_weights <- conditional_densities |>
+  dplyr::distinct(pump, mean, sd, marginal) |>
+  dplyr::summarise(
+    likelihood = prod(marginal),
+    .by = c("mean", "sd")
+  ) |>
+  dplyr::mutate(
+    prior = stats::dnorm(mean, 0, 2) * stats::dexp(sd, 1),
+    unscaled = likelihood * prior,
+    exact_weight = unscaled / sum(unscaled)
+  ) |>
+  dplyr::select("mean", "sd", "exact_weight")
+
+pump_densities <- conditional_densities |>
+  dplyr::filter(pump %in% c(7, 10)) |>
+  dplyr::left_join(
+    grid_weights,
+    by = grid_keys,
+    relationship = "many-to-one"
+  ) |>
+  dplyr::left_join(
+    exact_weights,
+    by = grid_keys,
+    relationship = "many-to-one"
+  ) |>
+  dplyr::summarise(
+    Exact = sum(exact_weight * joint / marginal),
+    INLA = sum(weight * laplace),
+    .by = c("pump", "failures", "latent")
+  ) |>
+  tidyr::pivot_longer(
+    cols = tidyselect::all_of(curve_names),
+    names_to = "posterior",
+    values_to = "density"
+  ) |>
+  dplyr::mutate(
+    panel = paste0("Pump ", pump, " (failures: ", failures, ")"),
+    panel = stats::reorder(panel, pump)
+  ) |>
+  labelled::set_variable_labels(
+    latent = "Log failure rate",
+    density = "Posterior density",
+    posterior = "Posterior"
+  )
+
+pump_densities |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = latent,
+    y = density,
+    color = posterior,
+    linetype = posterior
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::scale_color_manual(values = curve_colors) +
+  ggplot2::facet_wrap(ggplot2::vars(panel)) +
+  ggplot2::coord_cartesian(xlim = visible_rates) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [INLA](#def-inla) and [exact posterior densities](#def-posterior) of the [log](@mds:def-natural-log) failure [rates](@pds:def-event-rate) of two pumps
+
+:::

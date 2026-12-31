@@ -58,15 +58,18 @@ The following resources cover Bayesian inference in more depth.
   a first course with R code
 - @aragon2018population, on population health thinking with Bayesian networks
 - @statrethink2e,
-  which [ECL 234](https://catalog.ucdavis.edu/search/?q=ECL+234) uses;
-  its author was formerly a UC Davis professor,
+  which [ECL 234](https://catalog.ucdavis.edu/search/?q=ECL+234) uses.
+  Its author was formerly a UC Davis professor,
   and has published
   [video lectures](https://www.youtube.com/@rmcelreath/playlists),
   most recently the [2026 course](https://www.youtube.com/playlist?list=PLDcUM9US4XdNOlqSyhe38US8mFgmqzI14),
-  and [course materials](https://github.com/rmcelreath/stat_rethinking_2024);
-  the Data Science Learning Community's
+  and [course materials](https://github.com/rmcelreath/stat_rethinking_2024).
+  The [Data Science Learning Community](https://dslc.io)'s
   [book club](https://www.youtube.com/playlist?list=PL3x6DOfs2NGhiIU3mxd_gUyqzmbLesmjh)
-  recorded its discussion of the first twelve chapters
+  recorded its discussion of the first twelve chapters.
+  Solomon Kurz refits its models with the brms and ggplot2 packages in free online books,
+  one for the [first edition](https://github.com/ASKurz/Statistical_Rethinking_with_brms_ggplot2_and_the_tidyverse)
+  and one for the [second](https://solomon.quarto.pub/sr2/)
 - @korner.bayes.ecology
 - @CowlesMaryKathryn2013ABSW
 - @kery-bayes-pop

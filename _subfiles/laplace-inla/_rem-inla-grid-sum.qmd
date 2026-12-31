@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: k indexes the grid values -->
+
+:::{#rem-inla-grid-sum}
+#### The sum over the grid approximates an integral
+
+The [exact posterior density](#def-posterior) of $\latent_\iobs$ is the [integral](@mds:def-integral)
+$\int \p(\latent_\iobs \given \vy, \vparam)\, \p(\vparam \given \vy)\, d\vparam$,
+by the [law of total probability for densities](@pds:cor-total-prob-density).
+@def-inla puts an approximation in place of each of the two densities inside that integral,
+$w_k$ standing for $\p(\vparam_k \given \vy)$ times the width of a grid cell,
+and puts the [sum](@mds:def-summation) over the grid in place of the integral.
+The [Laplace approximations](#def-laplace-approximation) are thus [nested](https://en.wiktionary.org/wiki/nested) inside a numerical integral.
+
+:::

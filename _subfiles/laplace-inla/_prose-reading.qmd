@@ -1,0 +1,9 @@
+- @rue2009inla, the paper that introduced [INLA](#def-inla),
+  compares it with [Markov chain Monte Carlo](#def-mcmc).
+- @gomezrubio2020inla, a book on fitting Bayesian models with R-INLA,
+  is [free online](https://becarioprecario.bitbucket.io/inla-gitbook/index.html).
+- @moraga2019geospatial, a book on spatial [data](#def-data-set) in public health,
+  introduces INLA in Chapter 3 and is [free online](https://www.paulamoraga.com/book-geospatial/index.html).
+- The R-INLA project [explains what INLA is](https://www.r-inla.org/whatisinla/) and how to install the software.
+
+Zhengyu Lu suggested the last three.

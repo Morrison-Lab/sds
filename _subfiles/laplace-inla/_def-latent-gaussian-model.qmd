@@ -1,0 +1,27 @@
+<!-- check-literal-math-letters: ignore-file: m counts the unobserved variables -->
+
+:::{#def-latent-gaussian-model}
+#### Latent Gaussian model
+
+A **latent Gaussian model** is a [hierarchical model](#def-hierarchical-model)
+for $\nobs$ [observations](#def-observation) $\vy = (\outvar_1, \ldots, \outvar_\nobs)$
+with [hyperparameters](#def-hyperparameter) $\vparam$
+and unobserved variables $\vz = (\latent_1, \ldots, \latent_m)$, $m \geq \nobs$,
+that have the [multivariate Gaussian distribution](@pds:def-mvn) $\ndist{\vecf{\mean}(\vparam),\, \covmat(\vparam)}$ given $\vparam$ [@rue2009inla]:
+
+$$
+\ba
+&\p(\vy, \vz, \vparam)\\
+&\quad\eqdef \p(\vparam)\, \p(\vz \given \vparam) \prodin \p(\outvar_\iobs \given \latent_\iobs, \vparam)
+\ea
+$$ {#eq-latent-gaussian-model}
+
+Each observation has its own unobserved variable,
+but that variable can be a [sum](@mds:def-summation) of others.
+In a model with several effects,
+$\latent_\iobs$ is the sum of the effects on observation $\iobs$,
+and the effects themselves are among $\latent_{\nobs + 1}, \ldots, \latent_m$.
+
+<!-- wiktionary-link: allow: Wikipedia sends the phrase to a section of its article on the Laplace approximation -->
+
+:::

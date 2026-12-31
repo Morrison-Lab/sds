@@ -1,0 +1,59 @@
+::: {#fig-laplace-proportion}
+
+```{r}
+#| label: laplace-proportion
+#| code-fold: true
+#| fig-alt: >-
+#|   Two panels of density curves for a proportion. With 91 trials, the exact
+#|   posterior and its Laplace approximation are narrow and nearly the same.
+#|   With 5 trials, both are wide, and the Laplace approximation is
+#|   symmetric and extends past 1, while the exact posterior is skewed left
+#|   and stops at 1.
+#| fig-height: 4
+samples <- tibble::tribble(
+  ~sample, ~successes, ~trials,
+  "3 successes in 5 trials", 3, 5,
+  "55 successes in 91 trials", 55, 91
+)
+proportion_grid <- seq(0, 1.3, length.out = 521)
+curve_names <- c("Exact", "Laplace")
+curve_colors <- c("#0072B2", "#D55E00")
+
+laplace_densities <- samples |>
+  tidyr::expand_grid(proportion = proportion_grid) |>
+  dplyr::mutate(
+    map_estimate = successes / trials,
+    laplace_sd = sqrt(map_estimate * (1 - map_estimate) / trials),
+    Exact = stats::dbeta(
+      proportion, 1 + successes, 1 + trials - successes
+    ),
+    Laplace = stats::dnorm(proportion, map_estimate, laplace_sd)
+  ) |>
+  tidyr::pivot_longer(
+    cols = tidyselect::all_of(curve_names),
+    names_to = "posterior",
+    values_to = "density"
+  ) |>
+  labelled::set_variable_labels(
+    proportion = "Proportion",
+    density = "Posterior density",
+    posterior = "Posterior"
+  )
+
+laplace_densities |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = proportion,
+    y = density,
+    color = posterior,
+    linetype = posterior
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::scale_color_manual(values = curve_colors) +
+  ggplot2::facet_wrap(ggplot2::vars(sample), scales = "free_y") +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [exact posterior density](#def-posterior) of a [proportion](@mds:def-proportion) and its [Laplace approximation](#def-laplace-approximation), for a small [sample](#def-sample) and a larger one
+
+:::

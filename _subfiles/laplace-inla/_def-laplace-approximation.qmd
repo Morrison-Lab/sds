@@ -1,0 +1,14 @@
+:::{#def-laplace-approximation}
+#### Laplace approximation, quadratic approximation
+
+Let a parameter $\param \in \reals$ have the [posterior density](#def-posterior) $\p(\param \given \vy)$,
+and let the [second derivative](@mds:def-second-derivative) $\dderivf{}{\param} \logf{\p(\param \given \vy)}$ of its [log](@mds:def-natural-log) be negative at the [MAP estimate](#def-map) $\eparam_{\text{MAP}}$.
+The **Laplace approximation**, or **quadratic approximation**, of the [posterior distribution](#def-posterior)
+is the [Gaussian distribution](@pds:def-normal) $\ndist{\eparam_{\text{MAP}},\, \varpar_{\text{LA}}}$ [@wikipedia_laplace_approximation].
+Its [variance](@pds:def-variance) $\varpar_{\text{LA}}$ is
+
+$$\varpar_{\text{LA}} \eqdef \inv{-\evalAt{\dderivf{}{\param} \logf{\p(\param \given \vy)}}{\param = \eparam_{\text{MAP}}}}$$ {#eq-laplace-approximation}
+
+<!-- wiktionary-link: allow: Wikipedia sends 'quadratic approximation' to Taylor's theorem, a more general idea -->
+
+:::

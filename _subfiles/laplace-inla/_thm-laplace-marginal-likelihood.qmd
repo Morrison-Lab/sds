@@ -1,0 +1,53 @@
+<!-- check-literal-math-letters: ignore-file: h is a generic function -->
+
+:::{#thm-laplace-marginal-likelihood}
+#### A quadratic approximation of the log posterior density gives an approximate marginal likelihood
+
+Let $h(\param) \eqdef \logf{\p(\vy \given \param)\, \p(\param)}$,
+and let $\tilde{h}$ be its second-degree [Taylor polynomial](@mds:def-taylor-polynomial) at the [MAP estimate](#def-map) $\eparam_{\text{MAP}}$,
+under the conditions of @thm-laplace-taylor.
+Replacing $h$ with $\tilde{h}$ in the [marginal likelihood](#def-marginal-likelihood) $\p(\vy) = \int_{\reals} \expf{h(\param)}\, d\param$ gives the approximate marginal likelihood
+
+$$
+\ba
+&\int_{\reals} \expf{\tilde{h}(\param)}\, d\param\\
+&\quad= \p(\vy \given \eparam_{\text{MAP}})\, \p(\eparam_{\text{MAP}}) \sqrt{2 \pi \varpar_{\text{LA}}}
+\ea
+$$ {#eq-laplace-marginal-likelihood}
+
+:::
+
+::: proof
+
+[Bayes' theorem](@pds:thm-bayes) splits $h$ into two terms:
+
+$$h(\param) = \logf{\p(\param \given \vy)} + \logf{\p(\vy)}$$ {#eq-laplace-h-split}
+
+The last term does not depend on $\param$,
+so $h$ has the same [derivatives](@mds:def-derivative) as the [log](@mds:def-natural-log) of the [posterior density](#def-posterior).
+@thm-laplace-taylor then gives
+
+$$\tilde{h}(\param) = h(\eparam_{\text{MAP}}) - \frac{\sqf{\param - \eparam_{\text{MAP}}}}{2 \varpar_{\text{LA}}}$$ {#eq-laplace-taylor-joint}
+
+A [Gaussian density](@pds:def-normal) has [integral](@mds:def-integral) $1$,
+so
+
+$$\int_{\reals} \expf{-\frac{\sqf{\param - \eparam_{\text{MAP}}}}{2 \varpar_{\text{LA}}}}\, d\param = \sqrt{2 \pi \varpar_{\text{LA}}}$$ {#eq-laplace-gaussian-integral}
+
+Take the constant $h(\eparam_{\text{MAP}})$ out of the integral,
+and then use @eq-laplace-gaussian-integral:
+
+$$
+\ba
+&\int_{\reals} \expf{\tilde{h}(\param)}\, d\param\\
+&\quad= \expf{h(\eparam_{\text{MAP}})}\\
+&\qquad \cdot \int_{\reals} \expf{-\frac{\sqf{\param - \eparam_{\text{MAP}}}}{2 \varpar_{\text{LA}}}}\, d\param\\
+&\quad= \expf{h(\eparam_{\text{MAP}})} \sqrt{2 \pi \varpar_{\text{LA}}}
+\ea
+$$ {#eq-laplace-marginal-likelihood-steps}
+
+Since $h$ is the log of a product,
+the factor $\expf{h(\eparam_{\text{MAP}})}$ is $\p(\vy \given \eparam_{\text{MAP}})\, \p(\eparam_{\text{MAP}})$,
+which gives @eq-laplace-marginal-likelihood.
+
+:::

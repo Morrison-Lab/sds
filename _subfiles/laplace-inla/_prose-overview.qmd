@@ -1,0 +1,3 @@
+A [Markov chain Monte Carlo](#def-mcmc) sampler avoids the [normalizing constant](#sec-foundations) of a [posterior distribution](#def-posterior) by drawing from it.
+The methods on this page draw nothing:
+they replace a posterior distribution, or part of one, with a [Gaussian distribution](@pds:def-normal) whose normalizing constant is known.

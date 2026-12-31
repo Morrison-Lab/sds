@@ -1,0 +1,32 @@
+::: {#fig-pump-failures}
+
+```{r}
+#| label: pump-failure-rates
+#| code-fold: true
+#| fig-alt: >-
+#|   Dot plot of failures per thousand hours for ten pumps, on a log scale.
+#|   Pumps 1 to 4 are between 0.05 and 0.12,
+#|   pumps 5 to 8 are between 0.5 and 1,
+#|   and pumps 9 and 10 are near 2.
+#| fig-height: 4
+pumps |>
+  dplyr::mutate(
+    pump = factor(pump),
+    observed_rate = failures / hours
+  ) |>
+  labelled::set_variable_labels(
+    pump = "Pump",
+    observed_rate = "Failures per thousand hours (log scale)"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = observed_rate,
+    y = pump
+  ) +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::scale_x_log10()
+```
+
+Failures per thousand hours of each pump
+
+:::
