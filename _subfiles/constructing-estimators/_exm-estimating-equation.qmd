@@ -6,7 +6,7 @@ Its [estimating equation](#def-estimating-equation) has one [solution](@mds:def-
 
 $$
 \ba
-\sumin (\outvar_\iobs - \eprob) &= 0\\
+\sumin \paren{\outvar_\iobs - \eprob} &= 0\\
 \sumin \outvar_\iobs - \nobs \eprob &= 0
 && \text{(split the sum)}\\
 \sumin \outvar_\iobs &= \nobs \eprob
@@ -59,7 +59,8 @@ estimating_sums |>
 ```
 
 The [sum](@mds:def-summation) that the [estimating equation](#def-estimating-equation) sets to zero, at each value of the [probability](@pds:def-probability) of heart disease.
-The dashed line marks the [solution](@mds:def-equation-solution), which is the [sample proportion](#def-sample-proportion).
+The dashed line marks the [solution](@mds:def-equation-solution),
+which is the [sample proportion](#def-sample-proportion).
 
 :::
 :::

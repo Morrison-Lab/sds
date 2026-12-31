@@ -20,6 +20,7 @@ Choose one of the $\nobs$ [observations](#def-observation) [at random](@pds:def-
 By @def-empirical-distribution, its value has the [empirical distribution](#def-empirical-distribution).
 So the [plug-in estimate](#def-plug-in-estimate) is the [expectation of](@pds:def-expectation) $\genfn$ at the value of the chosen observation.
 [The expectation of a randomly chosen unit's value is the average over the units](@pds:prp-population-mean-expectation).
-Here the units are the $\nobs$ observations, and the value of unit $\iobs$ is $\genfnf{\rvar_\iobs}$,
+Here the units are the $\nobs$ observations,
+and the value of unit $\iobs$ is $\genfnf{\rvar_\iobs}$,
 so that average is $\avgin \genfnf{\rvar_\iobs}$.
 :::

@@ -25,7 +25,7 @@ $$
 \functionalf{\Est{\popdist}}
 &= \E{\genfnf{\rvar_U}}
 && \text{(definition of the plug-in estimate)}\\
-&= \sumin \genfnf{\rvar_\iobs} \cd \Pr(U = \iobs)
+&= \sumin \genfnf{\rvar_\iobs} \cd \Prf{U = \iobs}
 && \text{(expectation of a function of a discrete random variable)}\\
 &= \sumin \genfnf{\rvar_\iobs} \cd \frac{1}{\nobs}
 && \text{(each index is equally likely)}\\

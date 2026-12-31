@@ -10,6 +10,7 @@ It needs two conditions:
 A larger [sample](#def-sample) helps with the second condition.
 For an [average](#def-sample-mean) of [independent and identically distributed](@pds:def-iid) draws with a finite [variance](@pds:def-variance),
 [the estimate converges in probability to the estimand](@pds:thm-wlln).
-A plug-in estimate can still be [biased](#def-biased), as the estimate in @cor-plug-in-variance is.
+A plug-in estimate can still be [biased](#def-biased),
+as the estimate in @cor-plug-in-variance is.
 <!-- one-point-remark-ok: the whole remark says when a plug-in estimate can be trusted -->
 :::

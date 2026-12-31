@@ -2,9 +2,11 @@
 #### Two candidates for a center
 
 For the [observed values](@pds:def-realization) $4, 1, 7, 3$,
-the [sample mean](#def-sample-mean) is $3.75$ and the [sample median](#def-sample-median) is $3.5$.
+the [sample mean](#def-sample-mean) is $3.75$,
+and the [sample median](#def-sample-median) is $3.5$.
 Their [average](#def-sample-mean) [squared errors](@pds:def-squared-error-loss) are $18.75 / 4 = 4.6875$ and $19 / 4 = 4.75$.
-The mean has the smaller one, as @thm-squared-error-mean says that it must.
+The mean has the smaller one,
+as @thm-squared-error-mean says that it must.
 
 <!-- no-figure: the example is a hand calculation with four numbers -->
 :::

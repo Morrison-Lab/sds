@@ -6,7 +6,7 @@ is a rule that takes a [set](@mcs:def-set) $\model$ of possible [population dist
 and returns an [estimator](#def-estimator) $\eparam$ of that estimand:
 
 $$
-S: (\model, \param) \mapsto \eparam(\cdot).
+S: \paren{\model, \param} \mapsto \eparam(\cdot).
 $$ {#eq-def-estimation-strategy}
 
 See @CaseBerg01 [Sec. 7.2, p. 312] for methods of finding estimators.

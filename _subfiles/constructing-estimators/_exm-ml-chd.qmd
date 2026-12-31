@@ -4,11 +4,13 @@
 In @exm-chd-bmi, the [likelihood](#def-lik) of $\prob$ is <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
 
 $$
-\Lik(\prob) = \prob^{`r high_bmi$chd_events`} (1 - \prob)^{`r high_bmi$men - high_bmi$chd_events`}.
+\Likf{\prob} = \prob^{`r high_bmi$chd_events`} \paren{1 - \prob}^{`r high_bmi$men - high_bmi$chd_events`}.
 $$ {#eq-exm-ml-chd}
 
-As @thm-bernoulli-mle shows, the likelihood is largest at the [sample mean](#def-sample-mean). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
-So the [maximum likelihood estimate](#def-mle) is $\eprob = \outbar$, which is $`r chd_fraction`$, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+As @thm-bernoulli-mle shows, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+the likelihood is largest at the [sample mean](#def-sample-mean).
+So the [maximum likelihood estimate](#def-mle) is $\eprob = \outbar$, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+which is $`r chd_fraction`$,
 where the curve in @fig-ml-chd peaks.
 
 ::: {#fig-ml-chd}

@@ -13,7 +13,7 @@ The chain rule needs the [derivative](@mds:def-derivative) of the term inside th
 
 $$
 \ba
-\deriv{\mean} (\rvar_\iobs - \mean)
+\deriv{\mean} \paren{\rvar_\iobs - \mean}
 &= \deriv{\mean} \rvar_\iobs - \deriv{\mean} \mean
 && \text{(derivative of a difference)}\\
 &= 0 - \deriv{\mean} \mean
@@ -32,11 +32,11 @@ $$
 \deriv{\mean} \avgin \sqf{\rvar_\iobs - \mean}
 &= \avgin \deriv{\mean} \sqf{\rvar_\iobs - \mean}
 && \text{(derivative of a sum)}\\
-&= \avgin 2 (\rvar_\iobs - \mean) \cd \deriv{\mean} (\rvar_\iobs - \mean)
+&= \avgin 2 \paren{\rvar_\iobs - \mean} \cd \deriv{\mean} \paren{\rvar_\iobs - \mean}
 && \text{(chain rule)}\\
-&= \avgin 2 (\rvar_\iobs - \mean) \cd (-1)
+&= \avgin 2 \paren{\rvar_\iobs - \mean} \cd \paren{-1}
 && \text{(the derivative above)}\\
-&= -2 \cd \avgin (\rvar_\iobs - \mean)
+&= -2 \cd \avgin \paren{\rvar_\iobs - \mean}
 && \text{(move the constant factor)}\\
 &= -2 \paren{\avgin \rvar_\iobs - \avgin \mean}
 && \text{(split the sum)}\\

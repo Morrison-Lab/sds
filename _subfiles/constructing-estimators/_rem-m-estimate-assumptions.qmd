@@ -6,7 +6,8 @@ and that the [average](#def-sample-mean) [loss](@pds:def-loss-function) is close
 It does not need a model for the whole [distribution](@pds:def-distribution).
 
 The loss decides what is [estimated](#def-estimate):
-[squared error](@pds:def-squared-error-loss) leads to the [sample mean](#def-sample-mean), and absolute error leads to the [sample median](#def-sample-median). <!-- check-term-links: allow: "absolute": part of the name of the loss -->
+[squared error](@pds:def-squared-error-loss) leads to the [sample mean](#def-sample-mean),
+and absolute error leads to the [sample median](#def-sample-median). <!-- check-term-links: allow: "absolute": part of the name of the loss -->
 So choose the loss from the question, before looking at the answer that it gives.
 <!-- one-point-remark-ok: both paragraphs say what the choice of a loss commits you to -->
 :::

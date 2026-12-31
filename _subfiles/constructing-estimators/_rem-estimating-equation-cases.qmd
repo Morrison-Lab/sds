@@ -3,7 +3,9 @@
 
 Three strategies on this page often lead to an [estimating equation](#def-estimating-equation):
 
-- **[Maximum likelihood](#def-mle)**: the [score equation](#def-score-equation), when the [observations](#def-observation) are [independent and identically distributed](@pds:def-iid), where $\estfn$ is the [derivative](@mds:def-derivative) of one observation's [log-likelihood](#def-loglik). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+- **[Maximum likelihood](#def-mle)**: the [score equation](#def-score-equation), <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+  when the [observations](#def-observation) are [independent and identically distributed](@pds:def-iid),
+  where $\estfn$ is the [derivative](@mds:def-derivative) of one observation's [log-likelihood](#def-loglik). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
 - **[The method of moments](#def-method-of-moments)**: with one parameter, $\estfnf{\param}{\rvar} = \rvar - \Ep_{\param}\sb{\Rvar}$.
 - **[Loss minimization](#def-m-estimate)**: with a [loss](@pds:def-loss-function) that has a derivative, $\estfnf{\param}{\rvar} = \deriv{\param} \lossf{\rvar, \param}$.
 
