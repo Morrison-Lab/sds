@@ -166,6 +166,7 @@
    ]
   }
  ],
+ "groupNoun": "module",
  "nodes": [
   {
    "id": "lads/linear-algebra-column-null-space#def-column-space",
