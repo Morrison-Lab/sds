@@ -1,0 +1,20 @@
+::: {#exm-cross-product-covariance}
+#### The sample covariance matrix of two terms with mean zero
+
+<!-- no-figure: the example divides one small matrix by a number -->
+
+Suppose that three [observations](#def-observation) have the [term vectors](#def-term-vector) $(-1, -1)$, $(0, -1)$, and $(1, 2)$.
+Each of the two terms has [mean](@lads:def-mean) zero.
+Their [cross-product matrix](#def-cross-product-matrix) is
+
+$$
+\sscp = \begin{bmatrix} 2 & 3 \\ 3 & 6 \end{bmatrix}.
+$$ {#eq-cross-product-covariance-example-sscp}
+
+@prp-cross-product-covariance divides it by $3 - 1 = 2$ to give the [sample covariance matrix](#def-sample-covariance-matrix):
+
+$$
+\ecovmat = \begin{bmatrix} 1 & 1.5 \\ 1.5 & 3 \end{bmatrix}.
+$$ {#eq-cross-product-covariance-example}
+
+:::

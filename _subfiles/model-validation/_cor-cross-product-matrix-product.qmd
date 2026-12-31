@@ -1,0 +1,20 @@
+::: {#cor-cross-product-matrix-product}
+#### The cross-product matrix is the transposed design matrix times the design matrix
+
+Let $\design$ be the [design matrix](#def-design-matrix)
+whose [rows](@lads:def-matrix-row) are the transposed [term vectors](#def-term-vector) $\tp{\termvec{\iobs}}$,
+one for each of the [observations](#def-observation) $\iobs \in \obsidx$.
+The [cross-product matrix](#def-cross-product-matrix) of these term vectors is
+
+$$
+\sscp = \stprod{\design}.
+$$ {#eq-cross-product-matrix-product}
+
+:::
+
+::: {.proof}
+@lads:thm-cross-product-sum-outer turns the product $\stprod{\design}$ into a [sum](@mds:def-summation) with one [outer product](@lads:def-outer-product) for each [observation](#def-observation).
+The term for observation $\iobs$ comes from the [row](@lads:def-matrix-row) $\tp{\termvec{\iobs}}$,
+so it is $\soprod{\termvec{\iobs}}$.
+The sum of these outer products is $\sscp$, by @eq-cross-product-matrix.
+:::

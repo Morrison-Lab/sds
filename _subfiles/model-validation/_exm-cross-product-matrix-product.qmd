@@ -1,0 +1,23 @@
+::: {#exm-cross-product-matrix-product}
+#### The cross-product matrix of three observations
+
+<!-- no-figure: the example multiplies two small matrices -->
+
+In @exm-design-matrix the terms are $1$ and $\predvar$,
+and the three [covariate](#def-covariate) values are $1$, $2$, and $3$.
+@cor-cross-product-matrix-product gives the [cross-product matrix](#def-cross-product-matrix) of its three [term vectors](#def-term-vector):
+
+$$
+\ba
+\sscp
+&= \begin{bmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \end{bmatrix}
+\begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix}
+\\
+&= \begin{bmatrix} 3 & 6 \\ 6 & 14 \end{bmatrix}.
+\ea
+$$ {#eq-cross-product-matrix-product-example}
+
+The entry $14 = 1^2 + 2^2 + 3^2$ is the [sum](@mds:def-summation) of the [squared](@mds:def-square) covariate values.
+The entry $6 = 1 + 2 + 3$ is the sum of the products of the two terms.
+
+:::

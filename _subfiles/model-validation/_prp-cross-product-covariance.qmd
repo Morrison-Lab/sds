@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: t is the letter that the term vector macro prints; the macros file has no macro for the mean of the term vectors -->
+::: {#prp-cross-product-covariance}
+#### For terms with mean zero, the sample covariance matrix is the cross-product matrix divided by the number of observations minus one
+
+Suppose that every term has [mean](@lads:def-mean) zero over a [training set](#def-training-set) indexed by $\obsidx$,
+which has at least two [observations](#def-observation).
+Then the [sample covariance matrix](#def-sample-covariance-matrix) $\ecovmat$ of the terms is a multiple of their [cross-product matrix](#def-cross-product-matrix) $\sscp$:
+
+$$
+\ecovmat = \frac{1}{\abs{\obsidx} - 1}\,\sscp.
+$$ {#eq-cross-product-covariance}
+
+Source: @sanchez2020matrix4sl [{Matrix Cross-Products}].
+
+:::
+
+::: {.proof}
+Every term has [mean](@lads:def-mean) zero,
+so $\smean{\vecf{t}}$ is $\vzero$.
+Then $\termvec{\iobs} - \smean{\vecf{t}}$ in @eq-sample-covariance-matrix is $\termvec{\iobs}$ for every [observation](#def-observation).
+The [sum](@mds:def-summation) there is the one in @eq-cross-product-matrix,
+which is $\sscp$.
+:::
