@@ -27,10 +27,10 @@ $$
 \ea
 $$ {#eq-proof-ipw-expectation}
 
-The definition requires this [sum](@mds:def-summation) to equal $\mean = \avgiN \outvar_\iobs$ for every list of values.
+The definition requires this [sum](@mds:def-summation) to equal $\mean = \avgiN \outvar_\iobs$ for every list of values. <!-- check-term-links: allow: "list": the ordinary word -->
 
 - **Only one choice of weights can work.**
-  Take the list in which unit $k$ has the value 1 and every other unit has the value 0.
+  Take the list in which unit $k$ has the value 1 and every other unit has the value 0. <!-- check-term-links: allow: "list": the ordinary word -->
   The sum is then $\combwt_k \cd \inclprob{k}$, and $\mean$ is $1 / N$.
   The unit $k$ is arbitrary,
   so every weight satisfies
@@ -41,7 +41,7 @@ The definition requires this [sum](@mds:def-summation) to equal $\mean = \avgiN 
 
 - **That choice works.**
   With these weights, $\combwt_\iobs \cd \inclprob{\iobs} = 1 / N$ for each unit,
-  so the sum is $\avgiN \outvar_\iobs$ for every list of values.
+  so the sum is $\avgiN \outvar_\iobs$ for every list of values. <!-- check-term-links: allow: "list": the ordinary word -->
 
 Substituting these weights into @eq-def-ipw-estimate gives @eq-thm-ipw-estimate.
 <!-- check-literal-math-letters: ignore-file: N is the size of the population, and k is the index of one unit -->
