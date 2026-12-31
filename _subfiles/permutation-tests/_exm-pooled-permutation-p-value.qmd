@@ -21,6 +21,7 @@ Its [Monte Carlo permutation p-value](#def-monte-carlo-p-value) uses those of th
 #|   At the left edge, where the gene's own p-value is 1 in 1001,
 #|   a column of points extends far below the line.
 n_relabeled <- length(shuffled_sorted)
+# left.open = TRUE counts only values below t_all: ties stay in ">="
 n_smaller <- findInterval(t_all, shuffled_sorted, left.open = TRUE)
 p_pooled <- 1 - n_smaller / n_relabeled
 p_pooled_drawn <- pmax(p_pooled, 1 / n_relabeled)

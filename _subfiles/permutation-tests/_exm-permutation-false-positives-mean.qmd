@@ -35,7 +35,7 @@ mean_counts <- rowMeans(data_set_counts)
 round(mean_counts, 2)
 ```
 
-The mean number of [false positives](#def-false-positive) is $`r round(mean_counts[["false_positives"]], 2)`$,
+The mean number of [false positives](#def-rejection-counts) is $`r round(mean_counts[["false_positives"]], 2)`$,
 and the part of the [estimate](#def-estimate) from the 80 true [null hypotheses](#def-null-hypothesis) has a mean of
 $`r round(mean_counts[["estimate_true_nulls"]], 2)`$.
 The 20 false null hypotheses raise the mean of $\est{V}(2)$ to

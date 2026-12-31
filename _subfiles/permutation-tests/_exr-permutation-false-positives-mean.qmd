@@ -3,7 +3,7 @@
 #### The mean of the permutation estimate
 
 Of $m$ [null hypotheses](#def-null-hypothesis), reject those whose [statistic](#def-statistic) is at least a threshold $c$.
-Let $V(c)$ be the number of [false positives](#def-false-positive).
+Let $V(c)$ be the number of [false positives](#def-rejection-counts).
 Suppose that for every true null hypothesis
 the [samples](#def-sample) behind its statistic are [exchangeable](#def-exchangeable).
 

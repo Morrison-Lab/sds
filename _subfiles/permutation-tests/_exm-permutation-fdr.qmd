@@ -17,6 +17,7 @@ at which the [BH procedure](#def-bh) rejects the same number of genes from their
 thresholds <- sort(t_all, decreasing = TRUE)
 rank_k <- seq_along(thresholds)
 shuffled_sorted <- sort(t_shuffled)
+# left.open = TRUE counts only values below the threshold: ties stay in ">="
 n_below <- findInterval(thresholds, shuffled_sorted, left.open = TRUE)
 v_estimates <- (length(shuffled_sorted) - n_below) / n_shuffles
 fdr_estimates <- v_estimates / rank_k
