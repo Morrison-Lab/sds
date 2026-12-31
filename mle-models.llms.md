@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 16:55:16 (PST)
+Last modified: 2026-12-30 17:54:24 (PST)
 
 # 1 Maximum likelihood for a Bernoulli model without covariates
 

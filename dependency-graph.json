@@ -1,5 +1,6 @@
 {
  "site": "sds",
+ "pages": "",
  "base": "https://morrison-lab.github.io/sds/",
  "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
  "modules": [
@@ -144,6 +145,15 @@
     {
      "page": "bayesian-examples",
      "title": "Fitting Models by Bayesian Inference with JAGS"
+    }
+   ]
+  },
+  {
+   "title": "Dependency Tree",
+   "pages": [
+    {
+     "page": "dependency-tree",
+     "title": "Dependency Tree"
     }
    ]
   }
@@ -5525,7 +5535,7 @@
    "page": "model-validation",
    "div": "def-prediction-rule",
    "kind": "def",
-   "title": "Prediction rule <!-- prose-allow: prediction rule -->",
+   "title": "Prediction rule",
    "external": false,
    "position": 13
   },
@@ -6802,6 +6812,10 @@
    "sds/bayesian-inference#def-parameter-space"
   ],
   [
+   "sds/bayesian-inference#def-hierarchical-model",
+   "sds/model-validation#def-data-set"
+  ],
+  [
    "sds/bayesian-inference#def-hyperparameter",
    "sds/bayesian-inference#def-hierarchical-model"
   ],
@@ -6824,6 +6838,10 @@
   [
    "sds/bayesian-inference#def-hyperprior",
    "sds/bayesian-inference#def-prior"
+  ],
+  [
+   "sds/bayesian-inference#def-hyperprior",
+   "sds/model-validation#def-data-set"
   ],
   [
    "sds/bayesian-inference#def-informative-prior",
@@ -6966,6 +6984,26 @@
    "sds/categorical-tests#thm-trend-null-variance"
   ],
   [
+   "sds/categorical-tests#def-cochran-armitage-test",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/categorical-tests#def-cochran-armitage-test",
+   "sds/inference#def-chi-square-dist"
+  ],
+  [
+   "sds/categorical-tests#def-cochran-armitage-test",
+   "sds/inference#def-null-hypothesis"
+  ],
+  [
+   "sds/categorical-tests#def-cochran-armitage-test",
+   "sds/inference#def-p-value"
+  ],
+  [
+   "sds/categorical-tests#def-cochran-armitage-test",
+   "sds/inference#def-test-statistic"
+  ],
+  [
    "sds/categorical-tests#def-control",
    "sds/categorical-tests#def-case"
   ],
@@ -7028,6 +7066,10 @@
   [
    "sds/categorical-tests#def-risk-ratio",
    "sds/data#def-binary-var"
+  ],
+  [
+   "sds/categorical-tests#def-trend-statistic",
+   "sds/exploratory-descriptive#def-observation"
   ],
   [
    "sds/categorical-tests#thm-chi-square-null",
@@ -7150,6 +7192,14 @@
    "sds/classification#def-positive-classification"
   ],
   [
+   "sds/classification#def-agent-only-rate",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/classification#def-agent-only-rate",
+   "sds/exploratory-descriptive#def-population"
+  ],
+  [
    "sds/classification#def-agreement-table",
    "sds/classification#def-negative-classification"
   ],
@@ -7254,6 +7304,18 @@
    "sds/classification#def-positive-classification"
   ],
   [
+   "sds/classification#def-estimated-agent-only-rate",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/classification#def-estimated-agent-only-rate",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/classification#def-estimated-agent-only-rate",
+   "sds/exploratory-descriptive#def-sample-proportion"
+  ],
+  [
    "sds/classification#def-estimated-chance-agreement",
    "pds/probability-basics#def-probability"
   ],
@@ -7306,6 +7368,10 @@
    "sds/classification#def-negative-classification"
   ],
   [
+   "sds/classification#def-estimated-negative-agreement",
+   "sds/estimation#def-estimate"
+  ],
+  [
    "sds/classification#def-estimated-overall-agreement",
    "sds/classification#def-agreement-table"
   ],
@@ -7338,6 +7404,10 @@
    "sds/classification#def-positive-classification"
   ],
   [
+   "sds/classification#def-estimated-positive-agreement",
+   "sds/estimation#def-estimate"
+  ],
+  [
    "sds/classification#def-false-negative",
    "sds/classification#def-diagnostic-test"
   ],
@@ -7360,6 +7430,14 @@
   [
    "sds/classification#def-negative-agreement",
    "sds/classification#def-positive-classification"
+  ],
+  [
+   "sds/classification#def-negative-agreement",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/classification#def-negative-agreement",
+   "sds/exploratory-descriptive#def-population"
   ],
   [
    "sds/classification#def-negative-classification",
@@ -7420,6 +7498,14 @@
   [
    "sds/classification#def-positive-agreement",
    "sds/classification#def-positive-classification"
+  ],
+  [
+   "sds/classification#def-positive-agreement",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/classification#def-positive-agreement",
+   "sds/exploratory-descriptive#def-population"
   ],
   [
    "sds/classification#def-positive-classification",
@@ -7522,6 +7608,10 @@
    "sds/classification#def-negative-classification"
   ],
   [
+   "sds/classification#thm-neg-agreement-harmonic",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
    "sds/classification#thm-negative-classification-complement",
    "pds/probability-basics#def-complement"
   ],
@@ -7612,6 +7702,10 @@
   [
    "sds/classification#thm-pos-agreement-harmonic",
    "sds/classification#def-positive-classification"
+  ],
+  [
+   "sds/classification#thm-pos-agreement-harmonic",
+   "sds/exploratory-descriptive#def-observation"
   ],
   [
    "sds/classification#thm-ppv-bayes",
@@ -8098,6 +8192,14 @@
    "sds/estimation#def-estimation-error"
   ],
   [
+   "sds/estimation#thm-residual-noise",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/estimation#thm-residual-noise",
+   "sds/model-validation#def-covariate"
+  ],
+  [
    "sds/estimation#thm-sq-bias-expand",
    "sds/estimation#def-bias"
   ],
@@ -8279,6 +8381,10 @@
   ],
   [
    "sds/exponential-families#cor-exponential-family-expected-information",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-expected-information",
    "sds/exponential-families#def-exponential-family"
   ],
   [
@@ -8288,6 +8394,26 @@
   [
    "sds/exponential-families#cor-exponential-family-expected-information",
    "sds/exponential-families#thm-exponential-family-observed-information"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-expected-information",
+   "sds/intro-MLEs#def-einf"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-expected-information",
+   "sds/intro-MLEs#def-oinf"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-expected-information",
+   "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-mle-unique",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-mle-unique",
+   "sds/exploratory-descriptive#def-sample-mean"
   ],
   [
    "sds/exponential-families#cor-exponential-family-mle-unique",
@@ -8304,6 +8430,14 @@
   [
    "sds/exponential-families#cor-exponential-family-mle-unique",
    "sds/exponential-families#thm-log-partition-variance"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-mle-unique",
+   "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-mle-unique",
+   "sds/sufficiency#def-statistic"
   ],
   [
    "sds/exponential-families#def-canonical-link",
@@ -8423,6 +8557,10 @@
   ],
   [
    "sds/exponential-families#lem-exponential-family-score-derivative",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/exponential-families#lem-exponential-family-score-derivative",
    "sds/exponential-families#def-exponential-family"
   ],
   [
@@ -8438,6 +8576,18 @@
    "sds/exponential-families#thm-log-partition-variance"
   ],
   [
+   "sds/exponential-families#lem-exponential-family-score-derivative",
+   "sds/intro-MLEs#def-score"
+  ],
+  [
+   "sds/exponential-families#lem-exponential-family-score-derivative",
+   "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
    "sds/exponential-families#thm-exponential-family-mle",
    "sds/exponential-families#def-exponential-family"
   ],
@@ -8454,6 +8604,38 @@
    "sds/exponential-families#thm-exponential-family-score"
   ],
   [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "sds/intro-MLEs#def-lik"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "sds/intro-MLEs#def-score"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "sds/intro-MLEs#def-score-equation"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "sds/intro-MLEs#thm-mle-use-log"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-observed-information",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
    "sds/exponential-families#thm-exponential-family-observed-information",
    "sds/exponential-families#def-exponential-family"
   ],
@@ -8466,6 +8648,38 @@
    "sds/exponential-families#lem-exponential-family-score-derivative"
   ],
   [
+   "sds/exponential-families#thm-exponential-family-observed-information",
+   "sds/intro-MLEs#def-hessian"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-observed-information",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-observed-information",
+   "sds/intro-MLEs#def-oinf"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-observed-information",
+   "sds/intro-MLEs#def-score"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-observed-information",
+   "sds/intro-MLEs#thm-hessian-score"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-observed-information",
+   "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-score",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-score",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
    "sds/exponential-families#thm-exponential-family-score",
    "sds/exponential-families#def-exponential-family"
   ],
@@ -8476,6 +8690,22 @@
   [
    "sds/exponential-families#thm-exponential-family-score",
    "sds/exponential-families#thm-log-partition-mean"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-score",
+   "sds/intro-MLEs#def-loglik"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-score",
+   "sds/intro-MLEs#def-score"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-score",
+   "sds/intro-MLEs#thm-loglik-iid"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-score",
+   "sds/sufficiency#def-statistic"
   ],
   [
    "sds/exponential-families#thm-exponential-family-sufficient",
@@ -9095,7 +9325,19 @@
   ],
   [
    "sds/least-squares-likelihood#cor-lrt-partial-f-limit",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-lrt-partial-f-limit",
+   "sds/intro-MLEs#def-lrt-stat"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-lrt-partial-f-limit",
    "sds/least-squares-likelihood#thm-lrt-partial-f"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-lrt-partial-f-limit",
+   "sds/r-squared-nested-models#def-partial-f-test"
   ],
   [
    "sds/least-squares-likelihood#cor-mle-ols",
@@ -9187,7 +9429,19 @@
   ],
   [
    "sds/least-squares-likelihood#thm-lrt-partial-f",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-lrt-partial-f",
    "sds/least-squares-likelihood#thm-nested-lrt"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-lrt-partial-f",
+   "sds/r-squared-nested-models#def-nested-regression-models"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-lrt-partial-f",
+   "sds/r-squared-nested-models#def-partial-f-test"
   ],
   [
    "sds/least-squares-likelihood#thm-max-gaussian-loglik",
@@ -9252,6 +9506,42 @@
   [
    "sds/least-squares-likelihood#thm-nested-lrt",
    "sds/r-squared-nested-models#def-nested-regression-models"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "sds/inference#def-chi-square-dist"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "sds/inference#def-null-hypothesis"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "sds/inference#thm-chi-square-sum-squares"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "sds/inference#thm-f-ratio"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "sds/model-validation#def-noise"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "sds/r-squared-nested-models#def-nested-regression-models"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "sds/r-squared-nested-models#def-partial-f-test"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "sds/r-squared-nested-models#thm-partial-f-null"
   ],
   [
    "sds/linear-regression-inference#cor-coef-standard-error",
@@ -9560,6 +9850,14 @@
   [
    "sds/linear-regression-inference#thm-prediction-error-variance",
    "sds/model-validation#def-noise"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "sds/inference#def-chi-square-dist"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "sds/inference#thm-t-ratio"
   ],
   [
    "sds/linear-regression-inference#thm-prediction-interval-coverage",
@@ -9955,11 +10253,19 @@
   ],
   [
    "sds/mcmc#def-effective-parameters",
+   "sds/bayesian-inference#def-posterior"
+  ],
+  [
+   "sds/mcmc#def-effective-parameters",
    "sds/mcmc#def-mean-bayes-deviance"
   ],
   [
    "sds/mcmc#def-gibbs-sampler",
    "sds/mcmc#def-full-conditional"
+  ],
+  [
+   "sds/mcmc#def-mean-bayes-deviance",
+   "sds/bayesian-inference#def-posterior"
   ],
   [
    "sds/mcmc#def-mean-bayes-deviance",
@@ -9972,6 +10278,10 @@
   [
    "sds/mcmc#def-mh",
    "sds/mcmc#def-proposal-distribution"
+  ],
+  [
+   "sds/mcmc#def-monte-carlo-estimate",
+   "sds/bayesian-inference#def-posterior"
   ],
   [
    "sds/mcmc#def-stationary-distribution",
@@ -11211,7 +11521,55 @@
   ],
   [
    "sds/multiple-testing#def-scheffe",
+   "sds/basic-statistical-methods#def-mean-squares"
+  ],
+  [
+   "sds/multiple-testing#def-scheffe",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/multiple-testing#def-scheffe",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/multiple-testing#def-scheffe",
+   "sds/inference#def-f-dist"
+  ],
+  [
+   "sds/multiple-testing#def-scheffe",
+   "sds/inference#def-null-hypothesis"
+  ],
+  [
+   "sds/multiple-testing#def-scheffe",
+   "sds/inference#def-significance-level"
+  ],
+  [
+   "sds/multiple-testing#def-scheffe",
    "sds/multiple-testing#def-contrast"
+  ],
+  [
+   "sds/multiple-testing#def-studentized-range",
+   "sds/inference#def-chi-square-dist"
+  ],
+  [
+   "sds/multiple-testing#def-tukey",
+   "sds/basic-statistical-methods#def-mean-squares"
+  ],
+  [
+   "sds/multiple-testing#def-tukey",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/multiple-testing#def-tukey",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/multiple-testing#def-tukey",
+   "sds/inference#def-null-hypothesis"
+  ],
+  [
+   "sds/multiple-testing#def-tukey",
+   "sds/inference#def-significance-level"
   ],
   [
    "sds/multiple-testing#def-tukey",
@@ -11240,6 +11598,34 @@
   [
    "sds/multiple-testing#lem-no-rejection-prob",
    "sds/inference#def-significance-level"
+  ],
+  [
+   "sds/multiple-testing#lem-scheffe-f",
+   "sds/basic-statistical-methods#def-one-way-anova"
+  ],
+  [
+   "sds/multiple-testing#lem-scheffe-f",
+   "sds/basic-statistical-methods#thm-anova-null"
+  ],
+  [
+   "sds/multiple-testing#lem-scheffe-f",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/multiple-testing#lem-scheffe-f",
+   "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/multiple-testing#lem-tukey-q",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/multiple-testing#lem-tukey-q",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/multiple-testing#lem-tukey-q",
+   "sds/exploratory-descriptive#def-sample-variance"
   ],
   [
    "sds/multiple-testing#lem-tukey-q",
@@ -11287,6 +11673,18 @@
   ],
   [
    "sds/multiple-testing#thm-scheffe-fwer",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/multiple-testing#thm-scheffe-fwer",
+   "sds/inference#def-null-hypothesis"
+  ],
+  [
+   "sds/multiple-testing#thm-scheffe-fwer",
+   "sds/inference#def-significance-level"
+  ],
+  [
+   "sds/multiple-testing#thm-scheffe-fwer",
    "sds/multiple-testing#def-contrast"
   ],
   [
@@ -11304,6 +11702,18 @@
   [
    "sds/multiple-testing#thm-scheffe-fwer",
    "sds/multiple-testing#lem-scheffe-f"
+  ],
+  [
+   "sds/multiple-testing#thm-tukey-fwer",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/multiple-testing#thm-tukey-fwer",
+   "sds/inference#def-null-hypothesis"
+  ],
+  [
+   "sds/multiple-testing#thm-tukey-fwer",
+   "sds/inference#def-significance-level"
   ],
   [
    "sds/multiple-testing#thm-tukey-fwer",
@@ -11347,7 +11757,23 @@
   ],
   [
    "sds/nonparametric-models#def-empirical-distribution",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/nonparametric-models#def-empirical-distribution",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "sds/nonparametric-models#def-empirical-distribution",
    "sds/nonparametric-models#def-relative-frequency"
+  ],
+  [
+   "sds/nonparametric-models#def-frequency",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "sds/nonparametric-models#def-relative-frequency",
+   "sds/exploratory-descriptive#def-sample"
   ],
   [
    "sds/nonparametric-models#def-relative-frequency",
@@ -11563,6 +11989,18 @@
   ],
   [
    "sds/r-squared-nested-models#cor-r-squared-explained",
+   "sds/correlation-regression#def-centered-sums"
+  ],
+  [
+   "sds/r-squared-nested-models#cor-r-squared-explained",
+   "sds/correlation-regression#def-linear-regression"
+  ],
+  [
+   "sds/r-squared-nested-models#cor-r-squared-explained",
+   "sds/correlation-regression#def-ols"
+  ],
+  [
+   "sds/r-squared-nested-models#cor-r-squared-explained",
    "sds/r-squared-nested-models#def-explained-sum-of-squares"
   ],
   [
@@ -11576,6 +12014,18 @@
   [
    "sds/r-squared-nested-models#cor-r-squared-explained",
    "sds/r-squared-nested-models#thm-tss-decomposition"
+  ],
+  [
+   "sds/r-squared-nested-models#def-explained-sum-of-squares",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/r-squared-nested-models#def-explained-sum-of-squares",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/r-squared-nested-models#def-explained-sum-of-squares",
+   "sds/exploratory-descriptive#def-sample-mean"
   ],
   [
    "sds/r-squared-nested-models#def-nested-regression-models",
@@ -11620,6 +12070,22 @@
   [
    "sds/r-squared-nested-models#def-r-squared",
    "sds/r-squared-nested-models#def-tss"
+  ],
+  [
+   "sds/r-squared-nested-models#lem-ess-ols-fit",
+   "sds/correlation-regression#def-centered-cross-product"
+  ],
+  [
+   "sds/r-squared-nested-models#lem-ess-ols-fit",
+   "sds/correlation-regression#def-centered-sums"
+  ],
+  [
+   "sds/r-squared-nested-models#lem-ess-ols-fit",
+   "sds/correlation-regression#def-linear-regression"
+  ],
+  [
+   "sds/r-squared-nested-models#lem-ess-ols-fit",
+   "sds/correlation-regression#thm-ols-slr"
   ],
   [
    "sds/r-squared-nested-models#lem-ess-ols-fit",
@@ -11668,6 +12134,22 @@
   [
    "sds/r-squared-nested-models#thm-r-squared-slr",
    "sds/r-squared-nested-models#lem-rss-ols-fit"
+  ],
+  [
+   "sds/r-squared-nested-models#thm-tss-decomposition",
+   "sds/correlation-regression#def-centered-sums"
+  ],
+  [
+   "sds/r-squared-nested-models#thm-tss-decomposition",
+   "sds/correlation-regression#def-linear-regression"
+  ],
+  [
+   "sds/r-squared-nested-models#thm-tss-decomposition",
+   "sds/correlation-regression#def-ols"
+  ],
+  [
+   "sds/r-squared-nested-models#thm-tss-decomposition",
+   "sds/correlation-regression#def-rss"
   ],
   [
    "sds/r-squared-nested-models#thm-tss-decomposition",
@@ -11839,6 +12321,14 @@
   ],
   [
    "sds/stratified-tables#def-mantel-haenszel-odds-ratio",
+   "sds/categorical-tests#def-odds-ratio"
+  ],
+  [
+   "sds/stratified-tables#def-mantel-haenszel-odds-ratio",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/stratified-tables#def-mantel-haenszel-odds-ratio",
    "sds/stratified-tables#def-stratum"
   ],
   [
@@ -11847,6 +12337,22 @@
   ],
   [
    "sds/stratified-tables#def-mantel-haenszel-test",
+   "sds/categorical-tests#def-expected-count"
+  ],
+  [
+   "sds/stratified-tables#def-mantel-haenszel-test",
+   "sds/inference#def-chi-square-dist"
+  ],
+  [
+   "sds/stratified-tables#def-mantel-haenszel-test",
+   "sds/inference#def-null-hypothesis"
+  ],
+  [
+   "sds/stratified-tables#def-mantel-haenszel-test",
+   "sds/inference#def-p-value"
+  ],
+  [
+   "sds/stratified-tables#def-mantel-haenszel-test",
    "sds/stratified-tables#def-stratum"
   ],
   [
@@ -11854,12 +12360,52 @@
    "sds/stratified-tables#def-stratum-odds-ratio"
   ],
   [
+   "sds/stratified-tables#def-mantel-haenszel-test",
+   "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/stratified-tables#def-simpsons-paradox",
+   "sds/categorical-tests#def-odds-ratio"
+  ],
+  [
+   "sds/stratified-tables#def-simpsons-paradox",
+   "sds/data#def-binary-var"
+  ],
+  [
    "sds/stratified-tables#def-simpsons-paradox",
    "sds/stratified-tables#def-stratum"
   ],
   [
    "sds/stratified-tables#def-simpsons-paradox",
    "sds/stratified-tables#def-stratum-odds-ratio"
+  ],
+  [
+   "sds/stratified-tables#def-stratum",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/stratified-tables#def-stratum",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "sds/stratified-tables#def-stratum-odds-ratio",
+   "sds/categorical-tests#def-odds-ratio"
+  ],
+  [
+   "sds/stratified-tables#def-stratum-odds-ratio",
+   "sds/data#def-binary-var"
+  ],
+  [
+   "sds/stratified-tables#def-stratum-odds-ratio",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/stratified-tables#def-stratum-odds-ratio",
+   "sds/exploratory-descriptive#def-contingency-table"
+  ],
+  [
+   "sds/stratified-tables#def-stratum-odds-ratio",
+   "sds/exploratory-descriptive#def-sample"
   ],
   [
    "sds/stratified-tables#def-stratum-odds-ratio",
@@ -11867,11 +12413,35 @@
   ],
   [
    "sds/stratified-tables#def-woolf-test",
+   "sds/categorical-tests#def-odds-ratio"
+  ],
+  [
+   "sds/stratified-tables#def-woolf-test",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/stratified-tables#def-woolf-test",
+   "sds/inference#def-chi-square-dist"
+  ],
+  [
+   "sds/stratified-tables#def-woolf-test",
+   "sds/inference#def-null-hypothesis"
+  ],
+  [
+   "sds/stratified-tables#def-woolf-test",
+   "sds/inference#def-p-value"
+  ],
+  [
+   "sds/stratified-tables#def-woolf-test",
    "sds/stratified-tables#def-stratum"
   ],
   [
    "sds/stratified-tables#def-woolf-test",
    "sds/stratified-tables#def-stratum-odds-ratio"
+  ],
+  [
+   "sds/stratified-tables#def-woolf-test",
+   "sds/sufficiency#def-statistic"
   ],
   [
    "sds/stratified-tables#prp-mantel-haenszel-weights",
