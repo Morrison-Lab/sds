@@ -5,17 +5,18 @@ Let $\outvar_1, \ldots, \outvar_N$ be the values of a variable for the $N$ units
 and let the [estimand](#def-estimand) be their [population mean](@pds:def-expectation) $\mean = \avgiN \outvar_\iobs$.
 Suppose that a design selects unit $\iobs$ with the [inclusion probability](#def-inclusion-probability) $\inclprob{\iobs}$,
 which is known and positive.
+Let $\selvar_\iobs$ be the [observed value](@pds:def-realization) of $\Selvar_\iobs$.
 The **Horvitz--Thompson estimate** $\emean$ is the [estimate](#def-estimate) of $\mean$
 that multiplies the value of each selected unit by a fixed weight $\combwt_\iobs$ and adds the products,
 with the weights that make its [estimator](#def-estimator) [unbiased](#def-unbiased) whatever the $N$ values are:
 
 $$
-\emean \eqdef \sumiN \combwt_\iobs \cd \Selvar_\iobs \cd \outvar_\iobs,
-\quad \text{with } \E{\emean} = \mean
-\text{ for all } \outvar_1, \ldots, \outvar_N.
+\emean \eqdef \sumiN \combwt_\iobs \cd \selvar_\iobs \cd \outvar_\iobs,
+\quad \text{where } \E{\sumiN \combwt_\iobs \cd \Selvar_\iobs \cd \outvar_\iobs} = \mean
+\quad \forall \outvar_1, \ldots, \outvar_N.
 $$ {#eq-def-ipw-estimate}
 
-A unit that the design does not select has $\Selvar_\iobs = 0$,
+A unit that the design does not select has $\selvar_\iobs = 0$,
 so $\emean$ does not use its value.
 
 Source: @wikipedia_horvitz_thompson_estimator.

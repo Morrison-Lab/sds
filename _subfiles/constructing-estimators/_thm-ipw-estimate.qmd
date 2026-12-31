@@ -5,7 +5,7 @@ If every [inclusion probability](#def-inclusion-probability) $\inclprob{\iobs}$ 
 then the [Horvitz--Thompson estimate](#def-ipw-estimate) $\emean$ of a [population mean](@pds:def-expectation) $\mean$ is
 
 $$
-\emean = \avgiN \frac{\Selvar_\iobs \cd \outvar_\iobs}{\inclprob{\iobs}}.
+\emean = \avgiN \frac{\selvar_\iobs \cd \outvar_\iobs}{\inclprob{\iobs}}.
 $$ {#eq-thm-ipw-estimate}
 
 Source: @wikipedia_horvitz_thompson_estimator.
@@ -19,9 +19,7 @@ which for $\Selvar_\iobs$ is $\inclprob{\iobs}$.
 
 $$
 \ba
-\E{\emean}
-&= \E{\sumiN \combwt_\iobs \cd \Selvar_\iobs \cd \outvar_\iobs}
-&& \text{(definition of the estimate)}\\
+\E{\sumiN \combwt_\iobs \cd \Selvar_\iobs \cd \outvar_\iobs}
 &= \sumiN \combwt_\iobs \cd \E{\Selvar_\iobs} \cd \outvar_\iobs
 && \text{(linearity of expectation)}\\
 &= \sumiN \combwt_\iobs \cd \inclprob{\iobs} \cd \outvar_\iobs
