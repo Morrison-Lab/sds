@@ -6,7 +6,7 @@ before and after random relabeling $b$,
 and let $J_0$ be the [set](@mcs:def-set) of the true null hypotheses.
 For $j$ in $J_0$, the [samples](#def-sample) are [exchangeable](#def-exchangeable),
 so each fixed relabeling leaves the [distribution](@pds:def-distribution) of the statistic unchanged.
-The relabelings are drawn independently of the [data](#def-data-set),
+The relabelings are drawn [independently](@pds:def-indpt) of the [data](#def-data-set),
 so the same holds for a [random](@pds:def-random-variable) one:
 
 $$\Prf{T_{j,b} \ge c} = \Prf{T_j \ge c}.$$ {#eq-permuted-null-statistic}
@@ -31,7 +31,8 @@ $$
 $$ {#eq-permutation-false-positives-derivation}
 
 If every null hypothesis is true,
-then $J_0$ holds all $m$ of them,
-and the second [row](@lads:def-matrix-row) is an equality.
+then $J_0$ holds all $m$ of them.
+No terms are left out,
+and the two sides are equal.
 
 :::

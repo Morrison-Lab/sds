@@ -5,7 +5,7 @@
 Let $T_1, \ldots, T_m$ be the [test statistics](#def-test-statistic) of $m$ [null hypotheses](#def-null-hypothesis),
 each computed from the same $n$ [samples](#def-sample).
 Reject every null hypothesis whose [statistic](#def-statistic) is at least a fixed threshold $c$.
-The [false positives](#def-false-positive) are the rejected null hypotheses that are true.
+The [false positives](#def-rejection-counts) are the rejected null hypotheses that are true.
 Draw $B$ [random relabelings](#def-monte-carlo-p-value) of the samples,
 and let $T_{j,b}$ be the statistic of null hypothesis $j$ after relabeling $b$.
 The **permutation estimate of the number of false positives**

@@ -5,6 +5,9 @@
 At the threshold $c = 3$, @exm-permutation-false-positives gives the [estimate](#def-estimate)
 $\est{\text{FDR}}(3) \approx \frac{`r round(v_estimate, 1)`}{`r n_rejected`} \approx `r round(v_estimate / n_rejected, 3)`$.
 Each observed [statistic](#def-statistic), used as the threshold, gives the estimate for one number of rejected genes.
+@def-permutation-false-positives has a fixed threshold.
+These thresholds come from the [data](#def-data-set),
+so the curve uses @eq-permutation-false-positives outside that setting.
 @fig-permutation-fdr compares these estimates with the smallest [level](#def-significance-level)
 at which the [BH procedure](#def-bh) rejects the same number of genes from their Welch [p-values](#def-p-value).
 
@@ -19,11 +22,11 @@ v_estimates <- (length(shuffled_sorted) - n_below) / n_shuffles
 fdr_estimates <- v_estimates / rank_k
 welch_sorted <- sort(welch_p_all)
 bh_levels <- welch_sorted * length(welch_sorted) / rank_k
-fdr_at_500 <- c(
+fdr_at500 <- c(
   permutation = fdr_estimates[[500]],
   bh = bh_levels[[500]]
 )
-round(fdr_at_500, 3)
+round(fdr_at500, 3)
 ```
 
 ```{r}
@@ -71,7 +74,8 @@ dplyr::bind_rows(permutation_curve, bh_curve) |>
 ```
 
 The two curves almost coincide,
-so [Welch's t-test](#def-two-sample-t-test) approximates the null [distribution](@pds:def-distribution) of these statistics well.
+so the null [distribution](@pds:def-distribution) that [Welch's t-test](#def-two-sample-t-test) assumes
+and the relabeled statistics give nearly the same estimates for these genes.
 Rejecting 500 genes gives an estimated [false discovery rate](#def-fdr) of
 `r round(fdr_estimates[500], 3)`.
 :::

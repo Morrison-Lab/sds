@@ -7,5 +7,5 @@ For a gene with noisy measurements,
 the gap between two [sample means](#def-sample-mean) has a wide null [distribution](@pds:def-distribution),
 so pooled p-values of such gaps would be too small for that gene.
 [Welch's statistic](#def-two-sample-t-test) measures the gap in units of its [standard error](#def-SE),
-which makes the null distributions similar.
+so its null distribution does not depend on the units of the gene's measurements.
 :::
