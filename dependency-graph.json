@@ -143,6 +143,10 @@
      "title": "Markov Chain Monte Carlo"
     },
     {
+     "page": "laplace-inla",
+     "title": "Laplace Approximation and INLA"
+    },
+    {
      "page": "bayesian-examples",
      "title": "Fitting Models by Bayesian Inference with JAGS"
     }
@@ -4118,6 +4122,56 @@
    "title": "Wilks' theorem",
    "external": false,
    "position": 34
+  },
+  {
+   "id": "sds/laplace-inla#def-inla",
+   "site": "sds",
+   "page": "laplace-inla",
+   "div": "def-inla",
+   "kind": "def",
+   "title": "Integrated nested Laplace approximation, INLA",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "sds/laplace-inla#def-laplace-approximation",
+   "site": "sds",
+   "page": "laplace-inla",
+   "div": "def-laplace-approximation",
+   "kind": "def",
+   "title": "Laplace approximation, quadratic approximation",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "sds/laplace-inla#def-latent-gaussian-model",
+   "site": "sds",
+   "page": "laplace-inla",
+   "div": "def-latent-gaussian-model",
+   "kind": "def",
+   "title": "Latent Gaussian model",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "sds/laplace-inla#thm-laplace-marginal-likelihood",
+   "site": "sds",
+   "page": "laplace-inla",
+   "div": "thm-laplace-marginal-likelihood",
+   "kind": "thm",
+   "title": "A quadratic approximation of the log posterior density gives an approximate marginal likelihood",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "sds/laplace-inla#thm-laplace-taylor",
+   "site": "sds",
+   "page": "laplace-inla",
+   "div": "thm-laplace-taylor",
+   "kind": "thm",
+   "title": "The Laplace approximation is a quadratic approximation of the log posterior density",
+   "external": false,
+   "position": 1
   },
   {
    "id": "sds/least-squares-likelihood#cor-lrt-partial-f-limit",
@@ -9362,6 +9416,70 @@
   [
    "sds/intro-MLEs#thm-wilks",
    "sds/intro-MLEs#thm-dist-mle"
+  ],
+  [
+   "sds/laplace-inla#def-inla",
+   "sds/bayesian-inference#def-hyperparameter"
+  ],
+  [
+   "sds/laplace-inla#def-inla",
+   "sds/bayesian-inference#def-marginal-likelihood"
+  ],
+  [
+   "sds/laplace-inla#def-inla",
+   "sds/bayesian-inference#def-posterior"
+  ],
+  [
+   "sds/laplace-inla#def-inla",
+   "sds/laplace-inla#def-laplace-approximation"
+  ],
+  [
+   "sds/laplace-inla#def-inla",
+   "sds/laplace-inla#def-latent-gaussian-model"
+  ],
+  [
+   "sds/laplace-inla#def-laplace-approximation",
+   "sds/bayesian-inference#def-map"
+  ],
+  [
+   "sds/laplace-inla#def-laplace-approximation",
+   "sds/bayesian-inference#def-posterior"
+  ],
+  [
+   "sds/laplace-inla#def-latent-gaussian-model",
+   "sds/bayesian-inference#def-hierarchical-model"
+  ],
+  [
+   "sds/laplace-inla#def-latent-gaussian-model",
+   "sds/bayesian-inference#def-hyperparameter"
+  ],
+  [
+   "sds/laplace-inla#def-latent-gaussian-model",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/laplace-inla#thm-laplace-marginal-likelihood",
+   "sds/bayesian-inference#def-map"
+  ],
+  [
+   "sds/laplace-inla#thm-laplace-marginal-likelihood",
+   "sds/bayesian-inference#def-marginal-likelihood"
+  ],
+  [
+   "sds/laplace-inla#thm-laplace-marginal-likelihood",
+   "sds/bayesian-inference#def-posterior"
+  ],
+  [
+   "sds/laplace-inla#thm-laplace-marginal-likelihood",
+   "sds/laplace-inla#thm-laplace-taylor"
+  ],
+  [
+   "sds/laplace-inla#thm-laplace-taylor",
+   "sds/bayesian-inference#def-map"
+  ],
+  [
+   "sds/laplace-inla#thm-laplace-taylor",
+   "sds/laplace-inla#def-laplace-approximation"
   ],
   [
    "sds/least-squares-likelihood#cor-lrt-partial-f-limit",

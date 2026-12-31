@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 23:54:59 (PST)
+Last modified: 2026-12-31 00:59:51 (PST)
 
 This page introduces the Bayesian approach to statistical inference: it contrasts the frequentist and Bayesian paradigms, states Bayes’ theorem as a rule for updating beliefs about parameters, discusses how to choose a prior, and outlines hierarchical models [\[1, Ch. 12\]](#ref-dobson4e). For a video introduction, see Richard McElreath’s lecture [*Introduction to Bayesian Workflow*](https://www.youtube.com/watch?v=ztbYkBPDOgU) (Statistical Rethinking 2026, Lecture A01).
 
@@ -1664,7 +1664,7 @@ The following resources cover Bayesian inference in more depth.
 - Ross [\[21\]](#ref-rossbayes), a free online textbook
 - Hoff [\[22\]](#ref-hoff2009first), a first course with R code
 - Aragon [\[23\]](#ref-aragon2018population), on population health thinking with Bayesian networks
-- McElreath [\[17\]](#ref-statrethink2e), which [ECL 234](https://catalog.ucdavis.edu/search/?q=ECL+234) uses; its author was formerly a UC Davis professor, and has published [video lectures](https://www.youtube.com/@rmcelreath/playlists), most recently the [2026 course](https://www.youtube.com/playlist?list=PLDcUM9US4XdNOlqSyhe38US8mFgmqzI14), and [course materials](https://github.com/rmcelreath/stat_rethinking_2024); the Data Science Learning Community’s [book club](https://www.youtube.com/playlist?list=PL3x6DOfs2NGhiIU3mxd_gUyqzmbLesmjh) recorded its discussion of the first twelve chapters
+- McElreath [\[17\]](#ref-statrethink2e), which [ECL 234](https://catalog.ucdavis.edu/search/?q=ECL+234) uses. Its author was formerly a UC Davis professor, and has published [video lectures](https://www.youtube.com/@rmcelreath/playlists), most recently the [2026 course](https://www.youtube.com/playlist?list=PLDcUM9US4XdNOlqSyhe38US8mFgmqzI14), and [course materials](https://github.com/rmcelreath/stat_rethinking_2024). The [Data Science Learning Community](https://dslc.io)’s [book club](https://www.youtube.com/playlist?list=PL3x6DOfs2NGhiIU3mxd_gUyqzmbLesmjh) recorded its discussion of the first twelve chapters. Solomon Kurz refits its models with the brms and ggplot2 packages in free online books, one for the [first edition](https://github.com/ASKurz/Statistical_Rethinking_with_brms_ggplot2_and_the_tidyverse) and one for the [second](https://solomon.quarto.pub/sr2/)
 - Korner-Nievergelt and Korner-Nievergelt [\[24\]](#ref-korner.bayes.ecology)
 - Cowles [\[25\]](#ref-CowlesMaryKathryn2013ABSW)
 - Kéry et al. [\[26\]](#ref-kery-bayes-pop)

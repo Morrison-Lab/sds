@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 23:54:59 (PST)
+Last modified: 2026-12-31 00:59:51 (PST)
 
 These notes collect the statistics that data science courses assume.
 
@@ -44,6 +44,7 @@ Bayesian:
 
 - [Bayesian inference](bayesian-inference.llms.md): the Bayesian paradigm, priors, posteriors, and hierarchical models;
 - [Markov chain Monte Carlo](mcmc.llms.md): Monte Carlo integration, the Metropolis–Hastings and Gibbs samplers, convergence diagnostics, and the deviance information criterion;
+- [Laplace approximation and INLA](laplace-inla.llms.md): [Laplace approximations](laplace-inla.llms.md#def-laplace-approximation) of [posterior distributions](bayesian-inference.llms.md#def-posterior), and [integrated nested Laplace approximation](laplace-inla.llms.md#def-inla);
 - [Fitting models by Bayesian inference with JAGS](bayesian-examples.llms.md): a proportion, logistic regression, survival, random effects, and Bayesian model averaging.
 
 # Comparable courses
