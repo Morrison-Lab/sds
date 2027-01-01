@@ -1,0 +1,15 @@
+::::: {.notation style="font-size: 0.85em;"}
+
+::: {#tbl-notation-bayes}
+
+| Symbol                        | Meaning                                                                     |
+|:------------------------------|:----------------------------------------------------------------------------|
+| $\p(\param)$                  | [prior distribution](#def-prior) of $\param$                                |
+| $\p(\param \given \vY = \vy)$ | [posterior distribution](#def-posterior) of $\param$                        |
+| $\vphi$                       | [vector](@lads:def-column-vector) of [hyperparameters](#def-hyperparameter) |
+
+Symbols for Bayesian inference
+
+:::
+
+:::::

@@ -1,0 +1,17 @@
+::::: {.notation style="font-size: 0.85em;"}
+
+::: {#tbl-notation-error}
+
+| Symbol            | Meaning                                              |
+|:------------------|:-----------------------------------------------------|
+| $\erf{\eparam}$   | [estimation error](#def-estimation-error)            |
+| $\bias{\eparam}$  | [bias](#def-bias)                                    |
+| $\SE{\eparam}$    | [standard error](#def-SE)                            |
+| $\pMSE{\eparam}$  | [mean squared error](#def-mse) of an estimator       |
+| $\pRMSE{\eparam}$ | [root mean squared error](#def-rmse) of an estimator |
+
+Symbols for the error of an estimator
+
+:::
+
+:::::

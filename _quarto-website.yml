@@ -120,6 +120,8 @@ website:
             href: bayesian-inference.qmd
           - text: "Laplace Approximation and INLA"
             href: laplace-inla.qmd
+      - text: "Notation"
+        href: notation.qmd
       - text: "Dependency Tree"
         href: dependency-tree.qmd
     right:
@@ -203,6 +205,8 @@ website:
             href: bayesian-inference.qmd
           - text: "Laplace Approximation and INLA"
             href: laplace-inla.qmd
+      - text: "Notation"
+        href: notation.qmd
       - text: "Dependency Tree"
         href: dependency-tree.qmd
 

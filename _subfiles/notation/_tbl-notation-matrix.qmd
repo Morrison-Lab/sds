@@ -1,0 +1,16 @@
+::::: {.notation style="font-size: 0.85em;"}
+
+::: {#tbl-notation-matrix}
+
+| Symbol     | Meaning                                                                                   |
+|:-----------|:------------------------------------------------------------------------------------------|
+| $\vcoef$   | [vector](@lads:def-column-vector) of all the [coefficients](@lads:def-lincom-coefficient) |
+| $\mX$      | [design matrix](#def-design-matrix)                                                       |
+| $\voutvar$ | [outcome vector](#def-outcome-vector)                                                     |
+| $\hatmat$  | [hat matrix](#def-hat-matrix)                                                             |
+
+Symbols for regression models in matrix form
+
+:::
+
+:::::

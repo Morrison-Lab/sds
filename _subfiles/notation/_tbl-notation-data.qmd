@@ -1,0 +1,20 @@
+::::: {.notation style="font-size: 0.85em;"}
+
+::: {#tbl-notation-data}
+
+| Symbol     | Meaning                                                                                      |
+|:-----------|:---------------------------------------------------------------------------------------------|
+| $\nobs$    | [sample size](#def-sample)                                                                   |
+| $\iobs$    | [index](@mds:def-summation-index) of an [observation](#def-observation), from $1$ to $\nobs$ |
+| $\dsn{x}$  | [sample](#def-sample) of [observed values](@pds:def-realization)                             |
+| $\rvarbar$ | [sample mean](#def-sample-mean)                                                              |
+| $s^2$      | [sample variance](#def-sample-variance)                                                      |
+| $s$        | [sample standard deviation](#def-sample-sd)                                                  |
+| $r$        | [sample correlation](#def-pearson-r)                                                         |
+| $\hat{p}$  | [sample proportion](#def-sample-proportion)                                                  |
+
+Symbols for a sample and its summaries
+
+:::
+
+:::::
