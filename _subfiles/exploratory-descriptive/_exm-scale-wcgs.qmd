@@ -14,7 +14,7 @@ mean(z, na.rm = TRUE)
 sd(z, na.rm = TRUE)
 ```
 
-The [sample mean](#def-sample-mean) is $0$ up to rounding error, by @thm-standardized-mean.
+The [sample mean](#def-sample-mean) is $0$ up to rounding error, by @thm-standardized-mean. <!-- check-term-links: allow: "rounding error" is the ordinary phrase for computer arithmetic -->
 The [sample standard deviation](#def-sample-sd) is $1$, by @thm-standardized-mean-sd.
 The `na.rm = TRUE` is needed,
 because `r sum(is.na(wcgs$chol))` of the cholesterol values are missing.
