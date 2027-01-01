@@ -9,7 +9,7 @@
 | $\voutvar$ | [outcome vector](#def-outcome-vector)                                                     |
 | $\hatmat$  | [hat matrix](#def-hat-matrix)                                                             |
 
-Symbols for regression models in matrix form
+Symbols for regression models in [matrix](@lads:def-matrix) form
 
 :::
 

@@ -61,4 +61,4 @@ The [notation page of *Probability for Data Science*](https://morrison-lab.githu
 
 {{< include sds/_subfiles/intro-MLEs/_prose-info-mat-symbols.qmd >}}
 That page covers several other symbols too.
-Check a new source's own notation section first.
+Before you read a new textbook, check its own notation section.
