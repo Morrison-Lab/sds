@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 14:11:12 (PST)
+Last modified: 2027-01-01 00:04:00 (PST)
 
 # 1 The model
 
@@ -30,13 +30,13 @@ A count [outcome](model-validation.llms.md#def-outcome-vector), such as the numb
 
 > **NOTE:**
 >
-> **Definition 2 (Rate ratio)** In a [Poisson regression model](poisson-regression.llms.md#def-poisson-regression), the **rate ratio** comparing [covariate pattern](logistic-inference.llms.md#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of their [event rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate):
+> **Definition 2 (Rate ratio)** In a [Poisson regression model](poisson-regression.llms.md#def-poisson-regression), the **rate ratio** comparing [covariate pattern](exploratory-descriptive.llms.md#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ to covariate pattern $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ is the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) of their [event rates](https://morrison-lab.github.io/pds/distributions.html#def-event-rate):
 >
 > $$\text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\lambda(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}.$$
 
 > **NOTE:**
 >
-> **Theorem 1 (Rate ratios in Poisson regression)** In a [Poisson regression model](poisson-regression.llms.md#def-poisson-regression), suppose [covariate](model-validation.llms.md#def-covariate) $x_j$ enters the [linear function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-linear-function) ${\ln\mathopen{}\left(\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}$ only through the single [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) $\beta_j x_j$ (no interactions or transformations involving $x_j$). Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two [covariate patterns](logistic-inference.llms.md#def-covariate-pattern) that are identical except that $x_j = a$ and $x^*_j = b$. Then
+> **Theorem 1 (Rate ratios in Poisson regression)** In a [Poisson regression model](poisson-regression.llms.md#def-poisson-regression), suppose [covariate](model-validation.llms.md#def-covariate) $x_j$ enters the [linear function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-linear-function) ${\ln\mathopen{}\left(\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}$ only through the single [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) $\beta_j x_j$ (no interactions or transformations involving $x_j$). Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}$ be two [covariate patterns](exploratory-descriptive.llms.md#def-covariate-pattern) that are identical except that $x_j = a$ and $x^*_j = b$. Then
 >
 > $$\text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\beta_j (a - b)\right\}\mathclose{}} \tag{1}$$
 >

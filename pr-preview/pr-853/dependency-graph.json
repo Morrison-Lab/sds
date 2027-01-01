@@ -29,6 +29,10 @@
      "title": "Estimation"
     },
     {
+     "page": "constructing-estimators",
+     "title": "Constructing Estimators"
+    },
+    {
      "page": "inference",
      "title": "Statistical Inference"
     },
@@ -2239,6 +2243,226 @@
    "position": 18
   },
   {
+   "id": "sds/constructing-estimators#cor-plug-in-variance",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "cor-plug-in-variance",
+   "kind": "cor",
+   "title": "The plug-in estimate of a variance divides by the sample size",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "sds/constructing-estimators#def-estimating-equation",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "def-estimating-equation",
+   "kind": "def",
+   "title": "Estimating equation",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "sds/constructing-estimators#def-estimation-strategy",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "def-estimation-strategy",
+   "kind": "def",
+   "title": "Estimation strategy, method of estimation",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "sds/constructing-estimators#def-inclusion-probability",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "def-inclusion-probability",
+   "kind": "def",
+   "title": "Inclusion probability",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "sds/constructing-estimators#def-ipw-estimate",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "def-ipw-estimate",
+   "kind": "def",
+   "title": "Horvitz--Thompson estimate",
+   "external": false,
+   "position": 15
+  },
+  {
+   "id": "sds/constructing-estimators#def-m-estimate",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "def-m-estimate",
+   "kind": "def",
+   "title": "M-estimate",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "sds/constructing-estimators#def-method-of-moments",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "def-method-of-moments",
+   "kind": "def",
+   "title": "Method of moments",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "sds/constructing-estimators#def-penalized-estimate",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "def-penalized-estimate",
+   "kind": "def",
+   "title": "Penalized estimate",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "sds/constructing-estimators#def-penalty",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "def-penalty",
+   "kind": "def",
+   "title": "Penalty",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "sds/constructing-estimators#def-plug-in-estimate",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "def-plug-in-estimate",
+   "kind": "def",
+   "title": "Plug-in estimate",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "sds/constructing-estimators#def-posterior-mean",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "def-posterior-mean",
+   "kind": "def",
+   "title": "Posterior mean",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "sds/constructing-estimators#def-sample-moment",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "def-sample-moment",
+   "kind": "def",
+   "title": "Sample moment",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "sds/constructing-estimators#lem-uniform-max-moments",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "lem-uniform-max-moments",
+   "kind": "lem",
+   "title": "The moments of the largest of several uniform variables are fractions of powers of the maximum",
+   "external": false,
+   "position": 19
+  },
+  {
+   "id": "sds/constructing-estimators#thm-ipw-estimate",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "thm-ipw-estimate",
+   "kind": "thm",
+   "title": "The Horvitz--Thompson estimate divides each selected value by its inclusion probability",
+   "external": false,
+   "position": 16
+  },
+  {
+   "id": "sds/constructing-estimators#thm-penalized-mean",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "thm-penalized-mean",
+   "kind": "thm",
+   "title": "The penalized estimate of a mean is a weighted average of the sample mean and the chosen value",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "sds/constructing-estimators#thm-plug-in-expectation",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "thm-plug-in-expectation",
+   "kind": "thm",
+   "title": "The plug-in estimate of an expectation is a sample average",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "sds/constructing-estimators#thm-posterior-mean-penalized",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "thm-posterior-mean-penalized",
+   "kind": "thm",
+   "title": "The posterior mean of a Bernoulli probability is a penalized estimate",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "sds/constructing-estimators#thm-squared-error-mean",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "thm-squared-error-mean",
+   "kind": "thm",
+   "title": "The sample mean minimizes the average squared error",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "sds/constructing-estimators#thm-uniform-ml",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "thm-uniform-ml",
+   "kind": "thm",
+   "title": "The maximum likelihood estimate of a uniform maximum is the largest observation",
+   "external": false,
+   "position": 18
+  },
+  {
+   "id": "sds/constructing-estimators#thm-uniform-ml-mse",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "thm-uniform-ml-mse",
+   "kind": "thm",
+   "title": "The mean squared error of the largest observation is two over the product of the next two sample sizes, times the squared maximum",
+   "external": false,
+   "position": 21
+  },
+  {
+   "id": "sds/constructing-estimators#thm-uniform-moments",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "thm-uniform-moments",
+   "kind": "thm",
+   "title": "The method of moments estimate of a uniform maximum is twice the sample mean",
+   "external": false,
+   "position": 17
+  },
+  {
+   "id": "sds/constructing-estimators#thm-uniform-moments-mse",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "thm-uniform-moments-mse",
+   "kind": "thm",
+   "title": "The mean squared error of twice the sample mean is the squared maximum divided by three times the sample size",
+   "external": false,
+   "position": 20
+  },
+  {
    "id": "sds/correlation-regression#cor-homoskedastic-deviations",
    "site": "sds",
    "page": "correlation-regression",
@@ -3139,6 +3363,16 @@
    "position": 23
   },
   {
+   "id": "sds/exploratory-descriptive#def-covariate-pattern",
+   "site": "sds",
+   "page": "exploratory-descriptive",
+   "div": "def-covariate-pattern",
+   "kind": "def",
+   "title": "Covariate pattern",
+   "external": false,
+   "position": 24
+  },
+  {
    "id": "sds/exploratory-descriptive#def-density-plot",
    "site": "sds",
    "page": "exploratory-descriptive",
@@ -3166,7 +3400,7 @@
    "kind": "def",
    "title": "Min-max scaling",
    "external": false,
-   "position": 26
+   "position": 28
   },
   {
    "id": "sds/exploratory-descriptive#def-observation",
@@ -3249,6 +3483,16 @@
    "position": 4
   },
   {
+   "id": "sds/exploratory-descriptive#def-replicates",
+   "site": "sds",
+   "page": "exploratory-descriptive",
+   "div": "def-replicates",
+   "kind": "def",
+   "title": "Replicates",
+   "external": false,
+   "position": 25
+  },
+  {
    "id": "sds/exploratory-descriptive#def-sample",
    "site": "sds",
    "page": "exploratory-descriptive",
@@ -3326,7 +3570,7 @@
    "kind": "def",
    "title": "Standardization (z-scoring, standard scaling)",
    "external": false,
-   "position": 24
+   "position": 26
   },
   {
    "id": "sds/exploratory-descriptive#def-subpopulation",
@@ -3356,7 +3600,7 @@
    "kind": "thm",
    "title": "Standardized values have sample mean 0 and sample standard deviation 1",
    "external": false,
-   "position": 25
+   "position": 27
   },
   {
    "id": "sds/exponential-families#cor-exponential-family-expected-information",
@@ -4596,7 +4840,7 @@
    "kind": "cor",
    "title": "The deviance is the saturated-model deviance shifted by a constant",
    "external": false,
-   "position": 18
+   "position": 16
   },
   {
    "id": "sds/logistic-inference#cor-logistic-odds-interval",
@@ -4606,7 +4850,7 @@
    "kind": "cor",
    "title": "Exponentiating an interval for a logistic coefficient gives an interval for its odds multiplier",
    "external": false,
-   "position": 21
+   "position": 19
   },
   {
    "id": "sds/logistic-inference#cor-logistic-odds-ratio",
@@ -4626,17 +4870,7 @@
    "kind": "cor",
    "title": "Wald interval for a logistic coefficient",
    "external": false,
-   "position": 20
-  },
-  {
-   "id": "sds/logistic-inference#def-covariate-pattern",
-   "site": "sds",
-   "page": "logistic-inference",
-   "div": "def-covariate-pattern",
-   "kind": "def",
-   "title": "Covariate pattern",
-   "external": false,
-   "position": 11
+   "position": 18
   },
   {
    "id": "sds/logistic-inference#def-deviance",
@@ -4696,17 +4930,7 @@
    "kind": "def",
    "title": "Events at a covariate pattern",
    "external": false,
-   "position": 13
-  },
-  {
-   "id": "sds/logistic-inference#def-replicates",
-   "site": "sds",
-   "page": "logistic-inference",
-   "div": "def-replicates",
-   "kind": "def",
-   "title": "Replicates",
-   "external": false,
-   "position": 12
+   "position": 11
   },
   {
    "id": "sds/logistic-inference#def-saturated-deviance",
@@ -4716,7 +4940,7 @@
    "kind": "def",
    "title": "Deviance relative to the saturated model",
    "external": false,
-   "position": 16
+   "position": 14
   },
   {
    "id": "sds/logistic-inference#def-saturated-model",
@@ -4726,7 +4950,7 @@
    "kind": "def",
    "title": "Saturated model (full model, maximal model)",
    "external": false,
-   "position": 14
+   "position": 12
   },
   {
    "id": "sds/logistic-inference#lem-logistic-log-odds",
@@ -4766,7 +4990,7 @@
    "kind": "thm",
    "title": "Approximate distribution of the fitted coefficients",
    "external": false,
-   "position": 19
+   "position": 17
   },
   {
    "id": "sds/logistic-inference#thm-odds-multiplier",
@@ -4786,7 +5010,7 @@
    "kind": "thm",
    "title": "The deviance relative to the saturated model, from grouped counts",
    "external": false,
-   "position": 17
+   "position": 15
   },
   {
    "id": "sds/logistic-inference#thm-saturated-mle",
@@ -4796,7 +5020,7 @@
    "kind": "thm",
    "title": "The saturated model fits each pattern's observed proportion",
    "external": false,
-   "position": 15
+   "position": 13
   },
   {
    "id": "sds/mcmc#def-acceptance-ratio",
@@ -8041,6 +8265,306 @@
    "sds/classification#def-specificity"
   ],
   [
+   "sds/constructing-estimators#cor-plug-in-variance",
+   "sds/constructing-estimators#def-plug-in-estimate"
+  ],
+  [
+   "sds/constructing-estimators#cor-plug-in-variance",
+   "sds/constructing-estimators#thm-plug-in-expectation"
+  ],
+  [
+   "sds/constructing-estimators#cor-plug-in-variance",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/constructing-estimators#cor-plug-in-variance",
+   "sds/nonparametric-models#def-empirical-distribution"
+  ],
+  [
+   "sds/constructing-estimators#def-estimating-equation",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/constructing-estimators#def-estimating-equation",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/constructing-estimators#def-estimating-equation",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "sds/constructing-estimators#def-estimation-strategy",
+   "sds/estimation#def-estimand"
+  ],
+  [
+   "sds/constructing-estimators#def-estimation-strategy",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "sds/constructing-estimators#def-estimation-strategy",
+   "sds/exploratory-descriptive#def-population-distribution"
+  ],
+  [
+   "sds/constructing-estimators#def-inclusion-probability",
+   "sds/exploratory-descriptive#def-population"
+  ],
+  [
+   "sds/constructing-estimators#def-ipw-estimate",
+   "sds/constructing-estimators#def-inclusion-probability"
+  ],
+  [
+   "sds/constructing-estimators#def-ipw-estimate",
+   "sds/estimation#def-estimand"
+  ],
+  [
+   "sds/constructing-estimators#def-ipw-estimate",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/constructing-estimators#def-ipw-estimate",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "sds/constructing-estimators#def-ipw-estimate",
+   "sds/estimation#def-unbiased"
+  ],
+  [
+   "sds/constructing-estimators#def-ipw-estimate",
+   "sds/exploratory-descriptive#def-population"
+  ],
+  [
+   "sds/constructing-estimators#def-m-estimate",
+   "sds/estimation#def-estimand"
+  ],
+  [
+   "sds/constructing-estimators#def-m-estimate",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/constructing-estimators#def-m-estimate",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "sds/constructing-estimators#def-m-estimate",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/constructing-estimators#def-method-of-moments",
+   "sds/constructing-estimators#def-sample-moment"
+  ],
+  [
+   "sds/constructing-estimators#def-method-of-moments",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/constructing-estimators#def-method-of-moments",
+   "sds/exploratory-descriptive#def-population-parameter"
+  ],
+  [
+   "sds/constructing-estimators#def-penalized-estimate",
+   "sds/constructing-estimators#def-m-estimate"
+  ],
+  [
+   "sds/constructing-estimators#def-penalized-estimate",
+   "sds/constructing-estimators#def-penalty"
+  ],
+  [
+   "sds/constructing-estimators#def-penalized-estimate",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/constructing-estimators#def-penalized-estimate",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "sds/constructing-estimators#def-penalized-estimate",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/constructing-estimators#def-plug-in-estimate",
+   "sds/estimation#def-estimand"
+  ],
+  [
+   "sds/constructing-estimators#def-plug-in-estimate",
+   "sds/exploratory-descriptive#def-population-distribution"
+  ],
+  [
+   "sds/constructing-estimators#def-plug-in-estimate",
+   "sds/nonparametric-models#def-empirical-distribution"
+  ],
+  [
+   "sds/constructing-estimators#def-posterior-mean",
+   "sds/bayesian-inference#def-posterior"
+  ],
+  [
+   "sds/constructing-estimators#def-posterior-mean",
+   "sds/bayesian-inference#def-prior"
+  ],
+  [
+   "sds/constructing-estimators#def-posterior-mean",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/constructing-estimators#def-sample-moment",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/constructing-estimators#thm-ipw-estimate",
+   "sds/constructing-estimators#def-inclusion-probability"
+  ],
+  [
+   "sds/constructing-estimators#thm-ipw-estimate",
+   "sds/constructing-estimators#def-ipw-estimate"
+  ],
+  [
+   "sds/constructing-estimators#thm-penalized-mean",
+   "sds/constructing-estimators#def-penalized-estimate"
+  ],
+  [
+   "sds/constructing-estimators#thm-penalized-mean",
+   "sds/constructing-estimators#def-penalty"
+  ],
+  [
+   "sds/constructing-estimators#thm-penalized-mean",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "sds/constructing-estimators#thm-penalized-mean",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/constructing-estimators#thm-penalized-mean",
+   "sds/nonparametric-models#def-empirical-distribution"
+  ],
+  [
+   "sds/constructing-estimators#thm-plug-in-expectation",
+   "sds/constructing-estimators#def-plug-in-estimate"
+  ],
+  [
+   "sds/constructing-estimators#thm-plug-in-expectation",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/constructing-estimators#thm-plug-in-expectation",
+   "sds/exploratory-descriptive#def-population-distribution"
+  ],
+  [
+   "sds/constructing-estimators#thm-plug-in-expectation",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/constructing-estimators#thm-plug-in-expectation",
+   "sds/nonparametric-models#def-empirical-distribution"
+  ],
+  [
+   "sds/constructing-estimators#thm-posterior-mean-penalized",
+   "sds/bayesian-inference#def-prior"
+  ],
+  [
+   "sds/constructing-estimators#thm-posterior-mean-penalized",
+   "sds/constructing-estimators#def-penalized-estimate"
+  ],
+  [
+   "sds/constructing-estimators#thm-posterior-mean-penalized",
+   "sds/constructing-estimators#def-posterior-mean"
+  ],
+  [
+   "sds/constructing-estimators#thm-posterior-mean-penalized",
+   "sds/constructing-estimators#thm-penalized-mean"
+  ],
+  [
+   "sds/constructing-estimators#thm-posterior-mean-penalized",
+   "sds/exploratory-descriptive#def-population-parameter"
+  ],
+  [
+   "sds/constructing-estimators#thm-posterior-mean-penalized",
+   "sds/exploratory-descriptive#def-sample-proportion"
+  ],
+  [
+   "sds/constructing-estimators#thm-squared-error-mean",
+   "sds/constructing-estimators#def-m-estimate"
+  ],
+  [
+   "sds/constructing-estimators#thm-squared-error-mean",
+   "sds/constructing-estimators#thm-plug-in-expectation"
+  ],
+  [
+   "sds/constructing-estimators#thm-squared-error-mean",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/constructing-estimators#thm-squared-error-mean",
+   "sds/nonparametric-models#def-empirical-distribution"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-ml",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-ml",
+   "sds/intro-MLEs#def-lik"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-ml",
+   "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-ml",
+   "sds/nonparametric-models#def-order-statistics"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-ml-mse",
+   "sds/constructing-estimators#lem-uniform-max-moments"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-ml-mse",
+   "sds/estimation#def-mse"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-ml-mse",
+   "sds/estimation#thm-mse-expand"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-ml-mse",
+   "sds/intro-MLEs#def-mle"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments",
+   "sds/constructing-estimators#def-method-of-moments"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments",
+   "sds/constructing-estimators#def-sample-moment"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments-mse",
+   "sds/constructing-estimators#lem-uniform-max-moments"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments-mse",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments-mse",
+   "sds/estimation#def-mse"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments-mse",
+   "sds/estimation#def-unbiased"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments-mse",
+   "sds/estimation#thm-unbiased-props"
+  ],
+  [
    "sds/correlation-regression#cor-homoskedastic-deviations",
    "sds/correlation-regression#def-homoskedastic"
   ],
@@ -8553,6 +9077,10 @@
    "sds/data#def-categorical-var"
   ],
   [
+   "sds/exploratory-descriptive#def-covariate-pattern",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
    "sds/exploratory-descriptive#def-observation",
    "pds/probability-basics#def-random-choice"
   ],
@@ -8603,6 +9131,14 @@
   [
    "sds/exploratory-descriptive#def-random-sample",
    "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "sds/exploratory-descriptive#def-replicates",
+   "sds/exploratory-descriptive#def-covariate-pattern"
+  ],
+  [
+   "sds/exploratory-descriptive#def-replicates",
+   "sds/exploratory-descriptive#def-observation"
   ],
   [
    "sds/exploratory-descriptive#def-sample",
@@ -10618,15 +11154,11 @@
   ],
   [
    "sds/logistic-inference#def-pattern-events",
-   "sds/logistic-inference#def-covariate-pattern"
+   "sds/exploratory-descriptive#def-covariate-pattern"
   ],
   [
    "sds/logistic-inference#def-pattern-events",
-   "sds/logistic-inference#def-replicates"
-  ],
-  [
-   "sds/logistic-inference#def-replicates",
-   "sds/logistic-inference#def-covariate-pattern"
+   "sds/exploratory-descriptive#def-replicates"
   ],
   [
    "sds/logistic-inference#def-saturated-deviance",
@@ -12626,7 +13158,7 @@
   ],
   [
    "sds/poisson-regression#def-rate-ratio",
-   "sds/logistic-inference#def-covariate-pattern"
+   "sds/exploratory-descriptive#def-covariate-pattern"
   ],
   [
    "sds/poisson-regression#def-rate-ratio",
@@ -12654,7 +13186,7 @@
   ],
   [
    "sds/poisson-regression#thm-poisson-rate-ratio",
-   "sds/logistic-inference#def-covariate-pattern"
+   "sds/exploratory-descriptive#def-covariate-pattern"
   ],
   [
    "sds/poisson-regression#thm-poisson-rate-ratio",
