@@ -4,7 +4,7 @@
 #### Replicates
 
 <!-- wiktionary-link: wrong-sense: replicates -->
-The **replicates** of the [covariate pattern](#def-covariate-pattern) $\vpredvar^{(k)}$ are the [observations](#def-observation) $\iobs$ whose predictor vector equals $\vpredvar^{(k)}$.
+The **replicates** of the [covariate pattern](#def-covariate-pattern) $\vpredvar^{(k)}$ are the [observations](#def-observation) that have this pattern.
 Let $\nreps_k$ [denote](@mcs:def-denotes) their number:
 
 $$
