@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 23:12:45 (PST)
+Last modified: 2027-01-01 00:10:49 (PST)
 
 This page reviews tests for comparing groups on a categorical outcome: the chi-square test and Fisher’s exact test for contingency tables. It uses the chi-square reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
