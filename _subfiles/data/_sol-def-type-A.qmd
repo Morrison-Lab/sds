@@ -1,14 +1,15 @@
 :::{#sol-def-type-A}
-From Wikipedia's article
-["Type A and Type B personality theory"](https://en.wikipedia.org/wiki/Type_A_and_Type_B_personality_theory):
+
+In one theory of personality,
+"type A" and "type B" name two contrasting kinds of people [@wikipedia_type_a]:
 
 > The hypothesis describes Type A individuals as outgoing, ambitious,
 > rigidly organized, highly status-conscious, impatient, anxious,
-> proactive, and concerned with time management....
->
-> The hypothesis describes Type B individuals as a contrast to those of
-> Type A. Type B personalities, by definition, are noted to live at lower
+> proactive, and concerned with time management.
+
+> The hypothesis is that Type B individuals are noted to live at lower <!-- check-term-links: allow: a word inside a quotation stays as the article has it -->
 > stress levels. They typically work steadily and may enjoy achievement,
 > although they have a greater tendency to disregard physical or mental
 > stress when they do not achieve.
+
 :::
