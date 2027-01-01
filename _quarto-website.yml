@@ -64,6 +64,8 @@ website:
         menu:
           - text: "Estimation"
             href: estimation.qmd
+          - text: "Constructing Estimators"
+            href: constructing-estimators.qmd
           - text: "Statistical Inference"
             href: inference.qmd
           - text: "Prediction Intervals"
@@ -153,6 +155,8 @@ website:
         contents:
           - text: "Estimation"
             href: estimation.qmd
+          - text: "Constructing Estimators"
+            href: constructing-estimators.qmd
           - text: "Statistical Inference"
             href: inference.qmd
           - text: "Prediction Intervals"

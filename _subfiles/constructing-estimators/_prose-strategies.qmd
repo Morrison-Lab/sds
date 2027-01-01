@@ -1,0 +1,5 @@
+An [estimator](#def-estimator) can be any [function](@mcs:def-function) of the data, <!-- check-term-links: allow: "data": the ordinary word -->
+so its definition does not say where a good one comes from.
+Statisticians rarely invent an estimator for one problem.
+They apply a general strategy,
+which turns the problem into a [formula](@mcs:def-closed-form-expression) or a computation.

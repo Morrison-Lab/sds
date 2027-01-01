@@ -1,0 +1,15 @@
+::: {#rem-ml-assumptions}
+#### Assumptions behind maximum likelihood
+
+[Maximum likelihood](#def-mle) assumes a model for the whole [distribution](@pds:def-distribution) of the data, up to its [parameters](#def-population-parameter). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> <!-- check-term-links: allow: "data": the ordinary word -->
+In return, it uses all of the information that the model says the data hold. <!-- check-term-links: allow: "data": the ordinary word -->
+When the model is correct,
+and under regularity conditions,
+[the maximum likelihood estimator is approximately Gaussian around the true value in large samples](#thm-dist-mle). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+
+In @exm-chd-bmi the shape cannot be wrong,
+because every distribution on the values 0 and 1 is a [Bernoulli distribution](@pds:def-bernoulli).
+A model for a [continuous](@pds:def-continuous-rv) [outcome](@pds:def-outcome) is a stronger assumption,
+which can be wrong.
+<!-- one-point-remark-ok: the second paragraph applies the assumption to the running example -->
+:::

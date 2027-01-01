@@ -67,7 +67,7 @@ $$
 &= \frac{1}{\varpar}\paren{\sumin \rvar_\iobs - n\mean}
 && \text{(sum of $n$ copies of $\mean$)}
 \end{aligned}
-$$
+$$ {#eq-gaussian-score-mean}
 
 For the second entry,
 write the [population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\varpar$ as a single variable $v$,
@@ -109,4 +109,4 @@ $$
  + \frac{1}{2}\powf{\varpar}{-2}S
 && \text{(reorder the factors)}
 \end{aligned}
-$$
+$$ {#eq-gaussian-score-variance}

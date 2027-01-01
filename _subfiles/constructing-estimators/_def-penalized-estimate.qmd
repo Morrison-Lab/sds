@@ -1,0 +1,16 @@
+::: {#def-penalized-estimate}
+#### Penalized estimate
+
+Let $\lossf{\rvar, \param}$ be a [real number](@mcs:def-real-numbers) that scores the parameter value $\param$ on an [observation](#def-observation) $\rvar$,
+as for an [M-estimate](#def-m-estimate).
+Let $\penfn$ be a [penalty](#def-penalty),
+and let $\regpar$ be a [nonnegative number](@mcs:def-real-numbers), the weight of the penalty.
+A **penalized estimate** of $\param$ is a value that [minimizes](@mds:def-global-minimizer) the [average](#def-sample-mean) of $\loss$ over the [sample](#def-sample) plus the weighted penalty:
+
+$$
+\eparam \in \argmin_{\param} \cb{\avgin \lossf{\rvar_\iobs, \param} + \regpar \cd \penfnf{\param}}.
+$$ {#eq-def-penalized-estimate}
+
+Source: @wikipedia_regularization_mathematics.
+<!-- no-figure: the figure after the theorem shows how the estimate depends on the weight -->
+:::

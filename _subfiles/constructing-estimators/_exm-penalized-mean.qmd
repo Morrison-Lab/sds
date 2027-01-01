@@ -1,0 +1,71 @@
+::: {#exm-penalized-mean}
+#### A penalty moves the estimated probability of heart disease
+
+In @exm-penalized-estimate, take $\regpar = 2/81$.
+@thm-penalized-mean gives the [penalized estimate](#def-penalized-estimate):
+
+$$
+\ba
+\eprob
+&= \frac{12/81 + (2/81) \cd 0.5}{1 + 2/81}
+&& \text{(weighted average of $12/81$ and $0.5$)}\\
+&= \frac{12 + 2 \cd 0.5}{81 + 2}
+&& \text{(multiply the numerator and the denominator by 81)}\\
+&= \frac{12 + 1}{81 + 2}
+&& \text{(multiply)}\\
+&= \frac{13}{83}
+&& \text{(add)}\\
+&\approx 0.157.
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-penalized-mean}
+
+It is a little closer to $0.5$ than the [sample proportion](#def-sample-proportion), $0.148$.
+@fig-penalized-mean shows that a larger $\regpar$ pulls the [estimate](#def-estimate) farther.
+
+::: {#fig-penalized-mean}
+
+```{r}
+#| label: penalized-mean
+#| code-fold: true
+#| code-summary: "Show the plotting code"
+#| echo: !expr knitr::is_html_output()
+#| fig-height: 3
+#| fig-alt: >-
+#|   A rising curve of the penalized estimate against the penalty weight,
+#|   from 0 to 5. It starts near 0.15 at weight 0, passes 0.32 at weight 1,
+#|   and flattens as it nears a dashed horizontal line at 0.5.
+penalty_grid <- seq(
+  from = 0,
+  to = 5,
+  by = 0.05
+)
+
+penalized_estimates <- tibble::tibble(penalty_weight = penalty_grid) |>
+  dplyr::mutate(
+    estimate = (chd_proportion + penalty_weight * 0.5) / (1 + penalty_weight)
+  ) |>
+  labelled::set_variable_labels(
+    penalty_weight = "Weight of the penalty",
+    estimate = "Estimated probability"
+  )
+
+penalized_estimates |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = penalty_weight,
+    y = estimate
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_hline(
+    yintercept = 0.5,
+    linetype = "dashed"
+  ) +
+  ggplot2::expand_limits(y = 0)
+```
+
+The [penalized estimate](#def-penalized-estimate) of the [probability](@pds:def-probability) of heart disease, for each weight $\regpar$ of the [penalty](#def-penalty).
+The dashed line marks the chosen value, $0.5$.
+
+:::
+:::

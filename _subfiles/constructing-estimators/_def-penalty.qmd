@@ -1,0 +1,11 @@
+::: {#def-penalty}
+#### Penalty
+
+A **penalty** is a [function](@mcs:def-function) $\penfn$ that gives each parameter value $\param$ a [nonnegative number](@mcs:def-real-numbers) $\penfnf{\param}$,
+which is larger for values that we want to avoid.
+
+Source: @wikipedia_regularization_mathematics.
+<!-- wiktionary-link: wrong-sense: penalty -->
+<!-- no-figure: a penalty is any such function; the example gives one -->
+<!-- def-prose-ok: a penalty has no formula of its own -->
+:::

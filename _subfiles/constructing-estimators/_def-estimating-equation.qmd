@@ -1,0 +1,15 @@
+::: {#def-estimating-equation}
+#### Estimating equation
+
+Let $\estfn$ be a [function](@mcs:def-function) of a parameter value and an [observation](#def-observation).
+An **estimating equation** for $\param$
+sets the [sum of $\estfn$ over](@mds:def-summation) the [sample](#def-sample) to zero:
+
+$$
+\sumin \estfnf{\eparam}{\rvar_\iobs} = 0.
+$$ {#eq-def-estimating-equation}
+
+The [estimate](#def-estimate) $\eparam$ is a [solution of](@mds:def-equation-solution) this equation.
+
+Sources: @wikipedia_estimating_equations; @CaseBerg01 [Sec. 10.2.2, p. 485].
+:::

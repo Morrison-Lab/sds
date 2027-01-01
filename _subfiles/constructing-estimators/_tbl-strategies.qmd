@@ -1,0 +1,19 @@
+@tbl-strategies compares the strategies on this page.
+In @exm-chd-bmi the strategies in the first five rows all give $`r chd_fraction`$, with [squared error](@pds:def-squared-error-loss) as the [loss](@pds:def-loss-function). <!-- check-term-links: allow: "rows": rows of the printed table, not of a matrix -->
+They agree because the [mean](@pds:def-expectation) of a [Bernoulli](@pds:def-bernoulli) variable is also its only parameter.
+A [penalty](#def-penalty) or a [prior distribution](#def-prior) moves the [estimate](#def-estimate) toward a chosen value. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+In other problems, or with another loss, the strategies can give different estimates,
+as in @exm-uniform-sample.
+
+| Strategy | You supply | It assumes | Consider it when | Usual properties of the [estimator](#def-estimator) |
+|:---------|:-----------|:-----------|:-----------------|:-----------------|
+| [Plug-in](#def-plug-in-estimate) | a [functional](@mcs:def-functional) | draws from the target [population](#def-population) | the [estimand](#def-estimand) is a simple feature of the [distribution](@pds:def-distribution) <!-- check-term-links: allow: "feature": an ordinary property, not a model input --> | often [consistent](#def-consistent), <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> and can be [biased](#def-biased) |
+| [Method of moments](#def-method-of-moments) | [formulas](@mcs:def-closed-form-expression) for the model's [moments](@pds:def-moment) | correct moment formulas | you need a quick answer or a starting value | often consistent, and can give an impossible value |
+| [Maximum likelihood](#def-mle) | a model for the whole distribution | a correct model | you trust the model and want to use all of its information <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> | consistent, and [approximately Gaussian in large samples, with the inverse information as its variance, under regularity conditions](#thm-dist-mle) |
+| [Loss minimization](#def-m-estimate) | a [loss function](@pds:def-loss-function) | draws from the target population | you know the cost of each error, as in [prediction](@pds:def-prediction) | often consistent for the value with the smallest [expected loss](@pds:def-risk) |
+| [Estimating equation](#def-estimating-equation) | a [function](@mcs:def-function) to [sum](@mds:def-summation) | [expectation](@pds:def-expectation) zero at the true value | you trust one feature of the model, such as its mean <!-- check-term-links: allow: "feature": an ordinary property, not a model input --> | often consistent |
+| [Penalized estimate](#def-penalized-estimate) | a loss, a penalty, and a weight | a weight that suits the problem | the estimate varies too much without a penalty | usually biased, with a smaller [variance](@pds:def-variance) |
+| [Posterior mean](#def-posterior-mean) | a model and a [prior distribution](#def-prior) | a correct model and a reasonable prior | you know something about the parameter before you see the data <!-- check-term-links: allow: "data": the ordinary word --> <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> | usually biased toward the prior mean |
+| [Horvitz--Thompson estimate](#def-ipw-estimate) | the [inclusion probabilities](#def-inclusion-probability) | known, positive [probabilities](@pds:def-probability), and a known population size | the design selects some units more often than others | [unbiased](#def-unbiased), and can vary a lot |
+
+: Eight [estimation strategies](#def-estimation-strategy). {#tbl-strategies tbl-colwidths="[16,19,20,24,21]"}

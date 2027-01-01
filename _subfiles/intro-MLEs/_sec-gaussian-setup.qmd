@@ -43,4 +43,4 @@ $$
  - \frac{1}{2\varpar}\sumin (\rvar_\iobs - \mean)^2
 && \text{(distribute $-\tfrac{n}{2}$)}
 \end{aligned}
-$$
+$$ {#eq-gaussian-llik}

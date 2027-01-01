@@ -1,0 +1,16 @@
+::: {#def-m-estimate}
+#### M-estimate
+
+Let $\lossf{\rvar, \param}$ be a [real number](@mcs:def-real-numbers) that scores the parameter value $\param$ on an [observation](#def-observation) $\rvar$,
+where a smaller number is better.
+Often $\loss$ is a [loss function](@pds:def-loss-function).
+An **M-estimate** of $\param$ is a value that [minimizes](@mds:def-global-minimizer) the [average](#def-sample-mean) of $\loss$ over the [sample](#def-sample):
+
+$$
+\eparam \in \argmin_{\param} \avgin \lossf{\rvar_\iobs, \param}.
+$$ {#eq-def-m-estimate}
+
+Its [estimand](#def-estimand) is the value that minimizes the [expectation](@pds:def-expectation) $\E{\lossf{\Rvar, \param}}$.
+
+Source: @wikipedia_m_estimator.
+:::

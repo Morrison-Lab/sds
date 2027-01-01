@@ -1,0 +1,10 @@
+::: {#exm-penalty}
+#### A penalty on distance from one half
+
+Suppose that we doubt [probabilities](@pds:def-probability) far from one half.
+The [squared](@mds:def-square) [distance](@mds:def-unsigned-difference) from one half is a [penalty](#def-penalty), $\penfnf{\prob} = \sqf{\prob - 0.5}$.
+It is zero at $\prob = 0.5$,
+and it grows to $0.25$ at $\prob = 0$ and at $\prob = 1$.
+
+<!-- no-figure: three values describe this penalty -->
+:::

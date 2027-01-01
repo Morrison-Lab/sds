@@ -1,0 +1,38 @@
+::: {#exr-plug-in-expectation}
+#### Find the plug-in estimate of an expectation
+
+Let $\genfn$ be a [function](@mcs:def-function),
+and let the [estimand](#def-estimand) be the [expectation](@pds:def-expectation) $\param = \E{\genfnf{\Rvar}}$,
+where $\Rvar$ has the [population distribution](#def-population-distribution).
+
+Find the [plug-in estimate](#def-plug-in-estimate) of $\param$
+from [observed values](@pds:def-realization) $\dsn{\rvar}$.
+<!-- check-literal-math-letters: ignore-file: U is the index of a randomly chosen observation -->
+:::
+
+{{< slidebreak >}}
+
+::: {#sol-plug-in-expectation}
+#### Find the plug-in estimate of an expectation
+
+The [estimand](#def-estimand) is a [functional](@mcs:def-functional) $\functional$ of the [population distribution](#def-population-distribution) $\popdist$:
+$\functionalf{\popdist}$ is the [expectation of](@pds:def-expectation) $\genfnf{\Rvar}$ when $\Rvar$ has the [distribution](@pds:def-distribution) $\popdist$.
+So the [plug-in estimate](#def-plug-in-estimate) is the [expectation of](@pds:def-expectation) $\genfnf{\Rvar}$
+when $\Rvar$ has the [empirical distribution](#def-empirical-distribution).
+Let $U$ be the index of an [observation](#def-observation) [chosen at random](@pds:def-random-choice) from $1, \ldots, \nobs$,
+so that $\rvar_U$ has the empirical distribution.
+
+$$
+\ba
+\functionalf{\Est{\popdist}}
+&= \E{\genfnf{\rvar_U}}
+&& \text{(definition of the plug-in estimate)}\\
+&= \sumin \genfnf{\rvar_\iobs} \cd \Prf{U = \iobs}
+&& \text{(expectation of a function of a discrete random variable)}\\
+&= \sumin \genfnf{\rvar_\iobs} \cd \frac{1}{\nobs}
+&& \text{(each index is equally likely)}\\
+&= \avgin \genfnf{\rvar_\iobs}
+&& \text{(move the constant factor)}
+\ea
+$$ {#eq-sol-plug-in-expectation}
+:::

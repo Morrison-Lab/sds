@@ -1,0 +1,19 @@
+::: {#thm-squared-error-mean}
+#### The sample mean minimizes the average squared error
+
+For [observed values](@pds:def-realization) $\dsn{\rvar}$,
+the only [M-estimate](#def-m-estimate) under [squared error loss](@pds:def-squared-error-loss)
+is the [sample mean](#def-sample-mean) $\rvarbar$:
+
+$$
+\argmin_{\mean} \avgin \sqf{\rvar_\iobs - \mean} = \set{\rvarbar}.
+$$ {#eq-thm-squared-error-mean}
+:::
+
+::: proof
+An [average](#def-sample-mean) [squared error](@pds:def-squared-error-loss) is the [expectation of](@pds:def-expectation) $\sqf{\Rvar - \mean}$
+when $\Rvar$ has the [empirical distribution](#def-empirical-distribution),
+[because the expectation of a function under that distribution is its sample average](#thm-plug-in-expectation).
+[The mean of a distribution is the one constant that minimizes the expected squared error](@pds:cor-best-constant).
+The mean of the empirical distribution is $\rvarbar$.
+:::

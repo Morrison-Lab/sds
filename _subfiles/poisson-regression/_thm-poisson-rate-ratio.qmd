@@ -5,7 +5,7 @@ In a [Poisson regression model](poisson-regression.qmd#def-poisson-regression),
 suppose [covariate](model-validation.qmd#def-covariate) $x_j$ enters the [linear function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-linear-function) $\lnf{\lambda(\vx)}$
 only through the single [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) $\b_j x_j$
 (no interactions or transformations involving $x_j$).
-Let $\vx$ and $\vxs$ be two [covariate patterns](logistic-inference.qmd#def-covariate-pattern)
+Let $\vx$ and $\vxs$ be two [covariate patterns](#def-covariate-pattern)
 that are identical except that $x_j = a$ and $x^*_j = b$.
 Then
 

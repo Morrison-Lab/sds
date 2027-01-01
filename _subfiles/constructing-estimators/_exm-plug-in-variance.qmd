@@ -1,0 +1,16 @@
+::: {#exm-plug-in-variance}
+#### Two estimates of a variance
+
+Suppose the [observed values](@pds:def-realization) are $4, 1, 7, 3$,
+as in @exm-empirical-distribution.
+The [sum](@mds:def-summation) of their [squared](@mds:def-square) [deviations](@pds:def-deviation) from their [mean](#def-sample-mean), $\rvarbar = 3.75$, is $18.75$.
+The [plug-in estimate](#def-plug-in-estimate) of the [variance](@pds:def-variance) is $\evarpar = 18.75 / 4 \approx 4.69$.
+The [sample variance](#def-sample-variance) divides by $\nobs - 1$ instead,
+and is $18.75 / 3 = 6.25$.
+
+As @exm-biased-variance-mle shows,
+the sample variance is [unbiased](#def-unbiased),
+and the [plug-in](#def-plug-in-estimate) [estimator](#def-estimator) has an [expectation](@pds:def-expectation) that is too small by $\varpar / \nobs$.
+
+<!-- no-figure: the example is a hand calculation with four numbers -->
+:::

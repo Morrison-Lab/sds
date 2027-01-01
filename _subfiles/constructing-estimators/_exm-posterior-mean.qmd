@@ -1,0 +1,25 @@
+::: {#exm-posterior-mean}
+#### Posterior mean of a Bernoulli probability
+
+In @exm-chd-bmi, give $\prob$ the [uniform prior](#def-flat-prior), $\dBetaf{1, 1}$. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+The [sample](#def-sample) has 12 men who developed CHD and 69 who did not,
+so [the posterior distribution of $\prob$ is $\dBetaf{1 + 12, 1 + 69}$](#exm-beta-bernoulli), or $\dBetaf{13, 70}$. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+[The mean of that distribution](@pds:thm-beta-mean) is the [posterior mean](#def-posterior-mean):
+
+$$
+\ba
+\eprob
+&= \frac{13}{13 + 70}
+&& \text{(mean of a beta distribution)}\\
+&= \frac{13}{83}
+&& \text{(add)}\\
+&\approx 0.157.
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-posterior-mean}
+
+The [posterior density](#def-posterior) peaks at a different value, the [sample proportion](#def-sample-proportion) $12/81$, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+because [the maximum a posteriori estimate under a uniform prior is the maximum likelihood estimate](#exm-map-beta-bernoulli). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+
+<!-- no-figure: the example compares two numbers -->
+:::

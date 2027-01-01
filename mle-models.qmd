@@ -257,6 +257,12 @@ resources:
 
 {{< include sds/_subfiles/intro-MLEs/_sec-gaussian-information.qmd >}}
 
+{{< slidebreak >}}
+
+# The two models side by side {#sec-mle-models-compared}
+
+{{< include sds/_subfiles/intro-MLEs/_tbl-bernoulli-gaussian-mle.qmd >}}
+
 # Practice exercises {#sec-mle-practice}
 
 {{< include sds/_subfiles/intro-MLEs/_exr-prac-binom-lik.qmd >}}

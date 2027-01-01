@@ -1,0 +1,25 @@
+::: {#thm-uniform-moments}
+#### The method of moments estimate of a uniform maximum is twice the sample mean
+
+Let $\dsn{\rvar}$ be [observed values](@pds:def-realization) of [independent](@pds:def-iid) [random variables](@pds:def-random-variable) with the [uniform distribution](@pds:def-uniform) on $[0, \param]$,
+where the positive number $\param$ is unknown.
+The [method of moments](#def-method-of-moments) [estimate](#def-estimate) $\eparam$ of $\param$ is twice the [sample mean](#def-sample-mean) $\rvarbar$:
+
+$$
+\eparam = 2 \rvarbar.
+$$ {#eq-thm-uniform-moments}
+:::
+
+::: proof
+[The expectation of a uniform random variable is the midpoint of its interval](@pds:exm-expectation-uniform), $\param / 2$.
+This model has one parameter,
+so the [estimate](#def-estimate) sets the first [raw moment](@pds:def-moment) equal to the first [sample moment](#def-sample-moment):
+
+$$
+\ba
+\eparam / 2 &= \rvarbar\\
+\eparam &= 2 \rvarbar
+&& \text{(multiply both sides by 2)}
+\ea
+$$ {#eq-proof-uniform-moments}
+:::
