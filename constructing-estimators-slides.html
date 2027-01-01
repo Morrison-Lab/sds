@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 16:21:25 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 16:59:38 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -373,7 +373,6 @@ text-align: center;
 <p><span id="eq-def-estimation-strategy"><span class="math display">\[
 S: \mathopen{}\left(\mathcal{M}, \theta\right)\mathclose{} \mapsto \hat{\theta}(\cdot).
 \tag{1}\]</span></span></p>
-<p>Some strategies also need a choice from you, such as a <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function" class="cross-site-xref">loss function</a>. Each choice gives its own rule <span class="math inline">\(S\)</span>.</p>
 <p>See <span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">Sec. 7.2, p.&nbsp;312</span>]</a></span> for methods of finding estimators. <!-- no-figure: a rule for choosing an estimator has no shape to draw --> <!-- check-literal-math-letters: ignore-file: S names a strategy in this definition only --></p>
 </div>
 </section><section class="slide level2"><div id="exm-chd-bmi" class="theorem example">
@@ -396,11 +395,14 @@ S: \mathopen{}\left(\mathcal{M}, \theta\right)\mathclose{} \mapsto \hat{\theta}(
 </div>
 </div>
 <p>Let <span class="math inline">\(y_i= 1\)</span> if man <span class="math inline">\(i\)</span> developed CHD, and <span class="math inline">\(y_i= 0\)</span> otherwise. Model these <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcomes</a> of <span class="math inline">\(n= 81\)</span> men as a <a href="exploratory-descriptive.html#def-random-sample">random sample</a> from a <a href="exploratory-descriptive.html#def-population">population</a> of similar men, <span class="math inline">\(Y_1, \ldots, Y_n \ \sim_{\operatorname{iid}}\ \operatorname{Bernoulli}(\pi)\)</span>. The <a href="estimation.html#def-estimand">estimand</a> is <span class="math inline">\(\pi\)</span>, the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that a man from that population develops CHD.</p>
-<p>This page applies one <a href="#/def-estimation-strategy">estimation strategy</a> after another to this estimand. With <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss" class="cross-site-xref">squared error</a> as the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function" class="cross-site-xref">loss</a> for <a href="#/def-m-estimate">loss minimization</a>, <!-- check-forward-crossrefs: allow: this page defines loss minimization in a later section, and the link leads there --> each strategy on this page turns out to choose the same <a href="estimation.html#def-estimate">estimate</a>, the <a href="exploratory-descriptive.html#def-sample-proportion">sample proportion</a> <span class="math inline">\(\hat{\pi}= 12/81 \approx 0.148\)</span>.</p>
+<p>This page applies one <a href="#/def-estimation-strategy">estimation strategy</a> after another to this estimand, until the section on weighting, which uses all the men in the study and a different estimand. With <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss" class="cross-site-xref">squared error</a> as the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function" class="cross-site-xref">loss</a> for <a href="#/def-m-estimate">loss minimization</a>, <!-- check-forward-crossrefs: allow: this page defines loss minimization in a later section, and the link leads there --> the strategies that use neither a <a href="#/def-penalty">penalty</a> nor a <a href="bayesian-inference.html#def-prior">prior distribution</a> all choose the same <a href="estimation.html#def-estimate">estimate</a>, <!-- check-forward-crossrefs: allow: this page introduces both in later sections, and the links lead to their definitions --> the <a href="exploratory-descriptive.html#def-sample-proportion">sample proportion</a> <span class="math inline">\(\hat{\pi}= 12/81 \approx 0.148\)</span>.</p>
 <!-- no-figure: the data are two counts, which the table shows -->
 </div>
+</section><section class="slide level2"><div id="rem-strategy-inputs" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (Some strategies need another choice). </span>Some strategies also need a choice from you, such as a <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function" class="cross-site-xref">loss function</a>. Later sections add three more choices of this kind: a <a href="#/def-penalty">penalty</a> with its weight, a <a href="bayesian-inference.html#def-prior">prior distribution</a>, and the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a> with which a design selects units. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> Each choice gives its own rule <span class="math inline">\(S\)</span>. <!-- check-literal-math-letters: ignore-file: S is the strategy in the definition --></p>
+</div>
 </section><section class="slide level2"><div id="rem-strategy-formula" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (A formula for an estimate is a result, not its definition). </span>An <a href="#/def-estimation-strategy">estimation strategy</a> defines an <a href="estimation.html#def-estimate">estimate</a> as the answer to a problem, such as finding the value that <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer" class="cross-site-xref">minimizes</a> an <a href="exploratory-descriptive.html#def-sample-mean">average</a>. A <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-closed-form-expression" class="cross-site-xref">formula for</a> that answer needs a proof. Some of these problems have no such <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-closed-form-expression" class="cross-site-xref">formula</a>, and then a computer finds the estimate numerically.</p>
+<p><span class="proof-title"><em>Remark 2</em> (A formula for an estimate is a result, not its definition). </span>An <a href="#/def-estimation-strategy">estimation strategy</a> defines an <a href="estimation.html#def-estimate">estimate</a> as the answer to a problem, such as finding the value that <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer" class="cross-site-xref">minimizes</a> an <a href="exploratory-descriptive.html#def-sample-mean">average</a>. A <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-closed-form-expression" class="cross-site-xref">formula for</a> that answer needs a proof. Some of these problems have no such <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-closed-form-expression" class="cross-site-xref">formula</a>, and then a computer finds the estimate numerically.</p>
 </div>
 </section><section id="matching-the-sample" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> Matching the sample</h2>
@@ -491,7 +493,7 @@ S: \mathopen{}\left(\mathcal{M}, \theta\right)\mathclose{} \mapsto \hat{\theta}(
 <!-- no-figure: the example is a hand calculation with four numbers -->
 </div>
 </section><section class="slide level2"><div id="rem-plug-in-assumptions" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (Assumptions behind a plug-in estimate). </span>A <a href="#/def-plug-in-estimate">plug-in estimate</a> needs no model for the shape of the <a href="exploratory-descriptive.html#def-population-distribution">population distribution</a>. It needs two conditions:</p>
+<p><span class="proof-title"><em>Remark 3</em> (Assumptions behind a plug-in estimate). </span>A <a href="#/def-plug-in-estimate">plug-in estimate</a> needs no model for the shape of the <a href="exploratory-descriptive.html#def-population-distribution">population distribution</a>. It needs two conditions:</p>
 <ul>
 <li>the <a href="exploratory-descriptive.html#def-observation">observations</a> are draws from the <a href="exploratory-descriptive.html#def-population">population</a> that the <a href="estimation.html#def-estimand">estimand</a> describes;</li>
 <li>the <a href="nonparametric-models.html#def-empirical-distribution">empirical distribution</a> is close to the population distribution, in the features that the estimand uses. <!-- check-term-links: allow: "features": ordinary properties, not model inputs -->
@@ -544,7 +546,7 @@ S: \mathopen{}\left(\mathcal{M}, \theta\right)\mathclose{} \mapsto \hat{\theta}(
 <!-- no-figure: the example solves one equation -->
 </div>
 </section><section class="slide level2"><div id="rem-moments-assumptions" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Assumptions behind the method of moments). </span>The <a href="#/def-method-of-moments">method of moments</a> assumes that:</p>
+<p><span class="proof-title"><em>Remark 4</em> (Assumptions behind the method of moments). </span>The <a href="#/def-method-of-moments">method of moments</a> assumes that:</p>
 <ul>
 <li>the <a href="exploratory-descriptive.html#def-observation">observations</a> are <a href="https://morrison-lab.github.io/pds/independence.html#def-ident" class="cross-site-xref">identically distributed</a>;</li>
 <li>the model’s <a href="https://morrison-lab.github.io/mcs/chapters/recurrences-growth.html#def-closed-form-expression" class="cross-site-xref">formulas</a> for its first <span class="math inline">\(k\)</span> <a href="https://morrison-lab.github.io/pds/moments.html#def-moment" class="cross-site-xref">moments</a> are correct;</li>
@@ -611,7 +613,7 @@ Figure&nbsp;1: The <a href="intro-MLEs.html#def-lik">likelihood</a> of the <a hr
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-ml-assumptions" class="proof remark">
-<p><span class="proof-title"><em>Remark 4</em> (Assumptions behind maximum likelihood). </span><a href="intro-MLEs.html#def-mle">Maximum likelihood</a> assumes a model for the whole <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of the data, up to its <a href="exploratory-descriptive.html#def-population-parameter">parameters</a>. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> <!-- check-term-links: allow: "data": the ordinary word --> In return, it uses all of the information that the model says the data hold. <!-- check-term-links: allow: "data": the ordinary word --> When the model is correct, and under regularity conditions, <a href="intro-MLEs.html#thm-dist-mle">the estimator is approximately Gaussian around the true value in large samples</a>. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --></p>
+<p><span class="proof-title"><em>Remark 5</em> (Assumptions behind maximum likelihood). </span><a href="intro-MLEs.html#def-mle">Maximum likelihood</a> assumes a model for the whole <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of the data, up to its <a href="exploratory-descriptive.html#def-population-parameter">parameters</a>. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> <!-- check-term-links: allow: "data": the ordinary word --> In return, it uses all of the information that the model says the data hold. <!-- check-term-links: allow: "data": the ordinary word --> When the model is correct, and under regularity conditions, <a href="intro-MLEs.html#thm-dist-mle">the maximum likelihood estimator is approximately Gaussian around the true value in large samples</a>. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --></p>
 <p>In <a href="#/exm-chd-bmi" class="quarto-xref">Example&nbsp;1</a> the shape cannot be wrong, because every distribution on the values 0 and 1 is a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli distribution</a>. A model for a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv" class="cross-site-xref">continuous</a> <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> is a stronger assumption, which can be wrong. <!-- one-point-remark-ok: the second paragraph applies the assumption to the running example --></p>
 </div>
 </section><section class="slide level2"><h3 data-number="3.2" id="loss-minimization">
@@ -724,7 +726,7 @@ Figure&nbsp;2: The <a href="exploratory-descriptive.html#def-sample-mean">averag
 <!-- no-figure: the example is a hand calculation with four numbers -->
 </div>
 </section><section class="slide level2"><div id="rem-m-estimate-cases" class="proof remark">
-<p><span class="proof-title"><em>Remark 5</em> (Familiar estimates that minimize an average). </span>Several <a href="estimation.html#def-estimate">estimates</a> are <a href="#/def-m-estimate">M-estimates</a>, or minimize an <a href="exploratory-descriptive.html#def-sample-mean">average</a> in the same way:</p>
+<p><span class="proof-title"><em>Remark 6</em> (Familiar estimates that minimize an average). </span>Several <a href="estimation.html#def-estimate">estimates</a> are <a href="#/def-m-estimate">M-estimates</a>, or minimize an <a href="exploratory-descriptive.html#def-sample-mean">average</a> in the same way:</p>
 <ul>
 <li>
 <strong><a href="correlation-regression.html#def-ols">Ordinary least squares</a></strong> uses the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss" class="cross-site-xref">squared error</a> of a regression model’s <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">prediction</a>. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
@@ -738,21 +740,182 @@ Figure&nbsp;2: The <a href="exploratory-descriptive.html#def-sample-mean">averag
 </ul>
 </div>
 </section><section class="slide level2"><div id="rem-m-estimate-assumptions" class="proof remark">
-<p><span class="proof-title"><em>Remark 6</em> (Assumptions behind loss minimization). </span>An <a href="#/def-m-estimate">M-estimate</a> assumes that the <a href="exploratory-descriptive.html#def-observation">observations</a> are draws from the <a href="exploratory-descriptive.html#def-population">population</a> that the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-risk" class="cross-site-xref">risk</a> describes, and that the <a href="exploratory-descriptive.html#def-sample-mean">average</a> <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function" class="cross-site-xref">loss</a> is close to the risk near its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum" class="cross-site-xref">minimum</a>. It does not need a model for the whole <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a>.</p>
+<p><span class="proof-title"><em>Remark 7</em> (Assumptions behind loss minimization). </span>An <a href="#/def-m-estimate">M-estimate</a> assumes that the <a href="exploratory-descriptive.html#def-observation">observations</a> are draws from the <a href="exploratory-descriptive.html#def-population">population</a> that the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-risk" class="cross-site-xref">risk</a> describes, and that the <a href="exploratory-descriptive.html#def-sample-mean">average</a> <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function" class="cross-site-xref">loss</a> is close to the risk near its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum" class="cross-site-xref">minimum</a>. It does not need a model for the whole <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a>.</p>
 <p>The loss decides what is <a href="estimation.html#def-estimate">estimated</a>: <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss" class="cross-site-xref">squared error</a> leads to the <a href="exploratory-descriptive.html#def-sample-mean">sample mean</a>, and absolute error leads to the <a href="exploratory-descriptive.html#def-sample-median">sample median</a>. <!-- check-term-links: allow: "absolute": part of the name of the loss --> So choose the loss from the question, before looking at the answer that it gives. <!-- one-point-remark-ok: both paragraphs say what the choice of a loss commits you to --></p>
+</div>
+</section><section class="slide level2"><h3 data-number="3.3" id="penalized-estimates">
+<span class="header-section-number">3.3</span> Penalized estimates</h3>
+<!-- No slidebreak here: the heading shares its slide with the def-penalty div. -->
+<div id="def-penalty" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (Penalty)</strong></span> A <strong>penalty</strong> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(J\)</span> that gives each parameter value <span class="math inline">\(\theta\)</span> a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">nonnegative number</a> <span class="math inline">\({J\mathopen{}\left(\theta\right)\mathclose{}}\)</span>, which is larger for values that we want to avoid.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_regularization_mathematics">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. <!-- wiktionary-link: wrong-sense: penalty --> <!-- no-figure: a penalty is any such function; the example gives one --> <!-- def-prose-ok: a penalty has no formula of its own --></p>
+</div>
+</section><section class="slide level2"><div id="exm-penalty" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (A penalty on distance from one half)</strong></span> Suppose that we doubt <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a> far from one half. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squared</a> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-unsigned-difference" class="cross-site-xref">distance</a> from one half is a <a href="#/def-penalty">penalty</a>, <span class="math inline">\({J\mathopen{}\left(\pi\right)\mathclose{}} = {\mathopen{}\left(\pi- 0.5\right)\mathclose{}}^{2}\)</span>. It is zero at <span class="math inline">\(\pi= 0.5\)</span>, and it grows to <span class="math inline">\(0.25\)</span> at <span class="math inline">\(\pi= 0\)</span> and at <span class="math inline">\(\pi= 1\)</span>.</p>
+<!-- no-figure: three values describe this penalty -->
+</div>
+</section><section class="slide level2"><div id="def-penalized-estimate" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7 (Penalized estimate)</strong></span> Let <span class="math inline">\({L\mathopen{}\left(x, \theta\right)\mathclose{}}\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real number</a> that scores the parameter value <span class="math inline">\(\theta\)</span> on an <a href="exploratory-descriptive.html#def-observation">observation</a> <span class="math inline">\(x\)</span>, as for an <a href="#/def-m-estimate">M-estimate</a>. Let <span class="math inline">\(J\)</span> be a <a href="#/def-penalty">penalty</a>, and let <span class="math inline">\(\lambda\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">nonnegative number</a>, the weight of the penalty. A <strong>penalized estimate</strong> of <span class="math inline">\(\theta\)</span> is a value that <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer" class="cross-site-xref">minimizes</a> the <a href="exploratory-descriptive.html#def-sample-mean">average</a> of <span class="math inline">\(L\)</span> over the <a href="exploratory-descriptive.html#def-sample">sample</a> plus the weighted penalty:</p>
+<p><span id="eq-def-penalized-estimate"><span class="math display">\[
+\hat{\theta}\in \arg \min_{\theta} \mathopen{}\left\{\frac{1}{n}\sum_{i=1}^n{L\mathopen{}\left(x_i, \theta\right)\mathclose{}} + \lambda\cdot{J\mathopen{}\left(\theta\right)\mathclose{}}\right\}\mathclose{}.
+\tag{16}\]</span></span></p>
+<p>Source: <span class="citation" data-cites="wikipedia_regularization_mathematics">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. <!-- no-figure: the figure after the theorem shows how the estimate depends on the weight --></p>
+</div>
+</section><section class="slide level2"><div id="exm-penalized-estimate" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (A penalized average squared error)</strong></span> In <a href="#/exm-chd-bmi" class="quarto-xref">Example&nbsp;1</a>, use <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss" class="cross-site-xref">squared error loss</a> and the <a href="#/def-penalty">penalty</a> in <a href="#/exm-penalty" class="quarto-xref">Example&nbsp;10</a>. The <a href="#/def-penalized-estimate">penalized estimate</a> of <span class="math inline">\(\pi\)</span> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer" class="cross-site-xref">minimizes</a></p>
+<p><span id="eq-exm-penalized-estimate"><span class="math display">\[
+\frac{1}{n}\sum_{i=1}^n{\mathopen{}\left(y_i- \pi\right)\mathclose{}}^{2} + \lambda\cdot{\mathopen{}\left(\pi- 0.5\right)\mathclose{}}^{2}.
+\tag{17}\]</span></span></p>
+<p>With <span class="math inline">\(\lambda= 0\)</span>, it is the <a href="#/def-m-estimate">M-estimate</a>, <span class="math inline">\(12/81\)</span>. As <span class="math inline">\(\lambda\)</span> grows, the second term matters more, and the <a href="estimation.html#def-estimate">estimate</a> moves toward <span class="math inline">\(0.5\)</span>.</p>
+<!-- no-figure: a later example plots this estimate against the weight -->
+</div>
+</section><section class="slide level2"><div id="exr-penalized-mean" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (Minimize a penalized average squared error)</strong></span> Penalize the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squared</a> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-unsigned-difference" class="cross-site-xref">distance</a> between a candidate <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> <span class="math inline">\(\mu\)</span> and a value <span class="math inline">\(\mu_0\)</span> that you choose in advance.</p>
+<p>Find the value <span class="math inline">\(\hat{\mu}\)</span> that <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer" class="cross-site-xref">minimizes</a></p>
+<p><span id="eq-exr-penalized-mean"><span class="math display">\[
+\frac{1}{n}\sum_{i=1}^n{\mathopen{}\left(x_i- \mu\right)\mathclose{}}^{2} + \lambda\cdot{\mathopen{}\left(\mu- \mu_0\right)\mathclose{}}^{2}.
+\tag{18}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="sol-penalized-mean" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em> (Minimize a penalized average squared error). </span><a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">Differentiate</a> with respect to <span class="math inline">\(\mu\)</span>:</p>
+<p><span id="eq-sol-penalized-derivative"><span class="math display">\[
+\begin{aligned}
+\frac{\partial}{\partial \mu} \mathopen{}\left\{\frac{1}{n}\sum_{i=1}^n{\mathopen{}\left(x_i- \mu\right)\mathclose{}}^{2} + \lambda\cdot{\mathopen{}\left(\mu- \mu_0\right)\mathclose{}}^{2}\right\}\mathclose{}
+&amp;= \frac{\partial}{\partial \mu} \frac{1}{n}\sum_{i=1}^n{\mathopen{}\left(x_i- \mu\right)\mathclose{}}^{2} + \lambda\cdot\frac{\partial}{\partial \mu} {\mathopen{}\left(\mu- \mu_0\right)\mathclose{}}^{2}
+&amp;&amp; \text{(derivative of a sum)}\\
+&amp;= -2 \mathopen{}\left({\bar{x}}- \mu\right)\mathclose{} + \lambda\cdot\frac{\partial}{\partial \mu} {\mathopen{}\left(\mu- \mu_0\right)\mathclose{}}^{2}
+&amp;&amp; \text{(derivative of the average squared error)}\\
+&amp;= -2 \mathopen{}\left({\bar{x}}- \mu\right)\mathclose{} + 2 \lambda\mathopen{}\left(\mu- \mu_0\right)\mathclose{}
+&amp;&amp; \text{(chain rule; $\mu- \mu_0$ has derivative 1)}
+\end{aligned}
+\tag{19}\]</span></span></p>
+<p><a href="#/sol-squared-error-mean" class="quarto-xref">Solution&nbsp;3</a> works out the second step. Set the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> to zero at <span class="math inline">\(\hat{\mu}\)</span>:</p>
+<p><span id="eq-sol-penalized-mean"><span class="math display">\[
+\begin{aligned}
+-2 \mathopen{}\left({\bar{x}}- \hat{\mu}\right)\mathclose{} + 2 \lambda\mathopen{}\left(\hat{\mu}- \mu_0\right)\mathclose{} &amp;= 0\\
+-\mathopen{}\left({\bar{x}}- \hat{\mu}\right)\mathclose{} + \lambda\mathopen{}\left(\hat{\mu}- \mu_0\right)\mathclose{} &amp;= 0
+&amp;&amp; \text{(divide both sides by 2)}\\
+-{\bar{x}}+ \hat{\mu}+ \lambda\hat{\mu}- \lambda\mu_0 &amp;= 0
+&amp;&amp; \text{(expand the products)}\\
+\hat{\mu}+ \lambda\hat{\mu}&amp;= {\bar{x}}+ \lambda\mu_0
+&amp;&amp; \text{(add ${\bar{x}}+ \lambda\mu_0$ to both sides)}\\
+\mathopen{}\left(1 + \lambda\right)\mathclose{} \hat{\mu}&amp;= {\bar{x}}+ \lambda\mu_0
+&amp;&amp; \text{(factor out $\hat{\mu}$)}\\
+\hat{\mu}&amp;= \frac{{\bar{x}}+ \lambda\mu_0}{1 + \lambda}
+&amp;&amp; \text{(divide both sides by $1 + \lambda$, which is positive)}
+\end{aligned}
+\tag{20}\]</span></span></p>
+<p>As a function of <span class="math inline">\(\mu\)</span>, the derivative is a line with the positive <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slope</a> <span class="math inline">\(2 \mathopen{}\left(1 + \lambda\right)\mathclose{}\)</span>. So it is negative below <span class="math inline">\(\hat{\mu}\)</span> and positive above it, and the penalized average is smallest at <span class="math inline">\(\hat{\mu}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="thm-penalized-mean" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3 (The penalized estimate of a mean is a weighted average of the sample mean and the chosen value)</strong></span> Let <span class="math inline">\(x_1, \ldots, x_n\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed values</a>, let <span class="math inline">\(\mu_0\)</span> be a chosen value, and let the <a href="#/def-penalty">penalty</a> be the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squared</a> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-unsigned-difference" class="cross-site-xref">distance</a> <span class="math inline">\({J\mathopen{}\left(\mu\right)\mathclose{}} = {\mathopen{}\left(\mu- \mu_0\right)\mathclose{}}^{2}\)</span>. Under <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss" class="cross-site-xref">squared error loss</a> with weight <span class="math inline">\(\lambda\)</span>, there is one <a href="#/def-penalized-estimate">penalized estimate</a> <span class="math inline">\(\hat{\mu}\)</span>. It is a <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average" class="cross-site-xref">weighted average</a> of the <a href="exploratory-descriptive.html#def-sample-mean">sample mean</a> <span class="math inline">\({\bar{x}}\)</span> and <span class="math inline">\(\mu_0\)</span>:</p>
+<p><span id="eq-thm-penalized-mean"><span class="math display">\[
+\hat{\mu}= \frac{{\bar{x}}+ \lambda\mu_0}{1 + \lambda}.
+\tag{21}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(X\)</span> be a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> with a two-part <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a>. With <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(1 / \mathopen{}\left(1 + \lambda\right)\mathclose{}\)</span> it is a draw from the <a href="nonparametric-models.html#def-empirical-distribution">empirical distribution</a> of the <a href="exploratory-descriptive.html#def-sample">sample</a>, and with probability <span class="math inline">\(\lambda/ \mathopen{}\left(1 + \lambda\right)\mathclose{}\)</span> it is <span class="math inline">\(\mu_0\)</span>. The <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expectation of</a> <span class="math inline">\({\mathopen{}\left(X- \mu\right)\mathclose{}}^{2}\)</span> is the penalized average divided by <span class="math inline">\(1 + \lambda\)</span>:</p>
+<p><span id="eq-proof-penalized-mean"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[{\mathopen{}\left(X- \mu\right)\mathclose{}}^{2}\right]\mathclose{}}
+= \frac{1}{1 + \lambda} \mathopen{}\left\{\frac{1}{n}\sum_{i=1}^n{\mathopen{}\left(x_i- \mu\right)\mathclose{}}^{2} + \lambda\cdot{\mathopen{}\left(\mu_0 - \mu\right)\mathclose{}}^{2}\right\}\mathclose{}.
+\tag{22}\]</span></span></p>
+<p>Dividing by a positive constant does not change where a function is smallest. <a href="https://morrison-lab.github.io/pds/loss-risk.html#cor-best-constant" class="cross-site-xref">The mean of a distribution is the one constant that minimizes the expected squared error</a>, and the mean of <span class="math inline">\(X\)</span> is <span class="math inline">\(\mathopen{}\left({\bar{x}}+ \lambda\mu_0\right)\mathclose{} / \mathopen{}\left(1 + \lambda\right)\mathclose{}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-penalized-mean" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (A penalty moves the estimated probability of heart disease)</strong></span> In <a href="#/exm-penalized-estimate" class="quarto-xref">Example&nbsp;11</a>, take <span class="math inline">\(\lambda= 2/81\)</span>. <a href="#/thm-penalized-mean" class="quarto-xref">Theorem&nbsp;3</a> gives the <a href="#/def-penalized-estimate">penalized estimate</a>:</p>
+<p><span id="eq-exm-penalized-mean"><span class="math display">\[
+\begin{aligned}
+\hat{\pi}
+&amp;= \frac{12/81 + (2/81) \cdot 0.5}{1 + 2/81}
+&amp;&amp; \text{(weighted average of $12/81$ and $0.5$)}\\
+&amp;= \frac{12 + 2 \cdot 0.5}{81 + 2}
+&amp;&amp; \text{(multiply the numerator and the denominator by 81)}\\
+&amp;= \frac{12 + 1}{81 + 2}
+&amp;&amp; \text{(multiply)}\\
+&amp;= \frac{13}{83}
+&amp;&amp; \text{(add)}\\
+&amp;\approx 0.157.
+&amp;&amp; \text{(divide)}
+\end{aligned}
+\tag{23}\]</span></span></p>
+<p>It is a little closer to <span class="math inline">\(0.5\)</span> than the <a href="exploratory-descriptive.html#def-sample-proportion">sample proportion</a>, <span class="math inline">\(0.148\)</span>. <a href="#/fig-penalized-mean" class="quarto-xref">Figure&nbsp;3</a> shows that a larger <span class="math inline">\(\lambda\)</span> pulls the <a href="estimation.html#def-estimate">estimate</a> farther.</p>
+<details class="code-fold"><summary>Show the plotting code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>penalty_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(</span>
+<span id="cb4-2"><a aria-label="2"></a>  <span class="at">from =</span> <span class="dv">0</span>,</span>
+<span id="cb4-3"><a aria-label="3"></a>  <span class="at">to =</span> <span class="dv">5</span>,</span>
+<span id="cb4-4"><a aria-label="4"></a>  <span class="at">by =</span> <span class="fl">0.05</span></span>
+<span id="cb4-5"><a aria-label="5"></a>)</span>
+<span id="cb4-6"><a aria-label="6"></a></span>
+<span id="cb4-7"><a aria-label="7"></a>penalized_estimates <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">penalty_weight =</span> penalty_grid) <span class="sc">|&gt;</span></span>
+<span id="cb4-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb4-9"><a aria-label="9"></a>    <span class="at">estimate =</span> (chd_proportion <span class="sc">+</span> penalty_weight <span class="sc">*</span> <span class="fl">0.5</span>) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> penalty_weight)</span>
+<span id="cb4-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb4-11"><a aria-label="11"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb4-12"><a aria-label="12"></a>    <span class="at">penalty_weight =</span> <span class="st">"Weight of the penalty"</span>,</span>
+<span id="cb4-13"><a aria-label="13"></a>    <span class="at">estimate =</span> <span class="st">"Estimated probability"</span></span>
+<span id="cb4-14"><a aria-label="14"></a>  )</span>
+<span id="cb4-15"><a aria-label="15"></a></span>
+<span id="cb4-16"><a aria-label="16"></a>penalized_estimates <span class="sc">|&gt;</span></span>
+<span id="cb4-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb4-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb4-19"><a aria-label="19"></a>    <span class="at">x =</span> penalty_weight,</span>
+<span id="cb4-20"><a aria-label="20"></a>    <span class="at">y =</span> estimate</span>
+<span id="cb4-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb4-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb4-24"><a aria-label="24"></a>    <span class="at">yintercept =</span> <span class="fl">0.5</span>,</span>
+<span id="cb4-25"><a aria-label="25"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb4-26"><a aria-label="26"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-penalized-mean" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-penalized-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The <a href="#/def-penalized-estimate">penalized estimate</a> of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of heart disease, for each weight <span class="math inline">\(\lambda\)</span> of the <a href="#/def-penalty">penalty</a>. The dashed line marks the chosen value, <span class="math inline">\(0.5\)</span>.
+</figcaption><div aria-describedby="fig-penalized-mean-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="constructing-estimators_files/figure-revealjs/penalized-mean-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The penalized estimate of the probability of heart disease, for each weight \lambda of the penalty. The dashed line marks the chosen value, 0.5."><img data-src="constructing-estimators_files/figure-revealjs/penalized-mean-1.png" alt="A rising curve of the penalized estimate against the penalty weight, from 0 to 5. It starts near 0.15 at weight 0, passes 0.32 at weight 1, and flattens as it nears a dashed horizontal line at 0.5." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-penalized-cases" class="proof remark">
+<p><span class="proof-title"><em>Remark 8</em> (Familiar penalized estimates). </span>Several common <a href="estimation.html#def-estimate">estimates</a> are <a href="#/def-penalized-estimate">penalized estimates</a> or close to one:</p>
+<ul>
+<li>
+<strong><a href="https://morrison-lab.github.io/lds/chapters/regularization.html#def-ridge-regression" class="cross-site-xref">Ridge regression</a></strong> adds a multiple of the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squared</a> <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slopes</a> to the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss" class="cross-site-xref">squared error</a> of a <a href="correlation-regression.html#def-linear-regression">linear regression</a>. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+</li>
+<li>
+<strong><a href="https://morrison-lab.github.io/lds/chapters/lasso.html#def-lasso" class="cross-site-xref">The lasso</a></strong> adds a multiple of the sum of the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value" class="cross-site-xref">absolute values</a> of the slopes. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+</li>
+<li>
+<strong><a href="bayesian-inference.html#def-map">The maximum a posteriori estimate</a></strong> <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer" class="cross-site-xref">minimizes</a> a criterion of the same form, except that its second term can be negative: it <a href="bayesian-inference.html#cor-map-penalized">adds the negative logarithm of a prior density to the negative log-likelihood</a>. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+</li>
+</ul>
+</div>
+</section><section class="slide level2"><div id="rem-penalized-assumptions" class="proof remark">
+<p><span class="proof-title"><em>Remark 9</em> (Assumptions behind a penalized estimate). </span>A <a href="#/def-penalty">penalty</a> usually makes an <a href="estimation.html#def-estimator">estimator</a> <a href="estimation.html#def-biased">biased</a> and reduces its <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a>. In <a href="#/thm-penalized-mean" class="quarto-xref">Theorem&nbsp;3</a> with a large weight, the <a href="estimation.html#def-estimate">estimate</a> stays near <span class="math inline">\(\mu_0\)</span>, even when the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> is far from it. So a <a href="#/def-penalized-estimate">penalized estimate</a> assumes that the weight suits two features of the problem: <!-- check-term-links: allow: "features": ordinary properties, not model inputs --></p>
+<ul>
+<li>how far the truth may be from the values that the penalty favors;</li>
+<li>how much the estimate would vary without the penalty. <!-- one-point-remark-ok: the whole remark says when a penalty helps -->
+</li>
+</ul>
 </div>
 </section><section id="solving-an-estimating-equation" class="slide level2" data-number="4"><h2>
 <span class="header-section-number">4</span> Solving an estimating equation</h2>
 </section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-estimating-equation div. --><div id="def-estimating-equation" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Estimating equation)</strong></span> Let <span class="math inline">\(\psi\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> of a parameter value and an <a href="exploratory-descriptive.html#def-observation">observation</a>. An <strong>estimating equation</strong> for <span class="math inline">\(\theta\)</span> sets the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum of <span class="math inline">\(\psi\)</span> over</a> the <a href="exploratory-descriptive.html#def-sample">sample</a> to zero:</p>
+<p><span class="theorem-title"><strong>Definition 8 (Estimating equation)</strong></span> Let <span class="math inline">\(\psi\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> of a parameter value and an <a href="exploratory-descriptive.html#def-observation">observation</a>. An <strong>estimating equation</strong> for <span class="math inline">\(\theta\)</span> sets the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum of <span class="math inline">\(\psi\)</span> over</a> the <a href="exploratory-descriptive.html#def-sample">sample</a> to zero:</p>
 <p><span id="eq-def-estimating-equation"><span class="math display">\[
 \sum_{i=1}^n{\psi\mathopen{}\left(\hat{\theta} ; x_i\right)\mathclose{}} = 0.
-\tag{16}\]</span></span></p>
+\tag{24}\]</span></span></p>
 <p>The <a href="estimation.html#def-estimate">estimate</a> <span class="math inline">\(\hat{\theta}\)</span> is a <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution" class="cross-site-xref">solution of</a> this equation.</p>
-<p>Sources: <span class="citation" data-cites="wikipedia_estimating_equations">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>; <span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">Sec. 10.2.2, p.&nbsp;485</span>]</a></span>.</p>
+<p>Sources: <span class="citation" data-cites="wikipedia_estimating_equations">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>; <span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">Sec. 10.2.2, p.&nbsp;485</span>]</a></span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-estimating-equation" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (An estimating equation for a Bernoulli probability)</strong></span> In <a href="#/exm-chd-bmi" class="quarto-xref">Example&nbsp;1</a>, use the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\({\psi\mathopen{}\left(\pi ; y\right)\mathclose{}} = y- \pi\)</span>. Its <a href="#/def-estimating-equation">estimating equation</a> has one <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution" class="cross-site-xref">solution</a>:</p>
+<p><span class="theorem-title"><strong>Example 13 (An estimating equation for a Bernoulli probability)</strong></span> In <a href="#/exm-chd-bmi" class="quarto-xref">Example&nbsp;1</a>, use the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\({\psi\mathopen{}\left(\pi ; y\right)\mathclose{}} = y- \pi\)</span>. Its <a href="#/def-estimating-equation">estimating equation</a> has one <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution" class="cross-site-xref">solution</a>:</p>
 <p><span id="eq-exm-estimating-equation"><span class="math display">\[
 \begin{aligned}
 \sum_{i=1}^n\mathopen{}\left(y_i- \hat{\pi}\right)\mathclose{} &amp;= 0\\
@@ -763,41 +926,41 @@ Figure&nbsp;2: The <a href="exploratory-descriptive.html#def-sample-mean">averag
 {\bar{y}}&amp;= \hat{\pi}
 &amp;&amp; \text{(divide both sides by $n$)}
 \end{aligned}
-\tag{17}\]</span></span></p>
-<p>So the <a href="estimation.html#def-estimate">estimate</a> is <span class="math inline">\(\hat{\pi}= 12/81\)</span>, where the line in <a href="#/fig-estimating-equation" class="quarto-xref">Figure&nbsp;3</a> crosses zero.</p>
-<details class="code-fold"><summary>Show the plotting code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>estimating_sums <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb4-2"><a aria-label="2"></a>  <span class="sc">~</span>prob,</span>
-<span id="cb4-3"><a aria-label="3"></a>  <span class="dv">0</span>,</span>
-<span id="cb4-4"><a aria-label="4"></a>  <span class="fl">0.4</span></span>
-<span id="cb4-5"><a aria-label="5"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb4-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb4-7"><a aria-label="7"></a>    <span class="at">total =</span> high_bmi<span class="sc">$</span>chd_events <span class="sc">-</span> high_bmi<span class="sc">$</span>men <span class="sc">*</span> prob</span>
-<span id="cb4-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb4-9"><a aria-label="9"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
-<span id="cb4-10"><a aria-label="10"></a>    <span class="at">prob =</span> <span class="st">"Probability of CHD"</span>,</span>
-<span id="cb4-11"><a aria-label="11"></a>    <span class="at">total =</span> <span class="st">"Sum of outcome minus probability"</span></span>
-<span id="cb4-12"><a aria-label="12"></a>  )</span>
-<span id="cb4-13"><a aria-label="13"></a></span>
-<span id="cb4-14"><a aria-label="14"></a>estimating_sums <span class="sc">|&gt;</span></span>
-<span id="cb4-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb4-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
-<span id="cb4-17"><a aria-label="17"></a>    <span class="at">x =</span> prob,</span>
-<span id="cb4-18"><a aria-label="18"></a>    <span class="at">y =</span> total</span>
-<span id="cb4-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
-<span id="cb4-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb4-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb4-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
-<span id="cb4-23"><a aria-label="23"></a>    <span class="at">xintercept =</span> chd_proportion,</span>
-<span id="cb4-24"><a aria-label="24"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
-<span id="cb4-25"><a aria-label="25"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+\tag{25}\]</span></span></p>
+<p>So the <a href="estimation.html#def-estimate">estimate</a> is <span class="math inline">\(\hat{\pi}= 12/81\)</span>, where the line in <a href="#/fig-estimating-equation" class="quarto-xref">Figure&nbsp;4</a> crosses zero.</p>
+<details class="code-fold"><summary>Show the plotting code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>estimating_sums <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb5-2"><a aria-label="2"></a>  <span class="sc">~</span>prob,</span>
+<span id="cb5-3"><a aria-label="3"></a>  <span class="dv">0</span>,</span>
+<span id="cb5-4"><a aria-label="4"></a>  <span class="fl">0.4</span></span>
+<span id="cb5-5"><a aria-label="5"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb5-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb5-7"><a aria-label="7"></a>    <span class="at">total =</span> high_bmi<span class="sc">$</span>chd_events <span class="sc">-</span> high_bmi<span class="sc">$</span>men <span class="sc">*</span> prob</span>
+<span id="cb5-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-9"><a aria-label="9"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb5-10"><a aria-label="10"></a>    <span class="at">prob =</span> <span class="st">"Probability of CHD"</span>,</span>
+<span id="cb5-11"><a aria-label="11"></a>    <span class="at">total =</span> <span class="st">"Sum of outcome minus probability"</span></span>
+<span id="cb5-12"><a aria-label="12"></a>  )</span>
+<span id="cb5-13"><a aria-label="13"></a></span>
+<span id="cb5-14"><a aria-label="14"></a>estimating_sums <span class="sc">|&gt;</span></span>
+<span id="cb5-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb5-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb5-17"><a aria-label="17"></a>    <span class="at">x =</span> prob,</span>
+<span id="cb5-18"><a aria-label="18"></a>    <span class="at">y =</span> total</span>
+<span id="cb5-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb5-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb5-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
+<span id="cb5-23"><a aria-label="23"></a>    <span class="at">xintercept =</span> chd_proportion,</span>
+<span id="cb5-24"><a aria-label="24"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb5-25"><a aria-label="25"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-estimating-equation" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-estimating-equation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> that the <a href="#/def-estimating-equation">estimating equation</a> sets to zero, at each value of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of heart disease. The dashed line marks the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution" class="cross-site-xref">solution</a>, which is the <a href="exploratory-descriptive.html#def-sample-proportion">sample proportion</a>.
+Figure&nbsp;4: The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> that the <a href="#/def-estimating-equation">estimating equation</a> sets to zero, at each value of the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> of heart disease. The dashed line marks the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution" class="cross-site-xref">solution</a>, which is the <a href="exploratory-descriptive.html#def-sample-proportion">sample proportion</a>.
 </figcaption><div aria-describedby="fig-estimating-equation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="constructing-estimators_files/figure-revealjs/estimating-equation-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The sum that the estimating equation sets to zero, at each value of the probability of heart disease. The dashed line marks the solution, which is the sample proportion."><img data-src="constructing-estimators_files/figure-revealjs/estimating-equation-1.png" alt="A straight line that falls from 12 at probability 0 to about minus 20 at probability 0.4. It crosses the horizontal line at zero where a dashed vertical line marks a probability near 0.15." width="672"></a></p>
+<figure><p><a href="constructing-estimators_files/figure-revealjs/estimating-equation-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The sum that the estimating equation sets to zero, at each value of the probability of heart disease. The dashed line marks the solution, which is the sample proportion."><img data-src="constructing-estimators_files/figure-revealjs/estimating-equation-1.png" alt="A straight line that falls from 12 at probability 0 to about minus 20 at probability 0.4. It crosses the horizontal line at zero where a dashed vertical line marks a probability near 0.15." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -807,7 +970,7 @@ Figure&nbsp;3: The <a href="https://morrison-lab.github.io/mds/algebra-sums.html
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-estimating-equation-cases" class="proof remark">
-<p><span class="proof-title"><em>Remark 7</em> (Other strategies as estimating equations). </span>Three strategies on this page often lead to an <a href="#/def-estimating-equation">estimating equation</a>:</p>
+<p><span class="proof-title"><em>Remark 10</em> (Other strategies as estimating equations). </span>Three strategies on this page often lead to an <a href="#/def-estimating-equation">estimating equation</a>:</p>
 <ul>
 <li>
 <strong><a href="intro-MLEs.html#def-mle">Maximum likelihood</a></strong>: the <a href="intro-MLEs.html#def-score-equation">score equation</a>, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> when the <a href="exploratory-descriptive.html#def-observation">observations</a> are <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent and identically distributed</a>, where <span class="math inline">\(\psi\)</span> is the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of one observation’s <a href="intro-MLEs.html#def-loglik">log-likelihood</a>. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
@@ -820,31 +983,526 @@ Figure&nbsp;3: The <a href="https://morrison-lab.github.io/mds/algebra-sums.html
 <p>An equation that comes from setting a derivative to zero can also have <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution" class="cross-site-xref">solutions</a> that do not optimize the criterion, so check which solution is the <a href="estimation.html#def-estimate">estimate</a>. <!-- one-point-remark-ok: the second paragraph limits the correspondence that the list describes --></p>
 </div>
 </section><section class="slide level2"><div id="rem-estimating-equation-assumptions" class="proof remark">
-<p><span class="proof-title"><em>Remark 8</em> (Assumption behind an estimating equation). </span>An <a href="#/def-estimating-equation">estimating equation</a> assumes that the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(\psi\)</span> that it sums has <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expectation</a> zero at the true value of the parameter: <!-- check-term-links: allow: "sums": ordinary word in this sentence --></p>
+<p><span class="proof-title"><em>Remark 11</em> (Assumption behind an estimating equation). </span>An <a href="#/def-estimating-equation">estimating equation</a> assumes that the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(\psi\)</span> that it sums has <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expectation</a> zero at the true value of the parameter: <!-- check-term-links: allow: "sums": ordinary word in this sentence --></p>
 <p><span id="eq-rem-estimating-equation-assumptions"><span class="math display">\[
 {\mathbb{E}\mathopen{}\left[{\psi\mathopen{}\left(\theta ; X\right)\mathclose{}}\right]\mathclose{}} = 0.
-\tag{18}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <p><a href="intro-MLEs.html#thm-score-mean-zero">The score has expectation zero when the model is correct</a>, under regularity conditions. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> The function <span class="math inline">\(Y- \pi\)</span> has expectation zero whenever the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> is <span class="math inline">\(\pi\)</span>. So an estimating equation can rest on one feature of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a>, such as its mean, <!-- check-term-links: allow: "feature": an ordinary property, not a model input --> and leave the rest unspecified. <!-- one-point-remark-ok: the paragraphs state one assumption and check it for two functions --> <!-- result-in-remark-ok: the display is the assumption, not a claim --></p>
 </div>
-</section><section id="comparing-the-strategies" class="slide level2" data-number="5"><h2>
-<span class="header-section-number">5</span> Comparing the strategies</h2>
-</section><section class="slide level2"><p><a href="#/tbl-strategies" class="quarto-xref">Table&nbsp;1</a> compares the strategies on this page. In <a href="#/exm-chd-bmi" class="quarto-xref">Example&nbsp;1</a> they all give <span class="math inline">\(12/81\)</span>, with <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss" class="cross-site-xref">squared error</a> as the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function" class="cross-site-xref">loss</a>. They agree because the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> variable is also its only parameter. In other problems, or with another loss, they can give different <a href="estimation.html#def-estimate">estimates</a>.</p>
-<div id="tbl-strategies" class="quarto-float quarto-figure quarto-figure-center" data-tbl-colwidths="[20,25,25,30]">
+</section><section id="using-a-prior-distribution" class="slide level2" data-number="5"><h2>
+<span class="header-section-number">5</span> Using a prior distribution</h2>
+</section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-posterior-mean div. --><div id="def-posterior-mean" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 9 (Posterior mean)</strong></span> Suppose that the parameter <span class="math inline">\(\theta\)</span> has a <a href="bayesian-inference.html#def-prior">prior distribution</a>. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> The <strong>posterior mean</strong> of <span class="math inline">\(\theta\)</span> is the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expectation of</a> its <a href="bayesian-inference.html#def-posterior">posterior distribution</a>, given the observed data <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span>: <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> <!-- check-term-links: allow: "data": the ordinary word --></p>
+<p><span id="eq-def-posterior-mean"><span class="math display">\[
+\hat{\theta}\stackrel{\text{def}}{=}{{\mathbb{E}\mathopen{}\left[\theta \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right]\mathclose{}}}.
+\tag{27}\]</span></span></p>
+<p>It is an <a href="estimation.html#def-estimate">estimate</a> of <span class="math inline">\(\theta\)</span>.</p>
+<p>Sources: <span class="citation" data-cites="wikipedia_bayes_estimator">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>; <span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">Sec. 7.2.3, p.&nbsp;324</span>]</a></span>. <!-- no-figure: the definition names one number, and the example computes it --></p>
+</div>
+</section><section class="slide level2"><div id="exm-posterior-mean" class="theorem example">
+<p><span class="theorem-title"><strong>Example 14 (Posterior mean of a Bernoulli probability)</strong></span> In <a href="#/exm-chd-bmi" class="quarto-xref">Example&nbsp;1</a>, give <span class="math inline">\(\pi\)</span> the <a href="bayesian-inference.html#def-flat-prior">uniform prior</a>, <span class="math inline">\({\operatorname{Beta}\mathopen{}\left(1, 1\right)\mathclose{}}\)</span>. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> The <a href="exploratory-descriptive.html#def-sample">sample</a> has 12 men who developed CHD and 69 who did not, so <a href="bayesian-inference.html#exm-beta-bernoulli">the posterior distribution of <span class="math inline">\(\pi\)</span> is <span class="math inline">\({\operatorname{Beta}\mathopen{}\left(1 + 12, 1 + 69\right)\mathclose{}}\)</span></a>, or <span class="math inline">\({\operatorname{Beta}\mathopen{}\left(13, 70\right)\mathclose{}}\)</span>. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> <a href="https://morrison-lab.github.io/pds/beta-distribution.html#thm-beta-mean" class="cross-site-xref">The mean of that distribution</a> is the <a href="#/def-posterior-mean">posterior mean</a>:</p>
+<p><span id="eq-exm-posterior-mean"><span class="math display">\[
+\begin{aligned}
+\hat{\pi}
+&amp;= \frac{13}{13 + 70}
+&amp;&amp; \text{(mean of a beta distribution)}\\
+&amp;= \frac{13}{83}
+&amp;&amp; \text{(add)}\\
+&amp;\approx 0.157.
+&amp;&amp; \text{(divide)}
+\end{aligned}
+\tag{28}\]</span></span></p>
+<p>The <a href="bayesian-inference.html#def-posterior">posterior density</a> peaks at a different value, the <a href="exploratory-descriptive.html#def-sample-proportion">sample proportion</a> <span class="math inline">\(12/81\)</span>, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> because <a href="bayesian-inference.html#exm-map-beta-bernoulli">the maximum a posteriori estimate under a uniform prior is the maximum likelihood estimate</a>. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --></p>
+<!-- no-figure: the example compares two numbers -->
+</div>
+</section><section class="slide level2"><div id="thm-posterior-mean-penalized" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 4 (The posterior mean of a Bernoulli probability is a penalized estimate)</strong></span> Let <span class="math inline">\(Y_1, \ldots, Y_n \ \sim_{\operatorname{iid}}\ \operatorname{Bernoulli}(\pi)\)</span> given <span class="math inline">\(\pi\)</span>, and let <span class="math inline">\(\pi\)</span> have the <a href="bayesian-inference.html#def-prior">prior distribution</a> <span class="math inline">\({\operatorname{Beta}\mathopen{}\left(\alpha, \beta\right)\mathclose{}}\)</span>, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> whose mean is <span class="math inline">\(\pi_0 = \alpha/ (\alpha+ \beta)\)</span>. The <a href="#/def-posterior-mean">posterior mean</a> of <span class="math inline">\(\pi\)</span> is the <a href="#/def-penalized-estimate">penalized estimate</a> in <a href="#/thm-penalized-mean" class="quarto-xref">Theorem&nbsp;3</a> that pulls the <a href="exploratory-descriptive.html#def-sample-proportion">sample proportion</a> <span class="math inline">\({\bar{y}}\)</span> toward <span class="math inline">\(\pi_0\)</span> with weight <span class="math inline">\(\lambda= (\alpha+ \beta) / n\)</span>:</p>
+<p><span id="eq-thm-posterior-mean-penalized"><span class="math display">\[
+{{\mathbb{E}\mathopen{}\left[\pi \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right]\mathclose{}}}
+= \frac{{\bar{y}}+ \lambda\pi_0}{1 + \lambda}.
+\tag{29}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>A <a href="exploratory-descriptive.html#def-sample-proportion">sample proportion</a> of <span class="math inline">\({\bar{y}}\)</span> corresponds to <span class="math inline">\(n{\bar{y}}\)</span> successes and <span class="math inline">\(n- n{\bar{y}}\)</span> failures. <a href="bayesian-inference.html#exm-beta-bernoulli">The posterior distribution is <span class="math inline">\({\operatorname{Beta}\mathopen{}\left(\alpha+ n{\bar{y}},\; \beta+ n- n{\bar{y}}\right)\mathclose{}}\)</span></a>, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> whose two <a href="exploratory-descriptive.html#def-population-parameter">parameters</a> add up to <span class="math inline">\(\alpha+ \beta+ n\)</span>.</p>
+<p><span id="eq-proof-posterior-mean-penalized"><span class="math display">\[
+\begin{aligned}
+{{\mathbb{E}\mathopen{}\left[\pi \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{Y}}\vphantom{Y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right]\mathclose{}}}
+&amp;= \frac{\alpha+ n{\bar{y}}}{\alpha+ \beta+ n}
+&amp;&amp; \text{(mean of a beta distribution)}\\
+&amp;= \frac{\alpha/ n+ {\bar{y}}}{(\alpha+ \beta) / n+ 1}
+&amp;&amp; \text{(divide the numerator and the denominator by $n$)}\\
+&amp;= \frac{\alpha/ n+ {\bar{y}}}{\lambda+ 1}
+&amp;&amp; \text{(definition of $\lambda$)}\\
+&amp;= \frac{\lambda\pi_0 + {\bar{y}}}{\lambda+ 1}
+&amp;&amp; \text{($\lambda\pi_0 = \alpha/ n$)}
+\end{aligned}
+\tag{30}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-posterior-mean-weight" class="theorem example">
+<p><span class="theorem-title"><strong>Example 15 (A uniform prior counts as two more observations)</strong></span> The <a href="bayesian-inference.html#def-flat-prior">uniform prior</a> in <a href="#/exm-posterior-mean" class="quarto-xref">Example&nbsp;14</a> is <span class="math inline">\({\operatorname{Beta}\mathopen{}\left(1, 1\right)\mathclose{}}\)</span>, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> so its <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> is <span class="math inline">\(\pi_0 = 1/2\)</span> and its weight is <span class="math inline">\(\lambda= 2/81\)</span>. The chosen value and the weight in <a href="#/exm-penalized-mean" class="quarto-xref">Example&nbsp;12</a> are the same, which is why both examples give <span class="math inline">\(13/83\)</span>. The <a href="bayesian-inference.html#def-prior">prior</a> acts as two more men, of whom one developed CHD. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --></p>
+<!-- no-figure: the prior adds two men to a table of counts, and there is nothing to plot -->
+</div>
+</section><section class="slide level2"><div id="rem-posterior-mean-assumptions" class="proof remark">
+<p><span class="proof-title"><em>Remark 12</em> (Assumptions behind a Bayesian estimate). </span>A Bayesian <a href="estimation.html#def-estimate">estimate</a> assumes a model for the whole <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> of the data, <!-- check-term-links: allow: "data": the ordinary word --> as <a href="intro-MLEs.html#def-mle">maximum likelihood</a> does. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> It also needs a <a href="bayesian-inference.html#def-prior">prior distribution</a>, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> and a different <a href="bayesian-inference.html#def-prior">prior</a> can give a different estimate. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> In <a href="#/thm-posterior-mean-penalized" class="quarto-xref">Theorem&nbsp;4</a> the weight of the prior is <span class="math inline">\((\alpha+ \beta) / n\)</span>, so the prior matters less in a larger <a href="exploratory-descriptive.html#def-sample">sample</a>. The <a href="bayesian-inference.html#sec-bayes-priors">section on priors</a> covers the choice of a prior in detail. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --></p>
+</div>
+</section><section id="weighting-the-observations" class="slide level2" data-number="6"><h2>
+<span class="header-section-number">6</span> Weighting the observations</h2>
+</section><section class="slide level2"><!-- No slidebreak here: the heading shares its slide with the def-inclusion-probability div. --><div id="def-inclusion-probability" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 10 (Inclusion probability)</strong></span> Number the units of a <a href="exploratory-descriptive.html#def-population">population</a> <span class="math inline">\(1, \ldots, N\)</span>. Let <span class="math inline">\(S_i= 1\)</span> if a sampling design selects unit <span class="math inline">\(i\)</span>, and let <span class="math inline">\(S_i= 0\)</span> otherwise. The <strong>inclusion probability</strong> of unit <span class="math inline">\(i\)</span> is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> that the design selects it:</p>
+<p><span id="eq-def-inclusion-probability"><span class="math display">\[
+{\pi_{i}} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(S_i= 1\right)\mathclose{}}.
+\tag{31}\]</span></span></p>
+<p>Source: <span class="citation" data-cites="wikipedia_sampling_probability">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>. <!-- no-figure: the definition names one probability for each unit --> <!-- check-literal-math-letters: ignore-file: N is the size of the population --></p>
+</div>
+</section><section class="slide level2"><div id="exm-inclusion-probability" class="theorem example">
+<p><span class="theorem-title"><strong>Example 16 (A design that selects more smokers)</strong></span> Treat the men in the <a href="data.html#sec-wcgs-data">Western Collaborative Group Study</a> as a <a href="exploratory-descriptive.html#def-population">population</a>. Suppose that a second study wants a <a href="exploratory-descriptive.html#def-sample">sample</a> of them that has many smokers. It selects each smoker with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(0.5\)</span>, and each other man with probability <span class="math inline">\(0.05\)</span>, <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independently</a>:</p>
+<div class="cell">
+<details class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>wcgs_men <span class="ot">&lt;-</span> rmb<span class="sc">::</span>wcgs <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a aria-label="2"></a>  haven<span class="sc">::</span><span class="fu">as_factor</span>() <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb6-4"><a aria-label="4"></a>    <span class="at">chd =</span> chd69 <span class="sc">==</span> <span class="st">"Yes"</span>,</span>
+<span id="cb6-5"><a aria-label="5"></a>    <span class="at">inclusion =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(</span>
+<span id="cb6-6"><a aria-label="6"></a>      <span class="at">condition =</span> smoke <span class="sc">==</span> <span class="st">"Yes"</span>,</span>
+<span id="cb6-7"><a aria-label="7"></a>      <span class="at">true =</span> <span class="fl">0.5</span>,</span>
+<span id="cb6-8"><a aria-label="8"></a>      <span class="at">false =</span> <span class="fl">0.05</span></span>
+<span id="cb6-9"><a aria-label="9"></a>    )</span>
+<span id="cb6-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb6-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(</span>
+<span id="cb6-12"><a aria-label="12"></a>    smoke,</span>
+<span id="cb6-13"><a aria-label="13"></a>    chd,</span>
+<span id="cb6-14"><a aria-label="14"></a>    inclusion</span>
+<span id="cb6-15"><a aria-label="15"></a>  )</span>
+<span id="cb6-16"><a aria-label="16"></a></span>
+<span id="cb6-17"><a aria-label="17"></a>wcgs_design <span class="ot">&lt;-</span> wcgs_men <span class="sc">|&gt;</span></span>
+<span id="cb6-18"><a aria-label="18"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb6-19"><a aria-label="19"></a>    <span class="at">.by =</span> <span class="fu">c</span>(<span class="st">"smoke"</span>, <span class="st">"inclusion"</span>),</span>
+<span id="cb6-20"><a aria-label="20"></a>    <span class="at">men =</span> dplyr<span class="sc">::</span><span class="fu">n</span>(),</span>
+<span id="cb6-21"><a aria-label="21"></a>    <span class="at">chd_events =</span> <span class="fu">sum</span>(chd)</span>
+<span id="cb6-22"><a aria-label="22"></a>  )</span>
+<span id="cb6-23"><a aria-label="23"></a>wcgs_design</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["smoke"],"name":[1],"type":["fct"],"align":["left"]},{"label":["inclusion"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["men"],"name":[3],"type":["int"],"align":["right"]},{"label":["chd_events"],"name":[4],"type":["int"],"align":["right"]}],"data":[{"1":"Yes","2":"0.50","3":"1502","4":"159"},{"1":"No","2":"0.05","3":"1652","4":"98"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>The <a href="#/def-inclusion-probability">inclusion probability</a> is <span class="math inline">\({\pi_{i}} = 0.5\)</span> for a smoker and <span class="math inline">\({\pi_{i}} = 0.05\)</span> for another man.</p>
+<!-- no-figure: the design has two probabilities, which the table shows -->
+</div>
+</section><section class="slide level2"><div id="def-ipw-estimate" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 11 (Horvitz–Thompson estimate)</strong></span> Let <span class="math inline">\(y_1, \ldots, y_N\)</span> be the values of a variable for the <span class="math inline">\(N\)</span> units of a <a href="exploratory-descriptive.html#def-population">population</a>, and let the <a href="estimation.html#def-estimand">estimand</a> be their <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">population mean</a> <span class="math inline">\(\mu= \frac{1}{N}\sum_{i=1}^Ny_i\)</span>. Suppose that a design selects unit <span class="math inline">\(i\)</span> with the <a href="#/def-inclusion-probability">inclusion probability</a> <span class="math inline">\({\pi_{i}}\)</span>, which is known and positive. Let <span class="math inline">\(s_i\)</span> be the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed value</a> of <span class="math inline">\(S_i\)</span>. The <strong>Horvitz–Thompson estimate</strong> <span class="math inline">\(\hat{\mu}\)</span> is the <a href="estimation.html#def-estimate">estimate</a> of <span class="math inline">\(\mu\)</span> that multiplies the value of each selected unit by a fixed weight <span class="math inline">\(\alpha_i\)</span> and adds the products, with the weights that make its <a href="estimation.html#def-estimator">estimator</a> <a href="estimation.html#def-unbiased">unbiased</a> whatever the <span class="math inline">\(N\)</span> values are:</p>
+<p><span id="eq-def-ipw-estimate"><span class="math display">\[
+\hat{\mu}\stackrel{\text{def}}{=}\sum_{i=1}^N\alpha_i\cdot s_i\cdot y_i,
+\quad \text{where } {\mathbb{E}\mathopen{}\left[\sum_{i=1}^N\alpha_i\cdot S_i\cdot y_i\right]\mathclose{}} = \mu
+\quad \forall y_1, \ldots, y_N.
+\tag{32}\]</span></span></p>
+<p>A unit that the design does not select has <span class="math inline">\(s_i= 0\)</span>, so <span class="math inline">\(\hat{\mu}\)</span> does not use its value.</p>
+<p>Source: <span class="citation" data-cites="wikipedia_horvitz_thompson_estimator">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>. <!-- check-example-placement: allow: the next theorem gives the formula, and the example after it computes an estimate --> <!-- no-figure: a later figure shows the estimate in many samples --> <!-- check-literal-math-letters: ignore-file: N is the size of the population --></p>
+</div>
+</section><section class="slide level2"><div id="thm-ipw-estimate" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (The Horvitz–Thompson estimate divides each selected value by its inclusion probability)</strong></span> If every <a href="#/def-inclusion-probability">inclusion probability</a> <span class="math inline">\({\pi_{i}}\)</span> is known and positive, then the <a href="#/def-ipw-estimate">Horvitz–Thompson estimate</a> <span class="math inline">\(\hat{\mu}\)</span> of a <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">population mean</a> <span class="math inline">\(\mu\)</span> is</p>
+<p><span id="eq-thm-ipw-estimate"><span class="math display">\[
+\hat{\mu}= \frac{1}{N}\sum_{i=1}^N\frac{s_i\cdot y_i}{{\pi_{i}}}.
+\tag{33}\]</span></span></p>
+<p>Source: <span class="citation" data-cites="wikipedia_horvitz_thompson_estimator">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[8]</a></span>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>In <a href="#/def-ipw-estimate" class="quarto-xref">Definition&nbsp;11</a> each value <span class="math inline">\(y_i\)</span> is fixed, and only the selections <span class="math inline">\(S_i\)</span> are random. <a href="https://morrison-lab.github.io/pds/expectation.html#thm-bernoulli-mean" class="cross-site-xref">The expectation of a Bernoulli variable is its probability of being 1</a>, which for <span class="math inline">\(S_i\)</span> is <span class="math inline">\({\pi_{i}}\)</span>.</p>
+<p><span id="eq-proof-ipw-expectation"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}\mathopen{}\left[\sum_{i=1}^N\alpha_i\cdot S_i\cdot y_i\right]\mathclose{}}
+&amp;= \sum_{i=1}^N\alpha_i\cdot{\mathbb{E}\mathopen{}\left[S_i\right]\mathclose{}} \cdot y_i
+&amp;&amp; \text{(linearity of expectation)}\\
+&amp;= \sum_{i=1}^N\alpha_i\cdot{\pi_{i}} \cdot y_i
+&amp;&amp; \text{(expectation of a Bernoulli variable)}
+\end{aligned}
+\tag{34}\]</span></span></p>
+<p>The definition requires this <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> to equal <span class="math inline">\(\mu= \frac{1}{N}\sum_{i=1}^Ny_i\)</span> for every list of values.</p>
+<ul>
+<li>
+<p><strong>Only one choice of weights can work.</strong> Take the list in which unit <span class="math inline">\(k\)</span> has the value 1 and every other unit has the value 0. The sum is then <span class="math inline">\(\alpha_k \cdot{\pi_{k}}\)</span>, and <span class="math inline">\(\mu\)</span> is <span class="math inline">\(1 / N\)</span>. The unit <span class="math inline">\(k\)</span> is arbitrary, so every weight satisfies</p>
+<p><span id="eq-proof-ipw-weights"><span class="math display">\[
+\alpha_k = \frac{1}{N \cdot{\pi_{k}}}.
+\tag{35}\]</span></span></p>
+</li>
+<li><p><strong>That choice works.</strong> With these weights, <span class="math inline">\(\alpha_i\cdot{\pi_{i}} = 1 / N\)</span> for each unit, so the sum is <span class="math inline">\(\frac{1}{N}\sum_{i=1}^Ny_i\)</span> for every list of values.</p></li>
+</ul>
+<p>Substituting these weights into <a href="#/eq-def-ipw-estimate" class="quarto-xref">Equation&nbsp;32</a> gives <a href="#/eq-thm-ipw-estimate" class="quarto-xref">Equation&nbsp;33</a>. <!-- check-literal-math-letters: ignore-file: N is the size of the population, and k is the index of one unit --></p>
+</div>
+</section><section class="slide level2"><div id="exm-ipw-one-sample" class="theorem example">
+<p><span class="theorem-title"><strong>Example 17 (A Horvitz–Thompson estimate from one sample)</strong></span> Draw one <a href="exploratory-descriptive.html#def-sample">sample</a> with the design in <a href="#/exm-inclusion-probability" class="quarto-xref">Example&nbsp;16</a>, and <a href="estimation.html#def-estimate">estimate</a> the proportion of the <a href="exploratory-descriptive.html#def-population">population</a> that developed CHD: <!-- check-term-links: allow: "proportion": a proportion of the whole population, not the linked sample proportion --></p>
+<div class="cell">
+<details class="code-fold"><summary>Show the code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb7-2"><a aria-label="2"></a></span>
+<span id="cb7-3"><a aria-label="3"></a>one_sample <span class="ot">&lt;-</span> wcgs_men <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb7-5"><a aria-label="5"></a>    <span class="at">selected =</span> stats<span class="sc">::</span><span class="fu">rbinom</span>(</span>
+<span id="cb7-6"><a aria-label="6"></a>      <span class="at">n =</span> dplyr<span class="sc">::</span><span class="fu">n</span>(),</span>
+<span id="cb7-7"><a aria-label="7"></a>      <span class="at">size =</span> <span class="dv">1</span>,</span>
+<span id="cb7-8"><a aria-label="8"></a>      <span class="at">prob =</span> inclusion</span>
+<span id="cb7-9"><a aria-label="9"></a>    )</span>
+<span id="cb7-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(selected <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb7-13"><a aria-label="13"></a>    <span class="at">.by =</span> <span class="fu">c</span>(<span class="st">"smoke"</span>, <span class="st">"inclusion"</span>),</span>
+<span id="cb7-14"><a aria-label="14"></a>    <span class="at">men =</span> dplyr<span class="sc">::</span><span class="fu">n</span>(),</span>
+<span id="cb7-15"><a aria-label="15"></a>    <span class="at">chd_events =</span> <span class="fu">sum</span>(chd)</span>
+<span id="cb7-16"><a aria-label="16"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-17"><a aria-label="17"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(smoke)</span>
+<span id="cb7-18"><a aria-label="18"></a>one_sample</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["smoke"],"name":[1],"type":["fct"],"align":["left"]},{"label":["inclusion"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["men"],"name":[3],"type":["int"],"align":["right"]},{"label":["chd_events"],"name":[4],"type":["int"],"align":["right"]}],"data":[{"1":"No","2":"0.05","3":"97","4":"5"},{"1":"Yes","2":"0.50","3":"699","4":"80"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>Each selected smoker stands for <span class="math inline">\(1 / 0.5 = 2\)</span> men in the population, and each other selected man stands for <span class="math inline">\(1 / 0.05 = 20\)</span> men. So, by <a href="#/thm-ipw-estimate" class="quarto-xref">Theorem&nbsp;5</a>, the <a href="#/def-ipw-estimate">Horvitz–Thompson estimate</a> is</p>
+<p><span id="eq-exm-ipw-one-sample"><span class="math display">\[
+\begin{aligned}
+\hat{\mu}
+&amp;= \frac{2 \cdot 80 + 20 \cdot 5}{3154}
+&amp;&amp; \text{(weight each man who developed CHD)}\\
+&amp;= \frac{160 + 100}{3154}
+&amp;&amp; \text{(multiply)}\\
+&amp;= \frac{260}{3154}
+&amp;&amp; \text{(add)}\\
+&amp;\approx 0.082.
+&amp;&amp; \text{(divide)}
+\end{aligned}
+\tag{36}\]</span></span></p>
+<p>The <a href="exploratory-descriptive.html#def-sample-proportion">proportion of the sample</a> that developed CHD, without weights, is <span class="math inline">\(0.107\)</span>. The proportion of the population is <span class="math inline">\(0.081\)</span>. <!-- check-term-links: allow: "proportion": a proportion of the whole population, not the linked sample proportion --> Another sample would give other values.</p>
+<!-- no-figure: the next example plots the estimates from many samples -->
+</div>
+</section><section class="slide level2"><div id="exm-ipw-estimate" class="theorem example">
+<p><span class="theorem-title"><strong>Example 18 (Weighting corrects a sample with too many smokers)</strong></span> <a href="#/fig-ipw-estimate" class="quarto-xref">Figure&nbsp;5</a> shows two <a href="estimation.html#def-estimate">estimates</a> from each of 1,000 <a href="exploratory-descriptive.html#def-sample">samples</a> drawn with the design in <a href="#/exm-inclusion-probability" class="quarto-xref">Example&nbsp;16</a>. In the table of that example, <span class="math inline">\(10.6\%\)</span> of the smokers developed CHD, but only <span class="math inline">\(5.9\%\)</span> of the other men did, and the design selects too many smokers. So the unweighted <a href="exploratory-descriptive.html#def-sample-proportion">sample proportions</a> are too large: they center near <span class="math inline">\(0.101\)</span>. The <a href="#/def-ipw-estimate">Horvitz–Thompson estimates</a> center at the proportion of the <a href="exploratory-descriptive.html#def-population">population</a>, <span class="math inline">\(0.081\)</span>. <!-- check-term-links: allow: "proportion": a proportion of the whole population, not the linked sample proportion --> They also vary more, because each selected man who does not smoke stands for 20 men. Each bar is <span class="math inline">\(0.005\)</span> wide, which is narrow enough to separate the two centers and wide enough to give smooth shapes.</p>
+<details class="code-fold"><summary>Show the simulation code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb8-2"><a aria-label="2"></a></span>
+<span id="cb8-3"><a aria-label="3"></a>design_estimates <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">draw =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">1000</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">cross_join</span>(wcgs_men) <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb8-6"><a aria-label="6"></a>    <span class="at">selected =</span> stats<span class="sc">::</span><span class="fu">rbinom</span>(</span>
+<span id="cb8-7"><a aria-label="7"></a>      <span class="at">n =</span> dplyr<span class="sc">::</span><span class="fu">n</span>(),</span>
+<span id="cb8-8"><a aria-label="8"></a>      <span class="at">size =</span> <span class="dv">1</span>,</span>
+<span id="cb8-9"><a aria-label="9"></a>      <span class="at">prob =</span> inclusion</span>
+<span id="cb8-10"><a aria-label="10"></a>    ),</span>
+<span id="cb8-11"><a aria-label="11"></a>    <span class="at">selected_event =</span> selected <span class="sc">*</span> chd,</span>
+<span id="cb8-12"><a aria-label="12"></a>    <span class="at">weighted_event =</span> selected_event <span class="sc">/</span> inclusion</span>
+<span id="cb8-13"><a aria-label="13"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb8-15"><a aria-label="15"></a>    <span class="at">.by =</span> <span class="st">"draw"</span>,</span>
+<span id="cb8-16"><a aria-label="16"></a>    <span class="st">`</span><span class="at">Unweighted proportion</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sum</span>(selected_event) <span class="sc">/</span> <span class="fu">sum</span>(selected),</span>
+<span id="cb8-17"><a aria-label="17"></a>    <span class="st">`</span><span class="at">Horvitz-Thompson estimate</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(weighted_event)</span>
+<span id="cb8-18"><a aria-label="18"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-19"><a aria-label="19"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb8-20"><a aria-label="20"></a>    <span class="at">cols =</span> <span class="sc">!</span><span class="st">"draw"</span>,</span>
+<span id="cb8-21"><a aria-label="21"></a>    <span class="at">names_to =</span> <span class="st">"method"</span>,</span>
+<span id="cb8-22"><a aria-label="22"></a>    <span class="at">values_to =</span> <span class="st">"estimate"</span></span>
+<span id="cb8-23"><a aria-label="23"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-24"><a aria-label="24"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb8-25"><a aria-label="25"></a>    <span class="at">estimate =</span> <span class="st">"Estimated probability of CHD"</span></span>
+<span id="cb8-26"><a aria-label="26"></a>  )</span>
+<span id="cb8-27"><a aria-label="27"></a></span>
+<span id="cb8-28"><a aria-label="28"></a>design_estimates <span class="sc">|&gt;</span></span>
+<span id="cb8-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb8-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> estimate) <span class="sc">+</span></span>
+<span id="cb8-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_histogram</span>(</span>
+<span id="cb8-32"><a aria-label="32"></a>    <span class="at">binwidth =</span> <span class="fl">0.005</span>,</span>
+<span id="cb8-33"><a aria-label="33"></a>    <span class="at">boundary =</span> <span class="dv">0</span></span>
+<span id="cb8-34"><a aria-label="34"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">x =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb8-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
+<span id="cb8-37"><a aria-label="37"></a>    <span class="at">xintercept =</span> chd_population,</span>
+<span id="cb8-38"><a aria-label="38"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb8-39"><a aria-label="39"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-40"><a aria-label="40"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(</span>
+<span id="cb8-41"><a aria-label="41"></a>    <span class="at">facets =</span> ggplot2<span class="sc">::</span><span class="fu">vars</span>(method),</span>
+<span id="cb8-42"><a aria-label="42"></a>    <span class="at">ncol =</span> <span class="dv">1</span></span>
+<span id="cb8-43"><a aria-label="43"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-ipw-estimate" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ipw-estimate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Two <a href="estimation.html#def-estimate">estimates</a> of the proportion of men who developed heart disease, from 1,000 simulated <a href="exploratory-descriptive.html#def-sample">samples</a>. <!-- check-term-links: allow: "proportion": a proportion of the whole population, not the linked sample proportion --> The dashed line marks the proportion in the <a href="exploratory-descriptive.html#def-population">population</a>. <!-- check-term-links: allow: "proportion": a proportion of the whole population, not the linked sample proportion -->
+</figcaption><div aria-describedby="fig-ipw-estimate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="constructing-estimators_files/figure-revealjs/ipw-estimate-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Two estimates of the proportion of men who developed heart disease, from 1,000 simulated samples.  The dashed line marks the proportion in the population. "><img data-src="constructing-estimators_files/figure-revealjs/ipw-estimate-1.png" alt="Two histograms, one above the other, on one horizontal axis from 0 to about 0.13. The unweighted proportions pile up near 0.10, to the right of a dashed line at 0.08. The Horvitz-Thompson estimates are more spread out and are centered on the dashed line." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="rem-ipw-assumptions" class="proof remark">
+<p><span class="proof-title"><em>Remark 13</em> (Assumptions behind weighting). </span>A <a href="#/def-ipw-estimate">Horvitz–Thompson estimate</a> needs no model for the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a>. It assumes that every <a href="#/def-inclusion-probability">inclusion probability</a> is positive and known, and that the size of the <a href="exploratory-descriptive.html#def-population">population</a> is known. When the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a> are unknown, as when people choose whether to respond, a model has to <a href="estimation.html#def-estimate">estimate</a> them, and the estimate is only as good as that model. Even with known probabilities, a unit with a small inclusion probability gets a large weight, so a few units can dominate the estimate.</p>
+</div>
+</section><section id="comparing-the-strategies" class="slide level2" data-number="7"><h2>
+<span class="header-section-number">7</span> Comparing the strategies</h2>
+</section><section class="slide level2"><h3 data-number="7.1" id="two-estimators-of-a-uniform-maximum">
+<span class="header-section-number">7.1</span> Two estimators of a uniform maximum</h3>
+<!-- No slidebreak here: the heading shares its slide with the thm-uniform-moments div. -->
+<div id="thm-uniform-moments" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6 (The method of moments estimate of a uniform maximum is twice the sample mean)</strong></span> Let <span class="math inline">\(x_1, \ldots, x_n\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed values</a> of <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variables</a> with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform" class="cross-site-xref">uniform distribution</a> on <span class="math inline">\([0, \theta]\)</span>, where the positive number <span class="math inline">\(\theta\)</span> is unknown. The <a href="#/def-method-of-moments">method of moments</a> <a href="estimation.html#def-estimate">estimate</a> <span class="math inline">\(\hat{\theta}\)</span> of <span class="math inline">\(\theta\)</span> is twice the <a href="exploratory-descriptive.html#def-sample-mean">sample mean</a> <span class="math inline">\({\bar{x}}\)</span>:</p>
+<p><span id="eq-thm-uniform-moments"><span class="math display">\[
+\hat{\theta}= 2 {\bar{x}}.
+\tag{37}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><a href="https://morrison-lab.github.io/pds/expectation.html#exm-expectation-uniform" class="cross-site-xref">The expectation of a uniform random variable is the midpoint of its interval</a>, <span class="math inline">\(\theta/ 2\)</span>. This model has one parameter, so the <a href="estimation.html#def-estimate">estimate</a> sets the first <a href="https://morrison-lab.github.io/pds/moments.html#def-moment" class="cross-site-xref">raw moment</a> equal to the first <a href="#/def-sample-moment">sample moment</a>:</p>
+<p><span id="eq-proof-uniform-moments"><span class="math display">\[
+\begin{aligned}
+\hat{\theta}/ 2 &amp;= {\bar{x}}\\
+\hat{\theta}&amp;= 2 {\bar{x}}
+&amp;&amp; \text{(multiply both sides by 2)}
+\end{aligned}
+\tag{38}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-uniform-moments" class="theorem example">
+<p><span class="theorem-title"><strong>Example 19 (Method of moments estimate from four numbers)</strong></span> Suppose that <span class="math inline">\(1, 2, 3, 10\)</span> are <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed values</a> from the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform" class="cross-site-xref">uniform distribution</a> on <span class="math inline">\([0, \theta]\)</span>. Their <a href="exploratory-descriptive.html#def-sample-mean">mean</a> is <span class="math inline">\({\bar{x}}= 16 / 4\)</span>, or <span class="math inline">\(4\)</span>. The <a href="#/def-method-of-moments">method of moments</a> <a href="estimation.html#def-estimate">estimate</a> is twice that, <span class="math inline">\(\hat{\theta}= 8\)</span>. It is impossible, because the observed value <span class="math inline">\(10\)</span> is not in the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> <span class="math inline">\([0, 8]\)</span>.</p>
+<!-- no-figure: the next example plots this estimate on the likelihood -->
+</div>
+</section><section class="slide level2"><div id="thm-uniform-ml" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7 (The maximum likelihood estimate of a uniform maximum is the largest observation)</strong></span> Let <span class="math inline">\(x_1, \ldots, x_n\)</span> be <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed values</a> of <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variables</a> with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform" class="cross-site-xref">uniform distribution</a> on <span class="math inline">\([0, \theta]\)</span>, where the positive number <span class="math inline">\(\theta\)</span> is unknown. Suppose that at least one observed value is positive. The <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> of <span class="math inline">\(\theta\)</span> is the largest <a href="nonparametric-models.html#def-order-statistics">order statistic</a>, <span class="math inline">\(x_{(n)}\)</span>: <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --></p>
+<p><span id="eq-thm-uniform-ml"><span class="math display">\[
+\hat{\theta}= x_{(n)}.
+\tag{39}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Each <a href="exploratory-descriptive.html#def-observation">observation</a> has <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> <span class="math inline">\(1 / \theta\)</span> if it is in <span class="math inline">\([0, \theta]\)</span>, and density zero otherwise. The <a href="intro-MLEs.html#def-lik">likelihood</a> <span class="math inline">\({\mathcal{L}\mathopen{}\left(\theta\right)\mathclose{}}\)</span> is the product of the <span class="math inline">\(n\)</span> densities. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --></p>
+<ul>
+<li>
+<strong>If <span class="math inline">\(\theta&lt; x_{(n)}\)</span></strong>, then the largest observation has density zero, so the likelihood is zero.</li>
+<li>
+<strong>If <span class="math inline">\(\theta\geq x_{(n)}\)</span></strong>, then every density is <span class="math inline">\(1 / \theta\)</span>, so the likelihood is <span class="math inline">\(\theta^{-n}\)</span>. This number is positive, and it decreases as <span class="math inline">\(\theta\)</span> increases.</li>
+</ul>
+<p>So the likelihood is largest at the smallest value of <span class="math inline">\(\theta\)</span> that is at least <span class="math inline">\(x_{(n)}\)</span>, which is <span class="math inline">\(x_{(n)}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-uniform-sample" class="theorem example">
+<p><span class="theorem-title"><strong>Example 20 (Two strategies disagree about four numbers)</strong></span> In <a href="#/exm-uniform-moments" class="quarto-xref">Example&nbsp;19</a>, the largest <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed value</a> is <span class="math inline">\(10\)</span>. So by <a href="#/thm-uniform-ml" class="quarto-xref">Theorem&nbsp;7</a>, the <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> is <span class="math inline">\(\hat{\theta}= 10\)</span>. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> The <a href="#/def-method-of-moments">method of moments</a> <a href="estimation.html#def-estimate">estimate</a> is <span class="math inline">\(8\)</span>. <a href="#/fig-uniform-likelihood" class="quarto-xref">Figure&nbsp;6</a> shows that the <a href="intro-MLEs.html#def-lik">likelihood</a> of <span class="math inline">\(8\)</span> is zero. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --></p>
+<details class="code-fold"><summary>Show the plotting code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>maximum_grid <span class="ot">&lt;-</span> <span class="fu">seq</span>(</span>
+<span id="cb9-2"><a aria-label="2"></a>  <span class="at">from =</span> <span class="fl">0.05</span>,</span>
+<span id="cb9-3"><a aria-label="3"></a>  <span class="at">to =</span> <span class="dv">20</span>,</span>
+<span id="cb9-4"><a aria-label="4"></a>  <span class="at">by =</span> <span class="fl">0.05</span></span>
+<span id="cb9-5"><a aria-label="5"></a>)</span>
+<span id="cb9-6"><a aria-label="6"></a></span>
+<span id="cb9-7"><a aria-label="7"></a>uniform_likelihood <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">maximum =</span> maximum_grid) <span class="sc">|&gt;</span></span>
+<span id="cb9-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb9-9"><a aria-label="9"></a>    <span class="at">possible =</span> maximum <span class="sc">&gt;=</span> <span class="dv">10</span>,</span>
+<span id="cb9-10"><a aria-label="10"></a>    <span class="at">relative =</span> possible <span class="sc">*</span> (<span class="dv">10</span> <span class="sc">/</span> maximum)<span class="sc">^</span><span class="dv">4</span></span>
+<span id="cb9-11"><a aria-label="11"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb9-12"><a aria-label="12"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb9-13"><a aria-label="13"></a>    <span class="at">maximum =</span> <span class="st">"Largest possible value"</span>,</span>
+<span id="cb9-14"><a aria-label="14"></a>    <span class="at">relative =</span> <span class="st">"Likelihood / largest likelihood"</span></span>
+<span id="cb9-15"><a aria-label="15"></a>  )</span>
+<span id="cb9-16"><a aria-label="16"></a></span>
+<span id="cb9-17"><a aria-label="17"></a>uniform_likelihood <span class="sc">|&gt;</span></span>
+<span id="cb9-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb9-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb9-20"><a aria-label="20"></a>    <span class="at">x =</span> maximum,</span>
+<span id="cb9-21"><a aria-label="21"></a>    <span class="at">y =</span> relative,</span>
+<span id="cb9-22"><a aria-label="22"></a>    <span class="at">group =</span> possible</span>
+<span id="cb9-23"><a aria-label="23"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb9-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">x =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb9-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
+<span id="cb9-27"><a aria-label="27"></a>    <span class="at">xintercept =</span> <span class="dv">8</span>,</span>
+<span id="cb9-28"><a aria-label="28"></a>    <span class="at">linetype =</span> <span class="st">"dotted"</span></span>
+<span id="cb9-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
+<span id="cb9-31"><a aria-label="31"></a>    <span class="at">xintercept =</span> <span class="dv">10</span>,</span>
+<span id="cb9-32"><a aria-label="32"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb9-33"><a aria-label="33"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-uniform-likelihood" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-uniform-likelihood-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: The <a href="intro-MLEs.html#def-lik">likelihood</a> of each value of <span class="math inline">\(\theta\)</span>, divided by its largest value. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> The dotted line marks the <a href="#/def-method-of-moments">method of moments</a> <a href="estimation.html#def-estimate">estimate</a>, and the dashed line marks the <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a>. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+</figcaption><div aria-describedby="fig-uniform-likelihood-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="constructing-estimators_files/figure-revealjs/uniform-likelihood-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: The likelihood of each value of \theta, divided by its largest value.  The dotted line marks the method of moments estimate, and the dashed line marks the maximum likelihood estimate. "><img data-src="constructing-estimators_files/figure-revealjs/uniform-likelihood-1.png" alt="A curve of the likelihood, divided by its largest value, against the parameter from 0 to 20. It is zero below 10, jumps to 1 at 10, and then falls toward zero. A dotted vertical line marks 8 and a dashed vertical line marks 10." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="exr-uniform-max-moments" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 5 (Find the density of the largest of several uniform variables)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variables</a> with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform" class="cross-site-xref">uniform distribution</a> on <span class="math inline">\([0, \theta]\)</span>, and let <span class="math inline">\(X_{(n)}\)</span> be the largest of them.</p>
+<p>Find the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> of <span class="math inline">\(X_{(n)}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-uniform-max-moments" class="proof solution">
+<p><span class="proof-title"><em>Solution 5</em> (Find the density of the largest of several uniform variables). </span>Take a number <span class="math inline">\(x\in [0, \theta]\)</span>. All <span class="math inline">\(n\)</span> variables are at most <span class="math inline">\(x\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">if and only if</a> the largest one is. So the <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf" class="cross-site-xref">cumulative distribution function</a> of the largest variable is</p>
+<p><span id="eq-sol-uniform-max-cdf"><span class="math display">\[
+\begin{aligned}
+{\Pr\mathopen{}\left(X_{(n)} \leq x\right)\mathclose{}}
+&amp;= \prod_{i=1}^n{\Pr\mathopen{}\left(X_i\leq x\right)\mathclose{}}
+&amp;&amp; \text{(the variables are independent)}\\
+&amp;= \mathopen{}\left(x/ \theta\right)\mathclose{}^{n}.
+&amp;&amp; \text{(each variable is uniform on $[0, \theta]$)}
+\end{aligned}
+\tag{40}\]</span></span></p>
+<p><a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#thm-cdf-derivative-is-density" class="cross-site-xref">The derivative of a cumulative distribution function is a density</a>. So for <span class="math inline">\(x\in [0, \theta]\)</span> the density is</p>
+<p><span id="eq-sol-uniform-max-density"><span class="math display">\[
+\mathbb{p}_{X_{(n)}}(x) = \frac{nx^{n- 1}}{\theta^{n}}.
+\tag{41}\]</span></span></p>
+<p>It is zero elsewhere.</p>
+</div>
+</section><section class="slide level2"><div id="lem-uniform-max-moments" class="theorem lemma">
+<p><span class="theorem-title"><strong>Lemma 1 (The moments of the largest of several uniform variables are fractions of powers of the maximum)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variables</a> with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform" class="cross-site-xref">uniform distribution</a> on <span class="math inline">\([0, \theta]\)</span>, and let <span class="math inline">\(j\)</span> be a <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer" class="cross-site-xref">positive integer</a>. The <span class="math inline">\(j\)</span>-th <a href="https://morrison-lab.github.io/pds/moments.html#def-moment" class="cross-site-xref">raw moment</a> of the largest variable, <span class="math inline">\(X_{(n)}\)</span>, is</p>
+<p><span id="eq-lem-uniform-max-moments"><span class="math display">\[
+{\mathbb{E}\mathopen{}\left[X_{(n)}^j\right]\mathclose{}} = \frac{n}{n+ j} \cdot\theta^j.
+\tag{42}\]</span></span></p>
+<p>Source: <span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[1, Example 7.3.13, p.&nbsp;339]</a></span> derives the first of these <a href="https://morrison-lab.github.io/pds/moments.html#def-moment" class="cross-site-xref">moments</a>. <!-- check-example-placement: allow: the next two theorems apply this lemma --></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">Independence</a> makes the <a href="https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf" class="cross-site-xref">cumulative distribution function</a> of <span class="math inline">\(X_{(n)}\)</span> equal to <span class="math inline">\(\mathopen{}\left(x/ \theta\right)\mathclose{}^{n}\)</span> for <span class="math inline">\(x\in [0, \theta]\)</span>, so its <a href="https://morrison-lab.github.io/pds/random-variables.html#def-pdf" class="cross-site-xref">density</a> there is <span class="math inline">\(nx^{n- 1} / \theta^{n}\)</span>.</p>
+<p><span id="eq-proof-uniform-max-moments"><span class="math display">\[
+\begin{aligned}
+{\mathbb{E}\mathopen{}\left[X_{(n)}^j\right]\mathclose{}}
+&amp;= \int_0^{\theta} x^j \cdot\frac{nx^{n- 1}}{\theta^{n}} \, dx
+&amp;&amp; \text{(expectation of a function of a random variable)}\\
+&amp;= \frac{n}{\theta^{n}} \int_0^{\theta} x^j \cdot x^{n- 1} \, dx
+&amp;&amp; \text{(move the constant factor)}\\
+&amp;= \frac{n}{\theta^{n}} \int_0^{\theta} x^{n+ j - 1} \, dx
+&amp;&amp; \text{(add the exponents)}\\
+&amp;= \frac{n}{\theta^{n}} \cdot\frac{\theta^{n+ j}}{n+ j}
+&amp;&amp; \text{(integral of a power)}\\
+&amp;= \frac{n}{n+ j} \cdot\theta^j
+&amp;&amp; \text{(subtract the exponents)}
+\end{aligned}
+\tag{43}\]</span></span> <!-- check-literal-math-letters: ignore-file: j is the order of a moment --></p>
+</div>
+</section><section class="slide level2"><div id="thm-uniform-moments-mse" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8 (The mean squared error of twice the sample mean is the squared maximum divided by three times the sample size)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variables</a> with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform" class="cross-site-xref">uniform distribution</a> on <span class="math inline">\([0, \theta]\)</span>. The <a href="estimation.html#def-estimator">estimator</a> <span class="math inline">\(\hat{\theta}= 2 {\bar{X}}\)</span> of <span class="math inline">\(\theta\)</span> has <a href="estimation.html#def-mse">mean squared error</a></p>
+<p><span id="eq-thm-uniform-moments-mse"><span class="math display">\[
+{\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = \frac{\theta^2}{3 n}.
+\tag{44}\]</span></span> <!-- check-example-placement: allow: the example after the next theorem compares both estimators --></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For one variable, <a href="#/lem-uniform-max-moments" class="quarto-xref">Lemma&nbsp;1</a> gives the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expectation</a> <span class="math inline">\(\theta/ 2\)</span>, and it gives the second <a href="https://morrison-lab.github.io/pds/moments.html#def-moment" class="cross-site-xref">moment</a> <span class="math inline">\(\theta^2 / 3\)</span>. So the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of each variable is <span class="math inline">\(\theta^2 / 3 - \mathopen{}\left(\theta/ 2\right)\mathclose{}^2\)</span>, which is <span class="math inline">\(\theta^2 / 12\)</span>.</p>
+<p><a href="https://morrison-lab.github.io/pds/limit-theorems.html#cor-mean-iid-moments" class="cross-site-xref">A sample mean of independent and identically distributed variables has their expectation, and their variance divided by <span class="math inline">\(n\)</span></a>. So the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expectation of</a> <span class="math inline">\(2 {\bar{X}}\)</span> is <span class="math inline">\(\theta\)</span>, and <span class="math inline">\(\hat{\theta}\)</span> is <a href="estimation.html#def-unbiased">unbiased</a>. <a href="estimation.html#thm-unbiased-props">The mean squared error of an unbiased estimator is its variance</a>:</p>
+<p><span id="eq-proof-uniform-moments-mse"><span class="math display">\[
+\begin{aligned}
+{\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
+&amp;= {\operatorname{Var}\mathopen{}\left(2 {\bar{X}}\right)\mathclose{}}
+&amp;&amp; \text{(the estimator is unbiased)}\\
+&amp;= 4 \cdot{\operatorname{Var}\mathopen{}\left({\bar{X}}\right)\mathclose{}}
+&amp;&amp; \text{(variance of a constant multiple)}\\
+&amp;= 4 \cdot\frac{\theta^2 / 12}{n}
+&amp;&amp; \text{(variance of a sample mean)}\\
+&amp;= \frac{\theta^2}{3 n}
+&amp;&amp; \text{(simplify the fraction)}
+\end{aligned}
+\tag{45}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="thm-uniform-ml-mse" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 9 (The mean squared error of the largest observation is two over the product of the next two sample sizes, times the squared maximum)</strong></span> Let <span class="math inline">\(X_1, \ldots, X_n\)</span> be <a href="https://morrison-lab.github.io/pds/independence.html#def-iid" class="cross-site-xref">independent</a> <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variables</a> with the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-uniform" class="cross-site-xref">uniform distribution</a> on <span class="math inline">\([0, \theta]\)</span>. The <a href="intro-MLEs.html#def-mle">maximum likelihood estimator</a> <span class="math inline">\(\hat{\theta}= X_{(n)}\)</span> of <span class="math inline">\(\theta\)</span> has <a href="estimation.html#def-mse">mean squared error</a> <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --></p>
+<p><span id="eq-thm-uniform-ml-mse"><span class="math display">\[
+{\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} = \frac{2 \theta^2}{(n+ 1)(n+ 2)}.
+\tag{46}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><a href="estimation.html#thm-mse-expand">The expanded mean squared error</a> needs two <a href="https://morrison-lab.github.io/pds/moments.html#def-moment" class="cross-site-xref">moments</a>, which come from <a href="#/lem-uniform-max-moments" class="quarto-xref">Lemma&nbsp;1</a>:</p>
+<p><span id="eq-proof-uniform-ml-mse"><span class="math display">\[
+\begin{aligned}
+{\operatorname{pMSE}\mathopen{}\left(\hat{\theta}\right)\mathclose{}}
+&amp;= {\mathbb{E}\mathopen{}\left[\hat{\theta}^2\right]\mathclose{}} - 2 {\mathbb{E}\mathopen{}\left[\hat{\theta}\right]\mathclose{}} \theta+ \theta^2
+&amp;&amp; \text{(expanded mean squared error)}\\
+&amp;= \frac{n}{n+ 2} \theta^2 - \frac{2 n}{n+ 1} \theta^2 + \theta^2
+&amp;&amp; \text{(moments of the largest variable)}\\
+&amp;= \frac{n(n+ 1) - 2 n(n+ 2) + (n+ 1)(n+ 2)}{(n+ 1)(n+ 2)} \theta^2
+&amp;&amp; \text{(common denominator)}\\
+&amp;= \frac{n^2 + n- 2 n^2 - 4 n+ n^2 + 3 n+ 2}{(n+ 1)(n+ 2)} \theta^2
+&amp;&amp; \text{(expand the products)}\\
+&amp;= \frac{2 \theta^2}{(n+ 1)(n+ 2)}
+&amp;&amp; \text{(add like terms)}
+\end{aligned}
+\tag{47}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-uniform-mse" class="theorem example">
+<p><span class="theorem-title"><strong>Example 21 (A biased estimator can be the more accurate one)</strong></span> Compare the two <a href="estimation.html#def-estimator">estimators</a> of a uniform <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a> when <span class="math inline">\(\theta= 1\)</span> and <span class="math inline">\(n= 10\)</span>:</p>
+<ul>
+<li>
+<strong><a href="#/def-method-of-moments">Method of moments</a></strong>: the estimator is <a href="estimation.html#def-unbiased">unbiased</a>, and its <a href="estimation.html#def-mse">mean squared error</a> is <span class="math inline">\(1/30 \approx 0.033\)</span>.</li>
+<li>
+<strong><a href="intro-MLEs.html#def-mle">Maximum likelihood</a></strong>: the estimator is never above <span class="math inline">\(\theta\)</span>, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> so it is too small on average. Its <a href="estimation.html#def-bias">bias</a> is <span class="math inline">\(10/11 - 1 \approx -0.091\)</span>, but its mean squared error is only <span class="math inline">\(2/132 \approx 0.015\)</span>.</li>
+</ul>
+<p><a href="#/fig-uniform-mse" class="quarto-xref">Figure&nbsp;7</a> shows that the two estimators are equally accurate for one or two <a href="exploratory-descriptive.html#def-observation">observations</a>, and that maximum likelihood is more accurate for the larger <a href="exploratory-descriptive.html#def-sample">samples</a>.</p>
+<details class="code-fold"><summary>Show the plotting code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>uniform_mse <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">sample_size =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb10-3"><a aria-label="3"></a>    <span class="st">`</span><span class="at">Method of moments</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">3</span> <span class="sc">*</span> sample_size),</span>
+<span id="cb10-4"><a aria-label="4"></a>    <span class="st">`</span><span class="at">Maximum likelihood</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">2</span> <span class="sc">/</span> ((sample_size <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">*</span> (sample_size <span class="sc">+</span> <span class="dv">2</span>))</span>
+<span id="cb10-5"><a aria-label="5"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb10-6"><a aria-label="6"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb10-7"><a aria-label="7"></a>    <span class="at">cols =</span> <span class="sc">!</span><span class="st">"sample_size"</span>,</span>
+<span id="cb10-8"><a aria-label="8"></a>    <span class="at">names_to =</span> <span class="st">"Strategy"</span>,</span>
+<span id="cb10-9"><a aria-label="9"></a>    <span class="at">values_to =</span> <span class="st">"mse"</span></span>
+<span id="cb10-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb10-11"><a aria-label="11"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb10-12"><a aria-label="12"></a>    <span class="at">sample_size =</span> <span class="st">"Sample size"</span>,</span>
+<span id="cb10-13"><a aria-label="13"></a>    <span class="at">mse =</span> <span class="st">"Mean squared error"</span></span>
+<span id="cb10-14"><a aria-label="14"></a>  )</span>
+<span id="cb10-15"><a aria-label="15"></a></span>
+<span id="cb10-16"><a aria-label="16"></a>uniform_mse <span class="sc">|&gt;</span></span>
+<span id="cb10-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb10-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb10-19"><a aria-label="19"></a>    <span class="at">x =</span> sample_size,</span>
+<span id="cb10-20"><a aria-label="20"></a>    <span class="at">y =</span> mse,</span>
+<span id="cb10-21"><a aria-label="21"></a>    <span class="at">color =</span> Strategy,</span>
+<span id="cb10-22"><a aria-label="22"></a>    <span class="at">linetype =</span> Strategy</span>
+<span id="cb10-23"><a aria-label="23"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb10-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb10-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(</span>
+<span id="cb10-27"><a aria-label="27"></a>    <span class="at">x =</span> <span class="dv">0</span>,</span>
+<span id="cb10-28"><a aria-label="28"></a>    <span class="at">y =</span> <span class="dv">0</span></span>
+<span id="cb10-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-uniform-mse" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-uniform-mse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: The <a href="estimation.html#def-mse">mean squared error</a> of the <a href="#/def-method-of-moments">method of moments</a> <a href="estimation.html#def-estimator">estimator</a> and the <a href="intro-MLEs.html#def-mle">maximum likelihood estimator</a> of a uniform <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a> <span class="math inline">\(\theta= 1\)</span>. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+</figcaption><div aria-describedby="fig-uniform-mse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="constructing-estimators_files/figure-revealjs/uniform-mse-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: The mean squared error of the method of moments estimator and the maximum likelihood estimator of a uniform maximum \theta= 1. "><img data-src="constructing-estimators_files/figure-revealjs/uniform-mse-1.png" alt="Two falling curves of mean squared error against sample size, from 1 to 20. They start together at 0.33 and are equal at sample size 2. After that the maximum likelihood curve is lower, and at sample size 20 it is near 0.004 while the method of moments curve is near 0.017." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><h3 data-number="7.2" id="summary-of-the-strategies">
+<span class="header-section-number">7.2</span> Summary of the strategies</h3>
+<p><a href="#/tbl-strategies" class="quarto-xref">Table&nbsp;1</a> compares the strategies on this page. In <a href="#/exm-chd-bmi" class="quarto-xref">Example&nbsp;1</a> the strategies in the first five rows all give <span class="math inline">\(12/81\)</span>, with <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss" class="cross-site-xref">squared error</a> as the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function" class="cross-site-xref">loss</a>. <!-- check-term-links: allow: "rows": rows of the printed table, not of a matrix --> They agree because the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> of a <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> variable is also its only parameter. A <a href="#/def-penalty">penalty</a> or a <a href="bayesian-inference.html#def-prior">prior distribution</a> moves the <a href="estimation.html#def-estimate">estimate</a> toward a chosen value. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> In other problems, or with another loss, the strategies can give different estimates, as in <a href="#/exm-uniform-sample" class="quarto-xref">Example&nbsp;20</a>.</p>
+<div id="tbl-strategies" class="quarto-float quarto-figure quarto-figure-center" data-tbl-colwidths="[16,19,20,24,21]">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-strategies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Five <a href="#/def-estimation-strategy">estimation strategies</a>.
+Table&nbsp;1: Eight <a href="#/def-estimation-strategy">estimation strategies</a>.
 </figcaption><div aria-describedby="tbl-strategies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <colgroup>
+<col style="width: 16%">
+<col style="width: 19%">
 <col style="width: 20%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 30%">
+<col style="width: 24%">
+<col style="width: 21%">
 </colgroup>
 <thead><tr class="header">
 <th style="text-align: left;">Strategy</th>
 <th style="text-align: left;">You supply</th>
 <th style="text-align: left;">It assumes</th>
 <th style="text-align: left;">Consider it when</th>
+<th style="text-align: left;">Usual properties of the <a href="estimation.html#def-estimator">estimator</a>
+</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -855,6 +1513,8 @@ Table&nbsp;1: Five <a href="#/def-estimation-strategy">estimation strategies</a>
 </td>
 <td style="text-align: left;">the <a href="estimation.html#def-estimand">estimand</a> is a simple feature of the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-distribution" class="cross-site-xref">distribution</a> <!-- check-term-links: allow: "feature": an ordinary property, not a model input -->
 </td>
+<td style="text-align: left;">often <a href="estimator-properties.html#def-consistent">consistent</a>, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> and can be <a href="estimation.html#def-biased">biased</a>
+</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><a href="#/def-method-of-moments">Method of moments</a></td>
@@ -863,12 +1523,15 @@ Table&nbsp;1: Five <a href="#/def-estimation-strategy">estimation strategies</a>
 </td>
 <td style="text-align: left;">correct moment formulas</td>
 <td style="text-align: left;">you need a quick answer or a starting value</td>
+<td style="text-align: left;">often consistent, and can give an impossible value</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><a href="intro-MLEs.html#def-mle">Maximum likelihood</a></td>
 <td style="text-align: left;">a model for the whole distribution</td>
 <td style="text-align: left;">a correct model</td>
 <td style="text-align: left;">you trust the model and want to use all of its information <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+</td>
+<td style="text-align: left;">consistent, and <a href="intro-MLEs.html#thm-dist-mle">approximately Gaussian in large samples, with the inverse information as its variance, under regularity conditions</a>
 </td>
 </tr>
 <tr class="even">
@@ -877,6 +1540,8 @@ Table&nbsp;1: Five <a href="#/def-estimation-strategy">estimation strategies</a>
 </td>
 <td style="text-align: left;">draws from the target population</td>
 <td style="text-align: left;">you know the cost of each error, as in <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction" class="cross-site-xref">prediction</a>
+</td>
+<td style="text-align: left;">often consistent for the value with the smallest <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-risk" class="cross-site-xref">expected loss</a>
 </td>
 </tr>
 <tr class="odd">
@@ -887,6 +1552,33 @@ Table&nbsp;1: Five <a href="#/def-estimation-strategy">estimation strategies</a>
 <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expectation</a> zero at the true value</td>
 <td style="text-align: left;">you trust one feature of the model, such as its mean <!-- check-term-links: allow: "feature": an ordinary property, not a model input -->
 </td>
+<td style="text-align: left;">often consistent</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#/def-penalized-estimate">Penalized estimate</a></td>
+<td style="text-align: left;">a loss, a penalty, and a weight</td>
+<td style="text-align: left;">a weight that suits the problem</td>
+<td style="text-align: left;">the estimate varies too much without a penalty</td>
+<td style="text-align: left;">usually biased, with a smaller <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a>
+</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="#/def-posterior-mean">Posterior mean</a></td>
+<td style="text-align: left;">a model and a <a href="bayesian-inference.html#def-prior">prior distribution</a>
+</td>
+<td style="text-align: left;">a correct model and a reasonable prior</td>
+<td style="text-align: left;">you know something about the parameter before you see the data <!-- check-term-links: allow: "data": the ordinary word --> <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+</td>
+<td style="text-align: left;">usually biased toward the prior mean</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="#/def-ipw-estimate">Horvitz–Thompson estimate</a></td>
+<td style="text-align: left;">the <a href="#/def-inclusion-probability">inclusion probabilities</a>
+</td>
+<td style="text-align: left;">known, positive <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probabilities</a>, and a known population size</td>
+<td style="text-align: left;">the design selects some units more often than others</td>
+<td style="text-align: left;">
+<a href="estimation.html#def-unbiased">unbiased</a>, and can vary a lot</td>
 </tr>
 </tbody>
 </table>
@@ -900,9 +1592,9 @@ Table&nbsp;1: Five <a href="#/def-estimation-strategy">estimation strategies</a>
 <li>
 <span class="citation" data-cites="wasserman2004all">Wasserman <a href="#/references" role="doc-biblioref" onclick="">[2, <span class="nocase">Secs. 7.2 and 9.2, pp.&nbsp;99–104 and 120–122</span>]</a></span> covers <a href="#/def-plug-in-estimate">plug-in</a> estimators and the <a href="#/def-method-of-moments">method of moments</a>.</li>
 <li>
-<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[5, <span class="nocase">Sec. 6.4, pp.&nbsp;264–276</span>]</a></span> covers maximum likelihood and method of moments estimation.</li>
+<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[9, <span class="nocase">Sec. 6.4, pp.&nbsp;264–276</span>]</a></span> covers maximum likelihood and method of moments estimation.</li>
 <li>
-<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[6, <span class="nocase">Secs. 8.3–8.4, pp.&nbsp;257–266</span>]</a></span> covers parameter estimation and the method of moments.</li>
+<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[10, <span class="nocase">Secs. 8.3–8.4, pp.&nbsp;257–266</span>]</a></span> covers parameter estimation and the method of moments.</li>
 </ul>
 </div>
 </section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
@@ -921,17 +1613,37 @@ Table&nbsp;1: Five <a href="#/def-estimation-strategy">estimation strategies</a>
 <div class="csl-right-inline">Wikipedia contributors, <span>“M-estimator — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/M-estimator">https://en.wikipedia.org/wiki/M-estimator</a>
 </div>
 </div>
-<div id="ref-wikipedia_estimating_equations" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_regularization_mathematics" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Regularization (mathematics) — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Regularization_(mathematics)">https://en.wikipedia.org/wiki/Regularization_(mathematics)</a>
+</div>
+</div>
+<div id="ref-wikipedia_estimating_equations" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Estimating equations — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Estimating_equations">https://en.wikipedia.org/wiki/Estimating_equations</a>
 </div>
 </div>
+<div id="ref-wikipedia_bayes_estimator" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Bayes estimator — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Bayes_estimator">https://en.wikipedia.org/wiki/Bayes_estimator</a>
+</div>
+</div>
+<div id="ref-wikipedia_sampling_probability" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Sampling probability — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Sampling_probability">https://en.wikipedia.org/wiki/Sampling_probability</a>
+</div>
+</div>
+<div id="ref-wikipedia_horvitz_thompson_estimator" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“<span>Horvitz–Thompson</span> estimator — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Horvitz%E2%80%93Thompson_estimator">https://en.wikipedia.org/wiki/Horvitz%E2%80%93Thompson_estimator</a>
+</div>
+</div>
 <div id="ref-hoggtanis2015" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[5] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">R. V. Hogg, E. A. Tanis, and D. L. Zimmerman, <em>Probability and statistical inference</em>, Tenth edition. Boston: Pearson, 2019.</div>
 </div>
 <div id="ref-rice2007mathematical" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[6] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">J. A. Rice, <em>Mathematical statistics and data analysis</em>, 3rd ed. Belmont, CA: Cengage Learning, 2007.</div>
 </div>
 </div>
