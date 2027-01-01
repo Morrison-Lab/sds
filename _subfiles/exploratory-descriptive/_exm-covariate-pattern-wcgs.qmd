@@ -26,15 +26,17 @@ wcgs_patterns
 #| include: false
 largest_pattern <- wcgs_patterns |>
   dplyr::slice_max(replicates)
-stopifnot(nrow(largest_pattern) == 1)
+n_largest <- nrow(largest_pattern)
+stopifnot(n_largest == 1)
 pattern_total <- sum(wcgs_patterns$replicates)
-stopifnot(pattern_total == nrow(wcgs))
-largest_smoke <- ifelse(
+n_wcgs <- nrow(wcgs)
+stopifnot(pattern_total == n_wcgs)
+largest_smoke <- dplyr::if_else(
   largest_pattern$smoke == "Yes",
   "smokers",
   "nonsmokers"
 )
-n_men <- nrow(wcgs) |> format(big.mark = "{,}")
+n_men <- format(n_wcgs, big.mark = ",")
 patterns_alt <- paste0(
   "Bar chart with a pair of bars, nonsmokers and smokers, ",
   "for each of the four behavioral patterns. ",
@@ -43,7 +45,7 @@ patterns_alt <- paste0(
 )
 ```
 
-There are $\npatterns = `r nrow(wcgs_patterns)`$ covariate patterns among $\nobs = `r n_men`$ men.
+There are $\npatterns = `r nrow(wcgs_patterns)`$ covariate patterns among the `r n_men` men.
 @fig-covariate-patterns-wcgs draws one bar for each of them.
 The pattern with the most [replicates](#def-replicates) is `r largest_smoke` with behavioral pattern `r largest_pattern$behpat`:
 it has `r largest_pattern$replicates` men.
