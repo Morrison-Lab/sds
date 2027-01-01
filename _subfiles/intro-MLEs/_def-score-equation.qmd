@@ -8,9 +8,3 @@ $$
 \score(\vparam) = \vzero
 $$
 :::
-
-::: notes
-The score equation is one example of an **estimating equation**,
-an equation whose solution defines an estimator.
-Estimating equations in general need not come from a likelihood.
-:::
