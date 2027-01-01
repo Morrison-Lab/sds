@@ -2,6 +2,9 @@
 
 #### Covariate pattern
 
+<!-- This definition and the next moved here from the logistic inference page.
+Links to the old address still work: anchor-landing.html looks up an id that moved in anchor-index.json.
+That covers the two full links in the latex-macros submodule, which are edited in Morrison-Lab/macros, not here. -->
 <!-- def-prose-ok: a covariate pattern is a value that occurs in the data, and has no formula of its own -->
 A **covariate pattern** is a distinct value of the predictor vector among the [observations](#def-observation) $\vpredvar_1, \dots, \vpredvar_\nobs$.
 Let $\vpredvar^{(1)}, \dots, \vpredvar^{(\npatterns)}$ [denote](@mcs:def-denotes) the $\npatterns$ distinct values,
