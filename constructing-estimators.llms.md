@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 05:11:56 (PST)
+Last modified: 2027-01-01 05:59:24 (PST)
 
 # 1 Estimation strategies
 
@@ -46,7 +46,7 @@ An [estimator](estimation.llms.md#def-estimator) can be any [function](https://m
 > high_bmi
 > ```
 >
-> Let $y_i= 1$ if man $i$ developed CHD, and $y_i= 0$ otherwise. Model these [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) of $n= 81$ men as a [random sample](exploratory-descriptive.llms.md#def-random-sample) from a [population](exploratory-descriptive.llms.md#def-population) of similar men, $Y_1, \ldots, Y_n \ \sim_{\operatorname{iid}}\ \operatorname{Bernoulli}(\pi)$. The [estimand](estimation.llms.md#def-estimand) is $\pi$, the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a man from that population develops CHD.
+> Let $y_i= 1$ if man $i$ developed CHD, and $y_i= 0$ otherwise. Model these [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) of $n= 81$ men as a [random sample](exploratory-descriptive.llms.md#def-random-sample) from a [population](exploratory-descriptive.llms.md#def-population) of similar men, $Y_1, \ldots, Y_n \ \sim_{\operatorname{iid}}\ \operatorname{Bernoulli}(\pi)$. Here $\pi$ [denotes](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) that a man from that population develops CHD, and it is the [estimand](estimation.llms.md#def-estimand).
 >
 > This page applies one [estimation strategy](#def-estimation-strategy) after another to this estimand, until the section on weighting, which uses all the men in the study and a different estimand. With [squared error](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss) as the [loss](https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function) for [loss minimization](#def-m-estimate), the strategies that use neither a [penalty](#def-penalty) nor a [prior distribution](bayesian-inference.llms.md#def-prior) all choose the same [estimate](estimation.llms.md#def-estimate), the [sample proportion](exploratory-descriptive.llms.md#def-sample-proportion) $\hat{\pi}= 12/81 \approx 0.148$.
 

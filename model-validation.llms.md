@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 05:11:56 (PST)
+Last modified: 2027-01-01 05:59:24 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -1815,7 +1815,7 @@ Last modified: 2027-01-01 05:11:56 (PST)
 
 > **NOTE:**
 >
-> **Example 37 (Test error rate of a low-birth-weight classifier)** The `birthwt` data hold births at Baystate Medical Center in Springfield, Massachusetts [\[8\]](#ref-hosmer1989applied), as distributed in R’s `MASS` package [\[9\]](#ref-venables2002modern). The outcome `low` is 1 for a birth weight under 2.5 kg and 0 otherwise. We fit a [logistic regression](logistic-inference.llms.md#def-logistic-regression) of `low` on the mother’s age, weight at her last menstrual period, smoking status, history of hypertension, and presence of uterine irritability. The [fitted model](#def-fitted-model) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) `low = 1` when its fitted [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) exceeds 0.5. We use every third row as the [test set](#def-test-set) and fit on the remaining rows, the [training set](#def-training-set).
+> **Example 37 (Test error rate of a low-birth-weight classifier)** The `birthwt` data hold births at Baystate Medical Center in Springfield, Massachusetts [\[8\]](#ref-hosmer1989applied), as distributed in R’s `MASS` package [\[9\]](#ref-venables2002modern). The outcome `low` is 1 for a birth weight under 2.5 kg and 0 otherwise. We fit a [logistic regression](https://morrison-lab.github.io/rme/chapters/logistic-regression.html#def-logistic-regression) of `low` on the mother’s age, weight at her last menstrual period, smoking status, history of hypertension, and presence of uterine irritability. The [fitted model](#def-fitted-model) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) `low = 1` when its fitted [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) exceeds 0.5. We use every third row as the [test set](#def-test-set) and fit on the remaining rows, the [training set](#def-training-set).
 >
 > ## R
 >

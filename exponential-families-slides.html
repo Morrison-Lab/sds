@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 05:11:56 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 05:59:24 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -1268,7 +1268,8 @@ text-align: center;
 </div>
 </section><section class="slide level2"><div id="def-glm-saturated-model" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Saturated model of a GLM, full model, maximal model)</strong></span> &nbsp;</p>
-<!-- local-definition-ok: the general GLM saturated model; the logistic-inference saturated model is its Bernoulli case and will link here (rme#1523) -->
+<!-- local-definition-ok: the general GLM saturated model; rme defines the saturated model for its own pages (rme#1523) -->
+<!-- def-second-name-ok: each mean is a free parameter that the model introduces here, not another symbol for the left side -->
 <p>Let <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(1)}}, \dots, {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(K)}}\)</span> be the distinct values of the <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input" class="cross-site-xref">predictor</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> among the <a href="./exploratory-descriptive.html#def-observation">observations</a>, and fix an <a href="#/def-exponential-family">exponential family</a>. The <strong>saturated model</strong> for those observations and that family, also called the <strong>full model</strong> or <strong>maximal model</strong>, gives each distinct value its own free <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">conditional mean</a>:</p>
 <!-- check-literal-math-letters: allow -->
 <p><span id="eq-glm-saturated-model"><span class="math display">\[{{\mathbb{E}\mathopen{}\left[Y \mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(k)}}\right]\mathclose{}}} \stackrel{\text{def}}{=}\mu_k, \qquad k = 1, \dots, K, \tag{10}\]</span></span></p>
@@ -1283,7 +1284,7 @@ text-align: center;
 </div>
 </section><section class="slide level2"><div id="def-glm-deviance" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 8 (Deviance of a GLM, residual deviance)</strong></span> &nbsp;</p>
-<!-- local-definition-ok: the general GLM deviance relative to the saturated model; the logistic-inference deviance relative to the saturated model is its Bernoulli case and will link here (rme#1523); the Bayesian deviance in bayesian-inference is a different quantity -->
+<!-- local-definition-ok: the general GLM deviance relative to the saturated model; rme defines the deviance for its own pages (rme#1523); the Bayesian deviance in bayesian-inference is a different quantity -->
 <p>Let <span class="math inline">\({\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\)</span> be the maximized <a href="./intro-MLEs.html#def-loglik">log-likelihood</a> of a <a href="#/def-glm">GLM</a> for a set of <a href="./exploratory-descriptive.html#def-observation">observations</a>, and let <span class="math inline">\(\ell_{\mathrm{sat}}\)</span> be the maximized log-likelihood of the <a href="#/def-glm-saturated-model">saturated model</a> for the same observations and the same family, both evaluated at the same value of any other parameter of the family. The <strong>deviance</strong> of the GLM at its <a href="./intro-MLEs.html#def-mle">maximum likelihood estimate</a> <span class="math inline">\(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\)</span>, also called the <strong>residual deviance</strong>, is</p>
 <p><span id="eq-glm-deviance"><span class="math display">\[
 \operatorname{dev}_{\mathrm{sat}}\stackrel{\text{def}}{=}2 {\mathopen{}\left(\ell_{\mathrm{sat}} - {\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}\right)\mathclose{}}.
@@ -1317,7 +1318,7 @@ text-align: center;
 </div>
 </section><section class="slide level2"><div id="def-glm-null-deviance" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 9 (Null deviance of a GLM)</strong></span> &nbsp;</p>
-<!-- local-definition-ok: the general GLM null deviance; the logistic-inference null deviance is its Bernoulli case and will link here (rme#1523) -->
+<!-- local-definition-ok: the general GLM null deviance; rme defines the null deviance for its own pages (rme#1523) -->
 <p>Let <span class="math inline">\(\ell_0\)</span> be the maximized <a href="./intro-MLEs.html#def-loglik">log-likelihood</a> of the <a href="#/def-glm">GLM</a> with the same family and <a href="#/def-link-function">link function</a> whose only <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-input" class="cross-site-xref">predictor</a> is an <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term" class="cross-site-xref">intercept term</a>. The <strong>null deviance</strong> of a GLM is the <a href="#/def-glm-deviance">deviance</a> of that intercept-only GLM:</p>
 <p><span id="eq-glm-null-deviance"><span class="math display">\[
 \operatorname{dev}_0\stackrel{\text{def}}{=}2 {\mathopen{}\left(\ell_{\mathrm{sat}} - \ell_0\right)\mathclose{}}.
@@ -1533,7 +1534,7 @@ text-align: center;
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-poisson-exponential-family-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The score function of the 13 cyclone counts, against the natural parameter of the Poisson distribution. The score is the 72 cyclones observed minus the number that the model expects at each value of the natural parameter. The point marks where the score is zero.
 </figcaption><div aria-describedby="fig-poisson-exponential-family-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="exponential-families_files/figure-html/fig-poisson-exponential-family-score-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The score function of the 13 cyclone counts, against the natural parameter of the Poisson distribution. The score is the 72 cyclones observed minus the number that the model expects at each value of the natural parameter. The point marks where the score is zero."><img data-src="exponential-families_files/figure-html/fig-poisson-exponential-family-score-1.png" alt="A falling curve of the score against the natural parameter, from 1 to 2.4. The score is about 37 at 1 and about -71 at 2.4. A point on the horizontal zero line marks where the curve crosses it, near 1.71." width="672"></a>
+<a href="exponential-families_files/figure-revealjs/fig-poisson-exponential-family-score-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The score function of the 13 cyclone counts, against the natural parameter of the Poisson distribution. The score is the 72 cyclones observed minus the number that the model expects at each value of the natural parameter. The point marks where the score is zero."><img data-src="exponential-families_files/figure-revealjs/fig-poisson-exponential-family-score-1.png" alt="A falling curve of the score against the natural parameter, from 1 to 2.4. The score is about 37 at 1 and about -71 at 2.4. A point on the horizontal zero line marks where the curve crosses it, near 1.71." width="672"></a>
 </div>
 </figure>
 </div>
@@ -1730,7 +1731,7 @@ Figure&nbsp;1: The score function of the 13 cyclone counts, against the natural 
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bernoulli-exponential-family-mle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The mean of a Bernoulli distribution against its natural parameter, the log odds. The dashed horizontal line is the sample mean of the low birth weight indicator, 59/189. The curve reaches that height at the maximum likelihood estimate, marked by the point and the dotted vertical line.
 </figcaption><div aria-describedby="fig-bernoulli-exponential-family-mle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="exponential-families_files/figure-html/fig-bernoulli-exponential-family-mle-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The mean of a Bernoulli distribution against its natural parameter, the log odds. The dashed horizontal line is the sample mean of the low birth weight indicator, 59/189. The curve reaches that height at the maximum likelihood estimate, marked by the point and the dotted vertical line."><img data-src="exponential-families_files/figure-html/fig-bernoulli-exponential-family-mle-1.png" alt="A rising S-shaped curve of the mean against the natural parameter, from near 0 at -5 to near 1 at 5. A dashed horizontal line at 0.31 meets the curve at a point, and a dotted vertical line drops from there to -0.79 on the horizontal axis." width="672"></a>
+<a href="exponential-families_files/figure-revealjs/fig-bernoulli-exponential-family-mle-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The mean of a Bernoulli distribution against its natural parameter, the log odds. The dashed horizontal line is the sample mean of the low birth weight indicator, 59/189. The curve reaches that height at the maximum likelihood estimate, marked by the point and the dotted vertical line."><img data-src="exponential-families_files/figure-revealjs/fig-bernoulli-exponential-family-mle-1.png" alt="A rising S-shaped curve of the mean against the natural parameter, from near 0 at -5 to near 1 at 5. A dashed horizontal line at 0.31 meets the curve at a point, and a dotted vertical line drops from there to -0.79 on the horizontal axis." width="672"></a>
 </div>
 </figure>
 </div>
@@ -2410,6 +2411,41 @@ Figure&nbsp;2: The mean of a Bernoulli distribution against its natural paramete
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
