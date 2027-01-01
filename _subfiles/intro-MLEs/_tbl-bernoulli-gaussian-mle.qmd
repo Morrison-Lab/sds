@@ -20,7 +20,7 @@ The last two entries for the [Bernoulli](@pds:def-bernoulli) model are left for 
 | Maximum likelihood estimate of the variance | not a separate parameter | [$\avgin \sqf{\rvar_\iobs - \rvarbar}$](#sec-gaussian-mle-sigma) |
 | [Second derivative](@mds:def-second-derivative) of the log-likelihood in the mean | [$-\nobs \paren{\frac{\outbar}{\sqf{\prob}} + \frac{1 - \outbar}{\sqf{1 - \prob}}}$](#thm-bernoulli-hessian-sum) | [$-\frac{\nobs}{\varpar}$](#eq-gaussian-llik-d2-mean) |
 | [Observed information](#def-oinf) about the mean, at the [estimate](#def-estimate) | (exercise) | [$\frac{\nobs}{\evarpar}$](#eq-gaussian-oinf) |
-| [Estimated standard error](#def-estimated-standard-error) of the estimated mean | (exercise) | [$\frac{\esdpar}{\sqrt{\nobs}}$](#eq-gaussian-oinf-inverse) |
+| [Estimated standard error](#def-estimated-standard-error) of the estimated mean | (exercise) | [$\frac{\esdpar}{\sqrt{\nobs}}$](#eq-gaussian-oinf-inverse) <!-- check-forward-crossrefs: allow: the page on inference for linear regression, later in the order, defines the estimated standard error --> |
 
 : [Maximum likelihood](#def-mle) for a [sample](#def-sample) of $\nobs$ [independent](@pds:def-indpt) observations, under a Bernoulli and a Gaussian model. {#tbl-bernoulli-gaussian-mle tbl-colwidths="[24,32,44]"}
 
