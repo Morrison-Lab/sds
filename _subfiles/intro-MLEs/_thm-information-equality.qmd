@@ -27,7 +27,7 @@ $$
 &= \E{\soprod{\score}}
 && \text{($\E{\score} = \vzero$)}\\
 &= \einf(\vparam)
-&& \text{(second moment of the score, for each entry)}
+&& \text{(second moment, for each entry)}
 \ea
 $$ {#eq-information-equality-proof}
 
