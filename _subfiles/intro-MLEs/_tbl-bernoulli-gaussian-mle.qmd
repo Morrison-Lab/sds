@@ -6,6 +6,8 @@ divided by the [variance](@pds:def-variance) of one [observation](#def-observati
 So in both models the [maximum likelihood estimate](#def-mle) of the mean is the sample mean.
 The last two entries for the [Bernoulli](@pds:def-bernoulli) model are left for you to work out.
 
+::: {style="font-size: 0.85em"}
+
 | Quantity | [Bernoulli](@pds:def-bernoulli) model | [Gaussian](@pds:def-normal) model |
 |:---------|:--------|:--------|
 | Model for one observation | $\Outvar_\iobs \sim \Ber(\prob)$ | $\Rvar_\iobs \sim \ndist{\mean, \varpar}$ |
@@ -20,4 +22,6 @@ The last two entries for the [Bernoulli](@pds:def-bernoulli) model are left for 
 | [Observed information](#def-oinf) about the mean, at the [estimate](#def-estimate) | (exercise) | [$\frac{\nobs}{\evarpar}$](#eq-gaussian-oinf) |
 | [Estimated standard error](#def-estimated-standard-error) of the estimated mean | (exercise) | [$\frac{\esdpar}{\sqrt{\nobs}}$](#eq-gaussian-oinf-inverse) |
 
-: [Maximum likelihood](#def-mle) for a [sample](#def-sample) of $\nobs$ [independent](@pds:def-indpt) observations, under a Bernoulli and a Gaussian model. {#tbl-bernoulli-gaussian-mle tbl-colwidths="[26,34,40]"}
+: [Maximum likelihood](#def-mle) for a [sample](#def-sample) of $\nobs$ [independent](@pds:def-indpt) observations, under a Bernoulli and a Gaussian model. {#tbl-bernoulli-gaussian-mle tbl-colwidths="[24,32,44]"}
+
+:::
