@@ -127,17 +127,7 @@ format:
 
 # Covariate patterns and the saturated model
 
-<!-- No slidebreak here: the heading shares its slide with the def-covariate-pattern div. -->
-
-{{< include sds/_subfiles/logistic-inference/_def-covariate-pattern.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/logistic-inference/_def-replicates.qmd >}}
-
-{{< include sds/_subfiles/logistic-inference/_rem-source-covariate-pattern.qmd >}}
-
-{{< slidebreak >}}
+<!-- No slidebreak here: the heading shares its slide with the def-pattern-events div. -->
 
 {{< include sds/_subfiles/logistic-inference/_def-pattern-events.qmd >}}
 
