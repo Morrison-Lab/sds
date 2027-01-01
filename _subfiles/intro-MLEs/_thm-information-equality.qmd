@@ -33,6 +33,11 @@ $$ {#eq-information-equality-proof}
 
 @thm-score-second-moment is stated for a [scalar](@lads:def-scalar) $\param$ and a [continuous](@pds:def-continuous-rv) $\vX$.
 Entry $(j, k)$ of the [matrix](@lads:def-matrix) takes the same steps,
-with one [derivative](@mds:def-derivative) in $\param_j$ and one in $\param_k$.
+with one [derivative](@mds:def-derivative) in $\param_j$ and one in $\param_k$:
+
+$$
+\E{\score_j \score_k} = -\E{\deriv{\param_j} \deriv{\param_k} \llik(\vparam)}
+$$ {#eq-information-equality-entry}
+
 A [discrete](@pds:def-discrete-rv) $\vX$ replaces the [integrals](@mds:def-integral) with [sums](@mds:def-summation).
 :::
