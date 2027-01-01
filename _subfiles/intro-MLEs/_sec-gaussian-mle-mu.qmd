@@ -42,8 +42,8 @@ $$
 \end{aligned}
 $$ {#eq-gaussian-llik-d2-mean}
 
-The second derivative is negative for every value of the [variance](@pds:def-variance).
-So the [log-likelihood](#def-loglik) has its maximum over the mean at the [sample mean](#def-sample-mean):
+The [second derivative](@mds:def-second-derivative) is negative for every value of the [variance](@pds:def-variance).
+So the [log-likelihood](#def-loglik) has its [maximum](@mds:def-maximum) over the mean at the [sample mean](#def-sample-mean):
 
 $$
 \emean = \rvarbar
