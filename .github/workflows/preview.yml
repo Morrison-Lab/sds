@@ -28,6 +28,9 @@ jobs:
         any::knitr
         any::rmarkdown
         any::tibble
+      # No package here needs a system library.
+      # Left out, gha's default list installs JAGS and more.
+      apt-packages: ''
       # The pages do not call this repo's own R functions, and the old workflow
       # never installed the package.
       install-package: false
