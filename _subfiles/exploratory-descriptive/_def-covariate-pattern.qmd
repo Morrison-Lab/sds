@@ -3,6 +3,6 @@
 #### Covariate pattern
 
 A **covariate pattern** is a distinct value of the predictor vector among the [observations](#def-observation) $\vpredvar_1, \dots, \vpredvar_\nobs$.
-Let $\vpredvar^{(1)}, \dots, \vpredvar^{(\npatterns)}$ denote the $\npatterns$ distinct values, so $\npatterns \le \nobs$.
+Let $\vpredvar^{(1)}, \dots, \vpredvar^{(\npatterns)}$ [denote](@mcs:def-denotes) the $\npatterns$ distinct values, so $\npatterns \le \nobs$.
 
 :::
