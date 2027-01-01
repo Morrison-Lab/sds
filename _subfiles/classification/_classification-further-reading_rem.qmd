@@ -1,0 +1,14 @@
+::: {#rem-classification-further-reading .reading}
+
+#### Further reading on classification terms
+
+The [DATA 571 notes](https://morrison-lab.github.io/lds/) define the terms above with examples on spam and car data,
+<!-- check-literal-math-letters: allow -->
+and [denote](@mcs:def-denotes) the number of [classes](#def-class) by $C$ instead of $\nclasses$:
+
+- [classification](@lds:def-classification) and [binary classification](@lds:def-binary-classification);
+- [classes](@lds:def-class);
+- [classification rules](@lds:def-classification-rule);
+- [predicted probabilities](@lds:def-predicted-probability).
+
+:::

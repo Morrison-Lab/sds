@@ -31,6 +31,10 @@ format:
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/classification/_classification-further-reading_rem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/classification/_def-diagnostic-test.qmd >}}
 
 {{< slidebreak >}}
