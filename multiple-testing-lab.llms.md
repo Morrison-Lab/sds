@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 08:23:29 (PST)
+Last modified: 2027-01-01 08:56:50 (PST)
 
 # 1 The Chapter 13 lab of *An Introduction to Statistical Learning*
 
