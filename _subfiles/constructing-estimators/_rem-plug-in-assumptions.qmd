@@ -1,0 +1,16 @@
+::: {#rem-plug-in-assumptions}
+#### Assumptions behind a plug-in estimate
+
+A [plug-in estimate](#def-plug-in-estimate) needs no model for the shape of the [population distribution](#def-population-distribution).
+It needs two conditions:
+
+- the [observations](#def-observation) are draws from the [population](#def-population) that the [estimand](#def-estimand) describes;
+- the [empirical distribution](#def-empirical-distribution) is close to the population distribution, in the features that the estimand uses. <!-- check-term-links: allow: "features": ordinary properties, not model inputs -->
+
+A larger [sample](#def-sample) helps with the second condition.
+For an [average](#def-sample-mean) of [independent and identically distributed](@pds:def-iid) draws with a finite [variance](@pds:def-variance),
+[the estimator converges in probability to the estimand](@pds:thm-wlln).
+A [plug-in](#def-plug-in-estimate) [estimator](#def-estimator) can still be [biased](#def-biased),
+as @exm-biased-variance-mle shows for the estimator in @cor-plug-in-variance.
+<!-- one-point-remark-ok: the whole remark says when a plug-in estimate can be trusted -->
+:::

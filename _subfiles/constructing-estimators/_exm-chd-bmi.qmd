@@ -1,0 +1,43 @@
+::: {#exm-chd-bmi}
+#### Heart disease among men with a high body mass index
+
+The [Western Collaborative Group Study](#sec-wcgs-data) followed middle-aged men
+and recorded who developed coronary heart disease (CHD).
+Consider the men whose [body mass index](https://en.wikipedia.org/wiki/Body_mass_index) was above 30 at the start of the study:
+
+```{r}
+#| label: chd-high-bmi
+#| code-fold: true
+#| code-summary: "Show the code"
+high_bmi <- rmb::wcgs |>
+  haven::as_factor() |>
+  dplyr::filter(bmi > 30) |>
+  dplyr::summarize(
+    men = dplyr::n(),
+    chd_events = sum(chd69 == "Yes")
+  )
+high_bmi
+```
+
+```{r}
+#| label: chd-high-bmi-proportion
+#| include: false
+chd_proportion <- high_bmi$chd_events / high_bmi$men
+chd_fraction <- paste0(high_bmi$chd_events, "/", high_bmi$men)
+```
+
+Let $\outvar_\iobs = 1$ if man $\iobs$ developed CHD,
+and $\outvar_\iobs = 0$ otherwise.
+Model these [outcomes](@pds:def-outcome) of $\nobs = `r high_bmi$men`$ men as a [random sample](#def-random-sample) from a [population](#def-population) of similar men,
+$\dsn{\Outvar} \siid \Bernoulli(\prob)$.
+The [estimand](#def-estimand) is $\prob$,
+the [probability](@pds:def-probability) that a man from that population develops CHD.
+
+This page applies one [estimation strategy](#def-estimation-strategy) after another to this estimand.
+With [squared error](@pds:def-squared-error-loss) as the [loss](@pds:def-loss-function) for [loss minimization](#def-m-estimate), <!-- check-forward-crossrefs: allow: this page defines loss minimization in a later section, and the link leads there -->
+each strategy on this page turns out to choose the same [estimate](#def-estimate),
+the [sample proportion](#def-sample-proportion)
+$\eprob = `r chd_fraction` \approx `r round(chd_proportion, 3)`$.
+
+<!-- no-figure: the data are two counts, which the table shows -->
+:::

@@ -1,0 +1,15 @@
+::: {#exm-plug-in-expectation}
+#### Plug-in estimates of a mean and a probability
+
+Two choices of the [function](@mcs:def-function) in @thm-plug-in-expectation give familiar [estimates](#def-estimate):
+
+- **[Mean](@pds:def-expectation)**: with $\genfnf{\rvar} = \rvar$, the [plug-in estimate](#def-plug-in-estimate) of $\E{\Rvar}$ is the [sample mean](#def-sample-mean) $\rvarbar$.
+- **[Probability](@pds:def-probability)**: with $\genfnf{\rvar} = \indicf{\rvar \in \rvset}$, the plug-in estimate of $\Prf{\Rvar \in \rvset}$ is the [proportion](#def-sample-proportion) of the [observations](#def-observation) that are in $\rvset$.
+
+In @exm-chd-bmi the [outcome](@pds:def-outcome) is 0 or 1,
+so its mean is $\prob$,
+and both choices (with $\rvset = \set{1}$) give $\eprob = \outbar$,
+which is $`r chd_fraction`$.
+
+<!-- no-figure: the example names two formulas -->
+:::

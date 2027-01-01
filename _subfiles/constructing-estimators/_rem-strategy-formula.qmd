@@ -1,0 +1,8 @@
+::: {#rem-strategy-formula}
+#### A formula for an estimate is a result, not its definition
+
+An [estimation strategy](#def-estimation-strategy) defines an [estimate](#def-estimate) as the answer to a problem, such as finding the value that [minimizes](@mds:def-global-minimizer) an [average](#def-sample-mean).
+A [formula for](@mcs:def-closed-form-expression) that answer needs a proof.
+Some of these problems have no such [formula](@mcs:def-closed-form-expression),
+and then a computer finds the estimate numerically.
+:::

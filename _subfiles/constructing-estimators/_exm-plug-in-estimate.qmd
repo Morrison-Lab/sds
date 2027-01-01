@@ -1,0 +1,21 @@
+::: {#exm-plug-in-estimate}
+#### Plug-in estimate of a probability
+
+In @exm-chd-bmi,
+the [estimand](#def-estimand) is the [probability](@pds:def-probability) that the [population distribution](#def-population-distribution) $\popdist$ gives to the value 1.
+The [plug-in estimate](#def-plug-in-estimate) is the probability that the [empirical distribution](#def-empirical-distribution) gives to the value 1.
+That probability is the [relative frequency](#def-relative-frequency) of 1 in the [sample](#def-sample),
+
+$$
+\ba
+\eprob &= \ePr{\set{1}}
+&& \text{(definition of the plug-in estimate)}\\
+&= `r chd_fraction`
+&& \text{(definition of the empirical distribution)}\\
+&\approx `r round(chd_proportion, 3)`.
+&& \text{(divide)}
+\ea
+$$ {#eq-exm-plug-in-estimate}
+
+<!-- no-figure: the example computes one proportion -->
+:::

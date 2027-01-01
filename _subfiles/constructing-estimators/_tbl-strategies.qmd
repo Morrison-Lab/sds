@@ -1,0 +1,14 @@
+@tbl-strategies compares the strategies on this page.
+In @exm-chd-bmi they all give $`r chd_fraction`$, with [squared error](@pds:def-squared-error-loss) as the [loss](@pds:def-loss-function).
+They agree because the [mean](@pds:def-expectation) of a [Bernoulli](@pds:def-bernoulli) variable is also its only parameter.
+In other problems, or with another loss, they can give different [estimates](#def-estimate).
+
+| Strategy | You supply | It assumes | Consider it when |
+|:---------|:-----------|:-----------|:-----------------|
+| [Plug-in](#def-plug-in-estimate) | a [functional](@mcs:def-functional) | draws from the target [population](#def-population) | the [estimand](#def-estimand) is a simple feature of the [distribution](@pds:def-distribution) <!-- check-term-links: allow: "feature": an ordinary property, not a model input --> |
+| [Method of moments](#def-method-of-moments) | [formulas](@mcs:def-closed-form-expression) for the model's [moments](@pds:def-moment) | correct moment formulas | you need a quick answer or a starting value |
+| [Maximum likelihood](#def-mle) | a model for the whole distribution | a correct model | you trust the model and want to use all of its information <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> |
+| [Loss minimization](#def-m-estimate) | a [loss function](@pds:def-loss-function) | draws from the target population | you know the cost of each error, as in [prediction](@pds:def-prediction) |
+| [Estimating equation](#def-estimating-equation) | a [function](@mcs:def-function) to [sum](@mds:def-summation) | [expectation](@pds:def-expectation) zero at the true value | you trust one feature of the model, such as its mean <!-- check-term-links: allow: "feature": an ordinary property, not a model input --> |
+
+: Five [estimation strategies](#def-estimation-strategy). {#tbl-strategies tbl-colwidths="[20,25,25,30]"}

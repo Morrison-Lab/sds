@@ -1,0 +1,15 @@
+::: {#rem-moments-assumptions}
+#### Assumptions behind the method of moments
+
+The [method of moments](#def-method-of-moments) assumes that:
+
+- the [observations](#def-observation) are [identically distributed](@pds:def-ident);
+- the model's [formulas](@mcs:def-closed-form-expression) for its first $\ncomp$ [moments](@pds:def-moment) are correct;
+- those moments determine the [parameters](#def-population-parameter).
+
+It does not use the rest of the model's shape.
+So it needs less than [maximum likelihood](#def-mle) does, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+but it can waste information that the shape holds.
+It can also give an impossible answer, outside the [parameter space](#def-parameter-space). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+<!-- one-point-remark-ok: the whole remark weighs what the method needs against what it loses -->
+:::

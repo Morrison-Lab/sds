@@ -1,0 +1,11 @@
+::: {#rem-m-estimate-cases}
+#### Familiar estimates that minimize an average
+
+Several [estimates](#def-estimate) are [M-estimates](#def-m-estimate), or minimize an [average](#def-sample-mean) in the same way:
+
+- **[Ordinary least squares](#def-ols)** uses the [squared error](@pds:def-squared-error-loss) of a regression model's [prediction](@pds:def-prediction). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+- **The [sample median](#def-sample-median)** [minimizes](@mds:def-global-minimizer) the average [absolute error loss](@pds:def-absolute-error-loss).
+- **[Maximum likelihood](#def-mle)** for [independent and identically distributed](@pds:def-iid) [observations](#def-observation) minimizes the average of $-\log \pfunder{\param}{\rvar_\iobs}$, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+  where $\p_{\param}$ is the [density](@pds:def-pdf) or [mass function](@pds:def-pmf) that the model gives at the parameter value $\param$.
+- A trained prediction model is often the one with the smallest [empirical risk](#def-empirical-risk). <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+:::

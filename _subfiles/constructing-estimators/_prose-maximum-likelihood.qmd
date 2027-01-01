@@ -1,0 +1,3 @@
+Some strategies score each possible value of the parameter and choose the value with the best score.
+[Maximum likelihood](#def-mle) scores a value by the [likelihood](#def-lik) of the observed data. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there --> <!-- check-term-links: allow: "data": the ordinary word -->
+The [maximum likelihood page](intro-MLEs.qmd) covers this strategy in detail.
