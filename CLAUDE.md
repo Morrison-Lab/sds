@@ -23,6 +23,8 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
   symlink is not otherwise sandboxed --- avoid recursive/symlink-following
   operations (`find -L`, `rsync -a --copy-links`, unscoped `grep -r`) rooted
   at the repo root; scope such commands to real subdirectories instead.
+  On Windows, Git can check the link out as a text file:
+  "Building the site" in `README.md` has the fix.
   **lintr cannot be pointed away from it via `.lintr.R`'s `exclusions` field**:
   `lintr::normalize_exclusions()` always resolves exclusion paths with
   `normalize_path()`, which follows symlinks, so any exclusion naming `sds`
