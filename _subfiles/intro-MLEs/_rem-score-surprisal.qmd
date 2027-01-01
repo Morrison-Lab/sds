@@ -8,7 +8,7 @@ of the data value $\vx$ under parameter value $\param$ is $-\log \p(\vx \mid \pa
 which is minus the [log-likelihood](#def-loglik) $-\llik(\param)$.
 So the [score](#def-score) is minus the derivative of the surprisal with respect to $\param$.
 [The second moment of the score is the expected information](#thm-score-second-moment).
-So the [expected information](#def-einf) is the expected squared derivative of the surprisal,
+So the [expected information](#def-einf) is the [expected](@pds:def-expectation) [squared](@mds:def-square) derivative of the surprisal,
 with the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) taken over the data $\vX$ when the parameter is $\param$:
 $\einf(\param) = \E{\score^2}$.
 :::

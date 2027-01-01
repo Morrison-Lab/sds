@@ -12,7 +12,7 @@ $$ {#eq-information-equality}
 :::
 
 ::: proof
-Let $\score$ denote $\score(\vX \given \vparam)$.
+Let $\score$ [denote](@mcs:def-denotes) $\score(\vX \given \vparam)$.
 The first step uses [the outer-product form of a covariance matrix](@pds:thm-vcov-outer-product),
 the second uses @thm-score-vector-mean-zero,
 and the third uses @thm-score-second-moment:

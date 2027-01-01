@@ -15,7 +15,7 @@ Here $\smean{z}$ is the [sample mean](#def-sample-mean) of the standardized valu
 
 ::: proof
 
-The [sample mean](#def-sample-mean) $\smean{z}$ of the [standardized values](#def-standardization) is $0$ (@thm-standardized-mean).
+[The standardized values have sample mean $\smean{z} = 0$](#thm-standardized-mean). <!-- inline-ok -->
 Their [sample variance](#def-sample-variance) is
 
 $$
@@ -34,6 +34,6 @@ $$
 \ea
 $$ {#eq-standardized-sd-proof}
 
-The square root of $1$ is $1$, so their [sample standard deviation](#def-sample-sd) is also $1$.
+The [square root](@mds:def-square-root) of $1$ is $1$, so their [sample standard deviation](#def-sample-sd) is also $1$.
 
 :::

@@ -8,12 +8,11 @@
 #|   marks the sample mean, at 0 on the top axis.
 chol_mean <- mean(wcgs$chol, na.rm = TRUE)
 chol_sd <- sd(wcgs$chol, na.rm = TRUE)
-standardize_chol <- function(chol) (chol - chol_mean) / chol_sd
 chol_label <- "Cholesterol (mg/dL)"
 standardized_label <- "Standardized cholesterol (no units)"
 count_label <- "Number of men"
 standardized_axis <- ggplot2::sec_axis(
-  transform = standardize_chol,
+  transform = ~ (. - chol_mean) / chol_sd,
   name = standardized_label
 )
 wcgs |>
@@ -25,7 +24,10 @@ wcgs |>
     color = "white",
     na.rm = TRUE
   ) +
-  ggplot2::geom_vline(xintercept = chol_mean, linetype = "dashed") +
+  ggplot2::geom_vline(
+    xintercept = chol_mean,
+    linetype = "dashed"
+  ) +
   ggplot2::scale_x_continuous(sec.axis = standardized_axis) +
   ggplot2::labs(
     x = chol_label,
