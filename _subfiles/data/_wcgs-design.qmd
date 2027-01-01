@@ -7,7 +7,7 @@ various exclusions reduced the study population to 3,154 men
 and the number of companies to 10.
 The cohort comprised both blue- and white-collar employees.
 Average follow-up was 8.5 years, with repeat examinations.
-This description, and the lists of measurements that follow it,
+This description and the description of the measurements
 paraphrase the help page for `wcgs` in the `faraway` R package [@faraway2025package].
 
 At baseline, the study collected:
