@@ -21,8 +21,4 @@ because `r sum(is.na(wcgs$chol))` of the cholesterol values are missing.
 
 {{< include sds/_subfiles/exploratory-descriptive/_fig-scale-chol.qmd >}}
 
-@fig-scale-chol is the [histogram](#def-histogram) of @fig-hist-chol, with a second axis.
-It has the same 30 [bins](#def-histogram), because another number of bins would change the bars.
-Standardizing changes the axis and not the bars.
-
 :::
