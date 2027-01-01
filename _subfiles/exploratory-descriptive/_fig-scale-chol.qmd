@@ -37,10 +37,9 @@ wcgs |>
 
 Cholesterol of the men in the WCGS, in mg/dL (bottom axis) and standardized (top axis).
 The dashed line is the [sample mean](#def-sample-mean).
+There are 30 [bins](#def-histogram), so that the bars match those of @fig-hist-chol.
 
 :::
 
 @fig-scale-chol is the [histogram](#def-histogram) of @fig-hist-chol, with a second axis.
-It has the same 30 [bins](#def-histogram),
-because another number of bins would change the bars.
 Standardizing changes the axis and not the bars.
