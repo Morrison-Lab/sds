@@ -13,6 +13,7 @@ For each height in @tbl-residual-noise, the [residual](@lds:def-residual) equals
 as @thm-residual-noise says.
 The residuals add up to $0$,
 but the noise terms add up to $9$.
+<!-- "Deviations", not "discrepancies": each residual is a height minus the sample mean, each noise term a height minus the population mean, and pds calls a difference from a center such as a mean a deviation. -->
 @fig-residual-noise draws both sets of [deviations](@pds:def-deviation).
 
 {{< include /sds/_subfiles/estimation/_fig-residual-noise.qmd >}}
