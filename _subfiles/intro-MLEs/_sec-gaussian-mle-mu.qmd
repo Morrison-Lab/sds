@@ -16,7 +16,7 @@ n\mean &= \sumin \rvar_\iobs
 $$ {#eq-gaussian-mle-mean}
 
 This solution does not depend on $\varpar$.
-The second derivative is
+[Differentiate](@mds:def-derivative) the [score](#def-score) for the mean once more:
 
 $$
 \begin{aligned}
@@ -42,5 +42,5 @@ $$
 \end{aligned}
 $$ {#eq-gaussian-llik-d2-mean}
 
-so for every fixed $\varpar$, $\llik$ is maximized over $\mean$ at $\bar x$,
+So for every fixed $\varpar$, $\llik$ is maximized over $\mean$ at $\bar x$,
 and $\hmean_{\text{ML}} = \bar x$.
