@@ -119,7 +119,7 @@ UCLA's biostatistics department posts the materials of several graduate courses 
 
 - [Biostat 200C, *Methods in Biostatistics C*](https://ucla-biostat-200c.github.io/2026spring/syllabus/syllabus.html)
   (Jin Zhou, Spring 2026):
-  [logistic regression](#def-logistic-regression), [Poisson regression](@rme:def-poisson-reg),
+  [logistic regression](@rme:def-logistic-regression), [Poisson regression](@rme:def-poisson-reg),
   [generalized linear models](#def-glm), regression trees,
   and mixed effects models in R.
 - [Biostat 202C, *Bayesian Theory*](https://ucla-biostats-202c.github.io/schedule/schedule.html)

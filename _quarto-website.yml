@@ -104,8 +104,6 @@ website:
             href: model-validation.qmd
           - text: "Classification"
             href: classification.qmd
-          - text: "Logistic Regression Inference"
-            href: logistic-inference.qmd
           - text: "Fitting Generalized Linear Models"
             href: glm-fitting.qmd
           - text: "The Bootstrap"
@@ -189,8 +187,6 @@ website:
             href: model-validation.qmd
           - text: "Classification"
             href: classification.qmd
-          - text: "Logistic Regression Inference"
-            href: logistic-inference.qmd
           - text: "Fitting Generalized Linear Models"
             href: glm-fitting.qmd
           - text: "The Bootstrap"
