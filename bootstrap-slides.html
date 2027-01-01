@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 00:45:19 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 01:08:45 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -459,7 +459,7 @@ Figure&nbsp;1: Bootstrap distribution of the sample mean fasting glucose of the 
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="bootstrap_files/figure-html/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Bootstrap distribution of the sample mean fasting glucose of the first ten HERS participants (B = 1{,}000). The red line marks the observed sample mean."><img data-src="bootstrap_files/figure-html/unnamed-chunk-3-1.png" width="672"></a></p>
+<figure><p><a href="bootstrap_files/figure-revealjs/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Bootstrap distribution of the sample mean fasting glucose of the first ten HERS participants (B = 1{,}000). The red line marks the observed sample mean."><img data-src="bootstrap_files/figure-revealjs/unnamed-chunk-3-1.png" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -666,7 +666,9 @@ Figure&nbsp;1: Bootstrap distribution of the sample mean fasting glucose of the 
 </section><section id="sec-bootstrap-reading" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Further reading</h2>
 </section><section class="slide level2"><ul>
-<li>Chapter 24 of Lange’s textbook <span class="citation" data-cites="lange2010numerical"><a href="#/references" role="doc-biblioref" onclick="">[12]</a></span> covers permutation tests and the bootstrap, with an emphasis on computation.</li>
+<li>
+<a href="https://mdsr-book.github.io/mdsr2e/ch-foundations.html">Chapter 9</a> of <span class="citation" data-cites="baumer2021mdsr">Baumer et al. <a href="#/references" role="doc-biblioref" onclick="">[12]</a></span> introduces <a href="estimation.html#def-sampling-distribution">sampling distributions</a> and the bootstrap with code in R. The authors also have a <a href="https://mdsr-book.github.io/mdsr3e/">draft of the third edition</a> online.</li>
+<li>Chapter 24 of Lange’s textbook <span class="citation" data-cites="lange2010numerical"><a href="#/references" role="doc-biblioref" onclick="">[13]</a></span> covers permutation tests and the bootstrap, with an emphasis on computation.</li>
 <li>
 <a href="https://artowen.su.domains/courses/305a-2627/lec12_bootstrapandrobustvariance.pdf">Lecture 12</a> of <a href="https://artowen.su.domains/">Art Owen</a>’s <a href="https://artowen.su.domains/courses/305a-2627/">Stanford STATS 305A notes</a> covers ways to bootstrap a regression, including the wild bootstrap and the Bayesian bootstrap.</li>
 </ul></section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
@@ -720,8 +722,12 @@ Figure&nbsp;1: Bootstrap distribution of the sample mean fasting glucose of the 
 <div class="csl-left-margin">[11] </div>
 <div class="csl-right-inline">A. C. Davison and D. V. Hinkley, <em>Bootstrap methods and their application</em>. in Cambridge series in statistical and probabilistic mathematics, no. 1. Cambridge: Cambridge University Press, 1997. doi: <a href="https://doi.org/10.1017/CBO9780511802843">10.1017/CBO9780511802843</a>.</div>
 </div>
-<div id="ref-lange2010numerical" class="csl-entry" role="listitem">
+<div id="ref-baumer2021mdsr" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[12] </div>
+<div class="csl-right-inline">B. S. Baumer, D. T. Kaplan, and N. J. Horton, <em>Modern data science with <span>R</span></em>, 2nd ed. Chapman; Hall/CRC, 2021. doi: <a href="https://doi.org/10.1201/9780429200717">10.1201/9780429200717</a>.</div>
+</div>
+<div id="ref-lange2010numerical" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[13] </div>
 <div class="csl-right-inline">K. Lange, <em>Numerical analysis for statisticians</em>, 2nd ed. in Statistics and computing. Springer, 2010. doi: <a href="https://doi.org/10.1007/978-1-4419-5945-4">10.1007/978-1-4419-5945-4</a>.</div>
 </div>
 </div>
@@ -1155,6 +1161,41 @@ Figure&nbsp;1: Bootstrap distribution of the sample mean fasting glucose of the 
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
