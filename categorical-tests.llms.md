@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 05:59:24 (PST)
+Last modified: 2027-01-01 08:23:29 (PST)
 
 This page reviews tests for comparing groups on a categorical outcome: the chi-square test and Fisher’s exact test for contingency tables. It uses the chi-square reference distribution defined on the [Statistical Inference](inference.llms.md#sec-reference-distributions) page. This page is adapted from Vittinghoff et al. [\[1\]](#ref-vittinghoff2e), Chapter 3.
 
@@ -310,12 +310,12 @@ Tests of independence say whether two binary variables are associated, but not h
 
 > **NOTE:**
 >
-> **Definition 7 (Risk ratio (also called the relative risk, relative risk ratio or probability ratio))** Let:
+> **Definition 7 (Risk ratio, relative risk, probability ratio)** Let:
 >
 > - $\pi_1$ be the [risk](#def-outcome-risk) of a [binary](data.llms.md#def-binary-var) outcome in group 1.
 > - $\pi_2 > 0$ be the risk of the same outcome in the [reference group](#def-reference-group), group 2.
 >
-> The **risk ratio**, also called the **relative risk**, **relative risk ratio** or **probability ratio**, of group 1 compared with group 2 is
+> The **risk ratio**, also called the **relative risk** or **probability ratio**, of group 1 compared with group 2 is
 >
 > $$\text{ϙ}_{\pi}\stackrel{\text{def}}{=}\frac{\pi_1}{\pi_2} \in [0, \infty).$$
 >
@@ -987,7 +987,7 @@ An exposure with more than two categories needs more than one [odds ratio](#def-
 - [Definition 4 (Risk of a binary outcome (also called the incidence proportion or cumulative incidence))](#def-outcome-risk)
 - [Definition 5 (Reference group)](#def-reference-group)
 - [Definition 6 (Risk difference (also called the absolute risk reduction))](#def-risk-difference)
-- [Definition 7 (Risk ratio (also called the relative risk, relative risk ratio or probability ratio))](#def-risk-ratio)
+- [Definition 7 (Risk ratio, relative risk, probability ratio)](#def-risk-ratio)
 - [Definition 8 (Odds ratio)](#def-odds-ratio)
 - [Definition 9 (Case)](#def-case)
 - [Definition 10 (Control)](#def-control)
