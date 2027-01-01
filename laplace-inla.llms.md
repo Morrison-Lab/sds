@@ -14,9 +14,9 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:08:45 (PST)
+Last modified: 2027-01-01 01:38:36 (PST)
 
-A [Markov chain Monte Carlo](mcmc.llms.md#def-mcmc) sampler avoids the [normalizing constant](mcmc.llms.md#sec-foundations) of a [posterior distribution](bayesian-inference.llms.md#def-posterior) by drawing from it. The methods on this page draw nothing: they replace a posterior distribution, or part of one, with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) whose normalizing constant is known.
+A [Markov chain Monte Carlo](https://morrison-lab.github.io/rme/chapters/mcmc.html#def-mcmc) sampler avoids the [normalizing constant](https://morrison-lab.github.io/pds/random-variables.html#def-normalizing-constant) of a [posterior distribution](bayesian-inference.llms.md#def-posterior) by drawing from it. The methods on this page draw nothing: they replace a posterior distribution, or part of one, with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) whose normalizing constant is known.
 
 # 1 The Laplace approximation
 
@@ -560,7 +560,7 @@ The [R-INLA](https://www.r-inla.org/whatisinla/) package fits [latent Gaussian m
 
 # 3 Further reading
 
-- Rue et al. [\[2\]](#ref-rue2009inla), the paper that introduced [INLA](#def-inla), compares it with [Markov chain Monte Carlo](mcmc.llms.md#def-mcmc).
+- Rue et al. [\[2\]](#ref-rue2009inla), the paper that introduced [INLA](#def-inla), compares it with [Markov chain Monte Carlo](https://morrison-lab.github.io/rme/chapters/mcmc.html#def-mcmc).
 - Gómez-Rubio [\[5\]](#ref-gomezrubio2020inla), a book on fitting Bayesian models with R-INLA, is [free online](https://becarioprecario.bitbucket.io/inla-gitbook/index.html).
 - Moraga [\[6\]](#ref-moraga2019geospatial), a book on spatial [data](model-validation.llms.md#def-data-set) in public health, introduces INLA in Chapter 3 and is [free online](https://www.paulamoraga.com/book-geospatial/index.html).
 - The R-INLA project [explains what INLA is](https://www.r-inla.org/whatisinla/) and how to install the software.

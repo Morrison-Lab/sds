@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:08:45 (PST)
+Last modified: 2027-01-01 01:38:36 (PST)
 
 These notes collect the statistics that data science courses assume.
 
@@ -45,11 +45,12 @@ Methods:
 Bayesian:
 
 - [Bayesian inference](bayesian-inference.llms.md): the Bayesian paradigm, priors, posteriors, and hierarchical models;
-- [Markov chain Monte Carlo](mcmc.llms.md): Monte Carlo integration, the Metropolis–Hastings and Gibbs samplers, convergence diagnostics, and the deviance information criterion;
 - [Laplace approximation and INLA](laplace-inla.llms.md): [Laplace approximations](laplace-inla.llms.md#def-laplace-approximation) of [posterior distributions](bayesian-inference.llms.md#def-posterior), and [integrated nested Laplace approximation](laplace-inla.llms.md#def-inla).
 
-Two more pages moved to *Regression Models for Epidemiology*:
+The [Markov chain Monte Carlo](https://morrison-lab.github.io/rme/chapters/mcmc.html#def-mcmc) pages moved to *Regression Models for Epidemiology*:
 
+- [Markov Chain Monte Carlo](https://morrison-lab.github.io/rme/chapters/mcmc.html);
+- [Checking MCMC Output](https://morrison-lab.github.io/rme/chapters/mcmc-diagnostics.html);
 - [Fitting Models with JAGS](https://morrison-lab.github.io/rme/chapters/bayesian-examples.html);
 - [Bayesian Model Averaging](https://morrison-lab.github.io/rme/chapters/bayesian-model-averaging.html).
 
@@ -65,13 +66,13 @@ Stanford’s statistics department posts the materials of several courses that c
 UCLA’s biostatistics department posts the materials of several graduate courses on GitHub:
 
 - [Biostat 200C, *Methods in Biostatistics C*](https://ucla-biostat-200c.github.io/2026spring/syllabus/syllabus.html) (Jin Zhou, Spring 2026): [logistic regression](logistic-inference.llms.md#def-logistic-regression), [Poisson regression](poisson-regression.llms.md#def-poisson-regression), [generalized linear models](exponential-families.llms.md#def-glm), regression trees, and mixed effects models in R.
-- [Biostat 202C, *Bayesian Theory*](https://ucla-biostats-202c.github.io/schedule/schedule.html) (Andrew Holbrook): notes and slides on [conjugate priors](bayesian-inference.llms.md#def-conjugate-prior), variational inference, and [Markov chain Monte Carlo](mcmc.llms.md).
+- [Biostat 202C, *Bayesian Theory*](https://ucla-biostats-202c.github.io/schedule/schedule.html) (Andrew Holbrook): notes and slides on [conjugate priors](bayesian-inference.llms.md#def-conjugate-prior), variational inference, and [Markov chain Monte Carlo](https://morrison-lab.github.io/rme/chapters/mcmc.html#def-mcmc).
 - [Biostat 203B, *Introduction to Data Science*](https://ucla-biostat-203b.github.io/2027winter/syllabus/syllabus.html) (Hua Zhou, Winter 2027): computing skills and software for large medical and public health [data sets](model-validation.llms.md#def-data-set).
 - [Biostat 212A, *Statistical Learning A*](https://ucla-biostat-212a.github.io/2026winter/schedule/schedule.html) (Jin Zhou, Winter 2026): slides in R that follow *An Introduction to Statistical Learning* chapter by chapter.
 - [Biostat 216, *Mathematical Methods for Biostatistics*](https://ucla-biostat-216.github.io/2024fall/syllabus/syllabus.html) (Hua Zhou, Fall 2024): linear algebra and multivariate calculus, with applications such as optimization and clustering.
 - [Biostat 218, *Observational Health Data Science and Informatics*](https://ucla-biostat-218.github.io/syllabus/syllabus.html) (Marc Suchard): studies of patients that use insurance claims and electronic health records.
 - [Biostat 270, *Stochastic Processes*](https://ucla-biostats-270.github.io/syllabus/syllabus.html) (Andrew Holbrook, Spring 2024): simulation methods for Brownian motion and other processes that change over time.
-- [Biostat 285](https://ucla-biostats-285.github.io/syllabus/syllabus.html) (Andrew Holbrook): recent [Markov chain Monte Carlo](mcmc.llms.md) methods for large data sets and high-dimensional models.
+- [Biostat 285](https://ucla-biostats-285.github.io/syllabus/syllabus.html) (Andrew Holbrook): recent [Markov chain Monte Carlo](https://morrison-lab.github.io/rme/chapters/mcmc.html#def-mcmc) methods for large data sets and high-dimensional models.
 - [Biostat M257, *Statistical Computing*](https://ucla-biostat-257.github.io/2026spring/syllabus/syllabus.html) (Hua Zhou, Spring 2026): numerical linear algebra and numerical optimization in Julia.
 
 # 2 Origin
@@ -82,8 +83,7 @@ These notes began as the statistics appendices of [*Regression Models for Epidem
 - the null and alternative hypothesis definitions, which moved from basic statistical methods to statistical inference;
 - the sample statistics (mean, median, variance, standard deviation, interquartile range, proportion, correlation) and the contingency table, which rme defined on two pages; they are now defined once, on the exploratory data analysis page, under the ids rme used on its basic statistical methods page (such as `def-sample-mean`), so the exploratory-descriptive ids from rme `def-mean`, `def-median`, `def-eda-variance`, `def-eda-sd`, `def-quantile`, `def-iqr`, and `def-correlation` are retired;
 - the basic statistical methods sections on categorical outcomes, correlation and simple linear regression, and the bootstrap (such as `sec-two-group-categorical`, `sec-correlation`, `sec-simple-linear-regression`, and `sec-bootstrap-ci`), which moved to their own pages, with their ids;
-- the Bayesian inference sections on computation (`sec-foundations` through `sec-dic`), which moved to the [MCMC](mcmc.llms.md#def-mcmc) page, with their ids;
-- the worked examples of Bayesian inference (`sec-bayes-examples` and the sections after it), which moved back to rme.
+- the Bayesian inference sections on computation (`sec-foundations` through `sec-dic`) and the worked examples (`sec-bayes-examples` and the sections after it), which moved back to rme.
 
 Where these notes rely on probability or calculus, they link to the lab’s notes on [probability](https://morrison-lab.github.io/pds/) and [mathematics](https://morrison-lab.github.io/mds/) for data science, which are the canonical home for the probability and mathematics appendices of rme.
 
