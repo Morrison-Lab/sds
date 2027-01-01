@@ -88,15 +88,14 @@ Bayesian:
 
 - [Bayesian inference](bayesian-inference.qmd):
   the Bayesian paradigm, priors, posteriors, and hierarchical models;
-- [Markov chain Monte Carlo](mcmc.qmd):
-  Monte Carlo integration, the Metropolis--Hastings and Gibbs samplers,
-  convergence diagnostics, and the deviance information criterion;
 - [Laplace approximation and INLA](laplace-inla.qmd):
   [Laplace approximations](#def-laplace-approximation) of [posterior distributions](#def-posterior),
   and [integrated nested Laplace approximation](#def-inla).
 
-Two more pages moved to *Regression Models for Epidemiology*:
+The [Markov chain Monte Carlo](@rme:def-mcmc) pages moved to *Regression Models for Epidemiology*:
 
+- [Markov Chain Monte Carlo](https://morrison-lab.github.io/rme/chapters/mcmc.html);
+- [Checking MCMC Output](https://morrison-lab.github.io/rme/chapters/mcmc-diagnostics.html);
 - [Fitting Models with JAGS](https://morrison-lab.github.io/rme/chapters/bayesian-examples.html);
 - [Bayesian Model Averaging](https://morrison-lab.github.io/rme/chapters/bayesian-model-averaging.html).
 
@@ -126,7 +125,7 @@ UCLA's biostatistics department posts the materials of several graduate courses 
 - [Biostat 202C, *Bayesian Theory*](https://ucla-biostats-202c.github.io/schedule/schedule.html)
   (Andrew Holbrook):
   notes and slides on [conjugate priors](#def-conjugate-prior), variational inference,
-  and [Markov chain Monte Carlo](mcmc.qmd).
+  and [Markov chain Monte Carlo](@rme:def-mcmc).
 - [Biostat 203B, *Introduction to Data Science*](https://ucla-biostat-203b.github.io/2027winter/syllabus/syllabus.html)
   (Hua Zhou, Winter 2027):
   computing skills and software for large medical and public health [data sets](#def-data-set).
@@ -144,7 +143,7 @@ UCLA's biostatistics department posts the materials of several graduate courses 
   simulation methods for Brownian motion and other processes that change over time.
 - [Biostat 285](https://ucla-biostats-285.github.io/syllabus/syllabus.html)
   (Andrew Holbrook):
-  recent [Markov chain Monte Carlo](mcmc.qmd) methods for large data sets and high-dimensional models.
+  recent [Markov chain Monte Carlo](@rme:def-mcmc) methods for large data sets and high-dimensional models.
 - [Biostat M257, *Statistical Computing*](https://ucla-biostat-257.github.io/2026spring/syllabus/syllabus.html)
   (Hua Zhou, Spring 2026):
   numerical linear algebra and numerical optimization in Julia.
@@ -177,10 +176,8 @@ the exceptions are:
   `sec-simple-linear-regression`, and `sec-bootstrap-ci`),
   which moved to their own pages, with their ids;
 - the Bayesian inference sections on computation
-  (`sec-foundations` through `sec-dic`),
-  which moved to the [MCMC](#def-mcmc) page, with their ids;
-- the worked examples of Bayesian inference
-  (`sec-bayes-examples` and the sections after it),
+  (`sec-foundations` through `sec-dic`)
+  and the worked examples (`sec-bayes-examples` and the sections after it),
   which moved back to rme.
 
 Where these notes rely on probability or calculus,

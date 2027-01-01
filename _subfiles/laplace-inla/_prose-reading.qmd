@@ -1,5 +1,5 @@
 - @rue2009inla, the paper that introduced [INLA](#def-inla),
-  compares it with [Markov chain Monte Carlo](#def-mcmc).
+  compares it with [Markov chain Monte Carlo](@rme:def-mcmc).
 - @gomezrubio2020inla, a book on fitting Bayesian models with R-INLA,
   is [free online](https://becarioprecario.bitbucket.io/inla-gitbook/index.html).
 - @moraga2019geospatial, a book on spatial [data](#def-data-set) in public health,
