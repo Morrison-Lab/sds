@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 03:57:26 (PST)
+Last modified: 2027-01-01 05:11:56 (PST)
 
 These notes collect the statistics that data science courses assume.
 
@@ -65,7 +65,7 @@ Stanford’s statistics department posts the materials of several courses that c
 
 UCLA’s biostatistics department posts the materials of several graduate courses on GitHub:
 
-- [Biostat 200C, *Methods in Biostatistics C*](https://ucla-biostat-200c.github.io/2026spring/syllabus/syllabus.html) (Jin Zhou, Spring 2026): [logistic regression](logistic-inference.llms.md#def-logistic-regression), [Poisson regression](poisson-regression.llms.md#def-poisson-regression), [generalized linear models](exponential-families.llms.md#def-glm), regression trees, and mixed effects models in R.
+- [Biostat 200C, *Methods in Biostatistics C*](https://ucla-biostat-200c.github.io/2026spring/syllabus/syllabus.html) (Jin Zhou, Spring 2026): [logistic regression](logistic-inference.llms.md#def-logistic-regression), [Poisson regression](https://morrison-lab.github.io/rme/chapters/count-regression.html#def-poisson-reg), [generalized linear models](exponential-families.llms.md#def-glm), regression trees, and mixed effects models in R.
 - [Biostat 202C, *Bayesian Theory*](https://ucla-biostats-202c.github.io/schedule/schedule.html) (Andrew Holbrook): notes and slides on [conjugate priors](bayesian-inference.llms.md#def-conjugate-prior), variational inference, and [Markov chain Monte Carlo](https://morrison-lab.github.io/rme/chapters/mcmc.html#def-mcmc).
 - [Biostat 203B, *Introduction to Data Science*](https://ucla-biostat-203b.github.io/2027winter/syllabus/syllabus.html) (Hua Zhou, Winter 2027): computing skills and software for large medical and public health [data sets](model-validation.llms.md#def-data-set).
 - [Biostat 212A, *Statistical Learning A*](https://ucla-biostat-212a.github.io/2026winter/schedule/schedule.html) (Jin Zhou, Winter 2026): slides in R that follow *An Introduction to Statistical Learning* chapter by chapter.
