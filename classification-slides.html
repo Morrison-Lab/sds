@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 11:07:10 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 12:41:44 (PST)</p>
 </section><section id="introduction" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Introduction</h2>
 <style>
@@ -386,14 +386,27 @@ text-align: center;
 <p><span id="eq-classification"><span class="math display">\[c: x \mapsto c(x) \in \mathcal{C} \tag{1}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="def-predicted-probability" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Predicted probability)</strong></span> The <strong>predicted probability</strong> of <a href="#/def-class">class</a> <span class="math inline">\(k\)</span> at <a href="./model-validation.html#def-feature">features</a> <span class="math inline">\(x\)</span> is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob">conditional probability</a> of that class given those features, under a model:</p>
-<p><span id="eq-predicted-probability"><span class="math display">\[\mathop{\hat{\mathbb{p}}}\nolimits_k(x) \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(Y= k \mid x\right)\mathclose{}} \tag{2}\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 4 (Predicted probability)</strong></span> The <strong>predicted probability</strong> of <a href="#/def-class">class</a> <span class="math inline">\(k\)</span> at <a href="model-validation.html#def-feature">features</a> <span class="math inline">\(x\)</span> is the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob" class="cross-site-xref">conditional probability</a> of that class given those features, under a model:</p>
+<p><span id="eq-predicted-probability"><span class="math display">\[{\hat{p}_{k}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(Y= k\mid x\right)\mathclose{}} \tag{2}\]</span></span></p>
 <p>When the model is <a href="./model-validation.html#def-fitted-model">fitted</a>, the predicted probability is an <a href="./estimation.html#def-estimate">estimate</a> of the true conditional probability. The two can differ, by the <a href="./estimation.html#def-estimation-error">estimation error</a>.</p>
 </div>
 </section><section class="slide level2"><div id="def-binary-classification" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 5 (Binary classification)</strong></span> A <strong>binary classification problem</strong> is a <a href="#/def-classification">classification problem</a> whose set of <a href="#/def-class">classes</a> <span class="math inline">\(\mathcal{C}\)</span> consists of <span class="math inline">\(K = 2\)</span> distinct categories, one representing the presence of a condition of interest (<span class="math inline">\(k_1\)</span>) and the other representing its absence (<span class="math inline">\(k_0\)</span>):</p>
 <p><span id="eq-binary-classification"><span class="math display">\[\mathcal{C}= {\mathopen{}\left\{k_1, k_0\right\}\mathclose{}}, \quad \mathopen{}\left|\mathcal{C}\right|\mathclose{} = 2 \tag{3}\]</span></span></p>
 <p>Source: <span class="citation" data-cites="wikipedia_statistical_classification">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>.</p>
+</div>
+</section><section class="slide level2"><div id="rem-classification-further-reading" class="reading proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (Further reading on classification terms). </span>The <a href="https://morrison-lab.github.io/lds/">DATA 571 notes</a> define the terms above with examples on spam and car data, <!-- check-literal-math-letters: allow --> and <a href="https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes" class="cross-site-xref">denote</a> the number of <a href="#/def-class">classes</a> by <span class="math inline">\(C\)</span> instead of <span class="math inline">\(K\)</span>:</p>
+<ul>
+<li>
+<a href="https://morrison-lab.github.io/lds/chapters/learning-with-and-without-labels.html#def-classification" class="cross-site-xref">classification</a> and <a href="https://morrison-lab.github.io/lds/chapters/first-model.html#def-binary-classification" class="cross-site-xref">binary classification</a>;</li>
+<li>
+<a href="https://morrison-lab.github.io/lds/chapters/first-model.html#def-class" class="cross-site-xref">classes</a>;</li>
+<li>
+<a href="https://morrison-lab.github.io/lds/chapters/first-model.html#def-classification-rule" class="cross-site-xref">classification rules</a>;</li>
+<li>
+<a href="https://morrison-lab.github.io/lds/chapters/first-model.html#def-predicted-probability" class="cross-site-xref">predicted probabilities</a>.</li>
+</ul>
 </div>
 </section><section class="slide level2"><div id="def-diagnostic-test" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 6 (Diagnostic test)</strong></span> A <strong>diagnostic test</strong> for a disease (also called a <strong>test</strong>) is a <a href="#/def-classification-rule">classification rule</a> <span class="math inline">\(c\)</span> for the <a href="#/def-binary-classification">binary classification problem</a> <!-- check-literal-math-letters: allow --> in which <span class="math inline">\(k_1\)</span> is “has the disease” and <span class="math inline">\(k_0\)</span> is “does not have the disease” <span class="citation" data-cites="wikipedia_diagnostic_test wikipedia_sensitivity_and_specificity"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>:</p>
@@ -450,7 +463,7 @@ c(x) \stackrel{\text{def}}{=}
 <p><span class="proof-title"><em>Proof</em>. </span>This is the solution to <a href="#/exr-negative-classification-complement" class="quarto-xref">Exercise&nbsp;1</a>, worked in <a href="#/sol-negative-classification-complement" class="quarto-xref">Solution&nbsp;1</a>.</p>
 </div>
 </section><section class="slide level2"><div id="rem-classification-binary-labels" class="proof remark">
-<p><span class="proof-title"><em>Remark 1</em> (Labels in binary classification). </span>In a <a href="#/def-binary-classification">binary classification problem</a>, the two <a href="#/def-class">classes</a> <span class="math inline">\(k_1\)</span> and <span class="math inline">\(k_0\)</span> are often labeled “<a href="#/def-positive-classification">positive</a>” and “<a href="#/def-negative-classification">negative</a>”, or, in medical diagnostic testing, “has the disease” and “does not have the disease”.</p>
+<p><span class="proof-title"><em>Remark 2</em> (Labels in binary classification). </span>In a <a href="#/def-binary-classification">binary classification problem</a>, the two <a href="#/def-class">classes</a> <span class="math inline">\(k_1\)</span> and <span class="math inline">\(k_0\)</span> are often labeled “<a href="#/def-positive-classification">positive</a>” and “<a href="#/def-negative-classification">negative</a>”, or, in medical diagnostic testing, “has the disease” and “does not have the disease”.</p>
 </div>
 </section><section id="sec-diagnostic-tests" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> Diagnostic tests</h2>
@@ -532,7 +545,7 @@ c(x) \stackrel{\text{def}}{=}
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-true-positive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The 693 true positives among 10,000 people who take a COVID-19 test. The three gray cells are still to be counted.
 </figcaption><div aria-describedby="fig-true-positive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="classification_files/figure-html/fig-true-positive-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The 693 true positives among 10,000 people who take a COVID-19 test. The three gray cells are still to be counted."><img data-src="classification_files/figure-html/fig-true-positive-1.png" alt="A grid with two columns, for people with and without COVID-19, and two rows, for positive and negative tests. Three cells are gray and empty. The cell for people with COVID-19 who test positive reads 693 true positives, in the dark color for a test that is right." width="576"></a>
+<a href="classification_files/figure-revealjs/fig-true-positive-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The 693 true positives among 10,000 people who take a COVID-19 test. The three gray cells are still to be counted."><img data-src="classification_files/figure-revealjs/fig-true-positive-1.png" alt="A grid with two columns, for people with and without COVID-19, and two rows, for positive and negative tests. Three cells are gray and empty. The cell for people with COVID-19 who test positive reads 693 true positives, in the dark color for a test that is right." width="576"></a>
 </div>
 </figure>
 </div>
@@ -569,7 +582,7 @@ Figure&nbsp;1: The 693 true positives among 10,000 people who take a COVID-19 te
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-false-positive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The 693 true positives and the 93 false positives among 10,000 people who take a COVID-19 test. The two gray cells, for negative tests, are still to be counted.
 </figcaption><div aria-describedby="fig-false-positive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="classification_files/figure-html/fig-false-positive-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The 693 true positives and the 93 false positives among 10,000 people who take a COVID-19 test. The two gray cells, for negative tests, are still to be counted."><img data-src="classification_files/figure-html/fig-false-positive-1.png" alt="The same grid with the row for positive tests filled and the row for negative tests gray. People with COVID-19: 693 true positives, in the dark color for a test that is right. People without COVID-19: 93 false positives, in the light color for a test that is wrong." width="576"></a>
+<a href="classification_files/figure-revealjs/fig-false-positive-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The 693 true positives and the 93 false positives among 10,000 people who take a COVID-19 test. The two gray cells, for negative tests, are still to be counted."><img data-src="classification_files/figure-revealjs/fig-false-positive-1.png" alt="The same grid with the row for positive tests filled and the row for negative tests gray. People with COVID-19: 693 true positives, in the dark color for a test that is right. People without COVID-19: 93 false positives, in the light color for a test that is wrong." width="576"></a>
 </div>
 </figure>
 </div>
@@ -606,7 +619,7 @@ Figure&nbsp;2: The 693 true positives and the 93 false positives among 10,000 pe
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-false-negative-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: The 693 true positives, 93 false positives, and 7 false negatives among 10,000 people who take a COVID-19 test. The gray cell, for people without COVID-19 who test negative, is still to be counted.
 </figcaption><div aria-describedby="fig-false-negative-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="classification_files/figure-html/fig-false-negative-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The 693 true positives, 93 false positives, and 7 false negatives among 10,000 people who take a COVID-19 test. The gray cell, for people without COVID-19 who test negative, is still to be counted."><img data-src="classification_files/figure-html/fig-false-negative-1.png" alt="The same grid with three cells filled. Top row, positive tests: 693 true positives in the dark color and 93 false positives in the light color. Under the true positives is a light cell of 7 false negatives, the people with COVID-19 who test negative. The cell for people without COVID-19 who test negative is gray and empty." width="576"></a>
+<a href="classification_files/figure-revealjs/fig-false-negative-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The 693 true positives, 93 false positives, and 7 false negatives among 10,000 people who take a COVID-19 test. The gray cell, for people without COVID-19 who test negative, is still to be counted."><img data-src="classification_files/figure-revealjs/fig-false-negative-1.png" alt="The same grid with three cells filled. Top row, positive tests: 693 true positives in the dark color and 93 false positives in the light color. Under the true positives is a light cell of 7 false negatives, the people with COVID-19 who test negative. The cell for people without COVID-19 who test negative is gray and empty." width="576"></a>
 </div>
 </figure>
 </div>
@@ -641,7 +654,7 @@ Figure&nbsp;3: The 693 true positives, 93 false positives, and 7 false negatives
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-true-negative-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4: The 10,000 people who take the COVID-19 test, counted by true disease status (columns) and test result (rows). Dark cells are the people whose test is right, and light cells are the people whose test is wrong.
 </figcaption><div aria-describedby="fig-true-negative-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="classification_files/figure-html/fig-true-negative-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The 10,000 people who take the COVID-19 test, counted by true disease status (columns) and test result (rows). Dark cells are the people whose test is right, and light cells are the people whose test is wrong."><img data-src="classification_files/figure-html/fig-true-negative-1.png" alt="A grid with all four cells filled. Top row, positive tests: 693 true positives and 93 false positives. Bottom row, negative tests: 7 false negatives and 9,207 true negatives. The true positive and true negative cells are dark, and the other two are light." width="576"></a>
+<a href="classification_files/figure-revealjs/fig-true-negative-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The 10,000 people who take the COVID-19 test, counted by true disease status (columns) and test result (rows). Dark cells are the people whose test is right, and light cells are the people whose test is wrong."><img data-src="classification_files/figure-revealjs/fig-true-negative-1.png" alt="A grid with all four cells filled. Top row, positive tests: 693 true positives and 93 false positives. Bottom row, negative tests: 7 false negatives and 9,207 true negatives. The true positive and true negative cells are dark, and the other two are light." width="576"></a>
 </div>
 </figure>
 </div>
@@ -719,8 +732,8 @@ Figure&nbsp;4: The 10,000 people who take the COVID-19 test, counted by true dis
 <p>Even with a highly accurate test (99% sensitive and 99% specific), only about 88% of the people who test <a href="#/def-positive-classification">positive</a> have COVID-19, because the <a href="#/def-prevalence">prevalence</a> (7%) is low enough that <a href="#/def-false-positive">false positives</a> make up a meaningful fraction of all positive tests.</p>
 </div>
 </section><section class="slide level2"><div id="exm-predicted-probability" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (Predicted probability of COVID-19 after a positive test)</strong></span> Consider the model that gives every person with a <a href="#/def-positive-classification">positive</a> test (<span class="math inline">\(x= {+}\)</span>) the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of having COVID-19 that <a href="#/exm-ppv" class="quarto-xref">Example&nbsp;9</a> computes. That probability is the <a href="#/def-ppv">positive predictive value</a>, which is the predicted probability (<a href="#/def-predicted-probability" class="quarto-xref">Definition&nbsp;4</a>) of the <a href="#/def-class">class</a> “has COVID-19” (<span class="math inline">\(k = 1\)</span>):</p>
-<p><span id="eq-predicted-probability-exm"><span class="math display">\[\mathop{\hat{\mathbb{p}}}\nolimits_1({+}) \approx 0.88 \tag{25}\]</span></span></p>
+<p><span class="theorem-title"><strong>Example 10 (Predicted probability of COVID-19 after a positive test)</strong></span> Consider the model that gives every person with a <a href="#/def-positive-classification">positive</a> test (<span class="math inline">\(x= {+}\)</span>) the <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability">probability</a> of having COVID-19 that <a href="#/exm-ppv" class="quarto-xref">Example&nbsp;9</a> computes. That probability is the <a href="#/def-ppv">positive predictive value</a>, which is the <a href="#/def-predicted-probability">predicted probability</a> of the <a href="#/def-class">class</a> “has COVID-19” (<span class="math inline">\(k= 1\)</span>):</p>
+<p><span id="eq-predicted-probability-exm"><span class="math display">\[{\hat{p}_{1}\mathopen{}\left({+}\right)\mathclose{}} \approx 0.88 \tag{25}\]</span></span></p>
 <p>The <a href="#/def-classification-rule">classification rule</a> of <a href="#/exm-classification" class="quarto-xref">Example&nbsp;1</a> <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value">predicts</a> “has COVID-19” for this person, and the predicted probability says how sure that <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value">prediction</a> is: about 88%, not 100%.</p>
 <!-- no-figure: a single number reused from the PPV example -->
 </div>
@@ -976,7 +989,7 @@ Figure&nbsp;4: The 10,000 people who take the COVID-19 test, counted by true dis
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ppv-prevalence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5: PPV of a test with 99% sensitivity and 99% specificity, against the prevalence of the disease, on a log scale, with the prevalences 7% and 0.1% marked
 </figcaption><div aria-describedby="fig-ppv-prevalence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="classification_files/figure-html/fig-ppv-prevalence-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: PPV of a test with 99% sensitivity and 99% specificity, against the prevalence of the disease, on a log scale, with the prevalences 7% and 0.1% marked"><img data-src="classification_files/figure-html/fig-ppv-prevalence-1.png" alt="An S-shaped curve on a logarithmic prevalence axis from 0.0001 to 1. The PPV is near 0 at prevalence 0.0001, about 0.09 at the marked prevalence 0.001, about 0.88 at the marked prevalence 0.07, and approaches 1 as the prevalence approaches 1. " width="672"></a>
+<a href="classification_files/figure-revealjs/fig-ppv-prevalence-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: PPV of a test with 99% sensitivity and 99% specificity, against the prevalence of the disease, on a log scale, with the prevalences 7% and 0.1% marked"><img data-src="classification_files/figure-revealjs/fig-ppv-prevalence-1.png" alt="An S-shaped curve on a logarithmic prevalence axis from 0.0001 to 1. The PPV is near 0 at prevalence 0.0001, about 0.09 at the marked prevalence 0.001, about 0.88 at the marked prevalence 0.07, and approaches 1 as the prevalence approaches 1. " width="672"></a>
 </div>
 </figure>
 </div>
@@ -984,7 +997,7 @@ Figure&nbsp;5: PPV of a test with 99% sensitivity and 99% specificity, against t
 </div>
 </div>
 </section><section class="slide level2"><div id="rem-ppv-prevalence" class="proof remark">
-<p><span class="proof-title"><em>Remark 2</em> (The PPV depends on the population, not only on the test). </span>The sensitivity and specificity describe the test’s performance in a specified setting, and may differ across settings (for example, with the case mix of the people tested or the threshold used to assign a <a href="#/def-positive-classification">positive classification</a>), but the ratio <span class="math inline">\(\frac{1 - \pi}{\pi}\)</span> in <a href="#/thm-ppv-sens-spec-prev" class="quarto-xref">Theorem&nbsp;4</a> describes the population being tested. When the disease is rare, that ratio is large, so even a small false positive rate can make the PPV low, as <a href="#/exm-ppv-sens-spec-prev" class="quarto-xref">Example&nbsp;12</a> shows.</p>
+<p><span class="proof-title"><em>Remark 3</em> (The PPV depends on the population, not only on the test). </span>The sensitivity and specificity describe the test’s performance in a specified setting, and may differ across settings (for example, with the case mix of the people tested or the threshold used to assign a <a href="#/def-positive-classification">positive classification</a>), but the ratio <span class="math inline">\(\frac{1 - \pi}{\pi}\)</span> in <a href="#/thm-ppv-sens-spec-prev" class="quarto-xref">Theorem&nbsp;4</a> describes the population being tested. When the disease is rare, that ratio is large, so even a small false positive rate can make the PPV low, as <a href="#/exm-ppv-sens-spec-prev" class="quarto-xref">Example&nbsp;12</a> shows.</p>
 </div>
 </section><section class="slide level2"><h3 data-number="2.5" id="sec-number-needed-to-evaluate">
 <span class="header-section-number">2.5</span> Number needed to evaluate</h3>
@@ -1065,7 +1078,7 @@ Figure&nbsp;5: PPV of a test with 99% sensitivity and 99% specificity, against t
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-number-needed-to-evaluate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;6: Of 100 people who test positive for COVID-19, about 88 have it where the prevalence is 7%, and about 9 have it where the prevalence is 0.1%. Each tile is one person who tests positive. The test has a sensitivity and a specificity of 99% in both populations.
 </figcaption><div aria-describedby="fig-number-needed-to-evaluate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="classification_files/figure-html/fig-number-needed-to-evaluate-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Of 100 people who test positive for COVID-19, about 88 have it where the prevalence is 7%, and about 9 have it where the prevalence is 0.1%. Each tile is one person who tests positive. The test has a sensitivity and a specificity of 99% in both populations."><img data-src="classification_files/figure-html/fig-number-needed-to-evaluate-1.png" alt="Two grids of 100 tiles, one tile for each person who tests positive. With a prevalence of 7%, 88 tiles are dark, for people with COVID-19, and 12 are light. With a prevalence of 0.1%, only 9 tiles are dark and 91 are light." width="672"></a>
+<a href="classification_files/figure-revealjs/fig-number-needed-to-evaluate-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Of 100 people who test positive for COVID-19, about 88 have it where the prevalence is 7%, and about 9 have it where the prevalence is 0.1%. Each tile is one person who tests positive. The test has a sensitivity and a specificity of 99% in both populations."><img data-src="classification_files/figure-revealjs/fig-number-needed-to-evaluate-1.png" alt="Two grids of 100 tiles, one tile for each person who tests positive. With a prevalence of 7%, 88 tiles are dark, for people with COVID-19, and 12 are light. With a prevalence of 0.1%, only 9 tiles are dark and 91 are light." width="672"></a>
 </div>
 </figure>
 </div>
@@ -1236,7 +1249,7 @@ Figure&nbsp;6: Of 100 people who test positive for COVID-19, about 88 have it wh
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-nne-prevalence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;7: The number needed to evaluate of three tests, each with a sensitivity of 99%, against the prevalence of the disease. Both axes have logarithmic scales. The point marks a prevalence of 1% and a specificity of 99%, where the number needed to evaluate is 2.
 </figcaption><div aria-describedby="fig-nne-prevalence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="classification_files/figure-html/fig-nne-prevalence-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: The number needed to evaluate of three tests, each with a sensitivity of 99%, against the prevalence of the disease. Both axes have logarithmic scales. The point marks a prevalence of 1% and a specificity of 99%, where the number needed to evaluate is 2."><img data-src="classification_files/figure-html/fig-nne-prevalence-1.png" alt="Three falling curves of the number needed to evaluate against prevalence, from 0.1% to 50%. At a prevalence of 0.1% the curves start near 11, 51 and 102, for specificities of 99%, 95% and 90%. All three approach 1 as the prevalence rises. A point marks 2 on the lowest curve, at 1%." width="672"></a>
+<a href="classification_files/figure-revealjs/fig-nne-prevalence-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: The number needed to evaluate of three tests, each with a sensitivity of 99%, against the prevalence of the disease. Both axes have logarithmic scales. The point marks a prevalence of 1% and a specificity of 99%, where the number needed to evaluate is 2."><img data-src="classification_files/figure-revealjs/fig-nne-prevalence-1.png" alt="Three falling curves of the number needed to evaluate against prevalence, from 0.1% to 50%. At a prevalence of 0.1% the curves start near 11, 51 and 102, for specificities of 99%, 95% and 90%. All three approach 1 as the prevalence rises. A point marks 2 on the lowest curve, at 1%." width="672"></a>
 </div>
 </figure>
 </div>
@@ -1914,7 +1927,7 @@ p_e
 <p>Source: <span class="citation" data-cites="feinstein1990high">Feinstein and Cicchetti <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span> (the first paradox).</p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the letters name the cells of the agreement table, the events of this section, and the agreement measures, all defined on this page --><div id="rem-kappa-prevalence" class="proof remark">
-<p><span class="proof-title"><em>Remark 3</em> (Kappa depends on prevalence). </span></p>
+<p><span class="proof-title"><em>Remark 4</em> (Kappa depends on prevalence). </span></p>
 <!-- one-point-remark-ok: the second paragraph is only the source line -->
 <p>When both classifiers call one <a href="#/def-class">class</a> rarely, the <a href="#/def-chance-agreement">chance agreement</a> <span class="math inline">\(p_e\)</span> is close to 1, so the same <a href="#/def-overall-agreement">overall agreement</a> leaves little room for agreement beyond chance, and <a href="#/def-cohen-kappa">Cohen’s kappa</a> can be low even when the overall agreement is high, as <a href="#/exm-kappa-paradox" class="quarto-xref">Example&nbsp;32</a> shows. <span class="citation" data-cites="cicchetti1990high">Cicchetti and Feinstein <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span> recommend reporting the <a href="#/def-estimated-positive-agreement">estimated positive agreement</a> and <a href="#/def-estimated-negative-agreement">estimated negative agreement</a> alongside Cohen’s kappa, so that poor agreement on the rarer class is not hidden.</p>
 <p>Source: <span class="citation" data-cites="feinstein1990high">Feinstein and Cicchetti <a href="#/references" role="doc-biblioref" onclick="">[16]</a></span>; <span class="citation" data-cites="cicchetti1990high">Cicchetti and Feinstein <a href="#/references" role="doc-biblioref" onclick="">[14]</a></span>.</p>
@@ -2452,6 +2465,41 @@ p_e
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

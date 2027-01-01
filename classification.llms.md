@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:07:10 (PST)
+Last modified: 2027-01-01 12:41:44 (PST)
 
 # 1 Introduction
 
@@ -46,7 +46,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 >
 > **Definition 4 (Predicted probability)** The **predicted probability** of [class](#def-class) $k$ at [features](model-validation.llms.md#def-feature) $x$ is the [conditional probability](https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob) of that class given those features, under a model:
 >
-> $$\mathop{\hat{\mathbb{p}}}\nolimits_k(x) \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(Y= k \mid x\right)\mathclose{}} \tag{2}$$
+> $${\hat{p}_{k}\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}{\Pr\mathopen{}\left(Y= k\mid x\right)\mathclose{}} \tag{2}$$
 >
 > When the model is [fitted](model-validation.llms.md#def-fitted-model), the predicted probability is an [estimate](estimation.llms.md#def-estimate) of the true conditional probability. The two can differ, by the [estimation error](estimation.llms.md#def-estimation-error).
 
@@ -57,6 +57,15 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 > $$\mathcal{C}= {\mathopen{}\left\{k_1, k_0\right\}\mathclose{}}, \quad \mathopen{}\left|\mathcal{C}\right|\mathclose{} = 2 \tag{3}$$
 >
 > Source: Wikipedia contributors [\[2\]](#ref-wikipedia_statistical_classification).
+
+> **NOTE:**
+>
+> *Remark 1* (Further reading on classification terms). The [DATA 571 notes](https://morrison-lab.github.io/lds/) define the terms above with examples on spam and car data, and [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the number of [classes](#def-class) by $C$ instead of $K$:
+>
+> - [classification](https://morrison-lab.github.io/lds/chapters/learning-with-and-without-labels.html#def-classification) and [binary classification](https://morrison-lab.github.io/lds/chapters/first-model.html#def-binary-classification);
+> - [classes](https://morrison-lab.github.io/lds/chapters/first-model.html#def-class);
+> - [classification rules](https://morrison-lab.github.io/lds/chapters/first-model.html#def-classification-rule);
+> - [predicted probabilities](https://morrison-lab.github.io/lds/chapters/first-model.html#def-predicted-probability).
 
 > **NOTE:**
 >
@@ -128,7 +137,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 
 > **NOTE:**
 >
-> *Remark 1* (Labels in binary classification). In a [binary classification problem](#def-binary-classification), the two [classes](#def-class) $k_1$ and $k_0$ are often labeled “[positive](#def-positive-classification)” and “[negative](#def-negative-classification)”, or, in medical diagnostic testing, “has the disease” and “does not have the disease”.
+> *Remark 2* (Labels in binary classification). In a [binary classification problem](#def-binary-classification), the two [classes](#def-class) $k_1$ and $k_0$ are often labeled “[positive](#def-positive-classification)” and “[negative](#def-negative-classification)”, or, in medical diagnostic testing, “has the disease” and “does not have the disease”.
 
 # 2 Diagnostic tests
 
@@ -428,9 +437,9 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 
 > **NOTE:**
 >
-> **Example 10 (Predicted probability of COVID-19 after a positive test)** Consider the model that gives every person with a [positive](#def-positive-classification) test ($x= {+}$) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of having COVID-19 that [Example 9](#exm-ppv) computes. That probability is the [positive predictive value](#def-ppv), which is the predicted probability ([Definition 4](#def-predicted-probability)) of the [class](#def-class) “has COVID-19” ($k = 1$):
+> **Example 10 (Predicted probability of COVID-19 after a positive test)** Consider the model that gives every person with a [positive](#def-positive-classification) test ($x= {+}$) the [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) of having COVID-19 that [Example 9](#exm-ppv) computes. That probability is the [positive predictive value](#def-ppv), which is the [predicted probability](#def-predicted-probability) of the [class](#def-class) “has COVID-19” ($k= 1$):
 >
-> $$\mathop{\hat{\mathbb{p}}}\nolimits_1({+}) \approx 0.88 \tag{25}$$
+> $${\hat{p}_{1}\mathopen{}\left({+}\right)\mathclose{}} \approx 0.88 \tag{25}$$
 >
 > The [classification rule](#def-classification-rule) of [Example 1](#exm-classification) [predicts](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) “has COVID-19” for this person, and the predicted probability says how sure that [prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) is: about 88%, not 100%.
 
@@ -715,7 +724,7 @@ A test can look highly accurate in isolation, yet its predictive value for an in
 
 > **NOTE:**
 >
-> *Remark 2* (The PPV depends on the population, not only on the test). The sensitivity and specificity describe the test’s performance in a specified setting, and may differ across settings (for example, with the case mix of the people tested or the threshold used to assign a [positive classification](#def-positive-classification)), but the ratio $\frac{1 - \pi}{\pi}$ in [Theorem 4](#thm-ppv-sens-spec-prev) describes the population being tested. When the disease is rare, that ratio is large, so even a small false positive rate can make the PPV low, as [Example 12](#exm-ppv-sens-spec-prev) shows.
+> *Remark 3* (The PPV depends on the population, not only on the test). The sensitivity and specificity describe the test’s performance in a specified setting, and may differ across settings (for example, with the case mix of the people tested or the threshold used to assign a [positive classification](#def-positive-classification)), but the ratio $\frac{1 - \pi}{\pi}$ in [Theorem 4](#thm-ppv-sens-spec-prev) describes the population being tested. When the disease is rare, that ratio is large, so even a small false positive rate can make the PPV low, as [Example 12](#exm-ppv-sens-spec-prev) shows.
 
 ## 2.5 Number needed to evaluate
 
@@ -1697,7 +1706,7 @@ So far, we have compared a test with the true disease status. The same tools app
 
 > **NOTE:**
 >
-> *Remark 3* (Kappa depends on prevalence).
+> *Remark 4* (Kappa depends on prevalence).
 >
 > When both classifiers call one [class](#def-class) rarely, the [chance agreement](#def-chance-agreement) $p_e$ is close to 1, so the same [overall agreement](#def-overall-agreement) leaves little room for agreement beyond chance, and [Cohen’s kappa](#def-cohen-kappa) can be low even when the overall agreement is high, as [Example 32](#exm-kappa-paradox) shows. Cicchetti and Feinstein [\[14\]](#ref-cicchetti1990high) recommend reporting the [estimated positive agreement](#def-estimated-positive-agreement) and [estimated negative agreement](#def-estimated-negative-agreement) alongside Cohen’s kappa, so that poor agreement on the rarer class is not hidden.
 >
