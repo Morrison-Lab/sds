@@ -29,6 +29,10 @@
      "title": "Estimation"
     },
     {
+     "page": "constructing-estimators",
+     "title": "Constructing Estimators"
+    },
+    {
      "page": "inference",
      "title": "Statistical Inference"
     },
@@ -2237,6 +2241,96 @@
    "title": "Probability of a positive test",
    "external": false,
    "position": 18
+  },
+  {
+   "id": "sds/constructing-estimators#cor-plug-in-variance",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "cor-plug-in-variance",
+   "kind": "cor",
+   "title": "The plug-in estimate of a variance divides by the sample size",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "sds/constructing-estimators#def-estimating-equation",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "def-estimating-equation",
+   "kind": "def",
+   "title": "Estimating equation",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "sds/constructing-estimators#def-estimation-strategy",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "def-estimation-strategy",
+   "kind": "def",
+   "title": "Estimation strategy, method of estimation",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "sds/constructing-estimators#def-m-estimate",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "def-m-estimate",
+   "kind": "def",
+   "title": "M-estimate",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "sds/constructing-estimators#def-method-of-moments",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "def-method-of-moments",
+   "kind": "def",
+   "title": "Method of moments",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "sds/constructing-estimators#def-plug-in-estimate",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "def-plug-in-estimate",
+   "kind": "def",
+   "title": "Plug-in estimate",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "sds/constructing-estimators#def-sample-moment",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "def-sample-moment",
+   "kind": "def",
+   "title": "Sample moment",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "sds/constructing-estimators#thm-plug-in-expectation",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "thm-plug-in-expectation",
+   "kind": "thm",
+   "title": "The plug-in estimate of an expectation is a sample average",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "sds/constructing-estimators#thm-squared-error-mean",
+   "site": "sds",
+   "page": "constructing-estimators",
+   "div": "thm-squared-error-mean",
+   "kind": "thm",
+   "title": "The sample mean minimizes the average squared error",
+   "external": false,
+   "position": 7
   },
   {
    "id": "sds/correlation-regression#cor-homoskedastic-deviations",
@@ -8039,6 +8133,126 @@
   [
    "sds/classification#thm-prob-positive",
    "sds/classification#def-specificity"
+  ],
+  [
+   "sds/constructing-estimators#cor-plug-in-variance",
+   "sds/constructing-estimators#def-plug-in-estimate"
+  ],
+  [
+   "sds/constructing-estimators#cor-plug-in-variance",
+   "sds/constructing-estimators#thm-plug-in-expectation"
+  ],
+  [
+   "sds/constructing-estimators#cor-plug-in-variance",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/constructing-estimators#cor-plug-in-variance",
+   "sds/nonparametric-models#def-empirical-distribution"
+  ],
+  [
+   "sds/constructing-estimators#def-estimating-equation",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/constructing-estimators#def-estimating-equation",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/constructing-estimators#def-estimating-equation",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "sds/constructing-estimators#def-estimation-strategy",
+   "sds/estimation#def-estimand"
+  ],
+  [
+   "sds/constructing-estimators#def-estimation-strategy",
+   "sds/estimation#def-estimator"
+  ],
+  [
+   "sds/constructing-estimators#def-estimation-strategy",
+   "sds/exploratory-descriptive#def-population-distribution"
+  ],
+  [
+   "sds/constructing-estimators#def-m-estimate",
+   "sds/estimation#def-estimand"
+  ],
+  [
+   "sds/constructing-estimators#def-m-estimate",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/constructing-estimators#def-m-estimate",
+   "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "sds/constructing-estimators#def-m-estimate",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/constructing-estimators#def-method-of-moments",
+   "sds/constructing-estimators#def-sample-moment"
+  ],
+  [
+   "sds/constructing-estimators#def-method-of-moments",
+   "sds/estimation#def-estimate"
+  ],
+  [
+   "sds/constructing-estimators#def-method-of-moments",
+   "sds/exploratory-descriptive#def-population-parameter"
+  ],
+  [
+   "sds/constructing-estimators#def-plug-in-estimate",
+   "sds/estimation#def-estimand"
+  ],
+  [
+   "sds/constructing-estimators#def-plug-in-estimate",
+   "sds/exploratory-descriptive#def-population-distribution"
+  ],
+  [
+   "sds/constructing-estimators#def-plug-in-estimate",
+   "sds/nonparametric-models#def-empirical-distribution"
+  ],
+  [
+   "sds/constructing-estimators#def-sample-moment",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/constructing-estimators#thm-plug-in-expectation",
+   "sds/constructing-estimators#def-plug-in-estimate"
+  ],
+  [
+   "sds/constructing-estimators#thm-plug-in-expectation",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/constructing-estimators#thm-plug-in-expectation",
+   "sds/exploratory-descriptive#def-population-distribution"
+  ],
+  [
+   "sds/constructing-estimators#thm-plug-in-expectation",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/constructing-estimators#thm-plug-in-expectation",
+   "sds/nonparametric-models#def-empirical-distribution"
+  ],
+  [
+   "sds/constructing-estimators#thm-squared-error-mean",
+   "sds/constructing-estimators#def-m-estimate"
+  ],
+  [
+   "sds/constructing-estimators#thm-squared-error-mean",
+   "sds/constructing-estimators#thm-plug-in-expectation"
+  ],
+  [
+   "sds/constructing-estimators#thm-squared-error-mean",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/constructing-estimators#thm-squared-error-mean",
+   "sds/nonparametric-models#def-empirical-distribution"
   ],
   [
    "sds/correlation-regression#cor-homoskedastic-deviations",

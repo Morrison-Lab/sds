@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 14:45:27 (PST)
+Last modified: 2026-12-31 16:21:25 (PST)
 
 # 1 Scientific models
 
@@ -130,7 +130,7 @@ It’s helpful to keep in mind the mathematical type of each estimation concept:
 
 > **NOTE:**
 >
-> - Hogg et al. [\[9, Sec. 6.4, pp. 264–276\]](#ref-hoggtanis2015) covers maximum likelihood and method of moments estimation.
+> - Hogg et al. [\[9, Sec. 6.4, pp. 264–276\]](#ref-hoggtanis2015) covers [maximum likelihood](intro-MLEs.llms.md#def-mle) and [method of moments](constructing-estimators.llms.md#def-method-of-moments) estimation.
 > - Casella and Berger [\[10, Sec. 7.2, pp. 312–329\]](#ref-CaseBerg01) covers methods of finding estimators.
 > - Rice [\[11, Secs. 8.3–8.4, pp. 257–266\]](#ref-rice2007mathematical) covers parameter estimation and the method of moments.
 

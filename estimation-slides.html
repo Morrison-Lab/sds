@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 14:45:27 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 16:21:25 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -508,11 +508,13 @@ text-align: center;
 <div class="reading">
 <ul>
 <li>
-<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[9, <span class="nocase">Sec. 6.4, pp.&nbsp;264–276</span>]</a></span> covers maximum likelihood and method of moments estimation.</li>
+<span class="citation" data-cites="hoggtanis2015">Hogg et al. <a href="#/references" role="doc-biblioref" onclick="">[9, <span class="nocase">Sec. 6.4, pp.&nbsp;264–276</span>]</a></span> covers <a href="intro-MLEs.html#def-mle">maximum likelihood</a> and <a href="constructing-estimators.html#def-method-of-moments">method of moments</a> estimation. <!-- check-term-links: allow: "estimation": the activity, as in the book's section title --> <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+</li>
 <li>
 <span class="citation" data-cites="CaseBerg01">Casella and Berger <a href="#/references" role="doc-biblioref" onclick="">[10, <span class="nocase">Sec. 7.2, pp.&nbsp;312–329</span>]</a></span> covers methods of finding estimators.</li>
 <li>
-<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[11, <span class="nocase">Secs. 8.3–8.4, pp.&nbsp;257–266</span>]</a></span> covers parameter estimation and the method of moments.</li>
+<span class="citation" data-cites="rice2007mathematical">Rice <a href="#/references" role="doc-biblioref" onclick="">[11, <span class="nocase">Secs. 8.3–8.4, pp.&nbsp;257–266</span>]</a></span> covers parameter estimation and the method of moments. <!-- check-forward-crossrefs: allow: this line names a topic of the book, which the next page defines --> <!-- check-term-links: allow: "estimation": the activity, not a term -->
+</li>
 </ul>
 </div>
 </section><section id="sec-est-accuracy" class="slide level2" data-number="3"><h2>
@@ -725,7 +727,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/pds/variance-covarian
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="estimation_files/figure-html/residual-noise-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The noise (left) and residuals (right) of three heights are the dashed segments.  Each segment starts at the reference value, the solid vertical line."><img data-src="estimation_files/figure-html/residual-noise-1.png" alt="Two panels show the heights of three students, 170, 176 and 179 cm, as points. In the left panel, segments run from a vertical line at the population mean, 172, to the points. In the right panel, segments run from a vertical line at the sample mean, 175, to the same points." width="672"></a></p>
+<figure><p><a href="estimation_files/figure-revealjs/residual-noise-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The noise (left) and residuals (right) of three heights are the dashed segments.  Each segment starts at the reference value, the solid vertical line."><img data-src="estimation_files/figure-revealjs/residual-noise-1.png" alt="Two panels show the heights of three students, 170, 176 and 179 cm, as points. In the left panel, segments run from a vertical line at the population mean, 172, to the points. In the right panel, segments run from a vertical line at the sample mean, 175, to the same points." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1137,7 +1139,7 @@ Figure&nbsp;2: The <a href="https://morrison-lab.github.io/pds/expectation.html#
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="estimation_files/figure-html/biased-variance-mle-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The expected value of each estimator, divided by the true variance \sigma^2, at sample sizes from 2 to 20. The dots of the sample variance stay at 1. The dots of the divide-by-n estimator have height \frac{n-1}{n}, which is below 1 at every sample size."><img data-src="estimation_files/figure-html/biased-variance-mle-1.png" alt="Two series of points against the sample size, from 2 to 20. The sample variance's points all lie at 1. The divide-by-n estimator's points start at one half and rise toward 1 without reaching it." width="672"></a></p>
+<figure><p><a href="estimation_files/figure-revealjs/biased-variance-mle-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The expected value of each estimator, divided by the true variance \sigma^2, at sample sizes from 2 to 20. The dots of the sample variance stay at 1. The dots of the divide-by-n estimator have height \frac{n-1}{n}, which is below 1 at every sample size."><img data-src="estimation_files/figure-revealjs/biased-variance-mle-1.png" alt="Two series of points against the sample size, from 2 to 20. The sample variance's points all lie at 1. The divide-by-n estimator's points start at one half and rise toward 1 without reaching it." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1932,6 +1934,41 @@ Figure&nbsp;2: The <a href="https://morrison-lab.github.io/pds/expectation.html#
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

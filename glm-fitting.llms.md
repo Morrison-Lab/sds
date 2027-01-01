@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 14:45:27 (PST)
+Last modified: 2026-12-31 16:21:25 (PST)
 
 [Logistic regression](logistic-inference.llms.md#def-logistic-regression) and [Poisson regression](poisson-regression.llms.md#def-poisson-regression) are two [generalized linear models](exponential-families.llms.md#def-glm). The [score](intro-MLEs.llms.md#def-score) and the [expected information](intro-MLEs.llms.md#def-einf) have the same form for every such model, and one [algorithm](#def-glm-irls) fits them all.
 

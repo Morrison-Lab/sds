@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 14:45:27 (PST)
+Last modified: 2026-12-31 16:21:25 (PST)
 
 These notes collect the statistics that data science courses assume.
 
@@ -21,6 +21,7 @@ Describing data:
 Inference:
 
 - [Estimation](estimation.llms.md): estimands, estimators, bias, mean squared error, and standard error;
+- [Constructing estimators](constructing-estimators.llms.md): [plug-in estimates](constructing-estimators.llms.md#def-plug-in-estimate), the [method of moments](constructing-estimators.llms.md#def-method-of-moments), [maximum likelihood](intro-MLEs.llms.md#def-mle), [loss minimization](constructing-estimators.llms.md#def-m-estimate), and [estimating equations](constructing-estimators.llms.md#def-estimating-equation);
 - [Statistical inference](inference.llms.md): hypothesis tests, p-values, the $t$, chi-square, and $F$ distributions, confidence intervals, and how to interpret negative findings;
 - [Prediction intervals](prediction-intervals.llms.md): [intervals](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) that contain the next [observation](exploratory-descriptive.llms.md#def-observation), with and without a [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) assumption;
 - [Maximum likelihood inference](intro-MLEs.llms.md): likelihood, score, information, the asymptotic distribution of MLEs, Wald and likelihood ratio tests, and Newton-Raphson, with worked examples;
