@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:10:49 (PST)
+Last modified: 2027-01-01 00:45:19 (PST)
 
 This page introduces the Bayesian approach to statistical inference: it contrasts the frequentist and Bayesian paradigms, states Bayes’ theorem as a rule for updating beliefs about parameters, discusses how to choose a prior, and outlines hierarchical models [\[1, Ch. 12\]](#ref-dobson4e). For a video introduction, see Richard McElreath’s lecture [*Introduction to Bayesian Workflow*](https://www.youtube.com/watch?v=ztbYkBPDOgU) (Statistical Rethinking 2026, Lecture A01).
 
@@ -1518,7 +1518,7 @@ A [prior](#def-prior) and a model for the [data](model-validation.llms.md#def-da
 > #> {'simulated': np.float64(0.3545), 'real (birthwt)': np.float64(0.00125)}
 > ```
 >
-> R and Python draw different random numbers, so their [p-values](#def-ppp-value) differ a little. The text uses the R results. For the simulated data, $p_B$ is 0.367, so the model passes this check. For the real data, $p_B$ is 0.002, so the model fails it. The next step would be a model that lets the smoking [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) depend on race. The example [Logistic regression fitted by Bayesian inference](bayesian-examples.llms.md#exm-bayes-logistic) fits a model of that kind to simulated data.
+> R and Python draw different random numbers, so their [p-values](#def-ppp-value) differ a little. The text uses the R results. For the simulated data, $p_B$ is 0.367, so the model passes this check. For the real data, $p_B$ is 0.002, so the model fails it. The next step would be a model that lets the smoking [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) depend on race. The [senility example](https://morrison-lab.github.io/rme/chapters/bayesian-examples.html#exm-bayes-logistic) fits a model of that kind, with an intelligence score in place of race.
 
 > **NOTE:**
 >

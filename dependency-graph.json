@@ -153,10 +153,6 @@
     {
      "page": "laplace-inla",
      "title": "Laplace Approximation and INLA"
-    },
-    {
-     "page": "bayesian-examples",
-     "title": "Fitting Models by Bayesian Inference with JAGS"
     }
    ]
   },
@@ -1231,36 +1227,6 @@
    "title": "Null distribution of the pooled t statistic",
    "external": false,
    "position": 6
-  },
-  {
-   "id": "sds/bayesian-examples#def-bma",
-   "site": "sds",
-   "page": "bayesian-examples",
-   "div": "def-bma",
-   "kind": "def",
-   "title": "Bayesian model averaging",
-   "external": false,
-   "position": 1
-  },
-  {
-   "id": "sds/bayesian-examples#def-pip",
-   "site": "sds",
-   "page": "bayesian-examples",
-   "div": "def-pip",
-   "kind": "def",
-   "title": "Posterior inclusion probability",
-   "external": false,
-   "position": 2
-  },
-  {
-   "id": "sds/bayesian-examples#def-posterior-model-probability",
-   "site": "sds",
-   "page": "bayesian-examples",
-   "div": "def-posterior-model-probability",
-   "kind": "def",
-   "title": "Posterior model probability",
-   "external": false,
-   "position": 0
   },
   {
    "id": "sds/bayesian-inference#cor-bayes-proportional",
@@ -7199,30 +7165,6 @@
   [
    "sds/basic-statistical-methods#thm-pooled-t-null",
    "sds/basic-statistical-methods#def-pooled-t-test"
-  ],
-  [
-   "sds/bayesian-examples#def-bma",
-   "sds/bayesian-examples#def-posterior-model-probability"
-  ],
-  [
-   "sds/bayesian-examples#def-pip",
-   "mds/algebra-sums#def-summation"
-  ],
-  [
-   "sds/bayesian-examples#def-pip",
-   "sds/bayesian-examples#def-bma"
-  ],
-  [
-   "sds/bayesian-examples#def-pip",
-   "sds/bayesian-examples#def-posterior-model-probability"
-  ],
-  [
-   "sds/bayesian-examples#def-pip",
-   "sds/model-validation#def-covariate"
-  ],
-  [
-   "sds/bayesian-examples#def-posterior-model-probability",
-   "sds/bayesian-inference#def-marginal-likelihood"
   ],
   [
    "sds/bayesian-inference#cor-flat-prior-posterior",

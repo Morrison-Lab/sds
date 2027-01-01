@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:10:49 (PST)
+Last modified: 2027-01-01 00:45:19 (PST)
 
 These notes collect the statistics that data science courses assume.
 
@@ -46,8 +46,12 @@ Bayesian:
 
 - [Bayesian inference](bayesian-inference.llms.md): the Bayesian paradigm, priors, posteriors, and hierarchical models;
 - [Markov chain Monte Carlo](mcmc.llms.md): Monte Carlo integration, the Metropolis–Hastings and Gibbs samplers, convergence diagnostics, and the deviance information criterion;
-- [Laplace approximation and INLA](laplace-inla.llms.md): [Laplace approximations](laplace-inla.llms.md#def-laplace-approximation) of [posterior distributions](bayesian-inference.llms.md#def-posterior), and [integrated nested Laplace approximation](laplace-inla.llms.md#def-inla);
-- [Fitting models by Bayesian inference with JAGS](bayesian-examples.llms.md): a proportion, logistic regression, survival, random effects, and Bayesian model averaging.
+- [Laplace approximation and INLA](laplace-inla.llms.md): [Laplace approximations](laplace-inla.llms.md#def-laplace-approximation) of [posterior distributions](bayesian-inference.llms.md#def-posterior), and [integrated nested Laplace approximation](laplace-inla.llms.md#def-inla).
+
+Two more pages moved to *Regression Models for Epidemiology*:
+
+- [Fitting Models with JAGS](https://morrison-lab.github.io/rme/chapters/bayesian-examples.html);
+- [Bayesian Model Averaging](https://morrison-lab.github.io/rme/chapters/bayesian-model-averaging.html).
 
 # Comparable courses
 
@@ -78,7 +82,8 @@ These notes began as the statistics appendices of [*Regression Models for Epidem
 - the null and alternative hypothesis definitions, which moved from basic statistical methods to statistical inference;
 - the sample statistics (mean, median, variance, standard deviation, interquartile range, proportion, correlation) and the contingency table, which rme defined on two pages; they are now defined once, on the exploratory data analysis page, under the ids rme used on its basic statistical methods page (such as `def-sample-mean`), so the exploratory-descriptive ids from rme `def-mean`, `def-median`, `def-eda-variance`, `def-eda-sd`, `def-quantile`, `def-iqr`, and `def-correlation` are retired;
 - the basic statistical methods sections on categorical outcomes, correlation and simple linear regression, and the bootstrap (such as `sec-two-group-categorical`, `sec-correlation`, `sec-simple-linear-regression`, and `sec-bootstrap-ci`), which moved to their own pages, with their ids;
-- the Bayesian inference sections on computation (`sec-foundations` through `sec-dic`) and the worked examples (`sec-bayes-examples` and the sections after it), which moved to the MCMC and JAGS pages, with their ids.
+- the Bayesian inference sections on computation (`sec-foundations` through `sec-dic`), which moved to the [MCMC](mcmc.llms.md#def-mcmc) page, with their ids;
+- the worked examples of Bayesian inference (`sec-bayes-examples` and the sections after it), which moved back to rme.
 
 Where these notes rely on probability or calculus, they link to the lab’s notes on [probability](https://morrison-lab.github.io/pds/) and [mathematics](https://morrison-lab.github.io/mds/) for data science, which are the canonical home for the probability and mathematics appendices of rme.
 
