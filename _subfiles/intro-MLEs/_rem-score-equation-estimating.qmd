@@ -1,0 +1,8 @@
+::: {#rem-score-equation-estimating}
+#### The score equation as an estimating equation
+
+When the [observations](#def-observation) are [independent and identically distributed](@pds:def-iid),
+the [score equation](#def-score-equation) is one example of an [estimating equation](#def-estimating-equation).
+An estimating equation need not come from a [likelihood](#def-lik):
+@rem-estimating-equation-cases lists other strategies that lead to one.
+:::

@@ -176,6 +176,10 @@ following the University of Washington's CSE 312 [@fiveminuteai_probstat].
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/intro-MLEs/_exm-score-equation-cyclones.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/intro-MLEs/_rem-score-equation-estimating.qmd >}}
 
 {{< slidebreak >}}
