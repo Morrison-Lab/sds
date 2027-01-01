@@ -19,6 +19,8 @@ The [sample standard deviation](#def-sample-sd) is $1$, by @thm-standardized-mea
 The `na.rm = TRUE` is needed,
 because `r sum(is.na(wcgs$chol))` of the cholesterol values are missing.
 
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/exploratory-descriptive/_fig-scale-chol.qmd >}}
 
 :::

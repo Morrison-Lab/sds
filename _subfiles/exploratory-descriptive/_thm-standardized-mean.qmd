@@ -13,6 +13,8 @@ $$ {#eq-standardized-mean}
 
 :::
 
+{{< slidebreak >}}
+
 ::: proof
 
 $$
@@ -25,9 +27,9 @@ $$
 &= \frac{1}{s} \paren{\avgin \rvar_\iobs - \avgin \rvarbar}
 && \text{(split the sum)}\\
 &= \frac{1}{s} \paren{\rvarbar - \avgin \rvarbar}
-&& \text{(definition of the sample mean $\rvarbar$)}\\
+&& \text{(definition of $\rvarbar$)}\\
 &= \frac{1}{s} \paren{\rvarbar - \rvarbar}
-&& \text{(the mean of a constant is the constant)}\\
+&& \text{(average a constant)}\\
 &= 0
 && \text{($\rvarbar - \rvarbar = 0$)}
 \ea

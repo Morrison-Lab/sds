@@ -14,6 +14,8 @@ $$\E{\score(\vX \given \vparam)} = \vzero$$ {#eq-score-mean-zero}
 
 :::
 
+{{< slidebreak >}}
+
 ::: proof
 Entry $j$ of the score is the [derivative](@mds:def-derivative) of the [log-likelihood](#def-loglik)
 with respect to the [scalar](@lads:def-scalar) $\param_j$,

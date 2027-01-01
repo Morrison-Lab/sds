@@ -13,6 +13,8 @@ Here $\smean{z}$ is the [sample mean](#def-sample-mean) of the standardized valu
 
 :::
 
+{{< slidebreak >}}
+
 ::: proof
 
 [The standardized values have sample mean $\smean{z} = 0$](#thm-standardized-mean). <!-- inline-ok -->
@@ -28,7 +30,7 @@ $$
 &= \frac{1}{s^2} \cdot \frac{1}{\nobs - 1} \sumin \sqf{\rvar_\iobs - \rvarbar}
 && \text{($s$ does not depend on $\iobs$)}\\
 &= \frac{1}{s^2} \cdot s^2
-&& \text{(definition of the sample variance $s^2$)}\\
+&& \text{(definition of $s^2$)}\\
 &= 1
 && \text{($s^2 > 0$)}
 \ea

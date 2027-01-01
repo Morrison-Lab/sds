@@ -11,6 +11,8 @@ $$ {#eq-information-equality}
 
 :::
 
+{{< slidebreak >}}
+
 ::: proof
 Let $\score$ [denote](@mcs:def-denotes) $\score(\vX \given \vparam)$.
 The first step uses [the outer-product form of a covariance matrix](@pds:thm-vcov-outer-product),
@@ -21,7 +23,7 @@ $$
 \ba
 \Covf{\score}
 &= \E{\soprod{\paren{\score - \E{\score}}}}
-&& \text{(expected outer product of the deviations from the mean)}\\
+&& \text{(outer-product form)}\\
 &= \E{\soprod{\score}}
 && \text{($\E{\score} = \vzero$)}\\
 &= \einf(\vparam)
