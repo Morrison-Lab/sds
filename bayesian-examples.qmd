@@ -1,92 +1,48 @@
 ---
 title: "Fitting Models by Bayesian Inference with JAGS"
+redirect-stub: true
 format:
   html: default
-  revealjs:
-    output-file: bayesian-examples-slides.html
-    shift-heading-level-by: 1
-  pdf:
-    output-file: bayesian-examples-handout.pdf
-  docx:
-    output-file: bayesian-examples-handout.docx
 ---
 
-{{< include sds/_subfiles/shared-config.qmd >}}
+```{=html}
+<meta http-equiv="refresh" content="5; url=https://morrison-lab.github.io/rme/chapters/bayesian-examples.html">
+<script>
+// This page moved to the Regression Models for Epidemiology notes
+// (https://github.com/Morrison-Lab/sds/issues/712).
+// Send the reader, with any #id, to its new home; most ids kept their names.
+(function () {
+  var rme = "https://morrison-lab.github.io/rme/chapters/";
+  // Ids that kept their names on a page other than the main one.
+  var pages = {
+    "bayesian-model-averaging.html": [
+      "def-bma",
+      "def-pip",
+      "def-posterior-model-probability",
+      "exm-bayes-bma",
+      "exm-posterior-model-probability",
+      "sec-bayes-examples-bma"
+    ]
+  };
+  var moved = {
+    "tbl-stan-jags-proportion": "bayesian-examples.html#sec-bayes-examples-stan-jags"
+  };
+  var id = location.hash.slice(1);
+  if (moved[id]) {
+    location.replace(rme + moved[id]);
+    return;
+  }
+  for (var page in pages) {
+    if (pages[page].indexOf(id) >= 0) {
+      location.replace(rme + page + "#" + id);
+      return;
+    }
+  }
+  location.replace(rme + "bayesian-examples.html" + (id ? "#" + id : ""));
+})();
+</script>
+```
 
-{{< include sds/_subfiles/bayesian-inference/_prose-examples-overview.qmd >}}
-
-# A first example: a single proportion {#sec-bayes-examples}
-
-{{< include sds/_subfiles/bayesian-inference/_prose-jags.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/bayesian-inference/_exm-bayes-proportion.qmd >}}
-
-# Comparing Stan and JAGS {#sec-bayes-examples-stan-jags}
-
-{{< include sds/_subfiles/bayesian-inference/_prose-stan-vs-jags.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/bayesian-inference/_exm-bayes-proportion-stan.qmd >}}
-
-{{< include sds/_subfiles/bayesian-inference/_prose-stan-jags-agreement.qmd >}}
-
-# Binary outcomes: logistic regression {#sec-bayes-examples-logistic}
-
-{{< include sds/_subfiles/bayesian-inference/_prose-logistic.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/bayesian-inference/_exm-bayes-logistic.qmd >}}
-
-# Survival analysis {#sec-bayes-examples-survival}
-
-{{< include sds/_subfiles/bayesian-inference/_prose-survival.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/bayesian-inference/_prose-zeros-trick.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/bayesian-inference/_exm-bayes-survival.qmd >}}
-
-# Random effects {#sec-bayes-examples-random-effects}
-
-{{< include sds/_subfiles/bayesian-inference/_prose-random-effects.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/bayesian-inference/_exm-bayes-random-effects.qmd >}}
-
-# Bayesian model averaging {#sec-bayes-examples-bma}
-
-{{< include sds/_subfiles/bayesian-inference/_prose-bma.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/bayesian-inference/_def-posterior-model-probability.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/bayesian-inference/_exm-posterior-model-probability.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/bayesian-inference/_def-bma.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/bayesian-inference/_def-pip.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include sds/_subfiles/bayesian-inference/_exm-bayes-bma.qmd >}}
-
-
-# References {.unnumbered}
-
-::: {#refs}
-:::
+This page moved to [Fitting Models with JAGS](https://morrison-lab.github.io/rme/chapters/bayesian-examples.html)
+and [Bayesian Model Averaging](https://morrison-lab.github.io/rme/chapters/bayesian-model-averaging.html)
+in the *Regression Models for Epidemiology* notes.

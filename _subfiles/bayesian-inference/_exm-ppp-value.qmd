@@ -48,7 +48,7 @@ For the simulated data, $p_B$ is `r round(ppp_values[["simulated"]], 3)`,
 For the real data, $p_B$ is `r round(ppp_values[["real (birthwt)"]], 3)`,
 `r ppp_verdict(ppp_values[["real (birthwt)"]])`.
 The next step would be a model that lets the smoking [probability](@pds:def-probability) depend on race.
-The example [Logistic regression fitted by Bayesian inference](#exm-bayes-logistic) fits a model of that kind to simulated data. <!-- check-forward-crossrefs: allow: names the next step, which this example does not use -->
+The [senility example](@rme:exm-bayes-logistic) fits a model of that kind, with an intelligence score in place of race. <!-- check-forward-crossrefs: allow: names the next step, which this example does not use -->
 
 <!-- no-figure: the example reports one proportion for each data set -->
 
