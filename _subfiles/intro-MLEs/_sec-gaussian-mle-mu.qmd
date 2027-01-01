@@ -13,10 +13,10 @@ n\mean &= \sumin \rvar_\iobs
 \mean &= \bar x
 && \text{(definition of $\bar x$)}
 \end{aligned}
-$$ {#eq-gaussian-mle-mean}
+$$
 
 This solution does not depend on $\varpar$.
-[Differentiate](@mds:def-derivative) the [score](#def-score) for the mean once more:
+[Differentiate](@mds:def-derivative) the [score](#def-score) for the [mean](@pds:def-expectation) once more:
 
 $$
 \begin{aligned}
@@ -42,5 +42,9 @@ $$
 \end{aligned}
 $$ {#eq-gaussian-llik-d2-mean}
 
-So for every fixed $\varpar$, $\llik$ is maximized over $\mean$ at $\bar x$,
-and $\hmean_{\text{ML}} = \bar x$.
+The second derivative is negative for every value of the [variance](@pds:def-variance).
+So the [log-likelihood](#def-loglik) has its maximum over the mean at the [sample mean](#def-sample-mean):
+
+$$
+\emean = \rvarbar
+$$ {#eq-gaussian-mean-mle}

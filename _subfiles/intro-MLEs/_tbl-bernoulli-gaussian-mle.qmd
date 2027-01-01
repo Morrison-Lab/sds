@@ -1,5 +1,5 @@
 @tbl-bernoulli-gaussian-mle sets the same quantities for the two models side by side.
-From the [log-likelihood](#def-loglik) on, each entry links to its [derivation](@mcs:def-proof).
+From the [log-likelihood](#def-loglik) on, each entry links to its [derivation](@mcs:def-derivation).
 In both models, the [score](#def-score) for the [mean](@pds:def-expectation) is $\nobs$ times
 the [deviation](@pds:def-deviation-pop-mean) of the [sample mean](#def-sample-mean) from the mean,
 divided by the [variance](@pds:def-variance) of one [observation](#def-observation).
@@ -14,7 +14,7 @@ The last two entries for the [Bernoulli](@pds:def-bernoulli) model are left for 
 | [Log-likelihood](#def-loglik) | [$\sumof{\vy} \logitf{\prob} + \nobs \logf{1 - \prob}$](#thm-bernoulli-loglik-one-group) | [$-\frac{\nobs}{2} \logf{2\circconst\varpar} - \frac{1}{2\varpar} \sumin \sqf{\rvar_\iobs - \mean}$](#eq-gaussian-llik) |
 | Score for the mean | [$\frac{\nobs \paren{\outbar - \prob}}{\prob \cdot \paren{1 - \prob}}$](#thm-bernoulli-score-sum) | [$\frac{\nobs \paren{\rvarbar - \mean}}{\varpar}$](#eq-gaussian-score-mean) |
 | Score for the variance | not a separate parameter | [$-\frac{\nobs}{2\varpar} + \frac{1}{2\sqf{\varpar}} \sumin \sqf{\rvar_\iobs - \mean}$](#eq-gaussian-score-variance) |
-| Maximum likelihood estimate of the mean | [$\outbar$](#thm-bernoulli-mle) | [$\rvarbar$](#eq-gaussian-mle-mean) |
+| Maximum likelihood estimate of the mean | [$\outbar$](#thm-bernoulli-mle) | [$\rvarbar$](#eq-gaussian-mean-mle) |
 | Maximum likelihood estimate of the variance | not a separate parameter | [$\avgin \sqf{\rvar_\iobs - \rvarbar}$](#sec-gaussian-mle-sigma) |
 | [Second derivative](@mds:def-second-derivative) of the log-likelihood in the mean | [$-\nobs \paren{\frac{\outbar}{\sqf{\prob}} + \frac{1 - \outbar}{\sqf{1 - \prob}}}$](#thm-bernoulli-hessian-sum) | [$-\frac{\nobs}{\varpar}$](#eq-gaussian-llik-d2-mean) |
 | [Observed information](#def-oinf) about the mean, at the [estimate](#def-estimate) | (exercise) | [$\frac{\nobs}{\evarpar}$](#eq-gaussian-oinf) |
