@@ -6,19 +6,19 @@ Let $\vparam$ be a parameter [vector](@lads:def-column-vector).
 Suppose the set of possible [data](#def-data-set) values does not depend on $\vparam$,
 and the order of differentiation with respect to $\vparam$
 and integration over the data can be exchanged.
-Then the [expectation of](@pds:def-expectation) the [score](#def-score) is the [zero vector](@lads:def-zero-vector):
+Then the [expectation of](@pds:def-expectation) the [score](#def-score) $\score(\vX \given \vparam)$ is the [zero vector](@lads:def-zero-vector):
 
 $$\E{\score(\vX \given \vparam)} = \vzero$$ {#eq-score-mean-zero}
 
+<!-- check-example-placement: allow: the two examples after the next theorem show a score with expectation zero and one without -->
+
 :::
 
-<!-- check-example-placement: allow: the two examples after the next theorem also show a score with expectation zero and one without -->
-
 ::: proof
-Component $j$ of the score is the [derivative](@mds:def-derivative) of the [log-likelihood](#def-loglik)
+Entry $j$ of the score is the [derivative](@mds:def-derivative) of the [log-likelihood](#def-loglik)
 with respect to the [scalar](@lads:def-scalar) $\param_j$,
-with the other components of $\vparam$ held fixed.
-So by @thm-score-mean-zero, applied to $\param_j$, each component has [expectation](@pds:def-expectation) zero.
+with the other entries of $\vparam$ held fixed.
+So by @thm-score-mean-zero, applied to $\param_j$, each entry has [expectation](@pds:def-expectation) zero.
 That [theorem](@mcs:def-theorem) is stated for a [continuous](@pds:def-continuous-rv) $\vX$.
 A [discrete](@pds:def-discrete-rv) $\vX$ replaces the [integrals](@mds:def-integral) in its proof with [sums](@mds:def-summation).
 :::

@@ -9,9 +9,9 @@ $$
 \avgin z_\iobs = 0
 $$ {#eq-standardized-mean}
 
-:::
-
 <!-- check-example-placement: allow: the example after the next theorem shows both results -->
+
+:::
 
 ::: proof
 
