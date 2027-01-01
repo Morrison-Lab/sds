@@ -17,6 +17,3 @@ jobs:
       file-pattern: '[.]([Rr]|[Rr]md|[Qq]md)$'
       # lms-v0.5.0
       lms-ref: c28f96f46f4ee368ca20dd4c219ec3f24e76303e
-      # rjags 5-5 (CRAN, 2026-11-21) needs JAGS 5, but Ubuntu's jags package
-      # is 4.3.2, so pin the last 4.x release until it is not.
-      extra-packages: rjags@4-18
