@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 20:08:27 (PST)
+Last modified: 2026-12-31 21:11:12 (PST)
 
 # 1 Maximum likelihood for a Bernoulli model without covariates
 
@@ -878,7 +878,8 @@ $$\begin{aligned}
 &= -\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\right\}\mathclose{}} - \frac{n}{2}{\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}
 - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2
 && \text{(distribute $-\tfrac{n}{2}$)}
-\end{aligned}$$
+\end{aligned}
+\tag{2}$$
 
 ## 2.1 The score function
 
@@ -942,7 +943,8 @@ $$\begin{aligned}
 && \text{(distribute the sum over the terms)}\\
 &= \frac{1}{\sigma^2}\mathopen{}\left(\sum_{i=1}^nx_i- n\mu\right)\mathclose{}
 && \text{(sum of $n$ copies of $\mu$)}
-\end{aligned}$$
+\end{aligned}
+\tag{3}$$
 
 For the second entry, write the [population variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) $\sigma^2$ as a single variable $v$, so that the [log-likelihood](intro-MLEs.llms.md#def-loglik) $\ell$ contains $-\frac{n}{2}\log v$ and $-\frac{1}{2}v^{-1} S$, where the sum of squared [deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) $S = {\sum_{i=1}^n\mathopen{}\left({\mathopen{}\left(\mathbb{D}_{\mu}\mathopen{}\left(x_i\right)\mathclose{}\right)\mathclose{}}^{2}\right)\mathclose{}}$ from the mean parameter $\mu$ does not depend on $\sigma^2$:
 
@@ -978,7 +980,8 @@ $$\begin{aligned}
 &= -\frac{n}{2}{\mathopen{}\left(\sigma^2\right)\mathclose{}}^{-1}
 + \frac{1}{2}{\mathopen{}\left(\sigma^2\right)\mathclose{}}^{-2}S
 && \text{(reorder the factors)}
-\end{aligned}$$
+\end{aligned}
+\tag{4}$$
 
 ## 2.2 MLE of $\mu$
 
@@ -997,7 +1000,7 @@ n\mu&= \sum_{i=1}^nx_i
 && \text{(definition of $\bar x$)}
 \end{aligned}$$
 
-This solution does not depend on $\sigma^2$. The second derivative is
+This solution does not depend on $\sigma^2$. [Differentiate](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) the [score](intro-MLEs.llms.md#def-score) for the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) once more:
 
 $$\begin{aligned}
 \frac{\partial^2 \ell}{\partial \mu^2}
@@ -1019,9 +1022,13 @@ $$\begin{aligned}
 && \text{(multiply)}\\
 &< 0,
 && \text{($n > 0$ and $\sigma^2> 0$)}
-\end{aligned}$$
+\end{aligned}
+\tag{5}$$
 
-so for every fixed $\sigma^2$, $\ell$ is maximized over $\mu$ at $\bar x$, and $\hat{\mu}_{\text{ML}} = \bar x$.
+The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) is negative for every value of the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). So the [log-likelihood](intro-MLEs.llms.md#def-loglik) has its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) over the mean at the [sample mean](exploratory-descriptive.llms.md#def-sample-mean):
+
+$$\hat{\mu}= {\bar{x}}
+\tag{6}$$
 
 ## 2.3 The profile log-likelihood
 
@@ -1104,7 +1111,7 @@ $$\begin{aligned}
 &= \frac{n}{2}\mathopen{}\left(\sigma^2\right)\mathclose{}^{-2} - \mathopen{}\left(\sigma^2\right)\mathclose{}^{-3}\sum_{i=1}^n(x_i- \mu)^2
 && \text{(reorder the factors)}
 \end{aligned}
-\tag{2}$$
+\tag{7}$$
 
 Next, differentiate the score for $\sigma^2$ in $\mu$:
 
@@ -1131,7 +1138,7 @@ $$\begin{aligned}
 &= -\mathopen{}\left(\sigma^2\right)\mathclose{}^{-2}\sum_{i=1}^n(x_i- \mu)
 && \text{(multiply the constants)}
 \end{aligned}
-\tag{3}$$
+\tag{8}$$
 
 At the MLE, $\sum_{i=1}^n(x_i- \bar x) = 0$ and $\sum_{i=1}^n(x_i- \bar x)^2 = n\hat{\sigma}^2$ (writing $\hat{\sigma}^2$ for $\hat{\sigma}^2_{\text{ML}}$), so:
 
@@ -1164,7 +1171,8 @@ $$I(\hat{\mu}, \hat{\sigma}^2) =
 \begin{bmatrix}
 \frac{n}{\hat{\sigma}^2} & 0 \\
 0 & \frac{n}{2\mathopen{}\left(\hat{\sigma}^2\right)\mathclose{}^2}
-\end{bmatrix}$$
+\end{bmatrix}
+\tag{9}$$
 
 Its diagonal entries are positive and its off-diagonal entries are zero, so it is positive definite, consistent with the MLE being a maximum. The inverse of a diagonal matrix inverts each diagonal entry, so:
 
@@ -1172,13 +1180,36 @@ $${\mathopen{}\left(I(\hat{\mu}, \hat{\sigma}^2)\right)\mathclose{}}^{-1} =
 \begin{bmatrix}
 \frac{\hat{\sigma}^2}{n} & 0 \\
 0 & \frac{2\mathopen{}\left(\hat{\sigma}^2\right)\mathclose{}^2}{n}
-\end{bmatrix}$$
+\end{bmatrix}
+\tag{10}$$
 
 By [the asymptotic distribution of the MLE](intro-MLEs.llms.md#thm-dist-mle), the estimated standard errors are ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}\right)\mathclose{}} = \hat{\sigma}/\sqrt{n}$ and ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\sigma}^2\right)\mathclose{}} = \hat{\sigma}^2\sqrt{2/n}$, and the two estimates are approximately uncorrelated in large samples.
 
 See also [\[5, Example 7.2.12\]](#ref-CaseBerg01).
 
-# 3 Practice exercises
+# 3 The two models side by side
+
+[Table 1](#tbl-bernoulli-gaussian-mle) sets the same quantities for the two models side by side. From the [log-likelihood](intro-MLEs.llms.md#def-loglik) on, each entry links to its [derivation](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-derivation). In both models, the [score](intro-MLEs.llms.md#def-score) for the [mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) is $n$ times the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean) of the [sample mean](exploratory-descriptive.llms.md#def-sample-mean) from the mean, divided by the [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) of one [observation](exploratory-descriptive.llms.md#def-observation). So in both models the [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) of the mean is the sample mean. The last two entries for the [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) model are left for you to work out.
+
+> **NOTE:**
+>
+> | Quantity | [Bernoulli](https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli) model | [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) model |
+> |:---|:---|:---|
+> | Model for one [observation](exploratory-descriptive.llms.md#def-observation) | $Y_i\sim \operatorname{Ber}(\pi)$ | $X_i\sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}$ |
+> | [Mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) | $\pi$ | $\mu$ |
+> | [Variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance) | $\pi\cdot \mathopen{}\left(1 - \pi\right)\mathclose{}$ | $\sigma^2$ |
+> | [Log-likelihood](intro-MLEs.llms.md#def-loglik) | ${s_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}} {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}} + n{\operatorname{log}\mathopen{}\left\{1 - \pi\right\}\mathclose{}}$ | $-\frac{n}{2} {\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2} \sum_{i=1}^n{\mathopen{}\left(x_i- \mu\right)\mathclose{}}^{2}$ |
+> | [Score](intro-MLEs.llms.md#def-score) for the mean | $\frac{n\mathopen{}\left({\bar{y}}- \pi\right)\mathclose{}}{\pi\cdot \mathopen{}\left(1 - \pi\right)\mathclose{}}$ | $\frac{n\mathopen{}\left({\bar{x}}- \mu\right)\mathclose{}}{\sigma^2}$ |
+> | Score for the variance | not a separate parameter | $-\frac{n}{2\sigma^2} + \frac{1}{2{\mathopen{}\left(\sigma^2\right)\mathclose{}}^{2}} \sum_{i=1}^n{\mathopen{}\left(x_i- \mu\right)\mathclose{}}^{2}$ |
+> | [Maximum likelihood estimate](intro-MLEs.llms.md#def-mle) of the mean | ${\bar{y}}$ | ${\bar{x}}$ |
+> | Maximum likelihood estimate of the variance | not a separate parameter | $\frac{1}{n}\sum_{i=1}^n{\mathopen{}\left(x_i- {\bar{x}}\right)\mathclose{}}^{2}$ |
+> | [Second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) of the log-likelihood in the mean | $-n\mathopen{}\left(\frac{{\bar{y}}}{{\mathopen{}\left(\pi\right)\mathclose{}}^{2}} + \frac{1 - {\bar{y}}}{{\mathopen{}\left(1 - \pi\right)\mathclose{}}^{2}}\right)\mathclose{}$ | $-\frac{n}{\sigma^2}$ |
+> | [Observed information](intro-MLEs.llms.md#def-oinf) about the mean, at the [estimate](estimation.llms.md#def-estimate) | (exercise) | $\frac{n}{\hat{\sigma}^2}$ |
+> | [Estimated standard error](linear-regression-inference.llms.md#def-estimated-standard-error) of the estimated mean | (exercise) | $\frac{\hat{\sigma}}{\sqrt{n}}$ |
+>
+> Table 1: [Maximum likelihood](intro-MLEs.llms.md#def-mle) for a [sample](exploratory-descriptive.llms.md#def-sample) of $n$ [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) observations, under a Bernoulli and a Gaussian model.
+
+# 4 Practice exercises
 
 > **NOTE:**
 >
@@ -1370,7 +1401,7 @@ See also [\[5, Example 7.2.12\]](#ref-CaseBerg01).
 >   {\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2\right\}\mathclose{}}
 > \\ &\quad \text{(factor the constant out of the sum)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{11}$$
 
 > **NOTE:**
 >
@@ -1391,7 +1422,7 @@ See also [\[5, Example 7.2.12\]](#ref-CaseBerg01).
 > \\
 > &= {\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-n/2}
 >   {\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2\right\}\mathclose{}}\right\}\mathclose{}}
-> \\ &\quad \text{(}\href{#eq-prac-gauss-iid-lik}{\text{Equation~4}}\text{)}
+> \\ &\quad \text{(}\href{#eq-prac-gauss-iid-lik}{\text{Equation~11}}\text{)}
 > \\
 > &= {\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-n/2}\right\}\mathclose{}}
 >   + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2\right\}\mathclose{}}\right\}\mathclose{}}
@@ -1405,13 +1436,13 @@ See also [\[5, Example 7.2.12\]](#ref-CaseBerg01).
 >    - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2
 > \\ &\quad \text{($\operatorname{log}$ undoes $\operatorname{exp}$)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{12}$$
 
 > **NOTE:**
 >
 > **Exercise 21 (Maximum likelihood estimate of a Gaussian mean)** [Exercise 19](#exr-prac-gauss-iid-lik) describes the [sample](exploratory-descriptive.llms.md#def-sample).
 >
-> Derive the [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) $\hat{\mu}_{ML}$ of $\mu$ from the [log-likelihood](intro-MLEs.llms.md#def-loglik) in [Equation 5](#eq-prac-gauss-iid-loglik).
+> Derive the [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) $\hat{\mu}_{ML}$ of $\mu$ from the [log-likelihood](intro-MLEs.llms.md#def-loglik) in [Equation 12](#eq-prac-gauss-iid-loglik).
 
 > **NOTE:**
 >
@@ -1423,7 +1454,7 @@ See also [\[5, Example 7.2.12\]](#ref-CaseBerg01).
 > \frac{\partial}{\partial \mu}\ell
 > &= \frac{\partial}{\partial \mu}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >    - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-> \\ &\quad \text{(}\href{#eq-prac-gauss-iid-loglik}{\text{Equation~5}}\text{)}
+> \\ &\quad \text{(}\href{#eq-prac-gauss-iid-loglik}{\text{Equation~12}}\text{)}
 > \\
 > &= \frac{\partial}{\partial \mu}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right]\mathclose{}
 >    + \frac{\partial}{\partial \mu}\mathopen{}\left[-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
@@ -1444,7 +1475,7 @@ See also [\[5, Example 7.2.12\]](#ref-CaseBerg01).
 > &= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(x_i- \mu)\frac{\partial}{\partial \mu}(x_i- \mu)
 > \\ &\quad \text{(chain rule, outer function $u^2$)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{13}$$
 >
 > The inner derivative is:
 >
@@ -1462,7 +1493,7 @@ See also [\[5, Example 7.2.12\]](#ref-CaseBerg01).
 > &= -1
 > && \text{(subtract)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{14}$$
 >
 > Substituting the inner derivative back in:
 >
@@ -1486,7 +1517,7 @@ See also [\[5, Example 7.2.12\]](#ref-CaseBerg01).
 > &= \frac{1}{\sigma^2}\mathopen{}\left(\sum_{i=1}^nx_i- n\mu\right)\mathclose{}
 > && \text{(sum of $n$ copies of $\mu$)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{15}$$
 >
 > Setting this derivative to zero:
 >
@@ -1510,15 +1541,15 @@ See also [\[5, Example 7.2.12\]](#ref-CaseBerg01).
 > &= {\bar{x}}
 > && \text{(definition of the sample mean)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{16}$$
 >
-> The derivative in [Equation 8](#eq-prac-gauss-mean-score) is positive when $\mu< {\bar{x}}$ and negative when $\mu> {\bar{x}}$, so the log-likelihood has its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) at $\hat{\mu}_{ML} = {\bar{x}}$. This maximum is at the same place for every value of $\sigma^2$.
+> The derivative in [Equation 15](#eq-prac-gauss-mean-score) is positive when $\mu< {\bar{x}}$ and negative when $\mu> {\bar{x}}$, so the log-likelihood has its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) at $\hat{\mu}_{ML} = {\bar{x}}$. This maximum is at the same place for every value of $\sigma^2$.
 
 > **NOTE:**
 >
 > **Exercise 22 (Maximum likelihood estimate of a Gaussian variance)** [Exercise 19](#exr-prac-gauss-iid-lik) describes the [sample](exploratory-descriptive.llms.md#def-sample).
 >
-> Derive the [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) $\hat{\sigma}^2_{ML}$ of $\sigma^2$ from the [log-likelihood](intro-MLEs.llms.md#def-loglik) in [Equation 5](#eq-prac-gauss-iid-loglik) and the [estimate](estimation.llms.md#def-estimate) $\hat{\mu}_{ML} = {\bar{x}}$ from [Equation 9](#eq-prac-gauss-mean-mle).
+> Derive the [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) $\hat{\sigma}^2_{ML}$ of $\sigma^2$ from the [log-likelihood](intro-MLEs.llms.md#def-loglik) in [Equation 12](#eq-prac-gauss-iid-loglik) and the [estimate](estimation.llms.md#def-estimate) $\hat{\mu}_{ML} = {\bar{x}}$ from [Equation 16](#eq-prac-gauss-mean-mle).
 
 > **NOTE:**
 >
@@ -1530,7 +1561,7 @@ See also [\[5, Example 7.2.12\]](#ref-CaseBerg01).
 > \frac{\partial}{\partial \sigma^2}\ell
 > &= \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
 >    - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-> \\ &\quad \text{(}\href{#eq-prac-gauss-iid-loglik}{\text{Equation~5}}\text{)}
+> \\ &\quad \text{(}\href{#eq-prac-gauss-iid-loglik}{\text{Equation~12}}\text{)}
 > \\
 > &= \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}\mathopen{}\left({\operatorname{log}\mathopen{}\left\{2\pi\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}\right)\mathclose{}
 >    - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
@@ -1582,7 +1613,7 @@ See also [\[5, Example 7.2.12\]](#ref-CaseBerg01).
 >    + \frac{1}{2}(\sigma^2)^{-2}\sum_{i=1}^n(x_i- \mu)^2
 > \\ &\quad \text{(reorder the factors)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{17}$$
 >
 > Setting this derivative to zero and solving for $\sigma^2$:
 >
@@ -1611,14 +1642,14 @@ See also [\[5, Example 7.2.12\]](#ref-CaseBerg01).
 > &= \frac{1}{n}\sum_{i=1}^n(x_i- \mu)^2
 > && \text{(divide by $n$)}
 > \end{aligned}
-> \tag{11}$$
+> \tag{18}$$
 >
-> This solution holds for each fixed value of $\mu$. The log-likelihood is largest at $\mu= \hat{\mu}_{ML}$ for every value of $\sigma^2$, since the [estimate](estimation.llms.md#def-estimate) in [Equation 9](#eq-prac-gauss-mean-mle) does not depend on it. Substituting $\hat{\mu}_{ML} = {\bar{x}}$:
+> This solution holds for each fixed value of $\mu$. The log-likelihood is largest at $\mu= \hat{\mu}_{ML}$ for every value of $\sigma^2$, since the [estimate](estimation.llms.md#def-estimate) in [Equation 16](#eq-prac-gauss-mean-mle) does not depend on it. Substituting $\hat{\mu}_{ML} = {\bar{x}}$:
 >
 > $$\hat{\sigma}^2_{ML} = \frac{1}{n}\sum_{i=1}^n(x_i- {\bar{x}})^2
-> \tag{12}$$
+> \tag{19}$$
 >
-> When the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) are not all equal, the derivative in [Equation 10](#eq-prac-gauss-variance-score) is positive for every $\sigma^2$ below the solution and negative for every $\sigma^2$ above the solution, so the solution is a [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
+> When the [observed values](https://morrison-lab.github.io/pds/random-variables.html#def-realization) are not all equal, the derivative in [Equation 17](#eq-prac-gauss-variance-score) is positive for every $\sigma^2$ below the solution and negative for every $\sigma^2$ above the solution, so the solution is a [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum).
 >
 > This [maximum likelihood](intro-MLEs.llms.md#def-mle) [estimator](estimation.llms.md#def-estimator) of $\sigma^2$ is [biased](estimation.llms.md#def-bias), as [Example: A biased estimator of the variance](estimation.llms.md#exm-biased-variance-mle) shows. The [unbiased](estimation.llms.md#def-unbiased) [sample variance](exploratory-descriptive.llms.md#def-sample-variance) divides by $n-1$.
 

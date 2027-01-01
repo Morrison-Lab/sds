@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 20:08:27 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 21:11:12 (PST)</p>
 </section><section id="sec-bernoulli-mle" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Maximum likelihood for a Bernoulli model without covariates</h2>
 </section><section class="slide level2"><style>
@@ -1117,7 +1117,7 @@ Figure&nbsp;1: <a href="intro-MLEs.html#def-loglik">Log-likelihood</a> of the <c
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="mle-models_files/figure-html/birthwt-loglik-curve-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Log-likelihood of the birthwt data against the probability of a low birth weight.  The dashed line marks the sample mean."><img data-src="mle-models_files/figure-html/birthwt-loglik-curve-1.png" alt="A curve of the log-likelihood against the probability of low weight. It climbs to a single peak and falls on the other side. A dashed vertical line at the sample proportion goes through the peak." width="672"></a></p>
+<figure><p><a href="mle-models_files/figure-revealjs/birthwt-loglik-curve-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Log-likelihood of the birthwt data against the probability of a low birth weight.  The dashed line marks the sample mean."><img data-src="mle-models_files/figure-revealjs/birthwt-loglik-curve-1.png" alt="A curve of the log-likelihood against the probability of low weight. It climbs to a single peak and falls on the other side. A dashed vertical line at the sample proportion goes through the peak." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1138,7 +1138,7 @@ Figure&nbsp;1: <a href="intro-MLEs.html#def-loglik">Log-likelihood</a> of the <c
 {\operatorname{exp}\mathopen{}\left\{-\frac{(x_i- \mu)^2}{2\sigma^2}\right\}\mathclose{}}
 \]</span></span></p>
 <p>and by <a href="./intro-MLEs.html#thm-loglik-iid">the log-likelihood of independent data</a>, the log-likelihood is:</p>
-<p><span id="eqn-d2755c98" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-gaussian-llik"><span class="math display">\[
 \begin{aligned}
 \ell(\mu, \sigma^2)
 &amp;= \sum_{i=1}^n{\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-1/2}
@@ -1168,7 +1168,7 @@ Figure&nbsp;1: <a href="intro-MLEs.html#def-loglik">Log-likelihood</a> of the <c
 - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2
 &amp;&amp; \text{(distribute $-\tfrac{n}{2}$)}
 \end{aligned}
-\]</span></span></p>
+\tag{2}\]</span></span></p>
 </section><section class="slide level2"><h3 data-number="2.1" id="the-score-function">
 <span class="header-section-number">2.1</span> The score function</h3>
 <p>The score function is the vector of the two partial derivatives:</p>
@@ -1216,7 +1216,7 @@ Figure&nbsp;1: <a href="intro-MLEs.html#def-loglik">Log-likelihood</a> of the <c
 \end{aligned}
 \]</span></span></p>
 <p>Substituting the inner derivative back in:</p>
-<p><span id="eqn-d184269c" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-gaussian-score-mean"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial \mu}\ell
 &amp;= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(x_i- \mu) \cdot (-1)
@@ -1232,9 +1232,9 @@ Figure&nbsp;1: <a href="intro-MLEs.html#def-loglik">Log-likelihood</a> of the <c
 &amp;= \frac{1}{\sigma^2}\mathopen{}\left(\sum_{i=1}^nx_i- n\mu\right)\mathclose{}
 &amp;&amp; \text{(sum of $n$ copies of $\mu$)}
 \end{aligned}
-\]</span></span></p>
+\tag{3}\]</span></span></p>
 <p>For the second entry, write the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance">population variance</a> <span class="math inline">\(\sigma^2\)</span> as a single variable <span class="math inline">\(v\)</span>, so that the <a href="./intro-MLEs.html#def-loglik">log-likelihood</a> <span class="math inline">\(\ell\)</span> contains <span class="math inline">\(-\frac{n}{2}\log v\)</span> and <span class="math inline">\(-\frac{1}{2}v^{-1} S\)</span>, where the sum of squared <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean">deviations</a> <span class="math inline">\(S = {\sum_{i=1}^n\mathopen{}\left({\mathopen{}\left(\mathbb{D}_{\mu}\mathopen{}\left(x_i\right)\mathclose{}\right)\mathclose{}}^{2}\right)\mathclose{}}\)</span> from the mean parameter <span class="math inline">\(\mu\)</span> does not depend on <span class="math inline">\(\sigma^2\)</span>:</p>
-<p><span id="eqn-4c90dffa" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-gaussian-score-variance"><span class="math display">\[
 \begin{aligned}
 \frac{\partial}{\partial \sigma^2}\ell
 &amp;= \frac{\partial}{\partial \sigma^2}\mathopen{}\left(-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\right\}\mathclose{}} - \frac{n}{2}{\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}
@@ -1268,7 +1268,7 @@ Figure&nbsp;1: <a href="intro-MLEs.html#def-loglik">Log-likelihood</a> of the <c
 + \frac{1}{2}{\mathopen{}\left(\sigma^2\right)\mathclose{}}^{-2}S
 &amp;&amp; \text{(reorder the factors)}
 \end{aligned}
-\]</span></span></p>
+\tag{4}\]</span></span></p>
 </section><section class="slide level2"><h3 data-number="2.2" id="mle-of-mu">
 <span class="header-section-number">2.2</span> MLE of <span class="math inline">\(\mu\)</span>
 </h3>
@@ -1287,8 +1287,8 @@ n\mu&amp;= \sum_{i=1}^nx_i
 &amp;&amp; \text{(definition of $\bar x$)}
 \end{aligned}
 \]</span></span></p>
-<p>This solution does not depend on <span class="math inline">\(\sigma^2\)</span>. The second derivative is</p>
-<p><span id="eqn-d46dc9f1" class="equation-anchor-auto"><span class="math display">\[
+<p>This solution does not depend on <span class="math inline">\(\sigma^2\)</span>. <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">Differentiate</a> the <a href="intro-MLEs.html#def-score">score</a> for the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> once more:</p>
+<p><span id="eq-gaussian-llik-d2-mean"><span class="math display">\[
 \begin{aligned}
 \frac{\partial^2 \ell}{\partial \mu^2}
 &amp;= \frac{\partial}{\partial \mu}\mathopen{}\left(\frac{1}{\sigma^2}\mathopen{}\left(\sum_{i=1}^nx_i- n\mu\right)\mathclose{}\right)\mathclose{}
@@ -1310,8 +1310,11 @@ n\mu&amp;= \sum_{i=1}^nx_i
 &amp;&lt; 0,
 &amp;&amp; \text{($n &gt; 0$ and $\sigma^2&gt; 0$)}
 \end{aligned}
-\]</span></span></p>
-<p>so for every fixed <span class="math inline">\(\sigma^2\)</span>, <span class="math inline">\(\ell\)</span> is maximized over <span class="math inline">\(\mu\)</span> at <span class="math inline">\(\bar x\)</span>, and <span class="math inline">\(\hat{\mu}_{\text{ML}} = \bar x\)</span>.</p>
+\tag{5}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivative</a> is negative for every value of the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a>. So the <a href="intro-MLEs.html#def-loglik">log-likelihood</a> has its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a> over the mean at the <a href="exploratory-descriptive.html#def-sample-mean">sample mean</a>:</p>
+<p><span id="eq-gaussian-mean-mle"><span class="math display">\[
+\hat{\mu}= {\bar{x}}
+\tag{6}\]</span></span></p>
 </section><section class="slide level2"><h3 data-number="2.3" id="the-profile-log-likelihood">
 <span class="header-section-number">2.3</span> The profile log-likelihood</h3>
 <div id="def-profile-loglik" class="theorem definition">
@@ -1387,7 +1390,7 @@ n\sigma^2&amp;= \sum_{i=1}^n(x_i- \mu)^2
 &amp;= \frac{n}{2}\mathopen{}\left(\sigma^2\right)\mathclose{}^{-2} - \mathopen{}\left(\sigma^2\right)\mathclose{}^{-3}\sum_{i=1}^n(x_i- \mu)^2
 &amp;&amp; \text{(reorder the factors)}
 \end{aligned}
-\tag{2}\]</span></span></p>
+\tag{7}\]</span></span></p>
 <p>Next, differentiate the score for <span class="math inline">\(\sigma^2\)</span> in <span class="math inline">\(\mu\)</span>:</p>
 <p><span id="eq-gaussian-llik-d2-mixed"><span class="math display">\[
 \begin{aligned}
@@ -1413,7 +1416,7 @@ n\sigma^2&amp;= \sum_{i=1}^n(x_i- \mu)^2
 &amp;= -\mathopen{}\left(\sigma^2\right)\mathclose{}^{-2}\sum_{i=1}^n(x_i- \mu)
 &amp;&amp; \text{(multiply the constants)}
 \end{aligned}
-\tag{3}\]</span></span></p>
+\tag{8}\]</span></span></p>
 <p>At the MLE, <span class="math inline">\(\sum_{i=1}^n(x_i- \bar x) = 0\)</span> and <span class="math inline">\(\sum_{i=1}^n(x_i- \bar x)^2 = n\hat{\sigma}^2\)</span> (writing <span class="math inline">\(\hat{\sigma}^2\)</span> for <span class="math inline">\(\hat{\sigma}^2_{\text{ML}}\)</span>), so:</p>
 <p><span id="eqn-9fa1d143" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
@@ -1440,21 +1443,21 @@ n\sigma^2&amp;= \sum_{i=1}^n(x_i- \mu)^2
 </section><section class="slide level2"><h3 data-number="2.6" id="sec-covariance-matrix">
 <span class="header-section-number">2.6</span> Information matrix and standard errors</h3>
 <p>Collecting the second derivatives at the MLE, the <a href="./intro-MLEs.html#def-oinf">observed information</a> is</p>
-<p><span id="eqn-67827547" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-gaussian-oinf"><span class="math display">\[
 I(\hat{\mu}, \hat{\sigma}^2) =
 \begin{bmatrix}
 \frac{n}{\hat{\sigma}^2} &amp; 0 \\
 0 &amp; \frac{n}{2\mathopen{}\left(\hat{\sigma}^2\right)\mathclose{}^2}
 \end{bmatrix}
-\]</span></span></p>
+\tag{9}\]</span></span></p>
 <p>Its diagonal entries are positive and its off-diagonal entries are zero, so it is positive definite, consistent with the MLE being a maximum. The inverse of a diagonal matrix inverts each diagonal entry, so:</p>
-<p><span id="eqn-a7c289e5" class="equation-anchor-auto"><span class="math display">\[
+<p><span id="eq-gaussian-oinf-inverse"><span class="math display">\[
 {\mathopen{}\left(I(\hat{\mu}, \hat{\sigma}^2)\right)\mathclose{}}^{-1} =
 \begin{bmatrix}
 \frac{\hat{\sigma}^2}{n} &amp; 0 \\
 0 &amp; \frac{2\mathopen{}\left(\hat{\sigma}^2\right)\mathclose{}^2}{n}
 \end{bmatrix}
-\]</span></span></p>
+\tag{10}\]</span></span></p>
 <p>By <a href="./intro-MLEs.html#thm-dist-mle">the asymptotic distribution of the MLE</a>, the estimated standard errors are <span class="math inline">\({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\mu}\right)\mathclose{}} = \hat{\sigma}/\sqrt{n}\)</span> and <span class="math inline">\({\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\sigma}^2\right)\mathclose{}} = \hat{\sigma}^2\sqrt{2/n}\)</span>, and the two estimates are approximately uncorrelated in large samples.</p>
 <aside class="notes"><p>See also <span class="citation" data-cites="CaseBerg01"><a href="#/references" role="doc-biblioref" onclick="">[5, Example 7.2.12]</a></span>.</p>
 <style type="text/css">
@@ -1467,8 +1470,100 @@ I(\hat{\mu}, \hat{\sigma}^2) =
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside></section><section id="sec-mle-practice" class="slide level2" data-number="3"><h2>
-<span class="header-section-number">3</span> Practice exercises</h2>
+      }</style></aside></section><section id="sec-mle-models-compared" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> The two models side by side</h2>
+</section><section class="slide level2"><p><a href="#/tbl-bernoulli-gaussian-mle" class="quarto-xref">Table&nbsp;1</a> sets the same quantities for the two models side by side. From the <a href="intro-MLEs.html#def-loglik">log-likelihood</a> on, each entry links to its <a href="https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-derivation" class="cross-site-xref">derivation</a>. In both models, the <a href="intro-MLEs.html#def-score">score</a> for the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">mean</a> is <span class="math inline">\(n\)</span> times the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean" class="cross-site-xref">deviation</a> of the <a href="exploratory-descriptive.html#def-sample-mean">sample mean</a> from the mean, divided by the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">variance</a> of one <a href="exploratory-descriptive.html#def-observation">observation</a>. So in both models the <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> of the mean is the sample mean. The last two entries for the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> model are left for you to work out.</p>
+<div style="font-size: 0.85em">
+<div id="tbl-bernoulli-gaussian-mle" class="quarto-float quarto-figure quarto-figure-center" data-tbl-colwidths="[24,32,44]">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bernoulli-gaussian-mle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: <a href="intro-MLEs.html#def-mle">Maximum likelihood</a> for a <a href="exploratory-descriptive.html#def-sample">sample</a> of <span class="math inline">\(n\)</span> <a href="https://morrison-lab.github.io/pds/independence.html#def-indpt" class="cross-site-xref">independent</a> observations, under a Bernoulli and a Gaussian model.
+</figcaption><div aria-describedby="tbl-bernoulli-gaussian-mle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 32%">
+<col style="width: 44%">
+</colgroup>
+<thead><tr class="header">
+<th style="text-align: left;">Quantity</th>
+<th style="text-align: left;">
+<a href="https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli" class="cross-site-xref">Bernoulli</a> model</th>
+<th style="text-align: left;">
+<a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal" class="cross-site-xref">Gaussian</a> model</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Model for one <a href="exploratory-descriptive.html#def-observation">observation</a>
+</td>
+<td style="text-align: left;"><span class="math inline">\(Y_i\sim \operatorname{Ber}(\pi)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(X_i\sim {\operatorname{N}\mathopen{}\left(\mu, \sigma^2\right)\mathclose{}}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">Mean</a></td>
+<td style="text-align: left;"><span class="math inline">\(\pi\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mu\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-variance" class="cross-site-xref">Variance</a></td>
+<td style="text-align: left;"><span class="math inline">\(\pi\cdot \mathopen{}\left(1 - \pi\right)\mathclose{}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sigma^2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="intro-MLEs.html#def-loglik">Log-likelihood</a></td>
+<td style="text-align: left;"><a href="#/thm-bernoulli-loglik-one-group"><span class="math inline">\({s_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}} {\operatorname{logit}\mathopen{}\left\{\pi\right\}\mathclose{}} + n{\operatorname{log}\mathopen{}\left\{1 - \pi\right\}\mathclose{}}\)</span></a></td>
+<td style="text-align: left;"><a href="#/eq-gaussian-llik"><span class="math inline">\(-\frac{n}{2} {\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}} - \frac{1}{2\sigma^2} \sum_{i=1}^n{\mathopen{}\left(x_i- \mu\right)\mathclose{}}^{2}\)</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">
+<a href="intro-MLEs.html#def-score">Score</a> for the mean</td>
+<td style="text-align: left;"><a href="#/thm-bernoulli-score-sum"><span class="math inline">\(\frac{n\mathopen{}\left({\bar{y}}- \pi\right)\mathclose{}}{\pi\cdot \mathopen{}\left(1 - \pi\right)\mathclose{}}\)</span></a></td>
+<td style="text-align: left;"><a href="#/eq-gaussian-score-mean"><span class="math inline">\(\frac{n\mathopen{}\left({\bar{x}}- \mu\right)\mathclose{}}{\sigma^2}\)</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Score for the variance</td>
+<td style="text-align: left;">not a separate parameter</td>
+<td style="text-align: left;"><a href="#/eq-gaussian-score-variance"><span class="math inline">\(-\frac{n}{2\sigma^2} + \frac{1}{2{\mathopen{}\left(\sigma^2\right)\mathclose{}}^{2}} \sum_{i=1}^n{\mathopen{}\left(x_i- \mu\right)\mathclose{}}^{2}\)</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">
+<a href="intro-MLEs.html#def-mle">Maximum likelihood estimate</a> of the mean</td>
+<td style="text-align: left;"><a href="#/thm-bernoulli-mle"><span class="math inline">\({\bar{y}}\)</span></a></td>
+<td style="text-align: left;"><a href="#/eq-gaussian-mean-mle"><span class="math inline">\({\bar{x}}\)</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Maximum likelihood estimate of the variance</td>
+<td style="text-align: left;">not a separate parameter</td>
+<td style="text-align: left;"><a href="#/sec-gaussian-mle-sigma"><span class="math inline">\(\frac{1}{n}\sum_{i=1}^n{\mathopen{}\left(x_i- {\bar{x}}\right)\mathclose{}}^{2}\)</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">
+<a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">Second derivative</a> of the log-likelihood in the mean</td>
+<td style="text-align: left;"><a href="#/thm-bernoulli-hessian-sum"><span class="math inline">\(-n\mathopen{}\left(\frac{{\bar{y}}}{{\mathopen{}\left(\pi\right)\mathclose{}}^{2}} + \frac{1 - {\bar{y}}}{{\mathopen{}\left(1 - \pi\right)\mathclose{}}^{2}}\right)\mathclose{}\)</span></a></td>
+<td style="text-align: left;"><a href="#/eq-gaussian-llik-d2-mean"><span class="math inline">\(-\frac{n}{\sigma^2}\)</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">
+<a href="intro-MLEs.html#def-oinf">Observed information</a> about the mean, at the <a href="estimation.html#def-estimate">estimate</a>
+</td>
+<td style="text-align: left;">(exercise)</td>
+<td style="text-align: left;"><a href="#/eq-gaussian-oinf"><span class="math inline">\(\frac{n}{\hat{\sigma}^2}\)</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">
+<a href="linear-regression-inference.html#def-estimated-standard-error">Estimated standard error</a> of the estimated mean</td>
+<td style="text-align: left;">(exercise)</td>
+<td style="text-align: left;">
+<a href="#/eq-gaussian-oinf-inverse"><span class="math inline">\(\frac{\hat{\sigma}}{\sqrt{n}}\)</span></a> <!-- check-forward-crossrefs: allow: the page on inference for linear regression, later in the order, defines the estimated standard error -->
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</div>
+</section><section id="sec-mle-practice" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> Practice exercises</h2>
 </section><section class="slide level2"><div id="exr-prac-binom-lik" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 18 (Binomial likelihood (adapted from <span class="citation" data-cites="dobson4e">Dobson and Barnett <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>, Chapter 3))</strong></span> Let <span class="math inline">\(Y \sim \text{Binomial}(n, \pi)\)</span>, so that</p>
 <p><span id="eqn-16de8169" class="equation-anchor-auto"><span class="math display">\[
@@ -1648,7 +1743,7 @@ y &amp;= n\pi
   {\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2\right\}\mathclose{}}
 \\ &amp;\quad \text{(factor the constant out of the sum)}
 \end{aligned}
-\tag{4}\]</span></span></p>
+\tag{11}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-gauss-iid-loglik" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 20 (Gaussian log-likelihood)</strong></span> <a href="#/exr-prac-gauss-iid-lik" class="quarto-xref">Exercise&nbsp;19</a> describes the <a href="exploratory-descriptive.html#def-sample">sample</a>.</p>
@@ -1666,7 +1761,7 @@ y &amp;= n\pi
 \\
 &amp;= {\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-n/2}
   {\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2\right\}\mathclose{}}\right\}\mathclose{}}
-\\ &amp;\quad \text{(}\href{#eq-prac-gauss-iid-lik}{\text{Equation~4}}\text{)}
+\\ &amp;\quad \text{(}\href{#eq-prac-gauss-iid-lik}{\text{Equation~11}}\text{)}
 \\
 &amp;= {\operatorname{log}\mathopen{}\left\{(2\pi\sigma^2)^{-n/2}\right\}\mathclose{}}
   + {\operatorname{log}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2\right\}\mathclose{}}\right\}\mathclose{}}
@@ -1680,11 +1775,11 @@ y &amp;= n\pi
    - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2
 \\ &amp;\quad \text{($\operatorname{log}$ undoes $\operatorname{exp}$)}
 \end{aligned}
-\tag{5}\]</span></span></p>
+\tag{12}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-gauss-iid-mean" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 21 (Maximum likelihood estimate of a Gaussian mean)</strong></span> <a href="#/exr-prac-gauss-iid-lik" class="quarto-xref">Exercise&nbsp;19</a> describes the <a href="exploratory-descriptive.html#def-sample">sample</a>.</p>
-<p>Derive the <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> <span class="math inline">\(\hat{\mu}_{ML}\)</span> of <span class="math inline">\(\mu\)</span> from the <a href="intro-MLEs.html#def-loglik">log-likelihood</a> in <a href="#/eq-prac-gauss-iid-loglik" class="quarto-xref">Equation&nbsp;5</a>.</p>
+<p>Derive the <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> <span class="math inline">\(\hat{\mu}_{ML}\)</span> of <span class="math inline">\(\mu\)</span> from the <a href="intro-MLEs.html#def-loglik">log-likelihood</a> in <a href="#/eq-prac-gauss-iid-loglik" class="quarto-xref">Equation&nbsp;12</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-prac-gauss-iid-mean" class="proof solution">
 <p><span class="proof-title"><em>Solution 21</em>. </span></p>
@@ -1695,7 +1790,7 @@ y &amp;= n\pi
 \frac{\partial}{\partial \mu}\ell
 &amp;= \frac{\partial}{\partial \mu}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
    - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-\\ &amp;\quad \text{(}\href{#eq-prac-gauss-iid-loglik}{\text{Equation~5}}\text{)}
+\\ &amp;\quad \text{(}\href{#eq-prac-gauss-iid-loglik}{\text{Equation~12}}\text{)}
 \\
 &amp;= \frac{\partial}{\partial \mu}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}\right]\mathclose{}
    + \frac{\partial}{\partial \mu}\mathopen{}\left[-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
@@ -1716,7 +1811,7 @@ y &amp;= n\pi
 &amp;= -\frac{1}{2\sigma^2}\sum_{i=1}^n2(x_i- \mu)\frac{\partial}{\partial \mu}(x_i- \mu)
 \\ &amp;\quad \text{(chain rule, outer function $u^2$)}
 \end{aligned}
-\tag{6}\]</span></span></p>
+\tag{13}\]</span></span></p>
 <p>The inner derivative is:</p>
 <p><span id="eq-prac-gauss-mean-inner"><span class="math display">\[
 \begin{aligned}
@@ -1733,7 +1828,7 @@ y &amp;= n\pi
 &amp;= -1
 &amp;&amp; \text{(subtract)}
 \end{aligned}
-\tag{7}\]</span></span></p>
+\tag{14}\]</span></span></p>
 <p>Substituting the inner derivative back in:</p>
 <p><span id="eq-prac-gauss-mean-score"><span class="math display">\[
 \begin{aligned}
@@ -1756,7 +1851,7 @@ y &amp;= n\pi
 &amp;= \frac{1}{\sigma^2}\mathopen{}\left(\sum_{i=1}^nx_i- n\mu\right)\mathclose{}
 &amp;&amp; \text{(sum of $n$ copies of $\mu$)}
 \end{aligned}
-\tag{8}\]</span></span></p>
+\tag{15}\]</span></span></p>
 <p>Setting this derivative to zero:</p>
 <p><span id="eq-prac-gauss-mean-mle"><span class="math display">\[
 \begin{aligned}
@@ -1779,12 +1874,12 @@ n\hat{\mu}_{ML}
 &amp;= {\bar{x}}
 &amp;&amp; \text{(definition of the sample mean)}
 \end{aligned}
-\tag{9}\]</span></span></p>
-<p>The derivative in <a href="#/eq-prac-gauss-mean-score" class="quarto-xref">Equation&nbsp;8</a> is positive when <span class="math inline">\(\mu&lt; {\bar{x}}\)</span> and negative when <span class="math inline">\(\mu&gt; {\bar{x}}\)</span>, so the log-likelihood has its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a> at <span class="math inline">\(\hat{\mu}_{ML} = {\bar{x}}\)</span>. This maximum is at the same place for every value of <span class="math inline">\(\sigma^2\)</span>.</p>
+\tag{16}\]</span></span></p>
+<p>The derivative in <a href="#/eq-prac-gauss-mean-score" class="quarto-xref">Equation&nbsp;15</a> is positive when <span class="math inline">\(\mu&lt; {\bar{x}}\)</span> and negative when <span class="math inline">\(\mu&gt; {\bar{x}}\)</span>, so the log-likelihood has its <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a> at <span class="math inline">\(\hat{\mu}_{ML} = {\bar{x}}\)</span>. This maximum is at the same place for every value of <span class="math inline">\(\sigma^2\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-gauss-iid-variance" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 22 (Maximum likelihood estimate of a Gaussian variance)</strong></span> <a href="#/exr-prac-gauss-iid-lik" class="quarto-xref">Exercise&nbsp;19</a> describes the <a href="exploratory-descriptive.html#def-sample">sample</a>.</p>
-<p>Derive the <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> <span class="math inline">\(\hat{\sigma}^2_{ML}\)</span> of <span class="math inline">\(\sigma^2\)</span> from the <a href="intro-MLEs.html#def-loglik">log-likelihood</a> in <a href="#/eq-prac-gauss-iid-loglik" class="quarto-xref">Equation&nbsp;5</a> and the <a href="estimation.html#def-estimate">estimate</a> <span class="math inline">\(\hat{\mu}_{ML} = {\bar{x}}\)</span> from <a href="#/eq-prac-gauss-mean-mle" class="quarto-xref">Equation&nbsp;9</a>.</p>
+<p>Derive the <a href="intro-MLEs.html#def-mle">maximum likelihood estimate</a> <span class="math inline">\(\hat{\sigma}^2_{ML}\)</span> of <span class="math inline">\(\sigma^2\)</span> from the <a href="intro-MLEs.html#def-loglik">log-likelihood</a> in <a href="#/eq-prac-gauss-iid-loglik" class="quarto-xref">Equation&nbsp;12</a> and the <a href="estimation.html#def-estimate">estimate</a> <span class="math inline">\(\hat{\mu}_{ML} = {\bar{x}}\)</span> from <a href="#/eq-prac-gauss-mean-mle" class="quarto-xref">Equation&nbsp;16</a>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-prac-gauss-iid-variance" class="proof solution">
 <p><span class="proof-title"><em>Solution 22</em>. </span></p>
@@ -1795,7 +1890,7 @@ n\hat{\mu}_{ML}
 \frac{\partial}{\partial \sigma^2}\ell
 &amp;= \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}{\operatorname{log}\mathopen{}\left\{2\pi\sigma^2\right\}\mathclose{}}
    - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
-\\ &amp;\quad \text{(}\href{#eq-prac-gauss-iid-loglik}{\text{Equation~5}}\text{)}
+\\ &amp;\quad \text{(}\href{#eq-prac-gauss-iid-loglik}{\text{Equation~12}}\text{)}
 \\
 &amp;= \frac{\partial}{\partial \sigma^2}\mathopen{}\left[-\frac{n}{2}\mathopen{}\left({\operatorname{log}\mathopen{}\left\{2\pi\right\}\mathclose{}} + {\operatorname{log}\mathopen{}\left\{\sigma^2\right\}\mathclose{}}\right)\mathclose{}
    - \frac{1}{2\sigma^2}\sum_{i=1}^n(x_i- \mu)^2\right]\mathclose{}
@@ -1847,7 +1942,7 @@ n\hat{\mu}_{ML}
    + \frac{1}{2}(\sigma^2)^{-2}\sum_{i=1}^n(x_i- \mu)^2
 \\ &amp;\quad \text{(reorder the factors)}
 \end{aligned}
-\tag{10}\]</span></span></p>
+\tag{17}\]</span></span></p>
 <p>Setting this derivative to zero and solving for <span class="math inline">\(\sigma^2\)</span>:</p>
 <p><span id="eq-prac-gauss-variance-solve"><span class="math display">\[
 \begin{aligned}
@@ -1875,12 +1970,12 @@ n\sigma^2
 &amp;= \frac{1}{n}\sum_{i=1}^n(x_i- \mu)^2
 &amp;&amp; \text{(divide by $n$)}
 \end{aligned}
-\tag{11}\]</span></span></p>
-<p>This solution holds for each fixed value of <span class="math inline">\(\mu\)</span>. The log-likelihood is largest at <span class="math inline">\(\mu= \hat{\mu}_{ML}\)</span> for every value of <span class="math inline">\(\sigma^2\)</span>, since the <a href="estimation.html#def-estimate">estimate</a> in <a href="#/eq-prac-gauss-mean-mle" class="quarto-xref">Equation&nbsp;9</a> does not depend on it. Substituting <span class="math inline">\(\hat{\mu}_{ML} = {\bar{x}}\)</span>:</p>
+\tag{18}\]</span></span></p>
+<p>This solution holds for each fixed value of <span class="math inline">\(\mu\)</span>. The log-likelihood is largest at <span class="math inline">\(\mu= \hat{\mu}_{ML}\)</span> for every value of <span class="math inline">\(\sigma^2\)</span>, since the <a href="estimation.html#def-estimate">estimate</a> in <a href="#/eq-prac-gauss-mean-mle" class="quarto-xref">Equation&nbsp;16</a> does not depend on it. Substituting <span class="math inline">\(\hat{\mu}_{ML} = {\bar{x}}\)</span>:</p>
 <p><span id="eq-prac-gauss-variance-mle"><span class="math display">\[
 \hat{\sigma}^2_{ML} = \frac{1}{n}\sum_{i=1}^n(x_i- {\bar{x}})^2
-\tag{12}\]</span></span></p>
-<p>When the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed values</a> are not all equal, the derivative in <a href="#/eq-prac-gauss-variance-score" class="quarto-xref">Equation&nbsp;10</a> is positive for every <span class="math inline">\(\sigma^2\)</span> below the solution and negative for every <span class="math inline">\(\sigma^2\)</span> above the solution, so the solution is a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a>.</p>
+\tag{19}\]</span></span></p>
+<p>When the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-realization" class="cross-site-xref">observed values</a> are not all equal, the derivative in <a href="#/eq-prac-gauss-variance-score" class="quarto-xref">Equation&nbsp;17</a> is positive for every <span class="math inline">\(\sigma^2\)</span> below the solution and negative for every <span class="math inline">\(\sigma^2\)</span> above the solution, so the solution is a <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum" class="cross-site-xref">maximum</a>.</p>
 <p>This <a href="intro-MLEs.html#def-mle">maximum likelihood</a> <a href="estimation.html#def-estimator">estimator</a> of <span class="math inline">\(\sigma^2\)</span> is <a href="estimation.html#def-bias">biased</a>, as <a href="estimation.html#exm-biased-variance-mle">Example: A biased estimator of the variance</a> shows. The <a href="estimation.html#def-unbiased">unbiased</a> <a href="exploratory-descriptive.html#def-sample-variance">sample variance</a> divides by <span class="math inline">\(n-1\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exr-prac-score-zero" class="theorem exercise">
@@ -2751,6 +2846,41 @@ I(\hat\mu_{ML}; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
