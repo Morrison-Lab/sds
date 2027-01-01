@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-31 19:23:49 (PST)
+Last modified: 2026-12-31 20:08:27 (PST)
 
 # 1 Overview of maximum likelihood estimation
 
@@ -430,7 +440,101 @@ $$\begin{aligned}
 >
 > $$\ell'(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$$
 
-The score equation is one example of an **estimating equation**, an equation whose solution defines an estimator. Estimating equations in general need not come from a likelihood.
+> **NOTE:**
+>
+> **Example 4 (Score equation for cyclone counts)** Northeastern Australia had these [counts](data.llms.md#def-count) of tropical cyclones in 13 seasons, from 1956/57 to 1968/69 [\[1, Sec. 1.6.5\]](#ref-dobson4e):
+>
+> Show code
+>
+> ``` downlit
+> cyclone_counts <- c(6, 5, 4, 6, 6, 3, 12, 7, 4, 2, 6, 7, 4)
+> season_count <- length(cyclone_counts)
+> total_cyclones <- sum(cyclone_counts)
+> tibble::tibble(
+>   seasons = season_count,
+>   cyclones = total_cyclones
+> )
+> ```
+>
+> Model the counts as [independent](https://morrison-lab.github.io/pds/independence.html#def-indpt) $\operatorname{Pois}({\lambda})$ variables. [Theorem 6](#thm-pois-score) shows that each [observation](exploratory-descriptive.llms.md#def-observation) adds $(x_i- {\lambda})/{\lambda}$ to the [score](#def-score). The [score equation](#def-score-equation) has one [solution](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution):
+>
+> $$\begin{aligned}
+> \sum_{i=1}^n\frac{x_i- \hat{{\lambda}}}{\hat{{\lambda}}} &= 0\\
+> \sum_{i=1}^n\mathopen{}\left(x_i- \hat{{\lambda}}\right)\mathclose{} &= 0
+> && \text{(multiply both sides by $\hat{{\lambda}}$)}\\
+> \sum_{i=1}^nx_i- n\hat{{\lambda}}&= 0
+> && \text{(split the sum)}\\
+> \sum_{i=1}^nx_i&= n\hat{{\lambda}}
+> && \text{(add $n\hat{{\lambda}}$ to both sides)}\\
+> \frac{\sum_{i=1}^nx_i}{n} &= \hat{{\lambda}}
+> && \text{(divide both sides by $n$)}
+> \end{aligned}
+> \tag{8}$$
+>
+> So $\hat{{\lambda}}= 72/13 \approx 5.54$ cyclones per season. In [Figure 1](#fig-score-equation-cyclones), the score crosses zero at the [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) where the [log-likelihood](#def-loglik) peaks.
+>
+> > **NOTE:**
+> >
+> > Show the plotting code
+> >
+> > ``` downlit
+> > panel_names <- c("Log-likelihood", "Score")
+> > log_factorials <- lfactorial(cyclone_counts)
+> > log_factorial_total <- sum(log_factorials)
+> > rate_grid <- seq(
+> >   3,
+> >   9,
+> >   length.out = 200
+> > )
+> >
+> > score_curves <- tidyr::expand_grid(
+> >   panel = panel_names,
+> >   rate = rate_grid
+> > ) |>
+> >   dplyr::mutate(
+> >     curve_height = dplyr::if_else(
+> >       panel == "Score",
+> >       total_cyclones / rate - season_count,
+> >       total_cyclones * log(rate) - season_count * rate - log_factorial_total
+> >     )
+> >   ) |>
+> >   labelled::set_variable_labels(
+> >     rate = "Cyclones per season",
+> >     curve_height = "Value at each rate"
+> >   )
+> > zero_line <- tibble::tibble(
+> >   panel = "Score",
+> >   zero = 0
+> > )
+> >
+> > score_curves |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = rate,
+> >     y = curve_height
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_hline(
+> >     data = zero_line,
+> >     mapping = ggplot2::aes(yintercept = zero)
+> >   ) +
+> >   ggplot2::geom_vline(
+> >     xintercept = total_cyclones / season_count,
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::facet_grid(
+> >     panel ~ .,
+> >     scales = "free_y"
+> >   )
+> > ```
+> >
+> > [![Two stacked panels over rates from 3 to 9 cyclones per season. In the top panel the log-likelihood rises to a peak and falls again. In the bottom panel the score falls from positive to negative. It crosses the horizontal line at zero directly below the peak, where a dashed vertical line through both panels marks a rate near 5.5.](intro-MLEs_files/figure-html/score-equation-cyclones-plot-1.png)](intro-MLEs_files/figure-html/score-equation-cyclones-plot-1.png "Figure 1: The log-likelihood of the Poisson rate for the cyclone counts, and the score, which is its derivative. The dashed line marks the solution of the score equation.")
+> >
+> > Figure 1: The [log-likelihood](#def-loglik) of the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) for the cyclone [counts](data.llms.md#def-count), and the [score](#def-score), which is its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative). The dashed line marks the [solution of](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution) the [score equation](#def-score-equation).
+
+> **NOTE:**
+>
+> *Remark 3* (The score equation as an estimating equation). When the [observations](exploratory-descriptive.llms.md#def-observation) are [independent and identically distributed](https://morrison-lab.github.io/pds/independence.html#def-iid), the [score equation](#def-score-equation) is one example of an [estimating equation](constructing-estimators.llms.md#def-estimating-equation). An estimating equation need not come from a [likelihood](#def-lik): [Remark: Other strategies as estimating equations](constructing-estimators.llms.md#rem-estimating-equation-cases) names other strategies that lead to one.
 
 ## 1.7 Information matrices
 
@@ -439,7 +543,7 @@ The score equation is one example of an **estimating equation**, an equation who
 > **Definition 8 (Hessian)** The **Hessian matrix** of the log-likelihood function (the [Hessian](https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian) of the log-likelihood as a function of the parameters) is the matrix of its second derivatives with respect to the parameters:
 >
 > $$\ell''\stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}^{\top}} \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})
-> \tag{8}$$
+> \tag{9}$$
 >
 > Source: Wikipedia contributors [\[13\]](#ref-wikipedia_hessian_matrix).
 
@@ -459,7 +563,7 @@ The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.o
 >
 > $$\ell_{ij}''=
 > \frac{\partial}{\partial \theta_i}\frac{\partial}{\partial \theta_j} \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}| \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})
-> \tag{9}$$
+> \tag{10}$$
 
 > **NOTE:**
 >
@@ -493,7 +597,7 @@ The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.o
 >
 > **Definition 9 (Expected information matrix (Fisher information matrix, information matrix))** The **expected information matrix**, also called the **Fisher information matrix** or just the **information matrix**, is written $\mathcal{I}$, and is the expected value of the negative [Hessian](#def-hessian) of the log-likelihood, with the data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ treated as random:
 >
-> $$\mathcal{I}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[-\ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\right]\mathclose{}} \tag{10}$$
+> $$\mathcal{I}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) \stackrel{\text{def}}{=}{\mathbb{E}\mathopen{}\left[-\ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\right]\mathclose{}} \tag{11}$$
 >
 > Source: Wikipedia contributors [\[14\]](#ref-wikipedia_fisher_information).
 
@@ -501,19 +605,19 @@ The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.o
 >
 > **Definition 10 (Observed information matrix)** The **observed information matrix**, written $I$, is the negative of the [Hessian](#def-hessian) of the log-likelihood, evaluated at the observed data:
 >
-> $$I\stackrel{\text{def}}{=}-\ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) \tag{11}$$
+> $$I\stackrel{\text{def}}{=}-\ell''(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}|\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}) \tag{12}$$
 
 > **NOTE:**
 >
-> *Remark 3* (The expected information is a function of the parameter alone). The expected information is a function of the parameter alone, so it is the quantity that the [observed information](#def-oinf) estimates from one data set.
+> *Remark 4* (The expected information is a function of the parameter alone). The expected information is a function of the parameter alone, so it is the quantity that the [observed information](#def-oinf) estimates from one data set.
 
 > **NOTE:**
 >
-> *Remark 4* (The observed information is the sample counterpart of the expected information). The observed information matrix is the sample counterpart of the [expected information](#def-einf), which averages the same quantity over possible data sets.
+> *Remark 5* (The observed information is the sample counterpart of the expected information). The observed information matrix is the sample counterpart of the [expected information](#def-einf), which averages the same quantity over possible data sets.
 
 > **NOTE:**
 >
-> **Example 4 (Information for Poisson data)** For $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})$, one observation’s score is $x/{\lambda}- 1$ ([Theorem 6](#thm-pois-score)), whose derivative with respect to ${\lambda}$ is $-x/{\lambda}^2$. Summing over the observations ([Theorem 5](#thm-deriv-llik-iid)), the Hessian is $\ell''= -\sum_{i=1}^nx_i/ {\lambda}^2$, so:
+> **Example 5 (Information for Poisson data)** For $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})$, one observation’s score is $x/{\lambda}- 1$ ([Theorem 6](#thm-pois-score)), whose derivative with respect to ${\lambda}$ is $-x/{\lambda}^2$. Summing over the observations ([Theorem 5](#thm-deriv-llik-iid)), the Hessian is $\ell''= -\sum_{i=1}^nx_i/ {\lambda}^2$, so:
 >
 > $$\begin{aligned}
 > I({\lambda})
@@ -681,20 +785,20 @@ The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.o
 >
 > **Theorem 13 (Mean and variance of the score)** Suppose the set of possible data values does not depend on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, and the order of differentiation with respect to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$ and integration over the data can be exchanged. Then the score has mean zero, and its variance is the expected information:
 >
-> $${\mathbb{E}\mathopen{}\left[\ell'(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\right]\mathclose{}} = \mathbf{0}_{p \times 1} \tag{12}$$
+> $${\mathbb{E}\mathopen{}\left[\ell'(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\right]\mathclose{}} = \mathbf{0}_{p \times 1} \tag{13}$$
 >
 > $$\begin{aligned}
 > \mathcal{I}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})
 > &= {\operatorname{Cov}\mathopen{}\left(\ell'(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\right)\mathclose{}}\\
 > &= {\mathbb{E}\mathopen{}\left[\ell'{\ell'}^{\top}\right]\mathclose{}}
 > \end{aligned}
-> \tag{13}$$
+> \tag{14}$$
 
 > **NOTE:**
 >
 > *Proof*. We give the proof for a scalar $\theta$ and a continuous $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ with density $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid \theta)$; the vector case applies the same steps to each pair of entries, and a discrete $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ replaces integrals with sums.
 >
-> [Equation 12](#eq-score-mean-zero) follows from [Theorem 11](#thm-score-mean-zero). For [Equation 13](#eq-information-equality), [Theorem 12](#thm-score-second-moment) gives $\mathcal{I}(\theta) = {\mathbb{E}\mathopen{}\left[\ell'^2\right]\mathclose{}}$, and because ${\mathbb{E}\mathopen{}\left[\ell'\right]\mathclose{}} = 0$,
+> [Equation 13](#eq-score-mean-zero) follows from [Theorem 11](#thm-score-mean-zero). For [Equation 14](#eq-information-equality), [Theorem 12](#thm-score-second-moment) gives $\mathcal{I}(\theta) = {\mathbb{E}\mathopen{}\left[\ell'^2\right]\mathclose{}}$, and because ${\mathbb{E}\mathopen{}\left[\ell'\right]\mathclose{}} = 0$,
 >
 > $$\begin{aligned}
 >   {\mathbb{E}\mathopen{}\left[\ell'^2\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[\ell'^2\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[\ell'\right]\mathclose{}}\right)\mathclose{}}^{2} \\
@@ -703,7 +807,7 @@ The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.o
 
 > **NOTE:**
 >
-> **Example 5 (Checking the information equality for Poisson data)** For $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})$, the score is $\ell'= \sum_{i=1}^nX_i/{\lambda}- n$ ([Example 4](#exm-information-poisson)). Then:
+> **Example 6 (Checking the information equality for Poisson data)** For $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})$, the score is $\ell'= \sum_{i=1}^nX_i/{\lambda}- n$ ([Example 5](#exm-information-poisson)). Then:
 >
 > $$\begin{aligned}
 > {\mathbb{E}\mathopen{}\left[\ell'\right]\mathclose{}}
@@ -742,15 +846,15 @@ The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.o
 > && \text{(cancel one factor of ${\lambda}$)}
 > \end{aligned}$$
 >
-> which matches $\mathcal{I}({\lambda}) = n/{\lambda}$ from [Example 4](#exm-information-poisson).
+> which matches $\mathcal{I}({\lambda}) = n/{\lambda}$ from [Example 5](#exm-information-poisson).
 
 > **NOTE:**
 >
-> **Example 6 (When the support depends on the parameter)** Let $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \text{Uniform}(0, \theta)$. The likelihood is $\mathcal{L}(\theta) = \theta^{-n}$ for $\theta\ge \max_i x_i$ (and 0 otherwise), so on that range $\ell(\theta) = -n \log \theta$ and $\ell'(\theta) = -n/\theta$. The score is a nonzero constant, so ${\mathbb{E}\mathopen{}\left[\ell'\right]\mathclose{}} = -n/\theta\ne 0$: [Equation 12](#eq-score-mean-zero) fails, because the set of possible data values, $(0, \theta)$, depends on $\theta$.
+> **Example 7 (When the support depends on the parameter)** Let $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \text{Uniform}(0, \theta)$. The likelihood is $\mathcal{L}(\theta) = \theta^{-n}$ for $\theta\ge \max_i x_i$ (and 0 otherwise), so on that range $\ell(\theta) = -n \log \theta$ and $\ell'(\theta) = -n/\theta$. The score is a nonzero constant, so ${\mathbb{E}\mathopen{}\left[\ell'\right]\mathclose{}} = -n/\theta\ne 0$: [Equation 13](#eq-score-mean-zero) fails, because the set of possible data values, $(0, \theta)$, depends on $\theta$.
 
 > **NOTE:**
 >
-> *Remark 5* (The score is the negative derivative of the surprisal). For a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid \theta)$, the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal-continuous) of the data value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ under parameter value $\theta$ is $-\log \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid \theta)$, which is minus the [log-likelihood](#def-loglik) $-\ell(\theta)$. So the [score](#def-score) is minus the derivative of the surprisal with respect to $\theta$. By [Theorem 13](#thm-information-equality), the [expected information](#def-einf) is the expected squared derivative of the surprisal, with the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) taken over the data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ when the parameter is $\theta$: $\mathcal{I}(\theta) = {\mathbb{E}\mathopen{}\left[\ell'^2\right]\mathclose{}}$.
+> *Remark 6* (The score is the negative derivative of the surprisal). For a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid \theta)$, the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal-continuous) of the data value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ under parameter value $\theta$ is $-\log \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid \theta)$, which is minus the [log-likelihood](#def-loglik) $-\ell(\theta)$. So the [score](#def-score) is minus the derivative of the surprisal with respect to $\theta$. By [Theorem 13](#thm-information-equality), the [expected information](#def-einf) is the expected squared derivative of the surprisal, with the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) taken over the data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ when the parameter is $\theta$: $\mathcal{I}(\theta) = {\mathbb{E}\mathopen{}\left[\ell'^2\right]\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -761,7 +865,7 @@ The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.o
 
 > **NOTE:**
 >
-> **Example 7 (Divergence between two Poisson rates)** For one [observation](exploratory-descriptive.llms.md#def-observation) $X\sim \operatorname{Pois}({\lambda}_0)$, $\log \mathbb{p}(x \mid {\lambda}) = x \log {\lambda}- {\lambda}- \log x!$, so
+> **Example 8 (Divergence between two Poisson rates)** For one [observation](exploratory-descriptive.llms.md#def-observation) $X\sim \operatorname{Pois}({\lambda}_0)$, $\log \mathbb{p}(x \mid {\lambda}) = x \log {\lambda}- {\lambda}- \log x!$, so
 >
 > $$\begin{aligned}
 > {{D_{\mathrm{KL}}}\mathopen{}\left({\lambda}_0 \,\Vert\, {\lambda}\right)\mathclose{}}
@@ -831,7 +935,7 @@ The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.o
 
 > **NOTE:**
 >
-> **Example 8 (Curvature of the divergence for Poisson data)** Differentiating the divergence of [Example 7](#exm-model-kl-poisson) twice with respect to ${\lambda}$ gives $\frac{\partial}{\partial {\lambda}} {{D_{\mathrm{KL}}}\mathopen{}\left({\lambda}_0 \,\Vert\, {\lambda}\right)\mathclose{}} = 1 - {\lambda}_0 / {\lambda}$ and $\frac{\partial^2}{\partial {\lambda}^2} {{D_{\mathrm{KL}}}\mathopen{}\left({\lambda}_0 \,\Vert\, {\lambda}\right)\mathclose{}} = {\lambda}_0 / {\lambda}^2$, so at ${\lambda}= {\lambda}_0$ the second derivative is $1/{\lambda}_0$, which is the [expected information](#def-einf) of one [observation](exploratory-descriptive.llms.md#def-observation) ([Example 4](#exm-information-poisson)). A finite-difference second derivative of the divergence, summed directly over the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), agrees:
+> **Example 9 (Curvature of the divergence for Poisson data)** Differentiating the divergence of [Example 8](#exm-model-kl-poisson) twice with respect to ${\lambda}$ gives $\frac{\partial}{\partial {\lambda}} {{D_{\mathrm{KL}}}\mathopen{}\left({\lambda}_0 \,\Vert\, {\lambda}\right)\mathclose{}} = 1 - {\lambda}_0 / {\lambda}$ and $\frac{\partial^2}{\partial {\lambda}^2} {{D_{\mathrm{KL}}}\mathopen{}\left({\lambda}_0 \,\Vert\, {\lambda}\right)\mathclose{}} = {\lambda}_0 / {\lambda}^2$, so at ${\lambda}= {\lambda}_0$ the second derivative is $1/{\lambda}_0$, which is the [expected information](#def-einf) of one [observation](exploratory-descriptive.llms.md#def-observation) ([Example 5](#exm-information-poisson)). A finite-difference second derivative of the divergence, summed directly over the [Poisson](https://morrison-lab.github.io/pds/distributions.html#def-poisson) [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability), agrees:
 >
 > ``` downlit
 > rate_true <- 3
@@ -863,7 +967,7 @@ These notes write the [observed information](intro-MLEs.llms.md#def-oinf) as $I$
 > **Theorem 15 (Central limit theorem for MLEs)** For $\operatorname{iid}$ data from a correctly specified model satisfying regularity conditions (including those of [Theorem 13](#thm-information-equality), an identifiable parameter, a true parameter value in the interior of the parameter space, and a positive definite information matrix), a consistent solution $\hat\theta_{\text{ML}}$ of the [score equation](#def-score-equation) exists, and for large $n$ it has approximately a Gaussian distribution, centered at the true parameter value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, with covariance matrix equal to the inverse of the expected information:
 >
 > $$\hat\theta_{\text{ML}}\ \dot{\sim} \ {\operatorname{N}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}, {\mathopen{}\left(\mathcal{I}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\right)\mathclose{}}^{-1}\right)\mathclose{}}
-> \tag{14}$$
+> \tag{15}$$
 
 > **NOTE:**
 >
@@ -871,11 +975,11 @@ These notes write the [observed information](intro-MLEs.llms.md#def-oinf) as $I$
 
 > **NOTE:**
 >
-> *Remark 6* (Consistent roots and global maximizers). These conditions guarantee a consistent root of the score equation; that root is the global maximizer of the likelihood under further conditions, for example when the log-likelihood is strictly concave, as for Poisson data, whose Hessian is negative for every ${\lambda}$ ([Example 4](#exm-information-poisson)).
+> *Remark 7* (Consistent roots and global maximizers). These conditions guarantee a consistent root of the score equation; that root is the global maximizer of the likelihood under further conditions, for example when the log-likelihood is strictly concave, as for Poisson data, whose Hessian is negative for every ${\lambda}$ ([Example 5](#exm-information-poisson)).
 
 > **NOTE:**
 >
-> **Example 9 (Approximate distribution of the Poisson MLE)** For $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})$, setting the score $\sum_{i=1}^nX_i/{\lambda}- n$ ([Example 5](#exm-information-equality)) to zero gives $\hat{\lambda}_{\text{ML}} = \bar X$, and $\mathcal{I}({\lambda}) = n/{\lambda}$ ([Example 4](#exm-information-poisson)), so [Theorem 15](#thm-dist-mle) says that for large $n$:
+> **Example 10 (Approximate distribution of the Poisson MLE)** For $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})$, setting the score $\sum_{i=1}^nX_i/{\lambda}- n$ ([Example 6](#exm-information-equality)) to zero gives $\hat{\lambda}_{\text{ML}} = \bar X$, and $\mathcal{I}({\lambda}) = n/{\lambda}$ ([Example 5](#exm-information-poisson)), so [Theorem 15](#thm-dist-mle) says that for large $n$:
 >
 > $$\hat{\lambda}_{\text{ML}} \ \dot{\sim} \ {\operatorname{N}\mathopen{}\left({\lambda}, \frac{{\lambda}}{n}\right)\mathclose{}}$$
 >
@@ -883,9 +987,9 @@ These notes write the [observed information](intro-MLEs.llms.md#def-oinf) as $I$
 
 > **NOTE:**
 >
-> *Remark 7* (Information measures how sharply the log-likelihood pins down the parameter). The [observed information](#def-oinf) is minus the curvature of the [log-likelihood](#def-loglik). When it is large, the log-likelihood falls steeply on either side of its peak. Then the [observations](exploratory-descriptive.llms.md#def-observation) make parameter values even slightly away from the peak much less likely than the peak itself. When it is small, the log-likelihood is nearly flat, and the observations barely tell nearby parameter values apart. So a larger information means that the observations say more about the parameter, which is what the name describes.
+> *Remark 8* (Information measures how sharply the log-likelihood pins down the parameter). The [observed information](#def-oinf) is minus the curvature of the [log-likelihood](#def-loglik). When it is large, the log-likelihood falls steeply on either side of its peak. Then the [observations](exploratory-descriptive.llms.md#def-observation) make parameter values even slightly away from the peak much less likely than the peak itself. When it is small, the log-likelihood is nearly flat, and the observations barely tell nearby parameter values apart. So a larger information means that the observations say more about the parameter, which is what the name describes.
 >
-> [Theorem 15](#thm-dist-mle) states this relationship exactly. By that [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem), the approximate [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of the MLE is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of the [expected information](#def-einf). So more information means a smaller [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). In [Example 9](#exm-dist-mle-poisson), the expected information $n/{\lambda}$ is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the number of observations $n$, and the variance ${\lambda}/n$ shrinks by the same factor as $n$ grows.
+> [Theorem 15](#thm-dist-mle) states this relationship exactly. By that [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem), the approximate [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of the MLE is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of the [expected information](#def-einf). So more information means a smaller [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). In [Example 10](#exm-dist-mle-poisson), the expected information $n/{\lambda}$ is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the number of observations $n$, and the variance ${\lambda}/n$ shrinks by the same factor as $n$ grows.
 >
 > The name also fits [information theory](https://en.wikipedia.org/wiki/Information_theory), whose measure of how far one [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is from another is the [Kullback–Leibler divergence](#def-model-kl-divergence). By [Theorem 14](#thm-fisher-kl-curvature), the expected information is the curvature of [that divergence](#def-model-kl-divergence) at the true parameter value. So a larger information means that the distributions at nearby parameter values are easier to tell apart.
 >
@@ -899,7 +1003,7 @@ where $\hat{\mathcal{I}}$ is whichever estimate of $\mathcal{I}(\mathord{\smash[
 
 > **NOTE:**
 >
-> *Remark 8* (Observed versus expected information). Using the observed information is often more convenient, and there are settings where it is provably better by some criteria [\[17\]](#ref-efron1978assessing).
+> *Remark 9* (Observed versus expected information). Using the observed information is often more convenient, and there are settings where it is provably better by some criteria [\[17\]](#ref-efron1978assessing).
 
 > **NOTE:**
 >
@@ -941,7 +1045,7 @@ By [Theorem 15](#thm-dist-mle), $(\hat{\theta}_k - \theta_k)/{\mathop{\widehat{
 
 > **NOTE:**
 >
-> **Example 10 (Wald interval and test for a Poisson rate)** For $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})$, $\hat{\lambda}_{\text{ML}} = \bar x$ and $\mathcal{I}({\lambda}) = n/{\lambda}$ ([Example 9](#exm-dist-mle-poisson)), so ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\lambda}\right)\mathclose{}} = \sqrt{\bar x/n}$. With $n = 13$ and $\bar x = 72/13$, the 95% Wald interval for ${\lambda}$, and the Wald test of $H_0: {\lambda}= 4$, are:
+> **Example 11 (Wald interval and test for a Poisson rate)** For $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})$, $\hat{\lambda}_{\text{ML}} = \bar x$ and $\mathcal{I}({\lambda}) = n/{\lambda}$ ([Example 10](#exm-dist-mle-poisson)), so ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\lambda}\right)\mathclose{}} = \sqrt{\bar x/n}$. With $n = 13$ and $\bar x = 72/13$, the 95% Wald interval for ${\lambda}$, and the Wald test of $H_0: {\lambda}= 4$, are:
 >
 > ``` downlit
 > n_obs <- 13
@@ -960,7 +1064,7 @@ By [Theorem 15](#thm-dist-mle), $(\hat{\theta}_k - \theta_k)/{\mathop{\widehat{
 
 > **NOTE:**
 >
-> *Remark 9* (Null distributions of the Wald statistics). By [Theorem 15](#thm-dist-mle), the statistic $Z$ of the [Wald test](#def-wald-test) has approximately a standard Gaussian distribution under $H_0$ in large samples. The Wald statistic for $q$ constraints ([Definition 14](#def-wald-statistic-q)) has approximately a $\chi^2_q$ distribution under $H_0$.
+> *Remark 10* (Null distributions of the Wald statistics). By [Theorem 15](#thm-dist-mle), the statistic $Z$ of the [Wald test](#def-wald-test) has approximately a standard Gaussian distribution under $H_0$ in large samples. The Wald statistic for $q$ constraints ([Definition 14](#def-wald-statistic-q)) has approximately a $\chi^2_q$ distribution under $H_0$.
 
 ### 1.9.3 Likelihood ratio tests for MLEs
 
@@ -1124,11 +1228,11 @@ By [Theorem 15](#thm-dist-mle), $(\hat{\theta}_k - \theta_k)/{\mathop{\widehat{
 
 > **NOTE:**
 >
-> *Remark 10* (Wilks’ theorem for nested models). Equivalently, in terms of nested models: if a full model $M_1$ has $p$ free parameters, and a nested model $M_0 \subset M_1$, obtained by imposing $q$ constraints on $M_1$, has $p_0 = p - q$ free parameters, then when $M_0$ is true, $\Lambda= 2\mathopen{}\left(\ell_{M_1}(\hat\theta_{\text{ML}}) - \ell_{M_0}(\hat{\theta}_0)\right)\mathclose{}$ converges in distribution to $\chi^2_q$.
+> *Remark 11* (Wilks’ theorem for nested models). Equivalently, in terms of nested models: if a full model $M_1$ has $p$ free parameters, and a nested model $M_0 \subset M_1$, obtained by imposing $q$ constraints on $M_1$, has $p_0 = p - q$ free parameters, then when $M_0$ is true, $\Lambda= 2\mathopen{}\left(\ell_{M_1}(\hat\theta_{\text{ML}}) - \ell_{M_0}(\hat{\theta}_0)\right)\mathclose{}$ converges in distribution to $\chi^2_q$.
 
 > **NOTE:**
 >
-> **Example 11 (Likelihood ratio test for a Poisson rate)**
+> **Example 12 (Likelihood ratio test for a Poisson rate)**
 >
 > For $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})$ and $H_0: {\lambda}= {\lambda}_0$, the [log-likelihood](intro-MLEs.llms.md#def-loglik) is $\ell({\lambda}) = n\bar x \log{\lambda}- n{\lambda}- \sum_{i=1}^n\log x_i!$ and $\hat{{\lambda}}_{\text{ML}} = \bar x$, so:
 >
@@ -1194,7 +1298,7 @@ See also [\[1, Sec. 5.7\]](#ref-dobson4e) and <https://online.stat.psu.edu/stat5
 
 > **NOTE:**
 >
-> *Remark 11* (Exact and approximate tests). The $t$ and $F$ distributions are defined in [Statistical Inference](inference.llms.md#sec-reference-distributions). The exact tests assume $Y_i\ \sim_{\perp\!\!\!\perp}\ N(\mu_i, \sigma^2)$, with a common variance. The approximate tests hold asymptotically, for any model that is correctly specified and satisfies the regularity conditions of [Theorem 15](#thm-dist-mle), Gaussian or not.
+> *Remark 12* (Exact and approximate tests). The $t$ and $F$ distributions are defined in [Statistical Inference](inference.llms.md#sec-reference-distributions). The exact tests assume $Y_i\ \sim_{\perp\!\!\!\perp}\ N(\mu_i, \sigma^2)$, with a common variance. The approximate tests hold asymptotically, for any model that is correctly specified and satisfies the regularity conditions of [Theorem 15](#thm-dist-mle), Gaussian or not.
 
 # 2 Worked examples
 
