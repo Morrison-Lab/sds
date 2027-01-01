@@ -9,9 +9,9 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="site_libs/quarto-contrib/qwx-a11y-0.19.2/a11y.js"></script>
-<link href="site_libs/quarto-contrib/qwx-a11y-0.19.2/a11y.css" rel="stylesheet">
-<script src="site_libs/quarto-contrib/qwx-slide-room-0.19.2/slide-room.js"></script>
+<script src="site_libs/quarto-contrib/qwx-a11y-0.19.5/a11y.js"></script>
+<link href="site_libs/quarto-contrib/qwx-a11y-0.19.5/a11y.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/qwx-slide-room-0.19.5/slide-room.js"></script>
 <link href="site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
@@ -360,10 +360,12 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:29:59 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 11:07:10 (PST)</p>
 </section><section id="sec-intro-MLEs" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Overview of maximum likelihood estimation</h2>
-</section><section class="slide level2"><style>
+</section><section class="slide level2"><h3 data-number="1.1" id="the-likelihood-function">
+<span class="header-section-number">1.1</span> The likelihood function</h3>
+<style>
 .quarto-figure-center > figure {
 text-align: center;
 }
@@ -379,10 +381,7 @@ text-align: center;
           width: 1px!important;
           overflow: hidden!important;
           display:block!important;
-      }</style></aside><h3 data-number="1.1" id="the-likelihood-function">
-<span class="header-section-number">1.1</span> The likelihood function</h3>
-<!-- No slidebreak here: the heading shares its slide with the def-lik-obs div. -->
-<div id="def-lik-obs" class="theorem definition">
+      }</style></aside><!-- No slidebreak here: the heading shares its slide with the def-lik-obs div. --><div id="def-lik-obs" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Likelihood of a single observation)</strong></span> Let <span class="math inline">\(X\)</span> be a random variable, with observed value <span class="math inline">\(x\)</span>, and let <span class="math inline">\(\mathbb{p}_{\Theta}(X = x)\)</span> be a probability model for the distribution of <span class="math inline">\(X\)</span>, with parameter vector <span class="math inline">\(\Theta\)</span>. The <strong>likelihood</strong> of the parameter value <span class="math inline">\(\theta\)</span>, for model <span class="math inline">\(\mathbb{p}_{\Theta}(X = x)\)</span> and data <span class="math inline">\(X = x\)</span>, is the probability of the event <span class="math inline">\(X = x\)</span> when <span class="math inline">\(\Theta= \theta\)</span>:</p>
 <p><span id="eqn-3a40154e" class="equation-anchor-auto"><span class="math display">\[\mathcal{L}(\theta) \stackrel{\text{def}}{=}\mathbb{p}_{\theta}(X = x)\]</span></span></p>
 <p>For a continuous random variable, the likelihood is the probability density of <span class="math inline">\(X\)</span> at <span class="math inline">\(x\)</span> instead.</p>
@@ -852,7 +851,7 @@ Figure&nbsp;1: The <a href="#/def-loglik">log-likelihood</a> of the <a href="htt
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="intro-MLEs_files/figure-revealjs/score-equation-cyclones-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The log-likelihood of the Poisson rate for the cyclone counts, and the score, which is its derivative. The dashed line marks the solution of the score equation."><img data-src="intro-MLEs_files/figure-revealjs/score-equation-cyclones-plot-1.png" alt="Two stacked panels over rates from 3 to 9 cyclones per season. In the top panel the log-likelihood rises to a peak and falls again. In the bottom panel the score falls from positive to negative. It crosses the horizontal line at zero directly below the peak, where a dashed vertical line through both panels marks a rate near 5.5." width="672"></a></p>
+<figure><p><a href="intro-MLEs_files/figure-html/score-equation-cyclones-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The log-likelihood of the Poisson rate for the cyclone counts, and the score, which is its derivative. The dashed line marks the solution of the score equation."><img data-src="intro-MLEs_files/figure-html/score-equation-cyclones-plot-1.png" alt="Two stacked panels over rates from 3 to 9 cyclones per season. In the top panel the log-likelihood rises to a peak and falls again. In the bottom panel the score falls from positive to negative. It crosses the horizontal line at zero directly below the peak, where a dashed vertical line through both panels marks a rate near 5.5." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2078,6 +2077,7 @@ Table&nbsp;1: Exact tests that assume Gaussian outcomes, and their approximate, 
     // that holds it), match each fold to a tab by language, and move it to the top of that tab.
     // When the folds outnumber the tabs (a data div's preview has two chunks per tab, and a chunk
     // with several outputs has one fold per output), give each chunk's folds back to its output instead.
+    // When the summaries cannot tell the chunks apart, match the folds to the outputs one by one.
     // The selectors cover both the website tabsets (Bootstrap) and the slide tabsets (tabby).
     document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
       var anchor = tabset.closest("div.quarto-float") || tabset;
@@ -2126,6 +2126,29 @@ Table&nbsp;1: Exact tests that assume Gaussian outcomes, and their approximate, 
           });
         });
         if (cells.length !== groups.length) {
+          // On a site where every fold has the same summary, such as "Show code", adjacent chunks
+          // of one language merge into one group. Each output still has its own fold, in document
+          // order, so when the two counts agree, the i-th fold goes just above the i-th output.
+          // Move nothing when that would put a fold in another language's tab: the counts can also
+          // agree by chance, when one chunk hides its code and another has no output.
+          var allOutputs = [];
+          cells.forEach(function (cell) {
+            allOutputs.push.apply(allOutputs, Array.prototype.slice.call(cell.children));
+          });
+          var labels = tabs.map(function (tab) {
+            return tab.textContent.trim().toLowerCase();
+          });
+          var fits = allOutputs.length === folds.length && folds.every(function (fold, i) {
+            var pane = panes.findIndex(function (candidate) {
+              return candidate.contains(allOutputs[i]);
+            });
+            return labels.indexOf(language(fold)) < 0 || labels[pane] === language(fold);
+          });
+          if (fits) {
+            folds.forEach(function (fold, i) {
+              allOutputs[i].parentNode.insertBefore(fold, allOutputs[i]);
+            });
+          }
           return;
         }
         groups.forEach(function (group, i) {
@@ -2185,41 +2208,6 @@ Table&nbsp;1: Exact tests that assume Gaussian outcomes, and their approximate, 
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

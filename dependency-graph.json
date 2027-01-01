@@ -162,9 +162,49 @@
    "page": "linear-algebra-column-null-space",
    "div": "def-column-space",
    "kind": "def",
-   "title": "column space",
+   "title": "Column space, range, image",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-column-space"
+  },
+  {
+   "id": "lads/linear-algebra-column-null-space#thm-cross-product-sum-outer",
+   "site": "lads",
+   "page": "linear-algebra-column-null-space",
+   "div": "thm-cross-product-sum-outer",
+   "kind": "thm",
+   "title": "The cross-product matrix is the sum of the outer products of the rows",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#thm-cross-product-sum-outer"
+  },
+  {
+   "id": "lads/linear-algebra-definite-matrices#def-positive-definite",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-positive-definite",
+   "kind": "def",
+   "title": "Positive definite matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite"
+  },
+  {
+   "id": "lads/linear-algebra-inner-products#thm-cauchy-schwarz",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "thm-cauchy-schwarz",
+   "kind": "thm",
+   "title": "Cauchy-Schwarz inequality",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz"
+  },
+  {
+   "id": "lads/linear-algebra-least-squares#def-normal-equations",
+   "site": "lads",
+   "page": "linear-algebra-least-squares",
+   "div": "def-normal-equations",
+   "kind": "def",
+   "title": "Normal equations",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-normal-equations"
   },
   {
    "id": "lads/linear-algebra-linear-maps#def-linear-map",
@@ -172,9 +212,19 @@
    "page": "linear-algebra-linear-maps",
    "div": "def-linear-map",
    "kind": "def",
-   "title": "linear map",
+   "title": "Linear map, linear transformation, linear function",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-linear-map"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-diagonal-entry",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-diagonal-entry",
+   "kind": "def",
+   "title": "Diagonal entry",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry"
   },
   {
    "id": "lads/linear-algebra-matrices#def-matrix",
@@ -182,7 +232,7 @@
    "page": "linear-algebra-matrices",
    "div": "def-matrix",
    "kind": "def",
-   "title": "matrix",
+   "title": "Matrix",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix"
   },
@@ -192,7 +242,7 @@
    "page": "linear-algebra-matrices",
    "div": "def-matrix-column",
    "kind": "def",
-   "title": "matrix column",
+   "title": "Column of a matrix",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column"
   },
@@ -202,9 +252,29 @@
    "page": "linear-algebra-matrices",
    "div": "def-matrix-row",
    "kind": "def",
-   "title": "matrix row",
+   "title": "Row of a matrix",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row"
+  },
+  {
+   "id": "lads/linear-algebra-matrix-multiplication#def-matrix-mult",
+   "site": "lads",
+   "page": "linear-algebra-matrix-multiplication",
+   "div": "def-matrix-mult",
+   "kind": "def",
+   "title": "Matrix multiplication",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult"
+  },
+  {
+   "id": "lads/linear-algebra-orthonormal-bases#def-outer-product",
+   "site": "lads",
+   "page": "linear-algebra-orthonormal-bases",
+   "div": "def-outer-product",
+   "kind": "def",
+   "title": "Outer product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-orthonormal-bases.html#def-outer-product"
   },
   {
    "id": "lads/linear-algebra-projections#def-column-space-projector",
@@ -212,7 +282,7 @@
    "page": "linear-algebra-projections",
    "div": "def-column-space-projector",
    "kind": "def",
-   "title": "column space projector",
+   "title": "Projection matrix onto a column space",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-projections.html#def-column-space-projector"
   },
@@ -222,7 +292,7 @@
    "page": "linear-algebra-projections",
    "div": "def-orthogonal-projection",
    "kind": "def",
-   "title": "orthogonal projection",
+   "title": "Orthogonal projection onto a subspace",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-projections.html#def-orthogonal-projection"
   },
@@ -232,7 +302,7 @@
    "page": "linear-algebra-projections",
    "div": "thm-column-space-projector",
    "kind": "thm",
-   "title": "column space projector",
+   "title": "The projection matrix onto a column space is an orthogonal projection matrix",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-column-space-projector"
   },
@@ -242,9 +312,29 @@
    "page": "linear-algebra-projections",
    "div": "thm-column-space-projector-projects",
    "kind": "thm",
-   "title": "column space projector projects",
+   "title": "Multiplying by the projection matrix onto a column space gives the orthogonal projection onto that column space",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-projections.html#thm-column-space-projector-projects"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-diagonal-matrix",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-diagonal-matrix",
+   "kind": "def",
+   "title": "Diagonal matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-matrix-inverse",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-matrix-inverse",
+   "kind": "def",
+   "title": "Matrix inverse",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse"
   },
   {
    "id": "lads/linear-algebra-special-matrices#def-projection-matrix",
@@ -252,9 +342,29 @@
    "page": "linear-algebra-special-matrices",
    "div": "def-projection-matrix",
    "kind": "def",
-   "title": "projection matrix",
+   "title": "Orthogonal projection matrix",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-projection-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#thm-projection-complement",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "thm-projection-complement",
+   "kind": "thm",
+   "title": "The complement of an orthogonal projection matrix is an orthogonal projection matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#thm-projection-complement"
+  },
+  {
+   "id": "lads/linear-algebra-subspaces#def-full-column-rank",
+   "site": "lads",
+   "page": "linear-algebra-subspaces",
+   "div": "def-full-column-rank",
+   "kind": "def",
+   "title": "Full column rank",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank"
   },
   {
    "id": "lads/linear-algebra-subspaces#def-rank",
@@ -262,9 +372,29 @@
    "page": "linear-algebra-subspaces",
    "div": "def-rank",
    "kind": "def",
-   "title": "rank",
+   "title": "Rank",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-rank"
+  },
+  {
+   "id": "lads/linear-algebra-trace#def-trace",
+   "site": "lads",
+   "page": "linear-algebra-trace",
+   "div": "def-trace",
+   "kind": "def",
+   "title": "Trace",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-trace"
+  },
+  {
+   "id": "lads/linear-algebra-trace#thm-trace-cyclic",
+   "site": "lads",
+   "page": "linear-algebra-trace",
+   "div": "thm-trace-cyclic",
+   "kind": "thm",
+   "title": "The trace of a product does not depend on the order",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-trace.html#thm-trace-cyclic"
   },
   {
    "id": "lads/linear-algebra-vectors#def-column-vector",
@@ -272,7 +402,7 @@
    "page": "linear-algebra-vectors",
    "div": "def-column-vector",
    "kind": "def",
-   "title": "column vector",
+   "title": "Column vector",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector"
   },
@@ -282,9 +412,39 @@
    "page": "linear-algebra-vectors",
    "div": "def-dot-product",
    "kind": "def",
-   "title": "dot product",
+   "title": "Dot product",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-harmonic-mean",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-harmonic-mean",
+   "kind": "def",
+   "title": "Harmonic mean",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-harmonic-mean"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-lincom-coefficient",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-lincom-coefficient",
+   "kind": "def",
+   "title": "Coefficients of a linear combination",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-lincom-coefficient"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-linear-combination",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-linear-combination",
+   "kind": "def",
+   "title": "Linear combination",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-linear-combination"
   },
   {
    "id": "lads/linear-algebra-vectors#def-mean",
@@ -292,9 +452,169 @@
    "page": "linear-algebra-vectors",
    "div": "def-mean",
    "kind": "def",
-   "title": "mean",
+   "title": "Mean, average",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-weighted-average",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-weighted-average",
+   "kind": "def",
+   "title": "Weighted average, weighted mean",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-average"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-weighted-sum",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-weighted-sum",
+   "kind": "def",
+   "title": "Weighted sum",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-zero-vector",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-zero-vector",
+   "kind": "def",
+   "title": "Zero vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector"
+  },
+  {
+   "id": "lds/anatomy#def-fitted-statistical-model",
+   "site": "lds",
+   "page": "anatomy",
+   "div": "def-fitted-statistical-model",
+   "kind": "def",
+   "title": "Fitted statistical model",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-statistical-model"
+  },
+  {
+   "id": "lds/course-overview#def-predicted-value",
+   "site": "lds",
+   "page": "course-overview",
+   "div": "def-predicted-value",
+   "kind": "def",
+   "title": "Predicted value (prediction)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value"
+  },
+  {
+   "id": "lds/first-regression-model#def-fitted-value",
+   "site": "lds",
+   "page": "first-regression-model",
+   "div": "def-fitted-value",
+   "kind": "def",
+   "title": "Fitted value",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-fitted-value"
+  },
+  {
+   "id": "lds/first-regression-model#def-prediction-mse",
+   "site": "lds",
+   "page": "first-regression-model",
+   "div": "def-prediction-mse",
+   "kind": "def",
+   "title": "Mean squared error of predictions",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-prediction-mse"
+  },
+  {
+   "id": "lds/first-regression-model#def-residual",
+   "site": "lds",
+   "page": "first-regression-model",
+   "div": "def-residual",
+   "kind": "def",
+   "title": "Residual",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual"
+  },
+  {
+   "id": "lds/first-regression-model#def-squared-prediction-error",
+   "site": "lds",
+   "page": "first-regression-model",
+   "div": "def-squared-prediction-error",
+   "kind": "def",
+   "title": "Squared prediction error",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-squared-prediction-error"
+  },
+  {
+   "id": "lds/noise#def-residual-variance",
+   "site": "lds",
+   "page": "noise",
+   "div": "def-residual-variance",
+   "kind": "def",
+   "title": "Residual variance, residual noise variance, irreducible error",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lds/chapters/noise.html#def-residual-variance"
+  },
+  {
+   "id": "lds/resampling#def-cv-estimate",
+   "site": "lds",
+   "page": "resampling",
+   "div": "def-cv-estimate",
+   "kind": "def",
+   "title": "cv estimate",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lds/chapters/resampling.html#def-cv-estimate"
+  },
+  {
+   "id": "lds/resampling#def-fold-assignment",
+   "site": "lds",
+   "page": "resampling",
+   "div": "def-fold-assignment",
+   "kind": "def",
+   "title": "Fold assignment",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-assignment"
+  },
+  {
+   "id": "lds/resampling#def-fold-mse",
+   "site": "lds",
+   "page": "resampling",
+   "div": "def-fold-mse",
+   "kind": "def",
+   "title": "Fold mean squared error",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lds/chapters/resampling.html#def-fold-mse"
+  },
+  {
+   "id": "mcs/expressions-algorithms#def-algorithm",
+   "site": "mcs",
+   "page": "expressions-algorithms",
+   "div": "def-algorithm",
+   "kind": "def",
+   "title": "Algorithm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm"
+  },
+  {
+   "id": "mcs/expressions-algorithms#def-denotes",
+   "site": "mcs",
+   "page": "expressions-algorithms",
+   "div": "def-denotes",
+   "kind": "def",
+   "title": "Denotes",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes"
+  },
+  {
+   "id": "mcs/expressions-algorithms#def-expression",
+   "site": "mcs",
+   "page": "expressions-algorithms",
+   "div": "def-expression",
+   "kind": "def",
+   "title": "Expression",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression"
   },
   {
    "id": "mcs/functions#def-function",
@@ -302,9 +622,19 @@
    "page": "functions",
    "div": "def-function",
    "kind": "def",
-   "title": "function",
+   "title": "Function, map, mapping, transformation",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-function"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-function"
+  },
+  {
+   "id": "mcs/functions#def-functional",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-functional",
+   "kind": "def",
+   "title": "Functional",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-functional"
   },
   {
    "id": "mcs/functions#def-inverse-function",
@@ -312,39 +642,159 @@
    "page": "functions",
    "div": "def-inverse-function",
    "kind": "def",
-   "title": "inverse function",
+   "title": "Inverse function",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-inverse-function"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-inverse-function"
   },
   {
-   "id": "mcs/proof-writing#def-iff",
+   "id": "mcs/induction#def-proof-by-induction",
    "site": "mcs",
-   "page": "proof-writing",
+   "page": "induction",
+   "div": "def-proof-by-induction",
+   "kind": "def",
+   "title": "Proof by induction",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/induction.html#def-proof-by-induction"
+  },
+  {
+   "id": "mcs/propositional-logic#def-iff",
+   "site": "mcs",
+   "page": "propositional-logic",
    "div": "def-iff",
    "kind": "def",
-   "title": "iff",
+   "title": "If and only if, iff",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-iff"
+   "url": "https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff"
   },
   {
-   "id": "mcs/sets#def-closed-interval",
+   "id": "mcs/set-operations#def-union",
+   "site": "mcs",
+   "page": "set-operations",
+   "div": "def-union",
+   "kind": "def",
+   "title": "Union",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-union"
+  },
+  {
+   "id": "mcs/sets#def-positive-integer",
    "site": "mcs",
    "page": "sets",
+   "div": "def-positive-integer",
+   "kind": "def",
+   "title": "Positive integers",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-positive-integer"
+  },
+  {
+   "id": "mcs/sets#def-real-numbers",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-real-numbers",
+   "kind": "def",
+   "title": "Real numbers",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers"
+  },
+  {
+   "id": "mcs/sets#def-reciprocal",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-reciprocal",
+   "kind": "def",
+   "title": "Reciprocal (multiplicative inverse)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-reciprocal"
+  },
+  {
+   "id": "mcs/sets#def-set",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-set",
+   "kind": "def",
+   "title": "Set",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-set"
+  },
+  {
+   "id": "mcs/subsets#def-closed-interval",
+   "site": "mcs",
+   "page": "subsets",
    "div": "def-closed-interval",
    "kind": "def",
-   "title": "closed interval",
+   "title": "Closed interval",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-closed-interval"
+   "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-closed-interval"
   },
   {
-   "id": "mcs/sets#def-subset",
+   "id": "mcs/subsets#def-collection",
    "site": "mcs",
-   "page": "sets",
+   "page": "subsets",
+   "div": "def-collection",
+   "kind": "def",
+   "title": "Collection of sets, family of sets",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-collection"
+  },
+  {
+   "id": "mcs/subsets#def-interval",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-interval",
+   "kind": "def",
+   "title": "Interval",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval"
+  },
+  {
+   "id": "mcs/subsets#def-open-interval",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-open-interval",
+   "kind": "def",
+   "title": "Open interval",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval"
+  },
+  {
+   "id": "mcs/subsets#def-subset",
+   "site": "mcs",
+   "page": "subsets",
    "div": "def-subset",
    "kind": "def",
-   "title": "subset",
+   "title": "Subset",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-subset"
+   "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset"
+  },
+  {
+   "id": "mds/algebra-basics#def-global-minimizer",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-global-minimizer",
+   "kind": "def",
+   "title": "Global minimizer",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer"
+  },
+  {
+   "id": "mds/algebra-basics#def-maximum",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-maximum",
+   "kind": "def",
+   "title": "Maximum",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum"
+  },
+  {
+   "id": "mds/algebra-basics#def-minimum",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-minimum",
+   "kind": "def",
+   "title": "Minimum",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum"
   },
   {
    "id": "mds/algebra-basics#def-power",
@@ -352,7 +802,7 @@
    "page": "algebra-basics",
    "div": "def-power",
    "kind": "def",
-   "title": "power",
+   "title": "Power",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-power"
   },
@@ -362,7 +812,7 @@
    "page": "algebra-basics",
    "div": "def-square",
    "kind": "def",
-   "title": "square",
+   "title": "Square",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square"
   },
@@ -372,9 +822,59 @@
    "page": "algebra-basics",
    "div": "def-square-root",
    "kind": "def",
-   "title": "square root",
+   "title": "Square root",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root"
+  },
+  {
+   "id": "mds/algebra-basics#def-unsigned-difference",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-unsigned-difference",
+   "kind": "def",
+   "title": "Unsigned difference",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-unsigned-difference"
+  },
+  {
+   "id": "mds/algebra-exponentials#def-logarithm",
+   "site": "mds",
+   "page": "algebra-exponentials",
+   "div": "def-logarithm",
+   "kind": "def",
+   "title": "Logarithm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm"
+  },
+  {
+   "id": "mds/algebra-exponentials#def-natural-log",
+   "site": "mds",
+   "page": "algebra-exponentials",
+   "div": "def-natural-log",
+   "kind": "def",
+   "title": "Natural logarithm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log"
+  },
+  {
+   "id": "mds/algebra-polynomials#def-constant-function",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-constant-function",
+   "kind": "def",
+   "title": "Constant function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function"
+  },
+  {
+   "id": "mds/algebra-polynomials#def-equation-solution",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-equation-solution",
+   "kind": "def",
+   "title": "Solution of an equation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-equation-solution"
   },
   {
    "id": "mds/algebra-polynomials#def-intercept-term",
@@ -382,9 +882,49 @@
    "page": "algebra-polynomials",
    "div": "def-intercept-term",
    "kind": "def",
-   "title": "intercept term",
+   "title": "Intercept term",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term"
+  },
+  {
+   "id": "mds/algebra-polynomials#def-sequence-limit",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-sequence-limit",
+   "kind": "def",
+   "title": "Limit of a sequence",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-sequence-limit"
+  },
+  {
+   "id": "mds/algebra-sums#def-denominator",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-denominator",
+   "kind": "def",
+   "title": "Denominator",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator"
+  },
+  {
+   "id": "mds/algebra-sums#def-numerator",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-numerator",
+   "kind": "def",
+   "title": "Numerator",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator"
+  },
+  {
+   "id": "mds/algebra-sums#def-proportion",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-proportion",
+   "kind": "def",
+   "title": "Proportion",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-proportion"
   },
   {
    "id": "mds/algebra-sums#def-proportional",
@@ -392,7 +932,7 @@
    "page": "algebra-sums",
    "div": "def-proportional",
    "kind": "def",
-   "title": "proportional",
+   "title": "Proportional",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional"
   },
@@ -402,7 +942,7 @@
    "page": "algebra-sums",
    "div": "def-ratio",
    "kind": "def",
-   "title": "ratio",
+   "title": "Ratios",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio"
   },
@@ -412,7 +952,7 @@
    "page": "algebra-sums",
    "div": "def-summation",
    "kind": "def",
-   "title": "summation",
+   "title": "Summation notation",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-summation"
   },
@@ -422,9 +962,69 @@
    "page": "calculus-derivatives",
    "div": "def-derivative",
    "kind": "def",
-   "title": "derivative",
+   "title": "Derivative (rate of change)",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative"
+  },
+  {
+   "id": "mds/calculus-derivatives#def-differentiable",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-differentiable",
+   "kind": "def",
+   "title": "Differentiable function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable"
+  },
+  {
+   "id": "mds/calculus-derivatives#def-limit",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-limit",
+   "kind": "def",
+   "title": "Limit of a function at a point",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit"
+  },
+  {
+   "id": "mds/calculus-derivatives#def-second-derivative",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-second-derivative",
+   "kind": "def",
+   "title": "Second derivative",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative"
+  },
+  {
+   "id": "mds/calculus-derivatives#thm-chain-rule",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "thm-chain-rule",
+   "kind": "thm",
+   "title": "Chain rule",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule"
+  },
+  {
+   "id": "mds/calculus-derivatives#thm-deriv-log",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "thm-deriv-log",
+   "kind": "thm",
+   "title": "Derivative of natural logarithm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-deriv-log"
+  },
+  {
+   "id": "mds/calculus-derivatives#thm-product-rule",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "thm-product-rule",
+   "kind": "thm",
+   "title": "Product rule",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-product-rule"
   },
   {
    "id": "mds/calculus-double-integrals#thm-tonelli-measure",
@@ -432,7 +1032,7 @@
    "page": "calculus-double-integrals",
    "div": "thm-tonelli-measure",
    "kind": "thm",
-   "title": "tonelli measure",
+   "title": "Tonelli\u2019s theorem (measure-theoretic form)",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure"
   },
@@ -442,7 +1042,7 @@
    "page": "calculus-ftc",
    "div": "def-gamma-function",
    "kind": "def",
-   "title": "gamma function",
+   "title": "Gamma function",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function"
   },
@@ -452,7 +1052,7 @@
    "page": "calculus-ftc",
    "div": "thm-ftc-part1",
    "kind": "thm",
-   "title": "ftc part1",
+   "title": "Fundamental Theorem of Calculus, Part 1 (derivative of an integral)",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part1"
   },
@@ -462,7 +1062,7 @@
    "page": "calculus-ftc",
    "div": "thm-integral-even-function",
    "kind": "thm",
-   "title": "integral even function",
+   "title": "The integral of an even function over a symmetric interval is twice its integral over the right half",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-even-function"
   },
@@ -472,7 +1072,7 @@
    "page": "calculus-integration",
    "div": "def-continuous",
    "kind": "def",
-   "title": "continuous",
+   "title": "Continuous function",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous"
   },
@@ -482,9 +1082,39 @@
    "page": "calculus-integration",
    "div": "def-integrand",
    "kind": "def",
-   "title": "integrand",
+   "title": "Integrand",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-integrand"
+  },
+  {
+   "id": "mds/calculus-taylor-series#def-taylor-polynomial",
+   "site": "mds",
+   "page": "calculus-taylor-series",
+   "div": "def-taylor-polynomial",
+   "kind": "def",
+   "title": "Taylor polynomial (Taylor expansion)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-taylor-series.html#def-taylor-polynomial"
+  },
+  {
+   "id": "mds/indicator-functions#def-binary-variable",
+   "site": "mds",
+   "page": "indicator-functions",
+   "div": "def-binary-variable",
+   "kind": "def",
+   "title": "Binary variable",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/indicator-functions.html#def-binary-variable"
+  },
+  {
+   "id": "mds/indicator-functions#def-indicator-function",
+   "site": "mds",
+   "page": "indicator-functions",
+   "div": "def-indicator-function",
+   "kind": "def",
+   "title": "Indicator function, set indicator",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/indicator-functions.html#def-indicator-function"
   },
   {
    "id": "mds/linear-algebra-subspaces#def-full-column-rank",
@@ -502,29 +1132,139 @@
    "page": "measures-integrals",
    "div": "def-integral",
    "kind": "def",
-   "title": "integral",
+   "title": "Integral of a real-valued function",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/measures-integrals.html#def-integral"
   },
   {
-   "id": "pds/expectation#def-cond-expectation",
+   "id": "pds/conditional-expectation#def-cond-expectation",
    "site": "pds",
-   "page": "expectation",
+   "page": "conditional-expectation",
    "div": "def-cond-expectation",
    "kind": "def",
-   "title": "cond expectation",
+   "title": "Conditional expectation",
    "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-cond-expectation"
+   "url": "https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation"
   },
   {
-   "id": "pds/expectation#def-cond-pdf",
+   "id": "pds/covariance#def-correlation",
    "site": "pds",
-   "page": "expectation",
-   "div": "def-cond-pdf",
+   "page": "covariance",
+   "div": "def-correlation",
    "kind": "def",
-   "title": "cond pdf",
+   "title": "Correlation",
    "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-cond-pdf"
+   "url": "https://morrison-lab.github.io/pds/covariance.html#def-correlation"
+  },
+  {
+   "id": "pds/covariance#def-cov",
+   "site": "pds",
+   "page": "covariance",
+   "div": "def-cov",
+   "kind": "def",
+   "title": "Covariance",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/covariance.html#def-cov"
+  },
+  {
+   "id": "pds/covariance-matrix#cor-var-lincom2",
+   "site": "pds",
+   "page": "covariance-matrix",
+   "div": "cor-var-lincom2",
+   "kind": "cor",
+   "title": "Variance of a sum of two random variables",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/covariance-matrix.html#cor-var-lincom2"
+  },
+  {
+   "id": "pds/covariance-matrix#def-cov-vec-x",
+   "site": "pds",
+   "page": "covariance-matrix",
+   "div": "def-cov-vec-x",
+   "kind": "def",
+   "title": "Variance-covariance matrix (covariance matrix, variance matrix)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x"
+  },
+  {
+   "id": "pds/covariance-matrix#thm-cor-bounds",
+   "site": "pds",
+   "page": "covariance-matrix",
+   "div": "thm-cor-bounds",
+   "kind": "thm",
+   "title": "cor bounds",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/covariance-matrix.html#thm-cor-bounds"
+  },
+  {
+   "id": "pds/covariance-matrix#thm-var-lincom",
+   "site": "pds",
+   "page": "covariance-matrix",
+   "div": "thm-var-lincom",
+   "kind": "thm",
+   "title": "Variance of a linear combination",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/covariance-matrix.html#thm-var-lincom"
+  },
+  {
+   "id": "pds/cross-entropy#def-kl-divergence",
+   "site": "pds",
+   "page": "cross-entropy",
+   "div": "def-kl-divergence",
+   "kind": "def",
+   "title": "Kullback\u2013Leibler divergence (KL divergence, relative entropy)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/cross-entropy.html#def-kl-divergence"
+  },
+  {
+   "id": "pds/cumulative-distributions#def-cdf",
+   "site": "pds",
+   "page": "cumulative-distributions",
+   "div": "def-cdf",
+   "kind": "def",
+   "title": "Cumulative distribution function (CDF)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/cumulative-distributions.html#def-cdf"
+  },
+  {
+   "id": "pds/cumulative-distributions#def-quantile-function",
+   "site": "pds",
+   "page": "cumulative-distributions",
+   "div": "def-quantile-function",
+   "kind": "def",
+   "title": "Quantile function (population inverse CDF)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/cumulative-distributions.html#def-quantile-function"
+  },
+  {
+   "id": "pds/cumulative-distributions#thm-cdf-derivative-density",
+   "site": "pds",
+   "page": "cumulative-distributions",
+   "div": "thm-cdf-derivative-density",
+   "kind": "thm",
+   "title": "A piecewise-smooth CDF has its derivative as a density",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/cumulative-distributions.html#thm-cdf-derivative-density"
+  },
+  {
+   "id": "pds/cumulative-distributions#thm-density-sums-to-one",
+   "site": "pds",
+   "page": "cumulative-distributions",
+   "div": "thm-density-sums-to-one",
+   "kind": "thm",
+   "title": "Density functions integrate to 1",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/cumulative-distributions.html#thm-density-sums-to-one"
+  },
+  {
+   "id": "pds/distributions#def-binomial",
+   "site": "pds",
+   "page": "distributions",
+   "div": "def-binomial",
+   "kind": "def",
+   "title": "Binomial distribution",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/distributions.html#def-binomial"
   },
   {
    "id": "pds/expectation#def-expectation",
@@ -532,79 +1272,49 @@
    "page": "expectation",
    "div": "def-expectation",
    "kind": "def",
-   "title": "expectation",
+   "title": "Expectation, expected value, population mean",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/expectation.html#def-expectation"
   },
   {
-   "id": "pds/expectation#def-input",
+   "id": "pds/expectation#lem-linearity-finite-sum",
    "site": "pds",
    "page": "expectation",
-   "div": "def-input",
-   "kind": "def",
-   "title": "input",
+   "div": "lem-linearity-finite-sum",
+   "kind": "lem",
+   "title": "Linearity of expectation for finite sums",
    "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-input"
+   "url": "https://morrison-lab.github.io/pds/expectation.html#lem-linearity-finite-sum"
   },
   {
-   "id": "pds/expectation#def-kl-divergence",
+   "id": "pds/expectation#prp-population-mean-expectation",
    "site": "pds",
    "page": "expectation",
-   "div": "def-kl-divergence",
-   "kind": "def",
-   "title": "kl divergence",
+   "div": "prp-population-mean-expectation",
+   "kind": "prp",
+   "title": "The expectation of a randomly chosen unit\u2019s value is the average over the population",
    "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-kl-divergence"
+   "url": "https://morrison-lab.github.io/pds/expectation.html#prp-population-mean-expectation"
   },
   {
-   "id": "pds/expectation#def-loss-function",
+   "id": "pds/expectation#thm-bernoulli-mean",
    "site": "pds",
    "page": "expectation",
-   "div": "def-loss-function",
-   "kind": "def",
-   "title": "loss function",
+   "div": "thm-bernoulli-mean",
+   "kind": "thm",
+   "title": "Expectation of the Bernoulli distribution",
    "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-loss-function"
+   "url": "https://morrison-lab.github.io/pds/expectation.html#thm-bernoulli-mean"
   },
   {
-   "id": "pds/expectation#def-new-observation",
+   "id": "pds/fubini-tonelli#thm-lie",
    "site": "pds",
-   "page": "expectation",
-   "div": "def-new-observation",
-   "kind": "def",
-   "title": "new observation",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-new-observation"
-  },
-  {
-   "id": "pds/expectation#def-prediction",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-prediction",
-   "kind": "def",
-   "title": "prediction",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-prediction"
-  },
-  {
-   "id": "pds/expectation#def-risk",
-   "site": "pds",
-   "page": "expectation",
-   "div": "def-risk",
-   "kind": "def",
-   "title": "risk",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#def-risk"
-  },
-  {
-   "id": "pds/expectation#thm-lie",
-   "site": "pds",
-   "page": "expectation",
+   "page": "fubini-tonelli",
    "div": "thm-lie",
    "kind": "thm",
-   "title": "lie",
+   "title": "Law of iterated expectations: the mean of a conditional expectation is the mean",
    "external": true,
-   "url": "https://morrison-lab.github.io/pds/expectation.html#thm-lie"
+   "url": "https://morrison-lab.github.io/pds/fubini-tonelli.html#thm-lie"
   },
   {
    "id": "pds/independence#def-iid",
@@ -612,7 +1322,7 @@
    "page": "independence",
    "div": "def-iid",
    "kind": "def",
-   "title": "iid",
+   "title": "Independent and identically distributed",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/independence.html#def-iid"
   },
@@ -622,7 +1332,7 @@
    "page": "independence",
    "div": "def-indpt",
    "kind": "def",
-   "title": "indpt",
+   "title": "Statistical independence",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/independence.html#def-indpt"
   },
@@ -632,9 +1342,39 @@
    "page": "independence",
    "div": "thm-indpt-density",
    "kind": "thm",
-   "title": "indpt density",
+   "title": "Independence with densities: the joint density factors",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/independence.html#thm-indpt-density"
+  },
+  {
+   "id": "pds/joint-conditional#def-cond-pdf",
+   "site": "pds",
+   "page": "joint-conditional",
+   "div": "def-cond-pdf",
+   "kind": "def",
+   "title": "Conditional probability density function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/joint-conditional.html#def-cond-pdf"
+  },
+  {
+   "id": "pds/joint-conditional#def-joint-pdf",
+   "site": "pds",
+   "page": "joint-conditional",
+   "div": "def-joint-pdf",
+   "kind": "def",
+   "title": "Joint probability density function (joint density)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/joint-conditional.html#def-joint-pdf"
+  },
+  {
+   "id": "pds/limit-theorems#cor-mean-iid-moments",
+   "site": "pds",
+   "page": "limit-theorems",
+   "div": "cor-mean-iid-moments",
+   "kind": "cor",
+   "title": "Mean and variance of a sample mean of IID random variables",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/limit-theorems.html#cor-mean-iid-moments"
   },
   {
    "id": "pds/limit-theorems#def-convergence-in-probability",
@@ -642,7 +1382,7 @@
    "page": "limit-theorems",
    "div": "def-convergence-in-probability",
    "kind": "def",
-   "title": "convergence in probability",
+   "title": "Convergence in probability",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/limit-theorems.html#def-convergence-in-probability"
   },
@@ -652,7 +1392,7 @@
    "page": "limit-theorems",
    "div": "thm-sum-iid-moments",
    "kind": "thm",
-   "title": "sum iid moments",
+   "title": "Mean and variance of a sum of IID random variables",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/limit-theorems.html#thm-sum-iid-moments"
   },
@@ -662,9 +1402,19 @@
    "page": "limit-theorems",
    "div": "thm-wlln",
    "kind": "thm",
-   "title": "wlln",
+   "title": "Weak law of large numbers",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/limit-theorems.html#thm-wlln"
+  },
+  {
+   "id": "pds/loss-risk#cor-best-constant",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "cor-best-constant",
+   "kind": "cor",
+   "title": "The mean is the best constant prediction under squared error",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#cor-best-constant"
   },
   {
    "id": "pds/loss-risk#def-input",
@@ -672,9 +1422,29 @@
    "page": "loss-risk",
    "div": "def-input",
    "kind": "def",
-   "title": "input",
+   "title": "Input",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-input"
+  },
+  {
+   "id": "pds/loss-risk#def-loss-function",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-loss-function",
+   "kind": "def",
+   "title": "Loss function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-loss-function"
+  },
+  {
+   "id": "pds/loss-risk#def-new-observation",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-new-observation",
+   "kind": "def",
+   "title": "New observation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-new-observation"
   },
   {
    "id": "pds/loss-risk#def-outcome",
@@ -682,9 +1452,19 @@
    "page": "loss-risk",
    "div": "def-outcome",
    "kind": "def",
-   "title": "outcome",
+   "title": "Outcome",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-outcome"
+  },
+  {
+   "id": "pds/loss-risk#def-prediction",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-prediction",
+   "kind": "def",
+   "title": "Prediction",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-prediction"
   },
   {
    "id": "pds/loss-risk#def-prediction-error",
@@ -692,9 +1472,49 @@
    "page": "loss-risk",
    "div": "def-prediction-error",
    "kind": "def",
-   "title": "prediction error",
+   "title": "Prediction error",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error"
+  },
+  {
+   "id": "pds/loss-risk#def-risk",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-risk",
+   "kind": "def",
+   "title": "Risk (expected loss)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-risk"
+  },
+  {
+   "id": "pds/loss-risk#def-squared-error-loss",
+   "site": "pds",
+   "page": "loss-risk",
+   "div": "def-squared-error-loss",
+   "kind": "def",
+   "title": "Squared error loss",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss"
+  },
+  {
+   "id": "pds/moments#def-moment",
+   "site": "pds",
+   "page": "moments",
+   "div": "def-moment",
+   "kind": "def",
+   "title": "Raw moment",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/moments.html#def-moment"
+  },
+  {
+   "id": "pds/multivariate-gaussian#def-mvn",
+   "site": "pds",
+   "page": "multivariate-gaussian",
+   "div": "def-mvn",
+   "kind": "def",
+   "title": "Multivariate normal distribution (multivariate Gaussian distribution)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/multivariate-gaussian.html#def-mvn"
   },
   {
    "id": "pds/probability-basics#def-complement",
@@ -702,7 +1522,7 @@
    "page": "probability-basics",
    "div": "def-complement",
    "kind": "def",
-   "title": "complement",
+   "title": "Complement of an event",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-complement"
   },
@@ -712,7 +1532,7 @@
    "page": "probability-basics",
    "div": "def-conditional-prob",
    "kind": "def",
-   "title": "conditional prob",
+   "title": "Conditional probability",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-conditional-prob"
   },
@@ -722,9 +1542,19 @@
    "page": "probability-basics",
    "div": "def-event",
    "kind": "def",
-   "title": "event",
+   "title": "Event",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-event"
+  },
+  {
+   "id": "pds/probability-basics#def-occurs",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "def-occurs",
+   "kind": "def",
+   "title": "Occurrence of an event",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-occurs"
   },
   {
    "id": "pds/probability-basics#def-odds",
@@ -732,7 +1562,7 @@
    "page": "probability-basics",
    "div": "def-odds",
    "kind": "def",
-   "title": "odds",
+   "title": "Odds",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-odds"
   },
@@ -742,7 +1572,7 @@
    "page": "probability-basics",
    "div": "def-probability",
    "kind": "def",
-   "title": "probability",
+   "title": "Probability measure (probability function)",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-probability"
   },
@@ -752,9 +1582,19 @@
    "page": "probability-basics",
    "div": "def-random-choice",
    "kind": "def",
-   "title": "random choice",
+   "title": "Choosing at random",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/probability-basics.html#def-random-choice"
+  },
+  {
+   "id": "pds/probability-basics#thm-bayes",
+   "site": "pds",
+   "page": "probability-basics",
+   "div": "thm-bayes",
+   "kind": "thm",
+   "title": "Bayes\u2019 theorem: reversing a conditional probability multiplies it by a ratio of probabilities",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/probability-basics.html#thm-bayes"
   },
   {
    "id": "pds/random-variables#def-bernoulli",
@@ -762,19 +1602,9 @@
    "page": "random-variables",
    "div": "def-bernoulli",
    "kind": "def",
-   "title": "bernoulli",
+   "title": "Bernoulli distribution",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-bernoulli"
-  },
-  {
-   "id": "pds/random-variables#def-cdf",
-   "site": "pds",
-   "page": "random-variables",
-   "div": "def-cdf",
-   "kind": "def",
-   "title": "cdf",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-cdf"
   },
   {
    "id": "pds/random-variables#def-continuous-rv",
@@ -782,7 +1612,7 @@
    "page": "random-variables",
    "div": "def-continuous-rv",
    "kind": "def",
-   "title": "continuous rv",
+   "title": "Continuous random variable",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv"
   },
@@ -792,19 +1622,19 @@
    "page": "random-variables",
    "div": "def-discrete-rv",
    "kind": "def",
-   "title": "discrete rv",
+   "title": "Discrete random variable",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv"
   },
   {
-   "id": "pds/random-variables#def-joint-pdf",
+   "id": "pds/random-variables#def-distribution",
    "site": "pds",
    "page": "random-variables",
-   "div": "def-joint-pdf",
+   "div": "def-distribution",
    "kind": "def",
-   "title": "joint pdf",
+   "title": "Distribution, probability distribution",
    "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-joint-pdf"
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-distribution"
   },
   {
    "id": "pds/random-variables#def-normal",
@@ -812,7 +1642,7 @@
    "page": "random-variables",
    "div": "def-normal",
    "kind": "def",
-   "title": "normal",
+   "title": "Normal distribution (Gaussian distribution)",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-normal"
   },
@@ -822,7 +1652,7 @@
    "page": "random-variables",
    "div": "def-pdf",
    "kind": "def",
-   "title": "pdf",
+   "title": "Probability density function (PDF)",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-pdf"
   },
@@ -832,7 +1662,7 @@
    "page": "random-variables",
    "div": "def-pmf",
    "kind": "def",
-   "title": "pmf",
+   "title": "Probability mass function (PMF)",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-pmf"
   },
@@ -842,7 +1672,7 @@
    "page": "random-variables",
    "div": "def-random-variable",
    "kind": "def",
-   "title": "random variable",
+   "title": "Random variable",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-random-variable"
   },
@@ -852,9 +1682,19 @@
    "page": "random-variables",
    "div": "def-range",
    "kind": "def",
-   "title": "range",
+   "title": "Range of a random variable",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-range"
+  },
+  {
+   "id": "pds/random-variables#def-realization",
+   "site": "pds",
+   "page": "random-variables",
+   "div": "def-realization",
+   "kind": "def",
+   "title": "Realization (observed value)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-realization"
   },
   {
    "id": "pds/random-variables#def-std-normal",
@@ -862,29 +1702,19 @@
    "page": "random-variables",
    "div": "def-std-normal",
    "kind": "def",
-   "title": "std normal",
+   "title": "Standard normal distribution",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/random-variables.html#def-std-normal"
   },
   {
-   "id": "pds/random-variables#thm-cdf-derivative-density",
+   "id": "pds/random-variables#def-uniform",
    "site": "pds",
    "page": "random-variables",
-   "div": "thm-cdf-derivative-density",
-   "kind": "thm",
-   "title": "cdf derivative density",
+   "div": "def-uniform",
+   "kind": "def",
+   "title": "Uniform distribution on an interval",
    "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#thm-cdf-derivative-density"
-  },
-  {
-   "id": "pds/random-variables#thm-density-sums-to-one",
-   "site": "pds",
-   "page": "random-variables",
-   "div": "thm-density-sums-to-one",
-   "kind": "thm",
-   "title": "density sums to one",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/random-variables.html#thm-density-sums-to-one"
+   "url": "https://morrison-lab.github.io/pds/random-variables.html#def-uniform"
   },
   {
    "id": "pds/variance-covariance#def-cond-variance",
@@ -892,29 +1722,9 @@
    "page": "variance-covariance",
    "div": "def-cond-variance",
    "kind": "def",
-   "title": "cond variance",
+   "title": "Conditional variance",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-cond-variance"
-  },
-  {
-   "id": "pds/variance-covariance#def-correlation",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-correlation",
-   "kind": "def",
-   "title": "correlation",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation"
-  },
-  {
-   "id": "pds/variance-covariance#def-cov",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "def-cov",
-   "kind": "def",
-   "title": "cov",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-cov"
   },
   {
    "id": "pds/variance-covariance#def-deviation",
@@ -922,7 +1732,7 @@
    "page": "variance-covariance",
    "div": "def-deviation",
    "kind": "def",
-   "title": "deviation",
+   "title": "Deviation",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation"
   },
@@ -932,9 +1742,19 @@
    "page": "variance-covariance",
    "div": "def-deviation-pop-mean",
    "kind": "def",
-   "title": "deviation pop mean",
+   "title": "Deviation from a population or subpopulation mean",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean"
+  },
+  {
+   "id": "pds/variance-covariance#def-homosked",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "def-homosked",
+   "kind": "def",
+   "title": "Homoskedasticity",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-homosked"
   },
   {
    "id": "pds/variance-covariance#def-precision",
@@ -942,7 +1762,7 @@
    "page": "variance-covariance",
    "div": "def-precision",
    "kind": "def",
-   "title": "precision",
+   "title": "Precision",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-precision"
   },
@@ -952,7 +1772,7 @@
    "page": "variance-covariance",
    "div": "def-sd",
    "kind": "def",
-   "title": "sd",
+   "title": "Standard deviation",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-sd"
   },
@@ -962,7 +1782,7 @@
    "page": "variance-covariance",
    "div": "def-variance",
    "kind": "def",
-   "title": "variance",
+   "title": "Variance",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-variance"
   },
@@ -972,19 +1792,9 @@
    "page": "variance-covariance",
    "div": "lem-second-moment-variance",
    "kind": "lem",
-   "title": "second moment variance",
+   "title": "The second moment is the variance plus the squared mean",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#lem-second-moment-variance"
-  },
-  {
-   "id": "pds/variance-covariance#thm-cor-bounds",
-   "site": "pds",
-   "page": "variance-covariance",
-   "div": "thm-cor-bounds",
-   "kind": "thm",
-   "title": "cor bounds",
-   "external": true,
-   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#thm-cor-bounds"
   },
   {
    "id": "pds/variance-covariance#thm-total-variance",
@@ -992,7 +1802,7 @@
    "page": "variance-covariance",
    "div": "thm-total-variance",
    "kind": "thm",
-   "title": "total variance",
+   "title": "Law of total variance (conditional variance formula, Eve\u2019s law, variance decomposition formula)",
    "external": true,
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#thm-total-variance"
   },
@@ -6582,9 +7392,39 @@
    "page": "optimization-constrained",
    "div": "def-optimization-algorithm",
    "kind": "def",
-   "title": "optimization algorithm",
+   "title": "Optimization algorithm",
    "external": true,
    "url": "https://morrison-lab.github.io/vcods/optimization-constrained.html#def-optimization-algorithm"
+  },
+  {
+   "id": "vcods/optimization-critical-points#def-critical-point",
+   "site": "vcods",
+   "page": "optimization-critical-points",
+   "div": "def-critical-point",
+   "kind": "def",
+   "title": "Critical point",
+   "external": true,
+   "url": "https://morrison-lab.github.io/vcods/optimization-critical-points.html#def-critical-point"
+  },
+  {
+   "id": "vcods/vector-calculus-gradients#def-partial-derivative",
+   "site": "vcods",
+   "page": "vector-calculus-gradients",
+   "div": "def-partial-derivative",
+   "kind": "def",
+   "title": "Partial derivative",
+   "external": true,
+   "url": "https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-partial-derivative"
+  },
+  {
+   "id": "vcods/vector-calculus-hessian#def-continuous-on",
+   "site": "vcods",
+   "page": "vector-calculus-hessian",
+   "div": "def-continuous-on",
+   "kind": "def",
+   "title": "Continuity on a set in several variables",
+   "external": true,
+   "url": "https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-continuous-on"
   },
   {
    "id": "vcods/vector-calculus-hessian#def-hessian",
@@ -6592,9 +7432,19 @@
    "page": "vector-calculus-hessian",
    "div": "def-hessian",
    "kind": "def",
-   "title": "hessian",
+   "title": "Hessian matrix",
    "external": true,
    "url": "https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-hessian"
+  },
+  {
+   "id": "vcods/vector-calculus-hessian#def-second-partial-derivative",
+   "site": "vcods",
+   "page": "vector-calculus-hessian",
+   "div": "def-second-partial-derivative",
+   "kind": "def",
+   "title": "Second partial derivative",
+   "external": true,
+   "url": "https://morrison-lab.github.io/vcods/vector-calculus-hessian.html#def-second-partial-derivative"
   }
  ],
  "edges": [
@@ -6732,6 +7582,10 @@
   ],
   [
    "sds/bayesian-inference#def-hierarchical-model",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "sds/bayesian-inference#def-hierarchical-model",
    "sds/bayesian-inference#def-parameter-space"
   ],
   [
@@ -6740,11 +7594,23 @@
   ],
   [
    "sds/bayesian-inference#def-hyperparameter",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "sds/bayesian-inference#def-hyperparameter",
    "sds/bayesian-inference#def-hierarchical-model"
   ],
   [
    "sds/bayesian-inference#def-hyperparameter",
    "sds/bayesian-inference#def-parameter-space"
+  ],
+  [
+   "sds/bayesian-inference#def-hyperprior",
+   "pds/joint-conditional#def-joint-pdf"
+  ],
+  [
+   "sds/bayesian-inference#def-hyperprior",
+   "pds/random-variables#def-pdf"
   ],
   [
    "sds/bayesian-inference#def-hyperprior",
@@ -6780,7 +7646,11 @@
   ],
   [
    "sds/bayesian-inference#def-posterior",
-   "pds/expectation#def-cond-pdf"
+   "pds/joint-conditional#def-cond-pdf"
+  ],
+  [
+   "sds/bayesian-inference#def-posterior-predictive",
+   "pds/independence#def-indpt"
   ],
   [
    "sds/bayesian-inference#def-posterior-predictive",
@@ -6904,6 +7774,10 @@
   ],
   [
    "sds/categorical-tests#def-cochran-armitage-test",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/categorical-tests#def-cochran-armitage-test",
    "sds/categorical-tests#def-outcome-risk"
   ],
   [
@@ -6997,6 +7871,10 @@
   [
    "sds/categorical-tests#def-risk-ratio",
    "sds/data#def-binary-var"
+  ],
+  [
+   "sds/categorical-tests#def-trend-statistic",
+   "pds/loss-risk#def-outcome"
   ],
   [
    "sds/categorical-tests#def-trend-statistic",
@@ -7100,6 +7978,18 @@
   ],
   [
    "sds/categorical-tests#thm-trend-null-mean",
+   "pds/distributions#def-binomial"
+  ],
+  [
+   "sds/categorical-tests#thm-trend-null-mean",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/categorical-tests#thm-trend-null-mean",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/categorical-tests#thm-trend-null-mean",
    "sds/categorical-tests#def-outcome-risk"
   ],
   [
@@ -7108,11 +7998,39 @@
   ],
   [
    "sds/categorical-tests#thm-trend-null-variance",
+   "pds/distributions#def-binomial"
+  ],
+  [
+   "sds/categorical-tests#thm-trend-null-variance",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/categorical-tests#thm-trend-null-variance",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/categorical-tests#thm-trend-null-variance",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/categorical-tests#thm-trend-null-variance",
    "sds/categorical-tests#def-outcome-risk"
   ],
   [
    "sds/categorical-tests#thm-trend-null-variance",
    "sds/categorical-tests#def-trend-statistic"
+  ],
+  [
+   "sds/classification#def-agent-only-rate",
+   "pds/probability-basics#def-complement"
+  ],
+  [
+   "sds/classification#def-agent-only-rate",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "sds/classification#def-agent-only-rate",
+   "pds/probability-basics#def-probability"
   ],
   [
    "sds/classification#def-agent-only-rate",
@@ -7288,6 +8206,10 @@
   ],
   [
    "sds/classification#def-estimated-negative-agreement",
+   "mds/algebra-sums#def-proportion"
+  ],
+  [
+   "sds/classification#def-estimated-negative-agreement",
    "sds/classification#def-agreement-table"
   ],
   [
@@ -7324,6 +8246,10 @@
   ],
   [
    "sds/classification#def-estimated-positive-agreement",
+   "mds/algebra-sums#def-proportion"
+  ],
+  [
+   "sds/classification#def-estimated-positive-agreement",
    "sds/classification#def-agreement-table"
   ],
   [
@@ -7340,6 +8266,14 @@
   ],
   [
    "sds/classification#def-false-negative",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "sds/classification#def-false-negative",
+   "pds/probability-basics#def-occurs"
+  ],
+  [
+   "sds/classification#def-false-negative",
    "sds/classification#def-diagnostic-test"
   ],
   [
@@ -7348,11 +8282,39 @@
   ],
   [
    "sds/classification#def-false-positive",
+   "pds/probability-basics#def-complement"
+  ],
+  [
+   "sds/classification#def-false-positive",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "sds/classification#def-false-positive",
+   "pds/probability-basics#def-occurs"
+  ],
+  [
+   "sds/classification#def-false-positive",
    "sds/classification#def-diagnostic-test"
   ],
   [
    "sds/classification#def-false-positive",
    "sds/classification#def-positive-classification"
+  ],
+  [
+   "sds/classification#def-negative-agreement",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "sds/classification#def-negative-agreement",
+   "pds/probability-basics#def-complement"
+  ],
+  [
+   "sds/classification#def-negative-agreement",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "sds/classification#def-negative-agreement",
+   "pds/probability-basics#def-probability"
   ],
   [
    "sds/classification#def-negative-agreement",
@@ -7392,11 +8354,19 @@
   ],
   [
    "sds/classification#def-npv",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/classification#def-npv",
    "sds/classification#def-diagnostic-test"
   ],
   [
    "sds/classification#def-npv",
    "sds/classification#def-negative-classification"
+  ],
+  [
+   "sds/classification#def-number-needed-to-evaluate",
+   "mcs/sets#def-reciprocal"
   ],
   [
    "sds/classification#def-number-needed-to-evaluate",
@@ -7428,6 +8398,22 @@
   ],
   [
    "sds/classification#def-positive-agreement",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "sds/classification#def-positive-agreement",
+   "pds/probability-basics#def-complement"
+  ],
+  [
+   "sds/classification#def-positive-agreement",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "sds/classification#def-positive-agreement",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/classification#def-positive-agreement",
    "sds/classification#def-positive-classification"
   ],
   [
@@ -7457,6 +8443,10 @@
   [
    "sds/classification#def-positive-classification",
    "sds/exploratory-descriptive#def-population"
+  ],
+  [
+   "sds/classification#def-ppv",
+   "pds/probability-basics#def-probability"
   ],
   [
    "sds/classification#def-ppv",
@@ -7492,6 +8482,10 @@
   ],
   [
    "sds/classification#def-sensitivity",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/classification#def-sensitivity",
    "sds/classification#def-diagnostic-test"
   ],
   [
@@ -7500,6 +8494,10 @@
   ],
   [
    "sds/classification#def-specificity",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/classification#def-specificity",
    "sds/classification#def-diagnostic-test"
   ],
   [
@@ -7508,6 +8506,18 @@
   ],
   [
    "sds/classification#def-true-negative",
+   "pds/probability-basics#def-complement"
+  ],
+  [
+   "sds/classification#def-true-negative",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "sds/classification#def-true-negative",
+   "pds/probability-basics#def-occurs"
+  ],
+  [
+   "sds/classification#def-true-negative",
    "sds/classification#def-diagnostic-test"
   ],
   [
@@ -7516,11 +8526,23 @@
   ],
   [
    "sds/classification#def-true-positive",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "sds/classification#def-true-positive",
+   "pds/probability-basics#def-occurs"
+  ],
+  [
+   "sds/classification#def-true-positive",
    "sds/classification#def-diagnostic-test"
   ],
   [
    "sds/classification#def-true-positive",
    "sds/classification#def-positive-classification"
+  ],
+  [
+   "sds/classification#thm-neg-agreement-harmonic",
+   "lads/linear-algebra-vectors#def-harmonic-mean"
   ],
   [
    "sds/classification#thm-neg-agreement-harmonic",
@@ -7568,6 +8590,38 @@
   ],
   [
    "sds/classification#thm-nne-expected-true-positives",
+   "mds/indicator-functions#def-indicator-function"
+  ],
+  [
+   "sds/classification#thm-nne-expected-true-positives",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/classification#thm-nne-expected-true-positives",
+   "pds/expectation#lem-linearity-finite-sum"
+  ],
+  [
+   "sds/classification#thm-nne-expected-true-positives",
+   "pds/expectation#thm-bernoulli-mean"
+  ],
+  [
+   "sds/classification#thm-nne-expected-true-positives",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "sds/classification#thm-nne-expected-true-positives",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/classification#thm-nne-expected-true-positives",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
+   "sds/classification#thm-nne-expected-true-positives",
+   "pds/random-variables#def-bernoulli"
+  ],
+  [
+   "sds/classification#thm-nne-expected-true-positives",
    "sds/classification#def-diagnostic-test"
   ],
   [
@@ -7589,6 +8643,14 @@
   [
    "sds/classification#thm-nne-expected-true-positives",
    "sds/exploratory-descriptive#def-population"
+  ],
+  [
+   "sds/classification#thm-nne-ratio-form",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "sds/classification#thm-nne-ratio-form",
+   "mds/algebra-sums#def-summation"
   ],
   [
    "sds/classification#thm-nne-ratio-form",
@@ -7617,6 +8679,10 @@
   [
    "sds/classification#thm-nne-ratio-form",
    "sds/classification#thm-ppv-sens-spec-prev"
+  ],
+  [
+   "sds/classification#thm-pos-agreement-harmonic",
+   "lads/linear-algebra-vectors#def-harmonic-mean"
   ],
   [
    "sds/classification#thm-pos-agreement-harmonic",
@@ -7716,6 +8782,30 @@
   ],
   [
    "sds/constructing-estimators#cor-plug-in-variance",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "sds/constructing-estimators#cor-plug-in-variance",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "sds/constructing-estimators#cor-plug-in-variance",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/constructing-estimators#cor-plug-in-variance",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "sds/constructing-estimators#cor-plug-in-variance",
+   "pds/variance-covariance#def-deviation"
+  ],
+  [
+   "sds/constructing-estimators#cor-plug-in-variance",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/constructing-estimators#cor-plug-in-variance",
    "sds/constructing-estimators#def-plug-in-estimate"
   ],
   [
@@ -7732,6 +8822,18 @@
   ],
   [
    "sds/constructing-estimators#def-estimating-equation",
+   "mcs/functions#def-function"
+  ],
+  [
+   "sds/constructing-estimators#def-estimating-equation",
+   "mds/algebra-polynomials#def-equation-solution"
+  ],
+  [
+   "sds/constructing-estimators#def-estimating-equation",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "sds/constructing-estimators#def-estimating-equation",
    "sds/estimation#def-estimate"
   ],
   [
@@ -7741,6 +8843,10 @@
   [
    "sds/constructing-estimators#def-estimating-equation",
    "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "sds/constructing-estimators#def-estimation-strategy",
+   "mcs/sets#def-set"
   ],
   [
    "sds/constructing-estimators#def-estimation-strategy",
@@ -7756,7 +8862,19 @@
   ],
   [
    "sds/constructing-estimators#def-inclusion-probability",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/constructing-estimators#def-inclusion-probability",
    "sds/exploratory-descriptive#def-population"
+  ],
+  [
+   "sds/constructing-estimators#def-ipw-estimate",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/constructing-estimators#def-ipw-estimate",
+   "pds/random-variables#def-realization"
   ],
   [
    "sds/constructing-estimators#def-ipw-estimate",
@@ -7784,6 +8902,22 @@
   ],
   [
    "sds/constructing-estimators#def-m-estimate",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "sds/constructing-estimators#def-m-estimate",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "sds/constructing-estimators#def-m-estimate",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/constructing-estimators#def-m-estimate",
+   "pds/loss-risk#def-loss-function"
+  ],
+  [
+   "sds/constructing-estimators#def-m-estimate",
    "sds/estimation#def-estimand"
   ],
   [
@@ -7800,6 +8934,14 @@
   ],
   [
    "sds/constructing-estimators#def-method-of-moments",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/constructing-estimators#def-method-of-moments",
+   "pds/moments#def-moment"
+  ],
+  [
+   "sds/constructing-estimators#def-method-of-moments",
    "sds/constructing-estimators#def-sample-moment"
   ],
   [
@@ -7809,6 +8951,14 @@
   [
    "sds/constructing-estimators#def-method-of-moments",
    "sds/exploratory-descriptive#def-population-parameter"
+  ],
+  [
+   "sds/constructing-estimators#def-penalized-estimate",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "sds/constructing-estimators#def-penalized-estimate",
+   "mds/algebra-basics#def-global-minimizer"
   ],
   [
    "sds/constructing-estimators#def-penalized-estimate",
@@ -7831,6 +8981,18 @@
    "sds/exploratory-descriptive#def-sample-mean"
   ],
   [
+   "sds/constructing-estimators#def-penalty",
+   "mcs/functions#def-function"
+  ],
+  [
+   "sds/constructing-estimators#def-penalty",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "sds/constructing-estimators#def-plug-in-estimate",
+   "mcs/functions#def-functional"
+  ],
+  [
    "sds/constructing-estimators#def-plug-in-estimate",
    "sds/estimation#def-estimand"
   ],
@@ -7841,6 +9003,10 @@
   [
    "sds/constructing-estimators#def-plug-in-estimate",
    "sds/nonparametric-models#def-empirical-distribution"
+  ],
+  [
+   "sds/constructing-estimators#def-posterior-mean",
+   "pds/expectation#def-expectation"
   ],
   [
    "sds/constructing-estimators#def-posterior-mean",
@@ -7856,7 +9022,59 @@
   ],
   [
    "sds/constructing-estimators#def-sample-moment",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "sds/constructing-estimators#def-sample-moment",
+   "mds/algebra-basics#def-power"
+  ],
+  [
+   "sds/constructing-estimators#def-sample-moment",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "sds/constructing-estimators#def-sample-moment",
    "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/constructing-estimators#lem-uniform-max-moments",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "sds/constructing-estimators#lem-uniform-max-moments",
+   "pds/cumulative-distributions#def-cdf"
+  ],
+  [
+   "sds/constructing-estimators#lem-uniform-max-moments",
+   "pds/independence#def-iid"
+  ],
+  [
+   "sds/constructing-estimators#lem-uniform-max-moments",
+   "pds/moments#def-moment"
+  ],
+  [
+   "sds/constructing-estimators#lem-uniform-max-moments",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "sds/constructing-estimators#lem-uniform-max-moments",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/constructing-estimators#lem-uniform-max-moments",
+   "pds/random-variables#def-uniform"
+  ],
+  [
+   "sds/constructing-estimators#thm-ipw-estimate",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "sds/constructing-estimators#thm-ipw-estimate",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/constructing-estimators#thm-ipw-estimate",
+   "pds/expectation#thm-bernoulli-mean"
   ],
   [
    "sds/constructing-estimators#thm-ipw-estimate",
@@ -7865,6 +9083,46 @@
   [
    "sds/constructing-estimators#thm-ipw-estimate",
    "sds/constructing-estimators#def-ipw-estimate"
+  ],
+  [
+   "sds/constructing-estimators#thm-penalized-mean",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "sds/constructing-estimators#thm-penalized-mean",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "sds/constructing-estimators#thm-penalized-mean",
+   "mds/algebra-basics#def-unsigned-difference"
+  ],
+  [
+   "sds/constructing-estimators#thm-penalized-mean",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/constructing-estimators#thm-penalized-mean",
+   "pds/loss-risk#cor-best-constant"
+  ],
+  [
+   "sds/constructing-estimators#thm-penalized-mean",
+   "pds/loss-risk#def-squared-error-loss"
+  ],
+  [
+   "sds/constructing-estimators#thm-penalized-mean",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/constructing-estimators#thm-penalized-mean",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "sds/constructing-estimators#thm-penalized-mean",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/constructing-estimators#thm-penalized-mean",
+   "pds/random-variables#def-realization"
   ],
   [
    "sds/constructing-estimators#thm-penalized-mean",
@@ -7885,6 +9143,26 @@
   [
    "sds/constructing-estimators#thm-penalized-mean",
    "sds/nonparametric-models#def-empirical-distribution"
+  ],
+  [
+   "sds/constructing-estimators#thm-plug-in-expectation",
+   "mcs/functions#def-function"
+  ],
+  [
+   "sds/constructing-estimators#thm-plug-in-expectation",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/constructing-estimators#thm-plug-in-expectation",
+   "pds/expectation#prp-population-mean-expectation"
+  ],
+  [
+   "sds/constructing-estimators#thm-plug-in-expectation",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
+   "sds/constructing-estimators#thm-plug-in-expectation",
+   "pds/random-variables#def-realization"
   ],
   [
    "sds/constructing-estimators#thm-plug-in-expectation",
@@ -7932,6 +9210,22 @@
   ],
   [
    "sds/constructing-estimators#thm-squared-error-mean",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/constructing-estimators#thm-squared-error-mean",
+   "pds/loss-risk#cor-best-constant"
+  ],
+  [
+   "sds/constructing-estimators#thm-squared-error-mean",
+   "pds/loss-risk#def-squared-error-loss"
+  ],
+  [
+   "sds/constructing-estimators#thm-squared-error-mean",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "sds/constructing-estimators#thm-squared-error-mean",
    "sds/constructing-estimators#def-m-estimate"
   ],
   [
@@ -7945,6 +9239,26 @@
   [
    "sds/constructing-estimators#thm-squared-error-mean",
    "sds/nonparametric-models#def-empirical-distribution"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-ml",
+   "pds/independence#def-iid"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-ml",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-ml",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-ml",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-ml",
+   "pds/random-variables#def-uniform"
   ],
   [
    "sds/constructing-estimators#thm-uniform-ml",
@@ -7964,6 +9278,22 @@
   ],
   [
    "sds/constructing-estimators#thm-uniform-ml-mse",
+   "pds/independence#def-iid"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-ml-mse",
+   "pds/moments#def-moment"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-ml-mse",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-ml-mse",
+   "pds/random-variables#def-uniform"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-ml-mse",
    "sds/constructing-estimators#lem-uniform-max-moments"
   ],
   [
@@ -7980,6 +9310,26 @@
   ],
   [
    "sds/constructing-estimators#thm-uniform-moments",
+   "pds/independence#def-iid"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments",
+   "pds/moments#def-moment"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments",
+   "pds/random-variables#def-uniform"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments",
    "sds/constructing-estimators#def-method-of-moments"
   ],
   [
@@ -7993,6 +9343,34 @@
   [
    "sds/constructing-estimators#thm-uniform-moments",
    "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments-mse",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments-mse",
+   "pds/independence#def-iid"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments-mse",
+   "pds/limit-theorems#cor-mean-iid-moments"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments-mse",
+   "pds/moments#def-moment"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments-mse",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments-mse",
+   "pds/random-variables#def-uniform"
+  ],
+  [
+   "sds/constructing-estimators#thm-uniform-moments-mse",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "sds/constructing-estimators#thm-uniform-moments-mse",
@@ -8088,7 +9466,19 @@
   ],
   [
    "sds/correlation-regression#def-homoskedastic",
+   "pds/variance-covariance#def-homosked"
+  ],
+  [
+   "sds/correlation-regression#def-homoskedastic",
    "sds/correlation-regression#def-cond-gaussian"
+  ],
+  [
+   "sds/correlation-regression#def-linear-regression",
+   "lads/linear-algebra-vectors#def-lincom-coefficient"
+  ],
+  [
+   "sds/correlation-regression#def-linear-regression",
+   "mds/algebra-polynomials#def-intercept-term"
   ],
   [
    "sds/correlation-regression#def-linear-regression",
@@ -8097,6 +9487,10 @@
   [
    "sds/correlation-regression#def-linear-regression",
    "sds/correlation-regression#def-homoskedastic"
+  ],
+  [
+   "sds/correlation-regression#def-normal-equations",
+   "lads/linear-algebra-least-squares#def-normal-equations"
   ],
   [
    "sds/correlation-regression#def-normal-equations",
@@ -8120,11 +9514,15 @@
   ],
   [
    "sds/correlation-regression#def-population-correlation",
-   "pds/variance-covariance#def-cov"
+   "pds/covariance#def-cov"
   ],
   [
    "sds/correlation-regression#def-population-correlation",
    "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/correlation-regression#def-rss",
+   "lds/first-regression-model#def-residual"
   ],
   [
    "sds/correlation-regression#def-slr",
@@ -8133,6 +9531,14 @@
   [
    "sds/correlation-regression#def-slr-covariate-vector",
    "sds/correlation-regression#def-slr"
+  ],
+  [
+   "sds/correlation-regression#def-slr-deviation",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/correlation-regression#def-slr-deviation",
+   "pds/variance-covariance#def-deviation"
   ],
   [
    "sds/correlation-regression#def-slr-deviation",
@@ -8252,6 +9658,10 @@
   ],
   [
    "sds/correlation-regression#thm-mse-rss",
+   "lds/first-regression-model#def-prediction-mse"
+  ],
+  [
+   "sds/correlation-regression#thm-mse-rss",
    "sds/correlation-regression#def-rss"
   ],
   [
@@ -8320,7 +9730,19 @@
   ],
   [
    "sds/data#def-binary",
+   "mds/indicator-functions#def-binary-variable"
+  ],
+  [
+   "sds/data#def-binary",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/data#def-binary",
    "pds/random-variables#def-range"
+  ],
+  [
+   "sds/data#def-binary-var",
+   "mds/indicator-functions#def-binary-variable"
   ],
   [
    "sds/data#def-indicator-variable",
@@ -8416,6 +9838,22 @@
   ],
   [
    "sds/estimation#thm-residual-noise",
+   "lds/first-regression-model#def-fitted-value"
+  ],
+  [
+   "sds/estimation#thm-residual-noise",
+   "lds/first-regression-model#def-residual"
+  ],
+  [
+   "sds/estimation#thm-residual-noise",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/estimation#thm-residual-noise",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/estimation#thm-residual-noise",
    "sds/estimation#def-estimate"
   ],
   [
@@ -8476,11 +9914,11 @@
   ],
   [
    "sds/estimator-properties#thm-cramer-rao",
-   "pds/variance-covariance#def-correlation"
+   "pds/covariance#def-correlation"
   ],
   [
    "sds/estimator-properties#thm-cramer-rao",
-   "pds/variance-covariance#thm-cor-bounds"
+   "pds/covariance-matrix#thm-cor-bounds"
   ],
   [
    "sds/estimator-properties#thm-cramer-rao",
@@ -8525,6 +9963,10 @@
   [
    "sds/exploratory-descriptive#def-contingency-table",
    "sds/data#def-categorical-var"
+  ],
+  [
+   "sds/exploratory-descriptive#def-covariate-pattern",
+   "mcs/expressions-algorithms#def-denotes"
   ],
   [
    "sds/exploratory-descriptive#def-covariate-pattern",
@@ -8584,6 +10026,10 @@
   ],
   [
    "sds/exploratory-descriptive#def-replicates",
+   "mcs/expressions-algorithms#def-denotes"
+  ],
+  [
+   "sds/exploratory-descriptive#def-replicates",
    "sds/exploratory-descriptive#def-covariate-pattern"
   ],
   [
@@ -8612,7 +10058,7 @@
   ],
   [
    "sds/exploratory-descriptive#def-subpopulation",
-   "mcs/sets#def-subset"
+   "mcs/subsets#def-subset"
   ],
   [
    "sds/exploratory-descriptive#def-subpopulation",
@@ -8652,6 +10098,26 @@
   ],
   [
    "sds/exponential-families#cor-exponential-family-expected-information",
+   "mcs/subsets#def-open-interval"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-expected-information",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-expected-information",
+   "pds/independence#def-iid"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-expected-information",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-expected-information",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-expected-information",
    "sds/exploratory-descriptive#def-observation"
   ],
   [
@@ -8677,6 +10143,30 @@
   [
    "sds/exponential-families#cor-exponential-family-expected-information",
    "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-mle-unique",
+   "mcs/subsets#def-open-interval"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-mle-unique",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-mle-unique",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-mle-unique",
+   "pds/independence#def-iid"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-mle-unique",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/exponential-families#cor-exponential-family-mle-unique",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "sds/exponential-families#cor-exponential-family-mle-unique",
@@ -8756,6 +10246,34 @@
   ],
   [
    "sds/exponential-families#def-glm",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "sds/exponential-families#def-glm",
+   "lads/linear-algebra-vectors#def-linear-combination"
+  ],
+  [
+   "sds/exponential-families#def-glm",
+   "pds/conditional-expectation#def-cond-expectation"
+  ],
+  [
+   "sds/exponential-families#def-glm",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/exponential-families#def-glm",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "sds/exponential-families#def-glm",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/exponential-families#def-glm",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/exponential-families#def-glm",
    "sds/exploratory-descriptive#def-observation"
   ],
   [
@@ -8788,6 +10306,14 @@
   ],
   [
    "sds/exponential-families#def-glm-null-deviance",
+   "mds/algebra-polynomials#def-intercept-term"
+  ],
+  [
+   "sds/exponential-families#def-glm-null-deviance",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "sds/exponential-families#def-glm-null-deviance",
    "sds/exponential-families#def-glm"
   ],
   [
@@ -8804,6 +10330,26 @@
   ],
   [
    "sds/exponential-families#def-glm-saturated-model",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "sds/exponential-families#def-glm-saturated-model",
+   "pds/conditional-expectation#def-cond-expectation"
+  ],
+  [
+   "sds/exponential-families#def-glm-saturated-model",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/exponential-families#def-glm-saturated-model",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "sds/exponential-families#def-glm-saturated-model",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/exponential-families#def-glm-saturated-model",
    "sds/exploratory-descriptive#def-observation"
   ],
   [
@@ -8812,11 +10358,63 @@
   ],
   [
    "sds/exponential-families#def-interaction",
+   "lads/linear-algebra-vectors#def-linear-combination"
+  ],
+  [
+   "sds/exponential-families#def-interaction",
+   "pds/conditional-expectation#def-cond-expectation"
+  ],
+  [
+   "sds/exponential-families#def-interaction",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "sds/exponential-families#def-interaction",
    "sds/exponential-families#def-glm"
   ],
   [
    "sds/exponential-families#def-interaction-term",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "sds/exponential-families#def-interaction-term",
+   "lads/linear-algebra-vectors#def-linear-combination"
+  ],
+  [
+   "sds/exponential-families#def-interaction-term",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "sds/exponential-families#def-interaction-term",
    "sds/exponential-families#def-glm"
+  ],
+  [
+   "sds/exponential-families#def-link-function",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "sds/exponential-families#def-link-function",
+   "lads/linear-algebra-vectors#def-linear-combination"
+  ],
+  [
+   "sds/exponential-families#def-link-function",
+   "mcs/functions#def-inverse-function"
+  ],
+  [
+   "sds/exponential-families#def-link-function",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "sds/exponential-families#def-link-function",
+   "pds/conditional-expectation#def-cond-expectation"
+  ],
+  [
+   "sds/exponential-families#def-link-function",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "sds/exponential-families#def-link-function",
+   "pds/loss-risk#def-outcome"
   ],
   [
    "sds/exponential-families#def-natural-parameter",
@@ -8825,6 +10423,26 @@
   [
    "sds/exponential-families#def-natural-parameter",
    "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/exponential-families#lem-exponential-family-score-derivative",
+   "mcs/subsets#def-open-interval"
+  ],
+  [
+   "sds/exponential-families#lem-exponential-family-score-derivative",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "sds/exponential-families#lem-exponential-family-score-derivative",
+   "pds/independence#def-iid"
+  ],
+  [
+   "sds/exponential-families#lem-exponential-family-score-derivative",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/exponential-families#lem-exponential-family-score-derivative",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "sds/exponential-families#lem-exponential-family-score-derivative",
@@ -8853,6 +10471,38 @@
   [
    "sds/exponential-families#lem-exponential-family-score-derivative",
    "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "mcs/propositional-logic#def-iff"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "mcs/subsets#def-open-interval"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "mds/algebra-basics#def-maximum"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "pds/independence#def-iid"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "sds/exponential-families#thm-exponential-family-mle",
@@ -8903,6 +10553,30 @@
    "sds/sufficiency#def-statistic"
   ],
   [
+   "sds/exponential-families#thm-exponential-family-mle",
+   "vcods/optimization-critical-points#def-critical-point"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-observed-information",
+   "mcs/subsets#def-open-interval"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-observed-information",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-observed-information",
+   "pds/independence#def-iid"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-observed-information",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-observed-information",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
    "sds/exponential-families#thm-exponential-family-observed-information",
    "sds/exploratory-descriptive#def-observation"
   ],
@@ -8941,6 +10615,34 @@
   [
    "sds/exponential-families#thm-exponential-family-observed-information",
    "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-score",
+   "mcs/subsets#def-open-interval"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-score",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-score",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-score",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-score",
+   "pds/independence#def-iid"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-score",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/exponential-families#thm-exponential-family-score",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "sds/exponential-families#thm-exponential-family-score",
@@ -9056,6 +10758,38 @@
   ],
   [
    "sds/glm-fitting#cor-glm-canonical-information",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
+   "lads/linear-algebra-vectors#def-weighted-sum"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
+   "pds/variance-covariance#def-cond-variance"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-information",
    "sds/exploratory-descriptive#def-observation"
   ],
   [
@@ -9100,6 +10834,10 @@
   ],
   [
    "sds/glm-fitting#cor-glm-canonical-newton",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/glm-fitting#cor-glm-canonical-newton",
    "sds/exponential-families#def-canonical-link"
   ],
   [
@@ -9136,6 +10874,26 @@
   ],
   [
    "sds/glm-fitting#def-glm-irls",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "sds/glm-fitting#def-glm-irls",
+   "lads/linear-algebra-vectors#def-weighted-sum"
+  ],
+  [
+   "sds/glm-fitting#def-glm-irls",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "sds/glm-fitting#def-glm-irls",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "sds/glm-fitting#def-glm-irls",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/glm-fitting#def-glm-irls",
    "sds/estimation#def-estimate"
   ],
   [
@@ -9156,7 +10914,83 @@
   ],
   [
    "sds/glm-fitting#def-probit-link",
+   "pds/cumulative-distributions#def-cdf"
+  ],
+  [
+   "sds/glm-fitting#def-probit-link",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/glm-fitting#def-probit-link",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/glm-fitting#def-probit-link",
+   "pds/random-variables#def-bernoulli"
+  ],
+  [
+   "sds/glm-fitting#def-probit-link",
+   "pds/random-variables#def-std-normal"
+  ],
+  [
+   "sds/glm-fitting#def-probit-link",
    "sds/exponential-families#def-link-function"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "lads/linear-algebra-special-matrices#def-diagonal-matrix"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "lads/linear-algebra-vectors#def-weighted-sum"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "mds/calculus-derivatives#thm-chain-rule"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "mds/calculus-derivatives#thm-product-rule"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "pds/conditional-expectation#def-cond-expectation"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-information",
+   "pds/random-variables#def-random-variable"
   ],
   [
    "sds/glm-fitting#thm-glm-information",
@@ -9177,6 +11011,26 @@
   [
    "sds/glm-fitting#thm-glm-information",
    "sds/intro-MLEs#def-score"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-irls-scoring",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-irls-scoring",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-irls-scoring",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-irls-scoring",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-irls-scoring",
+   "pds/loss-risk#def-outcome"
   ],
   [
    "sds/glm-fitting#thm-glm-irls-scoring",
@@ -9205,6 +11059,66 @@
   [
    "sds/glm-fitting#thm-glm-irls-scoring",
    "sds/mle-data-examples#def-fisher-scoring"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "lads/linear-algebra-vectors#def-lincom-coefficient"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "lads/linear-algebra-vectors#def-linear-combination"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "lads/linear-algebra-vectors#def-weighted-sum"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "mcs/functions#def-function"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "mcs/functions#def-inverse-function"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "mds/calculus-derivatives#thm-chain-rule"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "pds/conditional-expectation#def-cond-expectation"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/glm-fitting#thm-glm-score",
+   "pds/variance-covariance#def-cond-variance"
   ],
   [
    "sds/glm-fitting#thm-glm-score",
@@ -9251,6 +11165,10 @@
    "sds/sufficiency#def-statistic"
   ],
   [
+   "sds/glm-fitting#thm-glm-score",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
    "sds/inference#def-alternative-hypothesis",
    "sds/inference#def-null-hypothesis"
   ],
@@ -9280,7 +11198,7 @@
   ],
   [
    "sds/inference#def-confidence-interval",
-   "mcs/sets#def-closed-interval"
+   "mcs/subsets#def-closed-interval"
   ],
   [
    "sds/inference#def-confidence-interval",
@@ -9288,7 +11206,7 @@
   ],
   [
    "sds/inference#def-confidence-set",
-   "mcs/sets#def-closed-interval"
+   "mcs/subsets#def-closed-interval"
   ],
   [
    "sds/inference#def-confidence-set",
@@ -9360,6 +11278,10 @@
   ],
   [
    "sds/inference#def-t-dist",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "sds/inference#def-t-dist",
    "mds/calculus-ftc#def-gamma-function"
   ],
   [
@@ -9385,6 +11307,22 @@
   [
    "sds/inference#lem-gamma-integral",
    "mds/measures-integrals#def-integral"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "mcs/expressions-algorithms#def-denotes"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "mcs/functions#def-function"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "mcs/induction#def-proof-by-induction"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "mcs/subsets#def-collection"
   ],
   [
    "sds/inference#thm-chi-square-sum-squares",
@@ -9420,11 +11358,27 @@
   ],
   [
    "sds/inference#thm-chi-square-sum-squares",
+   "pds/cumulative-distributions#def-cdf"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "pds/cumulative-distributions#thm-cdf-derivative-density"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "pds/cumulative-distributions#thm-density-sums-to-one"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
    "pds/independence#def-indpt"
   ],
   [
    "sds/inference#thm-chi-square-sum-squares",
    "pds/independence#thm-indpt-density"
+  ],
+  [
+   "sds/inference#thm-chi-square-sum-squares",
+   "pds/joint-conditional#def-joint-pdf"
   ],
   [
    "sds/inference#thm-chi-square-sum-squares",
@@ -9436,15 +11390,7 @@
   ],
   [
    "sds/inference#thm-chi-square-sum-squares",
-   "pds/random-variables#def-cdf"
-  ],
-  [
-   "sds/inference#thm-chi-square-sum-squares",
    "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "sds/inference#thm-chi-square-sum-squares",
-   "pds/random-variables#def-joint-pdf"
   ],
   [
    "sds/inference#thm-chi-square-sum-squares",
@@ -9457,14 +11403,6 @@
   [
    "sds/inference#thm-chi-square-sum-squares",
    "pds/random-variables#def-std-normal"
-  ],
-  [
-   "sds/inference#thm-chi-square-sum-squares",
-   "pds/random-variables#thm-cdf-derivative-density"
-  ],
-  [
-   "sds/inference#thm-chi-square-sum-squares",
-   "pds/random-variables#thm-density-sums-to-one"
   ],
   [
    "sds/inference#thm-chi-square-sum-squares",
@@ -9508,6 +11446,14 @@
   ],
   [
    "sds/inference#thm-f-ratio",
+   "pds/cumulative-distributions#def-cdf"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
+   "pds/cumulative-distributions#thm-cdf-derivative-density"
+  ],
+  [
+   "sds/inference#thm-f-ratio",
    "pds/independence#def-indpt"
   ],
   [
@@ -9520,15 +11466,7 @@
   ],
   [
    "sds/inference#thm-f-ratio",
-   "pds/random-variables#def-cdf"
-  ],
-  [
-   "sds/inference#thm-f-ratio",
    "pds/random-variables#def-continuous-rv"
-  ],
-  [
-   "sds/inference#thm-f-ratio",
-   "pds/random-variables#thm-cdf-derivative-density"
   ],
   [
    "sds/inference#thm-f-ratio",
@@ -9541,6 +11479,10 @@
   [
    "sds/inference#thm-f-ratio",
    "sds/inference#lem-gamma-integral"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "mcs/sets#def-real-numbers"
   ],
   [
    "sds/inference#thm-t-ratio",
@@ -9580,6 +11522,14 @@
   ],
   [
    "sds/inference#thm-t-ratio",
+   "pds/cumulative-distributions#def-cdf"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
+   "pds/cumulative-distributions#thm-cdf-derivative-density"
+  ],
+  [
+   "sds/inference#thm-t-ratio",
    "pds/independence#def-indpt"
   ],
   [
@@ -9592,10 +11542,6 @@
   ],
   [
    "sds/inference#thm-t-ratio",
-   "pds/random-variables#def-cdf"
-  ],
-  [
-   "sds/inference#thm-t-ratio",
    "pds/random-variables#def-continuous-rv"
   ],
   [
@@ -9605,10 +11551,6 @@
   [
    "sds/inference#thm-t-ratio",
    "pds/random-variables#def-std-normal"
-  ],
-  [
-   "sds/inference#thm-t-ratio",
-   "pds/random-variables#thm-cdf-derivative-density"
   ],
   [
    "sds/inference#thm-t-ratio",
@@ -9644,11 +11586,11 @@
   ],
   [
    "sds/intro-MLEs#def-model-kl-divergence",
-   "pds/expectation#def-expectation"
+   "pds/cross-entropy#def-kl-divergence"
   ],
   [
    "sds/intro-MLEs#def-model-kl-divergence",
-   "pds/expectation#def-kl-divergence"
+   "pds/expectation#def-expectation"
   ],
   [
    "sds/intro-MLEs#def-model-kl-divergence",
@@ -9736,6 +11678,10 @@
   ],
   [
    "sds/intro-MLEs#thm-information-equality",
+   "pds/covariance-matrix#def-cov-vec-x"
+  ],
+  [
+   "sds/intro-MLEs#thm-information-equality",
    "sds/intro-MLEs#def-einf"
   ],
   [
@@ -9780,6 +11726,26 @@
   ],
   [
    "sds/intro-MLEs#thm-score-vector-mean-zero",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "sds/intro-MLEs#thm-score-vector-mean-zero",
+   "lads/linear-algebra-vectors#def-zero-vector"
+  ],
+  [
+   "sds/intro-MLEs#thm-score-vector-mean-zero",
+   "mcs/sets#def-set"
+  ],
+  [
+   "sds/intro-MLEs#thm-score-vector-mean-zero",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "sds/intro-MLEs#thm-score-vector-mean-zero",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/intro-MLEs#thm-score-vector-mean-zero",
    "sds/intro-MLEs#def-score"
   ],
   [
@@ -9797,6 +11763,10 @@
   [
    "sds/intro-MLEs#thm-wilks",
    "sds/intro-MLEs#thm-dist-mle"
+  ],
+  [
+   "sds/laplace-inla#def-inla",
+   "lads/linear-algebra-vectors#def-weighted-average"
   ],
   [
    "sds/laplace-inla#def-inla",
@@ -9820,11 +11790,35 @@
   ],
   [
    "sds/laplace-inla#def-laplace-approximation",
+   "mds/algebra-exponentials#def-natural-log"
+  ],
+  [
+   "sds/laplace-inla#def-laplace-approximation",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "sds/laplace-inla#def-laplace-approximation",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "sds/laplace-inla#def-laplace-approximation",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/laplace-inla#def-laplace-approximation",
    "sds/bayesian-inference#def-map"
   ],
   [
    "sds/laplace-inla#def-laplace-approximation",
    "sds/bayesian-inference#def-posterior"
+  ],
+  [
+   "sds/laplace-inla#def-latent-gaussian-model",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "sds/laplace-inla#def-latent-gaussian-model",
+   "pds/multivariate-gaussian#def-mvn"
   ],
   [
    "sds/laplace-inla#def-latent-gaussian-model",
@@ -9837,6 +11831,30 @@
   [
    "sds/laplace-inla#def-latent-gaussian-model",
    "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/laplace-inla#thm-laplace-marginal-likelihood",
+   "mds/algebra-exponentials#def-natural-log"
+  ],
+  [
+   "sds/laplace-inla#thm-laplace-marginal-likelihood",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "sds/laplace-inla#thm-laplace-marginal-likelihood",
+   "mds/calculus-taylor-series#def-taylor-polynomial"
+  ],
+  [
+   "sds/laplace-inla#thm-laplace-marginal-likelihood",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "sds/laplace-inla#thm-laplace-marginal-likelihood",
+   "pds/probability-basics#thm-bayes"
+  ],
+  [
+   "sds/laplace-inla#thm-laplace-marginal-likelihood",
+   "pds/random-variables#def-normal"
   ],
   [
    "sds/laplace-inla#thm-laplace-marginal-likelihood",
@@ -9856,11 +11874,59 @@
   ],
   [
    "sds/laplace-inla#thm-laplace-taylor",
+   "mds/algebra-exponentials#def-natural-log"
+  ],
+  [
+   "sds/laplace-inla#thm-laplace-taylor",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "sds/laplace-inla#thm-laplace-taylor",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "sds/laplace-inla#thm-laplace-taylor",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "sds/laplace-inla#thm-laplace-taylor",
+   "mds/calculus-taylor-series#def-taylor-polynomial"
+  ],
+  [
+   "sds/laplace-inla#thm-laplace-taylor",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "sds/laplace-inla#thm-laplace-taylor",
    "sds/bayesian-inference#def-map"
   ],
   [
    "sds/laplace-inla#thm-laplace-taylor",
    "sds/laplace-inla#def-laplace-approximation"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-lrt-partial-f-limit",
+   "mds/algebra-polynomials#def-sequence-limit"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-lrt-partial-f-limit",
+   "mds/algebra-sums#def-denominator"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-lrt-partial-f-limit",
+   "mds/algebra-sums#def-numerator"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-lrt-partial-f-limit",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-lrt-partial-f-limit",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-lrt-partial-f-limit",
+   "mds/calculus-derivatives#thm-deriv-log"
   ],
   [
    "sds/least-squares-likelihood#cor-lrt-partial-f-limit",
@@ -9920,11 +11986,23 @@
   ],
   [
    "sds/least-squares-likelihood#cor-rss-mse-minimizers",
-   "mcs/proof-writing#def-iff"
+   "lds/course-overview#def-predicted-value"
   ],
   [
    "sds/least-squares-likelihood#cor-rss-mse-minimizers",
-   "pds/expectation#def-cond-expectation"
+   "lds/first-regression-model#def-prediction-mse"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-rss-mse-minimizers",
+   "mcs/expressions-algorithms#def-denotes"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-rss-mse-minimizers",
+   "mcs/propositional-logic#def-iff"
+  ],
+  [
+   "sds/least-squares-likelihood#cor-rss-mse-minimizers",
+   "pds/conditional-expectation#def-cond-expectation"
   ],
   [
    "sds/least-squares-likelihood#cor-rss-mse-minimizers",
@@ -9944,11 +12022,59 @@
   ],
   [
    "sds/least-squares-likelihood#def-gauss-newton",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
+   "sds/least-squares-likelihood#def-gauss-newton",
    "sds/correlation-regression#def-ols"
   ],
   [
    "sds/least-squares-likelihood#def-levenberg-marquardt",
+   "lads/linear-algebra-matrices#def-diagonal-entry"
+  ],
+  [
+   "sds/least-squares-likelihood#def-levenberg-marquardt",
+   "lads/linear-algebra-special-matrices#def-diagonal-matrix"
+  ],
+  [
+   "sds/least-squares-likelihood#def-levenberg-marquardt",
    "sds/least-squares-likelihood#def-gauss-newton"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "mcs/expressions-algorithms#def-denotes"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "sds/least-squares-likelihood#thm-gauss-newton-fisher",
@@ -9987,6 +12113,14 @@
    "sds/model-validation#def-mean-function"
   ],
   [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "vcods/vector-calculus-hessian#def-continuous-on"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-gauss-newton-fisher",
+   "vcods/vector-calculus-hessian#def-second-partial-derivative"
+  ],
+  [
    "sds/least-squares-likelihood#thm-gaussian-loglik-rss",
    "pds/loss-risk#def-outcome"
   ],
@@ -10012,6 +12146,22 @@
   ],
   [
    "sds/least-squares-likelihood#thm-lrt-partial-f",
+   "lads/linear-algebra-vectors#def-lincom-coefficient"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-lrt-partial-f",
+   "mcs/functions#def-function"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-lrt-partial-f",
+   "mds/algebra-polynomials#def-intercept-term"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-lrt-partial-f",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-lrt-partial-f",
    "sds/exploratory-descriptive#def-observation"
   ],
   [
@@ -10025,6 +12175,18 @@
   [
    "sds/least-squares-likelihood#thm-lrt-partial-f",
    "sds/r-squared-nested-models#def-partial-f-test"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-max-gaussian-loglik",
+   "mds/algebra-basics#def-maximum"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-max-gaussian-loglik",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-max-gaussian-loglik",
+   "pds/loss-risk#def-outcome"
   ],
   [
    "sds/least-squares-likelihood#thm-max-gaussian-loglik",
@@ -10045,6 +12207,30 @@
   [
    "sds/least-squares-likelihood#thm-max-gaussian-loglik",
    "sds/least-squares-likelihood#cor-mle-ols"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-nested-lrt",
+   "lads/linear-algebra-vectors#def-lincom-coefficient"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-nested-lrt",
+   "mcs/expressions-algorithms#def-expression"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-nested-lrt",
+   "mds/algebra-exponentials#def-natural-log"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-nested-lrt",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-nested-lrt",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-nested-lrt",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "sds/least-squares-likelihood#thm-nested-lrt",
@@ -10092,6 +12278,78 @@
   ],
   [
    "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "lads/linear-algebra-vectors#def-lincom-coefficient"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "lads/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "mcs/sets#def-positive-integer"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "mds/algebra-polynomials#def-intercept-term"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "mds/algebra-polynomials#def-sequence-limit"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "pds/cumulative-distributions#def-cdf"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "pds/independence#def-iid"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "pds/limit-theorems#thm-wlln"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "pds/random-variables#def-pdf"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "pds/random-variables#def-std-normal"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/least-squares-likelihood#thm-partial-f-large-sample",
    "sds/exploratory-descriptive#def-observation"
   ],
   [
@@ -10128,11 +12386,31 @@
   ],
   [
    "sds/linear-regression-inference#cor-coef-standard-error",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "sds/linear-regression-inference#cor-coef-standard-error",
+   "pds/variance-covariance#def-sd"
+  ],
+  [
+   "sds/linear-regression-inference#cor-coef-standard-error",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/linear-regression-inference#cor-coef-standard-error",
    "sds/linear-regression-inference#def-standard-error"
   ],
   [
    "sds/linear-regression-inference#cor-coef-standard-error",
    "sds/linear-regression-inference#thm-coef-covariance"
+  ],
+  [
+   "sds/linear-regression-inference#def-coef-ci",
+   "lads/linear-algebra-vectors#def-lincom-coefficient"
+  ],
+  [
+   "sds/linear-regression-inference#def-coef-ci",
+   "pds/cumulative-distributions#def-quantile-function"
   ],
   [
    "sds/linear-regression-inference#def-coef-ci",
@@ -10244,6 +12522,22 @@
   ],
   [
    "sds/linear-regression-inference#def-mean-confidence-interval",
+   "lds/course-overview#def-predicted-value"
+  ],
+  [
+   "sds/linear-regression-inference#def-mean-confidence-interval",
+   "pds/cumulative-distributions#def-quantile-function"
+  ],
+  [
+   "sds/linear-regression-inference#def-mean-confidence-interval",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "sds/linear-regression-inference#def-mean-confidence-interval",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/linear-regression-inference#def-mean-confidence-interval",
    "sds/inference#def-confidence-interval"
   ],
   [
@@ -10260,11 +12554,27 @@
   ],
   [
    "sds/linear-regression-inference#def-regression-prediction-interval",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "sds/linear-regression-inference#def-regression-prediction-interval",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/linear-regression-inference#def-regression-prediction-interval",
    "sds/linear-regression-inference#def-mean-confidence-interval"
   ],
   [
    "sds/linear-regression-inference#def-regression-prediction-interval",
    "sds/prediction-intervals#def-prediction-interval"
+  ],
+  [
+   "sds/linear-regression-inference#def-residual-standard-error",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "sds/linear-regression-inference#def-residual-standard-error",
+   "mds/algebra-polynomials#def-intercept-term"
   ],
   [
    "sds/linear-regression-inference#def-residual-standard-error",
@@ -10284,6 +12594,10 @@
   ],
   [
    "sds/linear-regression-inference#def-standard-error",
+   "pds/variance-covariance#def-sd"
+  ],
+  [
+   "sds/linear-regression-inference#def-standard-error",
    "sds/correlation-regression#def-ols"
   ],
   [
@@ -10297,6 +12611,10 @@
   [
    "sds/linear-regression-inference#def-standard-error",
    "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "sds/linear-regression-inference#lem-residuals-from-noise",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
   ],
   [
    "sds/linear-regression-inference#lem-residuals-from-noise",
@@ -10320,11 +12638,35 @@
   ],
   [
    "sds/linear-regression-inference#lem-trace-hat-matrix",
+   "lads/linear-algebra-subspaces#def-full-column-rank"
+  ],
+  [
+   "sds/linear-regression-inference#lem-trace-hat-matrix",
+   "lads/linear-algebra-trace#def-trace"
+  ],
+  [
+   "sds/linear-regression-inference#lem-trace-hat-matrix",
+   "lads/linear-algebra-trace#thm-trace-cyclic"
+  ],
+  [
+   "sds/linear-regression-inference#lem-trace-hat-matrix",
    "sds/correlation-regression#def-design-matrix"
   ],
   [
    "sds/linear-regression-inference#lem-trace-hat-matrix",
    "sds/correlation-regression#def-hat-matrix"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-ci-coverage",
+   "pds/cumulative-distributions#def-quantile-function"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-ci-coverage",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-ci-coverage",
+   "pds/random-variables#def-pdf"
   ],
   [
    "sds/linear-regression-inference#thm-coef-ci-coverage",
@@ -10340,7 +12682,7 @@
   ],
   [
    "sds/linear-regression-inference#thm-coef-covariance",
-   "pds/variance-covariance#def-cov"
+   "pds/covariance#def-cov"
   ],
   [
    "sds/linear-regression-inference#thm-coef-covariance",
@@ -10368,6 +12710,10 @@
   ],
   [
    "sds/linear-regression-inference#thm-coef-t-distribution",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-t-distribution",
    "sds/inference#def-t-dist"
   ],
   [
@@ -10377,6 +12723,30 @@
   [
    "sds/linear-regression-inference#thm-coef-t-distribution",
    "sds/model-validation#def-noise"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-t-test-p-value",
+   "lads/linear-algebra-vectors#def-lincom-coefficient"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-t-test-p-value",
+   "mcs/set-operations#def-union"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-t-test-p-value",
+   "pds/probability-basics#def-event"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-t-test-p-value",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-t-test-p-value",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "sds/linear-regression-inference#thm-coef-t-test-p-value",
+   "pds/random-variables#def-pdf"
   ],
   [
    "sds/linear-regression-inference#thm-coef-t-test-p-value",
@@ -10400,6 +12770,10 @@
   ],
   [
    "sds/linear-regression-inference#thm-f-statistic-distribution",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/linear-regression-inference#thm-f-statistic-distribution",
    "sds/inference#def-f-dist"
   ],
   [
@@ -10416,11 +12790,43 @@
   ],
   [
    "sds/linear-regression-inference#thm-mean-interval-coverage",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/linear-regression-inference#thm-mean-interval-coverage",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/linear-regression-inference#thm-mean-interval-coverage",
    "sds/linear-regression-inference#def-mean-confidence-interval"
   ],
   [
    "sds/linear-regression-inference#thm-mean-interval-coverage",
    "sds/linear-regression-inference#thm-coef-t-distribution"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-error-variance",
+   "lds/course-overview#def-predicted-value"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-error-variance",
+   "mds/algebra-polynomials#def-constant-function"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-error-variance",
+   "pds/covariance-matrix#cor-var-lincom2"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-error-variance",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-error-variance",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-error-variance",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "sds/linear-regression-inference#thm-prediction-error-variance",
@@ -10433,6 +12839,66 @@
   [
    "sds/linear-regression-inference#thm-prediction-error-variance",
    "sds/model-validation#def-noise"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "lads/linear-algebra-vectors#def-linear-combination"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "mcs/functions#def-function"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "pds/loss-risk#def-prediction"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "pds/loss-risk#def-prediction-error"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "pds/random-variables#def-std-normal"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "pds/variance-covariance#def-sd"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-coverage",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "sds/linear-regression-inference#thm-prediction-interval-coverage",
@@ -10476,6 +12942,10 @@
   ],
   [
    "sds/linear-regression-inference#thm-prediction-interval-wider",
+   "pds/cumulative-distributions#def-quantile-function"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-interval-wider",
    "sds/inference#def-confidence-interval"
   ],
   [
@@ -10496,11 +12966,47 @@
   ],
   [
    "sds/linear-regression-inference#thm-prediction-variance",
+   "lads/linear-algebra-vectors#def-linear-combination"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-variance",
+   "lds/course-overview#def-predicted-value"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-variance",
+   "pds/covariance-matrix#thm-var-lincom"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-variance",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-variance",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/linear-regression-inference#thm-prediction-variance",
    "sds/linear-regression-inference#thm-coef-covariance"
   ],
   [
    "sds/linear-regression-inference#thm-prediction-variance",
    "sds/model-validation#def-feature"
+  ],
+  [
+   "sds/linear-regression-inference#thm-residual-variance-unbiased",
+   "lads/linear-algebra-matrices#def-diagonal-entry"
+  ],
+  [
+   "sds/linear-regression-inference#thm-residual-variance-unbiased",
+   "lads/linear-algebra-special-matrices#thm-projection-complement"
+  ],
+  [
+   "sds/linear-regression-inference#thm-residual-variance-unbiased",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "sds/linear-regression-inference#thm-residual-variance-unbiased",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "sds/linear-regression-inference#thm-residual-variance-unbiased",
@@ -10548,6 +13054,26 @@
   ],
   [
    "sds/mle-data-examples#thm-fisher-scoring-uphill",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "sds/mle-data-examples#thm-fisher-scoring-uphill",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "sds/mle-data-examples#thm-fisher-scoring-uphill",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "sds/mle-data-examples#thm-fisher-scoring-uphill",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "sds/mle-data-examples#thm-fisher-scoring-uphill",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "sds/mle-data-examples#thm-fisher-scoring-uphill",
    "sds/intro-MLEs#def-einf"
   ],
   [
@@ -10561,6 +13087,14 @@
   [
    "sds/mle-data-examples#thm-fisher-scoring-uphill",
    "sds/mle-data-examples#def-fisher-scoring"
+  ],
+  [
+   "sds/mle-data-examples#thm-fisher-scoring-uphill",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "sds/mle-data-examples#thm-fisher-scoring-uphill",
+   "vcods/vector-calculus-hessian#def-continuous-on"
   ],
   [
    "sds/mle-models#cor-bernoulli-hessian-contribution-fraction",
@@ -10732,6 +13266,22 @@
   ],
   [
    "sds/model-validation#cor-cross-product-matrix-product",
+   "lads/linear-algebra-column-null-space#thm-cross-product-sum-outer"
+  ],
+  [
+   "sds/model-validation#cor-cross-product-matrix-product",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "sds/model-validation#cor-cross-product-matrix-product",
+   "lads/linear-algebra-orthonormal-bases#def-outer-product"
+  ],
+  [
+   "sds/model-validation#cor-cross-product-matrix-product",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "sds/model-validation#cor-cross-product-matrix-product",
    "sds/correlation-regression#def-design-matrix"
   ],
   [
@@ -10792,6 +13342,10 @@
   ],
   [
    "sds/model-validation#def-bias-variance-tradeoff",
+   "lds/course-overview#def-predicted-value"
+  ],
+  [
+   "sds/model-validation#def-bias-variance-tradeoff",
    "pds/variance-covariance#def-variance"
   ],
   [
@@ -10828,6 +13382,10 @@
   ],
   [
    "sds/model-validation#def-covariate",
+   "lds/course-overview#def-predicted-value"
+  ],
+  [
+   "sds/model-validation#def-covariate",
    "pds/loss-risk#def-outcome"
   ],
   [
@@ -10852,6 +13410,10 @@
   ],
   [
    "sds/model-validation#def-cv-estimate-indexed",
+   "lds/resampling#def-cv-estimate"
+  ],
+  [
+   "sds/model-validation#def-cv-estimate-indexed",
    "sds/model-validation#def-fold-out-fitted-model"
   ],
   [
@@ -10861,6 +13423,14 @@
   [
    "sds/model-validation#def-cv-estimate-indexed",
    "sds/model-validation#def-training-set"
+  ],
+  [
+   "sds/model-validation#def-cv-se",
+   "lds/resampling#def-cv-estimate"
+  ],
+  [
+   "sds/model-validation#def-cv-se",
+   "lds/resampling#def-fold-mse"
   ],
   [
    "sds/model-validation#def-cv-se",
@@ -10896,7 +13466,7 @@
   ],
   [
    "sds/model-validation#def-distribution-model",
-   "pds/random-variables#def-cdf"
+   "pds/cumulative-distributions#def-cdf"
   ],
   [
    "sds/model-validation#def-distribution-model",
@@ -10916,7 +13486,7 @@
   ],
   [
    "sds/model-validation#def-empirical-risk",
-   "pds/expectation#def-risk"
+   "pds/loss-risk#def-risk"
   ],
   [
    "sds/model-validation#def-empirical-risk",
@@ -10933,6 +13503,10 @@
   [
    "sds/model-validation#def-empirical-risk",
    "sds/model-validation#def-training-set"
+  ],
+  [
+   "sds/model-validation#def-epe",
+   "lds/first-regression-model#def-squared-prediction-error"
   ],
   [
    "sds/model-validation#def-epe",
@@ -10981,6 +13555,10 @@
   [
    "sds/model-validation#def-epl",
    "sds/model-validation#def-training-set"
+  ],
+  [
+   "sds/model-validation#def-error-rate",
+   "lds/course-overview#def-predicted-value"
   ],
   [
    "sds/model-validation#def-error-rate",
@@ -11092,6 +13670,10 @@
   ],
   [
    "sds/model-validation#def-fold-mse-indexed",
+   "lds/resampling#def-fold-mse"
+  ],
+  [
+   "sds/model-validation#def-fold-mse-indexed",
    "sds/model-validation#def-fold-out-fitted-model"
   ],
   [
@@ -11145,6 +13727,14 @@
   [
    "sds/model-validation#def-input-matrix",
    "sds/model-validation#def-data-set"
+  ],
+  [
+   "sds/model-validation#def-irreducible-error",
+   "lds/course-overview#def-predicted-value"
+  ],
+  [
+   "sds/model-validation#def-irreducible-error",
+   "lds/first-regression-model#def-residual"
   ],
   [
    "sds/model-validation#def-irreducible-error",
@@ -11208,6 +13798,14 @@
   ],
   [
    "sds/model-validation#def-loocv",
+   "lds/resampling#def-cv-estimate"
+  ],
+  [
+   "sds/model-validation#def-loocv",
+   "lds/resampling#def-fold-assignment"
+  ],
+  [
+   "sds/model-validation#def-loocv",
    "sds/model-validation#def-fold-out-fitted-model"
   ],
   [
@@ -11217,6 +13815,10 @@
   [
    "sds/model-validation#def-loocv",
    "sds/model-validation#def-kfold"
+  ],
+  [
+   "sds/model-validation#def-mallows-cp",
+   "lds/noise#def-residual-variance"
   ],
   [
    "sds/model-validation#def-mallows-cp",
@@ -11240,7 +13842,7 @@
   ],
   [
    "sds/model-validation#def-mean-function",
-   "pds/expectation#def-cond-expectation"
+   "pds/conditional-expectation#def-cond-expectation"
   ],
   [
    "sds/model-validation#def-model-family",
@@ -11272,15 +13874,15 @@
   ],
   [
    "sds/model-validation#def-new-observation",
-   "pds/expectation#def-new-observation"
-  ],
-  [
-   "sds/model-validation#def-new-observation",
-   "pds/expectation#def-prediction"
-  ],
-  [
-   "sds/model-validation#def-new-observation",
    "pds/independence#def-indpt"
+  ],
+  [
+   "sds/model-validation#def-new-observation",
+   "pds/loss-risk#def-new-observation"
+  ],
+  [
+   "sds/model-validation#def-new-observation",
+   "pds/loss-risk#def-prediction"
   ],
   [
    "sds/model-validation#def-new-observation",
@@ -11292,7 +13894,7 @@
   ],
   [
    "sds/model-validation#def-noise",
-   "pds/expectation#def-cond-expectation"
+   "pds/conditional-expectation#def-cond-expectation"
   ],
   [
    "sds/model-validation#def-noise",
@@ -11320,7 +13922,7 @@
   ],
   [
    "sds/model-validation#def-observation-loss",
-   "pds/expectation#def-loss-function"
+   "pds/loss-risk#def-loss-function"
   ],
   [
    "sds/model-validation#def-observation-loss",
@@ -11376,6 +13978,10 @@
   ],
   [
    "sds/model-validation#def-prediction-function-family",
+   "lds/course-overview#def-predicted-value"
+  ],
+  [
+   "sds/model-validation#def-prediction-function-family",
    "pds/loss-risk#def-outcome"
   ],
   [
@@ -11384,7 +13990,15 @@
   ],
   [
    "sds/model-validation#def-prediction-rmse",
+   "lds/first-regression-model#def-prediction-mse"
+  ],
+  [
+   "sds/model-validation#def-prediction-rmse",
    "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "sds/model-validation#def-prediction-rule",
+   "lds/course-overview#def-predicted-value"
   ],
   [
    "sds/model-validation#def-prediction-rule",
@@ -11397,6 +14011,10 @@
   [
    "sds/model-validation#def-prediction-rule",
    "sds/model-validation#def-fitted-model"
+  ],
+  [
+   "sds/model-validation#def-predictive-model",
+   "lds/course-overview#def-predicted-value"
   ],
   [
    "sds/model-validation#def-predictive-model",
@@ -11425,6 +14043,14 @@
   [
    "sds/model-validation#def-preprocessing",
    "sds/model-validation#def-model-family"
+  ],
+  [
+   "sds/model-validation#def-sample-covariance-matrix",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "sds/model-validation#def-sample-covariance-matrix",
+   "lads/linear-algebra-vectors#def-mean"
   ],
   [
    "sds/model-validation#def-sample-covariance-matrix",
@@ -11488,7 +14114,7 @@
   ],
   [
    "sds/model-validation#def-tuning-parameter",
-   "pds/expectation#def-prediction"
+   "pds/loss-risk#def-prediction"
   ],
   [
    "sds/model-validation#def-validation-choice",
@@ -11536,6 +14162,14 @@
   ],
   [
    "sds/model-validation#lem-loocv-not-random",
+   "lds/resampling#def-cv-estimate"
+  ],
+  [
+   "sds/model-validation#lem-loocv-not-random",
+   "lds/resampling#def-fold-assignment"
+  ],
+  [
+   "sds/model-validation#lem-loocv-not-random",
    "mds/algebra-sums#def-summation"
   ],
   [
@@ -11568,6 +14202,14 @@
   ],
   [
    "sds/model-validation#prp-cross-product-covariance",
+   "lads/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "sds/model-validation#prp-cross-product-covariance",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "sds/model-validation#prp-cross-product-covariance",
    "sds/exploratory-descriptive#def-observation"
   ],
   [
@@ -11581,6 +14223,10 @@
   [
    "sds/model-validation#prp-cross-product-covariance",
    "sds/model-validation#def-training-set"
+  ],
+  [
+   "sds/model-validation#thm-epe-decomposition",
+   "lds/course-overview#def-predicted-value"
   ],
   [
    "sds/model-validation#thm-epe-decomposition",
@@ -11633,6 +14279,10 @@
   [
    "sds/model-validation#thm-epe-decomposition",
    "sds/model-validation#thm-epe-split-noise"
+  ],
+  [
+   "sds/model-validation#thm-epe-split-noise",
+   "lds/course-overview#def-predicted-value"
   ],
   [
    "sds/model-validation#thm-epe-split-noise",
@@ -11712,6 +14362,10 @@
   ],
   [
    "sds/model-validation#thm-loocv-shortcut",
+   "lds/first-regression-model#def-fitted-value"
+  ],
+  [
+   "sds/model-validation#thm-loocv-shortcut",
    "pds/loss-risk#def-prediction-error"
   ],
   [
@@ -11732,7 +14386,7 @@
   ],
   [
    "sds/model-validation#thm-noise-mean-zero",
-   "pds/expectation#def-cond-expectation"
+   "pds/conditional-expectation#def-cond-expectation"
   ],
   [
    "sds/model-validation#thm-noise-mean-zero",
@@ -11741,6 +14395,10 @@
   [
    "sds/model-validation#thm-noise-mean-zero",
    "sds/model-validation#def-noise"
+  ],
+  [
+   "sds/model-validation#thm-prediction-bias-average-fit",
+   "lds/course-overview#def-predicted-value"
   ],
   [
    "sds/model-validation#thm-prediction-bias-average-fit",
@@ -11803,6 +14461,18 @@
    "sds/multiple-testing#def-holm-cutoff"
   ],
   [
+   "sds/multiple-testing#def-contrast",
+   "lads/linear-algebra-vectors#def-lincom-coefficient"
+  ],
+  [
+   "sds/multiple-testing#def-contrast",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "sds/multiple-testing#def-contrast",
+   "pds/expectation#def-expectation"
+  ],
+  [
    "sds/multiple-testing#def-fdp",
    "sds/multiple-testing#def-rejection-counts"
   ],
@@ -11821,6 +14491,10 @@
   [
    "sds/multiple-testing#def-holm",
    "sds/multiple-testing#def-holm-cutoff"
+  ],
+  [
+   "sds/multiple-testing#def-scheffe",
+   "pds/cumulative-distributions#def-quantile-function"
   ],
   [
    "sds/multiple-testing#def-scheffe",
@@ -11852,7 +14526,35 @@
   ],
   [
    "sds/multiple-testing#def-studentized-range",
+   "mcs/expressions-algorithms#def-denotes"
+  ],
+  [
+   "sds/multiple-testing#def-studentized-range",
+   "pds/cumulative-distributions#def-quantile-function"
+  ],
+  [
+   "sds/multiple-testing#def-studentized-range",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/multiple-testing#def-studentized-range",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "sds/multiple-testing#def-studentized-range",
+   "pds/random-variables#def-std-normal"
+  ],
+  [
+   "sds/multiple-testing#def-studentized-range",
    "sds/inference#def-chi-square-dist"
+  ],
+  [
+   "sds/multiple-testing#def-tukey",
+   "pds/cumulative-distributions#def-quantile-function"
+  ],
+  [
+   "sds/multiple-testing#def-tukey",
+   "pds/expectation#def-expectation"
   ],
   [
    "sds/multiple-testing#def-tukey",
@@ -11904,6 +14606,22 @@
   ],
   [
    "sds/multiple-testing#lem-scheffe-f",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/multiple-testing#lem-scheffe-f",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/multiple-testing#lem-scheffe-f",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "sds/multiple-testing#lem-scheffe-f",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/multiple-testing#lem-scheffe-f",
    "sds/basic-statistical-methods#def-one-way-anova"
   ],
   [
@@ -11917,6 +14635,38 @@
   [
    "sds/multiple-testing#lem-scheffe-f",
    "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/multiple-testing#lem-tukey-q",
+   "pds/cumulative-distributions#def-quantile-function"
+  ],
+  [
+   "sds/multiple-testing#lem-tukey-q",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/multiple-testing#lem-tukey-q",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/multiple-testing#lem-tukey-q",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/multiple-testing#lem-tukey-q",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "sds/multiple-testing#lem-tukey-q",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "sds/multiple-testing#lem-tukey-q",
+   "pds/random-variables#def-std-normal"
+  ],
+  [
+   "sds/multiple-testing#lem-tukey-q",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "sds/multiple-testing#lem-tukey-q",
@@ -11976,6 +14726,38 @@
   ],
   [
    "sds/multiple-testing#thm-scheffe-fwer",
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz"
+  ],
+  [
+   "sds/multiple-testing#thm-scheffe-fwer",
+   "pds/cumulative-distributions#def-quantile-function"
+  ],
+  [
+   "sds/multiple-testing#thm-scheffe-fwer",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/multiple-testing#thm-scheffe-fwer",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/multiple-testing#thm-scheffe-fwer",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "sds/multiple-testing#thm-scheffe-fwer",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "sds/multiple-testing#thm-scheffe-fwer",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "sds/multiple-testing#thm-scheffe-fwer",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/multiple-testing#thm-scheffe-fwer",
    "sds/exploratory-descriptive#def-observation"
   ],
   [
@@ -12005,6 +14787,26 @@
   [
    "sds/multiple-testing#thm-scheffe-fwer",
    "sds/multiple-testing#lem-scheffe-f"
+  ],
+  [
+   "sds/multiple-testing#thm-tukey-fwer",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/multiple-testing#thm-tukey-fwer",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/multiple-testing#thm-tukey-fwer",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/multiple-testing#thm-tukey-fwer",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "sds/multiple-testing#thm-tukey-fwer",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "sds/multiple-testing#thm-tukey-fwer",
@@ -12048,7 +14850,15 @@
   ],
   [
    "sds/nonparametric-models#def-empirical-cdf",
-   "pds/random-variables#def-cdf"
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "sds/nonparametric-models#def-empirical-cdf",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "sds/nonparametric-models#def-empirical-cdf",
+   "pds/cumulative-distributions#def-cdf"
   ],
   [
    "sds/nonparametric-models#def-empirical-cdf",
@@ -12057,6 +14867,26 @@
   [
    "sds/nonparametric-models#def-empirical-cdf",
    "sds/nonparametric-models#def-relative-frequency"
+  ],
+  [
+   "sds/nonparametric-models#def-empirical-distribution",
+   "mcs/sets#def-set"
+  ],
+  [
+   "sds/nonparametric-models#def-empirical-distribution",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/nonparametric-models#def-empirical-distribution",
+   "pds/probability-basics#def-random-choice"
+  ],
+  [
+   "sds/nonparametric-models#def-empirical-distribution",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "sds/nonparametric-models#def-empirical-distribution",
+   "pds/random-variables#def-realization"
   ],
   [
    "sds/nonparametric-models#def-empirical-distribution",
@@ -12072,7 +14902,27 @@
   ],
   [
    "sds/nonparametric-models#def-frequency",
+   "mcs/sets#def-set"
+  ],
+  [
+   "sds/nonparametric-models#def-frequency",
+   "pds/random-variables#def-realization"
+  ],
+  [
+   "sds/nonparametric-models#def-frequency",
    "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "sds/nonparametric-models#def-relative-frequency",
+   "mcs/expressions-algorithms#def-denotes"
+  ],
+  [
+   "sds/nonparametric-models#def-relative-frequency",
+   "mcs/sets#def-set"
+  ],
+  [
+   "sds/nonparametric-models#def-relative-frequency",
+   "pds/random-variables#def-realization"
   ],
   [
    "sds/nonparametric-models#def-relative-frequency",
@@ -12104,6 +14954,10 @@
   ],
   [
    "sds/permutation-tests#def-permutation-false-positives",
+   "lads/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "sds/permutation-tests#def-permutation-false-positives",
    "sds/exploratory-descriptive#def-sample"
   ],
   [
@@ -12132,6 +14986,10 @@
   ],
   [
    "sds/permutation-tests#def-permutation-fdr",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "sds/permutation-tests#def-permutation-fdr",
    "sds/inference#def-null-hypothesis"
   ],
   [
@@ -12153,6 +15011,10 @@
   [
    "sds/permutation-tests#def-permutation-p-value",
    "sds/permutation-tests#def-permutation-distribution"
+  ],
+  [
+   "sds/permutation-tests#def-pooled-permutation-p-value",
+   "mds/algebra-sums#def-proportion"
   ],
   [
    "sds/permutation-tests#def-pooled-permutation-p-value",
@@ -12185,6 +15047,10 @@
   [
    "sds/permutation-tests#thm-monte-carlo-p-valid",
    "sds/permutation-tests#def-monte-carlo-p-value"
+  ],
+  [
+   "sds/permutation-tests#thm-permutation-false-positives-mean",
+   "lads/linear-algebra-vectors#def-mean"
   ],
   [
    "sds/permutation-tests#thm-permutation-false-positives-mean",
@@ -12260,11 +15126,63 @@
   ],
   [
    "sds/prediction-intervals#def-prediction-interval",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "sds/prediction-intervals#def-prediction-interval",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/prediction-intervals#def-prediction-interval",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/prediction-intervals#def-prediction-interval",
    "sds/model-validation#def-data-set"
   ],
   [
    "sds/prediction-intervals#def-prediction-interval",
    "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-known-variance",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-known-variance",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-known-variance",
+   "pds/cumulative-distributions#def-quantile-function"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-known-variance",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-known-variance",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-known-variance",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-known-variance",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-known-variance",
+   "pds/random-variables#def-std-normal"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-known-variance",
+   "pds/variance-covariance#def-sd"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-known-variance",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "sds/prediction-intervals#thm-prediction-interval-known-variance",
@@ -12280,7 +15198,79 @@
   ],
   [
    "sds/prediction-intervals#thm-prediction-interval-range",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-range",
+   "mds/algebra-basics#def-maximum"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-range",
+   "mds/algebra-basics#def-minimum"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-range",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-range",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-range",
+   "pds/random-variables#def-continuous-rv"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-range",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-range",
+   "pds/random-variables#def-random-variable"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-range",
    "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "pds/cumulative-distributions#def-quantile-function"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "pds/expectation#def-expectation"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "pds/probability-basics#def-probability"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "pds/random-variables#def-distribution"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "pds/random-variables#def-normal"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "pds/random-variables#def-std-normal"
+  ],
+  [
+   "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "sds/prediction-intervals#thm-prediction-interval-unknown-variance",
@@ -12344,6 +15334,26 @@
   ],
   [
    "sds/r-squared-nested-models#def-explained-sum-of-squares",
+   "lds/anatomy#def-fitted-statistical-model"
+  ],
+  [
+   "sds/r-squared-nested-models#def-explained-sum-of-squares",
+   "lds/first-regression-model#def-fitted-value"
+  ],
+  [
+   "sds/r-squared-nested-models#def-explained-sum-of-squares",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "sds/r-squared-nested-models#def-explained-sum-of-squares",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "sds/r-squared-nested-models#def-explained-sum-of-squares",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/r-squared-nested-models#def-explained-sum-of-squares",
    "sds/estimation#def-estimate"
   ],
   [
@@ -12400,6 +15410,14 @@
   ],
   [
    "sds/r-squared-nested-models#lem-ess-ols-fit",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "sds/r-squared-nested-models#lem-ess-ols-fit",
+   "pds/loss-risk#def-input"
+  ],
+  [
+   "sds/r-squared-nested-models#lem-ess-ols-fit",
    "sds/correlation-regression#def-centered-cross-product"
   ],
   [
@@ -12420,7 +15438,7 @@
   ],
   [
    "sds/r-squared-nested-models#lem-rss-ols-fit",
-   "pds/expectation#def-input"
+   "pds/loss-risk#def-input"
   ],
   [
    "sds/r-squared-nested-models#lem-rss-ols-fit",
@@ -12461,6 +15479,14 @@
   [
    "sds/r-squared-nested-models#thm-r-squared-slr",
    "sds/r-squared-nested-models#lem-rss-ols-fit"
+  ],
+  [
+   "sds/r-squared-nested-models#thm-tss-decomposition",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "sds/r-squared-nested-models#thm-tss-decomposition",
+   "pds/loss-risk#def-input"
   ],
   [
    "sds/r-squared-nested-models#thm-tss-decomposition",
@@ -12664,6 +15690,18 @@
   ],
   [
    "sds/stratified-tables#def-mantel-haenszel-test",
+   "pds/independence#def-indpt"
+  ],
+  [
+   "sds/stratified-tables#def-mantel-haenszel-test",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/stratified-tables#def-mantel-haenszel-test",
+   "pds/variance-covariance#def-variance"
+  ],
+  [
+   "sds/stratified-tables#def-mantel-haenszel-test",
    "sds/categorical-tests#def-expected-count"
   ],
   [
@@ -12716,6 +15754,14 @@
   ],
   [
    "sds/stratified-tables#def-stratum-odds-ratio",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "sds/stratified-tables#def-stratum-odds-ratio",
+   "pds/loss-risk#def-outcome"
+  ],
+  [
+   "sds/stratified-tables#def-stratum-odds-ratio",
    "sds/categorical-tests#def-odds-ratio"
   ],
   [
@@ -12737,6 +15783,26 @@
   [
    "sds/stratified-tables#def-stratum-odds-ratio",
    "sds/stratified-tables#def-stratum"
+  ],
+  [
+   "sds/stratified-tables#def-woolf-test",
+   "lads/linear-algebra-vectors#def-weighted-average"
+  ],
+  [
+   "sds/stratified-tables#def-woolf-test",
+   "mcs/sets#def-reciprocal"
+  ],
+  [
+   "sds/stratified-tables#def-woolf-test",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "sds/stratified-tables#def-woolf-test",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "sds/stratified-tables#def-woolf-test",
+   "pds/variance-covariance#def-variance"
   ],
   [
    "sds/stratified-tables#def-woolf-test",
@@ -12769,6 +15835,10 @@
   [
    "sds/stratified-tables#def-woolf-test",
    "sds/sufficiency#def-statistic"
+  ],
+  [
+   "sds/stratified-tables#prp-mantel-haenszel-weights",
+   "lads/linear-algebra-vectors#def-weighted-average"
   ],
   [
    "sds/stratified-tables#prp-mantel-haenszel-weights",
@@ -12844,7 +15914,7 @@
   ],
   [
    "sds/sufficiency#thm-rb-unbiased",
-   "pds/expectation#thm-lie"
+   "pds/fubini-tonelli#thm-lie"
   ],
   [
    "sds/sufficiency#thm-rb-unbiased",

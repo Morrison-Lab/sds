@@ -9,9 +9,9 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="site_libs/quarto-contrib/qwx-a11y-0.19.2/a11y.js"></script>
-<link href="site_libs/quarto-contrib/qwx-a11y-0.19.2/a11y.css" rel="stylesheet">
-<script src="site_libs/quarto-contrib/qwx-slide-room-0.19.2/slide-room.js"></script>
+<script src="site_libs/quarto-contrib/qwx-a11y-0.19.5/a11y.js"></script>
+<link href="site_libs/quarto-contrib/qwx-a11y-0.19.5/a11y.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/qwx-slide-room-0.19.5/slide-room.js"></script>
 <link href="site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:29:59 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 11:07:10 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -2781,6 +2781,7 @@ Figure&nbsp;10: The width of the prediction interval divided by the width of the
     // that holds it), match each fold to a tab by language, and move it to the top of that tab.
     // When the folds outnumber the tabs (a data div's preview has two chunks per tab, and a chunk
     // with several outputs has one fold per output), give each chunk's folds back to its output instead.
+    // When the summaries cannot tell the chunks apart, match the folds to the outputs one by one.
     // The selectors cover both the website tabsets (Bootstrap) and the slide tabsets (tabby).
     document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
       var anchor = tabset.closest("div.quarto-float") || tabset;
@@ -2829,6 +2830,29 @@ Figure&nbsp;10: The width of the prediction interval divided by the width of the
           });
         });
         if (cells.length !== groups.length) {
+          // On a site where every fold has the same summary, such as "Show code", adjacent chunks
+          // of one language merge into one group. Each output still has its own fold, in document
+          // order, so when the two counts agree, the i-th fold goes just above the i-th output.
+          // Move nothing when that would put a fold in another language's tab: the counts can also
+          // agree by chance, when one chunk hides its code and another has no output.
+          var allOutputs = [];
+          cells.forEach(function (cell) {
+            allOutputs.push.apply(allOutputs, Array.prototype.slice.call(cell.children));
+          });
+          var labels = tabs.map(function (tab) {
+            return tab.textContent.trim().toLowerCase();
+          });
+          var fits = allOutputs.length === folds.length && folds.every(function (fold, i) {
+            var pane = panes.findIndex(function (candidate) {
+              return candidate.contains(allOutputs[i]);
+            });
+            return labels.indexOf(language(fold)) < 0 || labels[pane] === language(fold);
+          });
+          if (fits) {
+            folds.forEach(function (fold, i) {
+              allOutputs[i].parentNode.insertBefore(fold, allOutputs[i]);
+            });
+          }
           return;
         }
         groups.forEach(function (group, i) {

@@ -9,9 +9,9 @@
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="site_libs/quarto-contrib/qwx-a11y-0.19.2/a11y.js"></script>
-<link href="site_libs/quarto-contrib/qwx-a11y-0.19.2/a11y.css" rel="stylesheet">
-<script src="site_libs/quarto-contrib/qwx-slide-room-0.19.2/slide-room.js"></script>
+<script src="site_libs/quarto-contrib/qwx-a11y-0.19.5/a11y.js"></script>
+<link href="site_libs/quarto-contrib/qwx-a11y-0.19.5/a11y.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/qwx-slide-room-0.19.5/slide-room.js"></script>
 <link href="site_libs/quarto-contrib/code-language-labels-1.2.2/code-language-labels.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
@@ -360,14 +360,14 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:29:59 (PST)</p>
-</section><section class="slide level2"><style>
+  <p class="date">Last modified: 2027-01-01 11:07:10 (PST)</p>
+</section><section id="sec-prediction-interval" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> Covering the next observation</h2>
+<style>
 .quarto-figure-center > figure {
 text-align: center;
 }
-</style></section><section id="sec-prediction-interval" class="slide level2" data-number="1"><h2>
-<span class="header-section-number">1</span> Covering the next observation</h2>
-</section><section class="slide level2"><div id="def-prediction-interval" class="theorem definition">
+</style></section><section class="slide level2"><div id="def-prediction-interval" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Prediction interval)</strong></span> &nbsp;</p>
 <!-- local-definition-ok: the general concept, for any random quantity; the regression page defines the linear-regression case -->
 <p>A <span class="math inline">\(100(1-\alpha)\%\)</span> <strong>prediction interval</strong> for a future <a href="https://morrison-lab.github.io/pds/random-variables.html#def-random-variable" class="cross-site-xref">random variable</a> <span class="math inline">\(Y_{*}\)</span> is a pair of <a href="./sufficiency.html#def-statistic">statistics</a> <span class="math inline">\(L\le U\)</span> computed from the observed <a href="./model-validation.html#def-data-set">data</a>, <!-- check-forward-crossrefs: allow: the confidence interval definition links the same later page --> such that the <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> from <span class="math inline">\(L\)</span> to <span class="math inline">\(U\)</span> contains <span class="math inline">\(Y_{*}\)</span> with <a href="https://morrison-lab.github.io/pds/probability-basics.html#def-probability" class="cross-site-xref">probability</a> <span class="math inline">\(1 - \alpha\)</span> <span class="citation" data-cites="wikipedia_prediction_interval"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>:</p>
@@ -1080,6 +1080,7 @@ n&amp;= 199
     // that holds it), match each fold to a tab by language, and move it to the top of that tab.
     // When the folds outnumber the tabs (a data div's preview has two chunks per tab, and a chunk
     // with several outputs has one fold per output), give each chunk's folds back to its output instead.
+    // When the summaries cannot tell the chunks apart, match the folds to the outputs one by one.
     // The selectors cover both the website tabsets (Bootstrap) and the slide tabsets (tabby).
     document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
       var anchor = tabset.closest("div.quarto-float") || tabset;
@@ -1128,6 +1129,29 @@ n&amp;= 199
           });
         });
         if (cells.length !== groups.length) {
+          // On a site where every fold has the same summary, such as "Show code", adjacent chunks
+          // of one language merge into one group. Each output still has its own fold, in document
+          // order, so when the two counts agree, the i-th fold goes just above the i-th output.
+          // Move nothing when that would put a fold in another language's tab: the counts can also
+          // agree by chance, when one chunk hides its code and another has no output.
+          var allOutputs = [];
+          cells.forEach(function (cell) {
+            allOutputs.push.apply(allOutputs, Array.prototype.slice.call(cell.children));
+          });
+          var labels = tabs.map(function (tab) {
+            return tab.textContent.trim().toLowerCase();
+          });
+          var fits = allOutputs.length === folds.length && folds.every(function (fold, i) {
+            var pane = panes.findIndex(function (candidate) {
+              return candidate.contains(allOutputs[i]);
+            });
+            return labels.indexOf(language(fold)) < 0 || labels[pane] === language(fold);
+          });
+          if (fits) {
+            folds.forEach(function (fold, i) {
+              allOutputs[i].parentNode.insertBefore(fold, allOutputs[i]);
+            });
+          }
           return;
         }
         groups.forEach(function (group, i) {
