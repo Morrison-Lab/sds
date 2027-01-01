@@ -252,6 +252,10 @@ following the University of Washington's CSE 312 [@fiveminuteai_probstat].
 
 {{< slidebreak >}}
 
+{{< include sds/_subfiles/intro-MLEs/_thm-score-vector-mean-zero.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include sds/_subfiles/intro-MLEs/_thm-information-equality.qmd >}}
 
 {{< slidebreak >}}

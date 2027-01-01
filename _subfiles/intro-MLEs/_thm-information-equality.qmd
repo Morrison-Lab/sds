@@ -1,40 +1,35 @@
 :::{#thm-information-equality}
-#### Mean and variance of the score
+#### The covariance matrix of the score is the expected information
 
-Suppose the set of possible data values does not depend on $\vparam$,
-and the order of differentiation with respect to $\vparam$
-and integration over the data can be exchanged.
-Then the score has mean zero,
-and its variance is the expected information:
-
-$$\E{\score(\vX \mid \vparam)} = \mathbf{0}_{p \times 1}$$ {#eq-score-mean-zero}
+Under the assumptions of @thm-score-vector-mean-zero,
+the [covariance matrix](@pds:def-cov-vec-x) of the [score](#def-score) is the [expected information](#def-einf):
 
 $$
-\ba
-\einf(\vparam)
-&= \Covf{\score(\vX \mid \vparam)}\\
-&= \E{\score \tp{\score}}
-\ea
+\Covf{\score(\vX \given \vparam)} = \einf(\vparam)
 $$ {#eq-information-equality}
 
 :::
 
 ::: proof
-We give the proof for a scalar $\param$ and a continuous $\vX$ with density
-$\p(\vx \mid \param)$;
-the vector case applies the same steps to each pair of entries,
+Write $\score$ for $\score(\vX \given \vparam)$.
+The first step uses [the outer-product form of a covariance matrix](@pds:thm-vcov-outer-product),
+the second uses @thm-score-vector-mean-zero,
+and the third uses @thm-score-second-moment:
+
+$$
+\ba
+\Covf{\score}
+&= \E{\paren{\score - \E{\score}} \tp{\paren{\score - \E{\score}}}}
+&& \text{(expected outer product of the deviations from the mean)}\\
+&= \E{\score \tp{\score}}
+&& \text{($\E{\score} = \mathbf{0}_{p \times 1}$)}\\
+&= \einf(\vparam)
+&& \text{(second moment of the score, for each entry)}
+\ea
+$$
+
+@thm-score-second-moment is stated for a scalar $\param$ and a continuous $\vX$.
+Entry $(j, k)$ of the matrix takes the same steps,
+with one derivative in $\param_j$ and one in $\param_k$,
 and a discrete $\vX$ replaces integrals with sums.
-
-@eq-score-mean-zero follows from @thm-score-mean-zero.
-For @eq-information-equality,
-@thm-score-second-moment gives $\einf(\param) = \E{\score^2}$,
-and because $\E{\score} = 0$,
-
-$$
-\begin{aligned}
-  \E{\score^2} &= \E{\score^2} - \sqf{\E{\score}} \\
-  &= \Var{\score}.
-\end{aligned}
-$$
-
 :::

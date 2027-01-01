@@ -18,7 +18,7 @@ Source: [@rao1945information;
 
 ::: proof
 
-The score has variance $\einf(\param) > 0$ by [the theorem on the mean and variance of the score](intro-MLEs.qmd#thm-information-equality),
+[The score has variance](#thm-information-equality) $\einf(\param) > 0$,
 and $\Covs{\hparam}{\score} = 1$ by @lem-cov-estimator-score.
 A constant has covariance zero with every random variable,
 so $\Var{\hparam} > 0$.

@@ -1,0 +1,19 @@
+:::{#thm-score-vector-mean-zero}
+#### The score vector has expectation zero
+
+Suppose the set of possible data values does not depend on the $p \times 1$ parameter vector $\vparam$,
+and the order of differentiation with respect to $\vparam$
+and integration over the data can be exchanged.
+Then the [expectation of](@pds:def-expectation) the [score](#def-score) is the zero vector:
+
+$$\E{\score(\vX \given \vparam)} = \mathbf{0}_{p \times 1}$$ {#eq-score-mean-zero}
+
+:::
+
+::: proof
+Component $j$ of the score is the derivative of the log-likelihood with respect to the scalar $\param_j$,
+with the other components of $\vparam$ held fixed.
+So by @thm-score-mean-zero, applied to $\param_j$, each component has expectation zero.
+That theorem is stated for a continuous $\vX$.
+A discrete $\vX$ replaces the integrals in its proof with sums.
+:::
