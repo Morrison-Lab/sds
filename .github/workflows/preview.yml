@@ -23,22 +23,17 @@ jobs:
     with:
       # Non-renv repo: install the packages the pages' chunks load.
       use-renv: false
-      # rjags 5-5 (CRAN, 2026-11-21) needs JAGS 5, but Ubuntu's jags package
-      # is 4.3.2, so pin the last 4.x release (rjags@4-18) until it is not.
-      # DESCRIPTION lists BH and RcppEigen because rstan compiles each model
-      # against their headers, and a prebuilt rstan does not install them.
       r-packages: |
         deps::.
         any::knitr
         any::rmarkdown
         any::tibble
-        rjags@4-18
+      # No package here needs a system library.
+      # Left out, gha's default list installs JAGS and more.
+      apt-packages: ''
       # The pages do not call this repo's own R functions, and the old workflow
       # never installed the package.
       install-package: false
-      # rjags (a DESCRIPTION import) links against the JAGS system library,
-      # which the Bayesian inference page's MCMC examples run.
-      apt-packages: 'jags'
       setup-chrome: false
       # A PR labelled `preview:pdf` renders the PDF handouts (tools/skip-pdf-in-previews.py
       # removes them otherwise), and the publish build always does, so install TinyTeX.

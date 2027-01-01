@@ -55,9 +55,7 @@ Leave `sds` out of your commits after that, because the repository has
 to keep the symbolic link.
 
 The pages run R code. Install the R packages listed in `DESCRIPTION`
-(for example, `pak::local_install_deps()`), and the
-[JAGS](https://mcmc-jags.sourceforge.io/) library, which the page of
-models fitted with JAGS uses.
+(for example, `pak::local_install_deps()`).
 
 ## Provenance
 
