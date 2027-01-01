@@ -1,9 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: k numbers the covariate patterns, the same index that the macro \sumkK prints -->
 ::: {#def-replicates}
 
 #### Replicates
 
+<!-- wiktionary-link: wrong-sense: replicates -->
 The **replicates** of the [covariate pattern](#def-covariate-pattern) $\vpredvar^{(k)}$ are the [observations](#def-observation) $\iobs$ with $\vpredvar_\iobs = \vpredvar^{(k)}$.
-Let $\nreps_k$ [denote](@mcs:def-denotes) their number,
-so $\sumkK \nreps_k = \nobs$.
+Let $\nreps_k$ [denote](@mcs:def-denotes) their number:
+
+$$
+\nreps_k \eqdef \card{\setbuild{\iobs}{\vpredvar_\iobs = \vpredvar^{(k)}}}
+$$ {#eq-def-replicates}
+
+Each observation has one covariate pattern,
+so these numbers add up to the number of observations: $\sumkK \nreps_k = \nobs$.
 
 :::
