@@ -103,7 +103,7 @@ score_curves |>
 
 The [log-likelihood](#def-loglik) of the [Poisson](@pds:def-poisson) [rate](@mds:def-rate) for the cyclone [counts](#def-count),
 and the [score](#def-score), which is its [derivative](@mds:def-derivative).
-The dashed line marks the [solution](@mds:def-equation-solution) of the [score equation](#def-score-equation).
+The dashed line marks the [solution of](@mds:def-equation-solution) the [score equation](#def-score-equation).
 
 :::
 :::
