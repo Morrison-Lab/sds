@@ -1,0 +1,78 @@
+::: {#exm-ipw-estimate}
+#### Weighting corrects a sample with too many smokers
+
+@fig-ipw-estimate shows two [estimates](#def-estimate) from each of 1,000 [samples](#def-sample) drawn with the design in @exm-inclusion-probability.
+In the table of that example, $`r smoker_percent`\%$ of the smokers developed CHD,
+but only $`r other_percent`\%$ of the other men did,
+and the design selects too many smokers.
+So the unweighted [sample proportions](#def-sample-proportion) are too large:
+they center near $`r round(expected_events / expected_size, 3)`$.
+The [Horvitz--Thompson estimates](#def-ipw-estimate) center at the proportion of the [population](#def-population), $`r round(chd_population, 3)`$. <!-- check-term-links: allow: "proportion": a proportion of the whole population, not the linked sample proportion -->
+They also vary more,
+because each selected man who does not smoke stands for 20 men.
+Each bar is $0.005$ wide,
+which is narrow enough to separate the two centers and wide enough to give smooth shapes.
+
+::: {#fig-ipw-estimate}
+
+```{r}
+#| label: ipw-estimate
+#| code-fold: true
+#| code-summary: "Show the simulation code"
+#| echo: !expr knitr::is_html_output()
+#| fig-height: 4
+#| fig-alt: >-
+#|   Two histograms, one above the other, on one horizontal axis from 0 to
+#|   about 0.13. The unweighted proportions pile up near 0.10, to the right
+#|   of a dashed line at 0.08. The Horvitz-Thompson estimates are more spread
+#|   out and are centered on the dashed line.
+set.seed(1)
+
+design_estimates <- tibble::tibble(draw = 1:1000) |>
+  dplyr::cross_join(wcgs_men) |>
+  dplyr::mutate(
+    selected = stats::rbinom(
+      n = dplyr::n(),
+      size = 1,
+      prob = inclusion
+    ),
+    selected_event = selected * chd,
+    weighted_event = selected_event / inclusion
+  ) |>
+  dplyr::summarize(
+    .by = "draw",
+    `Unweighted proportion` = sum(selected_event) / sum(selected),
+    `Horvitz-Thompson estimate` = mean(weighted_event)
+  ) |>
+  tidyr::pivot_longer(
+    cols = !"draw",
+    names_to = "method",
+    values_to = "estimate"
+  ) |>
+  labelled::set_variable_labels(
+    estimate = "Estimated probability of CHD"
+  )
+
+design_estimates |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = estimate) +
+  ggplot2::geom_histogram(
+    binwidth = 0.005,
+    boundary = 0
+  ) +
+  ggplot2::expand_limits(x = 0) +
+  ggplot2::geom_vline(
+    xintercept = chd_population,
+    linetype = "dashed"
+  ) +
+  ggplot2::facet_wrap(
+    facets = ggplot2::vars(method),
+    ncol = 1
+  )
+```
+
+Two [estimates](#def-estimate) of the proportion of men who developed heart disease, from 1,000 simulated [samples](#def-sample). <!-- check-term-links: allow: "proportion": a proportion of the whole population, not the linked sample proportion -->
+The dashed line marks the proportion in the [population](#def-population). <!-- check-term-links: allow: "proportion": a proportion of the whole population, not the linked sample proportion -->
+
+:::
+:::

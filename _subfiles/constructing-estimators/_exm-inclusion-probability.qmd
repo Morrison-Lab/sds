@@ -1,0 +1,58 @@
+::: {#exm-inclusion-probability}
+#### A design that selects more smokers
+
+Treat the men in the [Western Collaborative Group Study](#sec-wcgs-data) as a [population](#def-population).
+Suppose that a second study wants a [sample](#def-sample) of them that has many smokers.
+It selects each smoker with [probability](@pds:def-probability) $0.5$,
+and each other man with probability $0.05$, [independently](@pds:def-indpt):
+
+```{r}
+#| label: wcgs-design
+#| code-fold: true
+#| code-summary: "Show the code"
+wcgs_men <- rmb::wcgs |>
+  haven::as_factor() |>
+  dplyr::mutate(
+    chd = chd69 == "Yes",
+    inclusion = dplyr::if_else(
+      condition = smoke == "Yes",
+      true = 0.5,
+      false = 0.05
+    )
+  ) |>
+  dplyr::select(
+    smoke,
+    chd,
+    inclusion
+  )
+
+wcgs_design <- wcgs_men |>
+  dplyr::summarize(
+    .by = c("smoke", "inclusion"),
+    men = dplyr::n(),
+    chd_events = sum(chd)
+  )
+wcgs_design
+```
+
+```{r}
+#| label: wcgs-design-values
+#| include: false
+population_size <- nrow(wcgs_men)
+chd_population <- mean(wcgs_men$chd)
+expected_size <- sum(wcgs_men$inclusion)
+expected_events <- sum(wcgs_men$inclusion * wcgs_men$chd)
+chd_percents <- wcgs_design |>
+  dplyr::mutate(percent = round(100 * chd_events / men, 1))
+smoker_percent <- chd_percents |>
+  dplyr::filter(smoke == "Yes") |>
+  dplyr::pull(percent)
+other_percent <- chd_percents |>
+  dplyr::filter(smoke == "No") |>
+  dplyr::pull(percent)
+```
+
+The [inclusion probability](#def-inclusion-probability) is $\inclprob{\iobs} = 0.5$ for a smoker and $\inclprob{\iobs} = 0.05$ for another man.
+
+<!-- no-figure: the design has two probabilities, which the table shows -->
+:::

@@ -1,0 +1,64 @@
+::: {#exm-uniform-mse}
+#### A biased estimator can be the more accurate one
+
+Compare the two [estimators](#def-estimator) of a uniform [maximum](@mds:def-maximum) when $\param = 1$ and $\nobs = 10$:
+
+- **[Method of moments](#def-method-of-moments)**: the estimator is [unbiased](#def-unbiased),
+  and its [mean squared error](#def-mse) is $1/30 \approx 0.033$.
+- **[Maximum likelihood](#def-mle)**: the estimator is never above $\param$, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+  so it is too small on average.
+  Its [bias](#def-bias) is $10/11 - 1 \approx -0.091$,
+  but its mean squared error is only $2/132 \approx 0.015$.
+
+@fig-uniform-mse shows that the two estimators are equally accurate for one or two [observations](#def-observation),
+and that maximum likelihood is more accurate for the larger [samples](#def-sample).
+
+::: {#fig-uniform-mse}
+
+```{r}
+#| label: uniform-mse
+#| code-fold: true
+#| code-summary: "Show the plotting code"
+#| echo: !expr knitr::is_html_output()
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   Two falling curves of mean squared error against sample size, from 1 to
+#|   20. They start together at 0.33 and are equal at sample size 2. After
+#|   that the maximum likelihood curve is lower, and at sample size 20 it is
+#|   near 0.004 while the method of moments curve is near 0.017.
+uniform_mse <- tibble::tibble(sample_size = 1:20) |>
+  dplyr::mutate(
+    `Method of moments` = 1 / (3 * sample_size),
+    `Maximum likelihood` = 2 / ((sample_size + 1) * (sample_size + 2))
+  ) |>
+  tidyr::pivot_longer(
+    cols = !"sample_size",
+    names_to = "Strategy",
+    values_to = "mse"
+  ) |>
+  labelled::set_variable_labels(
+    sample_size = "Sample size",
+    mse = "Mean squared error"
+  )
+
+uniform_mse |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = sample_size,
+    y = mse,
+    color = Strategy,
+    linetype = Strategy
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point() +
+  ggplot2::expand_limits(
+    x = 0,
+    y = 0
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+The [mean squared error](#def-mse) of the [method of moments](#def-method-of-moments) [estimator](#def-estimator) and the [maximum likelihood estimator](#def-mle) of a uniform [maximum](@mds:def-maximum) $\param = 1$. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+
+:::
+:::

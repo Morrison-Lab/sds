@@ -1,0 +1,31 @@
+::: {#thm-uniform-ml-mse}
+#### The mean squared error of the largest observation is two over the product of the next two sample sizes, times the squared maximum
+
+Let $\dsn{\Rvar}$ be [independent](@pds:def-iid) [random variables](@pds:def-random-variable) with the [uniform distribution](@pds:def-uniform) on $[0, \param]$.
+The [maximum likelihood estimator](#def-mle) $\eparam = \Rvar_{(\nobs)}$ of $\param$ has [mean squared error](#def-mse) <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+
+$$
+\pMSE{\eparam} = \frac{2 \param^2}{(\nobs + 1)(\nobs + 2)}.
+$$ {#eq-thm-uniform-ml-mse}
+:::
+
+::: proof
+[The expanded mean squared error](#thm-mse-expand) needs two [moments](@pds:def-moment),
+which come from @lem-uniform-max-moments:
+
+$$
+\ba
+\pMSE{\eparam}
+&= \E{\eparam^2} - 2 \E{\eparam} \param + \param^2
+&& \text{(expanded mean squared error)}\\
+&= \frac{\nobs}{\nobs + 2} \param^2 - \frac{2 \nobs}{\nobs + 1} \param^2 + \param^2
+&& \text{(moments of the largest variable)}\\
+&= \frac{\nobs (\nobs + 1) - 2 \nobs (\nobs + 2) + (\nobs + 1)(\nobs + 2)}{(\nobs + 1)(\nobs + 2)} \param^2
+&& \text{(common denominator)}\\
+&= \frac{\nobs^2 + \nobs - 2 \nobs^2 - 4 \nobs + \nobs^2 + 3 \nobs + 2}{(\nobs + 1)(\nobs + 2)} \param^2
+&& \text{(expand the products)}\\
+&= \frac{2 \param^2}{(\nobs + 1)(\nobs + 2)}
+&& \text{(add like terms)}
+\ea
+$$ {#eq-proof-uniform-ml-mse}
+:::

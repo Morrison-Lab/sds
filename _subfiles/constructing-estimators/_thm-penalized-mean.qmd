@@ -1,0 +1,28 @@
+::: {#thm-penalized-mean}
+#### The penalized estimate of a mean is a weighted average of the sample mean and the chosen value
+
+Let $\dsn{\rvar}$ be [observed values](@pds:def-realization), let $\mean_0$ be a chosen value,
+and let the [penalty](#def-penalty) be the [squared](@mds:def-square) [distance](@mds:def-unsigned-difference) $\penfnf{\mean} = \sqf{\mean - \mean_0}$.
+Under [squared error loss](@pds:def-squared-error-loss) with weight $\regpar$, there is one [penalized estimate](#def-penalized-estimate) $\emean$.
+It is a [weighted average](@lads:def-weighted-average) of the [sample mean](#def-sample-mean) $\rvarbar$ and $\mean_0$:
+
+$$
+\emean = \frac{\rvarbar + \regpar \mean_0}{1 + \regpar}.
+$$ {#eq-thm-penalized-mean}
+:::
+
+::: proof
+Let $\Rvar$ be a [random variable](@pds:def-random-variable) with a two-part [distribution](@pds:def-distribution).
+With [probability](@pds:def-probability) $1 / \paren{1 + \regpar}$ it is a draw from the [empirical distribution](#def-empirical-distribution) of the [sample](#def-sample),
+and with probability $\regpar / \paren{1 + \regpar}$ it is $\mean_0$.
+The [expectation of](@pds:def-expectation) $\sqf{\Rvar - \mean}$ is the penalized average divided by $1 + \regpar$:
+
+$$
+\E{\sqf{\Rvar - \mean}}
+= \frac{1}{1 + \regpar} \cb{\avgin \sqf{\rvar_\iobs - \mean} + \regpar \cd \sqf{\mean_0 - \mean}}.
+$$ {#eq-proof-penalized-mean}
+
+Dividing by a positive constant does not change where a function is smallest.
+[The mean of a distribution is the one constant that minimizes the expected squared error](@pds:cor-best-constant),
+and the mean of $\Rvar$ is $\paren{\rvarbar + \regpar \mean_0} / \paren{1 + \regpar}$.
+:::

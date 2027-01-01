@@ -1,0 +1,11 @@
+::: {#exm-posterior-mean-weight}
+#### A uniform prior counts as two more observations
+
+The [uniform prior](#def-flat-prior) in @exm-posterior-mean is $\dBetaf{1, 1}$, <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+so its [mean](@pds:def-expectation) is $\prob_0 = 1/2$ and its weight is $\regpar = 2/81$.
+The chosen value and the weight in @exm-penalized-mean are the same,
+which is why both examples give $13/83$.
+The [prior](#def-prior) acts as two more men, of whom one developed CHD. <!-- check-forward-crossrefs: allow: a later page covers this topic in detail, and the link leads there -->
+
+<!-- no-figure: the prior adds two men to a table of counts, and there is nothing to plot -->
+:::
