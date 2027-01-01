@@ -4,7 +4,7 @@
 #### Replicates
 
 <!-- wiktionary-link: wrong-sense: replicates -->
-The **replicates** of the [covariate pattern](#def-covariate-pattern) $\vpredvar^{(k)}$ are the [observations](#def-observation) $\iobs$ with $\vpredvar_\iobs = \vpredvar^{(k)}$.
+The **replicates** of the [covariate pattern](#def-covariate-pattern) $\vpredvar^{(k)}$ are the [observations](#def-observation) $\iobs$ whose predictor vector equals $\vpredvar^{(k)}$.
 Let $\nreps_k$ [denote](@mcs:def-denotes) their number:
 
 $$
@@ -12,6 +12,7 @@ $$
 $$ {#eq-def-replicates}
 
 Each observation has one covariate pattern,
-so these numbers add up to the number of observations: $\sumkK \nreps_k = \nobs$.
+so these numbers add up to the number of observations:
+$\sumkK \nreps_k = \nobs$.
 
 :::
