@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 01:38:36 (PST)
+Last modified: 2027-01-01 02:22:38 (PST)
 
 # 1 The WCGS data
 
@@ -20,17 +20,15 @@ Many examples in these notes analyze data from the Western Collaborative Group S
 
 > **NOTE:**
 >
-> *Solution 1*. From Wikipedia’s article [“Type A and Type B personality theory”](https://en.wikipedia.org/wiki/Type_A_and_Type_B_personality_theory):
+> *Solution 1*. In one theory of personality, “type A” and “type B” name two contrasting kinds of people [\[3\]](#ref-wikipedia_type_a):
 >
-> > The hypothesis describes Type A individuals as outgoing, ambitious, rigidly organized, highly status-conscious, impatient, anxious, proactive, and concerned with time management….
-> >
-> > The hypothesis describes Type B individuals as a contrast to those of Type A. Type B personalities, by definition, are noted to live at lower stress levels. They typically work steadily and may enjoy achievement, although they have a greater tendency to disregard physical or mental stress when they do not achieve.
+> > The hypothesis describes Type A individuals as outgoing, ambitious, rigidly organized, highly status-conscious, impatient, anxious, proactive, and concerned with time management.
+>
+> > The hypothesis is that Type B individuals are noted to live at lower stress levels. They typically work steadily and may enjoy achievement, although they have a greater tendency to disregard physical or mental stress when they do not achieve.
 
 ## 1.2 Study design
 
-The WCGS began in 1960 with 3,524 male volunteers employed by 11 California companies. Participants were 39 to 59 years old and free of heart disease, as determined by electrocardiogram. After the initial screening, various exclusions reduced the study population to 3,154 men and the number of companies to 10. The cohort comprised both blue- and white-collar employees. Average follow-up was 8.5 years, with repeat examinations.
-
-This description paraphrases the help page for the `wcgs` dataset in the `faraway` R package.
+The WCGS began in 1960 with 3,524 male volunteers employed by 11 California companies. Participants were 39 to 59 years old and free of heart disease, as determined by electrocardiogram. After the initial screening, various exclusions reduced the study population to 3,154 men and the number of companies to 10. The cohort comprised both blue- and white-collar employees. Average follow-up was 8.5 years, with repeat examinations. This description and the description of the measurements paraphrase the help page for `wcgs` in the `faraway` R package [\[4\]](#ref-faraway2025package).
 
 At baseline, the study collected:
 
@@ -165,7 +163,7 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 >
 > A **[binary variable](https://morrison-lab.github.io/mds/indicator-functions.html#def-binary-variable)** takes only two possible values, often coded 0 (absence) and 1 (presence). A binary variable is a special case of a nominal variable.
 >
-> Source: Wikipedia contributors [\[3\]](#ref-wikipedia_binary_variable).
+> Source: Wikipedia contributors [\[5\]](#ref-wikipedia_binary_variable).
 
 > **NOTE:**
 >
@@ -194,7 +192,7 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 >
 > **Definition 10 (Dummy variables)** **Dummy variables** are numeric variables that, together, are a numeric representation of a categorical variable.
 >
-> Source: Dobson and Barnett [\[4, Sec. 2.4\]](#ref-dobson4e).
+> Source: Dobson and Barnett [\[6, Sec. 2.4\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -202,13 +200,13 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 
 > **NOTE:**
 >
-> *Remark 4* (Other ways to code dummy variables). There are other ways to construct dummy variables. One is to use the values $-1$ and $1$: for example, $-1$ for “female” and $1$ for “male”. See Dobson and Barnett [\[4\]](#ref-dobson4e), section 2.4, for details.
+> *Remark 4* (Other ways to code dummy variables). There are other ways to construct dummy variables. One is to use the values $-1$ and $1$: for example, $-1$ for “female” and $1$ for “male”. See Dobson and Barnett [\[6\]](#ref-dobson4e), section 2.4, for details.
 
 > **NOTE:**
 >
 > **Definition 11 (Indicator variable)** An **indicator variable** is a [dummy variable](#def-dummy-variable) whose only values are 0 and 1.
 >
-> Source: Dobson and Barnett [\[4, Sec. 2.4\]](#ref-dobson4e).
+> Source: Dobson and Barnett [\[6, Sec. 2.4\]](#ref-dobson4e).
 
 > **NOTE:**
 >
@@ -220,7 +218,7 @@ Before summarizing data, it helps to identify the **type** of each variable, sin
 
 > **NOTE:**
 >
-> *Remark 5* (Source: Reference level). Dobson and Barnett [\[4, Sec. 2.4\]](#ref-dobson4e), who call this the corner point parameterization.
+> *Remark 5* (Source: Reference level). Dobson and Barnett [\[6, Sec. 2.4\]](#ref-dobson4e), who call this the corner point parameterization.
 
 > **NOTE:**
 >
@@ -454,9 +452,17 @@ E. Vittinghoff, D. V. Glidden, S. C. Shiboski, and C. E. McCulloch, *Regression 
 
 \[3\]
 
-Wikipedia contributors, “Binary variable — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Binary_variable>
+Wikipedia contributors, “Type A and type B personality theory — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Type_A_and_Type_B_personality_theory>
 
 \[4\]
+
+J. Faraway, *faraway: Datasets and functions for books by Julian Faraway*. 2025. Available: <https://CRAN.R-project.org/package=faraway>
+
+\[5\]
+
+Wikipedia contributors, “Binary variable — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Binary_variable>
+
+\[6\]
 
 A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
 
