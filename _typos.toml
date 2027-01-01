@@ -1,0 +1,13 @@
+# Configuration for crate-ci/typos, read by the check-typos workflow
+# (.github/workflows/check-typos.yml). https://github.com/crate-ci/typos
+# Each entry is a word typos reads as a misspelling that sds uses on purpose.
+
+[default.extend-words]
+# Quarto theorem cross-reference prefix (#thm-, @thm-).
+thm = "thm"
+# numpy.arange(), in Python code.
+arange = "arange"
+# The product of n and d in a cost such as O(nd).
+nd = "nd"
+# The "Lik" in R's logLik(), and labels such as @sds:def-lik.
+Lik = "Lik"
