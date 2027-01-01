@@ -126,8 +126,6 @@ website:
             href: mcmc.qmd
           - text: "Laplace Approximation and INLA"
             href: laplace-inla.qmd
-          - text: "Fitting Models with JAGS"
-            href: bayesian-examples.qmd
       - text: "Dependency Tree"
         href: dependency-tree.qmd
     right:
@@ -217,8 +215,6 @@ website:
             href: mcmc.qmd
           - text: "Laplace Approximation and INLA"
             href: laplace-inla.qmd
-          - text: "Fitting Models with JAGS"
-            href: bayesian-examples.qmd
       - text: "Dependency Tree"
         href: dependency-tree.qmd
 

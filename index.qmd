@@ -93,10 +93,12 @@ Bayesian:
   convergence diagnostics, and the deviance information criterion;
 - [Laplace approximation and INLA](laplace-inla.qmd):
   [Laplace approximations](#def-laplace-approximation) of [posterior distributions](#def-posterior),
-  and [integrated nested Laplace approximation](#def-inla);
-- [Fitting models by Bayesian inference with JAGS](bayesian-examples.qmd):
-  a proportion, logistic regression, survival, random effects,
-  and Bayesian model averaging.
+  and [integrated nested Laplace approximation](#def-inla).
+
+Two more pages moved to *Regression Models for Epidemiology*:
+
+- [Fitting Models with JAGS](https://morrison-lab.github.io/rme/chapters/bayesian-examples.html);
+- [Bayesian Model Averaging](https://morrison-lab.github.io/rme/chapters/bayesian-model-averaging.html).
 
 # Comparable courses {.unnumbered}
 
@@ -175,9 +177,11 @@ the exceptions are:
   `sec-simple-linear-regression`, and `sec-bootstrap-ci`),
   which moved to their own pages, with their ids;
 - the Bayesian inference sections on computation
-  (`sec-foundations` through `sec-dic`)
-  and the worked examples (`sec-bayes-examples` and the sections after it),
-  which moved to the MCMC and JAGS pages, with their ids.
+  (`sec-foundations` through `sec-dic`),
+  which moved to the [MCMC](#def-mcmc) page, with their ids;
+- the worked examples of Bayesian inference
+  (`sec-bayes-examples` and the sections after it),
+  which moved back to rme.
 
 Where these notes rely on probability or calculus,
 they link to the lab's notes on
