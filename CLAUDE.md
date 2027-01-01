@@ -117,14 +117,22 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **Running the CI checks locally**: before each push, run every gha content check this repository's workflows call, with their own settings, in one command (about 30 seconds):
 
   ```bash
-  python3 ../gha/content-checks/run-caller-checks.py --input "terms-dirs=../mds ../pds"
+  python3 ../gha/content-checks/run-caller-checks.py --input "terms-dirs=../mds ../pds" --input "phrases-dirs=../lads ../vcods"
   ```
 
-  It needs clones of [`Morrison-Lab/gha`](https://github.com/Morrison-Lab/gha) (pull it first) and `Morrison-Lab/mds` and `Morrison-Lab/pds` (for `check-term-links`) beside this one,
-  and the submodule checked out (`git submodule update --init latex-macros`).
+  It needs a clone of [`Morrison-Lab/gha`](https://github.com/Morrison-Lab/gha) beside this one (pull it first),
+  and this repository's submodule checked out (`git submodule update --init latex-macros`).
+  For `check-term-links` it also needs clones of `mds`, `pds`, `lads`, and `vcods` beside this one,
+  the four sites whose terms CI reads.
+  Leave the `latex-macros` submodule of those four empty, as CI does:
+  with it checked out, the local run can report an ordinary word, such as "list", that CI passes (sds#849).
   It checks the merge of `origin/main` and your branch, uncommitted changes included.
   Stage a new file to include it.
   At the end it lists the checks that run only in CI, such as `check-links`.
+- **Wiktionary before the first push**: look up the title of a new `#def-` div in [Wiktionary](https://en.wiktionary.org/).
+  CI's `check-def-wiktionary` warns when the word has an entry that the definition does not cite,
+  and that warning fails the annotation gate.
+  When the entry has only another meaning, put `<!-- wiktionary-link: wrong-sense: <name> -->` inside the div.
 - **Cross-page references**: cite an id on any page of sds as `@id` or `[text](#id)`, without its page,
   so that a div can move to another page without a change to the text that cites it.
   `cross-page-refs.lua` in the qwx extension turns each one into a link to the page that holds the id,
