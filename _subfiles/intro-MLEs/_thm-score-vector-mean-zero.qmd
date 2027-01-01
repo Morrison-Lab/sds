@@ -5,7 +5,7 @@
 Let $\vparam$ be a parameter [vector](@lads:def-column-vector).
 Suppose the set of possible values of $\vX$ does not depend on $\vparam$,
 and the order of differentiation with respect to $\vparam$
-and integration over $\vx$ can be exchanged.
+and [integration](@mds:def-integral) over $\vx$ can be exchanged.
 Then the [expectation of](@pds:def-expectation) the [score](#def-score) $\score(\vX \given \vparam)$ is the [zero vector](@lads:def-zero-vector):
 
 $$\E{\score(\vX \given \vparam)} = \vzero$$ {#eq-score-mean-zero}
