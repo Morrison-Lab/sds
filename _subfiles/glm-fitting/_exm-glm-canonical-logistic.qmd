@@ -3,9 +3,9 @@
 #### Logit and probit weights
 
 @exm-canonical-links shows that the [logit function](@pds:def-log-odds) is the [canonical link](#def-canonical-link) of the [Bernoulli distribution](@pds:def-bernoulli).
-@cor-glm-canonical-information then says how much [weight](@lads:def-weighted-sum) a [logistic regression model](#def-logistic-regression) gives an [outcome](@pds:def-outcome) with [probability](@pds:def-probability) $\mean_\iobs$:
+@cor-glm-canonical-information then says how much [weight](@lads:def-weighted-sum) a [logistic regression model](@rme:def-logistic-regression) gives an [outcome](@pds:def-outcome) with [probability](@pds:def-probability) $\mean_\iobs$: <!-- check-forward-crossrefs: allow: names a model that rme, a later course, teaches, and the text here does not need its definition -->
 the [variance](@pds:def-variance) $w_\iobs = \mean_\iobs \paren{1 - \mean_\iobs}$.
-The [algorithm for logistic regression](#def-irls) uses the same weight.
+The [algorithm for logistic regression](@rme:def-irls) uses the same weight. <!-- check-forward-crossrefs: allow: points ahead to where rme, a later course, uses this weight -->
 
 The [probit link](#def-probit-link) is not canonical,
 so @thm-glm-information gives its weight:

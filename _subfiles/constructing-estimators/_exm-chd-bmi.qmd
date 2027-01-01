@@ -30,8 +30,8 @@ Let $\outvar_\iobs = 1$ if man $\iobs$ developed CHD,
 and $\outvar_\iobs = 0$ otherwise.
 Model these [outcomes](@pds:def-outcome) of $\nobs = `r high_bmi$men`$ men as a [random sample](#def-random-sample) from a [population](#def-population) of similar men,
 $\dsn{\Outvar} \siid \Bernoulli(\prob)$.
-The [estimand](#def-estimand) is $\prob$,
-the [probability](@pds:def-probability) that a man from that population develops CHD.
+Here $\prob$ [denotes](@mcs:def-denotes) the [probability](@pds:def-probability) that a man from that population develops CHD,
+and it is the [estimand](#def-estimand).
 
 This page applies one [estimation strategy](#def-estimation-strategy) after another to this estimand,
 until the section on weighting,

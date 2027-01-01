@@ -1,7 +1,8 @@
 :::{#def-glm-saturated-model}
 #### Saturated model of a GLM, full model, maximal model
 
-<!-- local-definition-ok: the general GLM saturated model; the logistic-inference saturated model is its Bernoulli case and will link here (rme#1523) -->
+<!-- local-definition-ok: the general GLM saturated model; rme defines the saturated model for its own pages (rme#1523) -->
+<!-- def-second-name-ok: each mean is a free parameter that the model introduces here, not another symbol for the left side -->
 
 Let $\iterpoint{\vpredvar}{1}, \dots, \iterpoint{\vpredvar}{\npatterns}$ be the distinct values of the [predictor](@pds:def-input) [vector](@lads:def-column-vector) among the [observations](exploratory-descriptive.qmd#def-observation),
 and fix an [exponential family](#def-exponential-family).
