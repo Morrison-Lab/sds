@@ -361,7 +361,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 18:23:04 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 19:23:49 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -374,7 +374,7 @@ text-align: center;
 <p>Source: Section 13.6 of the book <span class="citation" data-cites="james2023introduction"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> is the source of these exercises. The Python code uses pandas, matplotlib, NumPy, SciPy, plus statsmodels, while the R code uses the tidyverse.</p>
 </section><section id="sec-multiple-testing-lab-eda" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> Exploring the Fund data</h2>
-</section><section class="slide level2"></section><section class="slide level2"><div id="dat-fund" class="quarto-float quarto-figure quarto-figure-center">
+</section><section class="slide level2"><div id="dat-fund" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-dat"><div aria-describedby="dat-fund-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <p>Monthly excess returns of 2000 fund managers over 50 months make up the <code>Fund</code> <a href="./model-validation.html#def-data-set">data</a> <span class="citation" data-cites="james2023introduction"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">Sec. 13.6</span>]</a></span>. The data ship as the <code>Fund</code> data frame in the R package <a href="https://CRAN.R-project.org/package=ISLR2"><code>ISLR2</code></a> <span class="citation" data-cites="james2022islr2"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> and in the Python package <a href="https://pypi.org/project/ISLP/"><code>ISLP</code></a> <span class="citation" data-cites="hastie2026islp"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, with one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column">column</a> per manager and one <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row">row</a> per month, so the code on this page loads them from those packages. The <code>Fund</code> help page in <code>ISLR2</code> says the returns are simulated, not observed. A manager’s excess return is the manager’s return minus a benchmark’s, so a manager with no skill has an excess return of zero on average.</p>
 </div>
@@ -713,7 +713,7 @@ Figure&nbsp;1: Bars counting the fund managers at each level of excess return, a
 </div>
 </section><section id="sec-multiple-testing-lab-tests" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Testing the managers</h2>
-</section><section class="slide level2"></section><section class="slide level2"><div id="exr-lab-fund-ttest" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-lab-fund-ttest" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 4 (Lab: test the first manager)</strong></span> Use the <a href="#/dat-fund"><code>Fund</code> data</a>.</p>
 <p>What <a href="./inference.html#def-p-value">p-value</a> does a <a href="./basic-statistical-methods.html#def-one-sample-t-test">one-sample t-test</a> give for the <a href="./inference.html#def-null-hypothesis">null hypothesis</a> that <code>Manager1</code> has no skill?</p>
 <div class="callout callout-tip callout-titled callout-style-default">
@@ -811,7 +811,7 @@ Figure&nbsp;1: Bars counting the fund managers at each level of excess return, a
 </div>
 </section><section id="sec-multiple-testing-lab-fwer" class="slide level2" data-number="4"><h2>
 <span class="header-section-number">4</span> Family-wise error rate</h2>
-</section><section class="slide level2"></section><section class="slide level2"><div id="exr-lab-fund-bonferroni" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-lab-fund-bonferroni" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 6 (Lab: the Bonferroni correction)</strong></span> Use the <a href="./inference.html#def-p-value">p-values</a> of <a href="#/sol-lab-fund-all" class="quarto-xref">Solution&nbsp;5</a>.</p>
 <p>How many managers does the <a href="./multiple-testing.html#def-bonferroni">Bonferroni correction</a> reject when it holds the <a href="./multiple-testing.html#def-fwer">family-wise error rate</a> at <span class="math inline">\(0.05\)</span>?</p>
 <div class="callout callout-tip callout-titled callout-style-default">
@@ -918,7 +918,7 @@ Figure&nbsp;1: Bars counting the fund managers at each level of excess return, a
 </div>
 </section><section id="sec-multiple-testing-lab-fdr" class="slide level2" data-number="5"><h2>
 <span class="header-section-number">5</span> False discovery rate</h2>
-</section><section class="slide level2"></section><section class="slide level2"><div id="exr-lab-fund-bh" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-lab-fund-bh" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 8 (Lab: the Benjamini–Hochberg procedure)</strong></span> Use the <a href="./inference.html#def-p-value">p-values</a> of <a href="#/sol-lab-fund-all" class="quarto-xref">Solution&nbsp;5</a>.</p>
 <p>How many managers does the <a href="./multiple-testing.html#def-bh">Benjamini–Hochberg procedure</a> reject when it holds the <a href="./multiple-testing.html#def-fdr">false discovery rate</a> at <span class="math inline">\(0.1\)</span>?</p>
 <div class="callout callout-tip callout-titled callout-style-default">
@@ -1019,7 +1019,7 @@ Figure&nbsp;1: Bars counting the fund managers at each level of excess return, a
 </div>
 </section><section id="sec-multiple-testing-lab-resampling" class="slide level2" data-number="6"><h2>
 <span class="header-section-number">6</span> A resampling approach</h2>
-</section><section class="slide level2"></section><section class="slide level2"><div id="exr-lab-khan-permutation" class="theorem exercise">
+</section><section class="slide level2"><div id="exr-lab-khan-permutation" class="theorem exercise">
 <p><span class="theorem-title"><strong>Exercise 10 (Lab: a permutation test for one gene)</strong></span> Activity levels of <span class="math inline">\(2308\)</span> genes in tissue <a href="./exploratory-descriptive.html#def-sample">samples</a> from children with four types of small round blue cell tumors make up the <code>Khan</code> <a href="./model-validation.html#def-data-set">data</a> <span class="citation" data-cites="james2023introduction"><a href="#/references" role="doc-biblioref" onclick="">[1, <span class="nocase">Sec. 13.6</span>]</a></span>. The measurements come from the study of <span class="citation" data-cites="khan2001classification">Khan et al. <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. They ship in the R package <a href="https://CRAN.R-project.org/package=ISLR2"><code>ISLR2</code></a> <span class="citation" data-cites="james2022islr2"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> and in the Python package <a href="https://pypi.org/project/ISLP/"><code>ISLP</code></a> <span class="citation" data-cites="hastie2026islp"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. The t-<a href="./sufficiency.html#def-statistic">statistic</a> of <a href="./basic-statistical-methods.html#def-two-sample-t-test">Welch’s two-sample t-test</a> compares the eleventh gene’s activity between tumor types <span class="math inline">\(2\)</span> and <span class="math inline">\(4\)</span> in <code>xtrain</code>.</p>
 <p>Find a <a href="./permutation-tests.html#def-permutation-p-value">permutation p-value</a> for it from <span class="math inline">\(10{,}000\)</span> shuffles of the tumor types.</p>
 <div class="callout callout-tip callout-titled callout-style-default">

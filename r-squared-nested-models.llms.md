@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 18:23:04 (PST)
+Last modified: 2026-12-31 19:23:49 (PST)
 
 This page continues [Correlation and Simple Linear Regression](correlation-regression.llms.md#sec-simple-linear-regression). It covers how much of the variation in the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) a regression explains, and the [partial F-test](#def-partial-f-test), which compares a regression model with a smaller one [nested](#def-nested-regression-models) in it. This page is adapted from Chapters 3 and 4 of Vittinghoff et al. [\[1\]](#ref-vittinghoff2e).
 
