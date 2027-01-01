@@ -37,6 +37,10 @@ filters:
   - revealjs-level1-slide-breaks.lua
   - revealjs-html-links.lua
   - latex-macros/citations/numeric-citations.lua
+  # Last, once every slide break is resolved: drops the breaks that would make
+  # a blank slide.
+  - path: _extensions/Morrison-Lab/qwx/drop-blank-slides.lua
+    at: post-quarto
 
 # No fallback sites: an id on another lab site is cited as @site:id, which
 # cross-site-xrefs.lua links from that site's published anchor-index.json.
