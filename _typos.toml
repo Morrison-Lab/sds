@@ -7,6 +7,11 @@
 thm = "thm"
 # numpy.arange(), in Python code.
 arange = "arange"
+# SciPy's ttest_ind(), and ids such as @exm-hers-ttest.
+ttest = "ttest"
+# The plurals "ERRORs" and "WARNINGs" of R CMD check.
+ERRO = "ERRO"
+WARNIN = "WARNIN"
 # The product of n and d in a cost such as O(nd).
 nd = "nd"
 # The "Lik" in R's logLik(), and labels such as @sds:def-lik.
