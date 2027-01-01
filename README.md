@@ -42,8 +42,9 @@ On Windows, Git can check out the symbolic link `sds` as a small text
 file (see
 [`core.symlinks`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-coresymlinks)).
 Every include through `sds/` then fails, with the message
-`Include directive failed`. In that case, replace the file with a
-directory junction, from a Command Prompt in the clone:
+`Include directive failed`.
+In that case, replace the file with a directory junction, from a Command
+Prompt in the clone:
 
 ``` bat
 del sds
