@@ -8,14 +8,16 @@ in 13 seasons, from 1956/57 to 1968/69 [@dobson4e, Section 1.6.5]:
 #| label: score-equation-cyclones-data
 #| code-fold: show
 cyclone_counts <- c(6, 5, 4, 6, 6, 3, 12, 7, 4, 2, 6, 7, 4)
+season_count <- length(cyclone_counts)
+total_cyclones <- sum(cyclone_counts)
 tibble::tibble(
-  seasons = length(cyclone_counts),
-  cyclones = sum(cyclone_counts)
+  seasons = season_count,
+  cyclones = total_cyclones
 )
 ```
 
 Model the counts as [independent](@pds:def-indpt) $\Pois(\rate)$ variables.
-By @thm-pois-score, each observation adds $(\rvar_\iobs - \rate)/\rate$ to the [score](#def-score).
+@thm-pois-score shows that each [observation](#def-observation) adds $(\rvar_\iobs - \rate)/\rate$ to the [score](#def-score).
 The [score equation](#def-score-equation) has one [solution](@mds:def-equation-solution):
 
 $$
@@ -32,8 +34,8 @@ $$
 \ea
 $$ {#eq-exm-score-equation-cyclones}
 
-So $\erate = `r sum(cyclone_counts)`/`r length(cyclone_counts)` \approx `r round(mean(cyclone_counts), 2)`$ cyclones per season.
-In @fig-score-equation-cyclones, the score crosses zero at the rate where the [log-likelihood](#def-loglik) peaks.
+So $\erate = `r total_cyclones`/`r season_count` \approx `r round(mean(cyclone_counts), 2)`$ cyclones per season.
+In @fig-score-equation-cyclones, the score crosses zero at the [rate](@mds:def-rate) where the [log-likelihood](#def-loglik) peaks.
 
 ::: {#fig-score-equation-cyclones}
 
@@ -50,11 +52,13 @@ In @fig-score-equation-cyclones, the score crosses zero at the rate where the [l
 #|   horizontal line at zero directly below the peak, where a dashed
 #|   vertical line through both panels marks a rate near 5.5.
 panel_names <- c("Log-likelihood", "Score")
-total_cyclones <- sum(cyclone_counts)
-season_count <- length(cyclone_counts)
 log_factorials <- lfactorial(cyclone_counts)
 log_factorial_total <- sum(log_factorials)
-rate_grid <- seq(3, 9, length.out = 200)
+rate_grid <- seq(
+  3,
+  9,
+  length.out = 200
+)
 
 score_curves <- tidyr::expand_grid(
   panel = panel_names,
@@ -71,7 +75,10 @@ score_curves <- tidyr::expand_grid(
     rate = "Cyclones per season",
     curve_height = "Value at each rate"
   )
-zero_line <- tibble::tibble(panel = "Score", zero = 0)
+zero_line <- tibble::tibble(
+  panel = "Score",
+  zero = 0
+)
 
 score_curves |>
   ggplot2::ggplot() +
@@ -94,8 +101,9 @@ score_curves |>
   )
 ```
 
-The log-likelihood of the Poisson rate for the cyclone counts, and the score, which is its [derivative](@mds:def-derivative).
-The dashed line marks the solution of the score equation.
+The [log-likelihood](#def-loglik) of the [Poisson](@pds:def-poisson) [rate](@mds:def-rate) for the cyclone [counts](#def-count),
+and the [score](#def-score), which is its [derivative](@mds:def-derivative).
+The dashed line marks the [solution](@mds:def-equation-solution) of the [score equation](#def-score-equation).
 
 :::
 :::
