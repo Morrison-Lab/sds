@@ -26,15 +26,15 @@ The following resources cover Bayesian inference in more depth.
   [conjugate priors](#def-conjugate-prior),
   summarizing the [posterior](bayesian-inference.qmd#def-posterior) and making [predictions](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value),
   [hierarchical models](bayesian-inference.qmd#def-hierarchical-model) and [linear regression models](correlation-regression.qmd#def-linear-regression),
-  and Monte Carlo methods, including [Gibbs sampling](mcmc.qmd#def-gibbs-sampler).
+  and Monte Carlo methods, including [Gibbs sampling](@rme:def-gibbs-sampler).
 
 ### Courses with public materials
 
 - [Biostat 202C, *Bayesian Theory*](https://ucla-biostats-202c.github.io/schedule/schedule.html) at UCLA, by Andrew Holbrook,
   has notes, slides, and code on [conjugate priors](#def-conjugate-prior), variational inference,
-  and [Markov chain Monte Carlo](mcmc.qmd), including Hamiltonian Monte Carlo.
+  and [Markov chain Monte Carlo](@rme:def-mcmc), including Hamiltonian Monte Carlo.
 - [Biostat 285](https://ucla-biostats-285.github.io/syllabus/syllabus.html) at UCLA, also by Andrew Holbrook,
-  covers recent developments in [Markov chain Monte Carlo](mcmc.qmd).
+  covers recent developments in [Markov chain Monte Carlo](@rme:def-mcmc).
   It also teaches the software Stan and NIMBLE.
 - [Bayesian Data Analysis](https://avehtari.github.io/BDA_course_Aalto/) at Aalto University, by Aki Vehtari,
   follows @gelman2013bda.

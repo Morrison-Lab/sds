@@ -1,7 +1,7 @@
 ::: {#rem-simulation-estimate-bayesian}
 #### Simulation estimates in Bayesian inference
 
-The [Monte Carlo estimate](bayesian-inference.qmd#def-monte-carlo-estimate) of a [posterior](bayesian-inference.qmd#def-posterior) [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation)
-is the same [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean), taken over draws from a [posterior distribution](bayesian-inference.qmd#def-posterior)
+The [Monte Carlo estimate](@rme:def-monte-carlo-estimate) of a [posterior](#def-posterior) [expectation](@pds:def-expectation) <!-- check-forward-crossrefs: allow: points ahead to the Bayesian counterpart, and nothing here uses it -->
+is the same [average](@lads:def-mean), taken over draws from a [posterior distribution](#def-posterior) <!-- check-forward-crossrefs: allow: points ahead to the Bayesian counterpart, and nothing here uses it -->
 instead of over [replications](#def-replication) of a [data-generating process](#def-data-generating-process).
 :::
