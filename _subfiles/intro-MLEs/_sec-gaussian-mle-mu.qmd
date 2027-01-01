@@ -13,7 +13,7 @@ n\mean &= \sumin \rvar_\iobs
 \mean &= \bar x
 && \text{(definition of $\bar x$)}
 \end{aligned}
-$$
+$$ {#eq-gaussian-mle-mean}
 
 This solution does not depend on $\varpar$.
 The second derivative is
@@ -40,7 +40,7 @@ $$
 &< 0,
 && \text{($n > 0$ and $\varpar > 0$)}
 \end{aligned}
-$$
+$$ {#eq-gaussian-llik-d2-mean}
 
 so for every fixed $\varpar$, $\llik$ is maximized over $\mean$ at $\bar x$,
 and $\hmean_{\text{ML}} = \bar x$.

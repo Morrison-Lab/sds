@@ -7,7 +7,7 @@ $$
 \frac{n}{\hvarpar} & 0 \\
 0 & \frac{n}{2\paren{\hvarpar}^2}
 \end{bmatrix}
-$$
+$$ {#eq-gaussian-oinf}
 
 Its diagonal entries are positive and its off-diagonal entries are zero,
 so it is positive definite,
@@ -20,7 +20,7 @@ $$
 \frac{\hvarpar}{n} & 0 \\
 0 & \frac{2\paren{\hvarpar}^2}{n}
 \end{bmatrix}
-$$
+$$ {#eq-gaussian-oinf-inverse}
 
 By [the asymptotic distribution of the MLE](intro-MLEs.qmd#thm-dist-mle),
 the estimated standard errors are

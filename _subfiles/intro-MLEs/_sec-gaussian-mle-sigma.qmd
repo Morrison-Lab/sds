@@ -20,7 +20,7 @@ which does not depend on $\varpar$,
 maximizes the [profile log-likelihood](#def-profile-loglik)
 of [the Gaussian example](#exm-profile-loglik), and gives:
 
-$$\hsdpar^2_{\text{ML}} = \avgin (\rvar_\iobs - \bar x)^2$$
+$$\hsdpar^2_{\text{ML}} = \avgin (\rvar_\iobs - \bar x)^2$$ {#eq-gaussian-mle-variance}
 
 The profile log-likelihood,
 $\llik_p(\varpar) = -\frac{n}{2}\logf{2\pi} - \frac{n}{2}\logf{\varpar} - \frac{n\hvarpar_{\text{ML}}}{2\varpar}$,
