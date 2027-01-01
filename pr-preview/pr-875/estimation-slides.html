@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:31:00 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 10:06:39 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -690,7 +690,7 @@ Table&nbsp;2: The <a href="https://morrison-lab.github.io/pds/variance-covarianc
 </div>
 </figure>
 </div>
-<p>For each height in <a href="#/tbl-residual-noise" class="quarto-xref">Table&nbsp;2</a>, the <a href="https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual" class="cross-site-xref">residual</a> equals the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise" class="cross-site-xref">noise</a> minus the estimation error, <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> as <a href="#/thm-residual-noise" class="quarto-xref">Theorem&nbsp;1</a> says. The residuals add up to <span class="math inline">\(0\)</span>, but the noise terms add up to <span class="math inline">\(9\)</span>. <a href="#/fig-residual-noise" class="quarto-xref">Figure&nbsp;1</a> draws both sets of <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation" class="cross-site-xref">deviations</a>.</p>
+<p>For each height in <a href="#/tbl-residual-noise" class="quarto-xref">Table&nbsp;2</a>, the <a href="https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual" class="cross-site-xref">residual</a> equals the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise" class="cross-site-xref">noise</a> minus the estimation error, <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> as <a href="#/thm-residual-noise" class="quarto-xref">Theorem&nbsp;1</a> says. The residuals add up to <span class="math inline">\(0\)</span>, but the noise terms add up to <span class="math inline">\(9\)</span>. <!-- "Deviations", not "discrepancies": each residual is a height minus the sample mean, each noise term a height minus the population mean, and pds calls a difference from a center such as a mean a deviation. --> <a href="#/fig-residual-noise" class="quarto-xref">Figure&nbsp;1</a> draws both sets of <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation" class="cross-site-xref">deviations</a>.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>heights <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
 <span id="cb1-2"><a aria-label="2"></a>  <span class="sc">~</span>student, <span class="sc">~</span>height,</span>
 <span id="cb1-3"><a aria-label="3"></a>  <span class="st">"A"</span>, <span class="dv">170</span>,</span>

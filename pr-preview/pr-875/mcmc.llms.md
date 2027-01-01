@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 09:31:00 (PST)
+Last modified: 2027-01-01 10:06:39 (PST)
 
 This page moved to [Markov Chain Monte Carlo](https://morrison-lab.github.io/rme/chapters/mcmc.html) and [Checking MCMC Output](https://morrison-lab.github.io/rme/chapters/mcmc-diagnostics.html) in the *Regression Models for Epidemiology* notes.
 

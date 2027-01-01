@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:31:00 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 10:06:39 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -1534,7 +1534,7 @@ text-align: center;
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-poisson-exponential-family-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: The score function of the 13 cyclone counts, against the natural parameter of the Poisson distribution. The score is the 72 cyclones observed minus the number that the model expects at each value of the natural parameter. The point marks where the score is zero.
 </figcaption><div aria-describedby="fig-poisson-exponential-family-score-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="exponential-families_files/figure-revealjs/fig-poisson-exponential-family-score-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The score function of the 13 cyclone counts, against the natural parameter of the Poisson distribution. The score is the 72 cyclones observed minus the number that the model expects at each value of the natural parameter. The point marks where the score is zero."><img data-src="exponential-families_files/figure-revealjs/fig-poisson-exponential-family-score-1.png" alt="A falling curve of the score against the natural parameter, from 1 to 2.4. The score is about 37 at 1 and about -71 at 2.4. A point on the horizontal zero line marks where the curve crosses it, near 1.71." width="672"></a>
+<a href="exponential-families_files/figure-html/fig-poisson-exponential-family-score-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The score function of the 13 cyclone counts, against the natural parameter of the Poisson distribution. The score is the 72 cyclones observed minus the number that the model expects at each value of the natural parameter. The point marks where the score is zero."><img data-src="exponential-families_files/figure-html/fig-poisson-exponential-family-score-1.png" alt="A falling curve of the score against the natural parameter, from 1 to 2.4. The score is about 37 at 1 and about -71 at 2.4. A point on the horizontal zero line marks where the curve crosses it, near 1.71." width="672"></a>
 </div>
 </figure>
 </div>
@@ -1731,7 +1731,7 @@ Figure&nbsp;1: The score function of the 13 cyclone counts, against the natural 
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-bernoulli-exponential-family-mle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: The mean of a Bernoulli distribution against its natural parameter, the log odds. The dashed horizontal line is the sample mean of the low birth weight indicator, 59/189. The curve reaches that height at the maximum likelihood estimate, marked by the point and the dotted vertical line.
 </figcaption><div aria-describedby="fig-bernoulli-exponential-family-mle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="exponential-families_files/figure-revealjs/fig-bernoulli-exponential-family-mle-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The mean of a Bernoulli distribution against its natural parameter, the log odds. The dashed horizontal line is the sample mean of the low birth weight indicator, 59/189. The curve reaches that height at the maximum likelihood estimate, marked by the point and the dotted vertical line."><img data-src="exponential-families_files/figure-revealjs/fig-bernoulli-exponential-family-mle-1.png" alt="A rising S-shaped curve of the mean against the natural parameter, from near 0 at -5 to near 1 at 5. A dashed horizontal line at 0.31 meets the curve at a point, and a dotted vertical line drops from there to -0.79 on the horizontal axis." width="672"></a>
+<a href="exponential-families_files/figure-html/fig-bernoulli-exponential-family-mle-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The mean of a Bernoulli distribution against its natural parameter, the log odds. The dashed horizontal line is the sample mean of the low birth weight indicator, 59/189. The curve reaches that height at the maximum likelihood estimate, marked by the point and the dotted vertical line."><img data-src="exponential-families_files/figure-html/fig-bernoulli-exponential-family-mle-1.png" alt="A rising S-shaped curve of the mean against the natural parameter, from near 0 at -5 to near 1 at 5. A dashed horizontal line at 0.31 meets the curve at a point, and a dotted vertical line drops from there to -0.79 on the horizontal axis." width="672"></a>
 </div>
 </figure>
 </div>
@@ -2411,41 +2411,6 @@ Figure&nbsp;2: The mean of a Bernoulli distribution against its natural paramete
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

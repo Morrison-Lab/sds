@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 09:31:00 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 10:06:39 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -426,7 +426,7 @@ Figure&nbsp;1: Share of WCGS participants who developed coronary heart disease (
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="data_files/figure-revealjs/unnamed-chunk-1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Share of WCGS participants who developed coronary heart disease (CHD) by 1969, by behavior pattern"><img data-src="data_files/figure-revealjs/unnamed-chunk-1-1.png" alt="Bar chart with one bar for each behavior pattern, type B and type A. Each bar is split into the men who developed CHD by 1969 and the men who did not, as a percentage of that pattern's men. The CHD segment is more than twice as large for type A as for type B." width="672"></a></p>
+<figure><p><a href="data_files/figure-html/unnamed-chunk-1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Share of WCGS participants who developed coronary heart disease (CHD) by 1969, by behavior pattern"><img data-src="data_files/figure-html/unnamed-chunk-1-1.png" alt="Bar chart with one bar for each behavior pattern, type B and type A. Each bar is split into the men who developed CHD by 1969 and the men who did not, as a percentage of that pattern's men. The CHD segment is more than twice as large for type A as for type B." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -645,7 +645,7 @@ Figure&nbsp;2: Taxonomy of variable types. Count variables are discrete and nume
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="data_files/figure-revealjs/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Taxonomy of variable types. Count variables are discrete and numerical; binary, nominal, and ordinal variables are discrete and categorical."><img data-src="data_files/figure-revealjs/unnamed-chunk-2-1.png" alt="Taxonomy of variable types. Variables divide into Numerical (quantitative) and Categorical (qualitative). Numerical variables subdivide into Interval (no true zero) and Ratio (true zero); Ratio variables further divide into Continuous and Count. Categorical variables subdivide into Nominal (unordered) and Ordinal (ordered); Nominal includes Binary as a special case." width="672"></a></p>
+<figure><p><a href="data_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Taxonomy of variable types. Count variables are discrete and numerical; binary, nominal, and ordinal variables are discrete and categorical."><img data-src="data_files/figure-html/unnamed-chunk-2-1.png" alt="Taxonomy of variable types. Variables divide into Numerical (quantitative) and Categorical (qualitative). Numerical variables subdivide into Interval (no true zero) and Ratio (true zero); Ratio variables further divide into Continuous and Count. Categorical variables subdivide into Nominal (unordered) and Ordinal (ordered); Nominal includes Binary as a special case." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1302,41 +1302,6 @@ Table&nbsp;1: Selected WCGS variables and their types
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
