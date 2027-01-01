@@ -1,63 +1,41 @@
+<!-- check-literal-math-letters: ignore-file: z is a standardized value and s the sample standard deviation; the macros file has no macro for either -->
 ::: {#thm-standardized-mean-sd}
-#### Standardized values have sample mean 0 and sample standard deviation 1
+#### Standardized values have sample standard deviation 1
 
-For $n \ge 2$ observations with $s > 0$,
-the [standardized values](#def-standardization) $\dsn{z}$
-have sample mean $0$ and sample standard deviation $1$.
+For $\nobs \ge 2$ [observations](#def-observation) $\dsn{\rvar}$ with [sample standard deviation](#def-sample-sd) $s > 0$,
+the sample standard deviation of the [standardized values](#def-standardization) $\dsn{z}$ is $1$:
 
-:::
-
-::: proof
-
-The sample mean of the $z_i$ is
 $$
-\ba
-\avgin \frac{\rvar_\iobs - \bar x}{s}
-&= \frac{1}{s} \paren{\avgin \rvar_\iobs - \bar x}\\
-&= \frac{1}{s} (\bar x - \bar x)\\
-&= 0.
-\ea
-$$
-Since the sample mean of the $z_i$ is $0$,
-their sample variance is
-$$
-\ba
-\frac{1}{n-1} \sumin z_i^2
-&= \frac{1}{s^2} \cdot \frac{1}{n-1} \sumin (\rvar_\iobs - \bar x)^2\\
-&= \frac{s^2}{s^2}\\
-&= 1,
-\ea
-$$
-so their sample standard deviation is $\sqrt{1} = 1$.
+\sqrt{\frac{1}{\nobs - 1} \sumin \sqf{z_\iobs - \smean{z}}} = 1
+$$ {#eq-standardized-sd}
 
-:::
-
-:::{#rem-source-standardized-mean-sd}
-#### Source: Standardized values have sample mean 0 and sample standard deviation 1
-
-Stated for the standardized Caravan variables in @james2021islr2e [sec. 4.7.6, p. 183];
-the proof is the elementary calculation.
+Here $\smean{z}$ is the [sample mean](#def-sample-mean) of the standardized values.
 
 :::
 
 {{< slidebreak >}}
 
-::: {#exm-scale-wcgs}
-#### Standardizing cholesterol in R
+::: proof
 
-In R, `scale()` returns the standardized values of a column,
-as a one-column matrix.
-For the WCGS cholesterol values:
+[The standardized values have sample mean $\smean{z} = 0$](#thm-standardized-mean). <!-- inline-ok -->
+Their [sample variance](#def-sample-variance) is
 
-```{r}
-#| code-fold: false
-z <- scale(wcgs$chol)[, 1]
-mean(z, na.rm = TRUE)
-sd(z, na.rm = TRUE)
-```
+$$
+\ba
+\frac{1}{\nobs - 1} \sumin \sqf{z_\iobs - \smean{z}}
+&= \frac{1}{\nobs - 1} \sumin z_\iobs^2
+&& \text{($\smean{z} = 0$)}\\
+&= \frac{1}{\nobs - 1} \sumin \frac{\sqf{\rvar_\iobs - \rvarbar}}{s^2}
+&& \text{(definition of $z_\iobs$)}\\
+&= \frac{1}{s^2} \cdot \frac{1}{\nobs - 1} \sumin \sqf{\rvar_\iobs - \rvarbar}
+&& \text{($s$ does not depend on $\iobs$)}\\
+&= \frac{1}{s^2} \cdot s^2
+&& \text{(definition of $s^2$)}\\
+&= 1
+&& \text{($s^2 > 0$)}
+\ea
+$$ {#eq-standardized-sd-proof}
 
-The sample mean is $0$ up to rounding error, and the sample standard deviation is $1$,
-as @thm-standardized-mean-sd says.
-The `na.rm = TRUE` is needed because `r sum(is.na(wcgs$chol))` of the cholesterol values are missing.
+The [square root](@mds:def-square-root) of $1$ is $1$, so their [sample standard deviation](#def-sample-sd) is also $1$.
 
 :::

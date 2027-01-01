@@ -1,0 +1,26 @@
+::: {#exm-scale-wcgs}
+#### Standardizing cholesterol in R
+
+In R, `scale()` returns the [standardized values](#def-standardization) of a column,
+as a one-column [matrix](@lads:def-matrix).
+`drop()` turns that into a [vector](@lads:def-column-vector).
+For the WCGS cholesterol values:
+
+```{r}
+#| code-fold: show
+scaled_chol <- scale(wcgs$chol)
+z <- drop(scaled_chol)
+mean(z, na.rm = TRUE)
+sd(z, na.rm = TRUE)
+```
+
+The [sample mean](#def-sample-mean) is $0$ up to rounding error, by @thm-standardized-mean.
+The [sample standard deviation](#def-sample-sd) is $1$, by @thm-standardized-mean-sd.
+The `na.rm = TRUE` is needed,
+because `r sum(is.na(wcgs$chol))` of the cholesterol values are missing.
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/exploratory-descriptive/_fig-scale-chol.qmd >}}
+
+:::

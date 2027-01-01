@@ -1,0 +1,38 @@
+<!-- check-literal-math-letters: ignore-file: z is a standardized value and s the sample standard deviation; the macros file has no macro for either -->
+::: {#thm-standardized-mean}
+#### Standardized values have sample mean 0
+
+For $\nobs \ge 2$ [observations](#def-observation) $\dsn{\rvar}$ with [sample standard deviation](#def-sample-sd) $s > 0$,
+the [sample mean](#def-sample-mean) of the [standardized values](#def-standardization) $\dsn{z}$ is $0$:
+
+$$
+\avgin z_\iobs = 0
+$$ {#eq-standardized-mean}
+
+<!-- check-example-placement: allow: the example after the next theorem shows both results -->
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+$$
+\ba
+\avgin z_\iobs
+&= \avgin \frac{\rvar_\iobs - \rvarbar}{s}
+&& \text{(definition of $z_\iobs$)}\\
+&= \frac{1}{s} \cdot \avgin \paren{\rvar_\iobs - \rvarbar}
+&& \text{($s$ does not depend on $\iobs$)}\\
+&= \frac{1}{s} \paren{\avgin \rvar_\iobs - \avgin \rvarbar}
+&& \text{(split the sum)}\\
+&= \frac{1}{s} \paren{\rvarbar - \avgin \rvarbar}
+&& \text{(definition of $\rvarbar$)}\\
+&= \frac{1}{s} \paren{\rvarbar - \rvarbar}
+&& \text{(average a constant)}\\
+&= 0
+&& \text{($\rvarbar - \rvarbar = 0$)}
+\ea
+$$ {#eq-standardized-mean-proof}
+
+:::

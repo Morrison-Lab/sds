@@ -1,0 +1,45 @@
+::: {#fig-scale-chol}
+
+```{r}
+#| fig-alt: >
+#|   Histogram of cholesterol in the WCGS with two horizontal axes.
+#|   The bottom axis is in milligrams per deciliter.
+#|   The top axis is the standardized cholesterol. A dashed line
+#|   marks the sample mean, at 0 on the top axis.
+chol_mean <- mean(wcgs$chol, na.rm = TRUE)
+chol_sd <- sd(wcgs$chol, na.rm = TRUE)
+chol_label <- "Cholesterol (mg/dL)"
+standardized_label <- "Standardized cholesterol (no units)"
+count_label <- "Number of men"
+standardized_axis <- ggplot2::sec_axis(
+  transform = ~ (. - chol_mean) / chol_sd,
+  name = standardized_label
+)
+wcgs |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = chol) +
+  ggplot2::geom_histogram(
+    bins = 30,
+    fill = "steelblue",
+    color = "white",
+    na.rm = TRUE
+  ) +
+  ggplot2::geom_vline(
+    xintercept = chol_mean,
+    linetype = "dashed"
+  ) +
+  ggplot2::scale_x_continuous(sec.axis = standardized_axis) +
+  ggplot2::labs(
+    x = chol_label,
+    y = count_label
+  )
+```
+
+Cholesterol of the men in the WCGS, in mg/dL (bottom axis) and standardized (top axis).
+The dashed line is the [sample mean](#def-sample-mean).
+There are 30 [bins](#def-histogram), so that the bars match those of @fig-hist-chol.
+
+:::
+
+@fig-scale-chol is the [histogram](#def-histogram) of @fig-hist-chol, with a second axis.
+Standardizing changes the axis and not the bars.

@@ -4,7 +4,7 @@ of the observations' scores,
 except that it divides by $\nobs$ and not by $\nobs - 1$,
 so it estimates the covariance matrix of one observation's score,
 $\einf(\param)/n$
-([Mean and variance of the score](intro-MLEs.qmd#thm-information-equality)). <!-- check-serial-comma: allow: the "and" joins the two nouns of a theorem title, not a list -->
+by [the theorem on the covariance matrix of the score](#thm-information-equality).
 The empirical information needs only first derivatives,
 so it can be easier to compute than the observed information,
 and it can replace the observed information in the Newton-Raphson update.
