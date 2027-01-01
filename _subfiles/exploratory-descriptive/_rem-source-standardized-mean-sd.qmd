@@ -1,0 +1,7 @@
+:::{#rem-source-standardized-mean-sd}
+#### Source: Standardized values have sample mean 0 and sample standard deviation 1
+
+Stated for the standardized Caravan variables in @james2021islr2e [sec. 4.7.6, p. 183];
+the proof is the elementary calculation.
+
+:::

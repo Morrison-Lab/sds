@@ -1,0 +1,56 @@
+::: {#fig-scale-chol}
+
+```{r}
+#| fig-height: 5
+#| fig-alt: >
+#|   Two histograms of cholesterol in the WCGS, one above the other,
+#|   with bars of the same heights. The top one is in milligrams per
+#|   deciliter, with a dashed line at the sample mean. The bottom one
+#|   is in sample standard deviations from the mean, with the dashed
+#|   line at 0.
+scale_labels <- c(
+  raw = "Cholesterol (mg/dL)",
+  standardized = "Standardized cholesterol (no units)"
+)
+chol_mean <- mean(wcgs$chol, na.rm = TRUE)
+chol_scales <- tibble::tibble(
+  value = c(wcgs$chol, z),
+  scale = rep(names(scale_labels), each = nrow(wcgs))
+)
+mean_lines <- tibble::tibble(
+  value = c(chol_mean, 0),
+  scale = names(scale_labels)
+)
+panel_labels <- ggplot2::as_labeller(scale_labels)
+chol_scales |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = value) +
+  ggplot2::geom_histogram(
+    bins = 30,
+    fill = "steelblue",
+    color = "white",
+    na.rm = TRUE
+  ) +
+  ggplot2::geom_vline(
+    data = mean_lines,
+    mapping = ggplot2::aes(xintercept = value),
+    linetype = "dashed"
+  ) +
+  ggplot2::facet_wrap(
+    "scale",
+    ncol = 1,
+    scales = "free_x",
+    strip.position = "bottom",
+    labeller = panel_labels
+  ) +
+  ggplot2::labs(x = NULL, y = "Number of men") +
+  ggplot2::theme(
+    strip.placement = "outside",
+    strip.background = ggplot2::element_blank()
+  )
+```
+
+Total cholesterol of the men in the WCGS, before (top) and after (bottom) standardizing.
+The dashed line in each panel is the sample mean.
+
+:::

@@ -1,19 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: j indexes the components of the parameter vector; the macros file has no macro for it -->
 :::{#thm-score-vector-mean-zero}
 #### The score vector has expectation zero
 
-Suppose the set of possible data values does not depend on the $p \times 1$ parameter vector $\vparam$,
+Let $\vparam$ be a parameter [vector](@lads:def-column-vector).
+Suppose the set of possible [data](#def-data-set) values does not depend on $\vparam$,
 and the order of differentiation with respect to $\vparam$
 and integration over the data can be exchanged.
-Then the [expectation of](@pds:def-expectation) the [score](#def-score) is the zero vector:
+Then the [expectation of](@pds:def-expectation) the [score](#def-score) is the [zero vector](@lads:def-zero-vector):
 
-$$\E{\score(\vX \given \vparam)} = \mathbf{0}_{p \times 1}$$ {#eq-score-mean-zero}
+$$\E{\score(\vX \given \vparam)} = \vzero$$ {#eq-score-mean-zero}
 
 :::
 
+<!-- check-example-placement: allow: the two examples after the next theorem also show a score with expectation zero and one without -->
+
 ::: proof
-Component $j$ of the score is the derivative of the log-likelihood with respect to the scalar $\param_j$,
+Component $j$ of the score is the [derivative](@mds:def-derivative) of the [log-likelihood](#def-loglik)
+with respect to the [scalar](@lads:def-scalar) $\param_j$,
 with the other components of $\vparam$ held fixed.
-So by @thm-score-mean-zero, applied to $\param_j$, each component has expectation zero.
-That theorem is stated for a continuous $\vX$.
-A discrete $\vX$ replaces the integrals in its proof with sums.
+So by @thm-score-mean-zero, applied to $\param_j$, each component has [expectation](@pds:def-expectation) zero.
+That [theorem](@mcs:def-theorem) is stated for a [continuous](@pds:def-continuous-rv) $\vX$.
+A [discrete](@pds:def-discrete-rv) $\vX$ replaces the [integrals](@mds:def-integral) in its proof with [sums](@mds:def-summation).
 :::
