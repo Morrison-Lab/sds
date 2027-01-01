@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 16:59:38 (PST)
+Last modified: 2026-12-31 18:23:04 (PST)
 
 [Estimation](estimation.llms.md) defines the accuracy of an estimator at one sample size, through its bias, variance and population mean squared error. This page asks two further questions: what happens to an estimator as the sample size grows, and how small can the variance of an unbiased estimator be?
 

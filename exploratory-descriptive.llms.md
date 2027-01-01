@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 16:59:38 (PST)
+Last modified: 2026-12-31 18:23:04 (PST)
 
 # 1 Introduction
 
@@ -753,6 +753,82 @@ Side-by-side [box plots](#def-boxplot) compare the distribution of a continuous 
 > >
 > > Table 4: Smoking status and CHD event in the WCGS
 
+## 4.4 Covariate patterns
+
+> **NOTE:**
+>
+> **Definition 24 (Covariate pattern)**
+>
+> A **covariate pattern** is a distinct value of the predictor vector among the [observations](#def-observation) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \dots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_n$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(1)}, \dots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(K)}$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) the $K$ distinct values, so $K\le n$.
+
+> **NOTE:**
+>
+> **Definition 25 (Replicates)**
+>
+> The **replicates** of the [covariate pattern](#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(k)}$ are the [observations](#def-observation) that have this pattern. Let $m_k$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) their number:
+>
+> $$m_k \stackrel{\text{def}}{=}{\mathopen{}\left|{{\mathopen{}\left\{i : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(k)}\right\}\mathclose{}}}\right|\mathclose{}}
+> \tag{1}$$
+>
+> Each observation has one covariate pattern, so these numbers add up to the number of observations: $\sum_{k=1}^{K}m_k = n$.
+
+> **NOTE:**
+>
+> **Example 13 (Covariate patterns of smoking and behavior in the WCGS)** Take two variables of the [WCGS data](#sec-load-wcgs):
+>
+> - smoking status;
+> - behavioral pattern.
+>
+> Each [row of the next table](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) is one [covariate pattern](#def-covariate-pattern), and `replicates` [counts](data.llms.md#def-count) its men:
+>
+> Show code
+>
+> ``` downlit
+> wcgs_patterns <- wcgs |>
+>   dplyr::count(
+>     behpat,
+>     smoke,
+>     name = "replicates"
+>   )
+> wcgs_patterns
+> ```
+>
+> There are $K= 8$ covariate patterns among the 3,154 men. [Figure 10](#fig-covariate-patterns-wcgs) draws one bar for each of them. The pattern with the most [replicates](#def-replicates) is smokers with behavioral pattern A2: it has 671 men.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > behavior_label <- "Behavioral pattern"
+> > replicates_label <- "Number of men"
+> > smoke_label <- "Smoker"
+> > smoke_colors <- c("#56B4E9", "#D55E00")
+> > wcgs_patterns |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = behpat,
+> >     y = replicates,
+> >     fill = smoke
+> >   ) +
+> >   ggplot2::geom_col(position = "dodge") +
+> >   ggplot2::scale_fill_manual(values = smoke_colors) +
+> >   ggplot2::labs(
+> >     x = behavior_label,
+> >     y = replicates_label,
+> >     fill = smoke_label
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > [![Bar chart with a pair of bars, nonsmokers and smokers, for each of the four behavioral patterns. The tallest bar has 671 men: smokers with pattern A2.](exploratory-descriptive_files/figure-html/covariate-patterns-wcgs-plot-1.png)](exploratory-descriptive_files/figure-html/covariate-patterns-wcgs-plot-1.png "Figure 10: Number of replicates of each covariate pattern of smoking and behavior in the WCGS")
+> >
+> > Figure 10: Number of [replicates](#def-replicates) of each [covariate pattern](#def-covariate-pattern) of smoking and behavior in the WCGS
+
+> **NOTE:**
+>
+> Dobson and Barnett [\[20, Sec. 5.5\]](#ref-dobson4e) introduces both terms: observations that share a combination of factor levels and the same values of any continuous predictors have the same covariate pattern, and are called replicates.
+
 # 5 Data transformations
 
 When a continuous variable has a right-skewed distribution (a longer tail to the right than to the left), a logarithmic transformation often makes the distribution more symmetric. A log-transformed variable also has a multiplicative interpretation: an increase of 1 in $\log(x)$ corresponds to multiplying $x$ by $e \approx 2.72$, because $\log(x) + 1 = \log(e \cdot x)$.
@@ -774,7 +850,7 @@ The WCGS dataset already contains log-transformed versions of two variables:
 >   ggplot2::labs(x = "Systolic BP (mmHg)", y = "Count")
 > ```
 >
-> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-19-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-19-1.png "Figure 10 (a): Raw scale")
+> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-20-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-20-1.png "Figure 11 (a): Raw scale")
 >
 > \(a\) Raw scale
 >
@@ -789,11 +865,11 @@ The WCGS dataset already contains log-transformed versions of two variables:
 >   ggplot2::labs(x = "Systolic BP (mmHg), log scale", y = "Count")
 > ```
 >
-> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-20-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-20-1.png "Figure 10 (b): Log scale")
+> [![](exploratory-descriptive_files/figure-html/unnamed-chunk-21-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-21-1.png "Figure 11 (b): Log scale")
 >
 > \(b\) Log scale
 >
-> Figure 10: Distribution of systolic blood pressure in the WCGS, on two scales. Both panels label the axis in mmHg; the right panel spaces the values logarithmically, so its histogram is the histogram of `lnsbp`.
+> Figure 11: Distribution of systolic blood pressure in the WCGS, on two scales. Both panels label the axis in mmHg; the right panel spaces the values logarithmically, so its histogram is the histogram of `lnsbp`.
 
 Show code
 
@@ -845,21 +921,21 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 
 > **NOTE:**
 >
-> **Definition 24 (Standardization (z-scoring, standard scaling))** Let $x_1, \ldots, x_n$ be $n \ge 2$ observations of a variable with [sample mean](#def-sample-mean) $\bar x$ and [sample standard deviation](#def-sample-sd) $s > 0$. The **standardized value** of $x_i$ is
+> **Definition 26 (Standardization (z-scoring, standard scaling))** Let $x_1, \ldots, x_n$ be $n \ge 2$ observations of a variable with [sample mean](#def-sample-mean) $\bar x$ and [sample standard deviation](#def-sample-sd) $s > 0$. The **standardized value** of $x_i$ is
 >
 > $$z_i \stackrel{\text{def}}{=}\frac{x_i- \bar x}{s}$$
 >
 > Standardization is also called **z-scoring** or **standard scaling**.
 >
-> Source: Wikipedia contributors [\[20\]](#ref-wikipedia_standard_score).
+> Source: Wikipedia contributors [\[21\]](#ref-wikipedia_standard_score).
 
 > **NOTE:**
 >
-> *Remark 7* (Source: Standardization). James et al. [\[21, Sec. 4.7.6, p. 183\]](#ref-james2021islr2e). Géron [\[22, Ch. 2\]](#ref-geron2017hands) describes the same operation but says it divides by the variance; the standard deviation is used here, as in James et al. [\[21\]](#ref-james2021islr2e).
+> *Remark 8* (Source: Standardization). James et al. [\[22, Sec. 4.7.6, p. 183\]](#ref-james2021islr2e). Géron [\[23, Ch. 2\]](#ref-geron2017hands) describes the same operation but says it divides by the variance; the standard deviation is used here, as in James et al. [\[22\]](#ref-james2021islr2e).
 
 > **NOTE:**
 >
-> *Remark 8* (Standardized values have no units). In [Exercise 1](#exr-standardize), the standardized value of a cholesterol of 250 mg/dL is the number of sample standard deviations between 250 and the sample mean. Standardizing puts variables measured in different units on a comparable scale. For example, a salary in dollars and an age in years both become unitless numbers of standard deviations.
+> *Remark 9* (Standardized values have no units). In [Exercise 1](#exr-standardize), the standardized value of a cholesterol of 250 mg/dL is the number of sample standard deviations between 250 and the sample mean. Standardizing puts variables measured in different units on a comparable scale. For example, a salary in dollars and an age in years both become unitless numbers of standard deviations.
 
 > **NOTE:**
 >
@@ -881,11 +957,11 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 
 > **NOTE:**
 >
-> *Remark 9* (Source: Standardized values have sample mean 0 and sample standard deviation 1). Stated for the standardized Caravan variables in James et al. [\[21, Sec. 4.7.6, p. 183\]](#ref-james2021islr2e); the proof is the elementary calculation.
+> *Remark 10* (Source: Standardized values have sample mean 0 and sample standard deviation 1). Stated for the standardized Caravan variables in James et al. [\[22, Sec. 4.7.6, p. 183\]](#ref-james2021islr2e); the proof is the elementary calculation.
 
 > **NOTE:**
 >
-> **Example 13 (Standardizing cholesterol in R)** In R, [`scale()`](https://rdrr.io/r/base/scale.html) returns the standardized values of a column, as a one-column matrix. For the WCGS cholesterol values:
+> **Example 14 (Standardizing cholesterol in R)** In R, [`scale()`](https://rdrr.io/r/base/scale.html) returns the standardized values of a column, as a one-column matrix. For the WCGS cholesterol values:
 >
 > ``` downlit
 > z <- scale(wcgs$chol)[, 1]
@@ -899,21 +975,21 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 
 > **NOTE:**
 >
-> **Definition 25 (Min-max scaling)** Let $x_1, \ldots, x_n$ be observations of a variable with minimum $x_{\min}$ and maximum $x_{\max} > x_{\min}$. The **min-max scaled value** of $x_i$ is
+> **Definition 27 (Min-max scaling)** Let $x_1, \ldots, x_n$ be observations of a variable with minimum $x_{\min}$ and maximum $x_{\max} > x_{\min}$. The **min-max scaled value** of $x_i$ is
 >
 > $$\frac{x_i- x_{\min}}{x_{\max} - x_{\min}}$$
 >
-> Source: Géron [\[22, Ch. 2\]](#ref-geron2017hands); Wikipedia contributors [\[23\]](#ref-wikipedia_feature_scaling).
+> Source: Géron [\[23, Ch. 2\]](#ref-geron2017hands); Wikipedia contributors [\[24\]](#ref-wikipedia_feature_scaling).
 
 > **NOTE:**
 >
-> *Remark 10* (Min-max scaling and outliers). Every min-max scaled value lies in $[0, 1]$: the minimum maps to $0$ and the maximum maps to $1$. For example, if median incomes range from 0 to 15, an income of 0 maps to $0$, and an income of 15 maps to $1$.
+> *Remark 11* (Min-max scaling and outliers). Every min-max scaled value lies in $[0, 1]$: the minimum maps to $0$ and the maximum maps to $1$. For example, if median incomes range from 0 to 15, an income of 0 maps to $0$, and an income of 15 maps to $1$.
 >
-> Min-max scaling is sensitive to outliers. For example, suppose one income of 100 is recorded by mistake. The maximum is then 100, so min-max scaling maps all the other incomes into $[0, 0.15]$. [Standardization](#def-standardization) changes them much less [\[22, Ch. 2, “Feature Scaling”\]](#ref-geron2017hands).
+> Min-max scaling is sensitive to outliers. For example, suppose one income of 100 is recorded by mistake. The maximum is then 100, so min-max scaling maps all the other incomes into $[0, 0.15]$. [Standardization](#def-standardization) changes them much less [\[23, Ch. 2, “Feature Scaling”\]](#ref-geron2017hands).
 
 > **NOTE:**
 >
-> **Example 14 (Min-max scaling of cholesterol in the WCGS)**
+> **Example 15 (Min-max scaling of cholesterol in the WCGS)**
 >
 > ``` downlit
 > chol_range <- range(wcgs$chol, na.rm = TRUE)
@@ -988,8 +1064,10 @@ A typical exploratory data analysis proceeds as follows:
 - [Definition 21 (Scatter plot)](#def-scatterplot)
 - [Definition 22 (Pearson correlation coefficient)](#def-pearson-r)
 - [Definition 23 (Contingency table (cross-tabulation))](#def-contingency-table)
-- [Definition 24 (Standardization (z-scoring, standard scaling))](#def-standardization)
-- [Definition 25 (Min-max scaling)](#def-min-max-scaling)
+- [Definition 24 (Covariate pattern)](#def-covariate-pattern)
+- [Definition 25 (Replicates)](#def-replicates)
+- [Definition 26 (Standardization (z-scoring, standard scaling))](#def-standardization)
+- [Definition 27 (Min-max scaling)](#def-min-max-scaling)
 
 # References
 
@@ -1071,17 +1149,21 @@ Wikipedia contributors, “Contingency table — Wikipedia, the free encyclopedi
 
 \[20\]
 
-Wikipedia contributors, “Standard score — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Standard_score>
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
 
 \[21\]
 
-G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
+Wikipedia contributors, “Standard score — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Standard_score>
 
 \[22\]
 
-A. Géron, *Hands-on machine learning with Scikit-Learn and TensorFlow*, 1st ed. O’Reilly Media, 2017.
+G. James, D. Witten, T. Hastie, and R. Tibshirani, *An introduction to statistical learning: With applications in R*, 2nd ed. Springer, 2021. doi: [10.1007/978-1-0716-1418-1](https://doi.org/10.1007/978-1-0716-1418-1).
 
 \[23\]
+
+A. Géron, *Hands-on machine learning with Scikit-Learn and TensorFlow*, 1st ed. O’Reilly Media, 2017.
+
+\[24\]
 
 Wikipedia contributors, “Feature scaling — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Feature_scaling>
 

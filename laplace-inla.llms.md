@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 16:59:38 (PST)
+Last modified: 2026-12-31 18:23:04 (PST)
 
 A [Markov chain Monte Carlo](mcmc.llms.md#def-mcmc) sampler avoids the [normalizing constant](mcmc.llms.md#sec-foundations) of a [posterior distribution](bayesian-inference.llms.md#def-posterior) by drawing from it. The methods on this page draw nothing: they replace a posterior distribution, or part of one, with a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) whose normalizing constant is known.
 

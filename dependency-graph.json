@@ -3363,6 +3363,16 @@
    "position": 23
   },
   {
+   "id": "sds/exploratory-descriptive#def-covariate-pattern",
+   "site": "sds",
+   "page": "exploratory-descriptive",
+   "div": "def-covariate-pattern",
+   "kind": "def",
+   "title": "Covariate pattern",
+   "external": false,
+   "position": 24
+  },
+  {
    "id": "sds/exploratory-descriptive#def-density-plot",
    "site": "sds",
    "page": "exploratory-descriptive",
@@ -3390,7 +3400,7 @@
    "kind": "def",
    "title": "Min-max scaling",
    "external": false,
-   "position": 26
+   "position": 28
   },
   {
    "id": "sds/exploratory-descriptive#def-observation",
@@ -3473,6 +3483,16 @@
    "position": 4
   },
   {
+   "id": "sds/exploratory-descriptive#def-replicates",
+   "site": "sds",
+   "page": "exploratory-descriptive",
+   "div": "def-replicates",
+   "kind": "def",
+   "title": "Replicates",
+   "external": false,
+   "position": 25
+  },
+  {
    "id": "sds/exploratory-descriptive#def-sample",
    "site": "sds",
    "page": "exploratory-descriptive",
@@ -3550,7 +3570,7 @@
    "kind": "def",
    "title": "Standardization (z-scoring, standard scaling)",
    "external": false,
-   "position": 24
+   "position": 26
   },
   {
    "id": "sds/exploratory-descriptive#def-subpopulation",
@@ -3580,7 +3600,7 @@
    "kind": "thm",
    "title": "Standardized values have sample mean 0 and sample standard deviation 1",
    "external": false,
-   "position": 25
+   "position": 27
   },
   {
    "id": "sds/exponential-families#cor-exponential-family-expected-information",
@@ -4820,7 +4840,7 @@
    "kind": "cor",
    "title": "The deviance is the saturated-model deviance shifted by a constant",
    "external": false,
-   "position": 18
+   "position": 16
   },
   {
    "id": "sds/logistic-inference#cor-logistic-odds-interval",
@@ -4830,7 +4850,7 @@
    "kind": "cor",
    "title": "Exponentiating an interval for a logistic coefficient gives an interval for its odds multiplier",
    "external": false,
-   "position": 21
+   "position": 19
   },
   {
    "id": "sds/logistic-inference#cor-logistic-odds-ratio",
@@ -4850,17 +4870,7 @@
    "kind": "cor",
    "title": "Wald interval for a logistic coefficient",
    "external": false,
-   "position": 20
-  },
-  {
-   "id": "sds/logistic-inference#def-covariate-pattern",
-   "site": "sds",
-   "page": "logistic-inference",
-   "div": "def-covariate-pattern",
-   "kind": "def",
-   "title": "Covariate pattern",
-   "external": false,
-   "position": 11
+   "position": 18
   },
   {
    "id": "sds/logistic-inference#def-deviance",
@@ -4920,17 +4930,7 @@
    "kind": "def",
    "title": "Events at a covariate pattern",
    "external": false,
-   "position": 13
-  },
-  {
-   "id": "sds/logistic-inference#def-replicates",
-   "site": "sds",
-   "page": "logistic-inference",
-   "div": "def-replicates",
-   "kind": "def",
-   "title": "Replicates",
-   "external": false,
-   "position": 12
+   "position": 11
   },
   {
    "id": "sds/logistic-inference#def-saturated-deviance",
@@ -4940,7 +4940,7 @@
    "kind": "def",
    "title": "Deviance relative to the saturated model",
    "external": false,
-   "position": 16
+   "position": 14
   },
   {
    "id": "sds/logistic-inference#def-saturated-model",
@@ -4950,7 +4950,7 @@
    "kind": "def",
    "title": "Saturated model (full model, maximal model)",
    "external": false,
-   "position": 14
+   "position": 12
   },
   {
    "id": "sds/logistic-inference#lem-logistic-log-odds",
@@ -4990,7 +4990,7 @@
    "kind": "thm",
    "title": "Approximate distribution of the fitted coefficients",
    "external": false,
-   "position": 19
+   "position": 17
   },
   {
    "id": "sds/logistic-inference#thm-odds-multiplier",
@@ -5010,7 +5010,7 @@
    "kind": "thm",
    "title": "The deviance relative to the saturated model, from grouped counts",
    "external": false,
-   "position": 17
+   "position": 15
   },
   {
    "id": "sds/logistic-inference#thm-saturated-mle",
@@ -5020,7 +5020,7 @@
    "kind": "thm",
    "title": "The saturated model fits each pattern's observed proportion",
    "external": false,
-   "position": 15
+   "position": 13
   },
   {
    "id": "sds/mcmc#def-acceptance-ratio",
@@ -9077,6 +9077,10 @@
    "sds/data#def-categorical-var"
   ],
   [
+   "sds/exploratory-descriptive#def-covariate-pattern",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
    "sds/exploratory-descriptive#def-observation",
    "pds/probability-basics#def-random-choice"
   ],
@@ -9127,6 +9131,14 @@
   [
    "sds/exploratory-descriptive#def-random-sample",
    "sds/exploratory-descriptive#def-sample"
+  ],
+  [
+   "sds/exploratory-descriptive#def-replicates",
+   "sds/exploratory-descriptive#def-covariate-pattern"
+  ],
+  [
+   "sds/exploratory-descriptive#def-replicates",
+   "sds/exploratory-descriptive#def-observation"
   ],
   [
    "sds/exploratory-descriptive#def-sample",
@@ -11142,15 +11154,11 @@
   ],
   [
    "sds/logistic-inference#def-pattern-events",
-   "sds/logistic-inference#def-covariate-pattern"
+   "sds/exploratory-descriptive#def-covariate-pattern"
   ],
   [
    "sds/logistic-inference#def-pattern-events",
-   "sds/logistic-inference#def-replicates"
-  ],
-  [
-   "sds/logistic-inference#def-replicates",
-   "sds/logistic-inference#def-covariate-pattern"
+   "sds/exploratory-descriptive#def-replicates"
   ],
   [
    "sds/logistic-inference#def-saturated-deviance",
@@ -13150,7 +13158,7 @@
   ],
   [
    "sds/poisson-regression#def-rate-ratio",
-   "sds/logistic-inference#def-covariate-pattern"
+   "sds/exploratory-descriptive#def-covariate-pattern"
   ],
   [
    "sds/poisson-regression#def-rate-ratio",
@@ -13178,7 +13186,7 @@
   ],
   [
    "sds/poisson-regression#thm-poisson-rate-ratio",
-   "sds/logistic-inference#def-covariate-pattern"
+   "sds/exploratory-descriptive#def-covariate-pattern"
   ],
   [
    "sds/poisson-regression#thm-poisson-rate-ratio",

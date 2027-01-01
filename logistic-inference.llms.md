@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 16:59:38 (PST)
+Last modified: 2026-12-31 18:23:04 (PST)
 
 # 1 Introduction
 
@@ -385,8 +385,8 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 > ``` downlit
 > # the maximum likelihood fit from glm()
 > coef(glm(irls_y ~ irls_x[, 2], family = binomial))
-> #>  (Intercept)  irls_x[, 2] 
-> #> -2.68880e-16  6.93147e-01
+> #> (Intercept) irls_x[, 2] 
+> #> 9.69253e-17 6.93147e-01
 > ```
 >
 > The first step moves the [slope](correlation-regression.llms.md#def-slr-slope) to $0.6667$, which is $2/3$ ([the hand computation](#exr-irls-step)). After six steps the slope is $0.693147$, and [`glm()`](https://rdrr.io/r/stats/glm.html) reports $0.693147$. The slope settles at $\ln 2 = 0.693147$, half the natural logarithm of the [odds ratio](categorical-tests.llms.md#def-odds-ratio) between the treatment group (recovery [odds](https://morrison-lab.github.io/pds/probability-basics.html#def-odds) $2$) and the other group (recovery odds $1/2$), since the groups are coded $\pm 1$.
@@ -512,19 +512,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> **Definition 6 (Covariate pattern)** A **covariate pattern** is a distinct value of the predictor vector among the observations $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_1, \dots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_n$. The $K$ distinct values are written $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(1)}, \dots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(K)}$, so $K\le n$.
-
-> **NOTE:**
->
-> **Definition 7 (Replicates)** The **replicates** of the [covariate pattern](#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(k)}$ are the observations $i$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(k)}$. Their number is written $m_k$, so $\sum_{k=1}^{K}m_k = n$.
-
-> **NOTE:**
->
-> Dobson and Barnett [\[9, Sec. 5.5\]](#ref-dobson4e) introduces both terms: observations that share a combination of factor levels and the same values of any continuous predictors have the same covariate pattern, and are called replicates.
-
-> **NOTE:**
->
-> **Definition 8 (Events at a covariate pattern)** The number of **events** at the [covariate pattern](#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(k)}$ is the sum of the binary outcomes over its [replicates](#def-replicates):
+> **Definition 6 (Events at a covariate pattern)** The number of **events** at the [covariate pattern](exploratory-descriptive.llms.md#def-covariate-pattern) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(k)}$ is the sum of the binary outcomes over its [replicates](exploratory-descriptive.llms.md#def-replicates):
 >
 > $$s_k = \sum_{i:\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(k)}} y_i,$$
 >
@@ -532,7 +520,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> **Example 12 (Covariate patterns in the low-birth-weight data)** The `birthwt` data record whether each of 189 babies had low birth weight (`low = 1`, under 2.5 kg), along with the mother’s smoking status and race, among other predictors [\[10\]](#ref-hosmer1989applied). Take `smoke` (0 or 1) and `race` (1, 2 or 3) as the predictors. Counting the distinct pairs, and the babies and low-weight births at each, gives one row per [covariate pattern](#def-covariate-pattern).
+> **Example 12 (Covariate patterns in the low-birth-weight data)** The `birthwt` data record whether each of 189 babies had low birth weight (`low = 1`, under 2.5 kg), along with the mother’s smoking status and race, among other predictors [\[9\]](#ref-hosmer1989applied). Take `smoke` (0 or 1) and `race` (1, 2 or 3) as the predictors. Counting the distinct pairs, and the babies and low-weight births at each, gives one row per [covariate pattern](exploratory-descriptive.llms.md#def-covariate-pattern).
 >
 > ``` downlit
 > bw <- read.csv("data/birthwt.csv")
@@ -548,13 +536,13 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 > bw_grouped
 > ```
 >
-> There are $K= 6$ covariate patterns among $n= 189$ babies. The pattern with the most [replicates](#def-replicates) has `smoke` = 0 and `race` = 3, and it has 55 of them.
+> There are $K= 6$ covariate patterns among $n= 189$ babies. The pattern with the most [replicates](exploratory-descriptive.llms.md#def-replicates) has `smoke` = 0 and `race` = 3, and it has 55 of them.
 
 > **NOTE:**
 >
-> **Definition 9 (Saturated model (full model, maximal model))**
+> **Definition 7 (Saturated model (full model, maximal model))**
 >
-> The **[saturated model](exponential-families.llms.md#def-glm-saturated-model)** (also called the **full model** or **maximal model** [\[9, Sec. 5.5\]](#ref-dobson4e)) for binary [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) gives each pattern its own free event [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
+> The **[saturated model](exponential-families.llms.md#def-glm-saturated-model)** (also called the **full model** or **maximal model** [\[10, Sec. 5.5\]](#ref-dobson4e)) for binary [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) gives each pattern its own free event [probability](https://morrison-lab.github.io/pds/probability-basics.html#def-probability):
 >
 > $${\Pr\mathopen{}\left(Y_i= 1 \mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_i= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(k)}\right)\mathclose{}} = \pi_k,
 > \qquad k = 1, \dots, K,
@@ -566,7 +554,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> Dobson and Barnett [\[9, Sec. 5.5\]](#ref-dobson4e) defines the saturated model as the model with the maximum number of parameters that can be estimated, one per distinct covariate pattern, and says it is also called a maximal or full model. In model selection, “full model” often means something else: the model with every candidate predictor [\[9, Sec. 6.3\]](#ref-dobson4e). That model is generally smaller than the saturated model.
+> Dobson and Barnett [\[10, Sec. 5.5\]](#ref-dobson4e) defines the saturated model as the model with the maximum number of parameters that can be estimated, one per distinct covariate pattern, and says it is also called a maximal or full model. In model selection, “full model” often means something else: the model with every candidate predictor [\[10, Sec. 6.3\]](#ref-dobson4e). That model is generally smaller than the saturated model.
 
 > **NOTE:**
 >
@@ -580,7 +568,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> **Definition 10 (Deviance relative to the saturated model)**
+> **Definition 8 (Deviance relative to the saturated model)**
 >
 > The **deviance relative to the saturated model** of a [logistic regression](#def-logistic-regression) at its [maximum likelihood estimate](intro-MLEs.llms.md#def-mle) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}$ is its [GLM deviance](exponential-families.llms.md#def-glm-deviance): twice the amount by which its maximized [log-likelihood](intro-MLEs.llms.md#def-loglik) ${\ell\mathopen{}\left(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\right)\mathclose{}}$ falls short of the maximized log-likelihood $\ell_{\mathrm{sat}}$ of the [saturated model](#def-saturated-model):
 >
@@ -606,7 +594,7 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> Dobson and Barnett [\[9, Sec. 5.6.1\]](#ref-dobson4e) derives the deviance of a binomial model relative to the saturated model, and Section 7.5 writes it in the form of [Equation 7](#eq-saturated-deviance-grouped). Section 7.5 also notes that when every observation has its own covariate pattern, so each count is $0$ or $1$, this deviance is not a useful measure of fit.
+> Dobson and Barnett [\[10, Sec. 5.6.1\]](#ref-dobson4e) derives the deviance of a binomial model relative to the saturated model, and Section 7.5 writes it in the form of [Equation 7](#eq-saturated-deviance-grouped). Section 7.5 also notes that when every observation has its own covariate pattern, so each count is $0$ or $1$, this deviance is not a useful measure of fit.
 
 > **NOTE:**
 >
@@ -620,11 +608,11 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 
 > **NOTE:**
 >
-> *Remark 7* (Why the shift does not change the drop in deviance). The constant $2 \ell_{\mathrm{sat}}$ in [Corollary 3](#cor-deviance-shift) is the same for every model fit to the same data, because the saturated model depends only on the data. So the difference between the deviances of two models, such as the drop in deviance of [Theorem 3](#thm-deviance-drop), is the same whether it is computed from $\operatorname{dev}$ or from $\operatorname{dev}_{\mathrm{sat}}$. The two deviances differ in their size, though: when every pattern has one replicate, the saturated model fits every label exactly, $\ell_{\mathrm{sat}}= 0$, and $\operatorname{dev}_{\mathrm{sat}}= \operatorname{dev}$.
+> *Remark 6* (Why the shift does not change the drop in deviance). The constant $2 \ell_{\mathrm{sat}}$ in [Corollary 3](#cor-deviance-shift) is the same for every model fit to the same data, because the saturated model depends only on the data. So the difference between the deviances of two models, such as the drop in deviance of [Theorem 3](#thm-deviance-drop), is the same whether it is computed from $\operatorname{dev}$ or from $\operatorname{dev}_{\mathrm{sat}}$. The two deviances differ in their size, though: when every pattern has one replicate, the saturated model fits every label exactly, $\ell_{\mathrm{sat}}= 0$, and $\operatorname{dev}_{\mathrm{sat}}= \operatorname{dev}$.
 
 > **NOTE:**
 >
-> **Example 13 (The deviance of the low-birth-weight model, ungrouped and grouped)** Fit a logistic regression of low birth weight on smoking and race, once to the 189 individual babies and once to the 6 grouped counts of [Example 12](#exm-covariate-patterns). R’s [`deviance()`](https://rdrr.io/r/stats/deviance.html) is the deviance of [Definition 4](#def-deviance) for the first fit and the deviance relative to the saturated model of [Definition 10](#def-saturated-deviance) for the second. We check the second against [Equation 7](#eq-saturated-deviance-grouped) computed by hand.
+> **Example 13 (The deviance of the low-birth-weight model, ungrouped and grouped)** Fit a logistic regression of low birth weight on smoking and race, once to the 189 individual babies and once to the 6 grouped counts of [Example 12](#exm-covariate-patterns). R’s [`deviance()`](https://rdrr.io/r/stats/deviance.html) is the deviance of [Definition 4](#def-deviance) for the first fit and the deviance relative to the saturated model of [Definition 8](#def-saturated-deviance) for the second. We check the second against [Equation 7](#eq-saturated-deviance-grouped) computed by hand.
 >
 > ``` downlit
 > # fit to the individual babies
@@ -791,11 +779,9 @@ Logistic regression models a binary outcome, such as whether a patient recovers,
 - [Definition 3 (Iteratively reweighted least squares (IRLS))](#def-irls)
 - [Definition 4 (Deviance)](#def-deviance)
 - [Definition 5 (Null deviance)](#def-null-deviance)
-- [Definition 6 (Covariate pattern)](#def-covariate-pattern)
-- [Definition 7 (Replicates)](#def-replicates)
-- [Definition 8 (Events at a covariate pattern)](#def-pattern-events)
-- [Definition 9 (Saturated model (full model, maximal model))](#def-saturated-model)
-- [Definition 10 (Deviance relative to the saturated model)](#def-saturated-deviance)
+- [Definition 6 (Events at a covariate pattern)](#def-pattern-events)
+- [Definition 7 (Saturated model (full model, maximal model))](#def-saturated-model)
+- [Definition 8 (Deviance relative to the saturated model)](#def-saturated-deviance)
 
 # References
 
@@ -833,11 +819,11 @@ Wiktionary contributors, “Deviance — Wiktionary, the free dictionary.” 202
 
 \[9\]
 
-A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
+D. W. Hosmer and S. Lemeshow, *Applied logistic regression*. New York: Wiley, 1989.
 
 \[10\]
 
-D. W. Hosmer and S. Lemeshow, *Applied logistic regression*. New York: Wiley, 1989.
+A. J. Dobson and A. G. Barnett, *An introduction to generalized linear models*, 4th ed. CRC press, 2018. doi: [10.1201/9781315182780](https://doi.org/10.1201/9781315182780).
 
 \[11\]
 

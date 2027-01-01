@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 16:59:38 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 18:23:04 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -377,11 +377,11 @@ text-align: center;
 </section><section id="rate-ratios" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> Rate ratios</h2>
 </section><section class="slide level2"><div id="def-rate-ratio" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Rate ratio)</strong></span> In a <a href="./poisson-regression.html#def-poisson-regression">Poisson regression model</a>, the <strong>rate ratio</strong> comparing <a href="./logistic-inference.html#def-covariate-pattern">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to covariate pattern <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratio</a> of their <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate">event rates</a>:</p>
+<p><span class="theorem-title"><strong>Definition 2 (Rate ratio)</strong></span> In a <a href="./poisson-regression.html#def-poisson-regression">Poisson regression model</a>, the <strong>rate ratio</strong> comparing <a href="exploratory-descriptive.html#def-covariate-pattern">covariate pattern</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> to covariate pattern <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratio</a> of their <a href="https://morrison-lab.github.io/pds/distributions.html#def-event-rate">event rates</a>:</p>
 <p><span id="eqn-59db3ca3" class="equation-anchor-auto"><span class="math display">\[\text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) \stackrel{\text{def}}{=}\frac{\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})}{\lambda(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})}.\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="thm-poisson-rate-ratio" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 1 (Rate ratios in Poisson regression)</strong></span> In a <a href="./poisson-regression.html#def-poisson-regression">Poisson regression model</a>, suppose <a href="./model-validation.html#def-covariate">covariate</a> <span class="math inline">\(x_j\)</span> enters the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-linear-function">linear function</a> <span class="math inline">\({\ln\mathopen{}\left(\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}\)</span> only through the single <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-term">term</a> <span class="math inline">\(\beta_j x_j\)</span> (no interactions or transformations involving <span class="math inline">\(x_j\)</span>). Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> be two <a href="./logistic-inference.html#def-covariate-pattern">covariate patterns</a> that are identical except that <span class="math inline">\(x_j = a\)</span> and <span class="math inline">\(x^*_j = b\)</span>. Then</p>
+<p><span class="theorem-title"><strong>Theorem 1 (Rate ratios in Poisson regression)</strong></span> In a <a href="./poisson-regression.html#def-poisson-regression">Poisson regression model</a>, suppose <a href="./model-validation.html#def-covariate">covariate</a> <span class="math inline">\(x_j\)</span> enters the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-linear-function">linear function</a> <span class="math inline">\({\ln\mathopen{}\left(\lambda(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}\)</span> only through the single <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-term">term</a> <span class="math inline">\(\beta_j x_j\)</span> (no interactions or transformations involving <span class="math inline">\(x_j\)</span>). Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and <span class="math inline">\(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}\)</span> be two <a href="exploratory-descriptive.html#def-covariate-pattern">covariate patterns</a> that are identical except that <span class="math inline">\(x_j = a\)</span> and <span class="math inline">\(x^*_j = b\)</span>. Then</p>
 <p><span id="eq-poisson-rate-ratio"><span class="math display">\[\text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}) = {\operatorname{exp}\mathopen{}\left\{\beta_j (a - b)\right\}\mathclose{}} \tag{1}\]</span></span></p>
 <p>and for any common <a href="https://morrison-lab.github.io/pds/distributions.html#def-exposure">exposure magnitude</a> <span class="math inline">\(t &gt; 0\)</span>, the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio">ratio</a> of the <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation">means</a> is the same <a href="./poisson-regression.html#def-rate-ratio">rate ratio</a>:</p>
 <p><span id="eqn-2685b3e9" class="equation-anchor-auto"><span class="math display">\[\frac{\mu(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, t)}{\mu(\mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}}, t)} = \text{ϙ}_{{\lambda}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*}})\]</span></span></p>
@@ -660,7 +660,7 @@ text-align: center;
 <span id="cb8-5"><a aria-label="5"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Bikes rented in the hour"</span>, <span class="at">y =</span> <span class="st">"Number of hours"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
-<figure><p><a href="poisson-regression_files/figure-html/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="poisson-regression_files/figure-html/unnamed-chunk-11-1.png" alt="Histogram of the number of bikes rented per hour. The tallest bars are at the smallest counts, and the bars shrink steadily toward a long thin tail that reaches the largest counts." width="672"></a></p>
+<figure><p><a href="poisson-regression_files/figure-revealjs/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="poisson-regression_files/figure-revealjs/unnamed-chunk-11-1.png" alt="Histogram of the number of bikes rented per hour. The tallest bars are at the smallest counts, and the bars shrink steadily toward a long thin tail that reaches the largest counts." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -684,7 +684,7 @@ text-align: center;
 <span id="cb9-14"><a aria-label="14"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
-<figure><p><a href="poisson-regression_files/figure-html/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img data-src="poisson-regression_files/figure-html/unnamed-chunk-12-1.png" alt="Histogram of the number of bikes rented per hour. The tallest bars are at the smallest counts, and the bars shrink steadily toward a long thin tail that reaches the largest counts." width="672"></a></p>
+<figure><p><a href="poisson-regression_files/figure-revealjs/unnamed-chunk-12-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img data-src="poisson-regression_files/figure-revealjs/unnamed-chunk-12-1.png" alt="Histogram of the number of bikes rented per hour. The tallest bars are at the smallest counts, and the bars shrink steadily toward a long thin tail that reaches the largest counts." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -701,7 +701,7 @@ text-align: center;
 <span id="cb10-7"><a aria-label="7"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
-<figure><p><a href="poisson-regression_files/figure-html/unnamed-chunk-13-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img data-src="poisson-regression_files/figure-html/unnamed-chunk-13-1.png" alt="Histogram of the number of bikes rented per hour. The tallest bars are at the smallest counts, and the bars shrink steadily toward a long thin tail that reaches the largest counts." width="576"></a></p>
+<figure><p><a href="poisson-regression_files/figure-revealjs/unnamed-chunk-13-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img data-src="poisson-regression_files/figure-revealjs/unnamed-chunk-13-1.png" alt="Histogram of the number of bikes rented per hour. The tallest bars are at the smallest counts, and the bars shrink steadily toward a long thin tail that reaches the largest counts." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -751,7 +751,7 @@ text-align: center;
 <span id="cb11-9"><a aria-label="9"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
-<figure><p><a href="poisson-regression_files/figure-html/unnamed-chunk-15-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img data-src="poisson-regression_files/figure-html/unnamed-chunk-15-1.png" alt="Scatterplot of the number of bikes rented in an hour against the temperature. The points drift upward from left to right, and the points spread more at warm temperatures than at cold ones." width="672"></a></p>
+<figure><p><a href="poisson-regression_files/figure-revealjs/unnamed-chunk-15-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img data-src="poisson-regression_files/figure-revealjs/unnamed-chunk-15-1.png" alt="Scatterplot of the number of bikes rented in an hour against the temperature. The points drift upward from left to right, and the points spread more at warm temperatures than at cold ones." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -772,7 +772,7 @@ text-align: center;
 <span id="cb12-11"><a aria-label="11"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
-<figure><p><a href="poisson-regression_files/figure-html/unnamed-chunk-16-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img data-src="poisson-regression_files/figure-html/unnamed-chunk-16-1.png" alt="Scatterplot of the number of bikes rented in an hour against the temperature. The points drift upward from left to right, and the points spread more at warm temperatures than at cold ones." width="672"></a></p>
+<figure><p><a href="poisson-regression_files/figure-revealjs/unnamed-chunk-16-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img data-src="poisson-regression_files/figure-revealjs/unnamed-chunk-16-1.png" alt="Scatterplot of the number of bikes rented in an hour against the temperature. The points drift upward from left to right, and the points spread more at warm temperatures than at cold ones." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -788,7 +788,7 @@ text-align: center;
 <span id="cb13-6"><a aria-label="6"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
-<figure><p><a href="poisson-regression_files/figure-html/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img data-src="poisson-regression_files/figure-html/unnamed-chunk-17-1.png" alt="Scatterplot of the number of bikes rented in an hour against the temperature. The points drift upward from left to right, and the points spread more at warm temperatures than at cold ones." width="576"></a></p>
+<figure><p><a href="poisson-regression_files/figure-revealjs/unnamed-chunk-17-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img data-src="poisson-regression_files/figure-revealjs/unnamed-chunk-17-1.png" alt="Scatterplot of the number of bikes rented in an hour against the temperature. The points drift upward from left to right, and the points spread more at warm temperatures than at cold ones." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -1525,6 +1525,41 @@ text-align: center;
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
