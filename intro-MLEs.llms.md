@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 08:56:50 (PST)
+Last modified: 2027-01-01 09:29:59 (PST)
 
 # 1 Overview of maximum likelihood estimation
 
@@ -783,27 +783,42 @@ The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.o
 
 > **NOTE:**
 >
-> **Theorem 13 (Mean and variance of the score)** Suppose the set of possible data values does not depend on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, and the order of differentiation with respect to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$ and integration over the data can be exchanged. Then the score has mean zero, and its variance is the expected information:
+> **Theorem 13 (The score vector has expectation zero)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$ be a parameter [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector). Suppose the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) of possible values of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ does not depend on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, and the order of differentiation with respect to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$ and [integration](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) over $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ can be exchanged. Then the [expectation of](https://morrison-lab.github.io/pds/expectation.html#def-expectation) the [score](#def-score) $\ell'(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$ is the [zero vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector):
 >
-> $${\mathbb{E}\mathopen{}\left[\ell'(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\right]\mathclose{}} = \mathbf{0}_{p \times 1} \tag{13}$$
+> $${\mathbb{E}\mathopen{}\left[\ell'(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\right]\mathclose{}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} \tag{13}$$
+
+> **NOTE:**
 >
-> $$\begin{aligned}
-> \mathcal{I}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})
-> &= {\operatorname{Cov}\mathopen{}\left(\ell'(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\mid \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\right)\mathclose{}}\\
-> &= {\mathbb{E}\mathopen{}\left[\ell'{\ell'}^{\top}\right]\mathclose{}}
-> \end{aligned}
+> *Proof*. Entry $j$ of the score is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the [log-likelihood](#def-loglik) with respect to the [scalar](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar) $\theta_j$, with the other entries of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$ held fixed. So by [Theorem 11](#thm-score-mean-zero), applied to $\theta_j$, each entry has [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) zero. That [theorem](https://morrison-lab.github.io/mcs/chapters/direct-proof.html#def-theorem) is stated for a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$. A [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ replaces the [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) in its proof with [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation).
+
+> **NOTE:**
+>
+> **Theorem 14 (The covariance matrix of the score is the expected information)** Under the assumptions of [Theorem 13](#thm-score-vector-mean-zero), the [covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#def-cov-vec-x) of the [score](#def-score) is the [expected information](#def-einf):
+>
+> $${\operatorname{Cov}\mathopen{}\left(\ell'(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\right)\mathclose{}} = \mathcal{I}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})
 > \tag{14}$$
 
 > **NOTE:**
 >
-> *Proof*. We give the proof for a scalar $\theta$ and a continuous $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ with density $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid \theta)$; the vector case applies the same steps to each pair of entries, and a discrete $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ replaces integrals with sums.
->
-> [Equation 13](#eq-score-mean-zero) follows from [Theorem 11](#thm-score-mean-zero). For [Equation 14](#eq-information-equality), [Theorem 12](#thm-score-second-moment) gives $\mathcal{I}(\theta) = {\mathbb{E}\mathopen{}\left[\ell'^2\right]\mathclose{}}$, and because ${\mathbb{E}\mathopen{}\left[\ell'\right]\mathclose{}} = 0$,
+> *Proof*. Let $\ell'$ [denote](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-denotes) $\ell'(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}\mid\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$. The first step uses [the outer-product form of a covariance matrix](https://morrison-lab.github.io/pds/covariance-matrix.html#thm-vcov-outer-product), the second uses [Theorem 13](#thm-score-vector-mean-zero), and the third uses [Theorem 12](#thm-score-second-moment):
 >
 > $$\begin{aligned}
->   {\mathbb{E}\mathopen{}\left[\ell'^2\right]\mathclose{}} &= {\mathbb{E}\mathopen{}\left[\ell'^2\right]\mathclose{}} - {\mathopen{}\left({\mathbb{E}\mathopen{}\left[\ell'\right]\mathclose{}}\right)\mathclose{}}^{2} \\
->   &= {\operatorname{Var}\mathopen{}\left(\ell'\right)\mathclose{}}.
-> \end{aligned}$$
+> {\operatorname{Cov}\mathopen{}\left(\ell'\right)\mathclose{}}
+> &= {\mathbb{E}\mathopen{}\left[\mathopen{}\left(\ell'- {\mathbb{E}\mathopen{}\left[\ell'\right]\mathclose{}}\right)\mathclose{} {\mathopen{}\left(\ell'- {\mathbb{E}\mathopen{}\left[\ell'\right]\mathclose{}}\right)\mathclose{}}^{\top}\right]\mathclose{}}
+> && \text{(outer-product form)}\\
+> &= {\mathbb{E}\mathopen{}\left[\ell' {\ell'}^{\top}\right]\mathclose{}}
+> && \text{(${\mathbb{E}\mathopen{}\left[\ell'\right]\mathclose{}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$)}\\
+> &= \mathcal{I}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})
+> && \text{(second moment, for each entry)}
+> \end{aligned}
+> \tag{15}$$
+>
+> [Theorem 12](#thm-score-second-moment) is stated for a [scalar](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-scalar) $\theta$ and a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$. Entry $(j, k)$ of the [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) takes the same steps, with one [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) in $\theta_j$ and one in $\theta_k$:
+>
+> $${\mathbb{E}\mathopen{}\left[\ell'_j \ell'_k\right]\mathclose{}} = -{\mathbb{E}\mathopen{}\left[\frac{\partial}{\partial \theta_j} \frac{\partial}{\partial \theta_k} \ell(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\right]\mathclose{}}
+> \tag{16}$$
+>
+> A [discrete](https://morrison-lab.github.io/pds/random-variables.html#def-discrete-rv) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ replaces the [integrals](https://morrison-lab.github.io/mds/measures-integrals.html#def-integral) with [sums](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation).
 
 > **NOTE:**
 >
@@ -854,7 +869,7 @@ The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.o
 
 > **NOTE:**
 >
-> *Remark 6* (The score is the negative derivative of the surprisal). For a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid \theta)$, the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal-continuous) of the data value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ under parameter value $\theta$ is $-\log \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid \theta)$, which is minus the [log-likelihood](#def-loglik) $-\ell(\theta)$. So the [score](#def-score) is minus the derivative of the surprisal with respect to $\theta$. By [Theorem 13](#thm-information-equality), the [expected information](#def-einf) is the expected squared derivative of the surprisal, with the [expectation](https://morrison-lab.github.io/pds/expectation.html#def-expectation) taken over the data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ when the parameter is $\theta$: $\mathcal{I}(\theta) = {\mathbb{E}\mathopen{}\left[\ell'^2\right]\mathclose{}}$.
+> *Remark 6* (The score is the negative derivative of the surprisal). For a [continuous](https://morrison-lab.github.io/pds/random-variables.html#def-continuous-rv) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ with [density](https://morrison-lab.github.io/pds/random-variables.html#def-pdf) $\mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid \theta)$, the [surprisal](https://morrison-lab.github.io/pds/entropy.html#def-surprisal-continuous) of the data value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ under parameter value $\theta$ is $-\log \mathbb{p}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\mid \theta)$, which is minus the [log-likelihood](#def-loglik) $-\ell(\theta)$. So the [score](#def-score) is minus the derivative of the surprisal with respect to $\theta$. [The second moment of the score is the expected information](#thm-score-second-moment). So the [expected information](#def-einf) is the [expected](https://morrison-lab.github.io/pds/expectation.html#def-expectation) [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) derivative of the surprisal, with the expectation taken over the data $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{X}}\vphantom{X}}$ when the parameter is $\theta$: $\mathcal{I}(\theta) = {\mathbb{E}\mathopen{}\left[\ell'^2\right]\mathclose{}}$.
 
 > **NOTE:**
 >
@@ -925,7 +940,7 @@ The Hessian is named after the mathematician [Otto Hesse](https://en.wikipedia.o
 
 > **NOTE:**
 >
-> **Theorem 14 (The expected information is the curvature of the Kullback–Leibler divergence)** Under the assumptions of [Theorem 11](#thm-score-mean-zero), the second derivative at $\theta= \theta_0$ of the divergence ${{D_{\mathrm{KL}}}\mathopen{}\left(\theta_0 \,\Vert\, \theta\right)\mathclose{}}$ of [Definition 11](#def-model-kl-divergence) is the [expected information](#def-einf):
+> **Theorem 15 (The expected information is the curvature of the Kullback–Leibler divergence)** Under the assumptions of [Theorem 11](#thm-score-mean-zero), the second derivative at $\theta= \theta_0$ of the divergence ${{D_{\mathrm{KL}}}\mathopen{}\left(\theta_0 \,\Vert\, \theta\right)\mathclose{}}$ of [Definition 11](#def-model-kl-divergence) is the [expected information](#def-einf):
 >
 > $$\left.{\frac{\partial^2}{\partial \theta^2} {{D_{\mathrm{KL}}}\mathopen{}\left(\theta_0 \,\Vert\, \theta\right)\mathclose{}}}\right|_{\theta= \theta_0} = \mathcal{I}(\theta_0)$$
 
@@ -964,10 +979,10 @@ These notes write the [observed information](intro-MLEs.llms.md#def-oinf) as $I$
 
 > **NOTE:**
 >
-> **Theorem 15 (Central limit theorem for MLEs)** For $\operatorname{iid}$ data from a correctly specified model satisfying regularity conditions (including those of [Theorem 13](#thm-information-equality), an identifiable parameter, a true parameter value in the interior of the parameter space, and a positive definite information matrix), a consistent solution $\hat\theta_{\text{ML}}$ of the [score equation](#def-score-equation) exists, and for large $n$ it has approximately a Gaussian distribution, centered at the true parameter value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, with covariance matrix equal to the inverse of the expected information:
+> **Theorem 16 (Central limit theorem for MLEs)** For $\operatorname{iid}$ data from a correctly specified model satisfying regularity conditions (including those of [Theorem 14](#thm-information-equality), an identifiable parameter, a true parameter value in the interior of the parameter space, and a positive definite information matrix), a consistent solution $\hat\theta_{\text{ML}}$ of the [score equation](#def-score-equation) exists, and for large $n$ it has approximately a Gaussian distribution, centered at the true parameter value $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, with covariance matrix equal to the inverse of the expected information:
 >
 > $$\hat\theta_{\text{ML}}\ \dot{\sim} \ {\operatorname{N}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}, {\mathopen{}\left(\mathcal{I}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})\right)\mathclose{}}^{-1}\right)\mathclose{}}
-> \tag{15}$$
+> \tag{17}$$
 
 > **NOTE:**
 >
@@ -979,7 +994,7 @@ These notes write the [observed information](intro-MLEs.llms.md#def-oinf) as $I$
 
 > **NOTE:**
 >
-> **Example 10 (Approximate distribution of the Poisson MLE)** For $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})$, setting the score $\sum_{i=1}^nX_i/{\lambda}- n$ ([Example 6](#exm-information-equality)) to zero gives $\hat{\lambda}_{\text{ML}} = \bar X$, and $\mathcal{I}({\lambda}) = n/{\lambda}$ ([Example 5](#exm-information-poisson)), so [Theorem 15](#thm-dist-mle) says that for large $n$:
+> **Example 10 (Approximate distribution of the Poisson MLE)** For $X_1, \ldots, X_n \ \sim_{\operatorname{iid}}\ \operatorname{Pois}({\lambda})$, setting the score $\sum_{i=1}^nX_i/{\lambda}- n$ ([Example 6](#exm-information-equality)) to zero gives $\hat{\lambda}_{\text{ML}} = \bar X$, and $\mathcal{I}({\lambda}) = n/{\lambda}$ ([Example 5](#exm-information-poisson)), so [Theorem 16](#thm-dist-mle) says that for large $n$:
 >
 > $$\hat{\lambda}_{\text{ML}} \ \dot{\sim} \ {\operatorname{N}\mathopen{}\left({\lambda}, \frac{{\lambda}}{n}\right)\mathclose{}}$$
 >
@@ -989,13 +1004,13 @@ These notes write the [observed information](intro-MLEs.llms.md#def-oinf) as $I$
 >
 > *Remark 8* (Information measures how sharply the log-likelihood pins down the parameter). The [observed information](#def-oinf) is minus the curvature of the [log-likelihood](#def-loglik). When it is large, the log-likelihood falls steeply on either side of its peak. Then the [observations](exploratory-descriptive.llms.md#def-observation) make parameter values even slightly away from the peak much less likely than the peak itself. When it is small, the log-likelihood is nearly flat, and the observations barely tell nearby parameter values apart. So a larger information means that the observations say more about the parameter, which is what the name describes.
 >
-> [Theorem 15](#thm-dist-mle) states this relationship exactly. By that [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem), the approximate [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of the MLE is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of the [expected information](#def-einf). So more information means a smaller [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). In [Example 10](#exm-dist-mle-poisson), the expected information $n/{\lambda}$ is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the number of observations $n$, and the variance ${\lambda}/n$ shrinks by the same factor as $n$ grows.
+> [Theorem 16](#thm-dist-mle) states this relationship exactly. By that [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem), the approximate [covariance matrix](https://morrison-lab.github.io/pds/variance-covariance.html#def-cov-vec-x) of the MLE is the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of the [expected information](#def-einf). So more information means a smaller [variance](https://morrison-lab.github.io/pds/variance-covariance.html#def-variance). In [Example 10](#exm-dist-mle-poisson), the expected information $n/{\lambda}$ is [proportional](https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional) to the number of observations $n$, and the variance ${\lambda}/n$ shrinks by the same factor as $n$ grows.
 >
-> The name also fits [information theory](https://en.wikipedia.org/wiki/Information_theory), whose measure of how far one [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is from another is the [Kullback–Leibler divergence](#def-model-kl-divergence). By [Theorem 14](#thm-fisher-kl-curvature), the expected information is the curvature of [that divergence](#def-model-kl-divergence) at the true parameter value. So a larger information means that the distributions at nearby parameter values are easier to tell apart.
+> The name also fits [information theory](https://en.wikipedia.org/wiki/Information_theory), whose measure of how far one [distribution](https://morrison-lab.github.io/pds/random-variables.html#def-distribution) is from another is the [Kullback–Leibler divergence](#def-model-kl-divergence). By [Theorem 15](#thm-fisher-kl-curvature), the expected information is the curvature of [that divergence](#def-model-kl-divergence) at the true parameter value. So a larger information means that the distributions at nearby parameter values are easier to tell apart.
 >
 > Source: Wikipedia contributors [\[14\]](#ref-wikipedia_fisher_information).
 
-[Theorem 15](#thm-dist-mle) involves the unknown $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, so to use it we estimate $\mathcal{I}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$, by either the expected information at the MLE, $\mathcal{I}(\hat\theta_{\text{ML}})$, or the observed information at the MLE, $I(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}; \hat\theta_{\text{ML}})$. Either way, the estimated standard error of the $k$th entry of $\hat\theta_{\text{ML}}$ is:
+[Theorem 16](#thm-dist-mle) involves the unknown $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$, so to use it we estimate $\mathcal{I}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}})$, by either the expected information at the MLE, $\mathcal{I}(\hat\theta_{\text{ML}})$, or the observed information at the MLE, $I(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}; \hat\theta_{\text{ML}})$. Either way, the estimated standard error of the $k$th entry of $\hat\theta_{\text{ML}}$ is:
 
 $${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\theta}_k\right)\mathclose{}} = \sqrt{\mathopen{}\left[{\mathopen{}\left(\hat{\mathcal{I}}\right)\mathclose{}}^{-1}\right]\mathclose{}_{kk}}$$
 
@@ -1022,7 +1037,7 @@ where $\hat{\mathcal{I}}$ is whichever estimate of $\mathcal{I}(\mathord{\smash[
 >
 > where $\hat{\theta}_k$ is the $k$th entry of $\hat\theta_{\text{ML}}$, ${\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\theta}_k\right)\mathclose{}}$ is its estimated standard error, and $z_{\beta}$ is the $\beta$ quantile of the standard Gaussian distribution.
 
-By [Theorem 15](#thm-dist-mle), $(\hat{\theta}_k - \theta_k)/{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\theta}_k\right)\mathclose{}}$ has approximately a standard Gaussian distribution in large samples, so the Wald interval is an [approximate confidence interval](inference.llms.md#def-approximate-ci) for $\theta_k$. For a 95% interval, $z_{0.975} \approx 1.96$.
+By [Theorem 16](#thm-dist-mle), $(\hat{\theta}_k - \theta_k)/{\mathop{\widehat{\operatorname{SE}}}\nolimits\mathopen{}\left(\hat{\theta}_k\right)\mathclose{}}$ has approximately a standard Gaussian distribution in large samples, so the Wald interval is an [approximate confidence interval](inference.llms.md#def-approximate-ci) for $\theta_k$. For a 95% interval, $z_{0.975} \approx 1.96$.
 
 > **NOTE:**
 >
@@ -1064,7 +1079,7 @@ By [Theorem 15](#thm-dist-mle), $(\hat{\theta}_k - \theta_k)/{\mathop{\widehat{
 
 > **NOTE:**
 >
-> *Remark 10* (Null distributions of the Wald statistics). By [Theorem 15](#thm-dist-mle), the statistic $Z$ of the [Wald test](#def-wald-test) has approximately a standard Gaussian distribution under $H_0$ in large samples. The Wald statistic for $q$ constraints ([Definition 14](#def-wald-statistic-q)) has approximately a $\chi^2_q$ distribution under $H_0$.
+> *Remark 10* (Null distributions of the Wald statistics). By [Theorem 16](#thm-dist-mle), the statistic $Z$ of the [Wald test](#def-wald-test) has approximately a standard Gaussian distribution under $H_0$ in large samples. The Wald statistic for $q$ constraints ([Definition 14](#def-wald-statistic-q)) has approximately a $\chi^2_q$ distribution under $H_0$.
 
 ### 1.9.3 Likelihood ratio tests for MLEs
 
@@ -1196,7 +1211,7 @@ By [Theorem 15](#thm-dist-mle), $(\hat{\theta}_k - \theta_k)/{\mathop{\widehat{
 
 > **NOTE:**
 >
-> **Theorem 16 (Wilks’ theorem)** Suppose the conditions of [Theorem 15](#thm-dist-mle) hold, and a null hypothesis $H_0$ imposes $q$ constraints on the parameter vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$. Then, if $H_0$ is true, as $n \to \infty$, the [likelihood ratio statistic](#def-lrt-stat) $\Lambda$ satisfies:
+> **Theorem 17 (Wilks’ theorem)** Suppose the conditions of [Theorem 16](#thm-dist-mle) hold, and a null hypothesis $H_0$ imposes $q$ constraints on the parameter vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}$. Then, if $H_0$ is true, as $n \to \infty$, the [likelihood ratio statistic](#def-lrt-stat) $\Lambda$ satisfies:
 >
 > $$\Lambda
 > \overset{d}{\to}
@@ -1222,7 +1237,7 @@ By [Theorem 15](#thm-dist-mle), $(\hat{\theta}_k - \theta_k)/{\mathop{\widehat{
 > && \text{(definition of $Z$)}
 > \end{aligned}$$
 >
-> By [Theorem 15](#thm-dist-mle), $\hat\theta_{\text{ML}}\ \dot{\sim} \ {\operatorname{N}\mathopen{}\left(\theta_0, \mathcal{I}(\theta_0)^{-1}\right)\mathclose{}}$ under $H_0$, so by [Lemma 4](#lem-wilks-std-gaussian), $\Lambda\approx Z^2$ has approximately a $\chi^2_1$ distribution.
+> By [Theorem 16](#thm-dist-mle), $\hat\theta_{\text{ML}}\ \dot{\sim} \ {\operatorname{N}\mathopen{}\left(\theta_0, \mathcal{I}(\theta_0)^{-1}\right)\mathclose{}}$ under $H_0$, so by [Lemma 4](#lem-wilks-std-gaussian), $\Lambda\approx Z^2$ has approximately a $\chi^2_1$ distribution.
 >
 > With $q$ constraints, the same argument in matrix form makes $\Lambda$ approximately a sum of $q$ squared, independent standard Gaussian variables, which has a $\chi^2_q$ distribution; this sketch does not derive the matrix form.
 
@@ -1298,7 +1313,7 @@ See also [\[1, Sec. 5.7\]](#ref-dobson4e) and <https://online.stat.psu.edu/stat5
 
 > **NOTE:**
 >
-> *Remark 12* (Exact and approximate tests). The $t$ and $F$ distributions are defined in [Statistical Inference](inference.llms.md#sec-reference-distributions). The exact tests assume $Y_i\ \sim_{\perp\!\!\!\perp}\ N(\mu_i, \sigma^2)$, with a common variance. The approximate tests hold asymptotically, for any model that is correctly specified and satisfies the regularity conditions of [Theorem 15](#thm-dist-mle), Gaussian or not.
+> *Remark 12* (Exact and approximate tests). The $t$ and $F$ distributions are defined in [Statistical Inference](inference.llms.md#sec-reference-distributions). The exact tests assume $Y_i\ \sim_{\perp\!\!\!\perp}\ N(\mu_i, \sigma^2)$, with a common variance. The approximate tests hold asymptotically, for any model that is correctly specified and satisfies the regularity conditions of [Theorem 16](#thm-dist-mle), Gaussian or not.
 
 # 2 Worked examples
 

@@ -3264,7 +3264,7 @@
    "kind": "def",
    "title": "Min-max scaling",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "sds/exploratory-descriptive#def-observation",
@@ -3457,14 +3457,24 @@
    "position": 22
   },
   {
+   "id": "sds/exploratory-descriptive#thm-standardized-mean",
+   "site": "sds",
+   "page": "exploratory-descriptive",
+   "div": "thm-standardized-mean",
+   "kind": "thm",
+   "title": "Standardized values have sample mean 0",
+   "external": false,
+   "position": 27
+  },
+  {
    "id": "sds/exploratory-descriptive#thm-standardized-mean-sd",
    "site": "sds",
    "page": "exploratory-descriptive",
    "div": "thm-standardized-mean-sd",
    "kind": "thm",
-   "title": "Standardized values have sample mean 0 and sample standard deviation 1",
+   "title": "Standardized values have sample standard deviation 1",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "sds/exponential-families#cor-exponential-family-expected-information",
@@ -4024,7 +4034,7 @@
    "kind": "def",
    "title": "Likelihood ratio statistic",
    "external": false,
-   "position": 30
+   "position": 31
   },
   {
    "id": "sds/intro-MLEs#def-mle",
@@ -4044,7 +4054,7 @@
    "kind": "def",
    "title": "Kullback--Leibler divergence between two parameter values",
    "external": false,
-   "position": 24
+   "position": 25
   },
   {
    "id": "sds/intro-MLEs#def-oinf",
@@ -4084,7 +4094,7 @@
    "kind": "def",
    "title": "Wald confidence interval",
    "external": false,
-   "position": 27
+   "position": 28
   },
   {
    "id": "sds/intro-MLEs#def-wald-statistic-q",
@@ -4094,7 +4104,7 @@
    "kind": "def",
    "title": "Wald statistic for several constraints",
    "external": false,
-   "position": 29
+   "position": 30
   },
   {
    "id": "sds/intro-MLEs#def-wald-test",
@@ -4104,7 +4114,7 @@
    "kind": "def",
    "title": "Wald test",
    "external": false,
-   "position": 28
+   "position": 29
   },
   {
    "id": "sds/intro-MLEs#lem-deriv-log-density",
@@ -4124,7 +4134,7 @@
    "kind": "lem",
    "title": "Likelihood ratio statistic for a point null hypothesis",
    "external": false,
-   "position": 32
+   "position": 33
   },
   {
    "id": "sds/intro-MLEs#lem-wilks-std-gaussian",
@@ -4134,7 +4144,7 @@
    "kind": "lem",
    "title": "Standardizing an approximately Gaussian estimate",
    "external": false,
-   "position": 33
+   "position": 34
   },
   {
    "id": "sds/intro-MLEs#lem-wilks-taylor",
@@ -4144,7 +4154,7 @@
    "kind": "lem",
    "title": "Quadratic approximation to the log-likelihood",
    "external": false,
-   "position": 31
+   "position": 32
   },
   {
    "id": "sds/intro-MLEs#thm-deriv-llik-iid",
@@ -4164,7 +4174,7 @@
    "kind": "thm",
    "title": "Central limit theorem for MLEs",
    "external": false,
-   "position": 26
+   "position": 27
   },
   {
    "id": "sds/intro-MLEs#thm-ds-lik-obs-lik",
@@ -4194,7 +4204,7 @@
    "kind": "thm",
    "title": "The expected information is the curvature of the Kullback--Leibler divergence",
    "external": false,
-   "position": 25
+   "position": 26
   },
   {
    "id": "sds/intro-MLEs#thm-gauss-score",
@@ -4232,9 +4242,9 @@
    "page": "intro-MLEs",
    "div": "thm-information-equality",
    "kind": "thm",
-   "title": "Mean and variance of the score",
+   "title": "The covariance matrix of the score is the expected information",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "sds/intro-MLEs#thm-lik-iid",
@@ -4297,6 +4307,16 @@
    "position": 22
   },
   {
+   "id": "sds/intro-MLEs#thm-score-vector-mean-zero",
+   "site": "sds",
+   "page": "intro-MLEs",
+   "div": "thm-score-vector-mean-zero",
+   "kind": "thm",
+   "title": "The score vector has expectation zero",
+   "external": false,
+   "position": 23
+  },
+  {
    "id": "sds/intro-MLEs#thm-wilks",
    "site": "sds",
    "page": "intro-MLEs",
@@ -4304,7 +4324,7 @@
    "kind": "thm",
    "title": "Wilks' theorem",
    "external": false,
-   "position": 34
+   "position": 35
   },
   {
    "id": "sds/laplace-inla#def-inla",
@@ -8599,6 +8619,34 @@
    "sds/exploratory-descriptive#def-population"
   ],
   [
+   "sds/exploratory-descriptive#thm-standardized-mean",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/exploratory-descriptive#thm-standardized-mean",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/exploratory-descriptive#thm-standardized-mean",
+   "sds/exploratory-descriptive#def-sample-sd"
+  ],
+  [
+   "sds/exploratory-descriptive#thm-standardized-mean",
+   "sds/exploratory-descriptive#def-standardization"
+  ],
+  [
+   "sds/exploratory-descriptive#thm-standardized-mean-sd",
+   "sds/exploratory-descriptive#def-observation"
+  ],
+  [
+   "sds/exploratory-descriptive#thm-standardized-mean-sd",
+   "sds/exploratory-descriptive#def-sample-mean"
+  ],
+  [
+   "sds/exploratory-descriptive#thm-standardized-mean-sd",
+   "sds/exploratory-descriptive#def-sample-sd"
+  ],
+  [
    "sds/exploratory-descriptive#thm-standardized-mean-sd",
    "sds/exploratory-descriptive#def-standardization"
   ],
@@ -9688,11 +9736,15 @@
   ],
   [
    "sds/intro-MLEs#thm-information-equality",
-   "sds/intro-MLEs#thm-score-mean-zero"
+   "sds/intro-MLEs#def-einf"
   ],
   [
    "sds/intro-MLEs#thm-information-equality",
-   "sds/intro-MLEs#thm-score-second-moment"
+   "sds/intro-MLEs#def-score"
+  ],
+  [
+   "sds/intro-MLEs#thm-information-equality",
+   "sds/intro-MLEs#thm-score-vector-mean-zero"
   ],
   [
    "sds/intro-MLEs#thm-lik-iid",
@@ -9725,6 +9777,10 @@
   [
    "sds/intro-MLEs#thm-score-second-moment",
    "sds/intro-MLEs#thm-score-mean-zero"
+  ],
+  [
+   "sds/intro-MLEs#thm-score-vector-mean-zero",
+   "sds/intro-MLEs#def-score"
   ],
   [
    "sds/intro-MLEs#thm-wilks",

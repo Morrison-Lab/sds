@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 08:56:50 (PST)
+Last modified: 2027-01-01 09:29:59 (PST)
 
 # 1 Example: maximum likelihood for tropical cyclones in Australia
 
@@ -676,7 +676,7 @@ The expected information is sometimes simpler to compute than the observed infor
 >
 > where $\ell'_i$ is the score of the $i$th observation’s log-likelihood, and $\ell'= \sum_{i=1}^n\ell'_i$.
 
-For $\operatorname{iid}$ data, $\frac{1}{n}I_e(\theta; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is the [sample covariance matrix](model-validation.llms.md#def-sample-covariance-matrix) of the observations’ scores, except that it divides by $n$ and not by $n- 1$, so it estimates the covariance matrix of one observation’s score, $\mathcal{I}(\theta)/n$ ([Mean and variance of the score](intro-MLEs.llms.md#thm-information-equality)). The empirical information needs only first derivatives, so it can be easier to compute than the observed information, and it can replace the observed information in the Newton-Raphson update.
+For $\operatorname{iid}$ data, $\frac{1}{n}I_e(\theta; \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is the [sample covariance matrix](model-validation.llms.md#def-sample-covariance-matrix) of the observations’ scores, except that it divides by $n$ and not by $n- 1$, so it estimates the covariance matrix of one observation’s score, $\mathcal{I}(\theta)/n$ by [the theorem on the covariance matrix of the score](intro-MLEs.llms.md#thm-information-equality). The empirical information needs only first derivatives, so it can be easier to compute than the observed information, and it can replace the observed information in the Newton-Raphson update.
 
 > **NOTE:**
 >

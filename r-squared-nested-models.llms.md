@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 08:56:50 (PST)
+Last modified: 2027-01-01 09:29:59 (PST)
 
 This page continues [Correlation and Simple Linear Regression](correlation-regression.llms.md#sec-simple-linear-regression). It covers how much of the variation in the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) a regression explains, and the [partial F-test](#def-partial-f-test), which compares a regression model with a smaller one [nested](#def-nested-regression-models) in it. This page is adapted from Chapters 3 and 4 of Vittinghoff et al. [\[1\]](#ref-vittinghoff2e).
 
@@ -53,7 +53,7 @@ hers |> head()
 
 > **NOTE:**
 >
-> **Definition 2 (Explained sum of squares)** Let a [fitted model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-statistical-model) with parameter [estimate](estimation.llms.md#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}$ have the [fitted value](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value) $\hat{y}_i$ for [observation](exploratory-descriptive.llms.md#def-observation) $i$, and let ${\bar{y}}$ be the [sample mean](exploratory-descriptive.llms.md#def-sample-mean) of the [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y_1, \ldots, y_n$. The **explained sum of squares** is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) differences between the fitted values $\hat{y}_i$ and ${\bar{y}}$:
+> **Definition 2 (Explained sum of squares)** Let a [fitted model](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-statistical-model) with parameter [estimate](estimation.llms.md#def-estimate) $\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}$ have the [fitted value](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-fitted-value) $\hat{y}_i$ for [observation](exploratory-descriptive.llms.md#def-observation) $i$, and let ${\bar{y}}$ be the [sample mean](exploratory-descriptive.llms.md#def-sample-mean) of the [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y_1, \ldots, y_n$. The **explained sum of squares** is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) differences between the fitted values $\hat{y}_i$ and ${\bar{y}}$:
 >
 > $$\operatorname{ESS}(\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\theta}}\vphantom{\theta}}}) \stackrel{\text{def}}{=}\sum_{i=1}^n{\mathopen{}\left(\hat{y}_i- {\bar{y}}\right)\mathclose{}}^{2}.
 > \tag{1}$$
@@ -62,7 +62,7 @@ hers |> head()
 
 > **NOTE:**
 >
-> **Example 2 (Explained sum of squares of a line through three points)** Consider the three [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) of [Example 1](#exm-tss), $1$, $2$, and $2$. Let their [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-input) values be $0$, $1$, and $2$. The [sample mean](exploratory-descriptive.llms.md#def-sample-mean) of the outcomes is ${\bar{y}}= 5/3$. The [OLS](correlation-regression.llms.md#def-ols) line has [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\hat{\beta}_{0}= 7/6$ and [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\hat{\beta}_{x} = 1/2$. The [fitted values](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value) are $7/6$, $5/3$, and $13/6$. [Figure 1](#fig-explained-sum-of-squares) draws their differences from ${\bar{y}}$.
+> **Example 2 (Explained sum of squares of a line through three points)** Consider the three [outcomes](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) of [Example 1](#exm-tss), $1$, $2$, and $2$. Let their [predictor](https://morrison-lab.github.io/pds/loss-risk.html#def-input) values be $0$, $1$, and $2$. The [sample mean](exploratory-descriptive.llms.md#def-sample-mean) of the outcomes is ${\bar{y}}= 5/3$. The [OLS](correlation-regression.llms.md#def-ols) line has [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) $\hat{\beta}_{0}= 7/6$ and [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $\hat{\beta}_{x} = 1/2$. The [fitted values](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-fitted-value) are $7/6$, $5/3$, and $13/6$. [Figure 1](#fig-explained-sum-of-squares) draws their differences from ${\bar{y}}$.
 >
 > Code: draw the fitted values and the mean
 >
@@ -134,13 +134,13 @@ hers |> head()
 > > |----|----|----|
 > > | [TSS](#def-tss) | $\operatorname{TSS}= \sum_{i=1}^n{\mathopen{}\left(y_i- {\bar{y}}\right)\mathclose{}}^{2}$ | SST |
 > > | [ESS](#def-explained-sum-of-squares) | $\operatorname{ESS}= \sum_{i=1}^n{\mathopen{}\left(\hat{y}_i- {\bar{y}}\right)\mathclose{}}^{2}$ | SSR, [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) due to regression |
-> > | [RSS](correlation-regression.llms.md#def-rss) | $\operatorname{RSS}= \sum_{i=1}^n{\mathopen{}\left(y_i- \hat{y}_i\right)\mathclose{}}^{2}$ | SSR, sum of [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [residuals](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual); SSE, sum of [squared errors](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss) |
+> > | [RSS](correlation-regression.llms.md#def-rss) | $\operatorname{RSS}= \sum_{i=1}^n{\mathopen{}\left(y_i- \hat{y}_i\right)\mathclose{}}^{2}$ | SSR, sum of [squared](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [residuals](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual); SSE, sum of [squared errors](https://morrison-lab.github.io/pds/loss-risk.html#def-squared-error-loss) |
 > >
 > > Table 1: Names of the three sums of squares, in these notes and in other sources
 
 > **NOTE:**
 >
-> *Remark 2* (SSR has two meanings). SSR can abbreviate either the [explained sum of squares](#def-explained-sum-of-squares) or the [residual sum of squares](correlation-regression.llms.md#def-rss), since “regression” and “[residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual)” start with the same letter. These notes use [ESS](#def-explained-sum-of-squares) and [RSS](correlation-regression.llms.md#def-rss) instead of SSR.
+> *Remark 2* (SSR has two meanings). SSR can abbreviate either the [explained sum of squares](#def-explained-sum-of-squares) or the [residual sum of squares](correlation-regression.llms.md#def-rss), since “regression” and “[residual](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual)” start with the same letter. These notes use [ESS](#def-explained-sum-of-squares) and [RSS](correlation-regression.llms.md#def-rss) instead of SSR.
 
 > **NOTE:**
 >
@@ -235,7 +235,7 @@ hers |> head()
 
 > **NOTE:**
 >
-> *Solution 2*. The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) and the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) are $\hat{\beta}_{x} = S_{xy}/ S_{xx}$ and $\hat{\beta}_{0}= {\bar{y}}- \hat{\beta}_{x} {\bar{x}}$, by the [theorem on OLS estimates](correlation-regression.llms.md#thm-ols-slr). So the difference between a [fitted value](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value) and ${\bar{y}}$ is
+> *Solution 2*. The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) and the [intercept term](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept-term) are $\hat{\beta}_{x} = S_{xy}/ S_{xx}$ and $\hat{\beta}_{0}= {\bar{y}}- \hat{\beta}_{x} {\bar{x}}$, by the [theorem on OLS estimates](correlation-regression.llms.md#thm-ols-slr). So the difference between a [fitted value](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-fitted-value) and ${\bar{y}}$ is
 >
 > $$\begin{aligned}
 > \hat{y}_i- {\bar{y}}

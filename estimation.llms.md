@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 08:56:50 (PST)
+Last modified: 2027-01-01 09:29:59 (PST)
 
 # 1 Scientific models
 
@@ -170,7 +170,7 @@ The accuracy of an estimator has no single, agreed formal definition. The usual 
 
 Predictions, fitted values, residuals, prediction errors and the sample mean squared error of predictions have their own page in the lds course notes, [Course overview](https://morrison-lab.github.io/lds/chapters/course-overview.html#sec-predictions). That page also contrasts them with the estimation quantities defined here: [estimation error](#def-estimation-error) and the [population mean squared error of an estimator](#mean-squared-error). Its [remark on estimation and prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#rem-estimation-vs-prediction) states the contrast.
 
-[Noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise), an [estimation error](#def-estimation-error), a [residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual), and a [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) are each a [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation): the difference between a value and a reference value. [Table 1](#tbl-error-terms) compares them for one [observation](exploratory-descriptive.llms.md#def-observation) $i$, with [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y_i$, [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_i$, and [fitted value](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value) $\hat{y}_i$. The fitted value is the [estimate](#def-estimate) of the expected value: $\hat{y}_i= \hat{\mu}_i$. When the outcome has [covariates](model-validation.llms.md#def-covariate), $\mu_i$ is its [expected value given those covariates](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation). The prediction error of a fitted value is [the negative of its residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#thm-prediction-error-residual).
+[Noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise), an [estimation error](#def-estimation-error), a [residual](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual), and a [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) are each a [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation): the difference between a value and a reference value. [Table 1](#tbl-error-terms) compares them for one [observation](exploratory-descriptive.llms.md#def-observation) $i$, with [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y_i$, [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_i$, and [fitted value](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-fitted-value) $\hat{y}_i$. The fitted value is the [estimate](#def-estimate) of the expected value: $\hat{y}_i= \hat{\mu}_i$. When the outcome has [covariates](model-validation.llms.md#def-covariate), $\mu_i$ is its [expected value given those covariates](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation). The prediction error of a fitted value is [the negative of its residual](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#thm-prediction-error-residual).
 
 > **NOTE:**
 >
@@ -178,20 +178,20 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 > |:---|:---|:---|:---|:---|
 > | [Noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) | [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y_i$ | its [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_i$ | $\varepsilon_i= y_i- \mu_i$ | No: $\mu_i$ is unknown |
 > | [Estimation error](#def-estimation-error) | [estimated](#def-estimate) mean $\hat{\mu}_i$ | expected value $\mu_i$ | ${\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}} = \hat{\mu}_i- \mu_i$ | No: $\mu_i$ is unknown |
-> | [Residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) | outcome $y_i$ | [fitted value](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value) $\hat{y}_i$ | $\hat{\varepsilon}_i= y_i- \hat{y}_i$ | Yes |
+> | [Residual](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual) | outcome $y_i$ | [fitted value](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-fitted-value) $\hat{y}_i$ | $\hat{\varepsilon}_i= y_i- \hat{y}_i$ | Yes |
 > | [Prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) | [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) $\hat{y}_i$ | outcome $y_i$ | ${{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}} = \hat{y}_i- y_i$ | Yes, once the outcome is observed |
 >
 > Table 1: Four [deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) that involve an outcome, its expected value, or its fitted value
 
 > **NOTE:**
 >
-> **Exercise 1 (The residual in terms of the noise)** The [fitted value](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value) of [observation](exploratory-descriptive.llms.md#def-observation) $i$ is its [estimated](#def-estimate) mean: $\hat{y}_i= \hat{\mu}_i$.
+> **Exercise 1 (The residual in terms of the noise)** The [fitted value](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-fitted-value) of [observation](exploratory-descriptive.llms.md#def-observation) $i$ is its [estimated](#def-estimate) mean: $\hat{y}_i= \hat{\mu}_i$.
 >
-> Express the [residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) $\hat{\varepsilon}_i$ in terms of the [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) $\varepsilon_i$ and the [estimation error](#def-estimation-error) ${\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}$.
+> Express the [residual](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual) $\hat{\varepsilon}_i$ in terms of the [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) $\varepsilon_i$ and the [estimation error](#def-estimation-error) ${\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}$.
 
 > **NOTE:**
 >
-> *Solution 1*. Solving the definitions of the [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) and of the [estimation error](#def-estimation-error) for their first terms gives $y_i= \mu_i+ \varepsilon_i$ and $\hat{\mu}_i= \mu_i+ {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}$. Substitute both into the [residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) $\hat{\varepsilon}_i= y_i- \hat{y}_i$:
+> *Solution 1*. Solving the definitions of the [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) and of the [estimation error](#def-estimation-error) for their first terms gives $y_i= \mu_i+ \varepsilon_i$ and $\hat{\mu}_i= \mu_i+ {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}$. Substitute both into the [residual](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual) $\hat{\varepsilon}_i= y_i- \hat{y}_i$:
 >
 > $$\begin{aligned}
 > \hat{\varepsilon}_i
@@ -223,7 +223,7 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 
 > **NOTE:**
 >
-> **Theorem 1 (A residual is the noise minus the estimation error of the estimated mean)** Let [observation](exploratory-descriptive.llms.md#def-observation) $i$ have [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y_i$ with [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_i$ (given its [covariates](model-validation.llms.md#def-covariate), if it has any), and let the [fitted value](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value) $\hat{y}_i$ be an [estimate](#def-estimate) $\hat{\mu}_i$ of $\mu_i$. Then the [residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) $\hat{\varepsilon}_i$ equals the [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) $\varepsilon_i$ minus the [estimation error](#def-estimation-error) ${\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}$ of $\hat{\mu}_i$:
+> **Theorem 1 (A residual is the noise minus the estimation error of the estimated mean)** Let [observation](exploratory-descriptive.llms.md#def-observation) $i$ have [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y_i$ with [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_i$ (given its [covariates](model-validation.llms.md#def-covariate), if it has any), and let the [fitted value](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-fitted-value) $\hat{y}_i$ be an [estimate](#def-estimate) $\hat{\mu}_i$ of $\mu_i$. Then the [residual](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual) $\hat{\varepsilon}_i$ equals the [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) $\varepsilon_i$ minus the [estimation error](#def-estimation-error) ${\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}}$ of $\hat{\mu}_i$:
 >
 > $$\hat{\varepsilon}_i= \varepsilon_i- {\mathbb{e}\mathopen{}\left(\hat{\mu}_i\right)\mathclose{}} \tag{2}$$
 
@@ -233,19 +233,19 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 
 > **NOTE:**
 >
-> **Example 7 (Residuals and noise of three heights)** Three students from the school in [Example 6](#exm-estimation-error), whose [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) height is $\mu= 172$ cm, are $170$, $176$, and $179$ cm tall. The [fitted value](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-fitted-value) of each height is the [sample mean](exploratory-descriptive.llms.md#def-sample-mean) of the three heights, $175$ cm, which is also the [estimated](#def-estimate) mean $\hat{\mu}$. The [estimation error](#def-estimation-error) of $\hat{\mu}$ is $175 - 172 = 3$ cm.
+> **Example 7 (Residuals and noise of three heights)** Three students from the school in [Example 6](#exm-estimation-error), whose [population mean](https://morrison-lab.github.io/pds/expectation.html#def-expectation) height is $\mu= 172$ cm, are $170$, $176$, and $179$ cm tall. The [fitted value](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-fitted-value) of each height is the [sample mean](exploratory-descriptive.llms.md#def-sample-mean) of the three heights, $175$ cm, which is also the [estimated](#def-estimate) mean $\hat{\mu}$. The [estimation error](#def-estimation-error) of $\hat{\mu}$ is $175 - 172 = 3$ cm.
 >
 > > **NOTE:**
 > >
-> > | Height | [Noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) | [Residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) | Noise minus [estimation error](#def-estimation-error) |
+> > | Height | [Noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) | [Residual](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual) | Noise minus [estimation error](#def-estimation-error) |
 > > |---:|---:|---:|---:|
 > > | $170$ | $170 - 172 = -2$ | $170 - 175 = -5$ | $-2 - 3 = -5$ |
 > > | $176$ | $176 - 172 = 4$ | $176 - 175 = 1$ | $4 - 3 = 1$ |
 > > | $179$ | $179 - 172 = 7$ | $179 - 175 = 4$ | $7 - 3 = 4$ |
 > >
-> > Table 2: The [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) and [residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) of each height, in centimeters
+> > Table 2: The [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) and [residual](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual) of each height, in centimeters
 >
-> For each height in [Table 2](#tbl-residual-noise), the [residual](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) equals the [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) minus the estimation error, as [Theorem 1](#thm-residual-noise) says. The residuals add up to $0$, but the noise terms add up to $9$. [Figure 1](#fig-residual-noise) draws both sets of [deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation).
+> For each height in [Table 2](#tbl-residual-noise), the [residual](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual) equals the [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) minus the estimation error, as [Theorem 1](#thm-residual-noise) says. The residuals add up to $0$, but the noise terms add up to $9$. [Figure 1](#fig-residual-noise) draws both sets of [deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation).
 >
 > > **NOTE:**
 > >
@@ -285,7 +285,7 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 > >
 > > [![Two panels show the heights of three students, 170, 176 and 179 cm, as points. In the left panel, segments run from a vertical line at the population mean, 172, to the points. In the right panel, segments run from a vertical line at the sample mean, 175, to the same points.](estimation_files/figure-html/residual-noise-1.png)](estimation_files/figure-html/residual-noise-1.png "Figure 1: The noise (left) and residuals (right) of three heights are the dashed segments.  Each segment starts at the reference value, the solid vertical line.")
 > >
-> > Figure 1: The [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) (left) and [residuals](https://morrison-lab.github.io/lds/chapters/anatomy.html#def-residual) (right) of three heights are the dashed segments. Each segment starts at the reference value, the solid vertical line.
+> > Figure 1: The [noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise) (left) and [residuals](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual) (right) of three heights are the dashed segments. Each segment starts at the reference value, the solid vertical line.
 
 > **NOTE:**
 >

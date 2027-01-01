@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 08:56:50 (PST)
+Last modified: 2027-01-01 09:29:59 (PST)
 
 # 1 Introduction
 
@@ -939,21 +939,59 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 
 > **NOTE:**
 >
-> **Theorem 2 (Standardized values have sample mean 0 and sample standard deviation 1)** For $n \ge 2$ observations with $s > 0$, the [standardized values](#def-standardization) $z_1, \ldots, z_n$ have sample mean $0$ and sample standard deviation $1$.
+> **Theorem 2 (Standardized values have sample mean 0)** For $n\ge 2$ [observations](#def-observation) $x_1, \ldots, x_n$ with [sample standard deviation](#def-sample-sd) $s > 0$, the [sample mean](#def-sample-mean) of the [standardized values](#def-standardization) $z_1, \ldots, z_n$ is $0$:
+>
+> $$\frac{1}{n}\sum_{i=1}^nz_i= 0
+> \tag{2}$$
 
 > **NOTE:**
 >
-> *Proof*. The sample mean of the $z_i$ is $$\begin{aligned}
-> \frac{1}{n}\sum_{i=1}^n\frac{x_i- \bar x}{s}
-> &= \frac{1}{s} \mathopen{}\left(\frac{1}{n}\sum_{i=1}^nx_i- \bar x\right)\mathclose{}\\
-> &= \frac{1}{s} (\bar x - \bar x)\\
-> &= 0.
-> \end{aligned}$$ Since the sample mean of the $z_i$ is $0$, their sample variance is $$\begin{aligned}
-> \frac{1}{n-1} \sum_{i=1}^nz_i^2
-> &= \frac{1}{s^2} \cdot \frac{1}{n-1} \sum_{i=1}^n(x_i- \bar x)^2\\
-> &= \frac{s^2}{s^2}\\
-> &= 1,
-> \end{aligned}$$ so their sample standard deviation is $\sqrt{1} = 1$.
+> *Proof*. $$\begin{aligned}
+> \frac{1}{n}\sum_{i=1}^nz_i
+> &= \frac{1}{n}\sum_{i=1}^n\frac{x_i- {\bar{x}}}{s}
+> && \text{(definition of $z_i$)}\\
+> &= \frac{1}{s} \cdot \frac{1}{n}\sum_{i=1}^n\mathopen{}\left(x_i- {\bar{x}}\right)\mathclose{}
+> && \text{($s$ does not depend on $i$)}\\
+> &= \frac{1}{s} \mathopen{}\left(\frac{1}{n}\sum_{i=1}^nx_i- \frac{1}{n}\sum_{i=1}^n{\bar{x}}\right)\mathclose{}
+> && \text{(split the sum)}\\
+> &= \frac{1}{s} \mathopen{}\left({\bar{x}}- \frac{1}{n}\sum_{i=1}^n{\bar{x}}\right)\mathclose{}
+> && \text{(definition of ${\bar{x}}$)}\\
+> &= \frac{1}{s} \mathopen{}\left({\bar{x}}- {\bar{x}}\right)\mathclose{}
+> && \text{(average a constant)}\\
+> &= 0
+> && \text{(${\bar{x}}- {\bar{x}}= 0$)}
+> \end{aligned}
+> \tag{3}$$
+
+> **NOTE:**
+>
+> **Theorem 3 (Standardized values have sample standard deviation 1)** For $n\ge 2$ [observations](#def-observation) $x_1, \ldots, x_n$ with [sample standard deviation](#def-sample-sd) $s > 0$, the sample standard deviation of the [standardized values](#def-standardization) $z_1, \ldots, z_n$ is $1$:
+>
+> $$\sqrt{\frac{1}{n- 1} \sum_{i=1}^n{\mathopen{}\left(z_i- {\bar{z}}\right)\mathclose{}}^{2}} = 1
+> \tag{4}$$
+>
+> Here ${\bar{z}}$ is the [sample mean](#def-sample-mean) of the standardized values.
+
+> **NOTE:**
+>
+> *Proof*. [The standardized values have sample mean](#thm-standardized-mean) ${\bar{z}} = 0$. Their [sample variance](#def-sample-variance) is
+>
+> $$\begin{aligned}
+> \frac{1}{n- 1} \sum_{i=1}^n{\mathopen{}\left(z_i- {\bar{z}}\right)\mathclose{}}^{2}
+> &= \frac{1}{n- 1} \sum_{i=1}^nz_i^2
+> && \text{(${\bar{z}} = 0$)}\\
+> &= \frac{1}{n- 1} \sum_{i=1}^n\frac{{\mathopen{}\left(x_i- {\bar{x}}\right)\mathclose{}}^{2}}{s^2}
+> && \text{(definition of $z_i$)}\\
+> &= \frac{1}{s^2} \cdot \frac{1}{n- 1} \sum_{i=1}^n{\mathopen{}\left(x_i- {\bar{x}}\right)\mathclose{}}^{2}
+> && \text{($s$ does not depend on $i$)}\\
+> &= \frac{1}{s^2} \cdot s^2
+> && \text{(definition of $s^2$)}\\
+> &= 1
+> && \text{($s^2 > 0$)}
+> \end{aligned}
+> \tag{5}$$
+>
+> The [square root](https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root) of $1$ is $1$, so their [sample standard deviation](#def-sample-sd) is also $1$.
 
 > **NOTE:**
 >
@@ -961,17 +999,60 @@ The log-transformed SBP is less skewed than the raw SBP (sample skewness 0.74 ve
 
 > **NOTE:**
 >
-> **Example 14 (Standardizing cholesterol in R)** In R, [`scale()`](https://rdrr.io/r/base/scale.html) returns the standardized values of a column, as a one-column matrix. For the WCGS cholesterol values:
+> **Example 14 (Standardizing cholesterol in R)** In R, [`scale()`](https://rdrr.io/r/base/scale.html) returns the [standardized values](#def-standardization) of a column, as a one-column [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix). [`drop()`](https://rdrr.io/r/base/drop.html) turns that into a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector). For the WCGS cholesterol values:
+>
+> Show code
 >
 > ``` downlit
-> z <- scale(wcgs$chol)[, 1]
+> scaled_chol <- scale(wcgs$chol)
+> z <- drop(scaled_chol)
 > mean(z, na.rm = TRUE)
 > #> [1] 2.79926e-16
 > sd(z, na.rm = TRUE)
 > #> [1] 1
 > ```
 >
-> The sample mean is $0$ up to rounding error, and the sample standard deviation is $1$, as [Theorem 2](#thm-standardized-mean-sd) says. The `na.rm = TRUE` is needed because 12 of the cholesterol values are missing.
+> The [sample mean](#def-sample-mean) is $0$ up to rounding error, by [Theorem 2](#thm-standardized-mean). The [sample standard deviation](#def-sample-sd) is $1$, by [Theorem 3](#thm-standardized-mean-sd). The `na.rm = TRUE` is needed, because 12 of the cholesterol values are missing.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > chol_mean <- mean(wcgs$chol, na.rm = TRUE)
+> > chol_sd <- sd(wcgs$chol, na.rm = TRUE)
+> > chol_label <- "Cholesterol (mg/dL)"
+> > standardized_label <- "Standardized cholesterol (no units)"
+> > count_label <- "Number of men"
+> > standardized_axis <- ggplot2::sec_axis(
+> >   transform = ~ (. - chol_mean) / chol_sd,
+> >   name = standardized_label
+> > )
+> > wcgs |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = chol) +
+> >   ggplot2::geom_histogram(
+> >     bins = 30,
+> >     fill = "steelblue",
+> >     color = "white",
+> >     na.rm = TRUE
+> >   ) +
+> >   ggplot2::geom_vline(
+> >     xintercept = chol_mean,
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::scale_x_continuous(sec.axis = standardized_axis) +
+> >   ggplot2::labs(
+> >     x = chol_label,
+> >     y = count_label
+> >   )
+> > ```
+> >
+> > [![Histogram of cholesterol in the WCGS with two horizontal axes. The bottom axis is in milligrams per deciliter. The top axis is the standardized cholesterol. A dashed line marks the sample mean, at 0 on the top axis.](exploratory-descriptive_files/figure-html/unnamed-chunk-24-1.png)](exploratory-descriptive_files/figure-html/unnamed-chunk-24-1.png "Figure 12: Cholesterol of the men in the WCGS, in mg/dL (bottom axis) and standardized (top axis). The dashed line is the sample mean. There are 30 bins, so that the bars match those of Figure 2.")
+> >
+> > Figure 12: Cholesterol of the men in the WCGS, in mg/dL (bottom axis) and standardized (top axis). The dashed line is the [sample mean](#def-sample-mean). There are 30 [bins](#def-histogram), so that the bars match those of [Figure 2](#fig-hist-chol).
+>
+> [Figure 12](#fig-scale-chol) is the [histogram](#def-histogram) of [Figure 2](#fig-hist-chol), with a second axis. Standardizing changes the axis and not the bars.
 
 > **NOTE:**
 >

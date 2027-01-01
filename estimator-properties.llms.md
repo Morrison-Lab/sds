@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 08:56:50 (PST)
+Last modified: 2027-01-01 09:29:59 (PST)
 
 [Estimation](estimation.llms.md) defines the accuracy of an estimator at one sample size, through its bias, variance and population mean squared error. This page asks two further questions: what happens to an estimator as the sample size grows, and how small can the variance of an unbiased estimator be?
 
@@ -260,7 +260,7 @@ Last modified: 2027-01-01 08:56:50 (PST)
 
 > **NOTE:**
 >
-> *Proof*. The score has variance $\mathcal{I}(\theta) > 0$ by [the theorem on the mean and variance of the score](intro-MLEs.llms.md#thm-information-equality), and ${\operatorname{Cov}\mathopen{}\left(\hat{\theta}, \ell'\right)\mathclose{}} = 1$ by [Lemma 2](#lem-cov-estimator-score). A constant has covariance zero with every random variable, so ${\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} > 0$. The [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) of $\hat{\theta}$ and the score is therefore defined, and by [its bounds](https://morrison-lab.github.io/pds/variance-covariance.html#thm-cor-bounds) its square is at most 1:
+> *Proof*. [The score has variance](intro-MLEs.llms.md#thm-information-equality) $\mathcal{I}(\theta) > 0$, and ${\operatorname{Cov}\mathopen{}\left(\hat{\theta}, \ell'\right)\mathclose{}} = 1$ by [Lemma 2](#lem-cov-estimator-score). A constant has covariance zero with every random variable, so ${\operatorname{Var}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} > 0$. The [correlation](https://morrison-lab.github.io/pds/variance-covariance.html#def-correlation) of $\hat{\theta}$ and the score is therefore defined, and by [its bounds](https://morrison-lab.github.io/pds/variance-covariance.html#thm-cor-bounds) its square is at most 1:
 >
 > $$\begin{aligned}
 > 1
