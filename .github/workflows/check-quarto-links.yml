@@ -25,3 +25,5 @@ jobs:
       # `latex-macros/` is the shared macros submodule.
       paths-ignore: '_extensions/**,latex-macros/**'
       check-fragments: true
+      # The build writes these download files, so a checkout does not hold them (sds#761).
+      external-targets: 'lab-stubs/*'
