@@ -36,7 +36,7 @@ This page holds the code lab for the [multiple testing](multiple-testing.qmd) no
 
 ::: {.content-visible when-format="html" unless-format="revealjs"}
 
-To work the lab without the solutions, download a file with only the exercises:
+To work the lab without the solutions, download a file with only the exercises: <!-- check-term-links: allow: a solution here answers an exercise, and is not the solution of an equation -->
 
 - [Quarto](lab-stubs/multiple-testing-lab-stub.qmd)
 - [Jupyter notebook](lab-stubs/multiple-testing-lab-stub.ipynb)
