@@ -1,0 +1,19 @@
+::::: {.notation style="font-size: 0.85em;"}
+
+::: {#tbl-notation-testing}
+
+| Symbol         | Meaning                                                                                     |
+|:---------------|:--------------------------------------------------------------------------------------------|
+| $H_0$          | [null hypothesis](#def-null-hypothesis)                                                     |
+| $H_1$ or $H_A$ | [alternative hypothesis](#def-alternative-hypothesis)                                       |
+| $T$, $t$       | [test statistic](#def-test-statistic), and its [observed value](@pds:def-realization)       |
+| $p$            | [p-value](#def-p-value)                                                                     |
+| $\siglevel$    | [significance level](#def-significance-level)                                               |
+| $\cintf{X}$    | [confidence interval](#def-confidence-interval) computed from the [data](#def-data-set) $X$ |
+| $\lrstat$      | [likelihood ratio statistic](#def-lrt-stat)                                                 |
+
+Symbols for [statistical inference](#def-inference)
+
+:::
+
+:::::

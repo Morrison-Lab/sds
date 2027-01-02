@@ -1,0 +1,20 @@
+::::: {.notation style="font-size: 0.85em;"}
+
+::: {#tbl-notation-likelihood}
+
+| Symbol           | Meaning                                                                                         |
+|:-----------------|:------------------------------------------------------------------------------------------------|
+| $\Lik(\param)$   | [likelihood](#def-lik)                                                                          |
+| $\llik(\param)$  | [log-likelihood](#def-loglik)                                                                   |
+| $\score(\param)$ | [score function](#def-score)                                                                    |
+| $\hess(\param)$  | [Hessian](#def-hessian) of the log-likelihood                                                   |
+| $\oinf$          | [observed information](#def-oinf)                                                               |
+| $\einf$          | [expected information](#def-einf)                                                               |
+| $\ethml$         | [maximum likelihood estimate](#def-mle)                                                         |
+| $\natparam$      | [natural parameter](#def-natural-parameter) of an [exponential family](#def-exponential-family) |
+
+Symbols for likelihoods
+
+:::
+
+:::::

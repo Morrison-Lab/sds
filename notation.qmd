@@ -1,0 +1,65 @@
+---
+title: "Notation"
+format:
+  html: default
+  revealjs:
+    output-file: notation-slides.html
+    shift-heading-level-by: 1
+  pdf:
+    output-file: notation-handout.pdf
+  docx:
+    output-file: notation-handout.docx
+---
+
+{{< include sds/_subfiles/shared-config.qmd >}}
+
+This page gives the symbols that these notes use most.
+Each entry links to the place that defines what the symbol stands for.
+The [notation page of *Probability for Data Science*](https://morrison-lab.github.io/pds/notation.html) gives the symbols for [probabilities](@pds:def-probability) and [expectations](@pds:def-expectation).
+
+# Conventions {#sec-notation-conventions}
+
+{{< include sds/_subfiles/notation/_prose-notation-letters.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/notation/_prose-notation-marks.qmd >}}
+
+# Data and estimation {#sec-notation-data}
+
+{{< include sds/_subfiles/notation/_tbl-notation-data.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/notation/_tbl-notation-estimation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/notation/_tbl-notation-error.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/notation/_tbl-notation-likelihood.qmd >}}
+
+# Models {#sec-notation-models}
+
+{{< include sds/_subfiles/notation/_tbl-notation-regression.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/notation/_tbl-notation-matrix.qmd >}}
+
+# Inference {#sec-notation-inference}
+
+{{< include sds/_subfiles/notation/_tbl-notation-testing.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include sds/_subfiles/notation/_tbl-notation-bayes.qmd >}}
+
+# Other sources use other symbols {#sec-notation-other-sources}
+
+{{< include sds/_subfiles/intro-MLEs/_prose-info-mat-symbols.qmd >}}
+[Its other sections](https://morrison-lab.github.io/macros/notation-across-sources.html) cover more symbols.
+Before you read a new textbook,
+check its own notation section.

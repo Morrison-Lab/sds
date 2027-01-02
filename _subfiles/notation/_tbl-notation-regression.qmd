@@ -1,0 +1,19 @@
+::::: {.notation style="font-size: 0.85em;"}
+
+::: {#tbl-notation-regression}
+
+| Symbol                 | Meaning                                              |
+|:-----------------------|:-----------------------------------------------------|
+| $\Predvar$, $\predvar$ | [covariate](#def-covariate), and a value of it       |
+| $\Outvar$, $\outvar$   | [outcome](@pds:def-outcome), and a value of it       |
+| $\truemeanf{\predvar}$ | [mean function](#def-mean-function)                  |
+| $\noise$               | [noise](#def-noise)                                  |
+| $\intcoef$             | [intercept term](#def-slr-intercept)                 |
+| $\coef{\predvar}$      | [slope](#def-slr-slope) for the covariate $\predvar$ |
+| $R^2$                  | [R-squared](#def-r-squared)                          |
+
+Symbols for regression models
+
+:::
+
+:::::

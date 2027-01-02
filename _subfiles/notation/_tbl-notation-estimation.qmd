@@ -1,0 +1,17 @@
+::::: {.notation style="font-size: 0.85em;"}
+
+::: {#tbl-notation-estimation}
+
+| Symbol             | Meaning                                                                                |
+|:-------------------|:---------------------------------------------------------------------------------------|
+| $\param$           | unknown [parameter](#def-population-parameter), often the [estimand](#def-estimand)    |
+| $\vparam$          | [vector](@lads:def-column-vector) of several parameters                                |
+| $\Paramspace$      | [parameter space](#def-parameter-space)                                                |
+| $\eparam(\dsn{X})$ | [estimator](#def-estimator) of $\param$, a [random variable](@pds:def-random-variable) |
+| $\eparam(\dsn{x})$ | [estimate](#def-estimate) of $\param$, a number                                        |
+
+Symbols for parameters and estimators
+
+:::
+
+:::::

@@ -1,0 +1,11 @@
+::: {.notation}
+
+A mark on a letter says more:
+
+- A hat marks an [estimator](#def-estimator) or an [estimate](#def-estimate):
+  $\eparam$ estimates $\param$.
+- A bar marks a [sample mean](#def-sample-mean):
+  $\rvarbar$ is the sample mean of $\dsn{\rvar}$.
+- A tilde below a letter, as in $\vparam$, marks a [vector](@lads:def-column-vector).
+
+:::
