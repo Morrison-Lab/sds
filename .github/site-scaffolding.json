@@ -57,9 +57,9 @@
     {
       "path": "dependency-graph.js",
       "source_path": "build-dependency-graph/dependency-graph.js",
-      "commit": "24e321d827d74b7d6b4d166564108172e35d92f7",
-      "sha256": "cbdf8ddc9532b24ecdc1202af5a1805153c2975daa89855ac47746e7da6ffdd1",
-      "source_url": "https://github.com/Morrison-Lab/gha/blob/24e321d827d74b7d6b4d166564108172e35d92f7/build-dependency-graph/dependency-graph.js",
+      "commit": "d51ababb9d00b0b50997ed59d5c9da3f4d47570c",
+      "sha256": "75db2a0a3a4675778d6d47064a0068bf3d67bae5ab7d7824459291960106de4c",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/d51ababb9d00b0b50997ed59d5c9da3f4d47570c/build-dependency-graph/dependency-graph.js",
       "source_repo": "Morrison-Lab/gha",
       "source_ref": "main"
     },
@@ -82,11 +82,47 @@
       "source_ref": "main"
     },
     {
+      "path": "tools/make_lab_stubs.py",
+      "source_path": "make-lab-stubs/make_lab_stubs.py",
+      "commit": "c46cfe040a8f2e149d4571a9df5550f17ea4ee1d",
+      "sha256": "0b20e5abd5ad4a9aeedf017b6c4e2fe361ac8f4c3eea71075ba1516334ac372d",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/c46cfe040a8f2e149d4571a9df5550f17ea4ee1d/make-lab-stubs/make_lab_stubs.py",
+      "source_repo": "Morrison-Lab/gha",
+      "source_ref": "main"
+    },
+    {
+      "path": "tools/math_macros.py",
+      "source_path": "make-lab-stubs/math_macros.py",
+      "commit": "c46cfe040a8f2e149d4571a9df5550f17ea4ee1d",
+      "sha256": "814753a23e22adb4fc36b6c9e9096f0d64473dac57d39fcd9cbea9eac57fa702",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/c46cfe040a8f2e149d4571a9df5550f17ea4ee1d/make-lab-stubs/math_macros.py",
+      "source_repo": "Morrison-Lab/gha",
+      "source_ref": "main"
+    },
+    {
+      "path": "tools/tests/test_math_macros.py",
+      "source_path": "make-lab-stubs/tests/test_math_macros.py",
+      "commit": "c46cfe040a8f2e149d4571a9df5550f17ea4ee1d",
+      "sha256": "47af5a604bab44bac38c4919dde4401be9866fa240c9b1a87e403cae8b852dcb",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/c46cfe040a8f2e149d4571a9df5550f17ea4ee1d/make-lab-stubs/tests/test_math_macros.py",
+      "source_repo": "Morrison-Lab/gha",
+      "source_ref": "main"
+    },
+    {
+      "path": "tools/tests/test_make_lab_stubs.py",
+      "source_path": "make-lab-stubs/tests/test_make_lab_stubs.py",
+      "commit": "c46cfe040a8f2e149d4571a9df5550f17ea4ee1d",
+      "sha256": "b925108665b4db056ec24bdda19fe11360b653f8b49a886b1c7f56d8b51f60a9",
+      "source_url": "https://github.com/Morrison-Lab/gha/blob/c46cfe040a8f2e149d4571a9df5550f17ea4ee1d/make-lab-stubs/tests/test_make_lab_stubs.py",
+      "source_repo": "Morrison-Lab/gha",
+      "source_ref": "main"
+    },
+    {
       "path": "tabset-code-in-tabs.html",
       "source_path": "tabset-code-in-tabs.html",
-      "commit": "784824fe983841d93a02745e8c6252d594790f00",
-      "sha256": "705c8786e7022cc9a771a36066448a1edb45a08c3af0167ad5a13150081e2d6a",
-      "source_url": "https://github.com/Morrison-Lab/qwt/blob/784824fe983841d93a02745e8c6252d594790f00/tabset-code-in-tabs.html",
+      "commit": "efd45c88483c14ffa2889bc65a2e36ea3654d3ad",
+      "sha256": "0c27c0b31ee0fea4a8d5efd0b15f2ca8a612b3790b55a2b5399c160b6f58a272",
+      "source_url": "https://github.com/Morrison-Lab/qwt/blob/efd45c88483c14ffa2889bc65a2e36ea3654d3ad/tabset-code-in-tabs.html",
       "source_repo": "Morrison-Lab/qwt",
       "source_ref": "main"
     },
