@@ -48,7 +48,7 @@ and many cars lie outside it.
 #|   120 horsepower, with a falling fitted line. A short vertical bar on the
 #|   line at 98 horsepower is the confidence interval. It is much shorter
 #|   than the spread of the cars.
-interval_98 <- tibble::tibble(
+mean_interval <- tibble::tibble(
   horsepower = 98,
   fit = py$y_hat_0,
   lower = py$mean_ci[1],
@@ -77,7 +77,7 @@ auto |>
       ymin = lower,
       ymax = upper
     ),
-    data = interval_98,
+    data = mean_interval,
     width = 1.5,
     linewidth = 1
   )
