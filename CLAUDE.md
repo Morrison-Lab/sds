@@ -73,6 +73,11 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
   Its `nested_calls = TRUE` setting enforces the lab's [no-nested-calls rule](https://github.com/Morrison-Lab/ai-config/blob/main/shared/coding/avoid-nesting.md).
   The linters also flag base R functions that have tidyverse replacements.
   Run the same linters on a file before pushing with `lintr::lint("file.qmd", linters = lms::default_linters(nested_calls = TRUE))`.
+- **Object names**: [name a code object after the term the prose uses](https://morrison-lab.github.io/psc/chapters/coding-style.html#sec-object-naming),
+  such as `design_vector`, not after its symbol.
+  gha's `check-language-suffix-names` fails a PR that adds a name built from `phi`,
+  since the feature map has printed as D since October 2026.
+  Where phi is still the symbol, put `# check-language-suffix-names: allow: <reason>` on the line before.
 - **Math notation**: use semantic macros (`\coef{x}`, `\intcoef`, ...), index coefficients by their variable ($\beta_x$, not $\beta_1$), write inner products as dot products (`\dprod`) rather than transpose products, and derive a chain rule's inner derivative in its own aligned block. See "Math Notation" in `.github/copilot-instructions.md`.
 - **Definitions and results**: a prose statement plus a display equation inside the same div, built from terms already defined, compact and general; regression models by their conditional distribution given the covariates, followed by examples from most general to most specific and a remark for any commentary. One term per `#def-` div, aliases in the same div, and a second new term in its own div ([Writing for teaching](https://morrison-lab.github.io/psw/chapters/teaching.html)). See "Definitions and results" in `.github/copilot-instructions.md`.
 - **Derivations**: present them as exercise -> solution -> theorem -> proof, one exercise per step,

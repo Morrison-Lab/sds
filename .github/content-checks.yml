@@ -37,6 +37,9 @@ checks:
     macros-file: latex-macros/macros.qmd
   check-function-graphs:
     fail: false
+  # The feature map prints as D since macros#269, so a new object named phi is stale.
+  check-language-suffix-names:
+    retired-names: phi
   check-local-macros:
     fail: true
     library: latex-macros/macros.qmd
