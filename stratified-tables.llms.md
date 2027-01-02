@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 12:41:44 (PST)
+Last modified: 2027-01-01 16:14:22 (PST)
 
 An association between two [binary variables](data.llms.md#def-binary-var) can change, or change direction, when the [sample](exploratory-descriptive.llms.md#def-sample) is divided by a third variable. The [odds ratio](categorical-tests.llms.md#def-odds-ratio) describes the association in one table. The sections that follow combine the odds ratios of several tables.
 

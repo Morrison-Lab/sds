@@ -1747,6 +1747,16 @@
    "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation-pop-mean"
   },
   {
+   "id": "pds/variance-covariance#def-discrepancy",
+   "site": "pds",
+   "page": "variance-covariance",
+   "div": "def-discrepancy",
+   "kind": "def",
+   "title": "Discrepancy",
+   "external": true,
+   "url": "https://morrison-lab.github.io/pds/variance-covariance.html#def-discrepancy"
+  },
+  {
    "id": "pds/variance-covariance#def-homosked",
    "site": "pds",
    "page": "variance-covariance",
@@ -9778,7 +9788,7 @@
   ],
   [
    "sds/estimation#def-estimation-error",
-   "pds/variance-covariance#def-deviation"
+   "pds/variance-covariance#def-discrepancy"
   ],
   [
    "sds/estimation#def-estimation-error",

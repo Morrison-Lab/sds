@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 12:41:44 (PST)
+Last modified: 2027-01-01 16:14:22 (PST)
 
 # 1 Scientific models
 
@@ -144,7 +144,7 @@ To determine which estimator is best, we need to define *best*. Accuracy is usua
 
 > **NOTE:**
 >
-> **Definition 6 (Estimation error)** The **estimation error** of an [estimate](#def-estimate) $\hat{\theta}$ of a true value $\theta$ is the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) of the estimate from its [estimand](#def-estimand) $\theta$:
+> **Definition 6 (Estimation error)** The **estimation error** of an [estimate](#def-estimate) $\hat{\theta}$ of a true value $\theta$ is the [discrepancy](https://morrison-lab.github.io/pds/variance-covariance.html#def-discrepancy) of the estimate from its [estimand](#def-estimand) $\theta$:
 >
 > $${\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}\hat{\theta}- \theta$$
 
@@ -170,7 +170,7 @@ The accuracy of an estimator has no single, agreed formal definition. The usual 
 
 Predictions, fitted values, residuals, prediction errors and the sample mean squared error of predictions have their own page in the lds course notes, [Course overview](https://morrison-lab.github.io/lds/chapters/course-overview.html#sec-predictions). That page also contrasts them with the estimation quantities defined here: [estimation error](#def-estimation-error) and the [population mean squared error of an estimator](#mean-squared-error). Its [remark on estimation and prediction](https://morrison-lab.github.io/lds/chapters/course-overview.html#rem-estimation-vs-prediction) states the contrast.
 
-[Noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise), an [estimation error](#def-estimation-error), a [residual](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual), and a [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) are each a [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation): the difference between a value and a reference value. [Table 1](#tbl-error-terms) compares them for one [observation](exploratory-descriptive.llms.md#def-observation) $i$, with [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y_i$, [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_i$, and [fitted value](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-fitted-value) $\hat{y}_i$. The fitted value is the [estimate](#def-estimate) of the expected value: $\hat{y}_i= \hat{\mu}_i$. When the outcome has [covariates](model-validation.llms.md#def-covariate), $\mu_i$ is its [expected value given those covariates](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation). The prediction error of a fitted value is [the negative of its residual](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#thm-prediction-error-residual).
+[Noise](https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise), an [estimation error](#def-estimation-error), a [residual](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual), and a [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) are each a [discrepancy](https://morrison-lab.github.io/pds/variance-covariance.html#def-discrepancy): the difference between a value and a reference value. [Table 1](#tbl-error-terms) compares them for one [observation](exploratory-descriptive.llms.md#def-observation) $i$, with [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y_i$, [expected value](https://morrison-lab.github.io/pds/expectation.html#def-expectation) $\mu_i$, and [fitted value](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-fitted-value) $\hat{y}_i$. The fitted value is the [estimate](#def-estimate) of the expected value: $\hat{y}_i= \hat{\mu}_i$. When the outcome has [covariates](model-validation.llms.md#def-covariate), $\mu_i$ is its [expected value given those covariates](https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation). The prediction error of a fitted value is [the negative of its residual](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#thm-prediction-error-residual).
 
 > **NOTE:**
 >
@@ -181,7 +181,7 @@ Predictions, fitted values, residuals, prediction errors and the sample mean squ
 > | [Residual](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual) | outcome $y_i$ | [fitted value](https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-fitted-value) $\hat{y}_i$ | $\hat{\varepsilon}_i= y_i- \hat{y}_i$ | Yes |
 > | [Prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) | [prediction](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) $\hat{y}_i$ | outcome $y_i$ | ${{\mathbb{e}_{i}\mathopen{}\left(\hat{y}\right)\mathclose{}}} = \hat{y}_i- y_i$ | Yes, once the outcome is observed |
 >
-> Table 1: Four [deviations](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation) that involve an outcome, its expected value, or its fitted value
+> Table 1: Four [discrepancies](https://morrison-lab.github.io/pds/variance-covariance.html#def-discrepancy) that involve an outcome, its expected value, or its fitted value
 
 > **NOTE:**
 >

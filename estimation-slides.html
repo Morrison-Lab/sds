@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 12:41:44 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 16:14:22 (PST)</p>
 </section><section id="scientific-models" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Scientific models</h2>
 <style>
@@ -526,7 +526,7 @@ text-align: center;
 <span class="header-section-number">3.2</span> Estimation error</h3>
 <!-- No slidebreak here: the heading shares its slide with the def-estimation-error div. -->
 <div id="def-estimation-error" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Estimation error)</strong></span> The <strong>estimation error</strong> of an <a href="#/def-estimate">estimate</a> <span class="math inline">\(\hat{\theta}\)</span> of a true value <span class="math inline">\(\theta\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation">deviation</a> of the estimate from its <a href="#/def-estimand">estimand</a> <span class="math inline">\(\theta\)</span>:</p>
+<p><span class="theorem-title"><strong>Definition 6 (Estimation error)</strong></span> The <strong>estimation error</strong> of an <a href="#/def-estimate">estimate</a> <span class="math inline">\(\hat{\theta}\)</span> of a true value <span class="math inline">\(\theta\)</span> is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-discrepancy" class="cross-site-xref">discrepancy</a> of the estimate from its <a href="#/def-estimand">estimand</a> <span class="math inline">\(\theta\)</span>:</p>
 <p><span id="eqn-e7089790" class="equation-anchor-auto"><span class="math display">\[{\mathbb{e}\mathopen{}\left(\hat{\theta}\right)\mathclose{}} \stackrel{\text{def}}{=}\hat{\theta}- \theta\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-estimation-error" class="theorem example">
@@ -550,10 +550,10 @@ text-align: center;
 <!-- The explicit {#residuals} keeps the anchor this section had when its heading was "Residuals". -->
 <!-- No slidebreak here: the heading shares its slide with the prose. -->
 <p>Predictions, fitted values, residuals, prediction errors and the sample mean squared error of predictions have their own page in the lds course notes, <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#sec-predictions">Course overview</a>. That page also contrasts them with the estimation quantities defined here: <a href="#/def-estimation-error">estimation error</a> and the <a href="#/mean-squared-error">population mean squared error of an estimator</a>. Its <a href="https://morrison-lab.github.io/lds/chapters/course-overview.html#rem-estimation-vs-prediction">remark on estimation and prediction</a> states the contrast.</p>
-</section><section class="slide level2"><p><a href="https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise" class="cross-site-xref">Noise</a>, an <a href="#/def-estimation-error">estimation error</a>, a <a href="https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual" class="cross-site-xref">residual</a>, and a <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">prediction error</a> are each a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation" class="cross-site-xref">deviation</a>: <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> the difference between a value and a reference value. <a href="#/tbl-error-terms" class="quarto-xref">Table&nbsp;1</a> compares them for one <a href="exploratory-descriptive.html#def-observation">observation</a> <span class="math inline">\(i\)</span>, with <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> <span class="math inline">\(y_i\)</span>, <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected value</a> <span class="math inline">\(\mu_i\)</span>, and <a href="https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-fitted-value" class="cross-site-xref">fitted value</a> <span class="math inline">\(\hat{y}_i\)</span>. <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> The fitted value is the <a href="#/def-estimate">estimate</a> of the expected value: <span class="math inline">\(\hat{y}_i= \hat{\mu}_i\)</span>. When the outcome has <a href="model-validation.html#def-covariate">covariates</a>, <!-- check-forward-crossrefs: allow: the link says where covariates are defined; the comparison holds without them --> <span class="math inline">\(\mu_i\)</span> is its <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">expected value given those covariates</a>. The prediction error of a fitted value is <a href="https://morrison-lab.github.io/lds/chapters/first-regression-model.html#thm-prediction-error-residual" class="cross-site-xref">the negative of its residual</a>. <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --></p>
+</section><section class="slide level2"><p><a href="https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise" class="cross-site-xref">Noise</a>, an <a href="#/def-estimation-error">estimation error</a>, a <a href="https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual" class="cross-site-xref">residual</a>, and a <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error" class="cross-site-xref">prediction error</a> are each a <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-discrepancy" class="cross-site-xref">discrepancy</a>: <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> the difference between a value and a reference value. <a href="#/tbl-error-terms" class="quarto-xref">Table&nbsp;1</a> compares them for one <a href="exploratory-descriptive.html#def-observation">observation</a> <span class="math inline">\(i\)</span>, with <a href="https://morrison-lab.github.io/pds/loss-risk.html#def-outcome" class="cross-site-xref">outcome</a> <span class="math inline">\(y_i\)</span>, <a href="https://morrison-lab.github.io/pds/expectation.html#def-expectation" class="cross-site-xref">expected value</a> <span class="math inline">\(\mu_i\)</span>, and <a href="https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-fitted-value" class="cross-site-xref">fitted value</a> <span class="math inline">\(\hat{y}_i\)</span>. <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> The fitted value is the <a href="#/def-estimate">estimate</a> of the expected value: <span class="math inline">\(\hat{y}_i= \hat{\mu}_i\)</span>. When the outcome has <a href="model-validation.html#def-covariate">covariates</a>, <!-- check-forward-crossrefs: allow: the link says where covariates are defined; the comparison holds without them --> <span class="math inline">\(\mu_i\)</span> is its <a href="https://morrison-lab.github.io/pds/conditional-expectation.html#def-cond-expectation" class="cross-site-xref">expected value given those covariates</a>. The prediction error of a fitted value is <a href="https://morrison-lab.github.io/lds/chapters/first-regression-model.html#thm-prediction-error-residual" class="cross-site-xref">the negative of its residual</a>. <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --></p>
 </section><section class="slide level2"><div id="tbl-error-terms" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-error-terms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Four <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation" class="cross-site-xref">deviations</a> that involve an outcome, its expected value, or its fitted value
+Table&nbsp;1: Four <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-discrepancy" class="cross-site-xref">discrepancies</a> that involve an outcome, its expected value, or its fitted value
 </figcaption><div aria-describedby="tbl-error-terms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top">
 <thead><tr class="header">
@@ -690,7 +690,7 @@ Table&nbsp;2: The <a href="https://morrison-lab.github.io/pds/variance-covarianc
 </div>
 </figure>
 </div>
-<p>For each height in <a href="#/tbl-residual-noise" class="quarto-xref">Table&nbsp;2</a>, the <a href="https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual" class="cross-site-xref">residual</a> equals the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise" class="cross-site-xref">noise</a> minus the estimation error, <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> as <a href="#/thm-residual-noise" class="quarto-xref">Theorem&nbsp;1</a> says. The residuals add up to <span class="math inline">\(0\)</span>, but the noise terms add up to <span class="math inline">\(9\)</span>. <a href="#/fig-residual-noise" class="quarto-xref">Figure&nbsp;1</a> draws both sets of <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation" class="cross-site-xref">deviations</a>.</p>
+<p>For each height in <a href="#/tbl-residual-noise" class="quarto-xref">Table&nbsp;2</a>, the <a href="https://morrison-lab.github.io/lds/chapters/first-regression-model.html#def-residual" class="cross-site-xref">residual</a> equals the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#rem-conditional-marginal-noise" class="cross-site-xref">noise</a> minus the estimation error, <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> as <a href="#/thm-residual-noise" class="quarto-xref">Theorem&nbsp;1</a> says. The residuals add up to <span class="math inline">\(0\)</span>, but the noise terms add up to <span class="math inline">\(9\)</span>. <!-- "Deviations", not "discrepancies": each residual is a height minus the sample mean, each noise term a height minus the population mean, and pds calls a difference from a center such as a mean a deviation. --> <a href="#/fig-residual-noise" class="quarto-xref">Figure&nbsp;1</a> draws both sets of <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation" class="cross-site-xref">deviations</a>.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>heights <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
 <span id="cb1-2"><a aria-label="2"></a>  <span class="sc">~</span>student, <span class="sc">~</span>height,</span>
 <span id="cb1-3"><a aria-label="3"></a>  <span class="st">"A"</span>, <span class="dv">170</span>,</span>
@@ -727,7 +727,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/pds/variance-covarian
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="estimation_files/figure-html/residual-noise-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The noise (left) and residuals (right) of three heights are the dashed segments.  Each segment starts at the reference value, the solid vertical line."><img data-src="estimation_files/figure-html/residual-noise-1.png" alt="Two panels show the heights of three students, 170, 176 and 179 cm, as points. In the left panel, segments run from a vertical line at the population mean, 172, to the points. In the right panel, segments run from a vertical line at the sample mean, 175, to the same points." width="672"></a></p>
+<figure><p><a href="estimation_files/figure-revealjs/residual-noise-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The noise (left) and residuals (right) of three heights are the dashed segments.  Each segment starts at the reference value, the solid vertical line."><img data-src="estimation_files/figure-revealjs/residual-noise-1.png" alt="Two panels show the heights of three students, 170, 176 and 179 cm, as points. In the left panel, segments run from a vertical line at the population mean, 172, to the points. In the right panel, segments run from a vertical line at the sample mean, 175, to the same points." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1139,7 +1139,7 @@ Figure&nbsp;2: The <a href="https://morrison-lab.github.io/pds/expectation.html#
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="estimation_files/figure-html/biased-variance-mle-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The expected value of each estimator, divided by the true variance \sigma^2, at sample sizes from 2 to 20. The dots of the sample variance stay at 1. The dots of the divide-by-n estimator have height \frac{n-1}{n}, which is below 1 at every sample size."><img data-src="estimation_files/figure-html/biased-variance-mle-1.png" alt="Two series of points against the sample size, from 2 to 20. The sample variance's points all lie at 1. The divide-by-n estimator's points start at one half and rise toward 1 without reaching it." width="672"></a></p>
+<figure><p><a href="estimation_files/figure-revealjs/biased-variance-mle-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The expected value of each estimator, divided by the true variance \sigma^2, at sample sizes from 2 to 20. The dots of the sample variance stay at 1. The dots of the divide-by-n estimator have height \frac{n-1}{n}, which is below 1 at every sample size."><img data-src="estimation_files/figure-revealjs/biased-variance-mle-1.png" alt="Two series of points against the sample size, from 2 to 20. The sample variance's points all lie at 1. The divide-by-n estimator's points start at one half and rise toward 1 without reaching it." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1958,6 +1958,41 @@ Figure&nbsp;2: The <a href="https://morrison-lab.github.io/pds/expectation.html#
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
+    </script><script>
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+      // slide changes (different for each slide format).
+      (function () {
+        // dispatch for htmlwidgets
+        function fireSlideEnter() {
+          const event = window.document.createEvent("Event");
+          event.initEvent("slideenter", true, true);
+          window.document.dispatchEvent(event);
+        }
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+          fireSlideEnter();
+
+          // dispatch for shiny
+          if (window.jQuery) {
+            if (previousSlide) {
+              window.jQuery(previousSlide).trigger("hidden");
+            }
+            if (currentSlide) {
+              window.jQuery(currentSlide).trigger("shown");
+            }
+          }
+        }
+
+        // hookup for slidy
+        if (window.w3c_slidy) {
+          window.w3c_slidy.add_observer(function (slide_num) {
+            // slide_num starts at position 1
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+          });
+        }
+
+      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

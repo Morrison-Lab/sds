@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 12:41:44 (PST)
+Last modified: 2027-01-01 16:14:22 (PST)
 
 This page moved to [Fitted values, residuals, and prediction errors](https://morrison-lab.github.io/lds/chapters/course-overview.html#sec-predictions) in the Machine Learning notes. The [prediction error](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction-error) is defined in the Probability notes.
 
