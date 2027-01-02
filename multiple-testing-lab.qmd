@@ -9,6 +9,11 @@ format:
     output-file: multiple-testing-lab-handout.pdf
   docx:
     output-file: multiple-testing-lab-handout.docx
+resources:
+  - lab-stubs/multiple-testing-lab-stub.qmd
+  - lab-stubs/multiple-testing-lab-stub.ipynb
+  - lab-stubs/multiple-testing-lab-stub.py
+  - lab-stubs/multiple-testing-lab-stub.R
 ---
 
 {{< include sds/_subfiles/shared-config.qmd >}}
@@ -28,6 +33,17 @@ py_require(py_packages)
 # The Chapter 13 lab of *An Introduction to Statistical Learning* {#sec-multiple-testing-isl-lab}
 
 This page holds the code lab for the [multiple testing](multiple-testing.qmd) notes.
+
+::: {.content-visible when-format="html" unless-format="revealjs"}
+
+To work the lab without the solutions, download a file with only the exercises:
+
+- [Quarto](lab-stubs/multiple-testing-lab-stub.qmd)
+- [Jupyter notebook](lab-stubs/multiple-testing-lab-stub.ipynb)
+- [Python script](lab-stubs/multiple-testing-lab-stub.py)
+- [R script](lab-stubs/multiple-testing-lab-stub.R)
+
+:::
 
 Each solution shows the code in Python and in R.
 

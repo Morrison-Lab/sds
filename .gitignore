@@ -2,6 +2,8 @@
 /.quarto/
 /_site/
 /_freeze/
+# Written by tools/make_lab_stubs.py before each render.
+/lab-stubs/
 *.pdf
 *.docx
 *.epub

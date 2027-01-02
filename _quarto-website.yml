@@ -4,6 +4,8 @@ project:
   # Writes dependency-graph.json: the prerequisite graph of the definitions and results.
   pre-render:
     - python3 tools/build_dependency_graph.py --pages . --site sds --out dependency-graph.json
+    # Writes lab-stubs/, the exercise-only files that the lab page offers for download.
+    - python3 tools/make_lab_stubs.py --pages .
     # Runs last: on a pull request's build it removes the pdf format from the working copy
     # unless the PR carries the `preview:pdf` label.
     - python3 tools/skip-pdf-in-previews.py
@@ -27,6 +29,8 @@ project:
     # errors when the project also renders to PDF.
     - "!latex-macros/"
     - "!sds/"
+    # Downloads, not pages.
+    - "!lab-stubs/"
 
 website:
   google-analytics: "G-VLDZY2T3JF"
