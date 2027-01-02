@@ -32,10 +32,10 @@ miles per gallon per horsepower.
 Every value in the interval is negative,
 so the interval excludes a slope of zero.
 
-@fig-coef-ci-lines draws the [fitted](#def-fitted-model) [line](@lads:def-hyperplane),
+@fig-coef-ci-lines draws the [least squares](#def-ols) [line](@lads:def-hyperplane),
 and the lines whose [slopes](@mds:def-slope) are the two ends of the interval.
 All three go through the [point](@lads:def-real-coordinate-space) of the mean horsepower and the mean fuel economy,
-because the [least squares](#def-ols) line with any given slope does.
+because the least squares line with any given slope does.
 Every line in the shaded region falls from left to right.
 
 ```{r}

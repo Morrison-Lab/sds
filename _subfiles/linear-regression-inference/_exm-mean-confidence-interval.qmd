@@ -33,7 +33,7 @@ predict(fit_simple, tibble::tibble(horsepower = 98), interval = "confidence")
 The [interval](@mcs:def-interval) runs from `r round(py$mean_ci[1], 2)` to `r round(py$mean_ci[2], 2)` miles per gallon.
 It is narrow, because $392$ cars pin down the line well near $98$ horsepower.
 
-@fig-mean-interval-98 draws the interval on the [fitted](#def-fitted-model) [line](@lads:def-hyperplane), among the cars with 80 to 120 horsepower.
+@fig-mean-interval-98 draws the interval on the [least squares](#def-ols) [line](@lads:def-hyperplane), among the cars with 80 to 120 horsepower.
 It is an interval for the mean fuel economy at $98$ horsepower, not for one car,
 and many cars lie outside it.
 
