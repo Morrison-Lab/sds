@@ -13401,11 +13401,11 @@
   ],
   [
    "sds/model-validation#def-covariate",
-   "lds/course-overview#def-predicted-value"
+   "pds/loss-risk#def-outcome"
   ],
   [
    "sds/model-validation#def-covariate",
-   "pds/loss-risk#def-outcome"
+   "pds/loss-risk#def-prediction"
   ],
   [
    "sds/model-validation#def-cross-product-matrix",

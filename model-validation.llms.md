@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 17:32:10 (PST)
+Last modified: 2027-01-01 19:00:04 (PST)
 
 # 1 Data sets, input matrices and outcome vectors
 
@@ -77,7 +77,7 @@ Last modified: 2027-01-01 17:32:10 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Covariate)** A **[covariate](https://en.wiktionary.org/wiki/covariate)** $x$ is a variable whose value is used to [predict](https://morrison-lab.github.io/lds/chapters/course-overview.html#def-predicted-value) the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y$.
+> **Definition 4 (Covariate)** A **[covariate](https://en.wiktionary.org/wiki/covariate)** $x$ is a variable whose value is used to [predict](https://morrison-lab.github.io/pds/loss-risk.html#def-prediction) the [outcome](https://morrison-lab.github.io/pds/loss-risk.html#def-outcome) $y$.
 
 > **NOTE:**
 >
