@@ -2,8 +2,6 @@
 
 #### A confidence interval for the horsepower slope
 
-<!-- no-figure: the example computes one interval and compares it with R's -->
-
 Compute the $95\%$ [confidence interval](inference.qmd#def-confidence-interval) for the [slope](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-slope) of the [one-feature fit](#sec-auto-fits)
 from @def-coef-ci,
 and compare it with the 95% confidence interval columns of the table from R's parameters package:
@@ -33,5 +31,72 @@ The interval runs from `r round(py$ci_slope[1], 3)` to `r round(py$ci_slope[2], 
 miles per gallon per horsepower.
 Every value in the interval is negative,
 so the interval excludes a slope of zero.
+
+@fig-coef-ci-lines draws the fitted line,
+and the lines whose slopes are the two ends of the interval.
+All three go through the point of the mean horsepower and the mean fuel economy,
+because the [least squares](#def-ols) line with any given slope does.
+Every line in the shaded region falls from left to right.
+
+```{r}
+#| label: fig-coef-ci-lines
+#| code-summary: "Code: draw the lines at the two ends of the interval"
+#| fig-cap: >-
+#|   The cars, the fitted line (solid), and the lines with the slopes at the
+#|   two ends of the 95% confidence interval (dashed).
+#| fig-alt: >-
+#|   Scatter plot of miles per gallon against horsepower with a solid fitted
+#|   line that falls from left to right. Two dashed lines cross it at the
+#|   middle of the cars, one a little steeper and one a little flatter, and
+#|   the narrow region between them is shaded.
+slope_ends <- as.vector(py$ci_slope)
+center_horsepower <- mean(auto$horsepower)
+center_mpg <- mean(auto$mpg)
+fitted_slope <- coef(fit_simple)[["horsepower"]]
+slope_lines <- auto |>
+  dplyr::distinct(horsepower) |>
+  dplyr::mutate(
+    from_center = horsepower - center_horsepower,
+    fitted_line = center_mpg + fitted_slope * from_center,
+    steep_line = center_mpg + slope_ends[1] * from_center,
+    flat_line = center_mpg + slope_ends[2] * from_center
+  )
+auto |>
+  labelled::set_variable_labels(
+    horsepower = "Horsepower",
+    mpg = "Miles per gallon"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = horsepower) +
+  ggplot2::geom_point(
+    mapping = ggplot2::aes(y = mpg),
+    colour = "grey50",
+    alpha = 0.4
+  ) +
+  ggplot2::geom_ribbon(
+    mapping = ggplot2::aes(
+      ymin = pmin(steep_line, flat_line),
+      ymax = pmax(steep_line, flat_line)
+    ),
+    data = slope_lines,
+    fill = "firebrick",
+    alpha = 0.3
+  ) +
+  ggplot2::geom_line(
+    mapping = ggplot2::aes(y = steep_line),
+    data = slope_lines,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_line(
+    mapping = ggplot2::aes(y = flat_line),
+    data = slope_lines,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_line(
+    mapping = ggplot2::aes(y = fitted_line),
+    data = slope_lines,
+    colour = "firebrick"
+  )
+```
 
 :::
