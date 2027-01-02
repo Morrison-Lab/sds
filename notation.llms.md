@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 23:42:53 (PST)
+Last modified: 2027-01-02 00:07:53 (PST)
 
 This page gives the symbols that these notes use most. Each entry links to the place that defines what the symbol stands for. The [notation page of *Probability for Data Science*](https://morrison-lab.github.io/pds/notation.html) gives the symbols for [probabilities](https://morrison-lab.github.io/pds/probability-basics.html#def-probability) and [expectations](https://morrison-lab.github.io/pds/expectation.html#def-expectation).
 
