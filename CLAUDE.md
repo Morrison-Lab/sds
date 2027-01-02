@@ -30,7 +30,7 @@ Authoritative style guide: [UCD-SERG Lab Manual](https://ucd-serg.github.io/lab-
   `normalize_path()`, which follows symlinks, so any exclusion naming `sds`
   (the directory, or a file under it) collapses onto the exact same absolute
   path as the real file it aliases and silently excludes that real file too.
-  `lint-project.yaml` and `lint-changed-files.yaml` instead `rm -f sds` right
+  `lint-project.yaml` instead runs `rm -f sds` right
   after checkout, before invoking lintr, so its directory walk never sees the
   symlink at all.
 - `_extensions/` --- vendored Quarto extensions.
