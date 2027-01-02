@@ -127,17 +127,15 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **Running the CI checks locally**: before each push, run every gha content check this repository's workflows call, with their own settings, in one command (about 30 seconds):
 
   ```bash
-  python3 ../gha/content-checks/run-caller-checks.py --input "terms-dirs=../mds ../pds" --input "phrases-dirs=../lads ../vcods"
+  python3 ../gha/content-checks/run-caller-checks.py
   ```
 
   It needs a clone of [`Morrison-Lab/gha`](https://github.com/Morrison-Lab/gha) beside this one (pull it first),
   and this repository's submodule checked out (`git submodule update --init latex-macros`).
-  For `check-term-links` it also needs clones of `mds`, `pds`, `lads`, and `vcods` beside this one,
-  the four sites CI reads.
+  It clones the other lab sites that CI reads.
+  For `check-term-links` those are four sites:
   `mds` and `pds` supply the terms,
   and `lads` and `vcods` supply the phrases.
-  Leave the `latex-macros` submodule of those four empty, as CI does:
-  with it checked out, the local run can report an ordinary word, such as "list", that CI passes (sds#849).
   It checks the merge of `origin/main` and your branch, uncommitted changes included.
   Stage a new file to include it.
   At the end it lists the checks that run only in CI, such as `check-links`.
