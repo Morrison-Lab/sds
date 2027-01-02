@@ -2,9 +2,9 @@
 
 Letters tell readers what kind of quantity a symbol stands for:
 
-- An uppercase letter, such as $X$, [denotes](@mcs:def-denotes) a [random variable](@pds:def-random-variable),
+- An uppercase letter, such as $X$, usually [denotes](@mcs:def-denotes) a [random variable](@pds:def-random-variable),
   and the matching lowercase letter, such as $x$, denotes a [realization](@pds:def-realization) of it.
-- A Greek letter, such as $\param$, denotes a [parameter](#def-population-parameter).
+- A Greek letter, such as $\param$, usually denotes a [parameter](#def-population-parameter).
   The [noise](#def-noise) $\noise$ and the [likelihood ratio statistic](#def-lrt-stat) $\lrstat$ are exceptions.
 - A bold uppercase letter, such as $\mX$, denotes a [matrix](@lads:def-matrix).
 
