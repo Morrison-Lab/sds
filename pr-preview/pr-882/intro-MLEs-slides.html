@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 23:43:39 (PST)</p>
+  <p class="date">Last modified: 2027-01-02 00:16:26 (PST)</p>
 </section><section id="sec-intro-MLEs" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Overview of maximum likelihood estimation</h2>
 </section><section class="slide level2"><h3 data-number="1.1" id="the-likelihood-function">
@@ -851,7 +851,7 @@ Figure&nbsp;1: The <a href="#/def-loglik">log-likelihood</a> of the <a href="htt
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="intro-MLEs_files/figure-revealjs/score-equation-cyclones-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The log-likelihood of the Poisson rate for the cyclone counts, and the score, which is its derivative. The dashed line marks the solution of the score equation."><img data-src="intro-MLEs_files/figure-revealjs/score-equation-cyclones-plot-1.png" alt="Two stacked panels over rates from 3 to 9 cyclones per season. In the top panel the log-likelihood rises to a peak and falls again. In the bottom panel the score falls from positive to negative. It crosses the horizontal line at zero directly below the peak, where a dashed vertical line through both panels marks a rate near 5.5." width="672"></a></p>
+<figure><p><a href="intro-MLEs_files/figure-html/score-equation-cyclones-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The log-likelihood of the Poisson rate for the cyclone counts, and the score, which is its derivative. The dashed line marks the solution of the score equation."><img data-src="intro-MLEs_files/figure-html/score-equation-cyclones-plot-1.png" alt="Two stacked panels over rates from 3 to 9 cyclones per season. In the top panel the log-likelihood rises to a peak and falls again. In the bottom panel the score falls from positive to negative. It crosses the horizontal line at zero directly below the peak, where a dashed vertical line through both panels marks a rate near 5.5." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -2208,41 +2208,6 @@ Table&nbsp;1: Exact tests that assume Gaussian outcomes, and their approximate, 
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")

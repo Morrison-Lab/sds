@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 23:43:39 (PST)</p>
+  <p class="date">Last modified: 2027-01-02 00:16:26 (PST)</p>
 </section><section id="scientific-models" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Scientific models</h2>
 <style>
@@ -727,7 +727,7 @@ Figure&nbsp;1: The <a href="https://morrison-lab.github.io/pds/variance-covarian
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="estimation_files/figure-revealjs/residual-noise-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The noise (left) and residuals (right) of three heights are the dashed segments.  Each segment starts at the reference value, the solid vertical line."><img data-src="estimation_files/figure-revealjs/residual-noise-1.png" alt="Two panels show the heights of three students, 170, 176 and 179 cm, as points. In the left panel, segments run from a vertical line at the population mean, 172, to the points. In the right panel, segments run from a vertical line at the sample mean, 175, to the same points." width="672"></a></p>
+<figure><p><a href="estimation_files/figure-html/residual-noise-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The noise (left) and residuals (right) of three heights are the dashed segments.  Each segment starts at the reference value, the solid vertical line."><img data-src="estimation_files/figure-html/residual-noise-1.png" alt="Two panels show the heights of three students, 170, 176 and 179 cm, as points. In the left panel, segments run from a vertical line at the population mean, 172, to the points. In the right panel, segments run from a vertical line at the sample mean, 175, to the same points." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1139,7 +1139,7 @@ Figure&nbsp;2: The <a href="https://morrison-lab.github.io/pds/expectation.html#
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="estimation_files/figure-revealjs/biased-variance-mle-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The expected value of each estimator, divided by the true variance \sigma^2, at sample sizes from 2 to 20. The dots of the sample variance stay at 1. The dots of the divide-by-n estimator have height \frac{n-1}{n}, which is below 1 at every sample size."><img data-src="estimation_files/figure-revealjs/biased-variance-mle-1.png" alt="Two series of points against the sample size, from 2 to 20. The sample variance's points all lie at 1. The divide-by-n estimator's points start at one half and rise toward 1 without reaching it." width="672"></a></p>
+<figure><p><a href="estimation_files/figure-html/biased-variance-mle-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The expected value of each estimator, divided by the true variance \sigma^2, at sample sizes from 2 to 20. The dots of the sample variance stay at 1. The dots of the divide-by-n estimator have height \frac{n-1}{n}, which is below 1 at every sample size."><img data-src="estimation_files/figure-html/biased-variance-mle-1.png" alt="Two series of points against the sample size, from 2 to 20. The sample variance's points all lie at 1. The divide-by-n estimator's points start at one half and rise toward 1 without reaching it." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1958,41 +1958,6 @@ Figure&nbsp;2: The <a href="https://morrison-lab.github.io/pds/expectation.html#
       document.addEventListener("shown.bs.tab", refit);
       document.addEventListener("slideenter", refit);
     })();
-    </script><script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
-        }
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-          fireSlideEnter();
-
-          // dispatch for shiny
-          if (window.jQuery) {
-            if (previousSlide) {
-              window.jQuery(previousSlide).trigger("hidden");
-            }
-            if (currentSlide) {
-              window.jQuery(currentSlide).trigger("shown");
-            }
-          }
-        }
-
-        // hookup for slidy
-        if (window.w3c_slidy) {
-          window.w3c_slidy.add_observer(function (slide_num) {
-            // slide_num starts at position 1
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-          });
-        }
-
-      })();
     </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
