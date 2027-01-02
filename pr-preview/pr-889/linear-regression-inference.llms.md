@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02 02:46:34 (PST)
+Last modified: 2027-01-02 03:24:56 (PST)
 
 Show code
 
@@ -1076,7 +1076,7 @@ fits |> map(coef)
 >
 > The [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) runs from -0.171 to -0.145 miles per gallon per horsepower. Every value in the interval is negative, so the interval excludes a slope of zero.
 >
-> [Figure 6](#fig-coef-ci-lines) draws the [fitted](model-validation.llms.md#def-fitted-model) [line](https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-hyperplane), and the lines whose [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) are the two ends of the interval. All three go through the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of the mean horsepower and the mean fuel economy, because the [least squares](correlation-regression.llms.md#def-ols) line with any given slope does. Every line in the shaded region falls from left to right.
+> [Figure 6](#fig-coef-ci-lines) draws the [least squares](correlation-regression.llms.md#def-ols) [line](https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-hyperplane), and the lines whose [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) are the two ends of the interval. All three go through the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of the mean horsepower and the mean fuel economy, because the least squares line with any given slope does. Every line in the shaded region falls from left to right.
 >
 > Code: draw the lines at the two ends of the interval
 >
@@ -1646,7 +1646,7 @@ The next example, [Example 15](#exm-partial-f-test), uses the [partial](r-squar
 >
 > The [interval](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval) runs from 23.97 to 24.96 miles per gallon. It is narrow, because $392$ cars pin down the line well near $98$ horsepower.
 >
-> [Figure 10](#fig-mean-interval-98) draws the interval on the [fitted](model-validation.llms.md#def-fitted-model) [line](https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-hyperplane), among the cars with 80 to 120 horsepower. It is an interval for the mean fuel economy at $98$ horsepower, not for one car, and many cars lie outside it.
+> [Figure 10](#fig-mean-interval-98) draws the interval on the [least squares](correlation-regression.llms.md#def-ols) [line](https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-hyperplane), among the cars with 80 to 120 horsepower. It is an interval for the mean fuel economy at $98$ horsepower, not for one car, and many cars lie outside it.
 >
 > Code: draw the confidence interval at 98 horsepower
 >

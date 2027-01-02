@@ -360,7 +360,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-02 02:46:34 (PST)</p>
+  <p class="date">Last modified: 2027-01-02 03:24:56 (PST)</p>
 </section><section class="slide level2"><style>
 .quarto-figure-center > figure {
 text-align: center;
@@ -1505,7 +1505,7 @@ I_j \stackrel{\text{def}}{=}\mathopen{}\left[\hat{\beta}_{j} - {\mathbb{Q}\matho
 </div>
 </div>
 <p>The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> runs from -0.171 to -0.145 miles per gallon per horsepower. Every value in the interval is negative, so the interval excludes a slope of zero.</p>
-<p><a href="#/fig-coef-ci-lines" class="quarto-xref">Figure&nbsp;6</a> draws the <a href="model-validation.html#def-fitted-model">fitted</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-hyperplane" class="cross-site-xref">line</a>, and the lines whose <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slopes</a> are the two ends of the interval. All three go through the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">point</a> of the mean horsepower and the mean fuel economy, because the <a href="correlation-regression.html#def-ols">least squares</a> line with any given slope does. Every line in the shaded region falls from left to right.</p>
+<p><a href="#/fig-coef-ci-lines" class="quarto-xref">Figure&nbsp;6</a> draws the <a href="correlation-regression.html#def-ols">least squares</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-hyperplane" class="cross-site-xref">line</a>, and the lines whose <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope" class="cross-site-xref">slopes</a> are the two ends of the interval. All three go through the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">point</a> of the mean horsepower and the mean fuel economy, because the least squares line with any given slope does. Every line in the shaded region falls from left to right.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code: draw the lines at the two ends of the interval</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a>slope_ends <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(py<span class="sc">$</span>ci_slope)</span>
 <span id="cb27-2"><a aria-label="2"></a>center_horsepower <span class="ot">&lt;-</span> <span class="fu">mean</span>(auto<span class="sc">$</span>horsepower)</span>
@@ -2147,7 +2147,7 @@ I_{\text{conf}} \stackrel{\text{def}}{=}\mathopen{}\left[\hat{y}_0 - {\mathbb{Q}
 </div>
 </div>
 <p>The <a href="https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval" class="cross-site-xref">interval</a> runs from 23.97 to 24.96 miles per gallon. It is narrow, because <span class="math inline">\(392\)</span> cars pin down the line well near <span class="math inline">\(98\)</span> horsepower.</p>
-<p><a href="#/fig-mean-interval-98" class="quarto-xref">Figure&nbsp;10</a> draws the interval on the <a href="model-validation.html#def-fitted-model">fitted</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-hyperplane" class="cross-site-xref">line</a>, among the cars with 80 to 120 horsepower. It is an interval for the mean fuel economy at <span class="math inline">\(98\)</span> horsepower, not for one car, and many cars lie outside it.</p>
+<p><a href="#/fig-mean-interval-98" class="quarto-xref">Figure&nbsp;10</a> draws the interval on the <a href="correlation-regression.html#def-ols">least squares</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-hyperplane" class="cross-site-xref">line</a>, among the cars with 80 to 120 horsepower. It is an interval for the mean fuel economy at <span class="math inline">\(98\)</span> horsepower, not for one car, and many cars lie outside it.</p>
 <div class="cell">
 <details class="code-fold"><summary>Code: draw the confidence interval at 98 horsepower</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a>mean_interval <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
 <span id="cb43-2"><a aria-label="2"></a>  <span class="at">horsepower =</span> <span class="dv">98</span>,</span>
