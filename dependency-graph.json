@@ -1046,16 +1046,6 @@
    "url": "https://morrison-lab.github.io/mds/calculus-double-integrals.html#thm-tonelli-measure"
   },
   {
-   "id": "mds/calculus-ftc#def-gamma-function",
-   "site": "mds",
-   "page": "calculus-ftc",
-   "div": "def-gamma-function",
-   "kind": "def",
-   "title": "Gamma function",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function"
-  },
-  {
    "id": "mds/calculus-ftc#thm-ftc-part1",
    "site": "mds",
    "page": "calculus-ftc",
@@ -1074,6 +1064,16 @@
    "title": "The integral of an even function over a symmetric interval is twice its integral over the right half",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#thm-integral-even-function"
+  },
+  {
+   "id": "mds/calculus-improper-integrals#def-gamma-function",
+   "site": "mds",
+   "page": "calculus-improper-integrals",
+   "div": "def-gamma-function",
+   "kind": "def",
+   "title": "Gamma function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function"
   },
   {
    "id": "mds/calculus-integration#def-continuous",
@@ -11197,7 +11197,7 @@
   ],
   [
    "sds/inference#def-chi-square-dist",
-   "mds/calculus-ftc#def-gamma-function"
+   "mds/calculus-improper-integrals#def-gamma-function"
   ],
   [
    "sds/inference#def-chi-square-dist",
@@ -11257,7 +11257,7 @@
   ],
   [
    "sds/inference#def-f-dist",
-   "mds/calculus-ftc#def-gamma-function"
+   "mds/calculus-improper-integrals#def-gamma-function"
   ],
   [
    "sds/inference#def-f-dist",
@@ -11301,7 +11301,7 @@
   ],
   [
    "sds/inference#def-t-dist",
-   "mds/calculus-ftc#def-gamma-function"
+   "mds/calculus-improper-integrals#def-gamma-function"
   ],
   [
    "sds/inference#def-t-dist",
@@ -11321,7 +11321,7 @@
   ],
   [
    "sds/inference#lem-gamma-integral",
-   "mds/calculus-ftc#def-gamma-function"
+   "mds/calculus-improper-integrals#def-gamma-function"
   ],
   [
    "sds/inference#lem-gamma-integral",

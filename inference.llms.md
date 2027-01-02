@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 19:00:04 (PST)
+Last modified: 2027-01-01 23:42:53 (PST)
 
 # 1 Inference
 
@@ -449,7 +449,7 @@ The tests on this page compare a test statistic with one of three families of [d
 
 > **NOTE:**
 >
-> **Exercise 3 (An integral with a rate in the exponent)** Express $\int_{0}^{\infty} x^{2} \text{e}^{-3x} \, dx$ as a value of the [gamma function](https://morrison-lab.github.io/mds/calculus-ftc.html#def-gamma-function) divided by a number.
+> **Exercise 3 (An integral with a rate in the exponent)** Express $\int_{0}^{\infty} x^{2} \text{e}^{-3x} \, dx$ as a value of the [gamma function](https://morrison-lab.github.io/mds/calculus-improper-integrals.html#def-gamma-function) divided by a number.
 >
 > > **TIP:**
 > >
