@@ -1,4 +1,4 @@
-[Noise](@pds:rem-conditional-marginal-noise), an [estimation error](#def-estimation-error), a [residual](@lds:def-residual), and a [prediction error](@pds:def-prediction-error) are each a [deviation](@pds:def-deviation): <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->
+[Noise](@pds:rem-conditional-marginal-noise), an [estimation error](#def-estimation-error), a [residual](@lds:def-residual), and a [prediction error](@pds:def-prediction-error) are each a [discrepancy](@pds:def-discrepancy): <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->
 the difference between a value and a reference value.
 @tbl-error-terms compares them for one [observation](#def-observation) $\iobs$,
 with [outcome](@pds:def-outcome) $\outvar_\iobs$, [expected value](@pds:def-expectation) $\mean_\iobs$, and [fitted value](@lds:def-fitted-value) $\fitted_\iobs$. <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment -->

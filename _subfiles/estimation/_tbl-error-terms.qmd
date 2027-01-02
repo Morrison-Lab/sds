@@ -7,6 +7,6 @@
 | [Residual](@lds:def-residual) | outcome $\outvar_\iobs$ | [fitted value](@lds:def-fitted-value) $\fitted_\iobs$ | $\resid_\iobs = \outvar_\iobs - \fitted_\iobs$ | Yes <!-- check-forward-crossrefs: allow: this section gives the formula; the link leads to the longer lds treatment --> |
 | [Prediction error](@pds:def-prediction-error) | [prediction](@pds:def-prediction) $\fitted_\iobs$ | outcome $\outvar_\iobs$ | $\prederri{\iobs} = \fitted_\iobs - \outvar_\iobs$ | Yes, once the outcome is observed |
 
-Four [deviations](@pds:def-deviation) that involve an outcome, its expected value, or its fitted value
+Four [discrepancies](@pds:def-discrepancy) that involve an outcome, its expected value, or its fitted value
 
 :::

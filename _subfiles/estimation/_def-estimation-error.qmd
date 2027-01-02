@@ -2,7 +2,7 @@
 #### Estimation error
 
 The **estimation error** of an [estimate](#def-estimate) $\eparam$ of a true value $\param$
-is the [deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-deviation)
+is the [discrepancy](@pds:def-discrepancy)
 of the estimate from its [estimand](#def-estimand) $\param$:
 
 $$\erf{\eparam} \eqdef \eparam - \param$$
