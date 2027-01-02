@@ -2,8 +2,6 @@
 
 #### Average fuel economy at $98$ horsepower
 
-<!-- no-figure: the example computes one interval and compares it with R's -->
-
 For the [one-feature fit](#sec-auto-fits) and $\phi_0 = \tp{[1, 98]}$,
 compute the confidence interval of @def-mean-confidence-interval,
 and compare it with R's `predict(..., interval = "confidence")`:
@@ -32,7 +30,57 @@ predict(fit_simple, tibble::tibble(horsepower = 98), interval = "confidence")
 
 :::
 
-The interval runs from `r round(py$mean_ci[1], 2)` to `r round(py$mean_ci[2], 2)` miles per gallon.
+The [interval](@mcs:def-interval) runs from `r round(py$mean_ci[1], 2)` to `r round(py$mean_ci[2], 2)` miles per gallon.
 It is narrow, because $392$ cars pin down the line well near $98$ horsepower.
+
+@fig-mean-interval-98 draws the interval on the [least squares](#def-ols) [line](@lads:def-hyperplane), among the cars with 80 to 120 horsepower.
+It is an interval for the mean fuel economy at $98$ horsepower, not for one car,
+and many cars lie outside it.
+
+```{r}
+#| label: fig-mean-interval-98
+#| code-summary: "Code: draw the confidence interval at 98 horsepower"
+#| fig-cap: >-
+#|   The cars with 80 to 120 horsepower, the fitted line, and the 95%
+#|   confidence interval for the mean response at 98 horsepower.
+#| fig-alt: >-
+#|   Scatter plot of miles per gallon against horsepower for cars with 80 to
+#|   120 horsepower, with a falling fitted line. A short vertical bar on the
+#|   line at 98 horsepower is the confidence interval. It is much shorter
+#|   than the spread of the cars.
+mean_interval <- tibble::tibble(
+  horsepower = 98,
+  fit = py$y_hat_0,
+  lower = py$mean_ci[1],
+  upper = py$mean_ci[2]
+)
+auto |>
+  dplyr::mutate(fitted_mpg = fitted(fit_simple)) |>
+  dplyr::filter(dplyr::between(horsepower, 80, 120)) |>
+  labelled::set_variable_labels(
+    horsepower = "Horsepower",
+    mpg = "Miles per gallon"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = horsepower) +
+  ggplot2::geom_point(
+    mapping = ggplot2::aes(y = mpg),
+    colour = "grey50",
+    alpha = 0.6
+  ) +
+  ggplot2::geom_line(
+    mapping = ggplot2::aes(y = fitted_mpg),
+    colour = "firebrick"
+  ) +
+  ggplot2::geom_errorbar(
+    mapping = ggplot2::aes(
+      ymin = lower,
+      ymax = upper
+    ),
+    data = mean_interval,
+    width = 1.5,
+    linewidth = 1
+  )
+```
 
 :::
