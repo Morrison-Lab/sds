@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02 01:11:10 (PST)
+Last modified: 2027-01-02 01:58:31 (PST)
 
 This page moved to [Fitting Models with JAGS](https://morrison-lab.github.io/rme/chapters/bayesian-examples.html) and [Bayesian Model Averaging](https://morrison-lab.github.io/rme/chapters/bayesian-model-averaging.html) in the *Regression Models for Epidemiology* notes.
 

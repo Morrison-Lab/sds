@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2027-01-02 01:11:10 (PST)
+Last modified: 2027-01-02 01:58:31 (PST)
 
 [Logistic regression](https://morrison-lab.github.io/rme/chapters/logistic-regression.html#def-logistic-regression) and [Poisson regression](https://morrison-lab.github.io/rme/chapters/count-regression.html#def-poisson-reg) are two [generalized linear models](exponential-families.llms.md#def-glm). The [score](intro-MLEs.llms.md#def-score) and the [expected information](intro-MLEs.llms.md#def-einf) have the same form for every such model, and one [algorithm](#def-glm-irls) fits them all.
 

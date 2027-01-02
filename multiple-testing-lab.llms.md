@@ -14,11 +14,18 @@ Code
 
 Published
 
-Last modified: 2027-01-02 01:11:10 (PST)
+Last modified: 2027-01-02 01:58:31 (PST)
 
 # 1 The Chapter 13 lab of *An Introduction to Statistical Learning*
 
 This page holds the code lab for the [multiple testing](multiple-testing.llms.md) notes.
+
+To work the lab without the solutions, download a file with only the exercises:
+
+- [Quarto](lab-stubs/multiple-testing-lab-stub.qmd)
+- [Jupyter notebook](lab-stubs/multiple-testing-lab-stub.ipynb)
+- [Python script](lab-stubs/multiple-testing-lab-stub.py)
+- [R script](lab-stubs/multiple-testing-lab-stub.R)
 
 Each solution shows the code in Python and in R.
 
